@@ -3,6 +3,7 @@
   clothingSolutionScale: 0.15
   damageSolutionScale: 0.3
   minSplatterDamage: 1
+  absorbentSecondsPerUnit: 0.4
   clothingSlotChances:
     outerClothing: 0.5
     jumpsuit: 0.7

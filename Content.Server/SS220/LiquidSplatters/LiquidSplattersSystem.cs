@@ -22,8 +22,6 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
 
-    private static readonly ProtoId<LiquidSplattersSettingsPrototype> DefaultSettings = "liquidSplattersSettingsDefault";
-
     private static readonly string[] PhysicalDamageTypes = { "Blunt", "Slash", "Piercing" };
 
     public override void Initialize()

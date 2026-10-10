@@ -25,4 +25,7 @@ public sealed partial class LiquidSplattersSettingsPrototype : IPrototype
 
     [DataField]
     public FixedPoint2 MinSplatterDamage = 1.0f;
+
+    [DataField]
+    public float AbsorbentSecondsPerUnit = 0.4f;
 }
