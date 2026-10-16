@@ -946,6 +946,7 @@
   - type: TemperatureProtection #ss-220 armReb
     heatingCoefficient: 0.001 #ss-220 armReb
     coolingCoefficient: 0.001 #ss220 armReb
+  - type: GrabImmuneProvider #SS220-juggernaut-grab-immunity
   - type: ExplosionResistance
     damageCoefficient: 0.2  #ss-220 armReb
   #- type: StaminaResistance # Should not have stamina resistance, this is purely so people know it was not forgotten.
