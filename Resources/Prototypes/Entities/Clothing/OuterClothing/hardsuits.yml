@@ -30,6 +30,7 @@
         Piercing: 0.9
         Heat: 0.8
         Radiation: 0.5
+        Shock: 0.5 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.5
@@ -67,7 +68,7 @@
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
-        Shock: 0.8
+        Shock: 0.5 #SS220-stamina-conversion
         Caustic: 0.5
         Radiation: 0.2
   # SS220 add stamina resistance begin
@@ -123,6 +124,7 @@
         Piercing: 0.9
         Radiation: 0.8 #salv is supposed to have radiation hazards in the future # ss220 rad fix 0.3 -> 0.8 (20%)
         Caustic: 0.8
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8
@@ -171,6 +173,7 @@
         Heat: 0.7
         Radiation: 0.3
         Caustic: 0.7
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8
@@ -211,6 +214,7 @@
         Heat: 0.7 #Goliath hide gets grilled instead of you
         Radiation: 0.3
         Caustic: 0.8
+        Shock: 0.55 #SS220-stamina-conversion
   # SS220 add stamina resistance for goliath hardsuit begin
   - type: StaminaResistance
     damageCoefficient: 0.55
@@ -286,6 +290,7 @@
         Piercing: 0.6
         Heat: 0.8
         Caustic: 0.7
+        Shock: 0.4 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.4
@@ -325,6 +330,7 @@
         Piercing: 0.80
         Radiation: 0.7
         Caustic: 0.8  #SS220-MinorTweaks end
+        Shock: 0.8 #SS220-stamina-conversion
   #ss220 brigmedic hardsuit virus resistance begin
   - type: ZombificationResistance
     zombificationResistanceCoefficient: 0.5
@@ -365,6 +371,7 @@
         Heat: 0.6
         Caustic: 0.4
         Radiation: 0.4 #SS220-WardenJuggernaut-End
+        Shock: 0.4 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.4
@@ -422,6 +429,7 @@
         Heat: 0.5
         Radiation: 0.5
         Caustic: 0.6
+        Shock: 0.35 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.35
@@ -464,6 +472,7 @@
         Heat: 0.4
         Radiation: 0.0
         Caustic: 0.7
+        Shock: 0.5 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.5
@@ -506,6 +515,7 @@
     modifiers:
       coefficients:
         Caustic: 0.1
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8
@@ -546,6 +556,7 @@
         Heat: 0.3
         Radiation: 0.15 #ss-220 armReb
         Caustic: 0.2
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8
@@ -600,6 +611,7 @@
         Heat: 0.8
         Radiation: 0.5
         Caustic: 0.6
+        Shock: 0.35 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.35
@@ -645,6 +657,7 @@
         Heat: 0.8
         Radiation: 0.5
         Caustic: 0.8
+        Shock: 0.8 #SS220-stamina-conversion
     #SS220 Quartermaster_Hardsuit_add end
     # SS220 add stamina resistance begin
   - type: StaminaResistance
@@ -687,6 +700,7 @@
         Heat: 0.6 #ss-220 armReb
         Radiation: 0.5
         Caustic: 0.5
+        Shock: 0.3 #SS220-stamina-conversion
   # SS220-MIT-add-field-shields-begin
   - type: FieldShieldProvider
     rechargeShieldData:
@@ -756,6 +770,7 @@
         Heat: 0.5 #ss-220 armReb
         Radiation: 0.2
         Caustic: 0.5  #ss-220 armReb
+        Shock: 0.1 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.1
@@ -819,6 +834,7 @@
         Heat: 0.2
         Radiation: 0.01
         Caustic: 0.5
+        Shock: 0.1 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.1
@@ -888,6 +904,7 @@
         Heat: 0.4 #ss-220 armReb
         Radiation: 0.1  #ss-220 armReb
         Caustic: 0.4
+        Shock: 0.1 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.1
@@ -958,6 +975,7 @@
         Heat: 0.2
         Radiation: 0.2
         Caustic: 0.2
+        Shock: 0.1 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.1
@@ -1024,6 +1042,7 @@
         Heat: 0.25
         Radiation: 0.25
         Caustic: 0.75
+        Shock: 0.5 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.5
@@ -1062,6 +1081,7 @@
         Slash: 0.95
         Piercing: 1
         Heat: 0.5
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8
@@ -1098,6 +1118,7 @@
         Piercing: 0.9
         Heat: 0.4
         Caustic: 0.75
+        Shock: 0.5 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.5
@@ -1137,6 +1158,7 @@
         Piercing: 0.85
         Heat: 0.4
         Caustic: 0.75
+        Shock: 0.35 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.35
@@ -1325,6 +1347,7 @@
         Heat: 0.3
         Radiation: 0.1
         Caustic: 0.1
+        Shock: 0.05 #SS220-stamina-conversion
   #SS220-Deathsquad-Update-End
   - type: ClothingSpeedModifier
     walkModifier: 1.0
@@ -1436,6 +1459,7 @@
         Slash: 0.9
         Piercing: 0.9
         Caustic: 0.8
+        Shock: 0.8 #SS220-stamina-conversion
   # SS220 add stamina resistance begin
   - type: StaminaResistance
     damageCoefficient: 0.8

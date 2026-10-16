@@ -44,6 +44,7 @@ using Robust.Shared.Timing;
 using ItemToggleMeleeWeaponComponent = Content.Shared.Item.ItemToggle.Components.ItemToggleMeleeWeaponComponent;
 using Content.Shared.SS220.AltBlocking;
 using Content.Shared.SS220.Weapons.Melee.Events;
+using Content.Shared.SS220.StaminaDamageConversion;
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -627,7 +628,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         if (Damageable.TryChangeDamage(target.Value, modifiedDamage, out var damageResult, origin:user, ignoreResistances:resistanceBypass))
         {
             // If the target has stamina and is taking blunt damage, they should also take stamina damage based on their blunt to stamina factor
-            if (damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage))
+            if (!HasComp<StaminaDamageConversionComponent>(target.Value) && damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage)) //SS220-stamina-conversion
             {
                 _stamina.TakeStaminaDamage(target.Value, (bluntDamage * component.BluntStaminaDamageFactor).Float(), visual: false, source: user, with: meleeUid == user ? null : meleeUid);
             }
@@ -820,7 +821,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
             if (damageResult.GetTotal() > FixedPoint2.Zero)
             {
                 // If the target has stamina and is taking blunt damage, they should also take stamina damage based on their blunt to stamina factor
-                if (damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage))
+                if (!HasComp<StaminaDamageConversionComponent>(entity) && damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage)) //SS220-stamina-conversion
                 {
                     _stamina.TakeStaminaDamage(entity, (bluntDamage * component.BluntStaminaDamageFactor).Float(), visual: false, source: user, with: meleeUid == user ? null : meleeUid);
                 }

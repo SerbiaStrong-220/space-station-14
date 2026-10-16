@@ -10,6 +10,7 @@ using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Lock;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Verbs;
+using Content.Shared.SS220.StaminaDamageConversion;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.SS220.StaminaConvertArmor;
@@ -69,9 +70,25 @@ public sealed partial class StaminaConvertArmorSystem : EntitySystem
         if (args.Value <= 0)
             return;
 
+        // Avoid feeding physical-to-stamina conversion back through electrical armor.
+        TryComp<StaminaDamageConversionComponent>(user, out var conversion);
+        if (conversion?.Converting == true)
+            return;
+
         var toConvert = args.Value * ent.Comp.DamageCoefficient;
 
-        _damage.TryChangeDamage(user, new DamageSpecifier(damageProto, FixedPoint2.New(toConvert)));
+        if (conversion != null)
+            conversion.Converting = true;
+
+        try
+        {
+            _damage.TryChangeDamage(user, new DamageSpecifier(damageProto, FixedPoint2.New(toConvert)));
+        }
+        finally
+        {
+            if (conversion != null)
+                conversion.Converting = false;
+        }
         args.Value -= toConvert;
     }
 

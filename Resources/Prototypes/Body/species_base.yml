@@ -10,6 +10,7 @@
   id: BaseSpeciesMob
   save: false
   components:
+  - type: StaminaDamageConversion #SS220-stamina-conversion
   - type: DamageVisuals
     thresholds: [ 10, 20, 30, 50, 70, 100 ]
     targetLayers:
