@@ -4,6 +4,7 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Cargo;
 using Content.Shared.Throwing;
+using Content.Shared.SS220.Weapons.Ranged;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -152,7 +153,19 @@ namespace Content.Server.Atmos.EntitySystems
             CheckStatus(ent);
         }
 
+        //SS220-plasma-weapon-gas begin
         public void CheckStatus(Entity<GasTankComponent> ent)
+        {
+            CheckStatusInternal(ent);
+            if (!TerminatingOrDeleted(ent.Owner))
+            {
+                var ev = new GasWeaponTankUpdatedEvent();
+                RaiseLocalEvent(ent.Owner, ref ev);
+            }
+        }
+
+        private void CheckStatusInternal(Entity<GasTankComponent> ent)
+        //SS220-plasma-weapon-gas end
         {
             var (owner, component) = ent;
             if (component.Air == null)

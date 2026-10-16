@@ -89,6 +89,7 @@ public sealed partial class GunSystem : SharedGunSystem
         // I must be high because this was getting tripped even when true.
         // DebugTools.Assert(direction != Vector2.Zero);
         var shotProjectiles = new List<EntityUid>(ammo.Count);
+        var firedAmmoCount = 0; //SS220-plasma-weapon-gas
 
         foreach (var (ent, shootable) in ammo)
         {
@@ -96,6 +97,7 @@ public sealed partial class GunSystem : SharedGunSystem
             if (throwItems && ent != null)
             {
                 ShootOrThrow(ent.Value, mapDirection, gunVelocity, gun, user);
+                firedAmmoCount++; //SS220-plasma-weapon-gas
                 continue;
             }
 
@@ -120,6 +122,7 @@ public sealed partial class GunSystem : SharedGunSystem
                             FiredProjectiles = shotProjectiles,
                         });
 
+                        firedAmmoCount++; //SS220-plasma-weapon-gas
                         SetCartridgeSpent(ent.Value, cartridge, true);
 
                         if (cartridge.DeleteOnSpawn)
@@ -147,6 +150,7 @@ public sealed partial class GunSystem : SharedGunSystem
                         EnsureComp<AimedProjectileComponent>(ent.Value);
 
                     CreateAndFireProjectiles(ent.Value, newAmmo, isAimed);
+                    firedAmmoCount++; //SS220-plasma-weapon-gas
                     // SS220 Weapon overhaul end
 
                     break;
@@ -165,6 +169,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     RaiseLocalEvent(ent.Value, ref hitscanEv);
 
                     Del(ent);
+                    firedAmmoCount++; //SS220-plasma-weapon-gas
 
                     Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
                     break;
@@ -175,6 +180,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         RaiseLocalEvent(gun, new AmmoShotEvent()
         {
+            FiredAmmoCount = firedAmmoCount, //SS220-plasma-weapon-gas
             FiredProjectiles = shotProjectiles,
         });
 

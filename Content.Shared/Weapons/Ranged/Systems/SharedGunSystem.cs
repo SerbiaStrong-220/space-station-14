@@ -14,6 +14,7 @@ using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.SS220.AltBlocking;
 using Content.Shared.SS220.Weapons.Ranged;
+using Content.Shared.SS220.Weapons.Ranged.Systems;
 using Content.Shared.Standing;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
@@ -44,6 +45,7 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 
 public abstract partial class SharedGunSystem : EntitySystem
 {
+    [Dependency] private SharedGasWeaponSystem _gasWeapon = default!; //SS220-plasma-weapon-gas
     [Dependency] private readonly ActionBlockerSystem _actionBlockerSystem = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private readonly INetManager _netManager = default!;
@@ -375,6 +377,8 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.Comp.NextFire = TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.Comp.NextFire.TotalSeconds));
             return false;
         }
+
+        shots = _gasWeapon.LimitShots(gun, shots); //SS220-plasma-weapon-gas
 
         var fromCoordinates = Transform(user).Coordinates;
         // Remove ammo

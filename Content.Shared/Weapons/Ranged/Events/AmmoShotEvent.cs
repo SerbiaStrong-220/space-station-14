@@ -6,4 +6,11 @@ namespace Content.Shared.Weapons.Ranged.Events;
 public sealed class AmmoShotEvent : EntityEventArgs
 {
     public List<EntityUid> FiredProjectiles = default!;
+
+    //SS220-plasma-weapon-gas begin
+    /// <summary>
+    /// Number of successfully fired game ammo units, excluding spread projectiles.
+    /// </summary>
+    public int FiredAmmoCount;
+    //SS220-plasma-weapon-gas end
 }
