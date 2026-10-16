@@ -8,6 +8,7 @@ using Content.Shared.Examine;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Popups;
+using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
@@ -42,6 +43,8 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
 
         SubscribeLocalEvent<FieldShieldProviderComponent, GotEquippedEvent>(OnProviderEquipped);
         SubscribeLocalEvent<FieldShieldProviderComponent, GotUnequippedEvent>(OnProviderUnequipped);
+        SubscribeLocalEvent<FieldShieldProviderComponent, ComponentRemove>(OnProviderRemoved);
+        SubscribeLocalEvent<FieldShieldProviderComponent, GetVerbsEvent<AlternativeVerb>>(OnGetModeVerbs);
 
         SubscribeLocalEvent<FieldShieldComponent, BeforeDamageChangedEvent>(OnFieldShieldBeforeDamage);
         SubscribeLocalEvent<FieldShieldComponent, DamageModifyEvent>(OnShieldDamageModify);
@@ -78,7 +81,7 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
 
     private void OnFieldShieldRemove(Entity<FieldShieldComponent> entity, ref ComponentRemove _)
     {
-        RemCompDeferred<UpdateQueuedFieldShieldComponent>(entity);
+        RemComp<UpdateQueuedFieldShieldComponent>(entity);
     }
 
     private void OnFieldShieldExamined(Entity<FieldShieldComponent> entity, ref ExaminedEvent args)
@@ -100,7 +103,7 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
 
     private void OnBeingEquippedAttempt(Entity<FieldShieldProviderComponent> entity, ref BeingEquippedAttemptEvent args)
     {
-        if (!HasComp<FieldShieldComponent>(args.User))
+        if (!HasComp<FieldShieldComponent>(args.EquipTarget))
             return;
 
         args.Cancel();
@@ -119,7 +122,8 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
 
     private void OnActivateAttempt(Entity<FieldShieldProviderComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
-        args.Cancelled = !ent.Comp.Equipped;
+        args.Cancelled |= ent.Comp.Wearer is not { } wearer || (args.User != null && args.User != wearer)
+            || HasComp<FieldShieldComponent>(wearer) || _gameTiming.CurTime < ent.Comp.UnLockAfterEmpTime;
     }
 
 
@@ -128,10 +132,11 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         if (!_gameTiming.IsFirstTimePredicted)
             return;
 
-        if (args.User == null)
+        if (ent.Comp.Wearer is not { } user || TerminatingOrDeleted(user))
             return;
 
-        var user = args.User.Value;
+        if (args.Activated && HasComp<FieldShieldComponent>(user))
+            return;
 
         var message = Loc.GetString(args.Activated ? FieldShieldOn : FieldShieldOff);
         _popup.PopupClient(message, user, user);
@@ -139,6 +144,7 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         if (args.Activated)
         {
             var shieldComp = EnsureComp<FieldShieldComponent>(user);
+            shieldComp.Provider = ent.Owner;
             shieldComp.ShieldData = ent.Comp.ShieldData;
             shieldComp.RechargeShieldData = ent.Comp.RechargeShieldData;
             shieldComp.LightData = ent.Comp.LightData;
@@ -148,19 +154,73 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         }
         else
         {
-            RemCompDeferred<FieldShieldComponent>(user);
+            RemoveOwnedShield(ent, user);
         }
     }
 
     private void OnProviderEquipped(Entity<FieldShieldProviderComponent> ent, ref GotEquippedEvent args)
     {
-        ent.Comp.Equipped = true;
+        ent.Comp.Wearer = args.EquipTarget;
+        DirtyField(ent!, nameof(FieldShieldProviderComponent.Wearer));
     }
 
-    private void OnProviderUnequipped(Entity<FieldShieldProviderComponent> entity, ref GotUnequippedEvent args)
+    private void OnProviderUnequipped(Entity<FieldShieldProviderComponent> ent, ref GotUnequippedEvent args)
     {
-        RemCompDeferred<FieldShieldComponent>(args.EquipTarget);
-        entity.Comp.Equipped = false;
+        RemoveOwnedShield(ent, args.EquipTarget);
+        ent.Comp.Wearer = null;
+        DirtyField(ent!, nameof(FieldShieldProviderComponent.Wearer));
+    }
+
+    private void OnProviderRemoved(Entity<FieldShieldProviderComponent> ent, ref ComponentRemove args)
+    {
+        if (ent.Comp.Wearer is { } wearer)
+            RemoveOwnedShield(ent, wearer);
+    }
+
+    private void RemoveOwnedShield(Entity<FieldShieldProviderComponent> ent, EntityUid wearer)
+    {
+        if (!TerminatingOrDeleted(wearer) && TryComp<FieldShieldComponent>(wearer, out var shield)
+            && shield.Provider == ent.Owner)
+        {
+            RemComp<FieldShieldComponent>(wearer);
+        }
+    }
+
+    private void OnGetModeVerbs(Entity<FieldShieldProviderComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.Wearer != args.User
+            || _gameTiming.CurTime < ent.Comp.UnLockAfterEmpTime
+            || !TryComp<FieldShieldComponent>(args.User, out var shield) || shield.Provider != ent.Owner)
+            return;
+
+        var user = args.User;
+        foreach (var id in ent.Comp.Modes.Keys)
+        {
+            if (id == ent.Comp.Mode)
+                continue;
+
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("field-shield-set-mode", ("mode", Loc.GetString(id))),
+                Act = () => SetMode(ent, user, id),
+                Priority = 2,
+            });
+        }
+    }
+
+    private void SetMode(Entity<FieldShieldProviderComponent> ent, EntityUid user, string mode)
+    {
+        if (TerminatingOrDeleted(ent) || ent.Comp.Wearer != user || !HasComp<FieldShieldProviderComponent>(ent)
+            || _gameTiming.CurTime < ent.Comp.UnLockAfterEmpTime || mode == ent.Comp.Mode
+            || !ent.Comp.Modes.TryGetValue(mode, out var threshold) || !TryComp<FieldShieldComponent>(user, out var shield)
+            || shield.Provider != ent.Owner)
+            return;
+
+        ent.Comp.Mode = mode;
+        ent.Comp.ShieldData.DamageThreshold = threshold;
+        shield.ShieldData.DamageThreshold = threshold;
+        Dirty(ent);
+        Dirty(user, shield);
     }
 
     private void OnFieldShieldBeforeDamage(Entity<FieldShieldComponent> entity, ref BeforeDamageChangedEvent args)
@@ -233,6 +293,7 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         // cause of naming it goes -1f.
         entity.Comp.RechargeEndTime = _gameTiming.CurTime + entity.Comp.RechargeShieldData.RechargeTime * entity.Comp.RechargeShieldData.EmpRechargeMultiplier;
         entity.Comp.ShieldCharge = 0;
+        EnsureComp<UpdateQueuedFieldShieldComponent>(entity);
         Dirty(entity);
     }
 }

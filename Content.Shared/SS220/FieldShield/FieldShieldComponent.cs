@@ -21,6 +21,10 @@ public sealed partial class FieldShieldComponent : Component
     [AutoNetworkedField]
     public int ShieldCharge = 0;
 
+    /// <summary>The item supplying this active shield, if any.</summary>
+    [AutoNetworkedField]
+    public EntityUid? Provider;
+
     [DataField(required: true)]
     [AutoNetworkedField]
     public FieldShieldRechargeData RechargeShieldData;
