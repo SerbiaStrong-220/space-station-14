@@ -370,8 +370,8 @@
     damageCoefficient: 0.4
   # SS220 add stamina resistance end
   - type: ClothingSpeedModifier
-    walkModifier: 0.65 #SS220-WardenJuggernaut-Begin
-    sprintModifier: 0.65 #SS220-WardenJuggernaut-End
+    walkModifier: 0.7 #SS220-heavy-hardsuit-speed
+    sprintModifier: 0.7 #SS220-heavy-hardsuit-speed
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitWarden
@@ -980,8 +980,8 @@
     disableOnUnequip: true
   # SS220-MIT-add-field-shields-end
   - type: ClothingSpeedModifier
-    walkModifier: 0.65
-    sprintModifier: 0.65
+    walkModifier: 0.7 #SS220-heavy-hardsuit-speed
+    sprintModifier: 0.7 #SS220-heavy-hardsuit-speed
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCybersun
