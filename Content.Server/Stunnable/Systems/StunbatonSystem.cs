@@ -15,12 +15,14 @@ using Content.Shared.Weapons.Melee.Events;
 
 namespace Content.Server.Stunnable.Systems
 {
-    public sealed class StunbatonSystem : SharedStunbatonSystem
+    public sealed partial class StunbatonSystem : SharedStunbatonSystem //SS220-stunbaton-charge
     {
-        [Dependency] private readonly RiggableSystem _riggableSystem = default!;
-        [Dependency] private readonly SharedPopupSystem _popup = default!;
-        [Dependency] private readonly SharedBatterySystem _battery = default!;
-        [Dependency] private readonly ItemToggleSystem _itemToggle = default!;
+        //SS220-stunbaton-charge begin
+        [Dependency] private RiggableSystem _riggableSystem = default!;
+        [Dependency] private SharedPopupSystem _popup = default!;
+        [Dependency] private SharedBatterySystem _battery = default!;
+        [Dependency] private ItemToggleSystem _itemToggle = default!;
+        //SS220-stunbaton-charge end
 
         public override void Initialize()
         {
@@ -38,6 +40,10 @@ namespace Content.Server.Stunnable.Systems
             !TryComp<BatteryComponent>(entity.Owner, out var battery) || !_battery.TryUseCharge((entity.Owner, battery), entity.Comp.EnergyPerUse))
             {
                 args.Cancelled = true;
+                //SS220-stunbaton-charge begin
+                if (_itemToggle.IsActivated(entity.Owner))
+                    _itemToggle.TryDeactivate(entity.Owner, predicted: false);
+                //SS220-stunbaton-charge end
             }
         }
 
@@ -68,6 +74,9 @@ namespace Content.Server.Stunnable.Systems
                 }
                 return;
             }
+
+            if (args.Cancelled) //SS220-stunbaton-charge
+                return;
 
             if (TryComp<RiggableComponent>(entity, out var rig) && rig.IsRigged)
             {
