@@ -1,6 +1,5 @@
 // © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.TXT
 
-using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -76,27 +75,11 @@ public partial struct FieldShieldData
     public FixedPoint4 DamageThreshold = 1f;
 
     /// <summary>
-    /// If this damage tries to apply to entity shield will just consume part of damage
+    /// Maximum total direct attack damage absorbed by one charge.
     /// </summary>
     [DataField]
     [AutoNetworkedField]
     public FixedPoint4 MaxDamageConsumable = 70f;
-
-    [DataField]
-    [AutoNetworkedField]
-    public DamageModifierSet Modifiers = new()
-    {
-        Coefficients = new()
-        {
-            {"Blunt", 0.5f},
-            {"Piercing", 0.5f},
-            {"Slash", 0.5f},
-            {"Shock", 0.5f},
-            {"Heat", 0.5f},
-            {"Cold", 0.5f},
-            {"Stamina", 0.2f}
-        }
-    };
 
     [DataField]
     [AutoNetworkedField]

@@ -1,3 +1,4 @@
+using Content.Shared.SS220.FieldShield;
 using System.Linq;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
@@ -64,12 +65,13 @@ public sealed partial class DamageableSystem
         bool ignoreResistances = false,
         bool interruptsDoAfters = true,
         EntityUid? origin = null,
-        bool ignoreGlobalModifiers = false
+        bool ignoreGlobalModifiers = false,
+        bool directAttack = false //SS220-field-shield-attack-only: direct impact damage, not secondary exposure or environmental damage.
     )
     {
         //! Empty just checks if the DamageSpecifier is _literally_ empty, as in, is internal dictionary of damage types is empty.
         // If you deal 0.0 of some damage type, Empty will be false!
-        return TryChangeDamage(ent, damage, out _, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers);
+        return TryChangeDamage(ent, damage, out _, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers, directAttack); //SS220-field-shield-attack-only
     }
 
     /// <summary>
@@ -90,12 +92,13 @@ public sealed partial class DamageableSystem
         bool ignoreResistances = false,
         bool interruptsDoAfters = true,
         EntityUid? origin = null,
-        bool ignoreGlobalModifiers = false
+        bool ignoreGlobalModifiers = false,
+        bool directAttack = false //SS220-field-shield-attack-only: direct impact damage, not secondary exposure or environmental damage.
     )
     {
         //! Empty just checks if the DamageSpecifier is _literally_ empty, as in, is internal dictionary of damage types is empty.
         // If you deal 0.0 of some damage type, Empty will be false!
-        newDamage = ChangeDamage(ent, damage, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers);
+        newDamage = ChangeDamage(ent, damage, ignoreResistances, interruptsDoAfters, origin, ignoreGlobalModifiers, directAttack); //SS220-field-shield-attack-only
         return !newDamage.Empty;
     }
 
@@ -116,7 +119,8 @@ public sealed partial class DamageableSystem
         bool ignoreResistances = false,
         bool interruptsDoAfters = true,
         EntityUid? origin = null,
-        bool ignoreGlobalModifiers = false
+        bool ignoreGlobalModifiers = false,
+        bool directAttack = false //SS220-field-shield-attack-only: direct impact damage, not secondary exposure or environmental damage.
     )
     {
         var damageDone = new DamageSpecifier();
@@ -132,6 +136,17 @@ public sealed partial class DamageableSystem
 
         if (before.Cancelled)
             return damageDone;
+
+        //SS220-field-shield-attack-only begin
+        if (directAttack)
+        {
+            var attack = new DirectAttackDamageEvent(before.Damage);
+            RaiseLocalEvent(ent, ref attack);
+            damage = attack.Damage;
+            if (damage.Empty)
+                return damageDone;
+        }
+        //SS220-field-shield-attack-only end
 
         // Apply resistances
         if (!ignoreResistances)

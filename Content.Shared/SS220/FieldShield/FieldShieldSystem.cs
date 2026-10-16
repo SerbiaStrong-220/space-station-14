@@ -1,7 +1,7 @@
-// © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.
+// © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.TXT
 
 using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.DoAfter;
 using Content.Shared.Emp;
 using Content.Shared.Examine;
@@ -43,8 +43,7 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         SubscribeLocalEvent<FieldShieldProviderComponent, GotEquippedEvent>(OnProviderEquipped);
         SubscribeLocalEvent<FieldShieldProviderComponent, GotUnequippedEvent>(OnProviderUnequipped);
 
-        SubscribeLocalEvent<FieldShieldComponent, BeforeDamageChangedEvent>(OnFieldShieldBeforeDamage);
-        SubscribeLocalEvent<FieldShieldComponent, DamageModifyEvent>(OnShieldDamageModify);
+        SubscribeLocalEvent<FieldShieldComponent, DirectAttackDamageEvent>(OnDirectAttackDamage);
 
         SubscribeLocalEvent<FieldShieldProviderComponent, EmpPulseEvent>(OnFieldShieldProviderEmpPulse);
         SubscribeLocalEvent<FieldShieldComponent, EmpPulseEvent>(OnFieldShieldEmpPulse);
@@ -163,36 +162,42 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
         entity.Comp.Equipped = false;
     }
 
-    private void OnFieldShieldBeforeDamage(Entity<FieldShieldComponent> entity, ref BeforeDamageChangedEvent args)
+    private void OnDirectAttackDamage(Entity<FieldShieldComponent> entity, ref DirectAttackDamageEvent args)
     {
-        if (args.Cancelled)
-            return;
+        var total = FixedPoint2.Zero;
+        foreach (var amount in args.Damage.DamageDict.Values)
+        {
+            if (amount > 0)
+                total += amount;
+        }
 
-        if (args.Damage.GetTotal() + args.Damage.ArmourPiercing > entity.Comp.ShieldData.MaxDamageConsumable
-            || args.Damage.GetTotal() < entity.Comp.ShieldData.DamageThreshold)
+        // Compare without the truncating FixedPoint2 -> FixedPoint4 conversion.
+        if (total <= 0 || total.Float() < entity.Comp.ShieldData.DamageThreshold.Float())
             return;
 
         UpdateShieldTimer(entity);
-
-        if (entity.Comp.ShieldCharge <= 0)
+        var capacity = entity.Comp.ShieldData.MaxDamageConsumable.Float();
+        if (entity.Comp.ShieldCharge <= 0 || capacity <= 0)
             return;
+
+        // Absorb up to the configured amount in total, distributing any remaining
+        // damage proportionally across types. Preserve healing and armour piercing.
+        var remainingFraction = Math.Max(0f, 1f - capacity / total.Float());
+        var damage = new DamageSpecifier(args.Damage);
+        foreach (var (type, amount) in args.Damage.DamageDict)
+        {
+            if (amount <= 0)
+                continue;
+
+            var remaining = FixedPoint2.New(amount.Float() * remainingFraction);
+            if (remaining <= 0)
+                damage.DamageDict.Remove(type);
+            else
+                damage.DamageDict[type] = remaining;
+        }
 
         DecreaseShieldCharges(entity);
-        args.Cancelled = true;
-    }
-
-    private void OnShieldDamageModify(Entity<FieldShieldComponent> entity, ref DamageModifyEvent args)
-    {
-        if (args.OriginalDamage.GetTotal() < entity.Comp.ShieldData.DamageThreshold)
-            return;
-
-        UpdateShieldTimer(entity);
-
-        if (entity.Comp.ShieldCharge <= 0)
-            return;
-
-        DecreaseShieldCharges(entity);
-        args.Damage = DamageSpecifier.ApplyModifierSet(args.Damage, entity.Comp.ShieldData.Modifiers);
+        args.Damage = damage;
     }
 
     private void DecreaseShieldCharges(Entity<FieldShieldComponent> entity)
