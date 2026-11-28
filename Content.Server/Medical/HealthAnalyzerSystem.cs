@@ -22,7 +22,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using Content.Server.Body.Systems;
 using Content.Shared.SS220.LimitationRevive;
-using Content.Shared.Forensics.Components; // SS220 Redwings DnaScan
+using Content.Shared.Forensics.Components;
 
 namespace Content.Server.Medical;
 

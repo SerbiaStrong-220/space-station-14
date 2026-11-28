@@ -114,9 +114,8 @@ public sealed partial class PinpointerComponent : Component
 
     //ss220 add dna pinpointer - start
     [DataField]
-    [AutoNetworkedField]
     [Access(Other = AccessPermissions.ReadWriteExecute)]
-    public List<string> SavedDnas = new();
+    public List<string> SavedDnas = [];
     //ss220 add dna pinpointer - end
 }
 

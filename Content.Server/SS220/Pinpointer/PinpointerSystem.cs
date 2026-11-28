@@ -279,14 +279,14 @@ public sealed partial class PinpointerSystem : EntitySystem
         var query = EntityQueryEnumerator<DnaComponent>();
         while (query.MoveNext(out var target, out var dnaComp))
         {
-            if (dnaComp.DNA == dna && Transform(target).MapUid == Transform(uid).MapUid)
-            {
-                _pinpointer.SetTarget(uid, target); 
-                _pinpointer.SetActive(uid, true);
-                comp.DnaToTrack = dna;
-                comp.TrackedByDnaEntity = target;
-                return;
-            }
+            if (dnaComp.DNA != dna || Transform(target).MapUid != Transform(uid).MapUid)
+                continue;
+    
+            _pinpointer.SetTarget(uid, target); 
+            _pinpointer.SetActive(uid, true);
+            comp.DnaToTrack = dna;
+            comp.TrackedByDnaEntity = target;
+            return;
         }
         comp.DnaToTrack = dna;
         comp.TrackedByDnaEntity = null;

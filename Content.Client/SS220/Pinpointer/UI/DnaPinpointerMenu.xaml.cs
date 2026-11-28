@@ -21,11 +21,11 @@ public sealed partial class DnaPinpointerMenu : FancyWindow
 
         AddButton.OnPressed += _ =>
         {
-            if (!string.IsNullOrWhiteSpace(DnaInput.Text))
-            {
-                OnAddDna?.Invoke(DnaInput.Text.Trim());
-                DnaInput.Text = "";
-            }
+        if (string.IsNullOrWhiteSpace(DnaInput.Text))
+            return;
+    
+        OnAddDna?.Invoke(DnaInput.Text.Trim());
+        DnaInput.Text = "";
         };
 
         DnaInput.OnTextChanged += _ =>

@@ -43,13 +43,13 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
-        if (TryComp(uid, out PaperComponent? paperComp))
-        {
-            if (TryGetClientList(component, out var paperContent))
-            {
-                _paper.SetContent((uid, paperComp), paperContent);
-            }
-        }
+        if (!TryComp(uid, out PaperComponent? paperComp))
+            return;
+
+        if (!TryGetClientList(component, out var paperContent))
+            return;
+
+        _paper.SetContent((uid, paperComp), paperContent);
     }
 
 private string GetRandomInsuranceLevel()
