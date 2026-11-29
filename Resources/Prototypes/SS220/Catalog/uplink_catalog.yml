@@ -442,8 +442,7 @@
   productEntity: Holocigar
   cost:
     Telecrystal: 5
-  categories:
-    - UplinkWearables
+  categories: [ UplinkWearables ]
   dynamicsPrices:
     LightDynamic:
       Telecrystal: 7

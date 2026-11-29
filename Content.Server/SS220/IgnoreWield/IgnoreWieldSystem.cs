@@ -11,11 +11,11 @@ using Content.Server.Hands.Systems;
 
 namespace Content.Server.SS220.IgnoreWield;
 
-public sealed class IgnoreWieldSystem : EntitySystem
+public sealed partial class IgnoreWieldSystem : EntitySystem
 {
-    [Dependency] private readonly GunSystem _gun = default!;
-    [Dependency] private readonly HandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private GunSystem _gun = default!;
+    [Dependency] private HandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -69,7 +69,7 @@ public sealed class IgnoreWieldSystem : EntitySystem
             if (!_inventory.TryGetContainingSlot(worn, out var slot))
                 continue;
 
-            if ((otherClothingComp.Slots & slot.SlotFlags) == 0x0)
+            if ((otherClothingComp.Slots & slot.SlotFlags) == SlotFlags.NONE)
                 continue;
 
             return;
@@ -78,7 +78,7 @@ public sealed class IgnoreWieldSystem : EntitySystem
         if (!TryComp<ClothingComponent>(ent, out var clothingComp))
             return;
 
-        if ((args.SlotFlags & clothingComp.Slots) != 0x0)
+        if ((args.SlotFlags & clothingComp.Slots) != SlotFlags.NONE)
             RemComp<IgnoreWieldComponent>(args.EquipTarget);
     }
 

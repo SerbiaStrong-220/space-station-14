@@ -79,10 +79,10 @@ public abstract class SharedWieldableSystem : EntitySystem
 
     private void OnMeleeAttempt(EntityUid uid, MeleeRequiresWieldComponent component, ref AttemptMeleeEvent args)
     {
-        // ss220-holocigar
+        // ss220-holocigar begin
         if (HasComp<IgnoreWieldComponent>(args.User))
             return;
-        // ss220-holocigar
+        // ss220-holocigar end
         if (TryComp<WieldableComponent>(uid, out var wieldable) &&
             !wieldable.Wielded)
         {
@@ -93,10 +93,10 @@ public abstract class SharedWieldableSystem : EntitySystem
 
     private void OnShootAttempt(EntityUid uid, GunRequiresWieldComponent component, ref ShotAttemptedEvent args)
     {
-        // ss220-holocigar
+        // ss220-holocigar begin
         if (HasComp<IgnoreWieldComponent>(args.User))
             return;
-        // ss220-holocigar
+        // ss220-holocigar end
         if (TryComp<WieldableComponent>(uid, out var wieldable) &&
             !wieldable.Wielded)
         {
