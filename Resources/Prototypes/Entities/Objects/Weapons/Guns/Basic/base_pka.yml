@@ -15,7 +15,7 @@
     size: Large
     shape:
     - 0,0,2,1
-  - type: GunWieldBonus
+ # - type: GunWieldBonus ss220 fix
   - type: Gun
     fireRate: 0.5
     selectedMode: SemiAuto
