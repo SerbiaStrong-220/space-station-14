@@ -59,7 +59,7 @@ public sealed partial class PathologyPrototype : IPrototype
     public bool MissingPart;
 
     /// <summary>
-    /// If set, an organ extracted from a rotten body stores this pathology at its last level.
+    /// If set, the rot of the inserted organ turns into this pathology: stacks while the organ is less than half rotten, the last level from half.
     /// </summary>
     [DataField]
     public bool FailsOnRot;

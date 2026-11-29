@@ -422,6 +422,16 @@
         requirementPriority: -1
         description: surgery-requirement-tool-required-scalpel
         failureMessage: surgery-requirement-tool-miss
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Liver
+        organName: surgery-organ-name-liver
+        whitelist:
+          components:
+          - Rotting
+        description: surgery-requirement-not-rotten-organ-description
+        failureMessage: surgery-requirement-not-rotten-organ-failure
       - !type:SurgeryPathologyRequirement
         subject: target
         regressLevel: true
@@ -454,6 +464,16 @@
         requirementPriority: -1
         description: surgery-requirement-tool-required-scalpel
         failureMessage: surgery-requirement-tool-miss
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Stomach
+        organName: surgery-organ-name-stomach
+        whitelist:
+          components:
+          - Rotting
+        description: surgery-requirement-not-rotten-organ-description
+        failureMessage: surgery-requirement-not-rotten-organ-failure
       - !type:SurgeryPathologyRequirement
         subject: target
         regressLevel: true
@@ -697,6 +717,16 @@
         requirementPriority: -1
         description: surgery-requirement-tool-required-scalpel
         failureMessage: surgery-requirement-tool-miss
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Lungs
+        organName: surgery-organ-name-lungs
+        whitelist:
+          components:
+          - Rotting
+        description: surgery-requirement-not-rotten-organ-description
+        failureMessage: surgery-requirement-not-rotten-organ-failure
       - !type:SurgeryPathologyRequirement
         subject: target
         regressLevel: true
@@ -779,6 +809,16 @@
         requirementPriority: -1
         description: surgery-requirement-tool-required-hemostat
         failureMessage: surgery-requirement-tool-miss
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Heart
+        organName: surgery-organ-name-heart
+        whitelist:
+          components:
+          - Rotting
+        description: surgery-requirement-not-rotten-organ-description
+        failureMessage: surgery-requirement-not-rotten-organ-failure
       - !type:SurgeryPathologyRequirement
         subject: target
         regressLevel: true

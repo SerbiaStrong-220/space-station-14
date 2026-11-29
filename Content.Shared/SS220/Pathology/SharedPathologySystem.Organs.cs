@@ -53,21 +53,14 @@ public abstract partial class SharedPathologySystem
             storage.Pathologies[pathologyId] = data;
         }
 
-        var rotten = !organDeleted && _rotting.IsRotten(entity);
-        var speciesOrgan = _initialBody.IsSpeciesOrganCategory(entity, category);
+        // the rest are the absence pathologies, only for the organs the species has
+        if (!_initialBody.IsSpeciesOrganCategory(entity, category))
+            return;
+
         foreach (var pathologyPrototype in _prototype.EnumeratePrototypes<PathologyPrototype>())
         {
-            if (speciesOrgan && pathologyPrototype.MissingOrgan == category)
+            if (pathologyPrototype.MissingOrgan == category)
                 TryAddPathology(entity.AsNullable(), pathologyPrototype.ID);
-
-            if (!rotten || !pathologyPrototype.FailsOnRot || pathologyPrototype.Organ != category)
-                continue;
-
-            storage ??= EnsureComp<OrganPathologyStorageComponent>(args.Organ);
-            storage.Pathologies[pathologyPrototype.ID] = new PathologyInstanceData(_gameTiming.CurTime, null)
-            {
-                Level = pathologyPrototype.Definition.Length - 1,
-            };
         }
     }
 
@@ -139,6 +132,11 @@ public abstract partial class SharedPathologySystem
 
         // absence of an organ is cured only by inserting one
         if (pathologyPrototype.MissingOrgan is { } missingOrgan && !_body.HasOrganCategory((entity, body), missingOrgan))
+            args.Cancelled = true;
+        // a rotten organ can only be replaced
+        else if (pathologyPrototype.Organ is { } organ
+                 && _body.TryGetOrganByCategory((entity, body), organ, out var installed)
+                 && _rotting.IsRotten(installed.Value))
             args.Cancelled = true;
     }
 }

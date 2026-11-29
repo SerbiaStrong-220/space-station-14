@@ -59,6 +59,8 @@ surgery-requirement-hold-prosthesis-description = Держать в руке п�
 surgery-requirement-hold-prosthesis-failure = Нужно держать в руке протез: { $organ }!
 surgery-requirement-hold-not-prosthesis-description = Пришить можно только живую часть тела: [color=lightblue]{ $organ }[/color]
 surgery-requirement-hold-not-prosthesis-failure = Протез не пришивают, его устанавливают!
+surgery-requirement-not-rotten-organ-description = Орган не должен быть сгнившим: [color=lightblue]{ $organ }[/color]
+surgery-requirement-not-rotten-organ-failure = Орган ({ $organ }) сгнил, его можно только заменить!
 surgery-requirement-compatible-organ-description = Орган должен подходить [color=lightblue]организму пациента[/color]
 surgery-requirement-compatible-organ-failure = Этот орган несовместим с организмом пациента!
 surgery-requirement-has-bones-description = У пациента есть [color=lightblue]кости[/color]

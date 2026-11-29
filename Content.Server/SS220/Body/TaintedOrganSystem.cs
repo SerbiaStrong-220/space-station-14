@@ -1,7 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Zombies;
-using Content.Shared.Atmos.Rotting;
 using Content.Shared.Body;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.SS220.Body;
@@ -13,14 +12,13 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.SS220.Body;
 
 /// <summary>
-/// Marks the organs taken from a zombie, an infected or a rotten body. Put into another body they poison it while any of them stays,
-/// an organ of a zombie or an infected body also infects it the way a zombie bite does.
+/// Marks the organs taken from a zombie or an infected body. Put into another body they poison it while any of them stays
+/// and infect it the way a zombie bite does. Rotten organs are handled by <see cref="OrganRotSystem"/>.
 /// </summary>
 public sealed partial class TaintedOrganSystem : EntitySystem
 {
     [Dependency] private BodySystem _body = default!;
     [Dependency] private SharedPathologySystem _pathology = default!;
-    [Dependency] private SharedRottingSystem _rotting = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private ZombieSystem _zombie = default!;
     [Dependency] private TagSystem _tag = default!;
@@ -42,22 +40,19 @@ public sealed partial class TaintedOrganSystem : EntitySystem
             return;
 
         ent.Comp.Zombified |= HasComp<ZombieComponent>(args.Target) || HasComp<PendingZombieComponent>(args.Target);
-        ent.Comp.Rotten |= ent.Comp.PoisonsWhenRotten && _rotting.IsRotten(args.Target);
 
         // one poisoning for all the tainted organs, it ends with the last of them
-        if (IsTainted(ent.Comp) && !HasTaintedOrgan(args.Target))
+        if (ent.Comp.Zombified && !HasTaintedOrgan(args.Target))
             _pathology.TryRemovePathology(args.Target, TaintedFleshPathology, checkStacks: false);
     }
 
     private void OnInserted(Entity<TaintableOrganComponent> ent, ref OrganGotInsertedEvent args)
     {
-        if (!IsTainted(ent.Comp))
+        if (!ent.Comp.Zombified)
             return;
 
         _pathology.TryAddPathology(args.Target, TaintedFleshPathology);
-
-        if (ent.Comp.Zombified)
-            Infect(args.Target);
+        Infect(args.Target);
     }
 
     /// <summary>
@@ -87,15 +82,10 @@ public sealed partial class TaintedOrganSystem : EntitySystem
         _body.TryGetOrgansWithComponent<TaintableOrganComponent>(body, out var organs);
         foreach (var organ in organs)
         {
-            if (IsTainted(organ.Comp))
+            if (organ.Comp.Zombified)
                 return true;
         }
 
         return false;
-    }
-
-    private static bool IsTainted(TaintableOrganComponent organ)
-    {
-        return organ.Zombified || organ.Rotten;
     }
 }

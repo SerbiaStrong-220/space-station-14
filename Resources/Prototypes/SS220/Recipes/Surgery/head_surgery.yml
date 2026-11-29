@@ -901,6 +901,16 @@
         requirementPriority: -1
         description: surgery-requirement-tool-required-hemostat
         failureMessage: surgery-requirement-tool-miss
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Eyes
+        organName: surgery-organ-name-eyes
+        whitelist:
+          components:
+          - Rotting
+        description: surgery-requirement-not-rotten-organ-description
+        failureMessage: surgery-requirement-not-rotten-organ-failure
       - !type:SurgeryPathologyRequirement
         subject: target
         regressLevel: true

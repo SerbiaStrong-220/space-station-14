@@ -3,22 +3,12 @@
 namespace Content.Shared.SS220.Body;
 
 /// <summary>
-/// An organ that keeps the state of the body it was taken from.
-/// Put into another body, an organ of a zombie or of an infected body infects it and poisons it,
-/// a rotten one poisons it if <see cref="PoisonsWhenRotten"/>.
+/// An organ that keeps the infection of the body it was taken from.
+/// Put into another body, an organ of a zombie or of an infected body infects it and poisons it.
 /// </summary>
 [RegisterComponent]
 public sealed partial class TaintableOrganComponent : Component
 {
-    /// <summary>
-    /// Inner organs fail by their own pathologies when rotten, only the body parts poison.
-    /// </summary>
-    [DataField]
-    public bool PoisonsWhenRotten;
-
     [ViewVariables]
     public bool Zombified;
-
-    [ViewVariables]
-    public bool Rotten;
 }

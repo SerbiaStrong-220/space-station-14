@@ -31,6 +31,10 @@ pathology-missing-head-examine = { CAPITALIZE(SUBJECT($target)) } без гол�
 pathology-missing-head-description = Голова отделена от тела.
 pathology-missing-head-operation = Хирургия головы: раскройте шею и пришейте голову, затем реанимируйте тело.
 
-pathology-tainted-flesh-name = Мёртвая плоть
-pathology-tainted-flesh-description = Пересаженный орган или часть тела взяты у сгнившего тела и отравляют организм.
-pathology-tainted-flesh-operation = Извлеките пересаженный орган или ампутируйте часть тела, взятые у сгнившего тела.
+pathology-tainted-flesh-name = Заражённая плоть
+pathology-tainted-flesh-description = Пересаженный орган или часть тела взяты у заражённого тела и отравляют организм.
+pathology-tainted-flesh-operation = Извлеките пересаженный орган или ампутируйте часть тела, взятые у заражённого тела.
+
+pathology-rotten-flesh-name = Мёртвая плоть
+pathology-rotten-flesh-description = Пересаженные сгнившие органы или части тела отравляют организм.
+pathology-rotten-flesh-operation = Извлеките сгнивший орган или ампутируйте сгнившую часть тела.

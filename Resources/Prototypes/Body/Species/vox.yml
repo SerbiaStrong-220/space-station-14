@@ -350,6 +350,12 @@
   id: OrganVox
   abstract: true
   suffix: Vox
+  #SS220-surgery-update begin
+  # organs rot as long as the vox body does
+  components:
+  - type: OrganRot
+    rotAfter: 10h
+  #SS220-surgery-update end
 
 - type: entity
   id: OrganVoxMetabolizer

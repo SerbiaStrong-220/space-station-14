@@ -8,15 +8,17 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.SS220.LimitationRevive;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Server.SS220.LimitationRevive;
 
 /// <summary>
-/// The person lives in the brain: deaths, brain rot and brain damage leave the body together with the mind.
+/// The person lives in the brain: deaths, the clinical death timer and brain damage leave the body together with the mind.
 /// </summary>
 public sealed partial class LimitationReviveSystem
 {
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private static readonly ProtoId<DamageTypePrototype> CerebralDamage = "Cerebral";
 
@@ -36,6 +38,7 @@ public sealed partial class LimitationReviveSystem
         // a brain taken out of a living body is clinically dead from now on
         state.DamageCountingTime = _mobState.IsDead(ent) ? ent.Comp.DamageCountingTime : TimeSpan.Zero;
         state.CerebralDamage = GetCerebralDamage(ent);
+        state.RemovedAt = _timing.CurTime;
 
         ent.Comp.DeathCounter = 0;
         ent.Comp.DamageCountingTime = null;
@@ -49,8 +52,26 @@ public sealed partial class LimitationReviveSystem
             return;
 
         ent.Comp.DeathCounter = state.DeathCounter;
-        ent.Comp.DamageCountingTime = _mobState.IsDead(ent) ? state.DamageCountingTime : null;
         SetCerebralDamage(ent, state.CerebralDamage);
+
+        // the timer went on outside the body, a dead body takes it over and its update applies the expiry
+        var timer = state.DamageCountingTime + (_timing.CurTime - state.RemovedAt);
+        if (_mobState.IsDead(ent))
+        {
+            ent.Comp.DamageCountingTime = timer;
+        }
+        else
+        {
+            ent.Comp.DamageCountingTime = null;
+
+            // a living body won't come back from death, so the long death is counted here
+            if (timer >= ent.Comp.BeforeDamageDelay)
+            {
+                ApplyClinicalDeathExpiry(ent);
+                ent.Comp.DeathCounter++;
+            }
+        }
+
         Dirty(ent);
 
         RemComp(args.Organ, state);

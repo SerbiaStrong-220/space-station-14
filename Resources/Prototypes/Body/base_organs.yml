@@ -23,6 +23,10 @@
   - type: Organ
   #SS220-surgery-update begin
   - type: TaintableOrgan
+  # rots only out of a body, see OrganRotSystem
+  - type: OrganRot
+  - type: Temperature
+    currentTemperature: 310.15
   #SS220-surgery-update end
 
 - type: entity
@@ -80,8 +84,6 @@
       chancePerDamage: 0
       minChance: 0.35
       maxChance: 0.35
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.Head
@@ -124,8 +126,6 @@
   - type: SeveredOrganVisuals
   - type: Dismemberable
     tornByBlast: true
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.LArm
@@ -160,8 +160,6 @@
   - type: SeveredOrganVisuals
   - type: Dismemberable
     tornByBlast: true
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.RArm
@@ -194,8 +192,6 @@
   #SS220-surgery-update begin
   - type: SeveredOrganVisuals
   - type: Dismemberable
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.LHand
@@ -228,8 +224,6 @@
   #SS220-surgery-update begin
   - type: SeveredOrganVisuals
   - type: Dismemberable
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.RHand
@@ -265,8 +259,6 @@
   - type: SeveredOrganVisuals
   - type: Dismemberable
     tornByBlast: true
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.LLeg
@@ -302,8 +294,6 @@
   - type: SeveredOrganVisuals
   - type: Dismemberable
     tornByBlast: true
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.RLeg
@@ -332,8 +322,6 @@
   #SS220-surgery-update begin
   - type: SeveredOrganVisuals
   - type: Dismemberable
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.LFoot
@@ -362,8 +350,6 @@
   #SS220-surgery-update begin
   - type: SeveredOrganVisuals
   - type: Dismemberable
-  - type: TaintableOrgan
-    poisonsWhenRotten: true
   #SS220-surgery-update end
   - type: VisualOrgan
     layer: enum.HumanoidVisualLayers.RFoot

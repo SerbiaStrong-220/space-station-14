@@ -51,11 +51,19 @@ public sealed partial class LimitationReviveSystem : SharedLimitationReviveSyste
             if (limitationRevive.DamageCountingTime < limitationRevive.BeforeDamageDelay)
                 continue;
 
-            _damageableSystem.TryChangeDamage(ent, limitationRevive.Damage, true);
-
-            _pathology.TryAddRandom(ent, limitationRevive.WeightListProto, limitationRevive.ChanceToAddPathology);
-            limitationRevive.DamageCountingTime = null;
+            ApplyClinicalDeathExpiry((ent, limitationRevive));
         }
+    }
+
+    /// <summary>
+    /// The clinical death is over: the brain is damaged once per death and the timer stops.
+    /// </summary>
+    private void ApplyClinicalDeathExpiry(Entity<LimitationReviveComponent> ent)
+    {
+        _damageableSystem.TryChangeDamage(ent.Owner, ent.Comp.Damage, true);
+
+        _pathology.TryAddRandom(ent.Owner, ent.Comp.WeightListProto, ent.Comp.ChanceToAddPathology);
+        ent.Comp.DamageCountingTime = null;
     }
 
     private void OnMobStateChanged(Entity<LimitationReviveComponent> ent, ref MobStateChangedEvent args)

@@ -134,7 +134,7 @@
           types:
             Asphyxiation: 5
 
-# An organ of a zombie or an infected body, or a rotten body part, put into another body. One for all such organs, removed with the last of them.
+# An organ of a zombie or an infected body put into another body. One for all such organs, removed with the last of them.
 - type: pathology
   id: TaintedFlesh
   name: pathology-tainted-flesh-name
@@ -144,6 +144,28 @@
   - description: pathology-tainted-flesh-description
     effects:
     - !type:PathologyEntityEffect
+      effects:
+      - !type:HealthChange
+        conditions:
+        - !type:MobStateCondition
+          mobstate: Dead
+          inverted: true
+        damage:
+          types:
+            Poison: 1
+
+# Rotten organs and body parts put into a body, one stack for each of them.
+- type: pathology
+  id: RottenFlesh
+  name: pathology-rotten-flesh-name
+  isSevere: true
+  operationRecommendation: pathology-rotten-flesh-operation
+  definition:
+  - description: pathology-rotten-flesh-description
+    maxStackCount: 32
+    effects:
+    - !type:PathologyEntityEffect
+      scaleByStacks: true
       effects:
       - !type:HealthChange
         conditions:
