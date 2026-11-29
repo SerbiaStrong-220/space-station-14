@@ -84,9 +84,12 @@ book-text-redwings-client-middle =  ФИО: { $name }
     ДНК: { $dna }
     Уровень страховки: { $insurance }
 
-book-text-redwings-insurance-silver = ◼ Серебряный ☐ Золотой ☐ Платиновый
-book-text-redwings-insurance-gold = ☐ Серебряный ◼ Золотой ☐ Платиновый
-book-text-redwings-insurance-platinum = ☐ Серебряный ☐ Золотой ◼ Платиновый
+redwings-checkbox-checked = ◼
+redwings-checkbox-unchecked = ☐
+
+redwings-insurance-tier-silver = Серебро
+redwings-insurance-tier-gold = Золото
+redwings-insurance-tier-platinum = Платина
 
 book-text-redwings-client-end =
     {"["}bold{"]"}Предписания для отряда «RedWings»:{"["}/bold{"]"}

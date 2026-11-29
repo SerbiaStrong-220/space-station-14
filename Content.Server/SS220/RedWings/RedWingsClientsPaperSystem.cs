@@ -1,5 +1,4 @@
 using Content.Shared.Paper;
-using Content.Server.Paper;
 using Robust.Shared.Random;
 using Content.Server.StationRecords.Systems;
 using Content.Shared.StationRecords;
@@ -14,6 +13,7 @@ using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Content.Shared.Ghost;
 using Content.Shared.Bed.Cryostorage;
+using Content.Shared.SS220.RedWings;
 
 namespace Content.Server.SS220.RedWings;
 
@@ -52,17 +52,43 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         _paper.SetContent((uid, paperComp), paperContent);
     }
 
-private string GetRandomInsuranceLevel()
-{
-    var roll = _random.NextDouble();
-    
-    if (roll < 0.6)
-        return Loc.GetString("book-text-redwings-insurance-silver");
-    else if (roll < 0.9)
-        return Loc.GetString("book-text-redwings-insurance-gold");
-    else
-        return Loc.GetString("book-text-redwings-insurance-platinum");
-}
+    private string GetInsuranceText(RedWingsClientPaperComponent component)
+    {
+        var activeTier = GetRandomInsuranceTier(component.InsuranceTiers);
+
+        if (activeTier == null)
+            return string.Empty;
+
+        var checkedMark = Loc.GetString("redwings-checkbox-checked");
+        var uncheckedMark = Loc.GetString("redwings-checkbox-unchecked");
+
+        var parts = component.InsuranceTiers.Select(tier =>
+        {
+            var isActive = tier.Id == activeTier.Id;
+            var checkbox = isActive ? checkedMark : uncheckedMark;
+            var name = Loc.GetString(tier.NameKey);
+            return $"{checkbox} {name}";
+        });
+
+        return string.Join(" ", parts);
+    }
+
+    private InsuranceTier? GetRandomInsuranceTier(List<InsuranceTier> tiers)
+    {
+        if (tiers.Count == 0) return default;
+
+        float totalWeight = tiers.Sum(t => t.Weight);
+        float roll = _random.NextFloat() * totalWeight;
+
+        foreach (var tier in tiers)
+        {
+            roll -= tier.Weight;
+            if (roll <= 0)
+                return tier;
+        }
+
+        return tiers[^1];
+    }
 
     private bool TryGetClientList(RedWingsClientPaperComponent component, [NotNullWhen(true)] out string? redWingsClientList)
     {
@@ -147,12 +173,13 @@ private string GetRandomInsuranceLevel()
         {
             var name = record.Item2.Name;
             var dna = record.Item2.DNA;
+            var insuranceText = GetInsuranceText(component);
 
             clientMessage.PushNewline();
             clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle", 
-                ("dna", dna ?? ""), 
-                ("name", name),
-                ("insurance", GetRandomInsuranceLevel())));
+            ("dna", dna ?? ""), 
+            ("name", name),
+            ("insurance", insuranceText)));
             clientMessage.PushNewline();
         }
         clientMessage.PushNewline();
