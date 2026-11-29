@@ -225,54 +225,28 @@ public sealed partial class PinpointerSystem : EntitySystem
 
     private void OnSelectDna(Entity<PinpointerComponent> ent, ref PinpointerSelectDnaMessage args)
     {
-        var uid = ent.Owner;
-        var comp = ent.Comp;
-
-        if (comp.Mode != PinpointerMode.Dna || !comp.SavedDnas.Contains(args.Dna))
+        if (ent.Comp.Mode != PinpointerMode.Dna || !ent.Comp.SavedDnas.Contains(args.Dna))
             return;
 
-        var query = EntityQueryEnumerator<DnaComponent>();
-        while (query.MoveNext(out var target, out var dnaComponent))
-        {
-            if (dnaComponent.DNA != args.Dna)
-                continue;
-
-            if (Transform(target).MapUid != Transform(uid).MapUid)
-                continue;
-
-            _pinpointer.SetTarget(uid, target);
-            _pinpointer.SetActive(uid, true);
-            comp.DnaToTrack = args.Dna;
-            comp.TrackedByDnaEntity = target;
-
-            UpdateDnaList(uid, comp);
-            return;
-        }
-
-        comp.DnaToTrack = args.Dna;
-        comp.TrackedByDnaEntity = null;
-        _pinpointer.SetTarget(uid, null);
-        _pinpointer.SetActive(uid, true);
-        UpdateDnaList(uid, comp);
+        TrySetDnaTarget(ent.Owner, ent.Comp, args.Dna);
+        UpdateDnaList(ent.Owner, ent.Comp);
     }
 
     private void OnAddDna(Entity<PinpointerComponent> ent, ref PinpointerAddDnaMessage args)
     {
-        var uid = ent.Owner;
-        var comp = ent.Comp;
-
-        if (comp.Mode != PinpointerMode.Dna || string.IsNullOrWhiteSpace(args.Dna)) 
+        if (ent.Comp.Mode != PinpointerMode.Dna || string.IsNullOrWhiteSpace(args.Dna))
             return;
 
         var cleanDna = args.Dna.ToUpper().Trim();
-        if (!comp.SavedDnas.Contains(cleanDna))
+        if (!ent.Comp.SavedDnas.Contains(cleanDna))
         {
-            comp.SavedDnas.Add(cleanDna);
-            Dirty(uid, comp);
+            ent.Comp.SavedDnas.Add(cleanDna);
+            Dirty(ent, ent.Comp);
         }
-        TrySetDnaTarget(uid, comp, cleanDna);
-        UpdateDnaList(uid, comp);
-    }
+
+        TrySetDnaTarget(ent.Owner, ent.Comp, cleanDna);
+        UpdateDnaList(ent.Owner, ent.Comp);
+}
 
     private void TrySetDnaTarget(EntityUid uid, PinpointerComponent comp, string dna)
     {
@@ -281,8 +255,8 @@ public sealed partial class PinpointerSystem : EntitySystem
         {
             if (dnaComp.DNA != dna || Transform(target).MapUid != Transform(uid).MapUid)
                 continue;
-    
-            _pinpointer.SetTarget(uid, target); 
+
+            _pinpointer.SetTarget(uid, target);
             _pinpointer.SetActive(uid, true);
             comp.DnaToTrack = dna;
             comp.TrackedByDnaEntity = target;
