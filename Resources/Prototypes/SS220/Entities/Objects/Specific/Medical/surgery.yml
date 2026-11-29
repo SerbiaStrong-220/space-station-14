@@ -262,6 +262,12 @@
     size: Normal
     sprite: SS220/Objects/Specific/Medical/surgery_tools.rsi
     heldPrefix: null
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 15
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
   - type: SurgeryTool
     toolType: Shears
     additionalToolTypes:
@@ -271,28 +277,8 @@
     failureDamage:
       types:
         Slash: 15
-    sound:
-      path: /Audio/SS220/Surgery/saw.ogg
-      params:
-        variation: 0.125
-
-- type: entity
-  parent: BaseToolSurgery
-  id: AutopsyScanner
-  name: autopsy scanner
-  description: A forensic medical scanner used to inspect internal tissue trauma and cause of death.
-  components:
-  - type: Sprite
-    sprite: Objects/Tools/handheld_mass_scanner.rsi
-    state: icon
-  - type: Item
-    size: Small
-  - type: SurgeryTool
-    toolType: AutopsyScanner
-    failureModifier: 0
-    isPainless: true
-    sound:
-      path: /Audio/Items/hypospray.ogg
+    # silent while cutting, the edge plays the snip at the end
+    sound: null
 
 - type: entity
   parent: BaseStorageItem

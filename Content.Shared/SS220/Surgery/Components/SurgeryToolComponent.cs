@@ -57,7 +57,5 @@ public enum SurgeryToolType
     Cautery,
     Bonesetter,
     Drill,
-    AutopsyScanner,
-    SurgicalTape,
     Shears
 }

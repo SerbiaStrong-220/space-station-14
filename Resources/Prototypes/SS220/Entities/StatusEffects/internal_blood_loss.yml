@@ -20,8 +20,8 @@
   name: leg trauma slowdown
   components:
   - type: MovementModStatusEffect
-    walkSpeedModifier: 0.78
-    sprintSpeedModifier: 0.75
+    walkSpeedModifier: 0.9
+    sprintSpeedModifier: 0.85
 
 - type: entity
   parent: StatusEffectSlowdown
@@ -29,8 +29,8 @@
   name: dislocation slowdown
   components:
   - type: MovementModStatusEffect
-    walkSpeedModifier: 0.88
-    sprintSpeedModifier: 0.85
+    walkSpeedModifier: 1
+    sprintSpeedModifier: 0.95
 
 - type: entity
   parent: StatusEffectSlowdown
@@ -38,5 +38,5 @@
   name: compound fracture slowdown
   components:
   - type: MovementModStatusEffect
-    walkSpeedModifier: 0.6
-    sprintSpeedModifier: 0.55
+    walkSpeedModifier: 0.8
+    sprintSpeedModifier: 0.75

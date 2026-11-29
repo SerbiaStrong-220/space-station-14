@@ -385,7 +385,7 @@
       effects:
       #SS220-surgery-update begin
       - !type:ModifyStatusEffect
-        effectProto: StatusEffectPainNumbness
+        effectProto: StatusEffectSurgicalAnalgesia
         type: Add
         time: 5
       #SS220-surgery-update end

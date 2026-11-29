@@ -152,6 +152,10 @@ public sealed partial class BodyAnalyzerSystem : EntitySystem
             return;
         }
 
+        // only characters are scanned, other targets keep their own interaction (e.g. a table takes the analyzer)
+        if (!HasComp<SurgeryPatientComponent>(args.Target))
+            return;
+
         if (!_userInterface.HasUi(entity, BodyAnalyzerUiKey.Key))
         {
             Log.Debug($"Entity {ToPrettyString(entity)} has {nameof(BodyAnalyzerComponent)} but don't have its UI!");

@@ -430,7 +430,7 @@
     delay: 15
     failureChance: 0.1
     edgeTooltip: abstract
-    sound: /Audio/SS220/Surgery/saw.ogg
+    sound: /Audio/Weapons/bladeslice.ogg
     edgeIcon:
       sprite: SS220/Objects/Specific/Medical/surgery_tools.rsi
       state: shears

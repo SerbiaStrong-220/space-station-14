@@ -33,6 +33,11 @@ public abstract partial class SharedSurgerySystem
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
+    /// <summary>
+    /// Analgesia of the medicine, counts only for surgery and, unlike pain numbness, keeps the health shown.
+    /// </summary>
+    private static readonly EntProtoId SurgicalAnalgesia = "StatusEffectSurgicalAnalgesia";
+
     private void InitializeRisk()
     {
         SubscribeLocalEvent<SurgeryToolComponent, GetSurgeryDelayModifiersEvent>(OnToolGetDelayModifiers);
@@ -101,7 +106,7 @@ public abstract partial class SharedSurgerySystem
         if (HasComp<SleepingComponent>(patient))
             return true;
 
-        if (_statusEffects.HasEffectComp<PainNumbnessStatusEffectComponent>(patient))
+        if (_statusEffects.HasEffectComp<PainNumbnessStatusEffectComponent>(patient) || _statusEffects.HasStatusEffect(patient, SurgicalAnalgesia))
             return true;
 
         return false;

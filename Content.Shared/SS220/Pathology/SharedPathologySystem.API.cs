@@ -194,7 +194,8 @@ public abstract partial class SharedPathologySystem
         return Math.Clamp(Math.Max(worsened, level), instanceData.Level, maxLevel);
     }
 
-    public bool TryRemovePathology(Entity<PathologyHolderComponent?> entity, ProtoId<PathologyPrototype> pathologyId, bool checkStacks = true)
+    /// <param name="applyContexts">False when the removal is not a treatment (e.g. rejuvenate), so nothing comes out of the body</param>
+    public bool TryRemovePathology(Entity<PathologyHolderComponent?> entity, ProtoId<PathologyPrototype> pathologyId, bool checkStacks = true, bool applyContexts = true)
     {
         if (!Resolve(entity.Owner, ref entity.Comp, logMissing: false))
             return false;
@@ -213,7 +214,7 @@ public abstract partial class SharedPathologySystem
         if (ev.Cancelled)
             return false;
 
-        RemovePathology(entity!, pathologyPrototype);
+        RemovePathology(entity!, pathologyPrototype, applyContexts);
         return true;
     }
 

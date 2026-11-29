@@ -258,14 +258,10 @@
         damage:
           types:
             Poison: 0.02
-  # failure gets worse every minute, the last stage damages other organs
   - description: pathology-liver-failure-description
     name: pathology-liver-failure-name
     operationRecommendation: pathology-liver-damage-operation
     progressPopup: pathology-liver-failure-popup
-    progressConditions:
-    - !type:PathologyTimeProgressCondition
-      delay: 1m
     effects:
     - !type:PathologyEntityEffect
       effects:
@@ -276,32 +272,7 @@
           inverted: true
         damage:
           types:
-            Poison: 0.2
-    - !type:PathologyEntityEffect
-      effects:
-      - !type:PopupMessage
-        type: Local
-        visualType: LargeCaution
-        messages: [ "pathology-liver-failure-popup" ]
-        probability: 0.05
-  - description: pathology-liver-failure-severe-description
-    name: pathology-liver-failure-name
-    operationRecommendation: pathology-liver-damage-operation
-    progressPopup: pathology-liver-failure-severe-popup
-    progressConditions:
-    - !type:PathologyTimeProgressCondition
-      delay: 1m
-    effects:
-    - !type:PathologyEntityEffect
-      effects:
-      - !type:HealthChange
-        conditions:
-        - !type:MobStateCondition
-          mobstate: Dead
-          inverted: true
-        damage:
-          types:
-            Poison: 0.4
+            Poison: 0.5
     - !type:PathologyEntityEffect
       effects:
       - !type:Vomit
@@ -309,35 +280,8 @@
       - !type:PopupMessage
         type: Local
         visualType: LargeCaution
-        messages: [ "pathology-liver-failure-severe-popup" ]
+        messages: [ "pathology-liver-failure-popup" ]
         probability: 0.05
-  - description: pathology-liver-failure-terminal-description
-    name: pathology-liver-failure-name
-    operationRecommendation: pathology-liver-damage-operation
-    progressPopup: pathology-liver-failure-terminal-popup
-    effects:
-    - !type:PathologyEntityEffect
-      effects:
-      - !type:HealthChange
-        conditions:
-        - !type:MobStateCondition
-          mobstate: Dead
-          inverted: true
-        damage:
-          types:
-            Poison: 0.8
-    - !type:PathologyEntityEffect
-      effects:
-      - !type:Vomit
-        probability: 0.03
-      - !type:PopupMessage
-        type: Local
-        visualType: LargeCaution
-        messages: [ "pathology-liver-failure-terminal-popup" ]
-        probability: 0.05
-    - !type:RandomPathologyAddEffect
-      chance: 0.02
-      weightedId: LiverFailureOrganDamage
 
 - type: pathology
   id: StomachDamage

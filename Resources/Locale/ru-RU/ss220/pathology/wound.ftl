@@ -159,7 +159,7 @@ pathology-leftarm-burn-name = Ожог левой руки
 pathology-rightarm-burn-name = Ожог правой руки
 pathology-leftleg-burn-name = Ожог левой ноги
 pathology-rightleg-burn-name = Ожог правой ноги
-pathology-burn-description = Обожжённые ткани слабо отравляют организм. Без лечения ожог перейдёт в некроз.
+pathology-burn-description = Ткани обожжены. Без лечения ожог перейдёт в некроз.
 pathology-burn-operation = Обработайте ожог мазью, или проведите хирургию поражённой зоны: вскройте ткани, иссеките поражение скальпелем и удалите ткани гемостатом.
 pathology-necrosis-progress-popup = Ожог темнеет, кожа вокруг него немеет.
 

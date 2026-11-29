@@ -638,8 +638,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-head-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -670,8 +668,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-torso-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -702,8 +698,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-lowertorso-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -735,8 +729,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-leftarm-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -768,8 +760,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-rightarm-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -801,8 +791,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-leftleg-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true
@@ -834,8 +822,6 @@
     progressConditions:
     - !type:PathologyTimeProgressCondition
       delay: 4m
-    statusEffects:
-    - StatusEffectBurnPoison
   - description: pathology-rightleg-necrosis-description
     progressPopup: pathology-necrosis-progress-popup
     worsensOnRepeat: true

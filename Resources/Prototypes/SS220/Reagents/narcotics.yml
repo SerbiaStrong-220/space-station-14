@@ -43,7 +43,7 @@
       - !type:SatiateHunger
         factor: -0.2
       - !type:ModifyStatusEffect
-        effectProto: StatusEffectPainNumbness
+        effectProto: StatusEffectSurgicalAnalgesia
         type: Add
         time: 5
 
@@ -100,7 +100,7 @@
         duration: 5
         refresh: false
       - !type:ModifyStatusEffect
-        effectProto: StatusEffectPainNumbness
+        effectProto: StatusEffectSurgicalAnalgesia
         type: Add
         time: 5
       - !type:HealthChange
@@ -177,7 +177,7 @@
         duration: 5
         refresh: false
       - !type:ModifyStatusEffect
-        effectProto: StatusEffectPainNumbness
+        effectProto: StatusEffectSurgicalAnalgesia
         type: Add
         time: 5
       - !type:Hallucination

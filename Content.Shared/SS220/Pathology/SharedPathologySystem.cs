@@ -108,6 +108,9 @@ public abstract partial class SharedPathologySystem : EntitySystem
         RemoveAllPathologies(entity, force: false);
     }
 
+    /// <summary>
+    /// Not a treatment, so the contexts are not applied: e.g. bullet fragments don't drop out of an aheal or a zombie.
+    /// </summary>
     /// <param name="force">If true, removal attempts are not raised and nothing can keep a pathology</param>
     private void RemoveAllPathologies(Entity<PathologyHolderComponent> entity, bool force)
     {
@@ -121,12 +124,12 @@ public abstract partial class SharedPathologySystem : EntitySystem
         {
             if (!force)
             {
-                TryRemovePathology(entity!, pathologyId, checkStacks: false);
+                TryRemovePathology(entity!, pathologyId, checkStacks: false, applyContexts: false);
                 continue;
             }
 
             if (_prototype.Resolve(pathologyId, out var pathologyPrototype))
-                RemovePathology(entity, pathologyPrototype);
+                RemovePathology(entity, pathologyPrototype, applyContexts: false);
         }
     }
 

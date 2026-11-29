@@ -40,16 +40,45 @@ public abstract partial class SharedPathologySystem
         if (args.Args.ArgFlags.HasFlag(DoAfterArgFlags.IgnoreTraitsModification))
             return;
 
+        var actingHand = GetActingHand(ent.Owner, args.Args.Used);
         var totalModifier = 1f;
         foreach (var (protoId, data) in ent.Comp.ActivePathologies)
         {
-            if (!TryResolveDefinition(protoId, data.Level, out _, out var definition))
+            if (!TryResolveDefinition(protoId, data.Level, out var proto, out var definition))
                 continue;
+
+            // a trauma of one arm slows only the actions of that hand
+            if (actingHand is { } acting &&
+                proto.TargetZone is { } zone &&
+                TryResolveHandLocation(zone, out var traumaHand) &&
+                traumaHand != acting)
+            {
+                continue;
+            }
 
             totalModifier *= definition.DoAfterDelayModifier;
         }
 
         args.Args.DelayModifier *= totalModifier;
+    }
+
+    /// <summary>
+    /// The hand holding the used item, otherwise the active one.
+    /// Null when both hands act (a wielded item) or the hand has no side, then traumas of both arms count.
+    /// </summary>
+    private HandLocation? GetActingHand(EntityUid user, EntityUid? used)
+    {
+        if (!TryComp<HandsComponent>(user, out var hands))
+            return null;
+
+        if (TryComp<WieldableComponent>(used, out var wield) && wield.Wielded)
+            return null;
+
+        var handId = _hands.IsHolding((user, hands), used, out var inHand) ? inHand : hands.ActiveHandId;
+        if (!_hands.TryGetHand((user, hands), handId, out var hand) || hand.Value.Location == HandLocation.Middle)
+            return null;
+
+        return hand.Value.Location;
     }
 
     private void HandleTraumaSeverityChanged(Entity<PathologyHolderComponent> ent, ref PathologySeverityChanged args)
@@ -167,9 +196,11 @@ public abstract partial class SharedPathologySystem
     {
         switch (zone)
         {
+            case SurgeryPuppetPart.LeftArm:
             case SurgeryPuppetPart.LeftHand:
                 location = HandLocation.Left;
                 return true;
+            case SurgeryPuppetPart.RightArm:
             case SurgeryPuppetPart.RightHand:
                 location = HandLocation.Right;
                 return true;
