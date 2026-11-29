@@ -246,7 +246,7 @@ public sealed partial class PinpointerSystem : EntitySystem
 
         TrySetDnaTarget(ent.Owner, ent.Comp, cleanDna);
         UpdateDnaList(ent.Owner, ent.Comp);
-}
+    }
 
     private void TrySetDnaTarget(EntityUid uid, PinpointerComponent comp, string dna)
     {
