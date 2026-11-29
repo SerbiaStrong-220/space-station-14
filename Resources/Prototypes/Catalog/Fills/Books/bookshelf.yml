@@ -62,9 +62,7 @@
     - id: BookTruth
     - id: BookWatched
     - id: BookWorld
-    # SS220 new book begin
-    - id: BookSystemPrice
-    # SS220 new book end
+    - id: BookSystemPrice # SS220 new book
 
 - type: entityTable
   id: RandomGuidebookTable

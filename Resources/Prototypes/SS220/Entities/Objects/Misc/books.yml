@@ -63,8 +63,8 @@
 - type: entity
   parent: BookBase
   id: BookSystemPrice
-  name: Цена системы в издании Летний переплет
-  description: Книга датируется 2534 годом выпуска.
+  name: Book The price of the System
+  description: The book is published in the Summer binding edition and dates back to the year 2534.
   components:
   - type: Sprite
     sprite: Objects/Misc/books.rsi
