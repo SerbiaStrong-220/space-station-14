@@ -126,6 +126,7 @@
   - ProsthesisCyberLegRight
   - ProsthesisCyberFootLeft
   - ProsthesisCyberFootRight
+  - BorgModuleSurgery
 
 - type: technology
   id: AdvancedSurgicalTools
