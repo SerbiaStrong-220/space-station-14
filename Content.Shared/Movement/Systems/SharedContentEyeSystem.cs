@@ -5,10 +5,10 @@ using Content.Shared.Camera;
 using Content.Shared.Ghost;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
-using Content.Shared.SS220.CentComm; // SS220 centcomm-eye
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
+using Content.Shared.SS220.CentComm;
 
 namespace Content.Shared.Movement.Systems;
 
