@@ -55,12 +55,15 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
     private void OnUnequipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotUnequippedEvent args)
     {
         var slots = _inventory.GetSlotEnumerator(args.EquipTarget);
+        var aggregate = false;
+        var anySource = false;
+
         while (slots.NextItem(out var worn))
         {
             if (worn == ent.Owner)
                 continue;
 
-            if (!HasComp<IgnoreWieldOnEquipComponent>(worn))
+            if (!TryComp<IgnoreWieldOnEquipComponent>(worn, out var otherWieldComp))
                 continue;
 
             if (!TryComp<ClothingComponent>(worn, out var otherClothingComp))
@@ -72,14 +75,25 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
             if ((otherClothingComp.Slots & slot.SlotFlags) == SlotFlags.NONE)
                 continue;
 
-            return;
+            anySource = true;
+            aggregate |= otherWieldComp.IgnoreWeaponStats;
         }
 
         if (!TryComp<ClothingComponent>(ent, out var clothingComp))
             return;
 
-        if ((args.SlotFlags & clothingComp.Slots) != SlotFlags.NONE)
+        if (!anySource && (args.SlotFlags & clothingComp.Slots) != SlotFlags.NONE)
+        {
             RemComp<IgnoreWieldComponent>(args.EquipTarget);
+            return;
+        }
+
+        if (TryComp<IgnoreWieldComponent>(args.EquipTarget, out var comp)
+        && comp.IgnoreWeaponStats != aggregate)
+        {
+            comp.IgnoreWeaponStats = aggregate;
+            RefreshWieldModifiers(args.EquipTarget);
+        }
     }
 
     private void OnEquipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotEquippedEvent args)
