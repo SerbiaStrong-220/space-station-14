@@ -15,12 +15,12 @@
     size: Large
     shape:
     - 0,0,2,1
-  # ss-220-pka-fix begin
+  # ss220-pka-fix begin
   #- type: GunWieldBonus
   #  minAngle: -43
   #  maxAngle: -43
   #- type: Wieldable
-  # ss-220-pka-fix end
+  # ss220-pka-fix end
   - type: Gun
     fireRate: 0.5
     selectedMode: SemiAuto

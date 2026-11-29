@@ -1,20 +1,20 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.Clothing.Components;
-using Content.Shared.Hands;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Systems;
+using Content.Shared.SS220.IgnoreWield;
 using Robust.Shared.Containers;
+using Content.Server.Weapons.Ranged.Systems;
+using Content.Server.Hands.Systems;
 
-namespace Content.Shared.SS220.IgnoreWield;
+namespace Content.Server.SS220.IgnoreWield;
 
 public sealed class IgnoreWieldSystem : EntitySystem
 {
-    [Dependency] private readonly SharedGunSystem _gun = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly GunSystem _gun = default!;
+    [Dependency] private readonly HandsSystem _hands = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
 
     public override void Initialize()
