@@ -1,3 +1,5 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 name: "Labels: PR size"
 
 on:
@@ -25,14 +27,15 @@ jobs:
               ...context.repo,
               pull_number: context.issue.number,
             });
-            const sizeLabels = ['V: Small', 'V: Medium', 'V: Large', 'V: Huge'];
+            // also clean up the legacy Huge label.
+            const sizeLabels = ['V: Small', 'V: Medium', 'V: Large', 'V: Huge', 'Huge'];
             const changedLines = pullRequest.additions + pullRequest.deletions;
 
             const sizeLabel =
               changedLines <= 100 ? 'V: Small' :
               changedLines <= 1000 ? 'V: Medium' :
               changedLines <= 10000 ? 'V: Large' :
-              'Huge';
+              'V: Huge';
 
             const labelParams = { ...context.repo, name: sizeLabel };
             try {
