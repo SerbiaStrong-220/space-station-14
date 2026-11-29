@@ -672,15 +672,15 @@
     forbiddenSpecies:
     - Ipc
     insuranceTiers:
-      - id: silver
-        nameKey: redwings-insurance-tier-silver
-        weight: 6
-      - id: gold
-        nameKey: redwings-insurance-tier-gold
-        weight: 3
-      - id: platinum
-        nameKey: redwings-insurance-tier-platinum
-        weight: 1
+    - id: silver
+      nameKey: redwings-insurance-tier-silver
+      weight: 6
+    - id: gold
+      nameKey: redwings-insurance-tier-gold
+      weight: 3
+    - id: platinum
+      nameKey: redwings-insurance-tier-platinum
+      weight: 1
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
