@@ -15,8 +15,12 @@
   speaker: bebey
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: puchkow
@@ -35,8 +39,12 @@
   speaker: moriarti
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: charlotte
@@ -45,8 +53,12 @@
   speaker: charlotte
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: planya
@@ -55,8 +67,12 @@
   speaker: planya
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: mana
@@ -75,8 +91,12 @@
   speaker: amina
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: biden
@@ -135,8 +155,12 @@
   speaker: playboyztv
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: briman
@@ -173,8 +197,12 @@
   speaker: kleiner
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: mossman
@@ -183,8 +211,12 @@
   speaker: mossman
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: vance
@@ -227,8 +259,12 @@
   speaker: barni
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: neco
@@ -237,8 +273,12 @@
   speaker: neco
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: neco_arc_2
@@ -247,8 +287,12 @@
   speaker: neco_arc_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: angry_neco_arc
@@ -257,8 +301,12 @@
   speaker: angry_neco_arc
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: squidward
@@ -311,8 +359,12 @@
   speaker: threedog
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: threedog_radio
@@ -381,8 +433,12 @@
   speaker: colin_moriarty_fl3
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: john_henry_eden_fl3
@@ -491,8 +547,12 @@
   speaker: tihonov_tb
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: cicero
@@ -707,8 +767,12 @@
   speaker: lord_harkon
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: serana
@@ -747,8 +811,12 @@
   speaker: fact_core
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: space_core
@@ -861,8 +929,12 @@
   speaker: zoltan_chivay
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: vesemir
@@ -1007,8 +1079,12 @@
   speaker: caitlyn
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: arthas
@@ -1087,8 +1163,12 @@
   speaker: forester
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: sidorovich
@@ -1111,8 +1191,12 @@
   speaker: strelok
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: tracer
@@ -1211,8 +1295,12 @@
   speaker: spy
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: punisher
@@ -1231,8 +1319,12 @@
   speaker: johnny
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: panam
@@ -1241,8 +1333,12 @@
   speaker: panam
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: v_female
@@ -1251,8 +1347,12 @@
   speaker: v_female
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: judy
@@ -1261,8 +1361,12 @@
   speaker: judy
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: mitch
@@ -1271,8 +1375,12 @@
   speaker: mitch
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: skippy
@@ -1291,8 +1399,12 @@
   speaker: jackie
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: maiko
@@ -1461,8 +1573,12 @@
   speaker: narrator_d3
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: dude
@@ -1513,8 +1629,12 @@
   speaker: garrosh
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: jaina
@@ -1571,8 +1691,12 @@
   speaker: bralik
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: horner
@@ -1581,8 +1705,12 @@
   speaker: horner
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: tosh
@@ -1689,8 +1817,12 @@
   speaker: victorrookwood
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: zenobianoke
@@ -1739,8 +1871,12 @@
   speaker: ominisgaunt
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: poppysweeting
@@ -1769,8 +1905,12 @@
   speaker: dinah_hecat
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: aesop_sharp
@@ -1809,8 +1949,12 @@
   speaker: sirona_ryan
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: sophronia_franklin
@@ -1853,8 +1997,12 @@
   speaker: sanctuary_house_elf
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: abaddon_dota_2
@@ -1987,8 +2135,12 @@
   speaker: clinkz_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: clockwerk_dota_2
@@ -2063,8 +2215,12 @@
   speaker: dragon_knight_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: dragon_knight_dragon_dota_2
@@ -2235,8 +2391,12 @@
   speaker: lich_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: lina_dota_2
@@ -2341,8 +2501,12 @@
   speaker: necrophos_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: nyx_assassin_dota_2
@@ -2433,8 +2597,12 @@
   speaker: queen_of_pain_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: razor_dota_2
@@ -2467,8 +2635,12 @@
   speaker: rubick_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: sand_king_dota_2
@@ -2477,8 +2649,12 @@
   speaker: sand_king_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: shadow_fiend_dota_2
@@ -2487,8 +2663,12 @@
   speaker: shadow_fiend_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: shadow_shaman_dota_2
@@ -2521,8 +2701,12 @@
   speaker: slardar_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: slark_dota_2
@@ -2621,8 +2805,12 @@
   speaker: underlord_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: ursa_dota_2
@@ -2641,8 +2829,12 @@
   speaker: windranger_dota_2
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: winter_wyvern_dota_2
@@ -2707,8 +2899,12 @@
   speaker: mita
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: mitadream
@@ -2717,8 +2913,12 @@
   speaker: mitadream
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: mitaghost
@@ -2727,8 +2927,12 @@
   speaker: mitaghost
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: mitakind
@@ -2737,8 +2941,12 @@
   speaker: mitakind
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: mitashorthairs
@@ -2747,8 +2955,12 @@
   speaker: mitashorthairs
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: chaos_marines_cultists_dow
@@ -2787,8 +2999,12 @@
   speaker: chaos_marines_sorceror_dow
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: dark_eldar_archon_dow
@@ -2857,8 +3073,12 @@
   speaker: eldar_fire_dragon_dow
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Female ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: eldar_warlock_dow
@@ -2977,8 +3197,12 @@
   speaker: orks_dow
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: orks_flashgitznobs_dow
@@ -3027,8 +3251,12 @@
   speaker: sisters_missionary_dow
   provider: NTTS
   categories: [ Misc ]
-  requirement: !type:TtsSexRequirement
-    sexes: [ Male ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
 
 - type: ttsVoice
   id: space_marines_2_dow
