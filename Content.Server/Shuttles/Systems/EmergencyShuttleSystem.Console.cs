@@ -80,7 +80,7 @@ public sealed partial class EmergencyShuttleSystem
     private bool _launchedShuttles;
     //SS220-emergency-shuttle-departure-control begin
     private const string AdminDepartureHoldSource = "ss220:administration";
-    private readonly HashSet<string> _departureHolds = new();
+    private readonly HashSet<string> _departureHolds = [];
 
     /// <summary>Whether one or more independent sources prevent departure.</summary>
     public bool IsEmergencyDeparturePaused => _departureHolds.Count > 0;
