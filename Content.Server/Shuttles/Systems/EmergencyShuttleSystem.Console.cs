@@ -474,7 +474,7 @@ public sealed partial class EmergencyShuttleSystem
     /// Remaining emergency shuttle departure time, rounded up to whole seconds.
     /// </summary>
     public int EmergencyDepartureSecondsRemaining =>
-        Math.Max(0, (int) Math.Ceiling(_consoleAccumulator));
+        Math.Max(0, (int)Math.Ceiling(_consoleAccumulator));
 
     /// <summary>
     /// Adds a departure hold owned by <paramref name="sourceId"/>.
