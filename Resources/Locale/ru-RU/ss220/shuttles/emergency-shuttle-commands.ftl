@@ -9,6 +9,6 @@ cmd-emergency-shuttle-resume-help = Использование: emergencyshuttle
 # Command results
 emergency-shuttle-command-pause-success = Вылет эвакуационного шаттла приостановлен.
 emergency-shuttle-command-pause-failed = Нельзя приостановить вылет: шаттл ещё не прибыл, уже отправляется или вылет уже приостановлен.
-emergency-shuttle-command-resume-success = Отсчёт до вылета возобновлён. До отправки осталось { $seconds } секунд.
+emergency-shuttle-command-resume-success = Отсчёт до вылета возобновлён. До отправки осталось { $seconds } с.
 emergency-shuttle-command-resume-failed = Вылет шаттла не был приостановлен.
 emergency-shuttle-command-resume-hold-remains = Административная блокировка снята, но отправление по-прежнему приостановлено по другим причинам.
