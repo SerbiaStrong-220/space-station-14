@@ -534,7 +534,10 @@ public sealed partial class EmergencyShuttleSystem
     }
 
     /// <summary>Removes the administrator-owned departure hold only.</summary>
-    public bool ResumeEmergencyDeparture() => TryRemoveEmergencyDepartureHold(AdminDepartureHoldSource);
+    public bool ResumeEmergencyDeparture()
+    {
+        return TryRemoveEmergencyDepartureHold(AdminDepartureHoldSource);
+    }
 
     private void AnnounceDepartureControl(bool paused)
     {
