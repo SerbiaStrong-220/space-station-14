@@ -15,7 +15,6 @@ using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Events;
 using Content.Shared.Shuttles.Systems;
-using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -78,13 +77,6 @@ public sealed partial class EmergencyShuttleSystem
     /// Have the emergency shuttles been authorised to launch at CentCom?
     /// </summary>
     private bool _launchedShuttles;
-    //SS220-emergency-shuttle-departure-control begin
-    private const string AdminDepartureHoldSource = "ss220:administration";
-    private readonly HashSet<string> _departureHolds = [];
-
-    /// <summary>Whether one or more independent sources prevent departure.</summary>
-    public bool IsEmergencyDeparturePaused => _departureHolds.Count > 0;
-    //SS220-emergency-shuttle-departure-control end
 
     /// <summary>
     /// Have the emergency shuttles left for CentCom?
@@ -448,111 +440,11 @@ public sealed partial class EmergencyShuttleSystem
         RaiseLocalEvent(new EmergencyShuttleAuthorizedEvent());
         AnnounceLaunch();
         UpdateAllEmergencyConsoles();
-
-        var time = TimeSpan.FromSeconds(_authorizeTime);
-        var shuttle = GetShuttle();
-        if (shuttle != null && TryComp<DeviceNetworkComponent>(shuttle, out var net))
-        {
-            var payload = new NetworkPayload
-            {
-                [ShuttleTimerMasks.ShuttleMap] = shuttle,
-                [ShuttleTimerMasks.SourceMap] = _roundEnd.GetStation(),
-                [ShuttleTimerMasks.DestMap] = _roundEnd.GetCentcomm(),
-                [ShuttleTimerMasks.ShuttleTime] = time,
-                [ShuttleTimerMasks.SourceTime] = time,
-                [ShuttleTimerMasks.DestTime] = time + TimeSpan.FromSeconds(TransitTime),
-                [ShuttleTimerMasks.Docked] = true
-            };
-            _deviceNetworkSystem.QueuePacket(shuttle.Value, null, payload, net.TransmitFrequency);
-        }
+        UpdateEmergencyDepartureTimers(); //SS220-emergency-shuttle-departure-control
 
         return true;
     }
 
-    //SS220-emergency-shuttle-departure-control begin
-    /// <summary>
-    /// Remaining emergency shuttle departure time, rounded up to whole seconds.
-    /// </summary>
-    public int EmergencyDepartureSecondsRemaining =>
-        Math.Max(0, (int)Math.Ceiling(_consoleAccumulator));
-
-    /// <summary>
-    /// Adds a departure hold owned by <paramref name="sourceId"/>.
-    /// Callers should supply a stable, unique ID for each independent owner.
-    /// This API currently accepts holds only while the shuttle is docked, before FTL startup.
-    /// </summary>
-    public bool TryAddEmergencyDepartureHold(string sourceId)
-    {
-        if (string.IsNullOrWhiteSpace(sourceId) ||
-            !EmergencyShuttleArrived ||
-            _launchedShuttles ||
-            ShuttlesLeft ||
-            _consoleAccumulator <= _shuttle.DefaultStartupTime)
-            return false;
-
-        if (!_departureHolds.Add(sourceId))
-            return false;
-
-        _logger.Add(LogType.EmergencyShuttle, LogImpact.High,
-            $"Emergency shuttle departure hold added: {sourceId}.");
-
-        // Only the transition from no holds to at least one needs an announcement.
-        if (_departureHolds.Count == 1)
-        {
-            AnnounceDepartureControl(true);
-            UpdateAllEmergencyConsoles();
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Removes only a departure hold previously installed by <paramref name="sourceId"/>.
-    /// Other sources continue to block departure.
-    /// </summary>
-    public bool TryRemoveEmergencyDepartureHold(string sourceId)
-    {
-        if (string.IsNullOrWhiteSpace(sourceId) || !_departureHolds.Remove(sourceId))
-            return false;
-
-        _logger.Add(LogType.EmergencyShuttle, LogImpact.High,
-            $"Emergency shuttle departure hold removed: {sourceId}.");
-
-        if (!IsEmergencyDeparturePaused)
-        {
-            AnnounceDepartureControl(false);
-            UpdateAllEmergencyConsoles();
-        }
-
-        return true;
-    }
-
-    /// <summary>Applies an administrator-owned departure hold.</summary>
-    public bool PauseEmergencyDeparture()
-    {
-        return TryAddEmergencyDepartureHold(AdminDepartureHoldSource);
-    }
-
-    /// <summary>Removes the administrator-owned departure hold only.</summary>
-    public bool ResumeEmergencyDeparture()
-    {
-        return TryRemoveEmergencyDepartureHold(AdminDepartureHoldSource);
-    }
-
-    private void AnnounceDepartureControl(bool paused)
-    {
-        _chatSystem.DispatchGlobalAnnouncement(
-            paused
-                ? Loc.GetString("emergency-shuttle-departure-paused")
-                : Loc.GetString("emergency-shuttle-departure-resumed",
-                    ("seconds", EmergencyDepartureSecondsRemaining)),
-            sender: Loc.GetString("emergency-shuttle-departure-sender"),
-            announcementSound: new SoundPathSpecifier("/Audio/Announcements/attention.ogg"),
-            colorOverride: Color.Yellow,
-            playTTS: false);
-    }
-
-    //SS220-emergency-shuttle-departure-control end
     private void AnnounceLaunch()
     {
         if (_announced) return;
