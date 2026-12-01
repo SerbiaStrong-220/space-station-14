@@ -745,7 +745,7 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
             {
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
 
-                //var torque = shuttle.AngularThrust * -angularInput; SS220 GyroPowerUpdate
+                //var torque = shuttle.AngularThrust * -angularInput;
 
                 /*SS220 GyroPowerUpdate Start*/
                 var gyroPower = 1f;
@@ -755,7 +755,7 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
                 }
 
                 var maxGyroAngularVelocity = MathHelper.DegreesToRadians(10f) * gyroPower;
-                var maxGyroAngularAcceleration = MathHelper.DegreesToRadians(10f) * gyroPower;
+                var maxGyroAngularAcceleration = maxGyroAngularVelocity / ShuttleGyroPowerComponent.AccelerationTimeSeconds;
                 var torque = shuttle.AngularThrust * -angularInput * gyroPower;
                 torque = Math.Clamp(torque, -maxGyroAngularAcceleration / body.InvI, maxGyroAngularAcceleration / body.InvI);
                 /*SS220 GyroPowerUpdate End*/
@@ -767,8 +767,8 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
                 torque = Math.Clamp(torque,
                     //(-ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul,
                     //(ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul);
-                    (-maxGyroAngularVelocity - body.AngularVelocity) / torqueMul,
-                    (maxGyroAngularVelocity - body.AngularVelocity) / torqueMul);
+                    (-maxGyroAngularVelocity - body.AngularVelocity) / torqueMul, //SS220 GyroPowerUpdate
+                    (maxGyroAngularVelocity - body.AngularVelocity) / torqueMul); //SS220 GyroPowerUpdate
 
                 if (!torque.Equals(0f))
                 {

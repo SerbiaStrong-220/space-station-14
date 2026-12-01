@@ -8,6 +8,7 @@ public sealed partial class ShuttleGyroPowerComponent : Component
 {
     public const float MinPower = 0.1f;
     public const float MaxPower = 20f;
+    public const float AccelerationTimeSeconds = 2f;
 
     [DataField, AutoNetworkedField, ViewVariables]
     public float Power = 1f;

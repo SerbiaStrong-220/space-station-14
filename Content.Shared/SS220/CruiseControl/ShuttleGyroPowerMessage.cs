@@ -8,5 +8,8 @@ public sealed class ShuttleGyroPowerMessage : BoundUserInterfaceMessage
 {
     public float Power { get; }
 
-    public ShuttleGyroPowerMessage(float power) => Power = power;
+    public ShuttleGyroPowerMessage(float power)
+    {
+        Power = power;
+    }
 }
