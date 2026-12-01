@@ -3,6 +3,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
@@ -45,7 +46,22 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         SubscribeLocalEvent<PdaIdPainterComponent, PdaIdPainterPickedPdaMessage>(OnPdaPicked);
         SubscribeLocalEvent<PdaIdPainterComponent, PdaIdPainterPickedIdMessage>(OnIdPicked);
 
+        SubscribeLocalEvent<IdCardStickerComponent, AfterInteractEvent>(OnApplyIdSticker);
+
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnProtoReloaded);
+    }
+
+    private void OnApplyIdSticker(Entity<IdCardStickerComponent> sticker, ref AfterInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || args.Target is not { } target || !HasComp<IdCardComponent>(target))
+            return;
+
+        args.Handled = true;
+        if (_net.IsClient || EntityManager.IsQueuedForDeletion(sticker) || MetaData(sticker).EntityPrototype is not { } appearance)
+            return;
+
+        UpdateVisuals(appearance.ID, target);
+        QueueDel(sticker);
     }
 
     private void OnCompInit(Entity<PdaIdPainterComponent> ent, ref ComponentInit args)

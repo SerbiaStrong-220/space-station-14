@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Artwork by SS220 project contributors. DMI states converted to RSI. Sources: https://github.com/ss220club/Paradise-SS220/blob/master/modular_ss220/clothing/icons/mob/mask.dmi; https://github.com/ss220club/Paradise-SS220/blob/master/modular_ss220/clothing/icons/object/masks.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-MASK",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "icon-up"
+    },
+    {
+      "name": "up-equipped-MASK",
+      "directions": 4
+    }
+  ]
+}
