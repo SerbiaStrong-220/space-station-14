@@ -45,6 +45,9 @@ using Robust.Shared.Map;
 using Content.Shared.SS220.Language.Systems;
 using Content.Shared.SS220.TTS;
 using Content.Shared.FixedPoint;
+using Content.Shared.GameTicking;
+using Content.Shared.SS220.TTS.Prototypes;
+using Content.Shared.SS220.TTS.Systems;
 
 namespace Content.Server.Chat.Systems;
 
@@ -76,8 +79,13 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private readonly InventorySystem _inventory = default!; //ss220 add identity concealment for chat and radio messages
     [Dependency] private readonly HumanoidProfileSystem _humanoidAppearance = default!; //ss220 add identity concealment for chat and radio messages
 
-    public readonly TimeSpan CoolDown = TimeSpan.FromSeconds(2); //ss220 chat unique
-    public const int MaximumLengthMsg = 5; //ss220 chat unique
+    // ss220 chat unique begin
+    public readonly TimeSpan ChatSpamCooldown = TimeSpan.FromSeconds(2);
+    public const int MinSpamMessageLength = 5;
+
+    private readonly record struct RecentChatMessage(TimeSpan LastMessageTimeSent, string Message);
+    private readonly Dictionary<EntityUid, RecentChatMessage> _recentChatMessages = new();
+    // ss220 chat unique end
 
     private bool _loocEnabled = true;
     private bool _deadLoocEnabled;
@@ -93,16 +101,14 @@ public sealed partial class ChatSystem : SharedChatSystem
         Subs.CVar(_configurationManager, CCVars.CritLoocEnabled, OnCritLoocEnabledChanged, true);
 
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnGameChange);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart); // ss220 chat unique
     }
 
     // ss220 chat unique begin
-    public struct ChatUniqueStruct
+    private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
-        public TimeSpan? lastMessageTimeSent;
-        public string? message;
+        _recentChatMessages.Clear();
     }
-
-    public Dictionary<EntityUid, ChatUniqueStruct> ChatMsgUnique { get; private set;} = new();
     // ss220 chat unique end
 
     private void OnLoocEnabledChanged(bool val)
@@ -242,20 +248,17 @@ public sealed partial class ChatSystem : SharedChatSystem
             return;
 
         //ss220 chat unique begin
-        if (ChatMsgUnique.TryGetValue(source, out var chatStruct)
-            && chatStruct.message == message
-            && message.Length >= MaximumLengthMsg)
+        if (message.Length >= MinSpamMessageLength)
         {
             var curTime = _gameTiming.CurTime;
-            if (curTime - chatStruct.lastMessageTimeSent < CoolDown)
-                return;
 
-            ChatMsgUnique[source] = new ChatUniqueStruct() { message = message, lastMessageTimeSent = curTime };
-        }
-        else
-        {
-            var curTime = _gameTiming.CurTime;
-            ChatMsgUnique[source] = new ChatUniqueStruct() { message = message, lastMessageTimeSent = curTime };
+            if (_recentChatMessages.TryGetValue(source, out var recentMessage) && recentMessage.Message == message)
+            {
+                if (curTime - recentMessage.LastMessageTimeSent < ChatSpamCooldown)
+                    return;
+            }
+
+            _recentChatMessages[source] = new RecentChatMessage(curTime, message);
         }
         //ss220 chat unique end
 
@@ -360,7 +363,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         Color? colorOverride = null,
         bool playTTS = true, // SS220-fix-double-event-announce
         bool playPrerecordedSound = true, // SS220-fix-double-event-announce
-        ProtoId<TTSVoicePrototype>? voiceId = null) // SS2220-tts
+        ProtoId<TtsVoicePrototype>? voiceId = null) // SS220 tts
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
@@ -400,7 +403,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         Color? colorOverride = null,
         bool playTTS = true, // SS220-fix-double-event-announce
         bool playPrerecordedSound = true, // SS220-fix-double-event-announce
-        ProtoId<TTSVoicePrototype>? voiceId = null) // SS2220-tts
+        ProtoId<TtsVoicePrototype>? voiceId = null) // SS220 tts
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
@@ -435,7 +438,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         Color? colorOverride = null,
         bool playTTS = true, // SS220-fix-double-event-announce
         bool playPrerecordedSound = true, // SS220-fix-double-event-announce
-        ProtoId<TTSVoicePrototype>? voiceId = null) // SS2220-tts
+        ProtoId<TtsVoicePrototype>? voiceId = null) // SS220 tts
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
@@ -515,29 +518,12 @@ public sealed partial class ChatSystem : SharedChatSystem
         name = FormattedMessage.EscapeText(name);
         // SS220-Add-Languages begin
         var languageMessage = _languageSystem.SanitizeMessage(source, message);
-        foreach (var (session, data) in GetRecipients(source, VoiceRange))
-        {
-            if (session.AttachedEntity is not { Valid: true } playerEntity)
-                continue;
-
-            var listener = session.AttachedEntity.Value;
-            var scrambledMessage = languageMessage.GetMessage(listener, true);
-        // SS220-Add-Languages end
-
-            var wrappedMessage = Loc.GetString(speech.Bold ? "chat-manager-entity-say-bold-wrap-message" : "chat-manager-entity-say-wrap-message",
-                ("entityName", name),
-                ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
-                ("fontType", speech.FontId),
-                ("fontSize", speech.FontSize),
-                ("message", scrambledMessage /*SS220-Add-Languages*/));
-
-            //SS220-Add-Languages begin
-            _chatManager.ChatMessageToOne(ChatChannel.Local, scrambledMessage, wrappedMessage, source, false, session.Channel);
-        }
-        //SS220-Add-Languages begin
-        message = languageMessage.GetMessage(source, false);
+        var verb = Loc.GetString(_random.Pick(speech.SpeechVerbStrings));
 
         //SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range);
+        SendInVoiceRangeWithLanguage(languageMessage, name, verb, speech, source, range);
+
+        message = languageMessage.GetMessage(source, false);
         var ev = new EntitySpokeEvent(source, message, originalMessage, null, null, languageMessage);
         RaiseLocalEvent(source, ev, true);
         //SS220-Add-Languages end
@@ -1182,10 +1168,10 @@ public sealed class AnnouncementSpokeEvent : EntityEventArgs
     public readonly Filter Source;
     public readonly SoundSpecifier AnnouncementSound;
     public readonly string Message;
-    public readonly ProtoId<TTSVoicePrototype>? SpokeVoiceId;
+    public readonly ProtoId<TtsVoicePrototype>? SpokeVoiceId;
     public readonly AudioWithTTSPlayOperation PlayAudioMask = AudioWithTTSPlayOperation.PlayAll;
 
-    public AnnouncementSpokeEvent(Filter source, SoundSpecifier announcementSound, AudioWithTTSPlayOperation playAudioMask, string message, ProtoId<TTSVoicePrototype>? spokeVoiceId)
+    public AnnouncementSpokeEvent(Filter source, SoundSpecifier announcementSound, AudioWithTTSPlayOperation playAudioMask, string message, ProtoId<TtsVoicePrototype>? spokeVoiceId)
     {
         Source = source;
         Message = message;

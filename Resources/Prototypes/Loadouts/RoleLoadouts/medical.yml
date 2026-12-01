@@ -6,6 +6,7 @@
   - GroupTankHarness
   - ChiefMedicalOfficerHead
   - ChiefMedicalOfficerHeadset #SS220 Headsetloadout
+  - ChiefMedicalOfficerInnerEncryptionKeys #SS220-ipc-builtin-radio
   - ChiefMedicalOfficerGlasses #SS220-TwoOne-Floppa-Iteration / ss220 cmo new
   - MedicalMask
   - ChiefMedicalOfficerJumpsuit
@@ -14,7 +15,7 @@
   - ChiefMedicalOfficerOuterClothing
   - ChiefMedicalOfficerNeck
   - ChiefMedicalOfficerShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
@@ -37,10 +38,11 @@
   - MedicalDoctorOuterClothing
   - MedicalShoes
   - MedicalDoctorPDA
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
+  - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
   - MedicalNeck #SS220-WhiteScarf
@@ -57,10 +59,11 @@
   - MedicalInternJumpsuit
   - MedicalsGloves #SS220 gloves-for-med
   - MedicalBackpack
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
+  - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
   - CivilianCash #SS220-Cash-personal
@@ -77,10 +80,11 @@
   - ChemistBackpack
   - ChemistOuterClothing
   - MedicalShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
+  - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -99,10 +103,11 @@
   - MedicalBackpack
   - ParamedicOuterClothing
   - ParamedicShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
+  - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   - ParamedicBelt #ss220 ParamedInterdyne
 #  - ParamedicJobTrinkets
   - GroupSpeciesBreathToolMedical

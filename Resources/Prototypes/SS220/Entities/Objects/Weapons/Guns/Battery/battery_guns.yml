@@ -96,6 +96,7 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 48
     autoRechargePauseTime: 10
+  - type: DnaLockable
 
 # Base KR
 - type: entity
@@ -144,6 +145,10 @@
   name: blaster KRS
   description: An old reliable blaster rifle. There is only a semi-automatic type of shooting.
   components:
+  - type: DnaLockable
+    job: BlueShield
+    unauthorizedUseEffects:
+    - !type:Electrocute
   - type: Gun
     selectedMode: Burst
     availableModes:
@@ -206,6 +211,7 @@
         whitelist:
           tags:
             - PowerCellBlaster
+  - type: DnaLockable
 
 - type: entity
   name: ik 40 laser carbine
@@ -234,6 +240,7 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
+    angleDecay: 14
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: MagazineVisuals
@@ -241,8 +248,8 @@
     steps: 5
     zeroVisible: true
   - type: GunWieldBonus
-    minAngle: -2
-    maxAngle: -13
+    minAngle: -10
+    maxAngle: -15
   - type: BatteryAmmoProvider
     proto: BulletLaserSMG
     fireCost: 48
@@ -261,11 +268,12 @@
         whitelist:
           tags:
             - LaserSMGPowerCell
+  - type: DnaLockable
 
 - type: entity
   name: IK 60 Laser Carbine
   parent: BaseWeaponBlaster
-  id: WeaponLaserCarabine
+  id: WeaponLaserCarbineIK60
   description: A powerful laser carbine resembling a rifle, which relies more on battery cartridges than on an integrated power cell. It is used by NanoTrasen Corporate Security squads in combat operations.
   components:
   - type: Sprite
@@ -321,6 +329,7 @@
         whitelist:
           tags:
             - LaserCarabinePowerCell
+  - type: DnaLockable
 
 # Новые прототипы пишите выше
 # Death Squad
@@ -361,6 +370,7 @@
       fireCost: 5
       gunModifiers:
         soundGunshot:  /Audio/SS220/Weapons/Guns/Gunshots/rifle.ogg
+  - type: DnaLockable
 
 - type: entity
   name: pulse shotgun
@@ -403,3 +413,4 @@
       gunModifiers:
         soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/hidg_rifle.ogg
       magState: heal-mag
+  - type: DnaLockable
