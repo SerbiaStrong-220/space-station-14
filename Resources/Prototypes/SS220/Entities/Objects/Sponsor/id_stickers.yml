@@ -10,571 +10,342 @@
   components:
   - type: IdCardSticker
   - type: Sprite
-    sprite: SS220/Objects/Misc/id_cards.rsi
+    state: icon
   - type: Item
     size: Tiny
-    sprite: SS220/Objects/Misc/id_cards.rsi
-    heldPrefix: default
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilver
-  name: "silver ID sticker"
+  name: silver ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerPrisoner
-  name: "prisoner ID sticker"
+  name: prisoner ID sticker
   components:
   - type: Sprite
-    layers:
-    - state: prisoner_001
+    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_prisoner.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearancePrisoner
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerEmag
-  name: "wired ID sticker"
+  name: wired ID sticker
   components:
   - type: Sprite
-    layers:
-    - state: default
-      color: "#d67584"
-    - sprite: Objects/Tools/cable-coils.rsi
-      state: coillv-10
-      scale: 0.35,0.35
-      offset: 0.067,-0.02
+    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_emag.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearanceEmag
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerGold
-  name: "gold ID sticker"
+  name: gold ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold.rsi
-    inhandVisuals: {}
-    heldPrefix: null
+    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_gold.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearanceGold
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerColored
-  name: "colored ID sticker"
+  name: colored ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_colored.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_colored.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerDonut
-  name: "donut ID sticker"
+  name: donut ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_donut.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_donut.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerBusiness
-  name: "business ID sticker"
+  name: business ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_business.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_business.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerUssp
-  name: "crimson ID sticker"
+  name: crimson ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_ussp.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ussp.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilverColored
-  name: "holo-silver ID sticker"
+  name: holo-silver ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerGoldSkin
-  name: "amber ID sticker"
+  name: amber ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerLifetime
-  name: "bronze ID sticker"
+  name: bronze ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerClown
-  name: "clown ID sticker"
+  name: clown ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeon
-  name: "neon ID sticker"
+  name: neon ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeonColored
-  name: "neon-colored ID sticker"
+  name: neon-colored ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerMissing
-  name: "magenta ID sticker"
+  name: magenta ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerParadise
-  name: "azure ID sticker"
+  name: azure ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_paradise.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_paradise.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerOuija
-  name: "spirit ID sticker"
+  name: spirit ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerKitty
-  name: "kitty ID sticker"
+  name: kitty ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerKittyColored
-  name: "holo-cat ID sticker"
+  name: holo-cat ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty_colored.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty_colored.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerAnime
-  name: "raspberry ID sticker"
+  name: raspberry ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_anime.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_anime.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerJokerge
-  name: "carnival ID sticker"
+  name: carnival ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_jokerge.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_jokerge.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerRainbow
-  name: "pearl ID sticker"
+  name: pearl ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_rainbow.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_rainbow.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSpace
-  name: "space ID sticker"
+  name: space ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_space.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_space.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSnake
-  name: "snake ID sticker"
+  name: snake ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_snake.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_snake.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerMagic
-  name: "magic ID sticker"
+  name: magic ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_magic.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_magic.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerTerminal
-  name: "terminal ID sticker"
+  name: terminal ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerBoykisser
-  name: "pastel ID sticker"
+  name: pastel ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_boykisser.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_boykisser.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilverBanda
-  name: "silver ID sticker (second edition)"
+  name: silver ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilverColoredBanda
-  name: "holo-silver ID sticker (second edition)"
+  name: holo-silver ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerBusinessBanda
-  name: "business ID sticker (second edition)"
+  name: business ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_business_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_business_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerClownBanda
-  name: "clown ID sticker (second edition)"
+  name: clown ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerMissingBanda
-  name: "magenta ID sticker (second edition)"
+  name: magenta ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerGoldSkinBanda
-  name: "amber ID sticker (second edition)"
+  name: amber ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold_skin_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold_skin_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerLifetimeBanda
-  name: "bronze ID sticker (second edition)"
+  name: bronze ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeonBanda
-  name: "neon ID sticker (second edition)"
+  name: neon ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeonColoredBanda
-  name: "neon-colored ID sticker (second edition)"
+  name: neon-colored ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerOuijaBanda
-  name: "spirit ID sticker (second edition)"
+  name: spirit ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerTerminalBanda
-  name: "terminal ID sticker (second edition)"
+  name: terminal ID sticker (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearancePrisoner
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_prisoner.rsi
+    state: icon
+
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearanceEmag
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_emag.rsi
+    state: icon
+
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearanceGold
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_gold.rsi
+    state: icon

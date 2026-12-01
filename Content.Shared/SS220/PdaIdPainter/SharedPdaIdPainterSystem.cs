@@ -57,10 +57,17 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (_net.IsClient || EntityManager.IsQueuedForDeletion(sticker) || MetaData(sticker).EntityPrototype is not { } appearance)
+        if (_net.IsClient || EntityManager.IsQueuedForDeletion(sticker))
             return;
 
-        UpdateVisuals(appearance.ID, target);
+        var appearance = sticker.Comp.Appearance;
+        if (appearance == null && MetaData(sticker).EntityPrototype is { } prototype)
+            appearance = prototype.ID;
+
+        if (appearance == null)
+            return;
+
+        UpdateVisuals(appearance, target);
         QueueDel(sticker);
     }
 

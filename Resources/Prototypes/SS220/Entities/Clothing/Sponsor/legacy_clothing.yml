@@ -4,220 +4,189 @@
   parent: ClothingHandsGlovesLeather
   id: ShlepovendFurGloves
   suffix: Sponsor
-  name: "fur gloves"
+  name: fur gloves
   components:
   - type: Sprite
-    color: "#c8a47a"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_gloves.rsi
   - type: Clothing
-    clothingVisuals:
-      gloves:
-      - { state: equipped-HAND, color: "#c8a47a" }
-      gloves-vox:
-      - { state: equipped-HAND-vox, color: "#c8a47a" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_gloves.rsi
 
 - type: entity
   parent: ClothingShoesBootsWinter
   id: ShlepovendFurBoots
   suffix: Sponsor
-  name: "fur boots"
+  name: fur boots
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_boots.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_boots.rsi
 
 - type: entity
   parent: ClothingShoesBootsCowboyFancy
   id: ShlepovendNobleBoot
   suffix: Sponsor
-  name: "noble's boots"
+  name: noble's boots
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/noble_boot.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/noble_boot.rsi
 
 - type: entity
   parent: ClothingNeckCloakGoliathCloak
   id: ShlepovendFurCape
   suffix: Sponsor
-  name: "fur cape"
+  name: fur cape
   components:
   - type: Sprite
-    color: "#bda889"
-  - type: Clothing
-    sprite: SS220/Clothing/Neck/Cloaks/goliathcloak.rsi
-    clothingVisuals:
-      neck:
-      - { state: equipped-NECK, color: "#bda889" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_cape.rsi
 
 - type: entity
-  parent: ClothingOuterWinterColorBrown
+  parent: ClothingOuterWinterCoat
   id: ShlepovendFurCoat
   suffix: Sponsor
-  name: "fur coat"
+  name: fur coat
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_coat.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_coat.rsi
 
 - type: entity
-  parent: ClothingEyesGlassesGarOrange
+  parent: ClothingSponsorEyesBase
   id: ShlepovendAngularOrangeGlasses
   suffix: Sponsor
-  name: "angular orange glasses"
+  name: angular orange glasses
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/angular_orange_glasses.rsi
 
 - type: entity
-  parent: ClothingEyesGlassesGar
+  parent: ClothingSponsorEyesBase
   id: ShlepovendAngularGreenGlasses
   suffix: Sponsor
-  name: "angular green glasses"
+  name: angular green glasses
   components:
   - type: Sprite
-    color: "#86d48c"
-  - type: Clothing
-    clothingVisuals:
-      eyes:
-      - { state: equipped-EYES, color: "#86d48c" }
-      eyes-arachnid:
-      - { state: equipped-EYES-arachnid, color: "#86d48c" }
-      eyes-vox:
-      - { state: equipped-EYES-vox, color: "#86d48c" }
-      head:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/gar.rsi, state: equipped-HELMET, color: "#86d48c" }
-      head-arachnid:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/gar.rsi, state: equipped-HELMET-arachnid, color: "#86d48c" }
-      head-vox:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/gar.rsi, state: equipped-HELMET-vox, color: "#86d48c" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/angular_green_glasses.rsi
 
 - type: entity
-  parent: ClothingEyesGlassesCheapSunglasses
+  parent: ClothingSponsorEyesBase
   id: ShlepovendCinemaGlasses
   suffix: Sponsor
-  name: "stereoscopic cinema glasses"
+  name: stereoscopic cinema glasses
   components:
   - type: Sprite
-    color: "#bb96f5"
-  - type: Clothing
-    clothingVisuals:
-      eyes:
-      - { state: equipped-EYES, color: "#bb96f5" }
-      eyes-arachnid:
-      - { state: equipped-EYES-arachnid, color: "#bb96f5" }
-      eyes-moth:
-      - { state: equipped-EYES-moth, color: "#bb96f5" }
-      eyes-hamster:
-      - { state: equipped-EYES-hamster, color: "#bb96f5" }
-      head:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/sunglasses.rsi, state: equipped-HELMET, color: "#bb96f5" }
-      head-arachnid:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/sunglasses.rsi, state: equipped-HELMET-arachnid, color: "#bb96f5" }
-      head-moth:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/sunglasses.rsi, state: equipped-HELMET-moth, color: "#bb96f5" }
-      head-hamster:
-      - { sprite: SS220/Clothing/Eyes/Forehead/Glasses/sunglasses.rsi, state: equipped-HELMET-hamster, color: "#bb96f5" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/cinema_glasses.rsi
 
 - type: entity
   parent: ClothingHeadHatSombrero
   id: ShlepovendBlackSombrero
   suffix: Sponsor
-  name: "black sombrero"
+  name: black sombrero
   components:
   - type: Sprite
-    color: "#53505e"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/black_sombrero.rsi
   - type: Clothing
-    clothingVisuals:
-      head:
-      - { state: equipped-HELMET, color: "#53505e" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/black_sombrero.rsi
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendGuardHelmet
   suffix: Sponsor
-  name: "plastic ceremonial helmet"
+  name: plastic ceremonial helmet
   components:
   - type: Sprite
-    sprite: Clothing/Head/Helmets/security.rsi
-    color: "#a7a5a0"
-  - type: Clothing
-    sprite: Clothing/Head/Helmets/security.rsi
-    clothingVisuals:
-      head:
-      - { state: equipped-HELMET, color: "#a7a5a0" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/guard_helmet.rsi
 
 - type: entity
   parent: ClothingHeadHatTophat
   id: ShlepovendGoldTopHat
   suffix: Sponsor
-  name: "dark dress top hat"
+  name: dark dress top hat
   components:
   - type: Sprite
-    color: "#edc97c"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/gold_top_hat.rsi
   - type: Clothing
-    clothingVisuals:
-      head:
-      - { state: equipped-HELMET, color: "#edc97c" }
-      head-hamster:
-      - { state: equipped-HELMET-hamster, color: "#edc97c" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/gold_top_hat.rsi
 
 - type: entity
   parent: ClothingHeadHatRedTophat
   id: ShlepovendRedTopHat
   suffix: Sponsor
-  name: "red dress top hat"
+  name: red dress top hat
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/red_top_hat.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/red_top_hat.rsi
 
 - type: entity
   parent: ClothingHeadHatWhiteTophat
   id: ShlepovendBlueTopHat
   suffix: Sponsor
-  name: "blue dress top hat"
+  name: blue dress top hat
   components:
   - type: Sprite
-    color: "#729bd4"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/blue_top_hat.rsi
   - type: Clothing
-    clothingVisuals:
-      head:
-      - { state: equipped-HELMET, color: "#729bd4" }
-      head-hamster:
-      - { state: equipped-HELMET-hamster, color: "#729bd4" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/blue_top_hat.rsi
 
 - type: entity
   parent: ClothingHeadHatStrawHat
   id: ShlepovendMushroomHat
   suffix: Sponsor
-  name: "mushroom hat"
+  name: mushroom hat
   components:
   - type: Sprite
-    color: "#c37861"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/mushroom_hat.rsi
   - type: Clothing
-    clothingVisuals:
-      head:
-      - { state: equipped-HELMET, color: "#c37861" }
-      head-hamster:
-      - { state: equipped-HELMET-hamster, color: "#c37861" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/mushroom_hat.rsi
 
 - type: entity
-  parent: ClothingHeadHatUshanka
+  parent: ClothingHeadBase
   id: ShlepovendFurHat
   suffix: Sponsor
-  name: "fur hat"
+  name: fur hat
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/fur_hat.rsi
 
 - type: entity
   parent: ClothingHeadHatWelding
   id: ShlepovendWeldingWhite
   suffix: Sponsor
-  name: "white welding mask"
+  name: white welding mask
   components:
   - type: Sprite
-    color: "#e8e8f4"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_white.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_white.rsi
 
 - type: entity
   parent: ClothingMaskMime
   id: ShlepovendConspiratorMask
   suffix: Sponsor
-  name: "conspirator's stage mask"
+  name: conspirator's stage mask
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/conspirator_mask.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/conspirator_mask.rsi
 
 - type: entity
   parent: ClothingShoesColorGreen
   id: ShlepovendNeonShoes
   suffix: Sponsor
-  name: "neon sneakers"
+  name: neon sneakers
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/neon_shoes.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/neon_shoes.rsi
     inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/neon_shoes.rsi
     clothingVisuals:
@@ -225,52 +194,32 @@
       - state: equipped-FEET
       - state: equipped-FEET-glow
         shader: unshaded
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingHandsGlovesFingerless
   id: ShlepovendBikerGloves
   suffix: Sponsor
-  name: "biker gloves"
+  name: biker gloves
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/biker_gloves.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/biker_gloves.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/biker_gloves.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendBikeHelmet
   suffix: Sponsor
-  name: "bike helmet"
+  name: bike helmet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/bike_helmet.rsi
-    color: '#ffffff'
     layers:
     - state: icon
       map: [unfoldedLayer]
     - state: icon-up
       map: [foldedLayer]
       visible: false
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/bike_helmet.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/bike_helmet.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
@@ -282,500 +231,313 @@
   parent: ClothingOuterCoatBomber
   id: ShlepovendStreetFighterJacket
   suffix: Sponsor
-  name: "street fighter jacket"
+  name: street fighter jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: ToggleableClothing
     clothingPrototype: ShlepovendStreetFighterJacketHood
-    requiredSlot: [outerClothing]
-    slot: head
-  - type: ContainerContainer
-    containers:
-      toggleable-clothing: !type:ContainerSlot {}
 
 - type: entity
   parent: ClothingOuterCoatGentle
   id: ShlepovendUrbanRoninJacket
   suffix: Sponsor
-  name: "urban ronin jacket"
+  name: urban ronin jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/urban_ronin_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/urban_ronin_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/urban_ronin_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingOuterHoodieBlack
   id: ShlepovendDuelistJacket
   suffix: Sponsor
-  name: "duelist jacket"
+  name: duelist jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/duelist_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/duelist_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/duelist_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: ClothingUniformJumpsuitTacticool
+  parent: ClothingUniformBase
   id: ShlepovendDuelistOutfit
   suffix: Sponsor
-  name: "duelist outfit"
+  name: duelist outfit
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingSponsorCyberJacketRnD
   id: ShlepovendCyberDuelistJacket
   suffix: Sponsor
-  name: "cyber duelist jacket"
+  name: cyber duelist jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_jacket.rsi
-    color: '#ffffff'
     layers:
     - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_jacket.rsi
     clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendCyberDuelistOutfit
   suffix: Sponsor
-  name: "cyber duelist outfit"
+  name: cyber duelist outfit
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_outfit.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_outfit.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/cyber_duelist_outfit.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingBeltUtilityFilled
   id: ShlepovendToolBelt
   suffix: Sponsor
-  name: "filled tool belt"
+  name: filled tool belt
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/tool_belt.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/tool_belt.rsi
 
 - type: entity
   parent: ClothingMaskNeckGaiter
   id: ShlepovendBreathingScarf
   suffix: Sponsor
-  name: "breathing scarf"
+  name: breathing scarf
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
   - type: BreathMask
   - type: IngestionBlocker
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/breathing_scarf.rsi
-    inhandVisuals: {}
-    heldPrefix: null
+  - type: Mask
 
 - type: entity
   parent: ClothingHeadHatCatEars
   id: ShlepovendMouseEars
   suffix: Sponsor
-  name: "mouse ears"
+  name: mouse ears
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/mouse_ears.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/mouse_ears.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/mouse_ears.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingOuterCoatBomber
   id: ShlepovendDriver
   suffix: Sponsor
-  name: "driver jacket"
+  name: driver jacket
   components:
   - type: Sprite
-    color: "#f0d7b6"
-  - type: Clothing
-    clothingVisuals:
-      outerClothing:
-      - { state: equipped-OUTERCLOTHING, color: "#f0d7b6" }
-      outerClothing-vox:
-      - { state: equipped-OUTERCLOTHING-vox, color: "#f0d7b6" }
-
-- type: entity
-  parent: ClothingOuterWinterColorBlack
-  id: ShlepovendBlackTouringJacket
-  suffix: Sponsor
-  name: "black touring jacket"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingOuterWinterColorGreen
-  id: ShlepovendOliveTouringJacket
-  suffix: Sponsor
-  name: "olive touring jacket"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingOuterWinterColorBrown
-  id: ShlepovendBrownTouringJacket
-  suffix: Sponsor
-  name: "brown touring jacket"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingOuterWinterColorWhite
-  id: ShlepovendSilverTouringJacket
-  suffix: Sponsor
-  name: "silver touring jacket"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/silver_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/silver_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/silver_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ElectricGuitarInstrument
-  id: ShlepovendTouringElectricGuitar
-  suffix: Sponsor
-  name: "touring electric guitar"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/touring_electric_guitar.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/touring_electric_guitar.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingNeckScarfStripedBlack
-  id: ShlepovendPunkCollar
-  suffix: Sponsor
-  name: "punk collar"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/punk_collar.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/punk_collar.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/punk_collar.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingShoesBootsJack
-  id: ShlepovendVeteranBoots
-  suffix: Sponsor
-  name: "veteran jackboots"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/veteran_boots.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/veteran_boots.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/veteran_boots.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingEyesEyepatchHudSecurity
-  id: ShlepovendSecurityEyepatch
-  suffix: Sponsor
-  name: "patrol HUD eyepatch"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/security_eyepatch.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-      map: [unfoldedLayer]
-    - state: icon-flip
-      map: [foldedLayer]
-      visible: false
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/security_eyepatch.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/security_eyepatch.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingMaskGas
-  id: ShlepovendRedGas
-  suffix: Sponsor
-  name: "red respirator"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/red_gas.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/red_gas.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/red_gas.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingNeckCloakVoid
-  id: ShlepovendEiCloak
-  suffix: Sponsor
-  name: "gold-trimmed cloak"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: ToggleableClothing
-    clothingPrototype: ShlepovendEiCloakHood
-    requiredSlot: [neck]
-    slot: head
-
-- type: entity
-  parent: ClothingNeckCloakCape
-  id: ShlepovendEiCloakHoodless
-  suffix: Sponsor
-  name: "black-and-gold cape"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingHandsGlovesColorBlack
-  id: ShlepovendEiGloves
-  suffix: Sponsor
-  name: "black-and-gold gloves"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_gloves.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_gloves.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_gloves.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingMaskBreath
-  id: ShlepovendEiMask
-  suffix: Sponsor
-  name: "black-and-gold respirator"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-
-- type: entity
-  parent: ClothingShoesBootsLaceup
-  id: ShlepovendEiShoes
-  suffix: Sponsor
-  name: "black-and-gold boots"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-
-- type: entity
-  parent: ClothingOuterCoatTrench
-  id: ShlepovendEiJacket
-  suffix: Sponsor
-  name: "black-and-gold leather jacket"
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
-    color: '#ffffff'
+    sprite: SS220/Objects/Sponsor/SS13/Classic/driver.rsi
     layers:
     - state: icon
       map: [unfoldedLayer]
     - state: icon-open
       map: [foldedLayer]
       visible: false
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/driver.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-unzip-verb
+    foldVerbText: fold-zip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: open
+    foldedHeldPrefix: open
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBlackTouringJacket
+  suffix: Sponsor
+  name: black touring jacket
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendOliveTouringJacket
+  suffix: Sponsor
+  name: olive touring jacket
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBrownTouringJacket
+  suffix: Sponsor
+  name: brown touring jacket
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendSilverTouringJacket
+  suffix: Sponsor
+  name: silver touring jacket
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/silver_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/silver_touring_jacket.rsi
+
+- type: entity
+  parent: ElectricGuitarInstrument
+  id: ShlepovendTouringElectricGuitar
+  suffix: Sponsor
+  name: touring electric guitar
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/touring_electric_guitar.rsi
+
+- type: entity
+  parent: ClothingNeckScarfStripedBlack
+  id: ShlepovendPunkCollar
+  suffix: Sponsor
+  name: punk collar
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/punk_collar.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/punk_collar.rsi
+
+- type: entity
+  parent: ClothingShoesBootsJack
+  id: ShlepovendVeteranBoots
+  suffix: Sponsor
+  name: veteran jackboots
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/veteran_boots.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/veteran_boots.rsi
+
+- type: entity
+  parent: ClothingEyesEyepatchHudSecurity
+  id: ShlepovendSecurityEyepatch
+  suffix: Sponsor
+  name: patrol HUD eyepatch
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/security_eyepatch.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-flip
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/security_eyepatch.rsi
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ShlepovendRedGas
+  suffix: Sponsor
+  name: red respirator
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/red_gas.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: IdentityBlocker
+    coverage: MOUTH
+
+- type: entity
+  parent: ClothingNeckCloakVoid
+  id: ShlepovendEiCloak
+  suffix: Sponsor
+  name: gold-trimmed cloak
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendEiCloakHood
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendEiCloakHoodless
+  suffix: Sponsor
+  name: black-and-gold cape
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlack
+  id: ShlepovendEiGloves
+  suffix: Sponsor
+  name: black-and-gold gloves
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_gloves.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/ei_gloves.rsi
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
     inhandVisuals: {}
-    heldPrefix: null
+
+- type: entity
+  parent: ClothingMaskBreath
+  id: ShlepovendEiMask
+  suffix: Sponsor
+  name: black-and-gold respirator
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
+
+- type: entity
+  parent: ClothingShoesBootsLaceup
+  id: ShlepovendEiShoes
+  suffix: Sponsor
+  name: black-and-gold boots
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
+
+- type: entity
+  parent: ClothingOuterCoatTrench
+  id: ShlepovendEiJacket
+  suffix: Sponsor
+  name: black-and-gold leather jacket
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-open
+      map: [foldedLayer]
+      visible: false
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
@@ -789,178 +551,132 @@
   parent: ClothingOuterBase
   id: ShlepovendEiCoat
   suffix: Sponsor
-  name: "gold-trimmed officer's cloak"
+  name: gold-trimmed officer's cloak
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_coat.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_coat.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [OUTERCLOTHING]
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_coat.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendEiCombat
   suffix: Sponsor
-  name: "black-and-gold tactical turtleneck"
+  name: black-and-gold tactical turtleneck
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_combat.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_combat.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_combat.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpskirtTurtleColorBlack
   id: ShlepovendEiSkirt
   suffix: Sponsor
-  name: "black-and-gold blouse and skirt"
+  name: black-and-gold blouse and skirt
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_skirt.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpskirtBlackElegantDress
   id: ShlepovendEiSkirtAlt
   suffix: Sponsor
-  name: "black-and-gold circle skirt"
+  name: black-and-gold circle skirt
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingOuterApron
   id: ShlepovendMaidApron
   suffix: Sponsor
-  name: "maid apron"
+  name: maid apron
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/maid_apron.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/maid_apron.rsi
 
 - type: entity
   parent: ClothingHandsGlovesColorPurple
   id: ShlepovendGlovesRainbow
   suffix: Sponsor
-  name: "carnival gloves"
+  name: carnival gloves
   components:
   - type: Sprite
-    color: "#e78eff"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/gloves_rainbow.rsi
+    layers:
+    - state: icon
   - type: Clothing
-    clothingVisuals:
-      gloves:
-      - { state: equipped-HAND, color: "#e78eff" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/gloves_rainbow.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}
 
 - type: entity
   parent: ShlepovendBreathingScarf
   id: ShlepovendBreathingScarfBanda
   suffix: Sponsor
-  name: "breathing scarf (second edition)"
+  name: breathing scarf (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf_banda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/breathing_scarf_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingMaskBear
   id: ShlepovendPinkAnimalMask
   suffix: Sponsor
-  name: "pink animal mask"
+  name: pink animal mask
   components:
   - type: Sprite
-    color: "#fba8c4"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/pink_animal_mask.rsi
   - type: Clothing
-    clothingVisuals:
-      mask:
-      - { state: equipped-MASK, color: "#fba8c4" }
-      mask-reptilian:
-      - { state: equipped-MASK-reptilian, color: "#fba8c4" }
-      mask-Vulpkanin:
-      - { state: equipped-MASK-Vulpkanin, color: "#fba8c4" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/pink_animal_mask.rsi
 
 - type: entity
   parent: ClothingMaskJackal
   id: ShlepovendLongSnoutedMask
   suffix: Sponsor
-  name: "long-snouted animal mask"
+  name: long-snouted animal mask
   components:
   - type: Sprite
-    color: "#d2ab81"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/long_snouted_mask.rsi
   - type: Clothing
-    clothingVisuals:
-      mask:
-      - { state: equipped-MASK, color: "#d2ab81" }
-      mask-reptilian:
-      - { state: equipped-MASK-reptilian, color: "#d2ab81" }
-      mask-Vulpkanin:
-      - { state: equipped-MASK-Vulpkanin, color: "#d2ab81" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/long_snouted_mask.rsi
 
 - type: entity
   parent: ClothingMaskBreath
   id: ShlepovendEiMaskBanda
   suffix: Sponsor
-  name: "black-and-gold respirator (second edition)"
+  name: black-and-gold respirator (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_mask_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_mask_banda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: [ClothingNeckCloakCape, BaseChameleon]
+  parent: [ClothingNeckBase, BaseChameleon]
   id: ShlepovendColorableCloak
   suffix: Sponsor
   name: color-changing cloak
@@ -973,23 +689,12 @@
     affectedByEmp: false
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: Tag
   id: ShlepovendCloakColor
 
 - type: entity
-  parent: ClothingNeckCloakCape
+  parent: ClothingNeckBase
   id: ShlepovendColorableCloakBlack
   name: black color-changing cloak
   description: Choose the color of the fabric using its interaction menu.
@@ -1000,20 +705,9 @@
     - ShlepovendCloakColor
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_black.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: ClothingNeckCloakCapeWhite
+  parent: ClothingNeckBase
   id: ShlepovendColorableCloakWhite
   name: white color-changing cloak
   description: Choose the color of the fabric using its interaction menu.
@@ -1024,20 +718,9 @@
     - ShlepovendCloakColor
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_white.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_white.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_white.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: ClothingNeckCloakCapeBlue
+  parent: ClothingNeckBase
   id: ShlepovendColorableCloakBlue
   name: blue color-changing cloak
   description: Choose the color of the fabric using its interaction menu.
@@ -1048,217 +731,116 @@
     - ShlepovendCloakColor
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_blue.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_blue.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/colorable_cloak_blue.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingNeckBase
   id: ShlepovendFancyCloak
   suffix: Sponsor
-  name: "fancy cloak"
+  name: fancy cloak
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/fancy_cloak.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/fancy_cloak.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/fancy_cloak.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendDuckyShoes
   suffix: Sponsor
-  name: "yellow slippers"
+  name: yellow slippers
   components:
   - type: Sprite
-    color: "#f7d762"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/ducky_shoes.rsi
   - type: Clothing
-    clothingVisuals:
-      shoes:
-      - { state: equipped-FEET, color: "#f7d762" }
-      shoes-vox:
-      - { state: equipped-FEET-vox, color: "#f7d762" }
+    sprite: SS220/Objects/Sponsor/SS13/Classic/ducky_shoes.rsi
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendSharkShoes
   suffix: Sponsor
-  name: "ocean slippers"
+  name: ocean slippers
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_shoes.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/shark_shoes.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/shark_shoes.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendSharkLightShoes
   suffix: Sponsor
-  name: "blue ocean slippers"
+  name: blue ocean slippers
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_light_shoes.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/shark_light_shoes.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/shark_light_shoes.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendRatMasqueradeMask
   suffix: Sponsor
-  name: "rat masquerade mask"
+  name: rat masquerade mask
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/rat_masquerade_mask.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/rat_masquerade_mask.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/rat_masquerade_mask.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingBackpackSatchelLeather
   id: ShlepovendEtaminBackpack
   suffix: Sponsor
-  name: "black-and-gold satchel"
+  name: black-and-gold satchel
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/etamin_backpack.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/etamin_backpack.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/etamin_backpack.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: ClothingOuterWinterColorBlack
+  parent: ClothingOuterCoatBomber
   id: ShlepovendBlackTouringJacketBanda
   suffix: Sponsor
-  name: "black touring jacket (second edition)"
+  name: black touring jacket (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
-  parent: ClothingOuterWinterColorGreen
+  parent: ClothingOuterCoatBomber
   id: ShlepovendOliveTouringJacketBanda
   suffix: Sponsor
-  name: "olive touring jacket (second edition)"
+  name: olive touring jacket (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
-  parent: ClothingOuterWinterColorBrown
+  parent: ClothingOuterCoatBomber
   id: ShlepovendBrownTouringJacketBanda
   suffix: Sponsor
-  name: "brown touring jacket (second edition)"
+  name: brown touring jacket (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingOuterCoatTrench
   id: ShlepovendEiJacketBanda
   suffix: Sponsor
-  name: "black-and-gold leather jacket (second edition)"
+  name: black-and-gold leather jacket (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_jacket_banda.rsi
-    color: '#ffffff'
     layers:
     - state: icon
       map: [unfoldedLayer]
     - state: icon-open
       map: [foldedLayer]
       visible: false
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_jacket_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_jacket_banda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
@@ -1272,274 +854,151 @@
   parent: ClothingOuterSuitCarp
   id: ShlepovendSharkSuit
   suffix: Sponsor
-  name: "ocean predator costume"
+  name: ocean predator costume
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_suit.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/shark_suit.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/shark_suit.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
   - type: ToggleableClothing
     clothingPrototype: ShlepovendSharkSuitHood
-    requiredSlot: [outerClothing]
-    slot: head
 
 - type: entity
   parent: ClothingOuterSuitCarp
   id: ShlepovendSharkLightSuit
   suffix: Sponsor
-  name: "blue ocean predator costume"
+  name: blue ocean predator costume
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_light_suit.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/shark_light_suit.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/shark_light_suit.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: ToggleableClothing
     clothingPrototype: ShlepovendSharkLightSuitHood
-    requiredSlot: [outerClothing]
-    slot: head
 
 - type: entity
   parent: ClothingNeckCloakVoid
   id: ShlepovendEiCloakBanda
   suffix: Sponsor
-  name: "gold-trimmed cloak (second edition)"
+  name: gold-trimmed cloak (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: ToggleableClothing
     clothingPrototype: ShlepovendEiCloakBandaHood
-    requiredSlot: [neck]
-    slot: head
 
 - type: entity
   parent: ClothingOuterBase
   id: ShlepovendEiCoatBanda
   suffix: Sponsor
-  name: "gold-trimmed officer's cloak (second edition)"
+  name: gold-trimmed officer's cloak (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_coat_banda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_coat_banda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [OUTERCLOTHING]
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_coat_banda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
-  parent: ClothingUniformJumpsuitLawyerBlack
+  parent: ClothingUniformBase
   id: ShlepovendEtaminSuit
   suffix: Sponsor
-  name: "black-and-gold suit"
+  name: black-and-gold suit
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/etamin_suit.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/etamin_suit.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/etamin_suit.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpskirtBlackElegantDress
   id: ShlepovendEiSkirtAltBanda
   suffix: Sponsor
-  name: "black-and-gold circle skirt (second edition)"
+  name: black-and-gold circle skirt (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt_banda.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt_banda.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt_banda.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
-  parent: ClothingUniformJumpsuitTacticool
+  parent: ClothingUniformBase
   id: ShlepovendDuelistOutfitBanda
   suffix: Sponsor
-  name: "duelist outfit (second edition)"
+  name: duelist outfit (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
-  parent: ClothingUniformJumpsuitWeddingBlack
+  parent: ClothingUniformBase
   id: ShlepovendEtaminFormal
   suffix: Sponsor
-  name: "black-and-gold business suit"
+  name: black-and-gold business suit
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/etamin_formal.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/etamin_formal.rsi
-    inhandVisuals: {}
-    heldPrefix: null
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/etamin_formal.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
 
 - type: entity
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendEiCombatBanda
   suffix: Sponsor
-  name: "black-and-gold tactical turtleneck (second edition)"
+  name: black-and-gold tactical turtleneck (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_combat_banda.rsi
-    color: '#ffffff'
     layers:
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_combat_banda.rsi
     clothingVisuals: {}
-    equippedPrefix: null
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ei_combat_banda.rsi
     inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendStreetFighterJacketHood
   suffix: Sponsor
+  name: hood
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket_hood.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket_hood.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendEiCloakHood
   suffix: Sponsor
+  name: hood
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_cloak_hood.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak_hood.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendSharkSuitHood
   suffix: Sponsor
+  name: hood
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_suit_hood.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/shark_suit_hood.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendSharkLightSuitHood
   suffix: Sponsor
+  name: hood
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/shark_light_suit_hood.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/shark_light_suit_hood.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendEiCloakBandaHood
   suffix: Sponsor
+  name: hood
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda_hood.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda_hood.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
 
 - type: entity
   parent: ClothingHeadHatCatEars
@@ -1548,15 +1007,44 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/cat_ears.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/cat_ears.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/cat_ears.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
-    slots: [HEAD]
+- type: entity
+  parent: ClothingHeadHatWeldingMaskFlameBlue
+  id: ShlepovendWeldingBlueFlame
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_blue_flame.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_blue_flame.rsi
+
+- type: entity
+  parent: ClothingHeadHatWeldingMaskFlame
+  id: ShlepovendWeldingRedFlame
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_red_flame.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/welding_red_flame.rsi
+
+- type: entity
+  parent: ClothingMaskRaven
+  id: ShlepovendRavenMask
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/raven_mask.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/raven_mask.rsi
+
+- type: entity
+  parent: ClothingSponsorMaidSuit
+  id: ShlepovendMaidSuit
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/maid_suit.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/maid_suit.rsi

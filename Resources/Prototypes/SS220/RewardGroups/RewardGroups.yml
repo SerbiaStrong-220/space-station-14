@@ -35,7 +35,7 @@
     ShlepovendBreathingScarfBanda: 1
     ShlepovendPinkAnimalMask: 1
     ShlepovendLongSnoutedMask: 1
-    ClothingMaskRaven: 1
+    ShlepovendRavenMask: 1
     ShlepovendColorableCloak: 1
     ShlepovendDuckyShoes: 1
     ShlepovendRatMasqueradeMask: 1
@@ -81,7 +81,7 @@
     ShlepovendBlueTopHat: 1
     ShlepovendMushroomHat: 1
     ShlepovendFurHat: 1
-    ClothingHeadHatWeldingMaskFlameBlue: 1
+    ShlepovendWeldingBlueFlame: 1
     ShlepovendWeldingWhite: 1
     ShlepovendConspiratorMask: 1
     ShlepovendBikeHelmet: 1
@@ -90,13 +90,13 @@
     ShlepovendWalletUSSP: 1
     ShlepovendWalletWYCI: 1
     ShlepovendInsuranceMedkit: 3
-    DoubleEmergencyOxygenTank: 1
+    ShlepovendOxygenTank: 1
     ShlepovendToolBelt: 3
-    Brutepack: 1
-    Ointment: 1
-    PillCanisterCharcoal: 1
-    EmergencyMedipen: 1
-    HandheldHealthAnalyzer: 1
+    ShlepovendBruisePack: 1
+    ShlepovendOintment: 1
+    ShlepovendCharcoalSyringe: 1
+    ShlepovendMedipen: 1
+    ShlepovendHealthAnalyzer: 1
     ShlepovendBreathingScarf: 1
     ShlepovendCatEars: 1
     ShlepovendMouseEars: 1
@@ -104,7 +104,7 @@
     ShlepovendBlackTouringJacket: 1
     ShlepovendOliveTouringJacket: 1
     ShlepovendBrownTouringJacket: 1
-    ClothingHeadHatWeldingMaskFlame: 1
+    ShlepovendWeldingRedFlame: 1
     ShlepovendPunkCollar: 1
     ShlepovendVeteranBoots: 1
     ShlepovendIdStickerColored: 1
@@ -133,9 +133,9 @@
     ShlepovendSharkLightSuit: 2
     ShlepovendEiSkirtAltBanda: 1
   requiredJobs:
-    ClothingHeadHatWeldingMaskFlameBlue: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
+    ShlepovendWeldingBlueFlame: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
     ShlepovendWeldingWhite: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
-    ClothingHeadHatWeldingMaskFlame: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
+    ShlepovendWeldingRedFlame: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
 
 - type: ShlepaRewardGroup
   id: HugeShlopa
@@ -179,7 +179,7 @@
     ShlepovendMaidApron: 1
     ShlepovendIdStickerTerminalBanda: 1
     ShlepovendEiCloakBanda: 1
-    ClothingSponsorMaidSuit: 1
+    ShlepovendMaidSuit: 1
     ShlepovendDuelistOutfitBanda: 1
     ShlepovendEtaminFormal: 1
     ShlepovendEiCombatBanda: 1

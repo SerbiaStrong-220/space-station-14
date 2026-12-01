@@ -7,8 +7,6 @@
   name: wallet
   description: A small wallet for cash, cards, and papers.
   components:
-  - type: Sprite
-    state: id
   - type: Storage
     grid:
     - 0,0,3,1
@@ -23,164 +21,114 @@
   parent: ShlepovendWalletBase
   id: ShlepovendWallet
   suffix: Sponsor
-  name: "leather wallet"
+  name: leather wallet
   components:
   - type: Sprite
-    color: "#9b7255"
+    sprite: SS220/Objects/Sponsor/SS13/Classic/wallet.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/wallet.rsi
 
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletNT
   suffix: Sponsor
-  name: "NT wallet"
+  name: NT wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSP
   suffix: Sponsor
-  name: "USSP wallet"
+  name: USSP wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletWYCI
   suffix: Sponsor
-  name: "W.Y.C.I. wallet"
+  name: W.Y.C.I. wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_wyci.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_wyci.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_wyci.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
   parent: MedkitFilled
   id: ShlepovendInsuranceMedkit
   suffix: Sponsor
-  name: "insurance first-aid kit"
+  name: insurance first-aid kit
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/insurance_medkit.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/insurance_medkit.rsi
+    heldPrefix: null
 
 - type: entity
   parent: BoxBaseSmall
   id: ShlepovendRingBoxSilver
   suffix: Sponsor
-  name: "silver ring box"
+  name: silver ring box
   description: A small presentation box for one ring.
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: EntityTableContainerFill
     containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: SilverRing
+      storagebase: !type:EntSelector
+        id: SilverRing
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
-  parent: BoxBaseSmall
+  parent: ShlepovendRingBoxSilver
   id: ShlepovendRingBoxGold
-  suffix: Sponsor
-  name: "gold ring box"
-  description: A small presentation box for one ring.
+  name: gold ring box
   components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: EntityTableContainerFill
     containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: GoldRing
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    inhandVisuals: {}
-    heldPrefix: null
+      storagebase: !type:EntSelector
+        id: GoldRing
 
 - type: entity
-  parent: BoxBaseSmall
+  parent: ShlepovendRingBoxSilver
   id: ShlepovendRingBoxDiamond
-  suffix: Sponsor
-  name: "diamond ring box"
-  description: A small presentation box for one ring.
+  name: diamond ring box
   components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
   - type: EntityTableContainerFill
     containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: GoldRingDiamond
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/ring_box_silver.rsi
-    inhandVisuals: {}
-    heldPrefix: null
+      storagebase: !type:EntSelector
+        id: GoldRingDiamond
 
 - type: entity
   parent: DrinkBaseMug
   id: ShlepovendGoldenMug
   suffix: Sponsor
-  name: "gilded mug"
+  name: gilded mug
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/golden_mug.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-    - state: fill-1
-      map: [enum.SolutionContainerLayers.Fill]
-      visible: false
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/golden_mug.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: SolutionContainerVisuals
     maxFillLevels: 2
 
@@ -188,63 +136,42 @@
   parent: ShlepovendWalletBase
   id: ShlepovendWalletNTBanda
   suffix: Sponsor
-  name: "NT wallet (second edition)"
+  name: NT wallet (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSPBanda
   suffix: Sponsor
-  name: "USSP wallet (second edition)"
+  name: USSP wallet (second edition)
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_usspbanda.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_usspbanda.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_usspbanda.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSPBurgundy
   suffix: Sponsor
-  name: "burgundy USSP wallet"
+  name: burgundy USSP wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
+    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    inhandVisuals: {}
-    heldPrefix: null
   - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    clothingVisuals: {}
-    equippedPrefix: null
     slots: [IDCARD]
 
 - type: entity
@@ -254,13 +181,6 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/bass_guitar.rsi
-    color: '#ffffff'
-    layers:
-    - state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/bass_guitar.rsi
-    inhandVisuals: {}
-    heldPrefix: null
 
 - type: entity
   parent: RockGuitarInstrument
@@ -269,10 +189,83 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/rock_guitar.rsi
-    color: '#ffffff'
+- type: entity
+  parent: DoubleEmergencyOxygenTank
+  id: ShlepovendOxygenTank
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/oxygen_tank.rsi
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/oxygen_tank.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/SS13/Classic/oxygen_tank.rsi
+
+- type: entity
+  parent: Brutepack
+  id: ShlepovendBruisePack
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/bruise_pack.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/bruise_pack.rsi
+    heldPrefix: null
+
+- type: entity
+  parent: Ointment
+  id: ShlepovendOintment
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/ointment.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/ointment.rsi
+    heldPrefix: null
+
+- type: entity
+  parent: EmergencyMedipen
+  id: ShlepovendMedipen
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/medipen.rsi
+    layers:
+    - state: icon
+      map: [enum.SolutionContainerLayers.Fill]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/SS13/Classic/medipen.rsi
+    inhandVisuals: {}
+  - type: SolutionContainerVisuals
+    emptySpriteName: empty
+
+- type: entity
+  parent: HandheldHealthAnalyzer
+  id: ShlepovendHealthAnalyzer
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/SS13/Classic/health_analyzer.rsi
     layers:
     - state: icon
   - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/rock_guitar.rsi
-    inhandVisuals: {}
     heldPrefix: null
+
+- type: entity
+  parent: Syringe
+  id: ShlepovendCharcoalSyringe
+  suffix: Sponsor
+  name: charcoal syringe
+  description: A syringe filled with charcoal.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 15
+        reagents:
+        - ReagentId: Charcoal
+          Quantity: 15
+  - type: Injector
+    activeModeProtoId: SyringeInjectMode
