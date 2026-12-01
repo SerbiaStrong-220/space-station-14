@@ -16,7 +16,7 @@ public abstract class SharedLiquidSplattersSystem : EntitySystem
     [Dependency] protected IPrototypeManager _proto = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
-    protected static readonly ProtoId<LiquidSplattersSettingsPrototype> DefaultSettings = "liquidSplattersSettingsDefault";
+    protected static readonly ProtoId<LiquidSplattersSettingsPrototype> DefaultSettings = "LiquidSplattersSettingsDefault";
 
     public override void Initialize()
     {
@@ -116,6 +116,9 @@ public abstract class SharedLiquidSplattersSystem : EntitySystem
 
     private static string GetStainLevel(LiquidSplattersComponent comp, Solution solution)
     {
+        if (comp.MaxVolume <= 0)
+            return "heavy";
+
         var fill = solution.Volume.Float() / comp.MaxVolume;
         return fill switch
         {

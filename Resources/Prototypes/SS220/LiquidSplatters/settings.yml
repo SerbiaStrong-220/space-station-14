@@ -1,5 +1,5 @@
 ﻿- type: liquidSplattersSettings
-  id: liquidSplattersSettingsDefault
+  id: LiquidSplattersSettingsDefault
   clothingSolutionScale: 0.15
   damageSolutionScale: 0.3
   minSplatterDamage: 1

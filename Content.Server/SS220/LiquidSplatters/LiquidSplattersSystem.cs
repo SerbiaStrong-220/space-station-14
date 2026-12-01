@@ -4,6 +4,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
@@ -22,7 +23,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
 
-    private static readonly string[] PhysicalDamageTypes = { "Blunt", "Slash", "Piercing" };
+    private static readonly ProtoId<DamageTypePrototype>[] PhysicalDamageTypes = ["Blunt", "Slash", "Piercing"];
 
     public override void Initialize()
     {
@@ -77,7 +78,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
             if (GetBloodSample((hit, bloodstreamComp)) is not { } sample)
                 continue;
 
-            if (!(args.User == attackingWeapon))
+            if (args.User != attackingWeapon)
             {
                 Log.Debug("Adding splatter to {0}, amount: {1}", attackingWeapon, solutionAmountOnWeapon);
                 AddSplatter(attackingWeapon, ScaledCopy(sample, solutionAmountOnWeapon));
@@ -166,20 +167,11 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
         return copy;
     }
 
-    private bool CanClean(ref ReactionEntityEvent reaction)
-    {
-        if (reaction.Method != ReactionMethod.Touch)
-            return false;
-
-        var settings = _proto.Index(DefaultSettings);
-        return settings.CleaningReagentsEffectiveness.ContainsKey(reaction.Reagent);
-    }
-
     private bool TryGetCleaningAmount(ref ReactionEntityEvent args, out FixedPoint2 amount)
     {
         amount = FixedPoint2.Zero;
 
-        if (!CanClean(ref args))
+        if (args.Method != ReactionMethod.Touch)
             return false;
 
         var settings = _proto.Index(DefaultSettings);
