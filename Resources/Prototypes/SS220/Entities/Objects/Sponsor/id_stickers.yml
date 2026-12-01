@@ -16,14 +16,6 @@
 
 - type: entity
   parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerSilver
-  name: silver ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerPrisoner
   name: prisoner ID sticker
   components:
@@ -70,14 +62,6 @@
 
 - type: entity
   parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerBusiness
-  name: business ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_business.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerUssp
   name: crimson ID sticker
   components:
@@ -86,75 +70,11 @@
 
 - type: entity
   parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerSilverColored
-  name: holo-silver ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerGoldSkin
-  name: amber ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerLifetime
-  name: bronze ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerClown
-  name: clown ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerNeon
-  name: neon ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerNeonColored
-  name: neon-colored ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerMissing
-  name: magenta ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerParadise
   name: azure ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_paradise.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerOuija
-  name: spirit ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -222,14 +142,6 @@
 
 - type: entity
   parent: ShlepovendIdStickerBase
-  id: ShlepovendIdStickerTerminal
-  name: terminal ID sticker
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal.rsi
-
-- type: entity
-  parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerBoykisser
   name: pastel ID sticker
   components:
@@ -239,7 +151,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilverBanda
-  name: silver ID sticker (second edition)
+  name: silver ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_banda.rsi
@@ -247,7 +159,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerSilverColoredBanda
-  name: holo-silver ID sticker (second edition)
+  name: holo-silver ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored_banda.rsi
@@ -255,7 +167,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerBusinessBanda
-  name: business ID sticker (second edition)
+  name: business ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_business_banda.rsi
@@ -263,7 +175,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerClownBanda
-  name: clown ID sticker (second edition)
+  name: clown ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown_banda.rsi
@@ -271,7 +183,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerMissingBanda
-  name: magenta ID sticker (second edition)
+  name: magenta ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing_banda.rsi
@@ -279,7 +191,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerGoldSkinBanda
-  name: amber ID sticker (second edition)
+  name: amber ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold_skin_banda.rsi
@@ -287,7 +199,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerLifetimeBanda
-  name: bronze ID sticker (second edition)
+  name: bronze ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime_banda.rsi
@@ -295,7 +207,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeonBanda
-  name: neon ID sticker (second edition)
+  name: neon ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_banda.rsi
@@ -303,7 +215,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerNeonColoredBanda
-  name: neon-colored ID sticker (second edition)
+  name: neon-colored ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored_banda.rsi
@@ -311,7 +223,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerOuijaBanda
-  name: spirit ID sticker (second edition)
+  name: spirit ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija_banda.rsi
@@ -319,7 +231,7 @@
 - type: entity
   parent: ShlepovendIdStickerBase
   id: ShlepovendIdStickerTerminalBanda
-  name: terminal ID sticker (second edition)
+  name: terminal ID sticker
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal_banda.rsi

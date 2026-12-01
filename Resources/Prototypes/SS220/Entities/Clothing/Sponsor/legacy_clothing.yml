@@ -263,15 +263,6 @@
     sprite: SS220/Objects/Sponsor/SS13/duelist_jacket.rsi
 
 - type: entity
-  parent: ClothingUniformBase
-  id: ShlepovendDuelistOutfit
-  suffix: Sponsor
-  name: duelist outfit
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
-
-- type: entity
   parent: ClothingSponsorCyberJacketRnD
   id: ShlepovendCyberDuelistJacket
   suffix: Sponsor
@@ -313,20 +304,6 @@
     sprite: SS220/Objects/Sponsor/SS13/Classic/tool_belt.rsi
 
 - type: entity
-  parent: ClothingMaskNeckGaiter
-  id: ShlepovendBreathingScarf
-  suffix: Sponsor
-  name: breathing scarf
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/breathing_scarf.rsi
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/breathing_scarf.rsi
-  - type: BreathMask
-  - type: IngestionBlocker
-  - type: Mask
-
-- type: entity
   parent: ClothingHeadHatCatEars
   id: ShlepovendMouseEars
   suffix: Sponsor
@@ -361,39 +338,6 @@
   - type: FoldableClothing
     foldedEquippedPrefix: open
     foldedHeldPrefix: open
-
-- type: entity
-  parent: ClothingOuterCoatBomber
-  id: ShlepovendBlackTouringJacket
-  suffix: Sponsor
-  name: black touring jacket
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
-
-- type: entity
-  parent: ClothingOuterCoatBomber
-  id: ShlepovendOliveTouringJacket
-  suffix: Sponsor
-  name: olive touring jacket
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
-
-- type: entity
-  parent: ClothingOuterCoatBomber
-  id: ShlepovendBrownTouringJacket
-  suffix: Sponsor
-  name: brown touring jacket
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
 
 - type: entity
   parent: ClothingOuterCoatBomber
@@ -468,17 +412,6 @@
     coverage: MOUTH
 
 - type: entity
-  parent: ClothingNeckCloakVoid
-  id: ShlepovendEiCloak
-  suffix: Sponsor
-  name: gold-trimmed cloak
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak.rsi
-  - type: ToggleableClothing
-    clothingPrototype: ShlepovendEiCloakHood
-
-- type: entity
   parent: ClothingNeckBase
   id: ShlepovendEiCloakHoodless
   suffix: Sponsor
@@ -501,17 +434,6 @@
     inhandVisuals: {}
 
 - type: entity
-  parent: ClothingMaskBreath
-  id: ShlepovendEiMask
-  suffix: Sponsor
-  name: black-and-gold respirator
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_mask.rsi
-
-- type: entity
   parent: ClothingShoesBootsLaceup
   id: ShlepovendEiShoes
   suffix: Sponsor
@@ -521,56 +443,6 @@
     sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_shoes.rsi
-
-- type: entity
-  parent: ClothingOuterCoatTrench
-  id: ShlepovendEiJacket
-  suffix: Sponsor
-  name: black-and-gold leather jacket
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
-    layers:
-    - state: icon
-      map: [unfoldedLayer]
-    - state: icon-open
-      map: [foldedLayer]
-      visible: false
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_jacket.rsi
-  - type: Appearance
-  - type: Foldable
-    canFoldInsideContainer: true
-    unfoldVerbText: fold-unzip-verb
-    foldVerbText: fold-zip-verb
-  - type: FoldableClothing
-    foldedEquippedPrefix: open
-    foldedHeldPrefix: open
-
-- type: entity
-  parent: ClothingOuterBase
-  id: ShlepovendEiCoat
-  suffix: Sponsor
-  name: gold-trimmed officer's cloak
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_coat.rsi
-
-- type: entity
-  parent: ClothingUniformJumpsuitTurtleColorBlack
-  id: ShlepovendEiCombat
-  suffix: Sponsor
-  name: black-and-gold tactical turtleneck
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_combat.rsi
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_combat.rsi
-    clothingVisuals: {}
-  - type: Item
-    inhandVisuals: {}
 
 - type: entity
   parent: ClothingUniformJumpskirtTurtleColorBlack
@@ -584,22 +456,6 @@
     - state: icon
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt.rsi
-    clothingVisuals: {}
-  - type: Item
-    inhandVisuals: {}
-
-- type: entity
-  parent: ClothingUniformJumpskirtBlackElegantDress
-  id: ShlepovendEiSkirtAlt
-  suffix: Sponsor
-  name: black-and-gold circle skirt
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt.rsi
-    layers:
-    - state: icon
-  - type: Clothing
-    sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt.rsi
     clothingVisuals: {}
   - type: Item
     inhandVisuals: {}
@@ -632,15 +488,18 @@
     inhandVisuals: {}
 
 - type: entity
-  parent: ShlepovendBreathingScarf
+  parent: ClothingMaskNeckGaiter
   id: ShlepovendBreathingScarfBanda
   suffix: Sponsor
-  name: breathing scarf (second edition)
+  name: breathing scarf
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf_banda.rsi
   - type: Clothing
     sprite: SS220/Objects/Sponsor/SS13/breathing_scarf_banda.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: Mask
 
 - type: entity
   parent: ClothingMaskBear
@@ -668,7 +527,7 @@
   parent: ClothingMaskBreath
   id: ShlepovendEiMaskBanda
   suffix: Sponsor
-  name: black-and-gold respirator (second edition)
+  name: black-and-gold respirator
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_mask_banda.rsi
@@ -796,7 +655,7 @@
   parent: ClothingOuterCoatBomber
   id: ShlepovendBlackTouringJacketBanda
   suffix: Sponsor
-  name: black touring jacket (second edition)
+  name: black touring jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/black_touring_jacket.rsi
@@ -807,7 +666,7 @@
   parent: ClothingOuterCoatBomber
   id: ShlepovendOliveTouringJacketBanda
   suffix: Sponsor
-  name: olive touring jacket (second edition)
+  name: olive touring jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/olive_touring_jacket.rsi
@@ -818,7 +677,7 @@
   parent: ClothingOuterCoatBomber
   id: ShlepovendBrownTouringJacketBanda
   suffix: Sponsor
-  name: brown touring jacket (second edition)
+  name: brown touring jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/brown_touring_jacket.rsi
@@ -829,7 +688,7 @@
   parent: ClothingOuterCoatTrench
   id: ShlepovendEiJacketBanda
   suffix: Sponsor
-  name: black-and-gold leather jacket (second edition)
+  name: black-and-gold leather jacket
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_jacket_banda.rsi
@@ -880,7 +739,7 @@
   parent: ClothingNeckCloakVoid
   id: ShlepovendEiCloakBanda
   suffix: Sponsor
-  name: gold-trimmed cloak (second edition)
+  name: gold-trimmed cloak
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_cloak_banda.rsi
@@ -891,7 +750,7 @@
   parent: ClothingOuterBase
   id: ShlepovendEiCoatBanda
   suffix: Sponsor
-  name: gold-trimmed officer's cloak (second edition)
+  name: gold-trimmed officer's cloak
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_coat_banda.rsi
@@ -909,7 +768,7 @@
   parent: ClothingUniformJumpskirtBlackElegantDress
   id: ShlepovendEiSkirtAltBanda
   suffix: Sponsor
-  name: black-and-gold circle skirt (second edition)
+  name: black-and-gold circle skirt
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_skirt_alt_banda.rsi
@@ -925,7 +784,7 @@
   parent: ClothingUniformBase
   id: ShlepovendDuelistOutfitBanda
   suffix: Sponsor
-  name: duelist outfit (second edition)
+  name: duelist outfit
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/duelist_outfit.rsi
@@ -943,7 +802,7 @@
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendEiCombatBanda
   suffix: Sponsor
-  name: black-and-gold tactical turtleneck (second edition)
+  name: black-and-gold tactical turtleneck
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/ei_combat_banda.rsi
@@ -963,15 +822,6 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/street_fighter_jacket_hood.rsi
-
-- type: entity
-  parent: ClothingSponsorHeadBase
-  id: ShlepovendEiCloakHood
-  suffix: Sponsor
-  name: hood
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/ei_cloak_hood.rsi
 
 - type: entity
   parent: ClothingSponsorHeadBase

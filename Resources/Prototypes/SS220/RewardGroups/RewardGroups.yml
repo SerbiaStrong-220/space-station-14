@@ -24,9 +24,7 @@
     ShlepovendBikerGloves: 1
     ShlepovendEiGloves: 1
     ShlepovendEiShoes: 1
-    ShlepovendEiCombat: 1
     ShlepovendEiSkirt: 1
-    ShlepovendEiSkirtAlt: 1
     ShlepovendIdStickerSilverBanda: 1
     ShlepovendIdStickerSilverColoredBanda: 1
     ShlepovendIdStickerBusinessBanda: 1
@@ -86,8 +84,6 @@
     ShlepovendConspiratorMask: 1
     ShlepovendBikeHelmet: 1
     ShlepovendWallet: 1
-    ShlepovendWalletNT: 1
-    ShlepovendWalletUSSP: 1
     ShlepovendWalletWYCI: 1
     ShlepovendInsuranceMedkit: 3
     ShlepovendOxygenTank: 1
@@ -97,24 +93,17 @@
     ShlepovendCharcoalSyringe: 1
     ShlepovendMedipen: 1
     ShlepovendHealthAnalyzer: 1
-    ShlepovendBreathingScarf: 1
     ShlepovendCatEars: 1
     ShlepovendMouseEars: 1
     ShlepovendDriver: 1
-    ShlepovendBlackTouringJacket: 1
-    ShlepovendOliveTouringJacket: 1
-    ShlepovendBrownTouringJacket: 1
     ShlepovendWeldingRedFlame: 1
     ShlepovendPunkCollar: 1
     ShlepovendVeteranBoots: 1
     ShlepovendIdStickerColored: 1
     ShlepovendIdStickerDonut: 1
-    ShlepovendIdStickerBusiness: 1
     ShlepovendIdStickerUssp: 1
     ShlepovendRedGas: 1
-    ShlepovendEiCloak: 1
     ShlepovendEiCloakHoodless: 1
-    ShlepovendEiJacket: 1
     ShlepovendIdStickerGoldSkinBanda: 1
     ShlepovendIdStickerLifetimeBanda: 1
     ShlepovendIdStickerNeonBanda: 1
@@ -156,26 +145,16 @@
     ClothingHeadHatDevilHorns: 1 # Вторая итерация
     ClothingHeadHatHalo: 1 # Вторая итерация
     # Награды по мотивам SS13
-    ShlepovendIdStickerSilver: 1
     ShlepovendIdStickerPrisoner: 1
     ShlepovendIdStickerEmag: 1
     ShlepovendStreetFighterJacket: 1
     ShlepovendUrbanRoninJacket: 1
     ShlepovendSecurityEyepatch: 1
-    ShlepovendIdStickerSilverColored: 1
-    ShlepovendIdStickerGoldSkin: 1
-    ShlepovendIdStickerLifetime: 1
-    ShlepovendIdStickerClown: 1
-    ShlepovendIdStickerNeon: 1
-    ShlepovendIdStickerNeonColored: 1
-    ShlepovendIdStickerMissing: 1
     ShlepovendIdStickerParadise: 1
-    ShlepovendIdStickerOuija: 1
     ShlepovendIdStickerKitty: 1
     ShlepovendIdStickerKittyColored: 1
     ShlepovendIdStickerAnime: 1
     ShlepovendIdStickerJokerge: 1
-    ShlepovendEiMask: 1
     ShlepovendMaidApron: 1
     ShlepovendIdStickerTerminalBanda: 1
     ShlepovendEiCloakBanda: 1
@@ -198,16 +177,13 @@
     # Награды по мотивам SS13
     ShlepovendIdStickerGold: 1
     ShlepovendDuelistJacket: 1
-    ShlepovendDuelistOutfit: 1
     ShlepovendCyberDuelistJacket: 1
     ShlepovendCyberDuelistOutfit: 1
     ShlepovendIdStickerRainbow: 1
     ShlepovendIdStickerSpace: 1
     ShlepovendIdStickerSnake: 1
     ShlepovendIdStickerMagic: 1
-    ShlepovendIdStickerTerminal: 1
     ShlepovendIdStickerBoykisser: 1
-    ShlepovendEiCoat: 2
     ShlepovendRingBoxDiamond: 3
 
 - type: ShlepaRewardGroup

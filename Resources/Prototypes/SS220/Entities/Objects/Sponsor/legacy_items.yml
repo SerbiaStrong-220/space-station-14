@@ -31,34 +31,6 @@
 
 - type: entity
   parent: ShlepovendWalletBase
-  id: ShlepovendWalletNT
-  suffix: Sponsor
-  name: NT wallet
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-    state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
-  - type: Clothing
-    slots: [IDCARD]
-
-- type: entity
-  parent: ShlepovendWalletBase
-  id: ShlepovendWalletUSSP
-  suffix: Sponsor
-  name: USSP wallet
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-    state: icon
-  - type: Item
-    sprite: SS220/Objects/Sponsor/SS13/wallet_ussp.rsi
-  - type: Clothing
-    slots: [IDCARD]
-
-- type: entity
-  parent: ShlepovendWalletBase
   id: ShlepovendWalletWYCI
   suffix: Sponsor
   name: W.Y.C.I. wallet
@@ -136,7 +108,7 @@
   parent: ShlepovendWalletBase
   id: ShlepovendWalletNTBanda
   suffix: Sponsor
-  name: NT wallet (second edition)
+  name: NT wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_nt.rsi
@@ -150,7 +122,7 @@
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSPBanda
   suffix: Sponsor
-  name: USSP wallet (second edition)
+  name: USSP wallet
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/SS13/wallet_usspbanda.rsi
