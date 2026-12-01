@@ -1,0 +1,29 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingOuterSuitCarp
+  id: ShlepovendSharkSuit
+  suffix: Sponsor
+  name: ocean predator costume
+  description: A shark costume with a detachable hood.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Suits/shark_suit.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Suits/shark_suit.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendSharkSuitHood
+
+- type: entity
+  parent: ClothingOuterSuitCarp
+  id: ShlepovendSharkLightSuit
+  suffix: Sponsor
+  name: blue ocean predator costume
+  description: A light-blue shark costume with a detachable hood.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Suits/shark_light_suit.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Suits/shark_light_suit.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendSharkLightSuitHood

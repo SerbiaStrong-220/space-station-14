@@ -34,3 +34,47 @@
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/student_suit_black.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/student_suit_black.rsi
+
+- type: entity
+  parent: ClothingUniformJumpskirtTurtleColorBlack
+  id: ShlepovendEiSkirt
+  suffix: Sponsor
+  name: black-and-gold blouse and skirt
+  description: A blouse and skirt in Etamin's black-and-gold colors.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/ei_skirt.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/ei_skirt.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}
+
+- type: entity
+  parent: ClothingUniformJumpskirtBlackElegantDress
+  id: ShlepovendEiSkirtAltBanda
+  suffix: Sponsor
+  name: black-and-gold circle skirt
+  description: A flared Etamin skirt with gold trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/ei_skirt_alt_banda.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/ei_skirt_alt_banda.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}
+
+- type: entity
+  parent: ClothingSponsorMaidSuit
+  id: ShlepovendMaidSuit
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/maid_suit.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/maid_suit.rsi

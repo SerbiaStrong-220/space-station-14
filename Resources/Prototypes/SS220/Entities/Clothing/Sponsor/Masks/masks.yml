@@ -68,3 +68,90 @@
     sprite: SS220/Clothing/Sponsor/Mask/moryachok.rsi
   - type: BreathMask
   - type: IdentityBlocker
+
+- type: entity
+  parent: ClothingMaskMime
+  id: ShlepovendConspiratorMask
+  suffix: Sponsor
+  name: conspirator's stage mask
+  description: A costume mask with a painted smile and a pointed beard.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/conspirator_mask.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/conspirator_mask.rsi
+
+- type: entity
+  parent: ClothingMaskBase
+  id: ShlepovendRedGas
+  suffix: Sponsor
+  name: red respirator
+  description: A red breathing mask with a connector for an air supply.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/red_gas.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: IdentityBlocker
+    coverage: MOUTH
+
+- type: entity
+  parent: ClothingMaskNeckGaiter
+  id: ShlepovendBreathingScarfBanda
+  suffix: Sponsor
+  name: breathing scarf
+  description: A scarf with a built-in breathing mask.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/breathing_scarf_banda.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/breathing_scarf_banda.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: Mask
+
+- type: entity
+  parent: ClothingMaskBear
+  id: ShlepovendPinkAnimalMask
+  suffix: Sponsor
+  name: pink animal mask
+  description: A costume mask with a pig snout and ears.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
+
+- type: entity
+  parent: ClothingMaskJackal
+  id: ShlepovendLongSnoutedMask
+  suffix: Sponsor
+  name: long-snouted animal mask
+  description: A costume mask shaped like a horse's head.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/long_snouted_mask.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/long_snouted_mask.rsi
+
+- type: entity
+  parent: ClothingMaskBreath
+  id: ShlepovendEiMaskBanda
+  suffix: Sponsor
+  name: black-and-gold respirator
+  description: An Etamin respirator with gold accents.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/ei_mask_banda.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/ei_mask_banda.rsi
+
+- type: entity
+  parent: ClothingMaskRaven
+  id: ShlepovendRavenMask
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi

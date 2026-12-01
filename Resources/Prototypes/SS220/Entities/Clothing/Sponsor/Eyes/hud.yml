@@ -105,3 +105,20 @@
       - state: equipped-HELMET
       - state: equipped-HELMET-unshaded
         shader: unshaded
+
+- type: entity
+  parent: ClothingEyesEyepatchHudSecurity
+  id: ShlepovendSecurityEyepatch
+  suffix: Sponsor
+  name: patrol HUD eyepatch
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Eyes/Hud/security_eyepatch.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-flip
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Eyes/Hud/security_eyepatch.rsi

@@ -48,3 +48,33 @@
   parent: [ ClothingSponsorGlassesJujutsuShlepa, ClothingEyesGlassesSunglasses ]
   id: ClothingSponsorGlassesJujutsuShlepaSunglasses
   suffix: Floppa, Sunglasses
+
+- type: entity
+  parent: ClothingSponsorEyesBase
+  id: ShlepovendAngularOrangeGlasses
+  suffix: Sponsor
+  name: angular orange glasses
+  description: Pointed frames with bright orange lenses.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Eyes/Glasses/angular_orange_glasses.rsi
+
+- type: entity
+  parent: ClothingSponsorEyesBase
+  id: ShlepovendAngularGreenGlasses
+  suffix: Sponsor
+  name: angular green glasses
+  description: Pointed frames with green lenses.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Eyes/Glasses/angular_green_glasses.rsi
+
+- type: entity
+  parent: ClothingSponsorEyesBase
+  id: ShlepovendCinemaGlasses
+  suffix: Sponsor
+  name: stereoscopic cinema glasses
+  description: Red and blue lenses for stereoscopic films.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Eyes/Glasses/cinema_glasses.rsi

@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: Syringe
+  id: ShlepovendCharcoalSyringe
+  suffix: Sponsor
+  name: charcoal syringe
+  description: A syringe filled with charcoal.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      injector:
+        maxVol: 15
+        reagents:
+        - ReagentId: Charcoal
+          Quantity: 15
+  - type: Injector
+    activeModeProtoId: SyringeInjectMode

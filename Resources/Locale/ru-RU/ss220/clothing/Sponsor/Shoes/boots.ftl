@@ -10,3 +10,11 @@ ent-ClothingSponsorBootsMuzhik = ботинки мужика
     .desc = Проложит путь к ближайшим самогонным месторождениям.
 ent-ClothingShoesMoryak = башмаки морячка
     .desc = Тесные матроские башмаки, но хотя бы водонепроницаемые.
+
+ent-ShlepovendFurBoots = меховые сапоги
+    .desc = Высокие сапоги с густой меховой подкладкой.
+ent-ShlepovendNobleBoot = сапоги дворянина
+    .desc = Высокие парадные сапоги с узорной прострочкой.
+ent-ShlepovendVeteranBoots = берцы ветерана
+ent-ShlepovendEiShoes = чёрно-золотые ботинки
+    .desc = Чёрные ботинки на шнуровке с золотыми деталями.

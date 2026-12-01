@@ -122,3 +122,67 @@
     sounds:
       Male: MaleGachi
       Unsexed: MaleGachi
+
+- type: entity
+  parent: ClothingUniformJumpsuitTurtleColorBlack
+  id: ShlepovendCyberDuelistOutfit
+  suffix: Sponsor
+  name: cyber duelist outfit
+  description: A fitted outfit with cybernetic styling.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/cyber_duelist_outfit.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/cyber_duelist_outfit.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ShlepovendEtaminSuit
+  suffix: Sponsor
+  name: black-and-gold suit
+  description: A tailored black-and-gold Etamin suit.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/etamin_suit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ShlepovendDuelistOutfitBanda
+  suffix: Sponsor
+  name: duelist outfit
+  description: A fitted costume modeled after Katarina's outfit.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/duelist_outfit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ShlepovendEtaminFormal
+  suffix: Sponsor
+  name: black-and-gold business suit
+  description: A formal Etamin suit in black and gold.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/etamin_formal.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitTurtleColorBlack
+  id: ShlepovendEiCombatBanda
+  suffix: Sponsor
+  name: black-and-gold tactical turtleneck
+  description: An Etamin tactical turtleneck with gold details.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/ei_combat_banda.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/ei_combat_banda.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}

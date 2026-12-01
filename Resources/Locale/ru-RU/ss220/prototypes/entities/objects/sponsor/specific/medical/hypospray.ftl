@@ -1,0 +1,1 @@
+ent-ShlepovendMedipen = { ent-EmergencyMedipen }

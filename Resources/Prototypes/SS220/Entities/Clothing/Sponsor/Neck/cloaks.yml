@@ -181,3 +181,98 @@
     containers:
       toggleable-clothing: !type:ContainerSlot {}
 
+- type: entity
+  parent: ClothingNeckCloakGoliathCloak
+  id: ShlepovendFurCape
+  suffix: Sponsor
+  name: fur cape
+  description: A shoulder cape trimmed with thick fur.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/fur_cape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendEiCloakHoodless
+  suffix: Sponsor
+  name: black-and-gold cape
+  description: A black shoulder cape with gold edging.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/ei_cloak.rsi
+
+- type: entity
+  parent: [ClothingNeckBase, BaseChameleon]
+  id: ShlepovendColorableCloak
+  suffix: Sponsor
+  name: color-changing cloak
+  description: Choose the color of the fabric using its interaction menu.
+  components:
+  - type: ChameleonClothing
+    slot: [NECK]
+    default: ShlepovendColorableCloakBlack
+    requireTag: ShlepovendCloakColor
+    affectedByEmp: false
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_black.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendColorableCloakBlack
+  name: black color-changing cloak
+  description: Choose the color of the fabric using its interaction menu.
+  components:
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - ShlepovendCloakColor
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_black.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendColorableCloakWhite
+  name: white color-changing cloak
+  description: Choose the color of the fabric using its interaction menu.
+  components:
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - ShlepovendCloakColor
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_white.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendColorableCloakBlue
+  name: blue color-changing cloak
+  description: Choose the color of the fabric using its interaction menu.
+  components:
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - ShlepovendCloakColor
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_blue.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ShlepovendFancyCloak
+  suffix: Sponsor
+  name: fancy cloak
+  description: A dress cloak with decorative trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/fancy_cloak.rsi
+
+- type: entity
+  parent: ClothingNeckCloakVoid
+  id: ShlepovendEiCloakBanda
+  suffix: Sponsor
+  name: gold-trimmed cloak
+  description: A black Etamin cloak with gold trim and a detachable hood.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Cloaks/ei_cloak_banda.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendEiCloakBandaHood

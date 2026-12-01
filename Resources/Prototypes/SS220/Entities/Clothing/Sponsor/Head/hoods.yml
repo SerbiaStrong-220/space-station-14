@@ -23,3 +23,39 @@
     sprite: SS220/Clothing/Sponsor/Head/Hoods/lorovedhood.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Head/Hoods/lorovedhood.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendStreetFighterJacketHood
+  suffix: Sponsor
+  name: hood
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hoods/street_fighter_jacket_hood.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendSharkSuitHood
+  suffix: Sponsor
+  name: hood
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hoods/shark_suit_hood.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendSharkLightSuitHood
+  suffix: Sponsor
+  name: hood
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hoods/shark_light_suit_hood.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendEiCloakBandaHood
+  suffix: Sponsor
+  name: hood
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hoods/ei_cloak_banda_hood.rsi

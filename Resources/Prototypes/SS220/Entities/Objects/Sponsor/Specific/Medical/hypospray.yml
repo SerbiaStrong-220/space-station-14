@@ -1,0 +1,17 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: EmergencyMedipen
+  id: ShlepovendMedipen
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Specific/Medical/sponsor_medipen.rsi
+    layers:
+    - state: icon
+      map: [enum.SolutionContainerLayers.Fill]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Specific/Medical/sponsor_medipen.rsi
+    inhandVisuals: {}
+  - type: SolutionContainerVisuals
+    emptySpriteName: empty

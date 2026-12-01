@@ -39,3 +39,15 @@
     sprite: SS220/Clothing/Sponsor/Neck/Misc/nanamitie.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Neck/Misc/nanamitie.rsi
+
+- type: entity
+  parent: ClothingNeckScarfStripedBlack
+  id: ShlepovendPunkCollar
+  suffix: Sponsor
+  name: punk collar
+  description: A leather collar studded with metal spikes.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Neck/Misc/punk_collar.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Neck/Misc/punk_collar.rsi

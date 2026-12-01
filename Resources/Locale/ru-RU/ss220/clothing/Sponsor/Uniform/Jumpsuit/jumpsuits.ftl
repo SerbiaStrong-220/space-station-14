@@ -16,3 +16,14 @@ ent-ClothingUniformJumpsuitMoryak = костюм морячка
     .desc = Мимская матроска для покорения необъятного океана (самогона).
 ent-ClothingUniformJumpsuitJujutsuShlepa = рубашка офисного работника
     .desc = Рубашка, пропитанная запахом Малазии. От неё веет усталостью, может возьмёте отдых?
+
+ent-ShlepovendCyberDuelistOutfit = киберкостюм Катарины
+    .desc = Облегающий костюм в киберстиле.
+ent-ShlepovendEtaminSuit = чёрно-золотой костюм
+    .desc = Приталенный чёрно-золотой костюм Etamin.
+ent-ShlepovendDuelistOutfitBanda = костюм Катарины
+    .desc = Облегающий костюм по образу Катарины.
+ent-ShlepovendEtaminFormal = чёрно-золотой деловой костюм
+    .desc = Деловой костюм Etamin в чёрно-золотых цветах.
+ent-ShlepovendEiCombatBanda = чёрно-золотая тактическая водолазка
+    .desc = Тактическая водолазка Etamin с золотистыми деталями.

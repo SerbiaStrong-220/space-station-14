@@ -220,3 +220,105 @@
     sprite:  SS220/Clothing/Sponsor/Head/Hats/moryachok.rsi
   - type: Clothing
     sprite:  SS220/Clothing/Sponsor/Head/Hats/moryachok.rsi
+
+- type: entity
+  parent: ClothingHeadHatSombrero
+  id: ShlepovendBlackSombrero
+  suffix: Sponsor
+  name: black sombrero
+  description: A black sombrero with a broad brim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/black_sombrero.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/black_sombrero.rsi
+
+- type: entity
+  parent: ClothingHeadHatTophat
+  id: ShlepovendGoldTopHat
+  suffix: Sponsor
+  name: dark dress top hat
+  description: A black top hat edged with gold trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/gold_top_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/gold_top_hat.rsi
+
+- type: entity
+  parent: ClothingHeadHatRedTophat
+  id: ShlepovendRedTopHat
+  suffix: Sponsor
+  name: red dress top hat
+  description: A red top hat edged with gold trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/red_top_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/red_top_hat.rsi
+
+- type: entity
+  parent: ClothingHeadHatWhiteTophat
+  id: ShlepovendBlueTopHat
+  suffix: Sponsor
+  name: blue dress top hat
+  description: A blue top hat edged with gold trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/blue_top_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/blue_top_hat.rsi
+
+- type: entity
+  parent: ClothingHeadHatStrawHat
+  id: ShlepovendMushroomHat
+  suffix: Sponsor
+  name: mushroom hat
+  description: A costume hat shaped like a mushroom cap.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/mushroom_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/mushroom_hat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ShlepovendFurHat
+  suffix: Sponsor
+  name: fur hat
+  description: A warm cap lined with thick fur.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/fur_hat.rsi
+
+- type: entity
+  parent: ClothingHeadHatCatEars
+  id: ShlepovendMouseEars
+  suffix: Sponsor
+  name: mouse ears
+  description: A headband with a pair of round mouse ears.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/mouse_ears.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/mouse_ears.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendRatMasqueradeMask
+  suffix: Sponsor
+  name: rat masquerade mask
+  description: A full-head rat costume mask.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/rat_masquerade_mask.rsi
+
+- type: entity
+  parent: ClothingHeadHatCatEars
+  id: ShlepovendCatEars
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Hats/cat_ears.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Hats/cat_ears.rsi

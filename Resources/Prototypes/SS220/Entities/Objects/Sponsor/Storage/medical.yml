@@ -1,0 +1,14 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: MedkitFilled
+  id: ShlepovendInsuranceMedkit
+  suffix: Sponsor
+  name: insurance first-aid kit
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/insurance_medkit.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/insurance_medkit.rsi
+    heldPrefix: null

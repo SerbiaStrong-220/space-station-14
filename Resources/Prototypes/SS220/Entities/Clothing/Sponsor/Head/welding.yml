@@ -1,0 +1,32 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingHeadHatWelding
+  id: ShlepovendWeldingWhite
+  suffix: Sponsor
+  name: white welding mask
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_white.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_white.rsi
+
+- type: entity
+  parent: ClothingHeadHatWeldingMaskFlameBlue
+  id: ShlepovendWeldingBlueFlame
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_blue_flame.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_blue_flame.rsi
+
+- type: entity
+  parent: ClothingHeadHatWeldingMaskFlame
+  id: ShlepovendWeldingRedFlame
+  suffix: Sponsor
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_red_flame.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Head/Welding/welding_red_flame.rsi

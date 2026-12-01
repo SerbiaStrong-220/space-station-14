@@ -20,7 +20,7 @@
   name: prisoner ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_prisoner.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_prisoner.rsi
   - type: IdCardSticker
     appearance: ShlepovendCardAppearancePrisoner
 
@@ -30,7 +30,7 @@
   name: wired ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_emag.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_emag.rsi
   - type: IdCardSticker
     appearance: ShlepovendCardAppearanceEmag
 
@@ -40,7 +40,7 @@
   name: gold ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/id_sticker_gold.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold.rsi
   - type: IdCardSticker
     appearance: ShlepovendCardAppearanceGold
 
@@ -50,7 +50,7 @@
   name: colored ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_colored.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_colored.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -58,7 +58,7 @@
   name: donut ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_donut.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_donut.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -66,7 +66,7 @@
   name: crimson ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ussp.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_ussp.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -74,7 +74,7 @@
   name: azure ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_paradise.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_paradise.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -82,7 +82,7 @@
   name: kitty ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_kitty.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -90,7 +90,7 @@
   name: holo-cat ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_kitty_colored.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_kitty_colored.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -98,7 +98,7 @@
   name: raspberry ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_anime.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_anime.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -106,7 +106,7 @@
   name: carnival ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_jokerge.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_jokerge.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -114,7 +114,7 @@
   name: pearl ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_rainbow.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_rainbow.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -122,7 +122,7 @@
   name: space ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_space.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_space.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -130,7 +130,7 @@
   name: snake ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_snake.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_snake.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -138,7 +138,7 @@
   name: magic ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_magic.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_magic.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -146,7 +146,7 @@
   name: pastel ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_boykisser.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_boykisser.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -154,7 +154,7 @@
   name: silver ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_silver_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -162,7 +162,7 @@
   name: holo-silver ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_silver_colored_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_silver_colored_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -170,7 +170,7 @@
   name: business ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_business_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_business_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -178,7 +178,7 @@
   name: clown ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_clown_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_clown_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -186,7 +186,7 @@
   name: magenta ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_missing_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_missing_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -194,7 +194,7 @@
   name: amber ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_gold_skin_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold_skin_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -202,7 +202,7 @@
   name: bronze ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_lifetime_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_lifetime_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -210,7 +210,7 @@
   name: neon ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_neon_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -218,7 +218,7 @@
   name: neon-colored ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_neon_colored_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_neon_colored_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -226,7 +226,7 @@
   name: spirit ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_ouija_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_ouija_banda.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -234,14 +234,15 @@
   name: terminal ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/id_sticker_terminal_banda.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_terminal_banda.rsi
+
 - type: entity
   parent: BaseItem
   id: ShlepovendCardAppearancePrisoner
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_prisoner.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_prisoner.rsi
     state: icon
 
 - type: entity
@@ -250,7 +251,7 @@
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_emag.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_emag.rsi
     state: icon
 
 - type: entity
@@ -259,5 +260,5 @@
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/SS13/Classic/card_appearance_gold.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_gold.rsi
     state: icon

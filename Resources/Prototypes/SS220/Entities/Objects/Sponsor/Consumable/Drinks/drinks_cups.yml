@@ -1,0 +1,13 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: DrinkBaseMug
+  id: ShlepovendGoldenMug
+  suffix: Sponsor
+  name: gilded mug
+  description: A mug with a gilded finish.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/golden_mug.rsi
+  - type: SolutionContainerVisuals
+    maxFillLevels: 2

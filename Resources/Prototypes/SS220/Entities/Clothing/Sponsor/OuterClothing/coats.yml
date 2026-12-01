@@ -184,3 +184,178 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ShlepovendFurCoat
+  suffix: Sponsor
+  name: fur coat
+  description: A heavy coat with a thick fur collar.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/fur_coat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/fur_coat.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendStreetFighterJacket
+  suffix: Sponsor
+  name: street fighter jacket
+  description: A red jacket with a hood and sleeves cut short.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/street_fighter_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/street_fighter_jacket.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendStreetFighterJacketHood
+
+- type: entity
+  parent: ClothingOuterCoatGentle
+  id: ShlepovendUrbanRoninJacket
+  suffix: Sponsor
+  name: urban ronin jacket
+  description: A high-collared jacket with broad shoulders.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/urban_ronin_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/urban_ronin_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterHoodieBlack
+  id: ShlepovendDuelistJacket
+  suffix: Sponsor
+  name: duelist jacket
+  description: A short jacket with a close fit.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/duelist_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/duelist_jacket.rsi
+
+- type: entity
+  parent: ClothingSponsorCyberJacketRnD
+  id: ShlepovendCyberDuelistJacket
+  suffix: Sponsor
+  name: cyber duelist jacket
+  description: A short jacket with luminous inserts.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/cyber_duelist_jacket.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/cyber_duelist_jacket.rsi
+    clothingVisuals: {}
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendDriver
+  suffix: Sponsor
+  name: driver jacket
+  description: A driver's jacket with a front zipper.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/driver.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-open
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/driver.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-unzip-verb
+    foldVerbText: fold-zip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: open
+    foldedHeldPrefix: open
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendSilverTouringJacket
+  suffix: Sponsor
+  name: silver touring jacket
+  description: A silver jacket from the touring band's wardrobe.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/silver_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/silver_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBlackTouringJacketBanda
+  suffix: Sponsor
+  name: black touring jacket
+  description: A black touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/black_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/black_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendOliveTouringJacketBanda
+  suffix: Sponsor
+  name: olive touring jacket
+  description: An olive touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/olive_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/olive_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBrownTouringJacketBanda
+  suffix: Sponsor
+  name: brown touring jacket
+  description: A brown touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/brown_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/brown_touring_jacket.rsi
+
+- type: entity
+  parent: ClothingOuterCoatTrench
+  id: ShlepovendEiJacketBanda
+  suffix: Sponsor
+  name: black-and-gold leather jacket
+  description: A leather Etamin jacket with a front zipper.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-open
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-unzip-verb
+    foldVerbText: fold-zip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: open
+    foldedHeldPrefix: open
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ShlepovendEiCoatBanda
+  suffix: Sponsor
+  name: gold-trimmed officer's cloak
+  description: A black Etamin officer's coat with gold detailing.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_coat_banda.rsi
