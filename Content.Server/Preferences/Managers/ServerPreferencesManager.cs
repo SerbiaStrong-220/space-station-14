@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Corvax.Sponsors;
 using Content.Server.Database;
+using Content.Server.GameTicking;
 using Content.Server.SS220.Signature;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
@@ -12,15 +13,18 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Players;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
+using Content.Shared.SS220.Preferences;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Systems;
 using Content.Shared.Traits;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
+using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -44,6 +48,7 @@ namespace Content.Server.Preferences.Managers
         [Dependency] private readonly UserDbDataManager _userDb = default!;
         [Dependency] private readonly SponsorsManager _sponsors = default!;
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private readonly IEntityManager _entityManager = default!; //SS220-third-floppa-iteration
         [Dependency] private readonly MarkingManager _marking = default!;
         [Dependency] private readonly ISerializationManager _serialization = default!;
 
@@ -59,6 +64,7 @@ namespace Content.Server.Preferences.Managers
             _netManager.RegisterNetMessage<MsgPreferencesAndSettings>();
             _netManager.RegisterNetMessage<MsgSelectCharacter>(HandleSelectCharacterMessage);
             _netManager.RegisterNetMessage<MsgUpdateCharacter>(HandleUpdateCharacterMessage);
+            _netManager.RegisterNetMessage<MsgSponsorCharacterSaveResult>(); //SS220-third-floppa-iteration
             _netManager.RegisterNetMessage<MsgDeleteCharacter>(HandleDeleteCharacterMessage);
             _netManager.RegisterNetMessage<MsgUpdateConstructionFavorites>(HandleUpdateConstructionFavoritesMessage);
             _sawmill = _log.GetSawmill("prefs");
@@ -250,25 +256,53 @@ namespace Content.Server.Preferences.Managers
             // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
             if (message.Profile == null)
                 _sawmill.Error($"User {userId} sent a {nameof(MsgUpdateCharacter)} with a null profile in slot {message.Slot}.");
+            //SS220-third-floppa-iteration begin
             else
-                await SetProfile(userId, message.Slot, message.Profile);
+            {
+                var reportResult = _prototypeManager.TryIndex(message.Profile.Species, out var species) && species.RequiresSponsor;
+                var error = await SetProfile(userId, message.Slot, message.Profile);
+                if (reportResult && message.MsgChannel.IsConnected)
+                {
+                    _netManager.ServerSendMessage(new MsgSponsorCharacterSaveResult { Slot = message.Slot, Error = error },
+                        message.MsgChannel);
+                }
+            }
+            //SS220-third-floppa-iteration end
         }
 
-        public async Task SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile)
+        public async Task<LocId?> SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile) //SS220-third-floppa-iteration
         {
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
                 _sawmill.Error($"Tried to modify user {userId} preferences before they loaded.");
-                return;
+                return "character-save-failed"; //SS220-third-floppa-iteration
             }
 
             if (slot < 0 || slot >= GetMaxUserCharacterSlots(userId)) // Corvax-Sponsors
             {
-                return;
+                return "character-save-failed"; //SS220-third-floppa-iteration
             }
 
             var curPrefs = prefsData.Prefs!;
             var session = _playerManager.GetSessionById(userId);
+
+            //SS220-third-floppa-iteration begin
+            if (session == null)
+                return "character-save-failed";
+
+            var requiresSponsor = _prototypeManager.TryIndex(profile.Species, out var species) && species.RequiresSponsor;
+            if (requiresSponsor)
+            {
+                if (!species!.HasRequiredSponsorTier(session.ContentData()?.SponsorInfo?.Tiers))
+                    return "sponsor-character-save-tier-required";
+
+                if (_entityManager.System<GameTicker>().RunLevel != GameRunLevel.PreRoundLobby &&
+                    (!curPrefs.Characters.TryGetValue(slot, out var savedProfile) || savedProfile.Species != profile.Species))
+                {
+                    return "sponsor-character-save-round-started";
+                }
+            }
+            //SS220-third-floppa-iteration end
 
             profile.EnsureValid(session, _dependencies);
 
@@ -277,10 +311,38 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
+            var selectedSlot = requiresSponsor ? curPrefs.SelectedCharacterIndex : slot; //SS220-third-floppa-iteration
+            prefsData.Prefs = new PlayerPreferences(profiles, selectedSlot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
-            if (session != null && ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+            //SS220-third-floppa-iteration begin
+            if (ShouldStorePrefs(session.Channel.AuthType))
+            {
+                try
+                {
+                    await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                }
+                catch (Exception exception) when (requiresSponsor)
+                {
+                    _sawmill.Error($"Failed to save character slot {slot} for {userId}: {exception}");
+                    var latest = prefsData.Prefs!;
+                    if (ReferenceEquals(latest.Characters.GetValueOrDefault(slot), profile))
+                    {
+                        var restored = new Dictionary<int, HumanoidCharacterProfile>(latest.Characters);
+                        if (curPrefs.Characters.TryGetValue(slot, out var previous))
+                            restored[slot] = previous;
+                        else
+                            restored.Remove(slot);
+
+                        prefsData.Prefs = new PlayerPreferences(restored, latest.SelectedCharacterIndex,
+                            latest.AdminOOCColor, latest.ConstructionFavorites);
+                    }
+
+                    return "character-save-failed";
+                }
+            }
+
+            return null;
+            //SS220-third-floppa-iteration end
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)

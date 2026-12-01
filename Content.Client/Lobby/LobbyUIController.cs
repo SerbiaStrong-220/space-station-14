@@ -1,6 +1,8 @@
+using System.Threading.Tasks;
 using Content.Client.Guidebook;
 using Content.Client.Lobby.UI;
 using Content.Client.Players.PlayTimeTracking;
+using Content.Client.SS220.Discord;
 using Content.Shared.CCVar;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -30,11 +32,13 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
     [Dependency] private readonly IStateManager _stateManager = default!;
     [Dependency] private readonly JobRequirementsManager _requirements = default!;
     [Dependency] private readonly MarkingManager _markings = default!;
+    [Dependency] private readonly DiscordPlayerInfoManager _discord = default!; //SS220-third-floppa-iteration
     [UISystemDependency] private readonly GuidebookSystem _guide = default!;
 
     private CharacterSetupGui? _characterSetup;
     private HumanoidProfileEditor? _profileEditor;
     private CharacterSetupGuiSavePanel? _savePanel;
+    private bool _savingProfile; //SS220-third-floppa-iteration
 
     /// <summary>
     /// This is the characher preview panel in the chat. This should only update if their character updates.
@@ -54,6 +58,7 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         _prototypeManager.PrototypesReloaded += OnProtoReload;
         _preferencesManager.OnServerDataLoaded += PreferencesDataLoaded;
         _requirements.Updated += OnRequirementsUpdated;
+        _discord.SponsorStatusChanged += RefreshSpecies; //SS220-third-floppa-iteration
 
         _configurationManager.OnValueChanged(CCVars.FlavorText, args =>
         {
@@ -75,6 +80,8 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
 
         return null;
     }
+
+    internal void RefreshSpecies() => _profileEditor?.RefreshSpecies(); //SS220-third-floppa-iteration
 
     private void OnRequirementsUpdated()
     {
@@ -187,21 +194,54 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         _profileEditor?.RefreshLoadouts();
     }
 
-    private void SaveProfile()
+    //SS220-third-floppa-iteration begin
+    private async void SaveProfile() => await TrySaveProfile();
+
+    private async Task<bool> TrySaveProfile()
     {
         DebugTools.Assert(EditedProfile != null);
 
-        if (EditedProfile == null || EditedSlot == null)
-            return;
+        if (_savingProfile || _profileEditor is not { Profile: { } profile, CharacterSlot: { } slot } editor ||
+            _preferencesManager.Preferences == null)
+        {
+            return false;
+        }
 
-        var selected = _preferencesManager.Preferences?.SelectedCharacterIndex;
+        _savingProfile = true;
+        try
+        {
+            editor.SetSaveError(Loc.GetString("character-save-pending"));
+            var error = await _preferencesManager.UpdateCharacter(profile.Clone(), slot);
+            if (editor != _profileEditor)
+                return false;
 
-        if (selected == null)
-            return;
+            if (error is { } reason)
+            {
+                if (editor.CharacterSlot == slot)
+                    editor.SetSaveError(Loc.GetString(reason));
 
-        _preferencesManager.UpdateCharacter(EditedProfile, EditedSlot.Value);
-        ReloadCharacterSetup();
+                return false;
+            }
+
+            if (editor.CharacterSlot != slot || !ReferenceEquals(editor.Profile, profile))
+            {
+                if (editor.CharacterSlot == slot)
+                    editor.SetSaveError(null);
+
+                _characterSetup?.ReloadCharacterPickers();
+                RefreshLobbyPreview();
+                return false;
+            }
+
+            ReloadCharacterSetup();
+            return true;
+        }
+        finally
+        {
+            _savingProfile = false;
+        }
     }
+    //SS220-third-floppa-iteration end
 
     private void CloseProfileEditor()
     {
@@ -224,14 +264,19 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
 
         _savePanel = new CharacterSetupGuiSavePanel();
 
-        _savePanel.SaveButton.OnPressed += _ =>
+        //SS220-third-floppa-iteration begin
+        var savePanel = _savePanel;
+        savePanel.SaveButton.OnPressed += async _ =>
         {
-            SaveProfile();
+            savePanel.SaveButton.Disabled = true;
+            savePanel.NoSaveButton.Disabled = true;
+            var saved = await TrySaveProfile();
+            savePanel.Close();
 
-            _savePanel.Close();
-
-            CloseProfileEditor();
+            if (saved)
+                CloseProfileEditor();
         };
+        //SS220-third-floppa-iteration end
 
         _savePanel.NoSaveButton.OnPressed += _ =>
         {

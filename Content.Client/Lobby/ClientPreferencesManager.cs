@@ -1,9 +1,12 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Content.Client.Corvax.Sponsors;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Preferences;
+using Content.Shared.SS220.Preferences;
 using Robust.Client;
 using Robust.Client.Player;
+using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -20,6 +23,10 @@ namespace Content.Client.Lobby
         [Dependency] private readonly IClientNetManager _netManager = default!;
         [Dependency] private readonly IBaseClient _baseClient = default!;
         [Dependency] private readonly IPlayerManager _playerManager = default!;
+        //SS220-third-floppa-iteration begin
+        [Dependency] private readonly IPrototypeManager _prototypes = default!;
+        private readonly Dictionary<int, TaskCompletionSource<LocId?>> _sponsorSaves = new();
+        //SS220-third-floppa-iteration end
 
         public event Action? OnServerDataLoaded;
 
@@ -30,6 +37,7 @@ namespace Content.Client.Lobby
         {
             _netManager.RegisterNetMessage<MsgPreferencesAndSettings>(HandlePreferencesAndSettings);
             _netManager.RegisterNetMessage<MsgUpdateCharacter>();
+            _netManager.RegisterNetMessage<MsgSponsorCharacterSaveResult>(OnSponsorSaveResult); //SS220-third-floppa-iteration
             _netManager.RegisterNetMessage<MsgSelectCharacter>();
             _netManager.RegisterNetMessage<MsgDeleteCharacter>();
 
@@ -42,6 +50,11 @@ namespace Content.Client.Lobby
             {
                 Settings = default!;
                 Preferences = default!;
+                //SS220-third-floppa-iteration begin
+                foreach (var save in _sponsorSaves.Values)
+                    save.TrySetResult("character-save-failed");
+                _sponsorSaves.Clear();
+                //SS220-third-floppa-iteration end
             }
         }
 
@@ -60,19 +73,48 @@ namespace Content.Client.Lobby
             _netManager.ClientSendMessage(msg);
         }
 
-        public void UpdateCharacter(HumanoidCharacterProfile profile, int slot)
+        public async Task<LocId?> UpdateCharacter(HumanoidCharacterProfile profile, int slot) //SS220-third-floppa-iteration
         {
             var collection = IoCManager.Instance!;
             profile.EnsureValid(_playerManager.LocalSession!, collection);
-            var characters = new Dictionary<int, HumanoidCharacterProfile>(Preferences.Characters) {[slot] = profile};
-            Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
             var msg = new MsgUpdateCharacter
             {
                 Profile = profile,
                 Slot = slot
             };
-            _netManager.ClientSendMessage(msg);
+            //SS220-third-floppa-iteration begin
+            if (_sponsorSaves.ContainsKey(slot))
+                return "character-save-pending";
+
+            if (_prototypes.Index(profile.Species).RequiresSponsor)
+            {
+                var previous = Preferences.Characters.GetValueOrDefault(slot);
+                var save = new TaskCompletionSource<LocId?>();
+                _sponsorSaves.Add(slot, save);
+                _netManager.ClientSendMessage(msg);
+
+                if (await save.Task is { } error)
+                    return error;
+
+                if (!ReferenceEquals(Preferences.Characters.GetValueOrDefault(slot), previous))
+                    return "character-save-failed";
+            }
+            else
+            {
+                _netManager.ClientSendMessage(msg);
+            }
+
+            var characters = new Dictionary<int, HumanoidCharacterProfile>(Preferences.Characters) { [slot] = profile };
+            Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
+            return null;
         }
+
+        private void OnSponsorSaveResult(MsgSponsorCharacterSaveResult result)
+        {
+            if (_sponsorSaves.Remove(result.Slot, out var save))
+                save.TrySetResult(result.Error);
+        }
+        //SS220-third-floppa-iteration end
 
         public void CreateCharacter(HumanoidCharacterProfile profile)
         {
@@ -86,11 +128,7 @@ namespace Content.Client.Lobby
                 throw new InvalidOperationException("Out of character slots!");
             }
 
-            var l = lowest.Value;
-            characters.Add(l, profile);
-            Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
-
-            UpdateCharacter(profile, l);
+            _ = UpdateCharacter(profile, lowest.Value); //SS220-third-floppa-iteration
         }
 
         public void DeleteCharacter(HumanoidCharacterProfile profile)

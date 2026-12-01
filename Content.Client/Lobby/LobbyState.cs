@@ -169,6 +169,7 @@ namespace Content.Client.Lobby
         {
             UpdateLobbyBackground();
             UpdateLobbyUi();
+            _userInterfaceManager.GetUIController<LobbyUIController>().RefreshSpecies(); //SS220-third-floppa-iteration
         }
 
         private void LobbyLateJoinStatusUpdated()

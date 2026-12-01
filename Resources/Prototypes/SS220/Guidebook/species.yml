@@ -8,3 +8,8 @@
   name: species-name-ipc
   text: /ServerInfo/SS220/Guidebook/Mobs/Ipc.xml
 
+- type: guideEntry
+  id: Skrell
+  name: species-name-skrell
+  text: /ServerInfo/SS220/Guidebook/Mobs/Skrell.xml
+

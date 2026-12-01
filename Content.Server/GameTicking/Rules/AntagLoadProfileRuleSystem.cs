@@ -34,7 +34,9 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
             : HumanoidCharacterProfile.RandomWithSpecies();
 
 
-        if (profile?.Species is not { } speciesId || !_proto.Resolve(speciesId, out var species))
+        //SS220-third-floppa-iteration begin
+        if (profile?.Species is not { } speciesId || !_proto.Resolve(speciesId, out var species) || species.RequiresSponsor)
+        //SS220-third-floppa-iteration end
         {
             species = _proto.Index<SpeciesPrototype>(HumanoidCharacterProfile.DefaultSpecies);
         }
@@ -44,6 +46,11 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
         {
             species = _proto.Index(ent.Comp.SpeciesOverride.Value);
         }
+
+        //SS220-third-floppa-iteration begin
+        if (species.RequiresSponsor)
+            species = _proto.Index(HumanoidCharacterProfile.DefaultSpecies);
+        //SS220-third-floppa-iteration end
 
         args.Entity = Spawn(species.Prototype);
         if (profile?.WithSpecies(species.ID) is { } humanoidProfile)
