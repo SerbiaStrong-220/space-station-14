@@ -2660,11 +2660,11 @@
 #SS220-uplink-200tc begin
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 150
+      Telecrystal: 170
     MediumDynamic:
-      Telecrystal: 120
+      Telecrystal: 140
     HardDynamic:
-      Telecrystal: 100
+      Telecrystal: 120
 #SS220-uplink-200tc end
   categories:
   - UplinkWearables
