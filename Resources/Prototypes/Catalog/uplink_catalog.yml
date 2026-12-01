@@ -2656,7 +2656,7 @@
   icon: { sprite: /Textures/Structures/Storage/Crates/syndicate.rsi, state: icon }
   productEntity: CrateCybersunJuggernautBundle
   cost:
-    Telecrystal: 120 #SS220-uplink-200tc
+    Telecrystal: 140 #SS220-uplink-200tc
 #SS220-uplink-200tc begin
   dynamicsPrices:
     LightDynamic:
