@@ -495,15 +495,15 @@
   icon: {sprite: /Textures/Clothing/OuterClothing/Vests/webvest.rsi, state: icon}
   productEntity: ClothingBackpackDuffelSyndicateFilledAssaultSuit
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
+    Telecrystal: 40 #SS220-uplink-200tc
 #SS220-uplink-200tc begin
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 110
+      Telecrystal: 90
     MediumDynamic:
-      Telecrystal: 80
+      Telecrystal: 70
     HardDynamic:
-      Telecrystal: 72
+      Telecrystal: 62
 #SS220-uplink-200tc end
   categories:
   - UplinkWearables
