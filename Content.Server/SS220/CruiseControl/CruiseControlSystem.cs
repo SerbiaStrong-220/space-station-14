@@ -1,7 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Shuttles.Components;
-using Content.Server.Shuttles.Systems; //SS220 GyroPowerUpdate
+using Content.Server.Shuttles.Systems;
 using Content.Shared.SS220.CruiseControl;
 
 namespace Content.Server.SS220.CruiseControl;
@@ -43,7 +43,7 @@ public sealed class CruiseControlSystem : EntitySystem
         var gyro = EnsureComp<ShuttleGyroPowerComponent>(shuttleUid);
         gyro.Power = power;
         Dirty(shuttleUid, gyro);
-        _shuttleConsole.RefreshShuttleConsoles(shuttleUid); //SS220 GyroPowerUpdate
+        _shuttleConsole.RefreshShuttleConsoles(shuttleUid);
     }
     /*SS220 GyroPowerUpdate End*/
 
