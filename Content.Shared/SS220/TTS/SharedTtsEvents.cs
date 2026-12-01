@@ -22,18 +22,23 @@ public sealed class ReceiveTtsCVarChanged(bool value) : EntityEventArgs
 {
     public bool Value { get; init; } = value;
 }
-public sealed class TelepathySpokeEvent(EntityUid source, string message, EntityUid[] receivers, ProtoId<TelepathyChannelPrototype>? channel) : EntityEventArgs
+public sealed class TelepathySpokeEvent(
+    EntityUid source,
+    string message,
+    EntityUid[] receivers,
+    ProtoId<TelepathyChannelPrototype> channel,
+    ProtoId<TelepathyChannelPrototype> hearingChannel) : EntityEventArgs
 {
     public readonly EntityUid Source = source;
     public readonly string Message = message;
     public readonly EntityUid[] Receivers = receivers;
-    public readonly ProtoId<TelepathyChannelPrototype>? Channel = channel;
+    public readonly ProtoId<TelepathyChannelPrototype> Channel = channel;
+    public readonly ProtoId<TelepathyChannelPrototype> HearingChannel = hearingChannel;
 }
 
-public sealed class TelepathyTtsSendAttemptEvent(EntityUid user, ProtoId<TelepathyChannelPrototype>? channel) : CancellableEntityEventArgs
+public sealed class TelepathyTtsSendAttemptEvent(ProtoId<TelepathyChannelPrototype> channel) : CancellableEntityEventArgs
 {
-    public EntityUid User = user;
-    public readonly ProtoId<TelepathyChannelPrototype>? Channel = channel;
+    public readonly ProtoId<TelepathyChannelPrototype> Channel = channel;
 }
 
 public sealed partial class RadioTtsSendAttemptEvent(RadioChannelPrototype channel) : CancellableEntityEventArgs

@@ -142,7 +142,8 @@ public partial class TtsSystem
         {
             SpeakerData = speakerData.Value,
             Text = args.Message,
-            ChannelPrototype = args.Channel,
+            Channel = args.Channel,
+            HearingChannel = args.HearingChannel,
             Receivers = [.. EntitiesToSessions(args.Receivers)],
         };
 

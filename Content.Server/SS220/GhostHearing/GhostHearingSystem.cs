@@ -141,16 +141,10 @@ public sealed partial class GhostHearingSystem : SharedGhostHearingSystem
 
     private void OnTelepathyAttempt(Entity<GhostHearingComponent> ent, ref TelepathyTtsSendAttemptEvent ev)
     {
-        if (!TryComp<GhostHearingComponent>(ev.User, out var ghost))
+        if (!_prototypeManager.TryIndex(ev.Channel, out var channel))
             return;
 
-        if (ev.Channel is null)
-            return;
-
-        if (!_prototypeManager.TryIndex(ev.Channel, out var channelProto))
-            return;
-
-        if (ghost.RadioChannels.TryGetValue(channelProto, out var canHear) && !canHear)
+        if (ent.Comp.RadioChannels.TryGetValue(channel, out var canHear) && !canHear)
             ev.Cancel();
     }
 
