@@ -174,14 +174,6 @@ namespace Content.Client.Entry
         {
             base.PostInit();
 
-            //SS220-disable-hold-to-attack-ranged begin
-            if (_configManager.GetCVar(CCVars.ControlHoldToAttackRanged))
-            {
-                _configManager.SetCVar(CCVars.ControlHoldToAttackRanged, false);
-                _configManager.SaveToFile();
-            }
-            //SS220-disable-hold-to-attack-ranged end
-
             _stylesheetManager.Initialize();
 
             // Setup key contexts

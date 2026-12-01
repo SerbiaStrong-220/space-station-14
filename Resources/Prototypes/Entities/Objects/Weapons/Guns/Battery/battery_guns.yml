@@ -262,7 +262,7 @@
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Battery/makeshift.rsi #SS220 resprite
   - type: BatteryAmmoProvider
-    proto: RedMediumLaser #SS220-makeshift-laser-tweak
+    proto: RedMediumLaser #SS220-balance-update
     fireCost: 62.5
   - type: Battery
     maxCharge: 500
