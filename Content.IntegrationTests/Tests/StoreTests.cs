@@ -33,17 +33,6 @@ public sealed class StoreTests : GameTest
 ";
 
     [Test]
-    [Ignore("""
-        This currently causes the client to crash, failing the test.
-        When this is fixed, this test should be removed and StoreDiscountAndRefund
-        should just use the default pair config.
-    """)]
-    public async Task StoreDiscountAndRefundWithClient()
-    {
-        await StoreDiscountAndRefund();
-    }
-
-    [Test]
     [PairConfig(nameof(PsDisconnected))]
     public async Task StoreDiscountAndRefund()
     {
@@ -90,7 +79,7 @@ public sealed class StoreTests : GameTest
             var mind = mindSystem.CreateMind(null);
             mindSystem.TransferTo(mind, human, mind: mind);
 
-            FixedPoint2 originalBalance = 20;
+            FixedPoint2 originalBalance = 200; //SS220-uplink-200tc
             uplinkSystem.AddUplink(human, originalBalance, out var notes, pda, true);
 
             Assert.That(notes != null);
