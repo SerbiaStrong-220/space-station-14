@@ -171,10 +171,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         gun.Comp.ShootCoordinates = GetCoordinates(msg.Coordinates);
         gun.Comp.Target = GetEntity(msg.Target);
         AttemptShoot(user.Value, gun);
-        //SS220-disable-hold-to-attack-ranged begin
+        //SS220-balance-update begin
         // if (msg.Continuous)
         //     gun.Comp.ShotCounter = 0;
-        //SS220-disable-hold-to-attack-ranged end
+        //SS220-balance-update end
     }
 
     private void OnStopShootRequest(RequestStopShootEvent ev, EntitySessionEventArgs args)
