@@ -62,12 +62,11 @@ public abstract partial class SharedPathologySystem
     /// <summary>
     /// Localized name of the current level with the stack count, as shown on body dolls and in reports.
     /// </summary>
-    public static string GetLabel(PathologyPrototype prototype, PathologyInstanceData data)
+    public string GetLabel(PathologyPrototype prototype, PathologyInstanceData data)
     {
-        // the static Loc, the system's own one is an instance member
-        var name = Robust.Shared.Localization.Loc.GetString(GetName(prototype, data));
+        var name = Loc.GetString(GetName(prototype, data));
         return data.StackCount > OneStack
-            ? Robust.Shared.Localization.Loc.GetString("pathology-hud-entry-with-stack", ("name", name), ("count", data.StackCount))
+            ? Loc.GetString("pathology-hud-entry-with-stack", ("name", name), ("count", data.StackCount))
             : name;
     }
 
@@ -265,7 +264,8 @@ public abstract partial class SharedPathologySystem
     /// Lowers the pathology to <paramref name="toLevel"/> or by one level if it isn't set,
     /// e.g. when surgery repairs a failed organ back to damaged.
     /// Effects of the dropped levels are removed and the stack count is set to <paramref name="stackCount"/>.
-    /// Returns false if the pathology is absent or already at or below the target level.
+    /// Raises <see cref="PathologyRemoveAttempt"/>, e.g. a failure of a rotten organ is not lowered.
+    /// Returns false if the pathology is absent, already at or below the target level or the attempt was cancelled.
     /// </summary>
     public bool TryRegressPathology(Entity<PathologyHolderComponent?> entity, ProtoId<PathologyPrototype> pathologyId, int stackCount = 1, int? toLevel = null)
     {
@@ -280,6 +280,11 @@ public abstract partial class SharedPathologySystem
 
         var targetLevel = toLevel ?? instanceData.Level - 1;
         if (targetLevel < 0 || targetLevel >= instanceData.Level)
+            return false;
+
+        var ev = new PathologyRemoveAttempt(pathologyId, instanceData.Level);
+        RaiseLocalEvent(entity, ref ev);
+        if (ev.Cancelled)
             return false;
 
         var previousLevel = instanceData.Level;

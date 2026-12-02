@@ -28,6 +28,3 @@ ent-ClothingBackpackDuffelSyndicateFilledWeaponPistolViperToy = { ent-ClothingBa
 ent-ClothingBackpackDuffelSyndicateFilledWeaponSniperMosinToy = { ent-ClothingBackpackDuffelSyndicate }
     .suffix = набор "Кардашев-Мосин", Игрушечный
     .desc = { ent-ClothingBackpackDuffelSyndicate.desc }
-ent-ClothingBackpackDuffelSyndicateSurgery = { ent-ClothingBackpackDuffelSyndicateMedical }
-    .suffix = хирургический набор, Синдикат
-    .desc = Большой вещмешок с полным набором хирургических инструментов.

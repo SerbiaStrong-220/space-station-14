@@ -353,6 +353,7 @@ public sealed partial class SurgeryPuppetBox : Control
         var zoneEntries = new Dictionary<SurgeryPuppetPart, List<string>>();
         if (holder != null)
         {
+            var pathology = _entityManager.System<SharedPathologySystem>();
             foreach (var (pathologyId, instanceData) in holder.ActivePathologies)
             {
                 if (!_prototypeManager.Resolve(pathologyId, out var pathologyProto))
@@ -361,7 +362,7 @@ public sealed partial class SurgeryPuppetBox : Control
                 if (pathologyProto.TargetZone is not { } zone)
                     continue;
 
-                var label = SharedPathologySystem.GetLabel(pathologyProto, instanceData);
+                var label = pathology.GetLabel(pathologyProto, instanceData);
 
                 if (!zoneEntries.TryGetValue(zone, out var entries))
                 {

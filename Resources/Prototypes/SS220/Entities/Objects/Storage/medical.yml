@@ -33,29 +33,6 @@
         - id: BodyAnalyzer
 
 - type: entity
-  parent: ClothingBackpackDuffelSyndicateMedicalBundle
-  id: ClothingBackpackDuffelSyndicateSurgery
-  name: syndicate surgical duffel bag
-  description: A large duffel bag containing a full suite of surgical tools.
-  components:
-  - type: EntityTableContainerFill
-    containers:
-      storagebase: !type:AllSelector
-        children:
-        - id: Scalpel
-        - id: Retractor
-        - id: Hemostat
-        - id: Cautery
-        - id: SawElectric
-        - id: Drill
-        - id: BoneSetter
-        - id: BoneGel
-        - id: AmputationShears
-        - id: SurgeryDrapes
-        - id: BodyAnalyzer
-        - id: ClothingHandsGlovesNitrile
-
-- type: entity
   parent: BoxCardboard
   id: SurgeryMedkit
   name: surgery medkit

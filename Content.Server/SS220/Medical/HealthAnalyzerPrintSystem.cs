@@ -40,6 +40,7 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!; // SS220-health-analyzer-report
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedPathologySystem _pathology = default!;
 
     public override void Initialize()
     {
@@ -244,7 +245,7 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
             if (!_prototypeManager.Resolve(pathologyId, out var pathologyProto))
                 continue;
 
-            var label = SharedPathologySystem.GetLabel(pathologyProto, instanceData);
+            var label = _pathology.GetLabel(pathologyProto, instanceData);
 
             if (pathologyProto.TargetZone is not { } zone)
             {

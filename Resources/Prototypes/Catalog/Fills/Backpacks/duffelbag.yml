@@ -42,6 +42,12 @@
         - id: ScalpelAdvanced
         - id: ClothingHandsGlovesNitrile
         - id: EmergencyRollerBedSpawnFolded
+        #SS220-surgery-update begin
+        - id: SurgeryDrapes
+        - id: BoneGel
+        - id: AmputationShears
+        - id: BodyAnalyzer
+        #SS220-surgery-update end
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateMedicalBundle

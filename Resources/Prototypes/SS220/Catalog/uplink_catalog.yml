@@ -331,7 +331,7 @@
   id: UplinkSyndicateSurgeryBundle
   name: uplink-duffel-surgery-name
   description: uplink-duffel-surgery-desc
-  productEntity: ClothingBackpackDuffelSyndicateSurgery
+  productEntity: ClothingBackpackDuffelSyndicateFilledMedical
   discountCategory: usualDiscounts
   discountDownTo:
     Telecrystal: 5
