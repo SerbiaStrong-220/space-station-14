@@ -96,6 +96,11 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.Layer.Equals(ent.Comp.Layer))
             return;
 
+        //SS220-surgery-update begin
+        if (IsProsthesisMismatch(args.Args.Organ, ent))
+            return;
+        //SS220-surgery-update end
+
         SetOrganAppearance(ent, other.Data);
     }
 
@@ -106,6 +111,11 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
         if (!other.MarkingData.Layers.SetEquals(ent.Comp.MarkingData.Layers))
             return;
+
+        //SS220-surgery-update begin
+        if (IsProsthesisMismatch(args.Args.Organ, ent))
+            return;
+        //SS220-surgery-update end
 
         SetOrganMarkings(ent, other.Markings);
     }
