@@ -28,7 +28,10 @@
   abstract: true
   id: BaseSyringeMode
   # SS220 injector-quick-transfer bgn
-  quickTransferAmounts: [1, 5, 15]
+  quickTransferAmounts:
+  - 1
+  - 5
+  - 15
   # SS220 injector-quick-transfer end
   transferAmounts:
   - 1 # SS220-add-1-transfer
@@ -49,6 +52,13 @@
   id: BaseBluespaceSyringeMode
   mobTime: 2.5
   delayPerVolume: 0.05
+  # SS220 injector-quick-transfer bgn
+  quickTransferAmounts:
+  - 1
+  - 5
+  - 15
+  - 50
+  # SS220 injector-quick-transfer end
   transferAmounts:
   - 1 # SS220-add-1-transfer
   - 5
