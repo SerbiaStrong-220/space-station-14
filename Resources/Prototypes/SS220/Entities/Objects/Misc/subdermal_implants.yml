@@ -85,6 +85,68 @@
     - RightArmProjectileFragment: -1
     - LeftLegProjectileFragment: -1
     - RightLegProjectileFragment: -1
+    # one per activation: organ failure first, then open fracture, artery, necrosis, hairline fracture, dislocation; brain traumas are not healed
+    priorityRegress:
+    - HeartDamage
+    - LungDamage
+    - LiverDamage
+    - StomachDamage
+    - RetinaDamage
+    regressStackCount: 2
+    priorityRemove:
+    - TorsoCompoundFracture
+    - LowerTorsoCompoundFracture
+    - HeadCranialFissure
+    - LeftArmCompoundFracture
+    - RightArmCompoundFracture
+    - LeftLegCompoundFracture
+    - RightLegCompoundFracture
+    - LeftHandCompoundFracture
+    - RightHandCompoundFracture
+    - LeftFootCompoundFracture
+    - RightFootCompoundFracture
+    - HeadArterialPuncture
+    - TorsoArterialPuncture
+    - LowerTorsoArterialPuncture
+    - LeftArmArterialPuncture
+    - RightArmArterialPuncture
+    - LeftLegArterialPuncture
+    - RightLegArterialPuncture
+    - HeadBurnNecrosis
+    - TorsoBurnNecrosis
+    - LowerTorsoBurnNecrosis
+    - LeftArmBurnNecrosis
+    - RightArmBurnNecrosis
+    - LeftLegBurnNecrosis
+    - RightLegBurnNecrosis
+    - TorsoHairlineFracture
+    - LowerTorsoHairlineFracture
+    - LeftArmHairlineFracture
+    - RightArmHairlineFracture
+    - LeftLegHairlineFracture
+    - RightLegHairlineFracture
+    - LeftHandHairlineFracture
+    - RightHandHairlineFracture
+    - LeftFootHairlineFracture
+    - RightFootHairlineFracture
+    - LeftArmDislocation
+    - RightArmDislocation
+    - LeftLegDislocation
+    - RightLegDislocation
+    - LeftHandDislocation
+    - RightHandDislocation
+    - LeftFootDislocation
+    - RightFootDislocation
+    - MouthJawDislocation
+    # the burn stage is left to ointments, only necrosis and mortification are removed
+    priorityRemoveMinLevels:
+      HeadBurnNecrosis: 1
+      TorsoBurnNecrosis: 1
+      LowerTorsoBurnNecrosis: 1
+      LeftArmBurnNecrosis: 1
+      RightArmBurnNecrosis: 1
+      LeftLegBurnNecrosis: 1
+      RightLegBurnNecrosis: 1
   - type: TriggerOnActivateImplant
 
 - type: entity
