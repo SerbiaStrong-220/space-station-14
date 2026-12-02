@@ -15,7 +15,8 @@
     damage:
       types:
   #SS220 slug buff START
-        Piercing: 60
+        Piercing: 40
+        Blunt: 20
         Structural: 25
   #SS220 slug buff END
 
