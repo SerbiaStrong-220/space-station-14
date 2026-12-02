@@ -16,3 +16,4 @@ reagent-effect-guidebook-ss220-add-pathology =
         [1] Вызывает
        *[other] вызывают
     } патологию «{ $pathology }»
+entity-effect-status-effect-Rave = бред
