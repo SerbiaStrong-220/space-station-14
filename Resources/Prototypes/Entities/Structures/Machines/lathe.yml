@@ -660,6 +660,7 @@
     - BioGenIngredientsStatic
     - BioGenMaterialsStatic
     - BioGenCubesCat # SS220 CatCube
+    - BioGenOrgansStatic #SS220-surgery-update
   - type: EmagLatheRecipes
     emagStaticPacks:
     - BioGenEmagStatic

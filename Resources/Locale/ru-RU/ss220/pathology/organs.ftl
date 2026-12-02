@@ -12,6 +12,11 @@ pathology-missing-tongue-description = Во рту нет языка, пацие
 pathology-missing-tongue-operation = Хирургия рта: сделайте разрез, расширьте его и пересадите язык.
 pathology-missing-tongue-examine = { CAPITALIZE(SUBJECT($target)) } { CONJUGATE-BASIC($target, "не могут", "не может") } говорить: во рту нет языка.
 
+pathology-missing-ears-name = Отсутствуют уши
+pathology-missing-ears-description = Ушей нет, на их месте только раны.
+pathology-missing-ears-operation = Хирургия головы: сделайте разрез, расширьте его и пересадите уши.
+pathology-missing-ears-examine = { CAPITALIZE(POSS-ADJ($target)) } уши отрезаны.
+
 pathology-missing-heart-name = Отсутствует сердце
 pathology-missing-heart-description = Сердце отсутствует, кровообращения нет.
 pathology-missing-heart-operation = Хирургия торса: распилите рёбра и пересадите сердце.

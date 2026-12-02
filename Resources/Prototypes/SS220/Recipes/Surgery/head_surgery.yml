@@ -114,6 +114,62 @@
       - !type:ChangeTtsAction
         surgery: HeadSurgery
         node: retract-head-skin
+    # ears
+    - to: retract-head-skin
+      id: extract-ears
+      baseEdge: extract-organ
+      edgeTooltip: to-extract-ears
+      edgeIcon:
+        sprite: Mobs/Species/Human/organs.rsi
+        state: ears
+      visibilityRequirements:
+      - !type:HasOrganRequirement
+        subject: target
+        category: Ears
+        organName: surgery-organ-name-ears
+        description: surgery-requirement-has-organ-description
+        failureMessage: surgery-requirement-has-organ-failure
+      actions:
+      - !type:ExtractOrganAction
+        category: Ears
+    - to: retract-head-skin
+      id: insert-ears
+      baseEdge: insert-organ
+      edgeTooltip: to-insert-ears
+      edgeIcon:
+        sprite: Mobs/Species/Human/organs.rsi
+        state: ears
+      visibilityRequirements:
+      - !type:HasOrganRequirement
+        subject: used
+        category: Ears
+        organName: surgery-organ-name-ears
+        description: surgery-requirement-hold-organ-description
+        failureMessage: surgery-requirement-hold-organ-failure
+      requirements:
+      - !type:HasOrganRequirement
+        subject: target
+        category: Head
+        organName: surgery-organ-name-head
+        description: surgery-requirement-has-organ-description
+        failureMessage: surgery-requirement-has-organ-failure
+      - !type:HasOrganRequirement
+        subject: target
+        invert: true
+        category: Ears
+        organName: surgery-organ-name-ears
+        description: surgery-requirement-no-organ-description
+        failureMessage: surgery-requirement-no-organ-failure
+      - !type:CompatibleOrganRequirement
+        subject: target
+        description: surgery-requirement-compatible-organ-description
+        failureMessage: surgery-requirement-compatible-organ-failure
+      actions:
+      - !type:InsertOrganAction
+        category: Ears
+        rejectionDamage:
+          types:
+            Poison: 15
     # cranial fissure repair
     - to: head-cranial-fissure-prepped
       id: head-cranial-fissure-prep

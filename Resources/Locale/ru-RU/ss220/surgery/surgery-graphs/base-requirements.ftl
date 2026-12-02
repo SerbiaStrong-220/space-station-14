@@ -34,6 +34,7 @@ surgery-organ-name-foot-right = правая стопа
 surgery-organ-name-brain = мозг
 surgery-organ-name-eyes = глаза
 surgery-organ-name-tongue = язык
+surgery-organ-name-ears = уши
 surgery-organ-name-appendix = аппендикс
 surgery-organ-name-lungs = лёгкие
 surgery-organ-name-heart = сердце
@@ -85,6 +86,8 @@ to-extract-eyes = Извлечь глаза
 to-insert-eyes = Пересадить глаза
 to-extract-tongue = Извлечь язык
 to-insert-tongue = Пересадить язык
+to-extract-ears = Извлечь уши
+to-insert-ears = Пересадить уши
 
 to-repair-lungs = Лобэктомия: удалить повреждённую долю лёгкого
 to-repair-heart = Шунтирование сердца

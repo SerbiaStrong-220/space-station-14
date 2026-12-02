@@ -15,4 +15,4 @@ alerts-demon-rofler-deadscore-name = требуемые поглощения
 alerts-demon-rofler-deadscore-desc = Показывает количество поглощений, требуемых для следующего уровня.
 
 alerts-pathology-doll-name = Состояние тела
-alerts-pathology-doll-desc = Травмы вашего тела
+alerts-pathology-doll-desc = Здесь видны травмы вашего тела.

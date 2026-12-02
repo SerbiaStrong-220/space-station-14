@@ -1,0 +1,551 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: latheRecipe
+  id: BioGenOrganHumanHeart
+  result: OrganHumanHeart
+  name: lathe-recipe-BioGenOrganHumanHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganHumanLungs
+  result: OrganHumanLungs
+  name: lathe-recipe-BioGenOrganHumanLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganHumanLiver
+  result: OrganHumanLiver
+  name: lathe-recipe-BioGenOrganHumanLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganHumanKidneys
+  result: OrganHumanKidneys
+  name: lathe-recipe-BioGenOrganHumanKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganHumanStomach
+  result: OrganHumanStomach
+  name: lathe-recipe-BioGenOrganHumanStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganHumanEyes
+  result: OrganHumanEyes
+  name: lathe-recipe-BioGenOrganHumanEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganHumanEars
+  result: OrganHumanEars
+  name: lathe-recipe-BioGenOrganHumanEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganHumanTongue
+  result: OrganHumanTongue
+  name: lathe-recipe-BioGenOrganHumanTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganArachnidHeart
+  result: OrganArachnidHeart
+  name: lathe-recipe-BioGenOrganArachnidHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganArachnidLungs
+  result: OrganArachnidLungs
+  name: lathe-recipe-BioGenOrganArachnidLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganArachnidLiver
+  result: OrganArachnidLiver
+  name: lathe-recipe-BioGenOrganArachnidLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganArachnidKidneys
+  result: OrganArachnidKidneys
+  name: lathe-recipe-BioGenOrganArachnidKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganArachnidStomach
+  result: OrganArachnidStomach
+  name: lathe-recipe-BioGenOrganArachnidStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganArachnidEyes
+  result: OrganArachnidEyes
+  name: lathe-recipe-BioGenOrganArachnidEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganArachnidEars
+  result: OrganArachnidEars
+  name: lathe-recipe-BioGenOrganArachnidEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganArachnidTongue
+  result: OrganArachnidTongue
+  name: lathe-recipe-BioGenOrganArachnidTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganDionaLungs
+  result: OrganDionaLungs
+  name: lathe-recipe-BioGenOrganDionaLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganDionaStomach
+  result: OrganDionaStomach
+  name: lathe-recipe-BioGenOrganDionaStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganDionaEyes
+  result: OrganDionaEyes
+  name: lathe-recipe-BioGenOrganDionaEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganDwarfHeart
+  result: OrganDwarfHeart
+  name: lathe-recipe-BioGenOrganDwarfHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganDwarfLiver
+  result: OrganDwarfLiver
+  name: lathe-recipe-BioGenOrganDwarfLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganDwarfStomach
+  result: OrganDwarfStomach
+  name: lathe-recipe-BioGenOrganDwarfStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothHeart
+  result: OrganMothHeart
+  name: lathe-recipe-BioGenOrganMothHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothLungs
+  result: OrganMothLungs
+  name: lathe-recipe-BioGenOrganMothLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothLiver
+  result: OrganMothLiver
+  name: lathe-recipe-BioGenOrganMothLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothKidneys
+  result: OrganMothKidneys
+  name: lathe-recipe-BioGenOrganMothKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothStomach
+  result: OrganMothStomach
+  name: lathe-recipe-BioGenOrganMothStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganMothEyes
+  result: OrganMothEyes
+  name: lathe-recipe-BioGenOrganMothEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganMothEars
+  result: OrganMothEars
+  name: lathe-recipe-BioGenOrganMothEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganMothTongue
+  result: OrganMothTongue
+  name: lathe-recipe-BioGenOrganMothTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganReptilianHeart
+  result: OrganReptilianHeart
+  name: lathe-recipe-BioGenOrganReptilianHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganReptilianLungs
+  result: OrganReptilianLungs
+  name: lathe-recipe-BioGenOrganReptilianLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganReptilianLiver
+  result: OrganReptilianLiver
+  name: lathe-recipe-BioGenOrganReptilianLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganReptilianKidneys
+  result: OrganReptilianKidneys
+  name: lathe-recipe-BioGenOrganReptilianKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganReptilianStomach
+  result: OrganReptilianStomach
+  name: lathe-recipe-BioGenOrganReptilianStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganReptilianEyes
+  result: OrganReptilianEyes
+  name: lathe-recipe-BioGenOrganReptilianEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganReptilianEars
+  result: OrganReptilianEars
+  name: lathe-recipe-BioGenOrganReptilianEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganReptilianTongue
+  result: OrganReptilianTongue
+  name: lathe-recipe-BioGenOrganReptilianTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganSlimePersonLungs
+  result: OrganSlimePersonLungs
+  name: lathe-recipe-BioGenOrganSlimePersonLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxHeart
+  result: OrganVoxHeart
+  name: lathe-recipe-BioGenOrganVoxHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxLungs
+  result: OrganVoxLungs
+  name: lathe-recipe-BioGenOrganVoxLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxLiver
+  result: OrganVoxLiver
+  name: lathe-recipe-BioGenOrganVoxLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxKidneys
+  result: OrganVoxKidneys
+  name: lathe-recipe-BioGenOrganVoxKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxStomach
+  result: OrganVoxStomach
+  name: lathe-recipe-BioGenOrganVoxStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganVoxEyes
+  result: OrganVoxEyes
+  name: lathe-recipe-BioGenOrganVoxEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganVoxEars
+  result: OrganVoxEars
+  name: lathe-recipe-BioGenOrganVoxEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganVoxTongue
+  result: OrganVoxTongue
+  name: lathe-recipe-BioGenOrganVoxTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganTajaranHeart
+  result: OrganTajaranHeart
+  name: lathe-recipe-BioGenOrganTajaranHeart-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganTajaranLungs
+  result: OrganTajaranLungs
+  name: lathe-recipe-BioGenOrganTajaranLungs-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganTajaranLiver
+  result: OrganTajaranLiver
+  name: lathe-recipe-BioGenOrganTajaranLiver-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganTajaranKidneys
+  result: OrganTajaranKidneys
+  name: lathe-recipe-BioGenOrganTajaranKidneys-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganTajaranStomach
+  result: OrganTajaranStomach
+  name: lathe-recipe-BioGenOrganTajaranStomach-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 30
+
+- type: latheRecipe
+  id: BioGenOrganTajaranEyes
+  result: OrganTajaranEyes
+  name: lathe-recipe-BioGenOrganTajaranEyes-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganTajaranEars
+  result: OrganTajaranEars
+  name: lathe-recipe-BioGenOrganTajaranEars-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15
+
+- type: latheRecipe
+  id: BioGenOrganTajaranTongue
+  result: OrganTajaranTongue
+  name: lathe-recipe-BioGenOrganTajaranTongue-name
+  categories:
+  - Organs
+  completetime: 5
+  materials:
+    Biomass: 15

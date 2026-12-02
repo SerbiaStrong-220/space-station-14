@@ -48,6 +48,18 @@
   - description: pathology-missing-tongue-description
     trait: Muted
 
+# there is no deafness yet, the pathology only shows the absence
+- type: pathology
+  id: MissingEars
+  name: pathology-missing-ears-name
+  examineDescription: pathology-missing-ears-examine
+  isSevere: true
+  targetZone: Head
+  missingOrgan: Ears
+  operationRecommendation: pathology-missing-ears-operation
+  definition:
+  - description: pathology-missing-ears-description
+
 - type: pathology
   id: MissingHeart
   name: pathology-missing-heart-name
