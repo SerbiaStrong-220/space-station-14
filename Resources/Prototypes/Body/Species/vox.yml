@@ -213,10 +213,8 @@
   - type: Butcherable
     butcheringType: Spike
     spawned:
-    #SS220-species-meat begin
-    - id: FoodMeatVox
+    - id: FoodMeatVox #SS220-species-meat
       amount: 5
-    #SS220-species-meat end
   - type: Destructible
     thresholds:
     - trigger:
