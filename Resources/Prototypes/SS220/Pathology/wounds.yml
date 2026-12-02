@@ -643,7 +643,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-head-mortification-name
@@ -673,7 +673,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-torso-mortification-name
@@ -703,7 +703,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-lowertorso-mortification-name
@@ -734,7 +734,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-leftarm-mortification-name
@@ -765,7 +765,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-rightarm-mortification-name
@@ -796,7 +796,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-leftleg-mortification-name
@@ -827,7 +827,7 @@
     worsensOnRepeat: true
     progressConditions:
     - !type:PathologyTimeProgressCondition
-      delay: 4m
+      delay: 6m
     statusEffects:
     - StatusEffectNecrosisPoison
   - name: pathology-rightleg-mortification-name

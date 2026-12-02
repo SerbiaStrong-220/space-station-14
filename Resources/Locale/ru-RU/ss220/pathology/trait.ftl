@@ -22,7 +22,7 @@ pathology-nervousness-description = Нервная система пациент
 pathology-poor-vision-name = Приобретённая близорукость
 pathology-poor-vision-description = Острота зрения пациента снижена.
 
-pathology-lightweight-drunk-name = Повреждение печени
+pathology-lightweight-drunk-name = Приобретённое быстрое опьянение
 pathology-lightweight-drunk-description = Метаболизм нарушен, опьянение наступает от минимальных доз.
 
 pathology-paracusia-name = Приобретённые слуховые галлюцинации
