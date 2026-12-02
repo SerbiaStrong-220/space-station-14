@@ -113,10 +113,7 @@
     - ZombifyableByMelee # SS220-add-animal-not-zombiefying
   - type: Butcherable
     spawned:
-    #SS220-species-meat begin
-    - id: FoodMeatArachnid
-      amount: 5
-    #SS220-species-meat end
+  - id: FoodMeatArachnid #SS220-species-meatd
   - type: Reactive
     reactions:
     - reagents: [Water]
