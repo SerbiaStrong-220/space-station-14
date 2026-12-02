@@ -3,10 +3,13 @@
 - type: entity
   parent: ClothingBeltUtilityFilled
   id: ShlepovendToolBelt
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: filled tool belt
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Belt/tool_belt.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Belt/tool_belt.rsi
+  - type: Tag
+    tags:
+    - UtilityBelt

@@ -16,5 +16,6 @@ ent-ShlepovendFurBoots = меховые сапоги
 ent-ShlepovendNobleBoot = сапоги дворянина
     .desc = Высокие парадные сапоги с узорной прострочкой.
 ent-ShlepovendVeteranBoots = берцы ветерана
+    .desc = Крепкие ветеранские берцы на грубой подошве.
 ent-ShlepovendEiShoes = чёрно-золотые ботинки
     .desc = Чёрные ботинки на шнуровке с золотыми деталями.

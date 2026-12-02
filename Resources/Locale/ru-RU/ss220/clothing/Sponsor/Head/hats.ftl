@@ -40,3 +40,4 @@ ent-ShlepovendMouseEars = мышиные ушки
 ent-ShlepovendRatMasqueradeMask = Крысоголов
     .desc = Маскарадная крысиная голова, закрывающая лицо целиком.
 ent-ShlepovendCatEars = { ent-ClothingHeadHatCatEars }
+    .desc = { ent-ClothingHeadHatCatEars.desc }

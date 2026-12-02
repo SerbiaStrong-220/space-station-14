@@ -4,6 +4,7 @@
   abstract: true
   parent: BoxBaseSmall
   id: ShlepovendWalletBase
+  suffix: Sponsor, Floppa
   name: wallet
   description: A small wallet for cash, cards, and papers.
   components:
@@ -20,7 +21,6 @@
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWallet
-  suffix: Sponsor
   name: leather wallet
   components:
   - type: Sprite
@@ -32,7 +32,6 @@
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletWYCI
-  suffix: Sponsor
   name: W.Y.C.I. wallet
   components:
   - type: Sprite
@@ -46,7 +45,6 @@
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletNTBanda
-  suffix: Sponsor
   name: NT wallet
   components:
   - type: Sprite
@@ -60,7 +58,6 @@
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSPBanda
-  suffix: Sponsor
   name: USSP wallet
   components:
   - type: Sprite
@@ -74,7 +71,6 @@
 - type: entity
   parent: ShlepovendWalletBase
   id: ShlepovendWalletUSSPBurgundy
-  suffix: Sponsor
   name: burgundy USSP wallet
   components:
   - type: Sprite

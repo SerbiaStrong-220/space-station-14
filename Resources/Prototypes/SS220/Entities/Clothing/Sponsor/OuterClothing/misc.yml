@@ -3,7 +3,7 @@
 - type: entity
   parent: ClothingOuterApron
   id: ShlepovendMaidApron
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: maid apron
   description: A dress apron worn over a maid uniform.
   components:
@@ -11,3 +11,6 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Misc/maid_apron.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/OuterClothing/Misc/maid_apron.rsi
+  - type: Tag
+    tags:
+    - Apron

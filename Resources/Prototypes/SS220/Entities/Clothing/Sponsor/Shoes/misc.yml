@@ -3,7 +3,7 @@
 - type: entity
   parent: ClothingShoesColorGreen
   id: ShlepovendNeonShoes
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: neon sneakers
   description: Sneakers with a luminous trim.
   components:
@@ -20,11 +20,15 @@
       - state: equipped-FEET
       - state: equipped-FEET-glow
         shader: unshaded
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendDuckyShoes
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: yellow slippers
   description: Soft slippers shaped like yellow ducks.
   components:
@@ -32,11 +36,15 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/ducky_shoes.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/ducky_shoes.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendSharkShoes
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: ocean slippers
   description: Soft slippers shaped like sharks.
   components:
@@ -44,11 +52,15 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/shark_shoes.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/shark_shoes.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesSlippers
   id: ShlepovendSharkLightShoes
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: blue ocean slippers
   description: Soft slippers shaped like light-blue sharks.
   components:
@@ -56,3 +68,7 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/shark_light_shoes.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Misc/shark_light_shoes.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

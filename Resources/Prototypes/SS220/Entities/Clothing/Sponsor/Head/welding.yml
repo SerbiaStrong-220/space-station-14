@@ -3,30 +3,40 @@
 - type: entity
   parent: ClothingHeadHatWelding
   id: ShlepovendWeldingWhite
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: white welding mask
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_white.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_white.rsi
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WeldingMask
 
 - type: entity
   parent: ClothingHeadHatWeldingMaskFlameBlue
   id: ShlepovendWeldingBlueFlame
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_blue_flame.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_blue_flame.rsi
+  - type: Tag
+    tags:
+    - WeldingMask
 
 - type: entity
   parent: ClothingHeadHatWeldingMaskFlame
   id: ShlepovendWeldingRedFlame
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_red_flame.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Head/Welding/welding_red_flame.rsi
+  - type: Tag
+    tags:
+    - WeldingMask

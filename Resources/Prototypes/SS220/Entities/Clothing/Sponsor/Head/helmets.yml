@@ -3,7 +3,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendGuardHelmet
-  suffix: Sponsor
   name: plastic ceremonial helmet
   description: A molded plastic helmet for a ceremonial uniform.
   components:
@@ -13,7 +12,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendBikeHelmet
-  suffix: Sponsor
   name: bike helmet
   description: A replica motorcycle helmet with a hinged visor.
   components:

@@ -47,12 +47,17 @@
 - type: entity
   parent: [ ClothingSponsorGlassesJujutsuShlepa, ClothingEyesGlassesSunglasses ]
   id: ClothingSponsorGlassesJujutsuShlepaSunglasses
-  suffix: Floppa, Sunglasses
+  suffix: Sponsor, Floppa, Sunglasses
+  components:
+  - type: Tag
+    tags:
+    - Sunglasses
+    - PetWearable
+    - HamsterWearable
 
 - type: entity
   parent: ClothingSponsorEyesBase
   id: ShlepovendAngularOrangeGlasses
-  suffix: Sponsor
   name: angular orange glasses
   description: Pointed frames with bright orange lenses.
   components:
@@ -62,7 +67,6 @@
 - type: entity
   parent: ClothingSponsorEyesBase
   id: ShlepovendAngularGreenGlasses
-  suffix: Sponsor
   name: angular green glasses
   description: Pointed frames with green lenses.
   components:
@@ -72,7 +76,6 @@
 - type: entity
   parent: ClothingSponsorEyesBase
   id: ShlepovendCinemaGlasses
-  suffix: Sponsor
   name: stereoscopic cinema glasses
   description: Red and blue lenses for stereoscopic films.
   components:

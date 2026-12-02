@@ -10,3 +10,4 @@ ent-ShlepovendEiSkirt = чёрно-золотая блузка с юбкой
 ent-ShlepovendEiSkirtAltBanda = чёрно-золотая юбка-солнце
     .desc = Расклешённая юбка Etamin с золотой отделкой.
 ent-ShlepovendMaidSuit = { ent-ClothingSponsorMaidSuit }
+    .desc = { ent-ClothingSponsorMaidSuit.desc }

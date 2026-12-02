@@ -8,7 +8,6 @@
   id: ClothingSponsorNeckParadise
   name: communion cloak
   description: Awarded to the chosen ones, granted a unique place in this world.
-  suffix: Sponsor Neck
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/ss220.rsi
@@ -21,9 +20,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckCoder
+  suffix: Sponsor, Floppa, Developer
   name: cloak of creation
   description: A special cloak whose wearers are permitted to intervene and change the rules of the world.
-  suffix: Sponsor Neck, Developer
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/coder.rsi
@@ -34,9 +33,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckMapper
+  suffix: Sponsor, Floppa, Mapper
   name: cloak of genesis
   description: A special cloak whose wearers have been honored to participate in the creation of the world.
-  suffix: Sponsor Neck, Mapper
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/mapper.rsi
@@ -47,9 +46,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckSpriter
+  suffix: Sponsor, Floppa, Spriter
   name: cloak of inscription
   description: A special cloak whose wearers brought color and filled the world with grace.
-  suffix: Sponsor Neck, Spriter
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/spriter.rsi
@@ -60,9 +59,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckTrackerExpert
+  suffix: Sponsor, Floppa, Tracker
   name: cloak of equilibrium
   description: A special cloak for those who have dedicated themselves to protecting the outside world.
-  suffix: Sponsor Neck, Tracker
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/pivocloak.rsi
@@ -73,9 +72,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckHeadDevelopment
+  suffix: Sponsor, Floppa, Head Developer
   name: cloak of knowing creation
   description: A special cloak belonging to an entity attributed with power over the universe itself.
-  suffix: Sponsor Neck, HeadDeveloper
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/vedicloak.rsi
@@ -86,9 +85,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckAdministrator
+  suffix: Sponsor, Floppa, Administrator
   name: cloak of order
   description: An elegant mantle bestowed upon the eternal guardians who watch over the order of the world.
-  suffix: Sponsor Neck, Administrator
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/administrator.rsi
@@ -98,9 +97,9 @@
 - type: entity
   parent: ClothingSponsorNeckOtherShoulderBase
   id: ClothingSponsorNeckMentor
+  suffix: Sponsor, Floppa, Mentor
   name: cloak of guidance
   description: A special cloak awarded to teachers who tirelessly guide the chosen ones on their arduous journey.
-  suffix: Sponsor Neck, Mentor
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/mentor.rsi
@@ -111,9 +110,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckModerator
+  suffix: Sponsor, Floppa, Moderator
   name: cloak of the ministry of love
   description: A cloak from the ministry where there is no darkness. Such cloaks are often worn by the thought police. The eyes on the pattern are definitely watching you.
-  suffix: Sponsor Neck, Moderator
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/moder.rsi
@@ -124,9 +123,9 @@
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckWikiEditors
+  suffix: Sponsor, Floppa, Wiki Editor
   name: cloak of cognition
   description: A special cloak granted to the first who imagined and composed the rules of our world.
-  suffix: Sponsor Neck, Wikired
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/wikicloak.rsi
@@ -145,9 +144,9 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCloakFloppa
+  suffix: Sponsor, Floppa
   name: floppa's hide
   description: It's not what you think.
-  suffix: Sponsor # А точно ли он спонсор?
   components:
   - type: Sprite
     sprite: SS220/Clothing/Neck/Cloaks/floppa.rsi
@@ -159,14 +158,18 @@
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 # Для лороведов
 - type: entity
   parent: ClothingSponsorNeckBase
   id: ClothingSponsorNeckLoroveds
+  suffix: Sponsor, Floppa, Lore Editor
   name: the cloak of storytelling
   description: A special cloak given to the guardians, whose purpose is to preserve the memory of the world.
-  suffix: Sponsor Neck, Loroved
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloak/loroved.rsi
@@ -184,27 +187,35 @@
 - type: entity
   parent: ClothingNeckCloakGoliathCloak
   id: ShlepovendFurCape
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: fur cape
   description: A shoulder cape trimmed with thick fur.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/fur_cape.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingNeckBase
   id: ShlepovendEiCloakHoodless
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold cape
   description: A black shoulder cape with gold edging.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/ei_cloak.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: [ClothingNeckBase, BaseChameleon]
   id: ShlepovendColorableCloak
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: color-changing cloak
   description: Choose the color of the fabric using its interaction menu.
   components:
@@ -215,60 +226,65 @@
     affectedByEmp: false
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_black.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingNeckBase
-  id: ShlepovendColorableCloakBlack
-  name: black color-changing cloak
+  id: ShlepovendColorableCloakVariantBase
+  abstract: true
+  suffix: Sponsor, Floppa
   description: Choose the color of the fabric using its interaction menu.
   components:
   - type: Tag
     tags:
     - WhitelistChameleon
     - ShlepovendCloakColor
+
+- type: entity
+  parent: ShlepovendColorableCloakVariantBase
+  id: ShlepovendColorableCloakBlack
+  name: black color-changing cloak
+  components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_black.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: ShlepovendColorableCloakVariantBase
   id: ShlepovendColorableCloakWhite
   name: white color-changing cloak
-  description: Choose the color of the fabric using its interaction menu.
   components:
-  - type: Tag
-    tags:
-    - WhitelistChameleon
-    - ShlepovendCloakColor
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_white.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: ShlepovendColorableCloakVariantBase
   id: ShlepovendColorableCloakBlue
   name: blue color-changing cloak
-  description: Choose the color of the fabric using its interaction menu.
   components:
-  - type: Tag
-    tags:
-    - WhitelistChameleon
-    - ShlepovendCloakColor
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/colorable_cloak_blue.rsi
 
 - type: entity
   parent: ClothingNeckBase
   id: ShlepovendFancyCloak
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: fancy cloak
   description: A dress cloak with decorative trim.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/fancy_cloak.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingNeckCloakVoid
   id: ShlepovendEiCloakBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: gold-trimmed cloak
   description: A black Etamin cloak with gold trim and a detachable hood.
   components:
@@ -276,3 +292,7 @@
     sprite: SS220/Clothing/Sponsor/Neck/Cloaks/ei_cloak_banda.rsi
   - type: ToggleableClothing
     clothingPrototype: ShlepovendEiCloakBandaHood
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

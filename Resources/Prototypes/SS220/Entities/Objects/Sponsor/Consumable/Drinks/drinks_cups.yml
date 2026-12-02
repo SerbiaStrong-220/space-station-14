@@ -3,7 +3,7 @@
 - type: entity
   parent: DrinkBaseMug
   id: ShlepovendGoldenMug
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: gilded mug
   description: A mug with a gilded finish.
   components:

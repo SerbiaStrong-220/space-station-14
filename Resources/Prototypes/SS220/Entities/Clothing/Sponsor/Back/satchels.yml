@@ -3,9 +3,12 @@
 - type: entity
   parent: ClothingBackpackSatchelLeather
   id: ShlepovendEtaminBackpack
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold satchel
   description: A black Etamin satchel with gold trim.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Back/Satchels/etamin_backpack.rsi
+  - type: Tag
+    tags:
+    - Backpack

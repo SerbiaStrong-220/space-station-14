@@ -2,6 +2,7 @@
 - type: entity
   parent: ClothingHeadHatHoodWinterBase
   id: ClothingHeadHatWikiCloak
+  suffix: Sponsor, Floppa
   name: editor's shadow
   description: A cloak woven from shadows, granting its wearer mystery and the mystical ability to alter information about the world.
   categories: [ HideSpawnMenu ]
@@ -15,8 +16,9 @@
 - type: entity
   parent: ClothingHeadHatHoodWinterBase
   id: ClothingHeadHatLorovedCloak
-  name: the cloak of storytelling
-  description: A special cloak given to the guardians, whose purpose is to preserve the memory of the world.
+  suffix: Sponsor, Floppa
+  name: storytelling cloak hood
+  description: The hood of a cloak worn by the guardians of the world's memory.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -27,7 +29,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendStreetFighterJacketHood
-  suffix: Sponsor
   name: hood
   components:
   - type: Sprite
@@ -36,7 +37,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendSharkSuitHood
-  suffix: Sponsor
   name: hood
   components:
   - type: Sprite
@@ -45,7 +45,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendSharkLightSuitHood
-  suffix: Sponsor
   name: hood
   components:
   - type: Sprite
@@ -54,7 +53,6 @@
 - type: entity
   parent: ClothingSponsorHeadBase
   id: ShlepovendEiCloakBandaHood
-  suffix: Sponsor
   name: hood
   components:
   - type: Sprite

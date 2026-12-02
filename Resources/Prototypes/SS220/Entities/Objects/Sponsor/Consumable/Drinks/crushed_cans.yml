@@ -1,0 +1,12 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: CrushedCanBase
+  name: crushed Tracker beer can
+  id: CrushedCanSponsorBeer
+  suffix: Sponsor, Floppa
+  description: A crushed beer can. Small joy, big taste, no worries!
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/CrushedCans/beer_can.rsi
+

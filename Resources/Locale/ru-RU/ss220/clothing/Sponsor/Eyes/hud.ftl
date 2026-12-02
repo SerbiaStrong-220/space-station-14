@@ -10,3 +10,4 @@ ent-ClothingSponsorCyberCevVisor = белый визор
     .desc = Визор гражданского типа. Используя продвинутые материалы, удалось добиться свечения в темноте без надобности в электроэнергии.
 
 ent-ShlepovendSecurityEyepatch = повязка патрульного с охранным интерфейсом
+    .desc = { ent-ClothingEyesEyepatchHudSecurity.desc }

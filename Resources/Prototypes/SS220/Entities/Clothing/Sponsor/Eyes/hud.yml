@@ -21,6 +21,11 @@
       - state: equipped-HELMET
       - state: equipped-HELMET-unshaded
         shader: unshaded
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - PetWearable
+    - SecDogWearable
 
 - type: entity
   parent: [ClothingSponsorEyesBaseUnshaded, ClothingEyesGlassesMeson] # SS220-glasses-on-forehead
@@ -42,6 +47,10 @@
       - state: equipped-HELMET
       - state: equipped-HELMET-unshaded
         shader: unshaded
+  - type: Tag
+    tags:
+    - PetWearable
+    - SecDogWearable
 
 - type: entity
   parent: [ClothingSponsorEyesBaseUnshaded, ClothingEyesHudMedical, SS220GlassesOnForeheadBase] # SS220-glasses-on-forehead
@@ -63,6 +72,10 @@
       - state: equipped-HELMET
       - state: equipped-HELMET-unshaded
         shader: unshaded
+  - type: Tag
+    tags:
+    - HudMedical
+    - PetWearable
 
 - type: entity
   parent: [ClothingSponsorEyesBaseUnshaded, ClothingEyesGlassesChemical] # SS220-glasses-on-forehead
@@ -84,6 +97,9 @@
       - state: equipped-HELMET
       - state: equipped-HELMET-unshaded
         shader: unshaded
+  - type: Tag
+    tags:
+    - PetWearable
 
 - type: entity
   parent: [ClothingSponsorEyesBaseUnshaded, SS220GlassesOnForeheadBase] # SS220-glasses-on-forehead
@@ -109,7 +125,7 @@
 - type: entity
   parent: ClothingEyesEyepatchHudSecurity
   id: ShlepovendSecurityEyepatch
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: patrol HUD eyepatch
   components:
   - type: Sprite
@@ -122,3 +138,7 @@
       visible: false
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Eyes/Hud/security_eyepatch.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - HudSecurity

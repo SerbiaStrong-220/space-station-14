@@ -3,7 +3,7 @@
 - type: entity
   parent: EmergencyMedipen
   id: ShlepovendMedipen
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Specific/Medical/sponsor_medipen.rsi

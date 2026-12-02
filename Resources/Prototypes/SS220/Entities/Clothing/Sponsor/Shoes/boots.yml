@@ -79,7 +79,7 @@
 - type: entity
   parent: ClothingShoesBootsWinter
   id: ShlepovendFurBoots
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: fur boots
   description: Tall boots with a thick fur lining.
   components:
@@ -87,11 +87,15 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/fur_boots.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/fur_boots.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesBootsCowboyFancy
   id: ShlepovendNobleBoot
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: noble's boots
   description: Tall dress boots with elaborate stitching.
   components:
@@ -99,22 +103,30 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/noble_boot.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/noble_boot.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesBootsJack
   id: ShlepovendVeteranBoots
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: veteran jackboots
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/veteran_boots.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/veteran_boots.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingShoesBootsLaceup
   id: ShlepovendEiShoes
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold boots
   description: Black lace-up boots with gold details.
   components:
@@ -122,3 +134,7 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/ei_shoes.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/ei_shoes.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

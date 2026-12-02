@@ -416,3 +416,6 @@
 
 - type: Tag
   id: ShlepovendCloakColor
+
+- type: Tag
+  id: SponsorBeer

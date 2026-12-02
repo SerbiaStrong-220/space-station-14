@@ -32,8 +32,8 @@
 - type: entity
   parent: ClothingSponsorMaskBase
   id: ClothingSponsorDallas
-  name: демократическая маска
-  description: Вошли и вышли, дело пяти минут.
+  name: democratic mask
+  description: In and out. Five-minute job.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Mask/dallas.rsi
@@ -72,7 +72,7 @@
 - type: entity
   parent: ClothingMaskMime
   id: ShlepovendConspiratorMask
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: conspirator's stage mask
   description: A costume mask with a painted smile and a pointed beard.
   components:
@@ -80,11 +80,15 @@
     sprite: SS220/Clothing/Sponsor/Mask/conspirator_mask.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Mask/conspirator_mask.rsi
+  - type: Tag
+    tags:
+    - ClothingMaskMime
+    - HamsterWearable
 
 - type: entity
   parent: ClothingMaskBase
   id: ShlepovendRedGas
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: red respirator
   description: A red breathing mask with a connector for an air supply.
   components:
@@ -94,11 +98,13 @@
   - type: IngestionBlocker
   - type: IdentityBlocker
     coverage: MOUTH
+  - type: Tag
+    tags: []
 
 - type: entity
   parent: ClothingMaskNeckGaiter
   id: ShlepovendBreathingScarfBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: breathing scarf
   description: A scarf with a built-in breathing mask.
   components:
@@ -109,11 +115,13 @@
   - type: BreathMask
   - type: IngestionBlocker
   - type: Mask
+  - type: Tag
+    tags: []
 
 - type: entity
   parent: ClothingMaskBear
   id: ShlepovendPinkAnimalMask
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: pink animal mask
   description: A costume mask with a pig snout and ears.
   components:
@@ -121,11 +129,13 @@
     sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
+  - type: Tag
+    tags: []
 
 - type: entity
   parent: ClothingMaskJackal
   id: ShlepovendLongSnoutedMask
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: long-snouted animal mask
   description: A costume mask shaped like a horse's head.
   components:
@@ -133,11 +143,13 @@
     sprite: SS220/Clothing/Sponsor/Mask/long_snouted_mask.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Mask/long_snouted_mask.rsi
+  - type: Tag
+    tags: []
 
 - type: entity
   parent: ClothingMaskBreath
   id: ShlepovendEiMaskBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold respirator
   description: An Etamin respirator with gold accents.
   components:
@@ -145,13 +157,19 @@
     sprite: SS220/Clothing/Sponsor/Mask/ei_mask_banda.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Mask/ei_mask_banda.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - MaskBreath
 
 - type: entity
   parent: ClothingMaskRaven
   id: ShlepovendRavenMask
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi
+  - type: Tag
+    tags: []

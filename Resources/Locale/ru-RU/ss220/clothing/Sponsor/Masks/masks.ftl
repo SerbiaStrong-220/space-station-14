@@ -22,3 +22,7 @@ ent-ShlepovendLongSnoutedMask = маска лошади
 ent-ShlepovendEiMaskBanda = чёрно-золотой респиратор
     .desc = Респиратор Etamin с золотистыми вставками.
 ent-ShlepovendRavenMask = { ent-ClothingMaskRaven }
+    .desc = { ent-ClothingMaskRaven.desc }
+
+ent-ClothingSponsorDallas = демократическая маска
+    .desc = Вошли и вышли, дело пяти минут.

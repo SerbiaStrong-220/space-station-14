@@ -38,7 +38,7 @@
 - type: entity
   parent: ClothingUniformJumpskirtTurtleColorBlack
   id: ShlepovendEiSkirt
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold blouse and skirt
   description: A blouse and skirt in Etamin's black-and-gold colors.
   components:
@@ -51,11 +51,15 @@
     clothingVisuals: {}
   - type: Item
     inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingUniformJumpskirtBlackElegantDress
   id: ShlepovendEiSkirtAltBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold circle skirt
   description: A flared Etamin skirt with gold trim.
   components:
@@ -68,11 +72,14 @@
     clothingVisuals: {}
   - type: Item
     inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingSponsorMaidSuit
   id: ShlepovendMaidSuit
-  suffix: Sponsor
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/maid_suit.rsi

@@ -1,11 +1,14 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 - type: entity
   parent: BaseHookah
   id: HookahElectric
-  name: электрический кальян
-  description: Современный кальян с электрическим нагревателем. Без углей, без огня - только табак и батарейка.
+  suffix: Sponsor, Floppa
+  name: electric hookah
+  description: A modern hookah with an electric heater. It uses tobacco and a battery.
   components:
   - type: Sprite
-    sprite: SS220/Objects/Specific/HookahElectric/hookah_electric.rsi
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Hookahs/hookah_electric.rsi
     drawdepth: SmallObjects
     noRot: true
     layers:
@@ -20,7 +23,7 @@
   - type: Hookah
     hosePrototype: HookahElectricHose
     ropeSprite:
-      sprite: SS220/Objects/Specific/HookahElectric/hookah_electric_rope.rsi
+      sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Hookahs/hookah_electric_rope.rsi
       state: rope
   - type: HookahElectric
     toggleOnSound:
@@ -49,11 +52,12 @@
         name: power-cell-slot-component-slot-name-default
         disableEject: true
 
+
 - type: entity
   parent: SponsorBoxBase
   id: HookahElectricSponsorBox
-  name: коробка с электрическим кальяном
-  description: Внутри современный электрический кальян. Без углей, без огня - только табак и батарейка.
+  name: electric hookah box
+  description: Contains a modern electric hookah and tobacco.
   components:
   - type: SpawnItemsOnUse
     items:
@@ -63,19 +67,21 @@
     sound:
       path: /Audio/Effects/unwrap.ogg
 
+
 - type: entity
   parent: BaseHookahHose
   id: HookahElectricHose
-  name: трубка электрического кальяна
-  description: Гибкий шланг. Один конец - в кальян, другой - в лёгкие.
+  suffix: Sponsor, Floppa
+  name: electric hookah hose
+  description: A flexible hose connecting you to the electric hookah.
   components:
   - type: Sprite
-    sprite: SS220/Objects/Specific/HookahElectric/hookah_electric_hose.rsi
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Hookahs/hookah_electric_hose.rsi
     drawdepth: Items
     noRot: false
     layers:
     - state: icon
   - type: Item
     size: Ginormous
-    sprite: SS220/Objects/Specific/HookahElectric/hookah_electric_hose.rsi
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Hookahs/hookah_electric_hose.rsi
   - type: HookahElectricHose

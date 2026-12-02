@@ -4,7 +4,7 @@
   abstract: true
   parent: BaseItem
   id: ShlepovendIdStickerBase
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: ID card sticker
   description: Apply it to an ID card to change its appearance while keeping its access and owner's data.
   components:
@@ -239,6 +239,7 @@
 - type: entity
   parent: BaseItem
   id: ShlepovendCardAppearancePrisoner
+  suffix: Sponsor, Floppa
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -248,6 +249,7 @@
 - type: entity
   parent: BaseItem
   id: ShlepovendCardAppearanceEmag
+  suffix: Sponsor, Floppa
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -257,6 +259,7 @@
 - type: entity
   parent: BaseItem
   id: ShlepovendCardAppearanceGold
+  suffix: Sponsor, Floppa
   categories: [HideSpawnMenu]
   components:
   - type: Sprite

@@ -18,7 +18,6 @@
   id: ClothingSponsorScarfMuzhik
   name: muzhik's scarf
   description: Long and narrow for comfortable moonshine drinking.
-  suffix: Шлёпа
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Scarfs/muzhik.rsi
@@ -33,7 +32,6 @@
   id: ClothingSponsorTieJujutsuShlepa
   name: office worker's tie
   description: U r my SPECIAL.
-  suffix: Шлёпа
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Neck/Misc/nanamitie.rsi
@@ -43,7 +41,7 @@
 - type: entity
   parent: ClothingNeckScarfStripedBlack
   id: ShlepovendPunkCollar
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: punk collar
   description: A leather collar studded with metal spikes.
   components:
@@ -51,3 +49,8 @@
     sprite: SS220/Clothing/Sponsor/Neck/Misc/punk_collar.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Neck/Misc/punk_collar.rsi
+  - type: Tag
+    tags:
+    - Ian
+    - Scarf
+    - ClothMade

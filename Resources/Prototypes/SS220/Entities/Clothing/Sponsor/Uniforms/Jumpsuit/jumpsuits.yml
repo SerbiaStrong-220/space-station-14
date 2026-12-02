@@ -63,7 +63,7 @@
 - type: entity
   parent: ClothingSponsorUniformBase
   id: ClothingSponsorPivozavr
-  name: '"Pivozavr" t-shirt'
+  name: Pivozavr t-shirt
   description: Beer begins its journey from the era of dinosaurs, didn't you know?
   components:
   - type: Sprite
@@ -126,7 +126,7 @@
 - type: entity
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendCyberDuelistOutfit
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: cyber duelist outfit
   description: A fitted outfit with cybernetic styling.
   components:
@@ -139,41 +139,57 @@
     clothingVisuals: {}
   - type: Item
     inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingUniformBase
   id: ShlepovendEtaminSuit
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold suit
   description: A tailored black-and-gold Etamin suit.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/etamin_suit.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingUniformBase
   id: ShlepovendDuelistOutfitBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: duelist outfit
   description: A fitted costume modeled after Katarina's outfit.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/duelist_outfit.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingUniformBase
   id: ShlepovendEtaminFormal
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold business suit
   description: A formal Etamin suit in black and gold.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/etamin_formal.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
 
 - type: entity
   parent: ClothingUniformJumpsuitTurtleColorBlack
   id: ShlepovendEiCombatBanda
-  suffix: Sponsor
+  suffix: Sponsor, Floppa
   name: black-and-gold tactical turtleneck
   description: An Etamin tactical turtleneck with gold details.
   components:
@@ -186,3 +202,7 @@
     clothingVisuals: {}
   - type: Item
     inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

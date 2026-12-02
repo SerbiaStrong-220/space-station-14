@@ -8,14 +8,14 @@ ent-ClothingSponsorMafiaSuit = костюм прекрасного челове�
     .desc = Розово и стильно.
 ent-ClothingSponsorMafiaBlackSuit = тёмный костюм прекрасного человека
     .desc = Темно и стильно.
-ent-ClothingSponsorPivozavr = футболка "Пивовазавр"
+ent-ClothingSponsorPivozavr = футболка "Пивозавр"
     .desc = Пиво начинает свой путь с эпохи динозавров, вы не знали?
 ent-ClothingUniformJumpsuitMuzhik = униформа мужика
     .desc = Пахнет самогоном.
 ent-ClothingUniformJumpsuitMoryak = костюм морячка
     .desc = Мимская матроска для покорения необъятного океана (самогона).
 ent-ClothingUniformJumpsuitJujutsuShlepa = рубашка офисного работника
-    .desc = Рубашка, пропитанная запахом Малазии. От неё веет усталостью, может возьмёте отдых?
+    .desc = Рубашка, пропитанная запахом Малайзии. От неё веет усталостью, может, отдохнёте?
 
 ent-ShlepovendCyberDuelistOutfit = киберкостюм Катарины
     .desc = Облегающий костюм в киберстиле.
@@ -27,3 +27,6 @@ ent-ShlepovendEtaminFormal = чёрно-золотой деловой костю
     .desc = Деловой костюм Etamin в чёрно-золотых цветах.
 ent-ShlepovendEiCombatBanda = чёрно-золотая тактическая водолазка
     .desc = Тактическая водолазка Etamin с золотистыми деталями.
+
+ent-ClothingUniformJumpsuitJabroniOutfit = кожаный костюм
+    .desc = Дружок-пирожок, думаю ты ошибся станцией.
