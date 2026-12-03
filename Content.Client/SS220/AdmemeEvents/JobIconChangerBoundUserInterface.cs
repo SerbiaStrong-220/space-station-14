@@ -35,7 +35,12 @@ public sealed class JobIconChangerBoundUserInterface : BoundUserInterface
         if (!disposing)
             return;
 
-        _window?.Dispose();
+        if (_window == null)
+            return;
+
+        _window.OnClose -= Close;
+        _window.Close();
+        _window = null;
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
