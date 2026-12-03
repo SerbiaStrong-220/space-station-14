@@ -56,31 +56,29 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
     private InsuranceTier? GetRandomInsuranceTier(ProtoId<WeightedRandomPrototype> weightedRandomId)
     {
         var weightedRandom = _prototypeManager.Index(weightedRandomId);
+        var weights = weightedRandom.Weights;
 
-        if (weightedRandom.Weights.Count == 0)
+        if (weights.Count == 0)
             return null;
 
-        var totalWeight = weightedRandom.Weights.Values.Sum();
+        var totalWeight = weights.Values.Sum();
         if (totalWeight <= 0)
             return null;
 
         var roll = _random.NextFloat() * totalWeight;
         var cumulativeWeight = 0f;
 
-        foreach (var (id, weight) in weightedRandom.Weights)
+        foreach (var (id, weight) in weights)
         {
             cumulativeWeight += weight;
-            if (roll <= cumulativeWeight)
-            {
-
-                if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
-                    return tier;
-
+            if (roll > cumulativeWeight)
                 continue;
-            }
+
+            if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
+                return tier;
         }
 
-        foreach (var id in weightedRandom.Weights.Keys)
+        foreach (var id in weights.Keys)
         {
             if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
                 return tier;
@@ -88,7 +86,6 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
 
         return null;
     }
-
 
     private string GetInsuranceText(RedWingsClientPaperComponent component)
     {
@@ -98,19 +95,17 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
 
         var checkedMark = Loc.GetString("redwings-checkbox-checked");
         var uncheckedMark = Loc.GetString("redwings-checkbox-unchecked");
+        var activeId = activeTier.ID;
 
         var weightedRandom = _prototypeManager.Index(component.InsuranceTiers);
-        var allTiers = weightedRandom.Weights.Keys
-            .Select(id => _prototypeManager.Index<InsuranceTier>(id))
-            .ToList();
 
-        var parts = allTiers.Select(tier =>
-        {
-            var isActive = tier.ID == activeTier.ID;
-            var checkbox = isActive ? checkedMark : uncheckedMark;
-            var name = Loc.GetString(tier.NameKey);
-            return $"{checkbox} {name}";
-        });
+        var parts = weightedRandom.Weights.Keys
+            .Select(id => _prototypeManager.Index<InsuranceTier>(id))
+            .Select(tier =>
+            {
+                var checkbox = tier.ID == activeId ? checkedMark : uncheckedMark;
+                return $"{checkbox} {Loc.GetString(tier.NameKey)}";
+            });
 
         return string.Join(" ", parts);
     }
