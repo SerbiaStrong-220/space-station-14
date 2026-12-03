@@ -11,7 +11,7 @@
   nameKey: book-text-redwings-insurance-platinum
 
 - type: weightedRandom
-  id: RedWingsInsuranceTiers
+  id: RedWingsInsuranceTiersBase
   weights:
     InsuranceTierSilver: 6
     InsuranceTierGold: 3
