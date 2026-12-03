@@ -104,3 +104,16 @@
   recipeUnlocks:
   - DecryptionKeyAdvanced
 
+- type: technology
+  id: QuantumPadTransport
+  name: research-technology-quantum-pad-transport
+  icon:
+    sprite: SS220/Structures/quantum_pad.rsi
+    state: display
+  discipline: CivilianServices
+  tier: 3
+  cost: 20000
+  technologyPrerequisites:
+  - BluespaceCargoTransport
+  recipeUnlocks:
+  - QuantumPadMachineCircuitboard

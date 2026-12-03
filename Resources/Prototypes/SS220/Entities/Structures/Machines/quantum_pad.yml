@@ -1,0 +1,45 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: QuantumPad
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  name: quantum pad
+  description: A platform for teleporting to a paired quantum pad.
+  components:
+  - type: Physics
+    canCollide: false
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: SS220/Structures/quantum_pad.rsi
+    drawdepth: HighFloorObjects
+    layers:
+    - state: offline
+    - state: idle
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Machine
+    board: QuantumPadMachineCircuitboard
+  - type: QuantumPad
+  - type: ActivatableUI
+    key: enum.QuantumPadUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.QuantumPadUiKey.Key:
+        type: QuantumPadBoundUserInterface
+  - type: UseDelay
+    delay: 0
+    delays:
+      teleport:
+        length: 10
+  - type: TeleportSound
+    departureSound: /Audio/Machines/phasein.ogg
+    arrivalSound: /Audio/Machines/phasein.ogg
