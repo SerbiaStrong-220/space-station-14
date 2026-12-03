@@ -116,7 +116,7 @@
       coefficients:
         Blunt: 0.4
         Slash: 0.4
-        Piercing: 0.3
+        Piercing: 0.25
         Heat: 0.7
         Caustic: 0.5
         Radiation: 0.85
