@@ -14,6 +14,7 @@ using Robust.Shared.Enums;
 using Content.Shared.Ghost;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.SS220.RedWings;
+using Content.Shared.Random;
 
 namespace Content.Server.SS220.RedWings;
 
@@ -52,42 +53,66 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         _paper.SetContent((uid, paperComp), paperContent);
     }
 
+    private InsuranceTier? GetRandomInsuranceTier(ProtoId<WeightedRandomPrototype> weightedRandomId)
+    {
+        var weightedRandom = _prototypeManager.Index(weightedRandomId);
+
+        if (weightedRandom.Weights.Count == 0)
+            return null;
+
+        var totalWeight = weightedRandom.Weights.Values.Sum();
+        if (totalWeight <= 0)
+            return null;
+
+        var roll = _random.NextFloat() * totalWeight;
+        var cumulativeWeight = 0f;
+
+        foreach (var (id, weight) in weightedRandom.Weights)
+        {
+            cumulativeWeight += weight;
+            if (roll <= cumulativeWeight)
+            {
+
+                if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
+                    return tier;
+
+                continue;
+            }
+        }
+
+        foreach (var id in weightedRandom.Weights.Keys)
+        {
+            if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
+                return tier;
+        }
+
+        return null;
+    }
+
+
     private string GetInsuranceText(RedWingsClientPaperComponent component)
     {
         var activeTier = GetRandomInsuranceTier(component.InsuranceTiers);
-
         if (activeTier == null)
             return string.Empty;
 
         var checkedMark = Loc.GetString("redwings-checkbox-checked");
         var uncheckedMark = Loc.GetString("redwings-checkbox-unchecked");
 
-        var parts = component.InsuranceTiers.Select(tier =>
+        var weightedRandom = _prototypeManager.Index(component.InsuranceTiers);
+        var allTiers = weightedRandom.Weights.Keys
+            .Select(id => _prototypeManager.Index<InsuranceTier>(id))
+            .ToList();
+
+        var parts = allTiers.Select(tier =>
         {
-            var isActive = tier.Id == activeTier.Id;
+            var isActive = tier.ID == activeTier.ID;
             var checkbox = isActive ? checkedMark : uncheckedMark;
             var name = Loc.GetString(tier.NameKey);
             return $"{checkbox} {name}";
         });
 
         return string.Join(" ", parts);
-    }
-
-    private InsuranceTier? GetRandomInsuranceTier(List<InsuranceTier> tiers)
-    {
-        if (tiers.Count == 0) return default;
-
-        float totalWeight = tiers.Sum(t => t.Weight);
-        float roll = _random.NextFloat() * totalWeight;
-
-        foreach (var tier in tiers)
-        {
-            roll -= tier.Weight;
-            if (roll <= 0)
-                return tier;
-        }
-
-        return tiers[^1];
     }
 
     private bool TryGetClientList(RedWingsClientPaperComponent component, [NotNullWhen(true)] out string? redWingsClientList)
@@ -106,12 +131,12 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         var forbiddenJobIds = new HashSet<ProtoId<JobPrototype>>();
         foreach (var deptId in forbiddenDepartment)
         {
-            if (_prototypeManager.TryIndex<DepartmentPrototype>(deptId, out var dept))
+            if (!_prototypeManager.TryIndex<DepartmentPrototype>(deptId, out var dept))
+                continue;
+
+            foreach (var jobId in dept.Roles)
             {
-                foreach (var jobId in dept.Roles)
-                {
-                    forbiddenJobIds.Add(new ProtoId<JobPrototype>(jobId));
-                }
+                forbiddenJobIds.Add(new ProtoId<JobPrototype>(jobId));
             }
         }
 
@@ -176,8 +201,8 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
             var insuranceText = GetInsuranceText(component);
 
             clientMessage.PushNewline();
-            clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle", 
-            ("dna", dna ?? ""), 
+            clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle",
+            ("dna", dna ?? ""),
             ("name", name),
             ("insurance", insuranceText)));
             clientMessage.PushNewline();

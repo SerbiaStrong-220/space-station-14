@@ -42,31 +42,10 @@ public sealed partial class DnaPinpointerMenu : FancyWindow
         foreach (var dna in state.SavedDnas)
         {
             var isActive = state.ActiveDna == dna;
-            SavedDnasList.AddChild(CreateDnaButton(dna, isActive));
+            var item = new DnaListItem();
+            item.SetDna(dna, isActive);
+            item.OnSelected += OnSelectDna;
+            SavedDnasList.AddChild(item);
         }
-    }
-
-    private Button CreateDnaButton(string dna, bool isActive)
-    {
-        var button = new Button
-        {
-            StyleClasses = { "OpenBoth" },
-            SetHeight = 30,
-            Margin = new Thickness(5, 0, 5, 5),
-            HorizontalExpand = true,
-        };
-
-        var label = new Label
-        {
-            Text = dna,
-            HorizontalExpand = true,
-            HorizontalAlignment = HAlignment.Center,
-            Modulate = isActive ? Color.LimeGreen : Color.White,
-        };
-
-        button.AddChild(label);
-        button.OnPressed += _ => OnSelectDna?.Invoke(dna);
-
-        return button;
     }
 }

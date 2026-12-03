@@ -1,0 +1,18 @@
+- type: insuranceTier
+  id: InsuranceTierSilver
+  nameKey: book-text-redwings-insurance-silver
+
+- type: insuranceTier
+  id: InsuranceTierGold
+  nameKey: book-text-redwings-insurance-gold
+
+- type: insuranceTier
+  id: InsuranceTierPlatinum
+  nameKey: book-text-redwings-insurance-platinum
+
+- type: weightedRandom
+  id: RedWingsInsuranceTiers
+  weights:
+    InsuranceTierSilver: 6
+    InsuranceTierGold: 3
+    InsuranceTierPlatinum: 1

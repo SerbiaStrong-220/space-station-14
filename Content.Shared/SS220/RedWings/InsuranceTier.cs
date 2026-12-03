@@ -1,17 +1,14 @@
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.RedWings;
 
-[Serializable, NetSerializable]
-[DataDefinition]
-public sealed partial class InsuranceTier
+[Prototype("insuranceTier")]
+public sealed partial class InsuranceTier : IPrototype
 {
-    [DataField(required: true)]
-    public string Id = string.Empty;
+    [IdDataField]
+    public string ID { get; private set; } = default!;
 
-    [DataField(required: true)]
-    public float Weight;
-
-    [DataField(required: true)]
-    public string NameKey = string.Empty;
+    [DataField("nameKey", required: true)]
+    public string NameKey { get; private set; } = string.Empty;
 }

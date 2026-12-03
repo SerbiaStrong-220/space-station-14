@@ -1,3 +1,4 @@
+using Content.Shared.Random;
 using Robust.Shared.Prototypes;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Roles;
@@ -18,5 +19,5 @@ public sealed partial class RedWingsClientPaperComponent : Component
     public ProtoId<SpeciesPrototype>[] ForbiddenSpecies = [];
 
     [DataField(required: true)]
-    public List<InsuranceTier> InsuranceTiers = [];
+    public ProtoId<WeightedRandomPrototype> InsuranceTiers = "RedWingsInsuranceTiers";
 }
