@@ -54,7 +54,7 @@
   - type: TimedDespawn
     lifetime: 0.5
   - type: Sprite
-    drawdepth: BelowMobs
+    drawdepth: Effects
     noRot: true
     layers:
     - sprite: SS220/Structures/quantum_pad.rsi
