@@ -9,6 +9,7 @@ using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
@@ -17,6 +18,10 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Localization;
+using Robust.Shared.Physics.Collision.Shapes;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -26,7 +31,6 @@ namespace Content.Server.SS220.MetalDetector;
 public sealed partial class MetalDetectorSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -37,14 +41,14 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private FixtureSystem _fixture = default!;
 
-    /// <summary>Reusable buffer for creatures in range, so no collection is allocated per scan.</summary>
-    private HashSet<Entity<MobStateComponent>> _mobsInRange = new();
+    private static readonly EntProtoId ClownIdCardProto = "ClownIDCard";
 
-    /// <summary>Reusable buffer for thrown items; contraband can be thrown through the gate.</summary>
-    private HashSet<Entity<ThrownItemComponent>> _thrownInRange = new();
+    private static readonly EntProtoId StorageImplantProto = "StorageImplant";
 
-    private static readonly string[] CentcomGreetings =
+    private static readonly LocId[] CentcomGreetings =
     {
         "metaldetector-job-centcom-1",
         "metaldetector-job-centcom-2",
@@ -53,7 +57,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         "metaldetector-job-centcom-5",
     };
 
-    private static readonly string[] CentcomContraband =
+    private static readonly LocId[] CentcomContraband =
     {
         "metaldetector-contraband-centcom-1",
         "metaldetector-contraband-centcom-2",
@@ -62,29 +66,29 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         "metaldetector-contraband-centcom-5",
     };
 
-    private static readonly Dictionary<string, string[]> JobGreetings = new()
+    private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobGreetings = new()
     {
-        ["Captain"] = new[] { "metaldetector-job-captain" },
-        ["HeadOfPersonnel"] = new[] { "metaldetector-job-hop" },
-        ["ChiefEngineer"] = new[] { "metaldetector-job-ce" },
-        ["ChiefMedicalOfficer"] = new[] { "metaldetector-job-cmo" },
-        ["ResearchDirector"] = new[] { "metaldetector-job-rd" },
-        ["HeadOfSecurity"] = new[] { "metaldetector-job-hos" },
-        ["Quartermaster"] = new[] { "metaldetector-job-qm" },
-        ["NanoTrasenRepresentative"] = new[] { "metaldetector-job-ntrep" },
+        ["Captain"] = new LocId[] { "metaldetector-job-captain" },
+        ["HeadOfPersonnel"] = new LocId[] { "metaldetector-job-hop" },
+        ["ChiefEngineer"] = new LocId[] { "metaldetector-job-ce" },
+        ["ChiefMedicalOfficer"] = new LocId[] { "metaldetector-job-cmo" },
+        ["ResearchDirector"] = new LocId[] { "metaldetector-job-rd" },
+        ["HeadOfSecurity"] = new LocId[] { "metaldetector-job-hos" },
+        ["Quartermaster"] = new LocId[] { "metaldetector-job-qm" },
+        ["NanoTrasenRepresentative"] = new LocId[] { "metaldetector-job-ntrep" },
         ["CentralCommandOfficial"] = CentcomGreetings,
         ["CentcomFieldOfficer"] = CentcomGreetings,
     };
 
-    private static readonly Dictionary<string, string[]> JobContraband = new()
+    private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobContraband = new()
     {
-        ["Captain"] = new[]
+        ["Captain"] = new LocId[]
         {
             "metaldetector-contraband-captain-1",
             "metaldetector-contraband-captain-2",
             "metaldetector-contraband-captain-3",
         },
-        ["NanoTrasenRepresentative"] = new[]
+        ["NanoTrasenRepresentative"] = new LocId[]
         {
             "metaldetector-contraband-ntrep-1",
             "metaldetector-contraband-ntrep-2",
@@ -147,155 +151,152 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<MetalDetectorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MetalDetectorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
+        SubscribeLocalEvent<MetalDetectorComponent, StartCollideEvent>(OnStartCollide);
+        SubscribeLocalEvent<MetalDetectorComponent, EndCollideEvent>(OnEndCollide);
         SubscribeLocalEvent<MetalDetectorComponent, GotEmaggedEvent>(OnGotEmagged);
     }
 
-    public override void Update(float frameTime)
+    private void OnMapInit(Entity<MetalDetectorComponent> ent, ref MapInitEvent args)
     {
-        base.Update(frameTime);
-
-        var now = _timing.CurTime;
-        var query = EntityQueryEnumerator<MetalDetectorComponent>();
-
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (now < comp.NextScan)
-                continue;
-
-            comp.NextScan = now + comp.ScanInterval;
-
-            // The gate does nothing without power.
-            if (!_power.IsPowered(uid))
-                continue;
-
-            var own = _transform.GetMapCoordinates(uid);
-            var visitors = comp.VisitorsScratch;
-            visitors.Clear();
-
-            _mobsInRange.Clear();
-            _lookup.GetEntitiesInRange(own, comp.ScanRange, _mobsInRange);
-
-            foreach (var mob in _mobsInRange)
-            {
-                var other = mob.Owner;
-
-                if (other == uid)
-                    continue;
-
-                // Only creatures are scanned; crates, backpacks and dropped EMAGs are ignored.
-                if (!HasComp<InventoryComponent>(other) && !HasComp<ContainerManagerComponent>(other))
-                    continue;
-
-                // Ghosts are not scanned.
-                if (HasComp<GhostComponent>(other))
-                    continue;
-
-                // Scan the threshold around the gate, not just the exact tile.
-                var delta = _transform.GetWorldPosition(other) - own.Position;
-                var radius = comp.DetectionRadius;
-                if (delta.LengthSquared() > radius * radius)
-                    continue;
-
-                visitors.Add(other);
-
-                // Announcements and shocks only happen on entry so the gate does not repeat them forever.
-                if (comp.Visitors.Contains(other))
-                    continue;
-
-                var contraband = HasContraband(other, comp);
-
-                // Secret mode: contraband gets the clear message, otherwise the visitor is electrocuted.
-                if (comp.Mode == MetalDetectorMode.Secret)
-                {
-                    if (contraband)
-                        Say(uid, Loc.GetString(comp.ClearMessage));
-                    else
-                        Punish(uid, comp, now, other);
-
-                    continue;
-                }
-
-                if (!contraband)
-                {
-                    Say(uid, GetGreeting(other, comp));
-                    continue;
-                }
-
-                Alarm(uid, comp, now, GetContrabandMessage(other, comp));
-            }
-
-            // Contraband can be thrown through the gate, so flying items are checked too.
-            _thrownInRange.Clear();
-            _lookup.GetEntitiesInRange(own, comp.ScanRange, _thrownInRange);
-
-            foreach (var thrownEnt in _thrownInRange)
-            {
-                var item = thrownEnt.Owner;
-
-                if (thrownEnt.Comp.Landed || HasComp<MobStateComponent>(item))
-                    continue;
-
-                var itemDelta = _transform.GetWorldPosition(item) - own.Position;
-                var radius = comp.DetectionRadius;
-                if (itemDelta.LengthSquared() > radius * radius)
-                    continue;
-
-                if (ScanEntity(item, 0, comp))
-                    Alarm(uid, comp, now, Loc.GetString(comp.ThrownMessage, ("name", Identity.Name(item, EntityManager))));
-            }
-
-            (comp.Visitors, comp.VisitorsScratch) = (visitors, comp.Visitors);
-        }
-    }
-
-    private void Say(EntityUid uid, string message)
-    {
-        _chat.TrySendInGameICMessage(uid, message, InGameICChatType.Speak, true);
-    }
-
-    private void Alarm(EntityUid uid, MetalDetectorComponent comp, TimeSpan now, string message)
-    {
-        if (now < comp.NextAlarm)
+        // The gate is a sensor: a non-hard fixture covering the passage reports everyone who walks through it.
+        if (!TryComp<PhysicsComponent>(ent, out var body))
             return;
 
-        comp.NextAlarm = now + comp.Cooldown;
+        // A circle inscribed into the tile covers the passage between the posts.
+        var shape = new PhysShapeCircle(0.5f);
 
-        _chat.TrySendInGameICMessage(uid, Loc.GetString(message), InGameICChatType.Speak, true);
-        _audio.PlayPvs(comp.Beep, uid);
-        _popup.PopupEntity(Loc.GetString(comp.ContrabandPopup), uid, PopupType.MediumCaution);
+        _fixture.TryCreateFixture(ent.Owner,
+            shape,
+            MetalDetectorComponent.SensorFixtureId,
+            hard: false,
+            body: body,
+            collisionLayer: (int) (CollisionGroup.MidImpassable | CollisionGroup.HighImpassable | CollisionGroup.LowImpassable));
+    }
 
-        var alarm = Spawn(comp.AlarmProto.Id, Transform(uid).Coordinates);
-        _transform.SetLocalRotation(alarm, Transform(uid).LocalRotation);
-        Timer.Spawn(comp.AlarmDuration, () => QueueDel(alarm));
+    private void OnAnchorChanged(Entity<MetalDetectorComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        // Visitors tracked by contacts are only valid while the gate stays in place.
+        ent.Comp.Visitors.Clear();
+
+        if (args.Anchored && TryComp<PhysicsComponent>(ent, out var body))
+            _physics.RegenerateContacts((ent.Owner, body));
+    }
+
+    private void OnStartCollide(Entity<MetalDetectorComponent> ent, ref StartCollideEvent args)
+    {
+        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
+            return;
+
+        var target = args.OtherEntity;
+
+        if (TerminatingOrDeleted(target) || !_power.IsPowered(ent.Owner))
+            return;
+
+        // Contraband thrown through the gate is caught too, but it does not count as a visitor.
+        if (!HasComp<MobStateComponent>(target)
+            && TryComp<ThrownItemComponent>(target, out var thrown)
+            && !thrown.Landed
+            && ScanEntity(target, 0, ent.Comp))
+        {
+            Alarm(ent, _timing.CurTime, Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager))));
+            return;
+        }
+
+        // Only creatures and entities with containers are of interest; crates at the entrance are ignored.
+        if (!HasComp<InventoryComponent>(target) && !HasComp<ContainerManagerComponent>(target))
+            return;
+
+        // Ghosts are not scanned.
+        if (HasComp<GhostComponent>(target))
+            return;
+
+        ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid));
+
+        // Announcements and shocks only happen on entry so the gate does not repeat them.
+        if (!ent.Comp.Visitors.Add(target))
+            return;
+
+        var now = _timing.CurTime;
+        var contraband = HasContraband(target, ent.Comp);
+
+        // Secret mode: contraband gets the clear message, otherwise the visitor is electrocuted.
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
+        {
+            if (contraband)
+                Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+            else
+                Punish(ent, now, target);
+
+            return;
+        }
+
+        if (!contraband)
+        {
+            Say(ent, GetGreeting(target, ent.Comp));
+            return;
+        }
+
+        Alarm(ent, now, GetContrabandMessage(target, ent.Comp));
+    }
+
+    private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
+    {
+        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
+            return;
+
+        ent.Comp.Visitors.Remove(args.OtherEntity);
+    }
+
+    private void Say(Entity<MetalDetectorComponent> ent, string message)
+    {
+        _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
+    }
+
+    private void Alarm(Entity<MetalDetectorComponent> ent, TimeSpan now, string message)
+    {
+        if (now < ent.Comp.NextAlarm)
+            return;
+
+        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
+
+        _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString(message), InGameICChatType.Speak, true);
+        _audio.PlayPvs(ent.Comp.Beep, ent.Owner);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.ContrabandPopup), ent.Owner, PopupType.MediumCaution);
+
+        var alarm = Spawn(ent.Comp.AlarmProto.Id, Transform(ent.Owner).Coordinates);
+        _transform.SetLocalRotation(alarm, Transform(ent.Owner).LocalRotation);
+        Timer.Spawn(ent.Comp.AlarmDuration, () => QueueDel(alarm));
     }
 
     /// <summary>
     /// Secret mode: electrocutes a visitor who looks too clean.
     /// </summary>
-    private void Punish(EntityUid uid, MetalDetectorComponent comp, TimeSpan now, EntityUid target)
+    private void Punish(Entity<MetalDetectorComponent> ent, TimeSpan now, EntityUid target)
     {
-        if (now < comp.NextAlarm)
+        if (now < ent.Comp.NextAlarm)
             return;
 
-        comp.NextAlarm = now + comp.Cooldown;
+        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
 
         // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
         // If the electrocution failed, show no message, flash or sound.
-        if (!_electrocution.TryDoElectrocution(target, uid, comp.ShockDamage,
-                comp.ShockDuration, true, comp.ShockSiemens, ignoreInsulation: true))
+        if (!_electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ShockDamage,
+                ent.Comp.ShockDuration, true, ent.Comp.ShockSiemens, ignoreInsulation: true))
             return;
 
-        var message = comp.SecretMessages.Length > 0
-            ? comp.SecretMessages[_random.Next(comp.SecretMessages.Length)]
-            : comp.ClearMessage;
+        var message = ent.Comp.SecretMessages.Length > 0
+            ? ent.Comp.SecretMessages[_random.Next(ent.Comp.SecretMessages.Length)]
+            : ent.Comp.ClearMessage;
 
-        Say(uid, Loc.GetString(message));
-        _audio.PlayPvs(comp.ShockSound, target);
-        _popup.PopupEntity(Loc.GetString(comp.ShockPopup), target, PopupType.MediumCaution);
+        Say(ent, Loc.GetString(message));
+        _audio.PlayPvs(ent.Comp.ShockSound, target);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.ShockPopup), target, PopupType.MediumCaution);
 
-        var alarm = Spawn(comp.SecretAlarmProto.Id, Transform(uid).Coordinates);
-        _transform.SetLocalRotation(alarm, Transform(uid).LocalRotation);
-        Timer.Spawn(comp.AlarmDuration, () => QueueDel(alarm));
+        var alarm = Spawn(ent.Comp.SecretAlarmProto.Id, Transform(ent.Owner).Coordinates);
+        _transform.SetLocalRotation(alarm, Transform(ent.Owner).LocalRotation);
+        Timer.Spawn(ent.Comp.AlarmDuration, () => QueueDel(alarm));
     }
 
     private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
@@ -310,7 +311,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     private bool HasClownId(EntityUid uid)
     {
         return _idCard.TryFindIdCard(uid, out var card)
-               && MetaData(card.Owner).EntityPrototype?.ID == "ClownIDCard";
+               && MetaData(card.Owner).EntityPrototype?.ID == ClownIdCardProto.Id;
     }
 
     /// <summary>
@@ -344,7 +345,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         return RandomPhrase(comp.ContrabandMessages, name);
     }
 
-    private string RandomPhrase(string[] keys, string? name = null)
+    private string RandomPhrase(LocId[] keys, string? name = null)
     {
         var key = keys[_random.Next(keys.Length)];
         return name == null
@@ -372,7 +373,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         foreach (var id in JobGreetings.Keys)
         {
-            if (!_prototypes.TryIndex<JobPrototype>(id, out var jobProto) || jobProto == null)
+            if (!_prototypes.TryIndex(id, out var jobProto))
                 continue;
 
             if (!string.Equals(jobProto.LocalizedName, title, StringComparison.OrdinalIgnoreCase))
@@ -416,7 +417,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
             return false;
 
         var prototypeId = MetaData(uid).EntityPrototype?.ID;
-        if (prototypeId != null && prototypeId.Contains("StorageImplant", StringComparison.OrdinalIgnoreCase))
+        if (prototypeId == StorageImplantProto.Id)
             return false;
 
         if (HasComp<ContrabandComponent>(uid))
@@ -431,7 +432,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         foreach (var container in manager.Containers.Values)
         {
             // Skip storage implants and other implants.
-            if (container.ID == "implant")
+            if (container.ID == MetalDetectorComponent.ImplantContainerId)
                 continue;
 
             foreach (var contained in container.ContainedEntities)

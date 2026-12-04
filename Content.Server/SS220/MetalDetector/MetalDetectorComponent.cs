@@ -22,14 +22,15 @@ public enum MetalDetectorMode : byte
 [RegisterComponent]
 public sealed partial class MetalDetectorComponent : Component
 {
-    /// <summary>Delay between scans, in seconds.</summary>
-    [DataField] public TimeSpan ScanInterval = TimeSpan.FromSeconds(0.25);
+    /// <summary>
+    /// Identifier of the non-hard sensor fixture that covers the passage.
+    /// </summary>
+    public const string SensorFixtureId = "metaldetector-sensor";
 
-    /// <summary>Radius used to look for creatures around the gate.</summary>
-    [DataField] public float ScanRange = 1.5f;
-
-    /// <summary>Maximum distance from the gate center for a target to be considered inside.</summary>
-    [DataField] public float DetectionRadius = 0.75f;
+    /// <summary>
+    /// Container that holds body implants; the gate does not look inside it.
+    /// </summary>
+    public const string ImplantContainerId = "implant";
 
     /// <summary>Maximum recursion depth when scanning containers.</summary>
     [DataField] public int MaxContainerDepth = 8;
@@ -66,7 +67,7 @@ public sealed partial class MetalDetectorComponent : Component
 
     /// <summary>Default contraband messages; one is picked at random.</summary>
     [DataField]
-    public string[] ContrabandMessages =
+    public LocId[] ContrabandMessages =
     {
         "metaldetector-contraband-1",
         "metaldetector-contraband-2",
@@ -116,9 +117,6 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
     [ViewVariables] public TimeSpan NextAlarm;
 
-    /// <summary>Visitors from the previous scan; announcements only play when they enter.</summary>
+    /// <summary>Visitors currently inside the gate; announcements only play on entry.</summary>
     [ViewVariables] public HashSet<EntityUid> Visitors = new();
-
-    /// <summary>Temporary visitor set reused between scans to avoid allocations.</summary>
-    [ViewVariables] public HashSet<EntityUid> VisitorsScratch = new();
 }
