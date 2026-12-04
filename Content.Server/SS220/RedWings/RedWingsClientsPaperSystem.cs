@@ -17,7 +17,6 @@ using Content.Shared.SS220.RedWings;
 using Content.Shared.Random;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Humanoid;
-using Content.Shared.StationRecords;
 using Content.Shared.Access.Systems;
 
 namespace Content.Server.SS220.RedWings;
