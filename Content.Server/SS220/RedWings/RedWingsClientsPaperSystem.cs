@@ -15,6 +15,10 @@ using Content.Shared.Ghost;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.SS220.RedWings;
 using Content.Shared.Random;
+using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Humanoid;
+using Content.Shared.StationRecords;
+using Content.Shared.Access.Systems;
 
 namespace Content.Server.SS220.RedWings;
 
@@ -22,6 +26,7 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private StationRecordsSystem _stationRecords = default!;
     [Dependency] private SharedStationSystem _station = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -114,94 +119,90 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
     {
         redWingsClientList = null;
         var clientAmount = component.ClientAmount;
-        var forbiddenDepartment = component.ForbiddenDepartment;
-        var forbiddenSpecies = component.ForbiddenSpecies;
-        var clientMessage = new FormattedMessage();
 
         if (_station.GetStations().FirstOrNull() is not { } station)
             return false;
 
-        var allRecords = _stationRecords.GetRecordsOfType<GeneralStationRecord>(station).ToList();
-
-        var forbiddenJobIds = new HashSet<ProtoId<JobPrototype>>();
-        foreach (var deptId in forbiddenDepartment)
+        var forbiddenJobNames = new HashSet<string>();
+        foreach (var deptId in component.ForbiddenDepartment)
         {
             if (!_prototypeManager.TryIndex<DepartmentPrototype>(deptId, out var dept))
                 continue;
 
             foreach (var jobId in dept.Roles)
             {
-                forbiddenJobIds.Add(new ProtoId<JobPrototype>(jobId));
+                forbiddenJobNames.Add(jobId);
             }
         }
 
-        var validRecords = new List<(uint, GeneralStationRecord)>();
+        var forbiddenSpeciesSet = new HashSet<ProtoId<SpeciesPrototype>>(component.ForbiddenSpecies);
 
-        foreach (var record in allRecords)
+        var validClients = new List<GeneralStationRecord>();
+
+        foreach (var session in _playerManager.Sessions)
         {
-            var generalRecord = record.Item2;
-
-            if (forbiddenJobIds.Contains(generalRecord.JobPrototype))
+            if (session.Status != SessionStatus.InGame)
                 continue;
 
-            if (forbiddenSpecies.Contains(generalRecord.Species))
+            if (session.AttachedEntity is not { } entityUid)
                 continue;
 
-            var foundPlayer = false;
-            foreach (var session in _playerManager.Sessions)
-            {
-                if (session.Status != SessionStatus.InGame)
-                    continue;
-
-                if (session.AttachedEntity is not { } entityUid)
-                    continue;
-
-                var entityName = MetaData(entityUid).EntityName;
-                if (entityName != generalRecord.Name)
-                    continue;
-
-                if (HasComp<GhostComponent>(entityUid))
-                    continue;
-
-                if (HasComp<CryostorageContainedComponent>(entityUid))
-                    continue;
-
-                if (!_mind.TryGetMind(entityUid, out _, out var mindComp))
-                    continue;
-
-                if (mindComp.UserId != session.UserId)
-                    continue;
-
-                foundPlayer = true;
-                break;
-            }
-
-            if (!foundPlayer)
+            if (HasComp<GhostComponent>(entityUid))
                 continue;
 
-            validRecords.Add(record);
+            if (HasComp<CryostorageContainedComponent>(entityUid))
+                continue;
+
+            if (!_mind.TryGetMind(entityUid, out _, out var mindComp))
+                continue;
+
+            if (mindComp.UserId != session.UserId)
+                continue;
+
+            if (!_idCard.TryFindIdCard(entityUid, out var idCard))
+                continue;
+
+            if (!TryComp(idCard, out StationRecordKeyStorageComponent? keyStorage) || keyStorage.Key is not {} key)
+                continue;
+
+            if (key.OriginStation != station)
+                continue;
+
+            if (!_stationRecords.TryGetRecord<GeneralStationRecord>(key, out var record))
+                continue;
+
+            if (forbiddenJobNames.Contains(record.JobPrototype))
+                continue;
+
+            if (TryComp(entityUid, out HumanoidProfileComponent? profile)
+                && forbiddenSpeciesSet.Contains(profile.Species))
+                continue;
+
+            validClients.Add(record);
         }
 
-        if (validRecords.Count == 0)
+        if (validClients.Count == 0)
             return false;
 
-        _random.Shuffle(validRecords);
-        var selectedRecords = validRecords.Take(clientAmount).ToList();
+        _random.Shuffle(validClients);
+        var selectedClients = validClients.Take(clientAmount).ToList();
 
+        var clientMessage = new FormattedMessage();
         clientMessage.PushNewline();
-        foreach (var record in selectedRecords)
+
+        foreach (var record in selectedClients)
         {
-            var name = record.Item2.Name;
-            var dna = record.Item2.DNA;
             var insuranceText = GetInsuranceText(component);
+
 
             clientMessage.PushNewline();
             clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle",
-            ("dna", dna ?? ""),
-            ("name", name),
-            ("insurance", insuranceText)));
+                ("dna", record.DNA ?? ""),
+                ("name", record.Name),
+                ("insurance", insuranceText)));
             clientMessage.PushNewline();
         }
+
         clientMessage.PushNewline();
 
         redWingsClientList = Loc.GetString("book-text-redwings-client-start") + clientMessage + Loc.GetString("book-text-redwings-client-end");
