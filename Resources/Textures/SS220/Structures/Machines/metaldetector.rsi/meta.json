@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
+  "copyright": "Sprite generated with ChatGPT, assembled by Kymaro1 (GitHub) for SS220",
+  "size": { "x": 32, "y": 64 },
+  "states": [
+    { "name": "icon", "directions": 4 },
+    { "name": "red", "directions": 4 },
+    { "name": "secret", "directions": 4 }
+  ]
+}

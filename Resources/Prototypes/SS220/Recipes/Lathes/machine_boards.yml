@@ -2,3 +2,15 @@
   parent: [ BaseGoldCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
   id: KitchenElectricGrillAdvancedCircuitboard
   result: KitchenElectricGrillAdvancedCircuitboard
+
+#SS220-metal-detector begin
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseSecurityMachineRecipeCategory ]
+  id: KumaroMetalDetectorCircuitboard
+  result: KumaroMetalDetectorCircuitboard
+  completetime: 6
+  materials:
+    Steel: 1000
+    Glass: 1000
+    Uranium: 500
+#SS220-metal-detector end

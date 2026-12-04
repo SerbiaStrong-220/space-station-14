@@ -1,0 +1,108 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Экспериментальный металлодетектор «Кумаро»: рамка контроля на входе.
+# Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
+# Спрайт: SS220/Structures/Machines/metaldetector.rsi (icon — обычный, red — тревога, secret — после ЕМАГа).
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: KumaroMetalDetector
+  name: experimental Nanotrasen metal detector
+  description: A prototype from the Nanotrasen Science Department for detecting prohibited items.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    layers:
+    - state: icon
+  - type: Rotatable
+    rotateWhileAnchored: true
+  - type: Transform
+    noRot: false
+    anchored: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,-0.44,0.5"
+        density: 190
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.44,-0.5,0.5,0.5"
+        density: 190
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: Speech
+  - type: Tts
+    voicePreferences:
+      Silero: Janna
+  - type: WiresPanel
+  - type: Machine
+    board: KumaroMetalDetectorCircuitboard
+  - type: MetalDetector
+    beep: /Audio/Machines/alarm.ogg
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: KumaroMetalDetectorCircuitboard
+  name: metal detector circuit board
+  description: A circuit board for assembling the experimental Nanotrasen metal detector.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: science
+  - type: MachineBoard
+    prototype: KumaroMetalDetector
+    stackRequirements:
+      Steel: 20
+      Glass: 10
+      Uranium: 5
+      CableHV: 10
+      CableMV: 10
+
+- type: entity
+  id: KumaroMetalDetectorAlarm
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    state: red
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: KumaroMetalDetectorSecretAlarm
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    state: secret
+  - type: Tag
+    tags:
+    - HideContextMenu

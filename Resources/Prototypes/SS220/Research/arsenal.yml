@@ -59,3 +59,17 @@
   recipeUnlocks:
   - WeaponLaserSMG
   - LaserSMGPowerCell
+
+#SS220-metal-detector begin
+- type: technology
+  id: MetalDetectorTechnology
+  name: research-technology-metal-detector
+  icon:
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - KumaroMetalDetectorCircuitboard
+#SS220-metal-detector end
