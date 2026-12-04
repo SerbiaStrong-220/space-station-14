@@ -196,3 +196,7 @@
 - type: ttsVoiceCategory
   id: WH40k
   name: tts-voice-category-wh40k-name
+
+- type: ttsVoiceCategory
+  id: BlackBook
+  name: tts-voice-category-black-book-name

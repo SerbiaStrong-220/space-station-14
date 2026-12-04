@@ -72,6 +72,7 @@ public partial class TtsSystem
                     _responsesInProgress[cacheKey] = response;
                 }
 
+                using var pendingReference = response.GetReference();
                 var isSuccess = await response.Task;
 
                 if (isSuccess)
@@ -97,7 +98,7 @@ public partial class TtsSystem
             var reqTime = DateTime.UtcNow;
             try
             {
-                var cts = new CancellationTokenSource(TimeSpan.FromSeconds(TtsSystem._requestTimeout));
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(TtsSystem._requestTimeout));
 
                 var requestUrl = $"{_apiUrl}" + ToQueryString(new NameValueCollection() {
                         { "speaker", speaker },
@@ -120,8 +121,8 @@ public partial class TtsSystem
                     requestUrl += "&effect=announce";
                 }
 
-                var httpRequest = new HttpRequestMessage(HttpMethod.Get, requestUrl);
-                var httpResponse = await _httpClient.SendAsync(httpRequest, cts.Token);
+                using var httpRequest = new HttpRequestMessage(HttpMethod.Get, requestUrl);
+                using var httpResponse = await _httpClient.SendAsync(httpRequest, cts.Token);
                 if (!httpResponse.IsSuccessStatusCode)
                 {
                     if (httpResponse.StatusCode == HttpStatusCode.TooManyRequests)
@@ -142,6 +143,13 @@ public partial class TtsSystem
                 memoryStream.SetLength(0);
 
                 await httpResponse.Content.CopyToAsync(memoryStream, cts.Token);
+
+                if (memoryStream.Length == 0)
+                {
+                    Log.Error("TTS request returned empty audio");
+                    ObserveRequest("empty_audio", reqTime);
+                    return false;
+                }
 
                 memoryStream.Position = 0;
                 using var effectStream = await TtsSystem.AddFFMpegEffect(memoryStream, kind, Provider);
