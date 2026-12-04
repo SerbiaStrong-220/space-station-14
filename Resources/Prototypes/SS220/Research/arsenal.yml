@@ -60,7 +60,6 @@
   - WeaponLaserSMG
   - LaserSMGPowerCell
 
-#SS220-metal-detector begin
 - type: technology
   id: MetalDetectorTechnology
   name: research-technology-metal-detector
@@ -72,4 +71,3 @@
   cost: 15000
   recipeUnlocks:
   - KumaroMetalDetectorCircuitboard
-#SS220-metal-detector end

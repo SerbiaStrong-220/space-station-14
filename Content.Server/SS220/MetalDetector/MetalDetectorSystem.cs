@@ -6,6 +6,7 @@ using Content.Shared.Chat;
 using Content.Shared.Contraband;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Ghost;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
@@ -161,7 +162,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
             if (now < comp.NextScan)
                 continue;
 
-            comp.NextScan = now + TimeSpan.FromSeconds(comp.ScanInterval);
+            comp.NextScan = now + comp.ScanInterval;
 
             // The gate does nothing without power.
             if (!_power.IsPowered(uid))
@@ -240,7 +241,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
                     continue;
 
                 if (ScanEntity(item, 0, comp))
-                    Alarm(uid, comp, now, Loc.GetString(comp.ThrownMessage, ("name", Name(item))));
+                    Alarm(uid, comp, now, Loc.GetString(comp.ThrownMessage, ("name", Identity.Name(item, EntityManager))));
             }
 
             (comp.Visitors, comp.VisitorsScratch) = (visitors, comp.Visitors);
@@ -257,7 +258,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         if (now < comp.NextAlarm)
             return;
 
-        comp.NextAlarm = now + TimeSpan.FromSeconds(comp.Cooldown);
+        comp.NextAlarm = now + comp.Cooldown;
 
         _chat.TrySendInGameICMessage(uid, Loc.GetString(message), InGameICChatType.Speak, true);
         _audio.PlayPvs(comp.Beep, uid);
@@ -265,7 +266,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         var alarm = Spawn(comp.AlarmProto.Id, Transform(uid).Coordinates);
         _transform.SetLocalRotation(alarm, Transform(uid).LocalRotation);
-        Timer.Spawn(TimeSpan.FromSeconds(comp.AlarmDuration), () => QueueDel(alarm));
+        Timer.Spawn(comp.AlarmDuration, () => QueueDel(alarm));
     }
 
     /// <summary>
@@ -276,12 +277,12 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         if (now < comp.NextAlarm)
             return;
 
-        comp.NextAlarm = now + TimeSpan.FromSeconds(comp.Cooldown);
+        comp.NextAlarm = now + comp.Cooldown;
 
         // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
         // If the electrocution failed, show no message, flash or sound.
         if (!_electrocution.TryDoElectrocution(target, uid, comp.ShockDamage,
-                TimeSpan.FromSeconds(comp.ShockDuration), true, comp.ShockSiemens, ignoreInsulation: true))
+                comp.ShockDuration, true, comp.ShockSiemens, ignoreInsulation: true))
             return;
 
         var message = comp.SecretMessages.Length > 0
@@ -294,15 +295,15 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         var alarm = Spawn(comp.SecretAlarmProto.Id, Transform(uid).Coordinates);
         _transform.SetLocalRotation(alarm, Transform(uid).LocalRotation);
-        Timer.Spawn(TimeSpan.FromSeconds(comp.AlarmDuration), () => QueueDel(alarm));
+        Timer.Spawn(comp.AlarmDuration, () => QueueDel(alarm));
     }
 
-    private void OnGotEmagged(EntityUid uid, MetalDetectorComponent comp, ref GotEmaggedEvent args)
+    private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
     {
-        if (comp.Mode == MetalDetectorMode.Secret)
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
             return;
 
-        comp.Mode = MetalDetectorMode.Secret;
+        ent.Comp.Mode = MetalDetectorMode.Secret;
         args.Handled = true;
     }
 
@@ -389,7 +390,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         if (_idCard.TryFindIdCard(uid, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName))
             return card.Comp.FullName!;
 
-        return Name(uid);
+        return Identity.Name(uid, EntityManager);
     }
 
     private bool HasContraband(EntityUid uid, MetalDetectorComponent comp)

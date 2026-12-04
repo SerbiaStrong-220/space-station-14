@@ -3,7 +3,6 @@
   id: KitchenElectricGrillAdvancedCircuitboard
   result: KitchenElectricGrillAdvancedCircuitboard
 
-#SS220-metal-detector begin
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseSecurityMachineRecipeCategory ]
   id: KumaroMetalDetectorCircuitboard
@@ -13,4 +12,3 @@
     Steel: 1000
     Glass: 1000
     Uranium: 500
-#SS220-metal-detector end

@@ -23,7 +23,7 @@ public enum MetalDetectorMode : byte
 public sealed partial class MetalDetectorComponent : Component
 {
     /// <summary>Delay between scans, in seconds.</summary>
-    [DataField] public float ScanInterval = 0.25f;
+    [DataField] public TimeSpan ScanInterval = TimeSpan.FromSeconds(0.25);
 
     /// <summary>Radius used to look for creatures around the gate.</summary>
     [DataField] public float ScanRange = 1.5f;
@@ -35,16 +35,16 @@ public sealed partial class MetalDetectorComponent : Component
     [DataField] public int MaxContainerDepth = 8;
 
     /// <summary>Delay between alarm and electrocution activations, in seconds.</summary>
-    [DataField] public float Cooldown = 5f;
+    [DataField] public TimeSpan Cooldown = TimeSpan.FromSeconds(5);
 
     /// <summary>How long the alarm sprite stays, in seconds.</summary>
-    [DataField] public float AlarmDuration = 4f;
+    [DataField] public TimeSpan AlarmDuration = TimeSpan.FromSeconds(4);
 
     /// <summary>Electrocution damage in secret mode.</summary>
     [DataField] public int ShockDamage = 25;
 
     /// <summary>Stun duration of the electrocution, in seconds.</summary>
-    [DataField] public float ShockDuration = 2f;
+    [DataField] public TimeSpan ShockDuration = TimeSpan.FromSeconds(2);
 
     /// <summary>Current coefficient for the electrocution; insulation does not protect the target.</summary>
     [DataField] public float ShockSiemens = 1f;
