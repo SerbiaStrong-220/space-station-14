@@ -37,10 +37,10 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
 
-    /// <summary>Буфер существ в радиусе рамки: переиспользуется, чтобы не выделять коллекцию на каждый скан.</summary>
+    /// <summary>Reusable buffer for creatures in range, so no collection is allocated per scan.</summary>
     private HashSet<Entity<MobStateComponent>> _mobsInRange = new();
 
-    /// <summary>Буфер брошенных предметов: контрабанду можно перекинуть через рамку.</summary>
+    /// <summary>Reusable buffer for thrown items; contraband can be thrown through the gate.</summary>
     private HashSet<Entity<ThrownItemComponent>> _thrownInRange = new();
 
     private static readonly string[] CentcomGreetings =
@@ -95,7 +95,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
     private static readonly HashSet<string> ContrabandIds = new(StringComparer.OrdinalIgnoreCase)
     {
-        // Контрабанда
+        // Contraband
         "OrigamiBook", "ClothingEyesHudSyndicate", "ClothingEyesHudSyndicateAgent",
         "ClothingMaskGasVoiceChameleon", "ClothingHeadHelmetSyndicate",
         "ClothingOuterVestWeb", "ClothingOuterVestWebElite", "ClothingOuterArmorElectricity",
@@ -109,7 +109,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         "ThermalVisorChameleon", "ClothingShoesChameleonNoSlips", "ClothingSilentShoes",
         "WeaponTurretPeashooterSyndi",
 
-        // Вражеское снаряжение (S)
+        // Enemy equipment (S)
         "EnergyDagger", "EnergySword", "EnergySwordDouble", "WeaponMiniEnergyCrossbow",
         "WeaponTurretSyndicateDisposable", "ClothingHandsGlovesNorthStar",
         "PenExplodingBox", "MobGrenadePenguin", "ElectricalDisruptionKit",
@@ -163,7 +163,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
             comp.NextScan = now + TimeSpan.FromSeconds(comp.ScanInterval);
 
-            // Без питания рамка ничего не регистрирует.
+            // The gate does nothing without power.
             if (!_power.IsPowered(uid))
                 continue;
 
@@ -181,15 +181,15 @@ public sealed partial class MetalDetectorSystem : EntitySystem
                 if (other == uid)
                     continue;
 
-                // Сканируем только существ: ящики, рюкзаки и брошенный ЕМАГ рамку не интересуют.
+                // Only creatures are scanned; crates, backpacks and dropped EMAGs are ignored.
                 if (!HasComp<InventoryComponent>(other) && !HasComp<ContainerManagerComponent>(other))
                     continue;
 
-                // Призраков не сканируем.
+                // Ghosts are not scanned.
                 if (HasComp<GhostComponent>(other))
                     continue;
 
-                // Сканируем не только точный тайл, но и порог рамки с небольшим запасом.
+                // Scan the threshold around the gate, not just the exact tile.
                 var delta = _transform.GetWorldPosition(other) - own.Position;
                 var radius = comp.DetectionRadius;
                 if (delta.LengthSquared() > radius * radius)
@@ -197,13 +197,13 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
                 visitors.Add(other);
 
-                // Фразы и разряд — только на входе, чтобы рамка не повторяла их без конца.
+                // Announcements and shocks only happen on entry so the gate does not repeat them forever.
                 if (comp.Visitors.Contains(other))
                     continue;
 
                 var contraband = HasContraband(other, comp);
 
-                // Секретный режим: с контрабандой — «всё хорошо», без неё — бьём током.
+                // Secret mode: contraband gets the clear message, otherwise the visitor is electrocuted.
                 if (comp.Mode == MetalDetectorMode.Secret)
                 {
                     if (contraband)
@@ -223,7 +223,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
                 Alarm(uid, comp, now, GetContrabandMessage(other, comp));
             }
 
-            // Контрабанду можно перекинуть через рамку — летящие предметы тоже проверяем.
+            // Contraband can be thrown through the gate, so flying items are checked too.
             _thrownInRange.Clear();
             _lookup.GetEntitiesInRange(own, comp.ScanRange, _thrownInRange);
 
@@ -269,7 +269,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Секретный режим: слишком «чистого» посетителя бьём током.
+    /// Secret mode: electrocutes a visitor who looks too clean.
     /// </summary>
     private void Punish(EntityUid uid, MetalDetectorComponent comp, TimeSpan now, EntityUid target)
     {
@@ -278,8 +278,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         comp.NextAlarm = now + TimeSpan.FromSeconds(comp.Cooldown);
 
-        // Изоляция не спасает: рамка бьёт током независимо от перчаток и скафандра.
-        // Если разряд не прошёл — не показываем ни фразы, ни вспышки, ни звука.
+        // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
+        // If the electrocution failed, show no message, flash or sound.
         if (!_electrocution.TryDoElectrocution(target, uid, comp.ShockDamage,
                 TimeSpan.FromSeconds(comp.ShockDuration), true, comp.ShockSiemens, ignoreInsulation: true))
             return;
@@ -313,7 +313,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Приветствие по должности с ID-карты; если должность не важная — обычное «всё хорошо».
+    /// Job-based greeting from the ID card; unimportant jobs get the default clear message.
     /// </summary>
     private string GetGreeting(EntityUid uid, MetalDetectorComponent comp)
     {
@@ -327,7 +327,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Фраза при контрабанде: для капитана, представителя НТ и ЦК — свои наборы, для клоуна — своя, иначе стандартная.
+    /// Contraband message: captain, NT representative and CentCom have their own sets;
+    /// the clown has one; otherwise the default set is used.
     /// </summary>
     private string GetContrabandMessage(EntityUid uid, MetalDetectorComponent comp)
     {
@@ -363,7 +364,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
             return true;
         }
 
-        // Пресет-карты (капитан, главы, ЦК) не заполняют JobPrototype — сверяем по названию должности.
+        // Preset ID cards (captain, heads, CentCom) do not set JobPrototype, so match by job title.
         var title = card.Comp.LocalizedJobTitle;
         if (string.IsNullOrWhiteSpace(title))
             return false;
@@ -406,7 +407,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Рекурсивно проверяет сущность и всё в её контейнерах. Имплант хранилища пропускается.
+    /// Recursively checks the entity and everything in its containers. Storage implants are skipped.
     /// </summary>
     private bool ScanEntity(EntityUid uid, int depth, MetalDetectorComponent comp)
     {
@@ -428,7 +429,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         foreach (var container in manager.Containers.Values)
         {
-            // Имплант хранилища и прочие импланты не сканируем.
+            // Skip storage implants and other implants.
             if (container.ID == "implant")
                 continue;
 

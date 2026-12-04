@@ -8,63 +8,63 @@ namespace Content.Server.SS220.MetalDetector;
 
 public enum MetalDetectorMode : byte
 {
-    /// <summary>Штатный режим: реагирует на контрабанду.</summary>
+    /// <summary>Standard mode: reacts to contraband.</summary>
     Standard,
 
-    /// <summary>Секретный режим после ЕМАГа: контрабанду пропускает, а «чистых» бьёт током.</summary>
+    /// <summary>Secret mode after an EMAG: lets contraband through and electrocutes clean visitors.</summary>
     Secret,
 }
 
 /// <summary>
-/// Рамка металлодетектора: если в её проёме есть существо с контрабандой
-/// в любом контейнере, звучит писк и появляется красная рамка.
+/// Metal detector gate: if a creature with contraband in any container is inside the frame,
+/// it beeps and shows a red alarm sprite.
 /// </summary>
 [RegisterComponent]
 public sealed partial class MetalDetectorComponent : Component
 {
-    /// <summary>Интервал между сканами в секундах.</summary>
+    /// <summary>Delay between scans, in seconds.</summary>
     [DataField] public float ScanInterval = 0.25f;
 
-    /// <summary>Радиус поиска существ вокруг рамки.</summary>
+    /// <summary>Radius used to look for creatures around the gate.</summary>
     [DataField] public float ScanRange = 1.5f;
 
-    /// <summary>Максимальное расстояние от центра рамки до цели, чтобы её засчитало.</summary>
+    /// <summary>Maximum distance from the gate center for a target to be considered inside.</summary>
     [DataField] public float DetectionRadius = 0.75f;
 
-    /// <summary>Максимальная глубина рекурсии при осмотре контейнеров.</summary>
+    /// <summary>Maximum recursion depth when scanning containers.</summary>
     [DataField] public int MaxContainerDepth = 8;
 
-    /// <summary>Пауза между срабатываниями сирены и разряда в секундах.</summary>
+    /// <summary>Delay between alarm and electrocution activations, in seconds.</summary>
     [DataField] public float Cooldown = 5f;
 
-    /// <summary>Сколько секунд висит спрайт тревоги.</summary>
+    /// <summary>How long the alarm sprite stays, in seconds.</summary>
     [DataField] public float AlarmDuration = 4f;
 
-    /// <summary>Урон от разряда в секретном режиме.</summary>
+    /// <summary>Electrocution damage in secret mode.</summary>
     [DataField] public int ShockDamage = 25;
 
-    /// <summary>Длительность стана от разряда в секундах.</summary>
+    /// <summary>Stun duration of the electrocution, in seconds.</summary>
     [DataField] public float ShockDuration = 2f;
 
-    /// <summary>Коэффициент силы тока: изоляция цель не спасает.</summary>
+    /// <summary>Current coefficient for the electrocution; insulation does not protect the target.</summary>
     [DataField] public float ShockSiemens = 1f;
 
-    /// <summary>Звук разряда.</summary>
+    /// <summary>Electrocution sound.</summary>
     [DataField] public SoundSpecifier ShockSound = new SoundCollectionSpecifier("sparks");
 
-    /// <summary>Всплывающий текст при разряде.</summary>
+    /// <summary>Popup shown on electrocution.</summary>
     [DataField] public LocId ShockPopup = "metaldetector-popup-shock";
 
-    /// <summary>Спрайт обычной тревоги.</summary>
+    /// <summary>Alarm sprite prototype.</summary>
     [DataField] public EntProtoId AlarmProto = "KumaroMetalDetectorAlarm";
 
-    /// <summary>Спрайт тревоги в секретном режиме.</summary>
+    /// <summary>Secret mode alarm sprite prototype.</summary>
     [DataField] public EntProtoId SecretAlarmProto = "KumaroMetalDetectorSecretAlarm";
 
-    /// <summary>Звук сирены при обнаружении контрабанды.</summary>
+    /// <summary>Siren sound played when contraband is detected.</summary>
     [DataField] public SoundSpecifier Beep = new SoundPathSpecifier("/Audio/Effects/beep1.ogg");
 
-    /// <summary>Стандартные фразы при обнаружении контрабанды — выбирается случайная.</summary>
+    /// <summary>Default contraband messages; one is picked at random.</summary>
     [DataField]
     public string[] ContrabandMessages =
     {
@@ -74,22 +74,22 @@ public sealed partial class MetalDetectorComponent : Component
         "metaldetector-contraband-4",
     };
 
-    /// <summary>Фраза, когда контрабанды не найдено.</summary>
+    /// <summary>Message when no contraband is found.</summary>
     [DataField] public LocId ClearMessage = "metaldetector-announce-clear";
 
-    /// <summary>Фраза, когда контрабанду перекинули через рамку.</summary>
+    /// <summary>Message when contraband is thrown through the gate.</summary>
     [DataField] public LocId ThrownMessage = "metaldetector-thrown";
 
-    /// <summary>Фраза для клоуна с чистыми карманами.</summary>
+    /// <summary>Message for a clown with a clean inventory.</summary>
     [DataField] public LocId ClownGoodMessage = "metaldetector-clown-good";
 
-    /// <summary>Фраза для клоуна с контрабандой.</summary>
+    /// <summary>Message for a clown carrying contraband.</summary>
     [DataField] public LocId ClownBadMessage = "metaldetector-clown-bad";
 
-    /// <summary>Всплывающий текст при обнаружении контрабанды.</summary>
+    /// <summary>Popup shown when contraband is detected.</summary>
     [DataField] public LocId ContrabandPopup = "metaldetector-popup-contraband";
 
-    /// <summary>Фразы секретного режима перед разрядом — выбирается случайная.</summary>
+    /// <summary>Secret mode messages played before the electrocution; one is picked at random.</summary>
     [DataField]
     public LocId[] SecretMessages =
     {
@@ -99,10 +99,10 @@ public sealed partial class MetalDetectorComponent : Component
         "metaldetector-announce-goodboy-4",
     };
 
-    /// <summary>Текущий режим работы рамки.</summary>
+    /// <summary>Current operating mode.</summary>
     [DataField] public MetalDetectorMode Mode = MetalDetectorMode.Standard;
 
-    /// <summary>Слоты инвентаря, которые проверяются на контрабанду.</summary>
+    /// <summary>Inventory slots checked for contraband.</summary>
     [DataField]
     public string[] Slots =
     {
@@ -110,15 +110,15 @@ public sealed partial class MetalDetectorComponent : Component
         "back", "outerClothing", "jumpsuit", "gloves", "shoes", "pocket1", "pocket2",
     };
 
-    /// <summary>Время следующего скана.</summary>
+    /// <summary>Time of the next scan.</summary>
     [ViewVariables] public TimeSpan NextScan;
 
-    /// <summary>Время, до которого сирена и разряд не срабатывают повторно.</summary>
+    /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
     [ViewVariables] public TimeSpan NextAlarm;
 
-    /// <summary>Кто был в рамке на прошлом скане: фразы звучат только при входе.</summary>
+    /// <summary>Visitors from the previous scan; announcements only play when they enter.</summary>
     [ViewVariables] public HashSet<EntityUid> Visitors = new();
 
-    /// <summary>Временный набор посетителей, чтобы не выделять память на каждый скан.</summary>
+    /// <summary>Temporary visitor set reused between scans to avoid allocations.</summary>
     [ViewVariables] public HashSet<EntityUid> VisitorsScratch = new();
 }
