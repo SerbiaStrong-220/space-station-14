@@ -29,6 +29,8 @@
   - type: Machine
     board: QuantumPadMachineCircuitboard
   - type: QuantumPad
+    linkToolTag: Multitool
+    linkAccess: Research
   - type: QuantumPadTeleportTrigger
   - type: ActivatableUI
     key: enum.QuantumPadUiKey.Key

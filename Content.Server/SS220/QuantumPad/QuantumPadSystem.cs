@@ -1,7 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Power.EntitySystems;
-using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Buckle;
@@ -15,15 +14,12 @@ using Content.Shared.Tag;
 using Content.Shared.Timing;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.QuantumPad;
 
 public sealed partial class QuantumPadSystem : EntitySystem
 {
-    private const string TeleportDelay = "teleport";
-    private static readonly ProtoId<TagPrototype> MultitoolTag = "Multitool";
-    private static readonly ProtoId<AccessLevelPrototype> ResearchAccess = "Research";
+    private const string TeleportDelayId = "teleport";
 
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private ISharedAdminLogManager _adminLog = default!;
@@ -47,11 +43,11 @@ public sealed partial class QuantumPadSystem : EntitySystem
 
     private void OnInteractUsing(Entity<QuantumPadComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !_tag.HasTag(args.Used, MultitoolTag))
+        if (args.Handled || !_tag.HasTag(args.Used, ent.Comp.LinkToolTag))
             return;
 
         args.Handled = true;
-        if (!_access.FindAccessTags(args.User).Contains(ResearchAccess))
+        if (!_access.FindAccessTags(args.User).Contains(ent.Comp.LinkAccess))
         {
             _popup.PopupEntity(Loc.GetString("quantum-pad-link-access-denied"), ent, args.User);
             return;
@@ -111,7 +107,7 @@ public sealed partial class QuantumPadSystem : EntitySystem
             return;
         }
 
-        if (_useDelay.IsDelayed(ent.Owner, TeleportDelay) || _useDelay.IsDelayed(partner.Owner, TeleportDelay))
+        if (_useDelay.IsDelayed(ent.Owner, TeleportDelayId) || _useDelay.IsDelayed(partner.Owner, TeleportDelayId))
         {
             _popup.PopupEntity(Loc.GetString("quantum-pad-recharging"), ent, args.User);
             return;
@@ -121,8 +117,8 @@ public sealed partial class QuantumPadSystem : EntitySystem
             return;
 
         args.Handled = true;
-        _useDelay.TryResetDelay(ent.Owner, id: TeleportDelay);
-        _useDelay.TryResetDelay(partner.Owner, id: TeleportDelay);
+        _useDelay.TryResetDelay(ent.Owner, id: TeleportDelayId);
+        _useDelay.TryResetDelay(partner.Owner, id: TeleportDelayId);
         _adminLog.Add(LogType.Teleport, $"{ToPrettyString(args.Target):target} teleported from {ToPrettyString(ent):source} to {ToPrettyString(partner):destination}");
     }
 
