@@ -29,6 +29,7 @@
   - type: Machine
     board: QuantumPadMachineCircuitboard
   - type: QuantumPad
+  - type: QuantumPadTeleportTrigger
   - type: ActivatableUI
     key: enum.QuantumPadUiKey.Key
   - type: UserInterface
@@ -43,3 +44,22 @@
   - type: TeleportSound
     departureSound: /Audio/Machines/phasein.ogg
     arrivalSound: /Audio/Machines/phasein.ogg
+  - type: SpawnAfterTeleport
+    spawnPrototype: QuantumPadBeam
+
+- type: entity
+  id: QuantumPadBeam
+  categories: [HideSpawnMenu]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: BelowMobs
+    noRot: true
+    layers:
+    - sprite: SS220/Structures/quantum_pad.rsi
+      state: beam
+      shader: unshaded
+  - type: Tag
+    tags:
+    - HideContextMenu

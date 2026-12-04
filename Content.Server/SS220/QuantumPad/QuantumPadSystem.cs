@@ -9,7 +9,7 @@ using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
-using Content.Shared.SS220.QuantumPad;
+using Content.Shared.SS220.Teleport;
 using Content.Shared.SS220.Teleport.Systems;
 using Content.Shared.Tag;
 using Content.Shared.Timing;
@@ -32,7 +32,6 @@ public sealed partial class QuantumPadSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTeleportSystem _teleport = default!;
-    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
@@ -41,7 +40,7 @@ public sealed partial class QuantumPadSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<QuantumPadComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<QuantumPadComponent, QuantumPadTeleportMessage>(OnTeleportRequested);
+        SubscribeLocalEvent<QuantumPadComponent, TeleportRequestEvent>(OnTeleportRequest);
         SubscribeLocalEvent<QuantumPadComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<QuantumPadComponent, ComponentRemove>(OnRemove);
     }
@@ -83,15 +82,14 @@ public sealed partial class QuantumPadSystem : EntitySystem
         _popup.PopupEntity(Loc.GetString("quantum-pad-linked"), ent, args.User);
     }
 
-    private void OnTeleportRequested(Entity<QuantumPadComponent> ent, ref QuantumPadTeleportMessage args)
+    private void OnTeleportRequest(Entity<QuantumPadComponent> ent, ref TeleportRequestEvent args)
     {
-        if (!QuantumPadUiKey.Key.Equals(args.UiKey))
+        if (args.Handled || TerminatingOrDeleted(args.Target))
             return;
 
-        var actor = args.Actor;
         if (!TryGetPartner(ent, out var partner))
         {
-            _popup.PopupEntity(Loc.GetString("quantum-pad-no-partner"), ent, actor);
+            _popup.PopupEntity(Loc.GetString("quantum-pad-no-partner"), ent, args.User);
             return;
         }
 
@@ -100,32 +98,32 @@ public sealed partial class QuantumPadSystem : EntitySystem
         if (!source.Anchored || !destination.Anchored || destination.MapID == MapId.Nullspace ||
             !_power.IsPowered(ent.Owner) || !_power.IsPowered(partner.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("quantum-pad-not-ready"), ent, actor);
+            _popup.PopupEntity(Loc.GetString("quantum-pad-not-ready"), ent, args.User);
             return;
         }
 
-        var user = Transform(actor);
-        if (source.GridUid is not { } grid || user.GridUid != grid ||
-            !TryComp<MapGridComponent>(grid, out var gridComp) || _buckle.IsBuckled(actor) ||
-            _map.TileIndicesFor(grid, gridComp, user.Coordinates) != _map.TileIndicesFor(grid, gridComp, source.Coordinates))
+        var target = Transform(args.Target);
+        if (source.GridUid is not { } grid || target.GridUid != grid ||
+            !TryComp<MapGridComponent>(grid, out var gridComp) || _buckle.IsBuckled(args.Target) ||
+            _map.TileIndicesFor(grid, gridComp, target.Coordinates) != _map.TileIndicesFor(grid, gridComp, source.Coordinates))
         {
-            _popup.PopupEntity(Loc.GetString("quantum-pad-stand-on-pad"), ent, actor);
+            _popup.PopupEntity(Loc.GetString("quantum-pad-stand-on-pad"), ent, args.User);
             return;
         }
 
         if (_useDelay.IsDelayed(ent.Owner, TeleportDelay) || _useDelay.IsDelayed(partner.Owner, TeleportDelay))
         {
-            _popup.PopupEntity(Loc.GetString("quantum-pad-recharging"), ent, actor);
+            _popup.PopupEntity(Loc.GetString("quantum-pad-recharging"), ent, args.User);
             return;
         }
 
-        if (!_teleport.TryTeleport(ent, actor, destination.Coordinates))
+        if (!_teleport.TryTeleport(ent, args.Target, destination.Coordinates))
             return;
 
+        args.Handled = true;
         _useDelay.TryResetDelay(ent.Owner, id: TeleportDelay);
         _useDelay.TryResetDelay(partner.Owner, id: TeleportDelay);
-        _ui.CloseUi(ent.Owner, QuantumPadUiKey.Key, actor);
-        _adminLog.Add(LogType.Teleport, $"{ToPrettyString(actor):user} teleported from {ToPrettyString(ent):source} to {ToPrettyString(partner):destination}");
+        _adminLog.Add(LogType.Teleport, $"{ToPrettyString(args.Target):target} teleported from {ToPrettyString(ent):source} to {ToPrettyString(partner):destination}");
     }
 
     private void OnExamined(Entity<QuantumPadComponent> ent, ref ExaminedEvent args)
