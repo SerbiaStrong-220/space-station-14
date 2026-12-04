@@ -13,5 +13,5 @@ ent-KitchenElectricGrillAdvancedCircuitboard = продвинутый элект
 ent-FoodProcessorMachineCircuitboard = кухонный комбайн (машинная плата)
     .desc = Печатная плата для кухонного комбайна.
 
-ent-QuantumPadMachineCircuitboard = Квантум пад (машинная плата)
+ent-QuantumPadMachineCircuitboard = квантум пад (машинная плата)
     .desc = Печатная плата для сборки квантум пада.

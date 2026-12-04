@@ -1,6 +1,6 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-ent-QuantumPad = Квантум пад
+ent-QuantumPad = квантум пад
     .desc = Площадка для телепортации. Для привязки мультитулом нужен научный доступ. Чтобы переместиться, встаньте на площадку и нажмите «Телепортироваться».
 
 quantum-pad-selected = Квантум пад записан в память мультитула. Примените его ко второму паду.
