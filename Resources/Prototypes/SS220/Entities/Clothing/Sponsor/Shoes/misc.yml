@@ -18,6 +18,20 @@
     clothingVisuals:
       shoes:
       - state: equipped-FEET
+  - type: Appearance
+  - type: ItemToggle
+    onUse: false
+  - type: ToggleClothing
+    action: ActionToggleLight
+  - type: ItemTogglePointLight
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 2
+  - type: ToggleableVisuals
+    spriteLayer: null
+    clothingVisuals:
+      shoes:
       - state: equipped-FEET-glow
         shader: unshaded
   - type: Tag
