@@ -3,6 +3,10 @@
   name: plasma window
   parent: [BaseDeltaPressurePlasma, WindowRCDResistant]
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/plasma_window.rsi
@@ -63,6 +67,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: plasma_window

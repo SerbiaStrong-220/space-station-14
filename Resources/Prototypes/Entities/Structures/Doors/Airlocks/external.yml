@@ -4,6 +4,10 @@
   suffix: External
   description: It opens, it closes, it might crush you, and there might be only space behind it.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Door
     crushDamage:
       types:
@@ -26,6 +30,10 @@
   id: AirlockExternalGlass
   suffix: Glass, External
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Door
     occludes: false
   - type: Occluder
