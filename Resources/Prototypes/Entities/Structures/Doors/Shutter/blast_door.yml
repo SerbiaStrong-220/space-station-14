@@ -4,6 +4,10 @@
   name: blast door
   description: This one says 'BLAST DONGER'.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 64
+  #SS220-material-sound-occlusion end
   - type: AccessReader
     containerAccessProvider: board
   - type: Sprite

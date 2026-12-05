@@ -4,6 +4,10 @@
   name: airlock
   description: It opens, it closes, and maybe crushes you.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
     - Anchorable
@@ -219,6 +223,10 @@
   parent: Airlock
   name: glass airlock
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: MeleeSound
     soundGroups:
       Brute:

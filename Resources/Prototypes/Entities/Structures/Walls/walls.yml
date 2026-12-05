@@ -9,6 +9,10 @@
     snap:
     - Wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
     - Anchorable
@@ -206,6 +210,10 @@
   name: meat wall
   description: Sticky.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 4
+  #SS220-material-sound-occlusion end
   - type: Tag
     tags:
       - Wall
@@ -378,6 +386,10 @@
   id: WallIce
   name: ice wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Walls/ice.rsi
   - type: Icon
@@ -448,6 +460,10 @@
   id: WallPlastic
   name: plastic wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 4
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Walls/plastic.rsi
   - type: Icon
@@ -491,29 +507,33 @@
   name: plastitanium wall
   suffix: indestructible
   components:
-    - type: Sprite
-      sprite: Structures/Walls/plastitanium.rsi
-    - type: Icon
-      sprite: Structures/Walls/plastitanium.rsi
-    - type: IconSmooth
-      key: walls
-      base: plastitanium
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.5,-0.5,0.5,0.5"
-          mask:
-          - FullTileMask
-          layer:
-          - WallLayer
-          density: 4000
-    - type: Damageable
-      damageContainer: StructuralInorganic
-      damageModifierSet: StructuralMetallicStrong
-    - type: RadiationBlocker
-      resistance: 5
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 64
+  - type: Sprite
+    sprite: Structures/Walls/plastitanium.rsi
+  - type: Icon
+    sprite: Structures/Walls/plastitanium.rsi
+  - type: IconSmooth
+    key: walls
+    base: plastitanium
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 4000
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: RadiationBlocker
+    resistance: 5
+  #SS220-material-sound-occlusion end
 
 - type: entity
   parent: WallPlastitaniumIndestructible
@@ -541,6 +561,10 @@
   name: plastitanium wall
   suffix: diagonal, indestructible
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 64
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/plastitanium_diagonal.rsi
@@ -589,6 +613,10 @@
   id: WallReinforced
   name: reinforced wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Walls/solid.rsi
   - type: Icon
@@ -704,6 +732,10 @@
   id: WallReinforcedDiagonal
   name: reinforced wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/reinforced_diagonal.rsi
@@ -849,6 +881,10 @@
   id: WallShuttleDiagonal
   name: shuttle wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: Walls
     sprite: SS220/Structures/Walls/shuttle_diagonal.rsi #ss220-walls-update
@@ -916,6 +952,10 @@
   id: WallShuttle
   name: shuttle wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallicStrong
@@ -1110,6 +1150,10 @@
   id: WallSolidChitin
   name: solid chitin
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: Tag
     tags:
       - Wall
@@ -1155,6 +1199,10 @@
   id: WallReinforcedChitin
   name: reinforced chitin
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 24
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: SS220/Structures/Walls/xeno.rsi # SS220 walls-sprite-update-v6
   - type: Icon
@@ -1292,6 +1340,10 @@
   name: wood wall
   description: The traditional greytide defense.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 4
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: SS220/Structures/Walls/wood.rsi #SS220-Walls-Sprite-Update
   - type: Icon
@@ -1331,6 +1383,10 @@
   name: web wall
   description: Keeps the spiders in and the greytide out.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 0.25
+  #SS220-material-sound-occlusion end
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -1720,6 +1776,10 @@
     snap:
     - Wall
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 1
+  #SS220-material-sound-occlusion end
   - type: MeleeSound
     soundGroups:
       Brute:

@@ -5,6 +5,10 @@
   name: external airlock
   description: Necessary for connecting two space craft together.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: Docking
   - type: DockingSignalControl
   - type: DeviceLinkSource
@@ -97,6 +101,10 @@
   parent: AirlockShuttle
   suffix: Glass, Docking
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Airlocks/Glass/shuttle.rsi
   - type: Occluder
