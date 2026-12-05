@@ -65,6 +65,16 @@ public sealed partial class PinpointerSystem : EntitySystem
                 UpdateTargetsTrackers(uid, comp);
                 break;
             case PinpointerMode.Dna:
+                if (!comp.IsActive)
+                    break;
+
+                if (string.IsNullOrEmpty(comp.DnaToTrack))
+                    break;
+
+                if (comp.Target != null && Exists(comp.Target.Value))
+                    break;
+
+                TrySetDnaTarget(uid, comp, comp.DnaToTrack);
                 break;
         }
 
@@ -228,7 +238,7 @@ public sealed partial class PinpointerSystem : EntitySystem
         if (ent.Comp.Mode != PinpointerMode.Dna || !ent.Comp.SavedDnas.Contains(args.Dna))
             return;
 
-        TrySetDnaTarget(ent.Owner, ent.Comp, args.Dna);
+        SetDnaTarget(ent.Owner, ent.Comp, args.Dna);
         UpdateDnaList(ent.Owner, ent.Comp);
     }
 
@@ -244,11 +254,11 @@ public sealed partial class PinpointerSystem : EntitySystem
             Dirty(ent, ent.Comp);
         }
 
-        TrySetDnaTarget(ent.Owner, ent.Comp, cleanDna);
+        SetDnaTarget(ent.Owner, ent.Comp, cleanDna);
         UpdateDnaList(ent.Owner, ent.Comp);
     }
 
-    private void TrySetDnaTarget(EntityUid uid, PinpointerComponent comp, string dna)
+    private void SetDnaTarget(EntityUid uid, PinpointerComponent comp, string dna)
     {
         var query = EntityQueryEnumerator<DnaComponent>();
         while (query.MoveNext(out var target, out var dnaComp))

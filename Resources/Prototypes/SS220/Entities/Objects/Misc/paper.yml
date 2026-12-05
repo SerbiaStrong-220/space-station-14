@@ -669,6 +669,9 @@
     forbiddenDepartment:
     - Command
     - Security
+    - RedWings
+    - EmergencyResponseTeam
+    - CentralCommand
     forbiddenSpecies:
     - Ipc
     insuranceTiers: RedWingsInsuranceTiersBase
