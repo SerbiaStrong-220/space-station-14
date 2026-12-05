@@ -43,7 +43,7 @@
   - type: WiresPanel
   - type: Wires
     boardName: wires-board-name-metaldetector
-    layoutId: MetalDetector
+    layoutId: MetalDetectorWires
   - type: UserInterface
     interfaces:
       enum.WiresUiKey.Key:
