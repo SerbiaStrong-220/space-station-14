@@ -687,6 +687,7 @@
   parent: PaperNtFormCc
   id: RedWingsWarCrimePaper
   name: CC-NT-INT-RW-001
+  description: The paper smells like a violation of the Geneva Convention.
   components:
   - type: Paper
     contentSize: 10000
