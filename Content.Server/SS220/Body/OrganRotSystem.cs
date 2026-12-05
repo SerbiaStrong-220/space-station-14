@@ -19,7 +19,8 @@ namespace Content.Server.SS220.Body;
 /// Organs and body parts rot like corpses, but only out of a body: inside one they share the rot of the body
 /// and take it along when extracted. Inserted back, the rot turns into damage of the organ: up to half of it gives the damage stacks,
 /// from half the organ fails, a rotten one fails for good and poisons the body. Brains and prostheses don't rot.
-/// An organ perishes only out of a body, inside one it has no <see cref="PerishableComponent"/> and costs nothing to the rot updates,
+/// An organ perishes whenever it is out of a body, even if it was never in one (e.g. grown in a biogenerator),
+/// inside one it has no <see cref="PerishableComponent"/> and costs nothing to the rot updates,
 /// a rotten one keeps only <see cref="RottingComponent"/> as the mark that it can't be repaired.
 /// </summary>
 public sealed partial class OrganRotSystem : EntitySystem
@@ -42,10 +43,20 @@ public sealed partial class OrganRotSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<OrganRotComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<OrganRotComponent, OrganGotRemovedEvent>(OnRemoved);
         SubscribeLocalEvent<OrganRotComponent, OrganGotInsertedEvent>(OnInserted);
         // before the pathologies are removed, which keep the failure of a rotten organ
         SubscribeLocalEvent<BodyComponent, RejuvenateEvent>(OnRejuvenate, before: [typeof(SharedPathologySystem)]);
+    }
+
+    /// <summary>
+    /// The organs of a spawned body are spawned before they are inserted, they stop rotting with no rot on the insertion.
+    /// </summary>
+    private void OnMapInit(Entity<OrganRotComponent> ent, ref MapInitEvent args)
+    {
+        if (TryComp<OrganComponent>(ent, out var organ) && organ.Body is null && CanRot(ent))
+            StartRotting(ent);
     }
 
     private void OnRemoved(Entity<OrganRotComponent> ent, ref OrganGotRemovedEvent args)
@@ -53,8 +64,7 @@ public sealed partial class OrganRotSystem : EntitySystem
         if (TerminatingOrDeleted(ent) || !CanRot(ent))
             return;
 
-        var perishable = _rotting.EnsurePerishable(ent, ent.Comp.RotAfter);
-        EnsureComp<AtmosExposedComponent>(ent);
+        var perishable = StartRotting(ent);
 
         if (TerminatingOrDeleted(args.Target))
             return;
@@ -83,7 +93,7 @@ public sealed partial class OrganRotSystem : EntitySystem
 
     private void OnInserted(Entity<OrganRotComponent> ent, ref OrganGotInsertedEvent args)
     {
-        // bodies get their organs on spawn, these never perished
+        // brains and prostheses don't rot
         if (!TryComp<PerishableComponent>(ent, out var perishable))
             return;
 
@@ -146,6 +156,13 @@ public sealed partial class OrganRotSystem : EntitySystem
             if (data.Level == 0 && data.StackCount < stacks)
                 _pathology.TryChangePathologyStack(body, pathology.ID, stacks - data.StackCount);
         }
+    }
+
+    private Entity<PerishableComponent> StartRotting(Entity<OrganRotComponent> ent)
+    {
+        var perishable = _rotting.EnsurePerishable(ent, ent.Comp.RotAfter);
+        EnsureComp<AtmosExposedComponent>(ent);
+        return perishable;
     }
 
     private bool CanRot(EntityUid organ)

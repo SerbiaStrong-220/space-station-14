@@ -3,8 +3,8 @@ surgery-requirement-whitelist-no-text = {" "}
 
 surgery-requirement-tool-miss = Вы не знаете что хотите с этим делать!
 
-surgery-strap-bed-requirement-description = Пациент должен лежать на операционном столе, кровати или на полу (на полу этапы дольше и чаще срываются)
-surgery-strap-bed-requirement-failure = Вы не можете провести операцию, пока пациент не лежит на кровати или на полу
+surgery-strap-bed-requirement-description = Пациент должен лежать на операционном столе, кровати или на полу
+surgery-strap-bed-requirement-failure = Вы не можете провести операцию, пока пациент не лежит
 
 surgery-requirement-tool-required-scalpel = Инструмент для хирургического [color=lightblue]разреза[/color] ({ ent-Scalpel })
 surgery-requirement-tool-required-retractor = Инструмент для хирургической [color=lightblue]манипуляции[/color] ({ ent-Retractor })

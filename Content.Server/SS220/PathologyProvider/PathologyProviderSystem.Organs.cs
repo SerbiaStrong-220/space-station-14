@@ -31,8 +31,9 @@ public sealed partial class PathologyProviderSystem
         if (args.Delta <= 0 || args.Damage < RetinaDamageThreshold || !TryComp<BlindableComponent>(entity, out var blindable))
             return;
 
-        // already blind eyes (the trait, missing or failed eyes) have no sight to lose
-        if (HasComp<PermanentBlindnessComponent>(entity))
+        // already blind eyes (the trait, missing or failed eyes) have no sight to lose,
+        // poor vision has the same component with a partial blindness and still can be burnt out
+        if (TryComp<PermanentBlindnessComponent>(entity, out var permanentBlindness) && permanentBlindness.Blindness == 0)
             return;
 
         // eyes burnt out by welding without protection lose the retina, only surgery brings the sight back

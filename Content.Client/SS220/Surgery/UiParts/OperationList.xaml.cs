@@ -58,7 +58,7 @@ public sealed partial class OperationList : Control
     {
         var surgeryGraphsProtos = _prototypeManager.GetInstances<SurgeryGraphPrototype>()
             .OrderBy(pair => Array.IndexOf(PartOrder, pair.Value.TargetPart))
-            .ThenBy(pair => pair.Key);
+            .ThenBy(pair => Loc.GetString(pair.Value.Name));
         OperationContainer.RemoveAllChildren();
 
         var buttonGroup = new ButtonGroup();
