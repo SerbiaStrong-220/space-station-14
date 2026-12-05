@@ -70,4 +70,4 @@
   tier: 3
   cost: 15000
   recipeUnlocks:
-  - KumaroMetalDetectorCircuitboard
+  - MetalDetectorCircuitboard

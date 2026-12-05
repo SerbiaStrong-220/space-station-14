@@ -29,6 +29,10 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.SS220.MetalDetector;
 
+/// <summary>
+/// Metal detector gate: scans every creature that walks through the frame and reports contraband,
+/// or electrocutes clean visitors in secret mode after an EMAG.
+/// </summary>
 public sealed partial class MetalDetectorSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
@@ -97,55 +101,6 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         },
         ["CentralCommandOfficial"] = CentcomContraband,
         ["CentcomFieldOfficer"] = CentcomContraband,
-    };
-
-    private static readonly HashSet<string> ContrabandIds = new(StringComparer.OrdinalIgnoreCase)
-    {
-        // Contraband
-        "OrigamiBook", "ClothingEyesHudSyndicate", "ClothingEyesHudSyndicateAgent",
-        "ClothingMaskGasVoiceChameleon", "ClothingHeadHelmetSyndicate",
-        "ClothingOuterVestWeb", "ClothingOuterVestWebElite", "ClothingOuterArmorElectricity",
-        "ClothingShoesBootsMagSyndie", "HypoDart", "ChemicalSynthesisKit", "Stimpack",
-        "CyberPen", "EncryptionKeyBinarySyndicate", "NukeDiskFake", "StealthBox",
-        "SyndieTrickyBomb", "PenSignaller", "CameraBug", "WhiteholeGrenade",
-        "SlipocalypseClusterSoap", "RadioImplanter", "GatfruitSeeds", "FloraGatfruit",
-        "TrashBananaPeelExplosiveUnarmed", "TrashBananaPeelExplosive", "HotPotato",
-        "WetFloorSignMineExplosive", "MonkeyCubeBox", "SyndicateMicrowave",
-        "ClothingOuterArmorCult", "ThiefBeacon", "Lockpick", "ClothingMaskGasSyndicate",
-        "ThermalVisorChameleon", "ClothingShoesChameleonNoSlips", "ClothingSilentShoes",
-        "WeaponTurretPeashooterSyndi",
-
-        // Enemy equipment (S)
-        "EnergyDagger", "EnergySword", "EnergySwordDouble", "WeaponMiniEnergyCrossbow",
-        "WeaponTurretSyndicateDisposable", "ClothingHandsGlovesNorthStar",
-        "PenExplodingBox", "MobGrenadePenguin", "ElectricalDisruptionKit",
-        "ClothingOuterHardsuitSyndie", "ClothingOuterHardsuitSyndieElite",
-        "ClothingOuterHardsuitJuggernaut", "StimpackDQ", "Hypopen", "AgentIDCard",
-        "EncryptionKeySyndie", "ChameleonProjector", "RadioJammer",
-        "BorgModuleMartyr", "BorgModuleEsword", "BorgModuleSyndicateWeapon",
-        "PinpointerSyndicateNuclear", "AccessBreaker", "Emag", "PowerSink",
-        "UplinkImplanter", "FreedomImplanter", "DnaScramblerImplanter",
-        "FakeMindShieldImplanter", "MindSlaveImplanter", "EmpImplanter",
-        "ThermalVisionImplant", "StorageImplanter", "AdrenalImplant", "DnaCopyImplant",
-        "SuicideChemicalImplant", "DABChemicalImplant", "ChemicalImplanter",
-        "Telecrystal", "ClockworkShield", "MirrorShield", "WizardTeleportScroll",
-        "WizardsGrimoire", "PonderingOrbWizard", "ClothingBeltWand",
-        "ClothingOuterWizard", "ClothingHeadHatWizard", "SatchelThief", "EnergyKatana",
-        "WeaponSniperMosin", "WeaponPistolViper", "WeaponPistolCobra",
-        "WeaponRevolverPython", "ClothingHandsKnuckleDustersSyndicate",
-        "BriefcaseSyndieSniperBundleFilled", "BriefcaseWeaponC20Filled",
-        "BriefcaseWeaponBulldogFilled", "MobCatSyndy", "HoloparasiteInjector",
-        "BibleNecronomicon", "BoxHoloclown",
-        "ClothingHeadHelmetSpaceNinja", "ClothingEyesVisorNinja", "ClothingUniformJumpsuitNinja",
-        "ClothingOuterSuitSpaceNinja", "ClothingHandsGlovesSpaceNinja",
-        "ClothingShoesSpaceNinja", "ClothingBackpackSpaceNinja",
-        "EmpGrenade", "GrenadeFlashBang", "SmokeGrenade", "C4", "GrenadeIncendiary",
-        "GrenadeShrapnel", "ExGrenade", "SyndieMiniBomb", "ClusterGrenade",
-        "HolyHandGrenade", "CaneSheathFilled", "SawAdvanced",
-        "Mjollnir", "SingularityHammer", "WeaponWandPolymorphCarp", "WeaponWandLocker",
-        "WeaponStaffPolymorphDoor", "AnimationStaff", "TraitorCodePaper",
-        "ThrowingKnivesKit", "CombatBakeryKit", "EmptyChemicalImplant",
-        "WeaponSniperHristov",
     };
 
     public override void Initialize()
@@ -250,6 +205,15 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         ent.Comp.Visitors.Remove(args.OtherEntity);
     }
 
+    private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
+    {
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
+            return;
+
+        ent.Comp.Mode = MetalDetectorMode.Secret;
+        args.Handled = true;
+    }
+
     private void Say(Entity<MetalDetectorComponent> ent, string message)
     {
         _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
@@ -296,15 +260,6 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         SetVisualState(ent.Owner, MetalDetectorVisualState.Secret);
         Timer.Spawn(ent.Comp.AlarmDuration, () => ResetVisualState(ent.Owner));
-    }
-
-    private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
-    {
-        if (ent.Comp.Mode == MetalDetectorMode.Secret)
-            return;
-
-        ent.Comp.Mode = MetalDetectorMode.Secret;
-        args.Handled = true;
     }
 
     private void SetVisualState(EntityUid uid, MetalDetectorVisualState state)
@@ -436,7 +391,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         if (HasComp<ContrabandComponent>(uid))
             return true;
 
-        if (prototypeId != null && (ContrabandIds.Contains(prototypeId)))
+        if (prototypeId != null && comp.Contraband.Contains(prototypeId))
             return true;
 
         if (!TryComp<ContainerManagerComponent>(uid, out var manager))

@@ -105,6 +105,12 @@ public sealed partial class MetalDetectorComponent : Component
         "back", "outerClothing", "jumpsuit", "gloves", "shoes", "pocket1", "pocket2",
     };
 
+    /// <summary>
+    /// Prototypes reported as contraband even though they have no contraband component.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> Contraband = new();
+
     /// <summary>Time of the next scan.</summary>
     [ViewVariables] public TimeSpan NextScan;
 

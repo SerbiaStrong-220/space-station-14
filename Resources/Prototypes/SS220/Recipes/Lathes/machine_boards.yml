@@ -5,8 +5,8 @@
 
 - type: latheRecipe
   parent: [ BaseCircuitboardRecipe, BaseSecurityMachineRecipeCategory ]
-  id: KumaroMetalDetectorCircuitboard
-  result: KumaroMetalDetectorCircuitboard
+  id: MetalDetectorCircuitboard
+  result: MetalDetectorCircuitboard
   completetime: 6
   materials:
     Steel: 1000

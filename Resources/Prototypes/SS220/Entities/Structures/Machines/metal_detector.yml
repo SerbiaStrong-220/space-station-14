@@ -1,12 +1,12 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-# Экспериментальный металлодетектор «Кумаро»: рамка контроля на входе.
+# Экспериментальный металлодетектор Нанотрейзен: рамка контроля на входе.
 # Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
 # Спрайт: SS220/Structures/Machines/metaldetector.rsi (icon — обычный, red — тревога, secret — после ЕМАГа).
 
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
-  id: KumaroMetalDetector
+  id: MetalDetector
   name: experimental Nanotrasen metal detector
   description: A prototype from the Nanotrasen Science Department for detecting prohibited items.
   placement:
@@ -60,11 +60,143 @@
   - type: Tts
     voicePreferences:
       Silero: Janna
-  - type: WiresPanel
   - type: Machine
-    board: KumaroMetalDetectorCircuitboard
+    board: MetalDetectorCircuitboard
   - type: MetalDetector
     beep: /Audio/Machines/alarm.ogg
+    contraband:
+      # Contraband
+      - OrigamiBook
+      - ClothingEyesHudSyndicate
+      - ClothingEyesHudSyndicateAgent
+      - ClothingMaskGasVoiceChameleon
+      - ClothingHeadHelmetSyndicate
+      - ClothingOuterVestWeb
+      - ClothingOuterVestWebElite
+      - ClothingOuterArmorElectricity
+      - ClothingShoesBootsMagSyndie
+      - HypoDart
+      - ChemicalSynthesisKit
+      - Stimpack
+      - CyberPen
+      - EncryptionKeyBinarySyndicate
+      - NukeDiskFake
+      - StealthBox
+      - SyndieTrickyBomb
+      - PenSignaller
+      - CameraBug
+      - WhiteholeGrenade
+      - SlipocalypseClusterSoap
+      - RadioImplanter
+      - GatfruitSeeds
+      - FloraGatfruit
+      - TrashBananaPeelExplosiveUnarmed
+      - TrashBananaPeelExplosive
+      - HotPotato
+      - WetFloorSignMineExplosive
+      - MonkeyCubeBox
+      - SyndicateMicrowave
+      - ClothingOuterArmorCult
+      - ThiefBeacon
+      - Lockpick
+      - ClothingMaskGasSyndicate
+      - ThermalVisorChameleon
+      - ClothingShoesChameleonNoSlips
+      - ClothingSilentShoes
+      - WeaponTurretPeashooterSyndi
+
+      # Enemy equipment (S)
+      - EnergyDagger
+      - EnergySword
+      - EnergySwordDouble
+      - WeaponMiniEnergyCrossbow
+      - WeaponTurretSyndicateDisposable
+      - ClothingHandsGlovesNorthStar
+      - PenExplodingBox
+      - MobGrenadePenguin
+      - ElectricalDisruptionKit
+      - ClothingOuterHardsuitSyndie
+      - ClothingOuterHardsuitSyndieElite
+      - ClothingOuterHardsuitJuggernaut
+      - StimpackDQ
+      - Hypopen
+      - AgentIDCard
+      - EncryptionKeySyndie
+      - ChameleonProjector
+      - RadioJammer
+      - BorgModuleMartyr
+      - BorgModuleEsword
+      - BorgModuleSyndicateWeapon
+      - PinpointerSyndicateNuclear
+      - AccessBreaker
+      - Emag
+      - PowerSink
+      - UplinkImplanter
+      - FreedomImplanter
+      - DnaScramblerImplanter
+      - FakeMindShieldImplanter
+      - MindSlaveImplanter
+      - EmpImplanter
+      - ThermalVisionImplant
+      - StorageImplanter
+      - AdrenalImplant
+      - DnaCopyImplant
+      - SuicideChemicalImplant
+      - DABChemicalImplant
+      - ChemicalImplanter
+      - Telecrystal
+      - ClockworkShield
+      - MirrorShield
+      - WizardTeleportScroll
+      - WizardsGrimoire
+      - PonderingOrbWizard
+      - ClothingBeltWand
+      - ClothingOuterWizard
+      - ClothingHeadHatWizard
+      - SatchelThief
+      - EnergyKatana
+      - WeaponSniperMosin
+      - WeaponPistolViper
+      - WeaponPistolCobra
+      - WeaponRevolverPython
+      - ClothingHandsKnuckleDustersSyndicate
+      - BriefcaseSyndieSniperBundleFilled
+      - BriefcaseWeaponC20Filled
+      - BriefcaseWeaponBulldogFilled
+      - MobCatSyndy
+      - HoloparasiteInjector
+      - BibleNecronomicon
+      - BoxHoloclown
+      - ClothingHeadHelmetSpaceNinja
+      - ClothingEyesVisorNinja
+      - ClothingUniformJumpsuitNinja
+      - ClothingOuterSuitSpaceNinja
+      - ClothingHandsGlovesSpaceNinja
+      - ClothingShoesSpaceNinja
+      - ClothingBackpackSpaceNinja
+      - EmpGrenade
+      - GrenadeFlashBang
+      - SmokeGrenade
+      - C4
+      - GrenadeIncendiary
+      - GrenadeShrapnel
+      - ExGrenade
+      - SyndieMiniBomb
+      - ClusterGrenade
+      - HolyHandGrenade
+      - CaneSheathFilled
+      - SawAdvanced
+      - Mjollnir
+      - SingularityHammer
+      - WeaponWandPolymorphCarp
+      - WeaponWandLocker
+      - WeaponStaffPolymorphDoor
+      - AnimationStaff
+      - TraitorCodePaper
+      - ThrowingKnivesKit
+      - CombatBakeryKit
+      - EmptyChemicalImplant
+      - WeaponSniperHristov
   - type: Destructible
     thresholds:
     - trigger:
@@ -80,7 +212,7 @@
 
 - type: entity
   parent: BaseMachineCircuitboard
-  id: KumaroMetalDetectorCircuitboard
+  id: MetalDetectorCircuitboard
   name: metal detector circuit board
   description: A circuit board for assembling the experimental Nanotrasen metal detector.
   components:
@@ -88,7 +220,7 @@
     sprite: Objects/Misc/module.rsi
     state: science
   - type: MachineBoard
-    prototype: KumaroMetalDetector
+    prototype: MetalDetector
     stackRequirements:
       Steel: 20
       Glass: 10

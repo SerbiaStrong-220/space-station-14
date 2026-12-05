@@ -85,7 +85,7 @@
   - APECircuitboard
   - ArtifactAnalyzerMachineCircuitboard
   - ArtifactCrusherMachineCircuitboard
-  - KumaroMetalDetectorCircuitboard #SS220-metal-detector
+  - MetalDetectorCircuitboard #SS220-metal-detector
 
 - type: latheRecipePack
   id: CameraBoards
