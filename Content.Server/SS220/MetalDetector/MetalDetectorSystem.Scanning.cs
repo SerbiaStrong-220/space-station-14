@@ -66,16 +66,19 @@ public sealed partial class MetalDetectorSystem
 
         var target = args.OtherEntity;
 
-        if (TerminatingOrDeleted(target) || !_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
+        if (TerminatingOrDeleted(target))
             return;
+
+        var active = _power.IsPowered(ent.Owner) && ent.Comp.SwitchedOn;
 
         // Contraband thrown through the gate is caught too, but it does not count as a visitor.
         if (!HasComp<MobStateComponent>(target)
             && TryComp<ThrownItemComponent>(target, out var thrown)
-            && !thrown.Landed
-            && ScanEntity(target, 0, ent.Comp))
+            && !thrown.Landed)
         {
-            Alarm(ent, _timing.CurTime, Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager))));
+            if (active && ScanEntity(target, 0, ent.Comp))
+                Alarm(ent, _timing.CurTime, Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager))));
+
             return;
         }
 
@@ -89,10 +92,19 @@ public sealed partial class MetalDetectorSystem
 
         ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid));
 
-        // Announcements and shocks only happen on entry so the gate does not repeat them.
+        // Everything inside is tracked even while the gate is off, so switching it back on re-checks the queue.
         if (!ent.Comp.Visitors.Add(target))
             return;
 
+        if (active)
+            React(ent, target);
+    }
+
+    /// <summary>
+    /// The reaction itself: greeting, alarm or electrocution depending on the mode and the inventory.
+    /// </summary>
+    private void React(Entity<MetalDetectorComponent> ent, EntityUid target)
+    {
         var now = _timing.CurTime;
         var contraband = HasContraband(target, ent.Comp);
 
@@ -116,6 +128,21 @@ public sealed partial class MetalDetectorSystem
         Alarm(ent, now, GetContrabandMessage(target, ent.Comp));
     }
 
+    /// <summary>
+    /// Re-checks everyone who was inside while the gate was switched off or had no power.
+    /// </summary>
+    private void ReactToVisitors(Entity<MetalDetectorComponent> ent)
+    {
+        if (!_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
+            return;
+
+        foreach (var visitor in ent.Comp.Visitors)
+        {
+            if (!TerminatingOrDeleted(visitor))
+                React(ent, visitor);
+        }
+    }
+
     private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
     {
         if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
@@ -124,7 +151,7 @@ public sealed partial class MetalDetectorSystem
         ent.Comp.Visitors.Remove(args.OtherEntity);
     }
 
-    private bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
+    internal bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
     {
         foreach (var slot in comp.Slots)
         {

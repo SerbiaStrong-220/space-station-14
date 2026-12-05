@@ -133,10 +133,16 @@ public sealed partial class MetalDetectorComponent : Component
     /// Prototypes reported as contraband even though they have no contraband component.
     /// </summary>
     [DataField]
-    public List<EntProtoId> Contraband = [];
+    public HashSet<EntProtoId> Contraband = [];
+
+    /// <summary>How often the "no access" popup may repeat, in seconds.</summary>
+    [DataField] public TimeSpan NoAccessPopupCooldown = TimeSpan.FromSeconds(2);
 
     /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
     [ViewVariables] public TimeSpan NextAlarm;
+
+    /// <summary>Time until which the "no access" popup is not repeated.</summary>
+    [ViewVariables] public TimeSpan NextNoAccessPopup;
 
     /// <summary>Visitors currently inside the gate; announcements only play on entry.</summary>
     [ViewVariables] public HashSet<EntityUid> Visitors = [];
