@@ -1,0 +1,259 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Экспериментальный металлодетектор Нанотрейзен: рамка контроля на входе.
+# Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
+# Спрайт: SS220/Structures/Machines/metaldetector.rsi. Состояния: icon — обычное, red — тревога, secret — разряд
+# после ЕМАГа, icon_glow/red_glow/secret_glow — светящийся слой, nopower_glow — аварийный янтарный свет,
+# off — выключенная рамка без лампочек.
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: MetalDetector
+  name: experimental Nanotrasen metal detector
+  description: A prototype from the Nanotrasen Science Department for detecting prohibited items.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    noRot: true
+    drawdepth: OverMobs
+    layers:
+    - state: icon
+      map: ["icon"]
+    - state: icon_glow
+      map: ["glow"]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MetalDetectorVisuals.State:
+        icon:
+          Normal: { state: icon }
+          Alarm: { state: red }
+          Secret: { state: secret }
+          NoPower: { state: icon }
+          Off: { state: off }
+        glow:
+          Normal: { state: icon_glow, visible: true }
+          Alarm: { state: red_glow, visible: true }
+          Secret: { state: secret_glow, visible: true }
+          NoPower: { state: nopower_glow, visible: true }
+          Off: { visible: false }
+  - type: WiresPanel
+  - type: Wires
+    boardName: wires-board-name-metaldetector
+    layoutId: MetalDetectorWires
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: AccessReader
+    access: [[ "Security" ]]
+  - type: Rotatable
+    rotateWhileAnchored: false
+  - type: Transform
+    noRot: false
+    anchored: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,-0.40,0.5"
+        density: 190
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.40,-0.5,0.5,0.5"
+        density: 190
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: Speech
+  - type: Tts
+    voicePreferences:
+      Silero: Janna
+  - type: Machine
+    board: MetalDetectorCircuitboard
+  - type: MetalDetector
+    beep: /Audio/Machines/alarm.ogg
+    tauntName: Ги-Ниус
+    tauntMessages:
+    - metaldetector-taunt-1
+    - metaldetector-taunt-2
+    - metaldetector-taunt-3
+    - metaldetector-taunt-4
+    - metaldetector-taunt-5
+    contraband:
+      # Contraband
+      - OrigamiBook
+      - ClothingEyesHudSyndicate
+      - ClothingEyesHudSyndicateAgent
+      - ClothingMaskGasVoiceChameleon
+      - ClothingHeadHelmetSyndicate
+      - ClothingOuterVestWeb
+      - ClothingOuterVestWebElite
+      - ClothingOuterArmorElectricity
+      - ClothingShoesBootsMagSyndie
+      - HypoDart
+      - ChemicalSynthesisKit
+      - Stimpack
+      - CyberPen
+      - EncryptionKeyBinarySyndicate
+      - NukeDiskFake
+      - StealthBox
+      - SyndieTrickyBomb
+      - PenSignaller
+      - CameraBug
+      - WhiteholeGrenade
+      - SlipocalypseClusterSoap
+      - RadioImplanter
+      - GatfruitSeeds
+      - FloraGatfruit
+      - TrashBananaPeelExplosiveUnarmed
+      - TrashBananaPeelExplosive
+      - HotPotato
+      - WetFloorSignMineExplosive
+      - MonkeyCubeBox
+      - SyndicateMicrowave
+      - ClothingOuterArmorCult
+      - ThiefBeacon
+      - Lockpick
+      - ClothingMaskGasSyndicate
+      - ThermalVisorChameleon
+      - ClothingShoesChameleonNoSlips
+      - ClothingSilentShoes
+      - WeaponTurretPeashooterSyndi
+
+      # Enemy equipment (S)
+      - EnergyDagger
+      - EnergySword
+      - EnergySwordDouble
+      - WeaponMiniEnergyCrossbow
+      - WeaponTurretSyndicateDisposable
+      - ClothingHandsGlovesNorthStar
+      - PenExplodingBox
+      - MobGrenadePenguin
+      - ElectricalDisruptionKit
+      - ClothingOuterHardsuitSyndie
+      - ClothingOuterHardsuitSyndieElite
+      - ClothingOuterHardsuitJuggernaut
+      - StimpackDQ
+      - Hypopen
+      - AgentIDCard
+      - EncryptionKeySyndie
+      - ChameleonProjector
+      - RadioJammer
+      - BorgModuleMartyr
+      - BorgModuleEsword
+      - BorgModuleSyndicateWeapon
+      - PinpointerSyndicateNuclear
+      - AccessBreaker
+      - Emag
+      - PowerSink
+      - UplinkImplanter
+      - FreedomImplanter
+      - DnaScramblerImplanter
+      - FakeMindShieldImplanter
+      - MindSlaveImplanter
+      - EmpImplanter
+      - ThermalVisionImplant
+      - StorageImplanter
+      - AdrenalImplant
+      - DnaCopyImplant
+      - SuicideChemicalImplant
+      - DABChemicalImplant
+      - ChemicalImplanter
+      - Telecrystal
+      - ClockworkShield
+      - MirrorShield
+      - WizardTeleportScroll
+      - WizardsGrimoire
+      - PonderingOrbWizard
+      - ClothingBeltWand
+      - ClothingOuterWizard
+      - ClothingHeadHatWizard
+      - SatchelThief
+      - EnergyKatana
+      - WeaponSniperMosin
+      - WeaponPistolViper
+      - WeaponPistolCobra
+      - WeaponRevolverPython
+      - ClothingHandsKnuckleDustersSyndicate
+      - BriefcaseSyndieSniperBundleFilled
+      - BriefcaseWeaponC20Filled
+      - BriefcaseWeaponBulldogFilled
+      - MobCatSyndy
+      - HoloparasiteInjector
+      - BibleNecronomicon
+      - BoxHoloclown
+      - ClothingHeadHelmetSpaceNinja
+      - ClothingEyesVisorNinja
+      - ClothingUniformJumpsuitNinja
+      - ClothingOuterSuitSpaceNinja
+      - ClothingHandsGlovesSpaceNinja
+      - ClothingShoesSpaceNinja
+      - ClothingBackpackSpaceNinja
+      - EmpGrenade
+      - GrenadeFlashBang
+      - SmokeGrenade
+      - C4
+      - GrenadeIncendiary
+      - GrenadeShrapnel
+      - ExGrenade
+      - SyndieMiniBomb
+      - ClusterGrenade
+      - HolyHandGrenade
+      - CaneSheathFilled
+      - SawAdvanced
+      - Mjollnir
+      - SingularityHammer
+      - WeaponWandPolymorphCarp
+      - WeaponWandLocker
+      - WeaponStaffPolymorphDoor
+      - AnimationStaff
+      - TraitorCodePaper
+      - ThrowingKnivesKit
+      - CombatBakeryKit
+      - EmptyChemicalImplant
+      - WeaponSniperHristov
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: MetalDetectorCircuitboard
+  name: metal detector circuit board
+  description: A circuit board for assembling the experimental Nanotrasen metal detector.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: science
+  - type: MachineBoard
+    prototype: MetalDetector
+    stackRequirements:
+      Steel: 20
+      Glass: 10
+      Uranium: 5
+      CableHV: 10
+      CableMV: 10

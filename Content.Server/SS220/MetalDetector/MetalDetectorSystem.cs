@@ -1,0 +1,73 @@
+﻿// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using Content.Server.Chat.Systems;
+using Content.Server.Electrocution;
+using Content.Shared.Access.Systems;
+using Content.Shared.Chat;
+using Content.Shared.Inventory;
+using Content.Shared.Popups;
+using Content.Shared.Power.EntitySystems;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Localization;
+using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server.SS220.MetalDetector;
+
+/// <summary>
+/// Metal detector gate: scans every creature that walks through the frame and reports contraband,
+/// or electrocutes clean visitors in secret mode after an EMAG.
+/// </summary>
+public sealed partial class MetalDetectorSystem : EntitySystem
+{
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private FixtureSystem _fixture = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        InitializeScanning();
+        InitializeResponses();
+        InitializeVisuals();
+    }
+
+    /// <summary>
+    /// Starts the reaction cooldown; returns false while the previous one is still running.
+    /// </summary>
+    private bool TryStartCooldown(Entity<MetalDetectorComponent> ent, TimeSpan now)
+    {
+        if (now < ent.Comp.NextAlarm)
+            return false;
+
+        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
+        return true;
+    }
+
+    private void Say(Entity<MetalDetectorComponent> ent, string message)
+    {
+        _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
+    }
+
+    private string RandomPhrase(LocId[] keys, string? name = null)
+    {
+        var key = keys[_random.Next(keys.Length)];
+        return name == null
+            ? Loc.GetString(key)
+            : Loc.GetString(key, ("name", name));
+    }
+}
