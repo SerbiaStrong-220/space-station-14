@@ -88,7 +88,6 @@
   - type: MetalDetector
     beep: /Audio/Machines/alarm.ogg
     tauntName: Ги-Ниус
-    tauntChance: 0.3
     tauntMessages:
     - metaldetector-taunt-1
     - metaldetector-taunt-2

@@ -69,6 +69,17 @@ public sealed partial class MetalDetectorSystem
         ["CentcomFieldOfficer"] = CentcomContraband,
     };
 
+    /// <summary>
+    /// Jobs that always get their own lines: the captain and the corporate representatives.
+    /// </summary>
+    private static readonly HashSet<string> AlwaysSpecialJobs = new()
+    {
+        "Captain",
+        "NanoTrasenRepresentative",
+        "CentralCommandOfficial",
+        "CentcomFieldOfficer",
+    };
+
     private void InitializeResponses()
     {
         SubscribeLocalEvent<MetalDetectorComponent, GotEmaggedEvent>(OnGotEmagged);
@@ -129,15 +140,25 @@ public sealed partial class MetalDetectorSystem
     }
 
     /// <summary>
-    /// Job-based greeting from the ID card; unimportant jobs get the default clear message.
+    /// The captain and the corporate representatives always hear their own line;
+    /// heads of staff and the clown only rarely, everyone else gets the common phrase.
     /// </summary>
     private string GetGreeting(EntityUid uid, MetalDetectorComponent comp)
     {
-        if (TryGetJob(uid, out var job) && JobGreetings.TryGetValue(job, out var keys))
-            return RandomPhrase(keys, GetIdName(uid));
+        var named = TryGetJob(uid, out var job);
+        var name = GetIdName(uid);
 
-        if (HasClownId(uid))
-            return Loc.GetString(comp.ClownGoodMessage);
+        if (named && AlwaysSpecialJobs.Contains(job) && JobGreetings.TryGetValue(job, out var always))
+            return RandomPhrase(always, name);
+
+        if (_random.Prob(comp.SpecialPhraseChance))
+        {
+            if (named && JobGreetings.TryGetValue(job, out var rare))
+                return RandomPhrase(rare, name);
+
+            if (HasClownId(uid))
+                return Loc.GetString(comp.ClownGoodMessage);
+        }
 
         return Loc.GetString(comp.ClearMessage);
     }
@@ -153,25 +174,32 @@ public sealed partial class MetalDetectorSystem
         if (!string.Equals(Identity.Name(uid, EntityManager), comp.TauntName, StringComparison.OrdinalIgnoreCase))
             return null;
 
-        if (!_random.Prob(comp.TauntChance))
+        if (!_random.Prob(comp.SpecialPhraseChance))
             return null;
 
         return RandomPhrase(comp.TauntMessages);
     }
 
     /// <summary>
-    /// Contraband message: captain, NT representative and CentCom have their own sets;
-    /// the clown has one; otherwise the default set is used.
+    /// Contraband message: the captain and the corporate representatives always have their own sets,
+    /// the clown rarely does, everyone else gets the default set.
     /// </summary>
     private string GetContrabandMessage(EntityUid uid, MetalDetectorComponent comp)
     {
+        var named = TryGetJob(uid, out var job);
         var name = GetIdName(uid);
 
-        if (TryGetJob(uid, out var job) && JobContraband.TryGetValue(job, out var keys))
-            return RandomPhrase(keys, name);
+        if (named && AlwaysSpecialJobs.Contains(job) && JobContraband.TryGetValue(job, out var always))
+            return RandomPhrase(always, name);
 
-        if (HasClownId(uid))
-            return Loc.GetString(comp.ClownBadMessage);
+        if (_random.Prob(comp.SpecialPhraseChance))
+        {
+            if (named && JobContraband.TryGetValue(job, out var rare))
+                return RandomPhrase(rare, name);
+
+            if (HasClownId(uid))
+                return Loc.GetString(comp.ClownBadMessage);
+        }
 
         return RandomPhrase(comp.ContrabandMessages, name);
     }
