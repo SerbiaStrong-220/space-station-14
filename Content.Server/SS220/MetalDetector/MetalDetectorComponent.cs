@@ -111,9 +111,6 @@ public sealed partial class MetalDetectorComponent : Component
     [DataField]
     public List<EntProtoId> Contraband = new();
 
-    /// <summary>Time of the next scan.</summary>
-    [ViewVariables] public TimeSpan NextScan;
-
     /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
     [ViewVariables] public TimeSpan NextAlarm;
 
