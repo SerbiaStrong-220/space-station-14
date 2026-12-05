@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: species
+  id: Skrell
+  name: species-name-skrell
+  roundStart: false
+  requiredSponsorTier: HugeShlopa
+  prototype: MobSkrell
+  dollPrototype: AppearanceSkrell
+  skinColoration: Hues
+  defaultSkinTone: "#55bba2"
+  youngAge: 80
+  oldAge: 160
+  maxAge: 400
+  maleFirstNames: NamesSkrellFirst
+  femaleFirstNames: NamesSkrellFirst
+  maleLastNames: NamesSkrellLast
+  femaleLastNames: NamesSkrellLast

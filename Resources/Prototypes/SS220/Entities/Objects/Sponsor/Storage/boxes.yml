@@ -1,0 +1,164 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseItem
+  id: SponsorBoxBase
+  suffix: Sponsor, Floppa
+  name: gift box
+  abstract: true
+  description: Is it empty?
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/sponsorbox.rsi
+    state: icon
+
+- type: entity
+  parent: BaseItem
+  id: SponsorBoxStorageBase
+  suffix: Sponsor, Floppa
+  name: advanced gift box
+  abstract: true
+  description: Is it empty?
+  components:
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: Item
+    size: Huge
+  - type: UseDelay
+    delay: 0.5
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,2,2
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/sponsorbox.rsi
+    state: icon
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxGoldClown
+  name: golden clown outfit
+  description: Contains a golden clown outfit. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorGoldClownSuit
+    - id: ClothingSponsorGoldClownShoes
+    - id: ClothingSponsorGoldClownMask
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxWaltuh
+  name: chemist's outfit
+  description: Contains the clothes of you-know-who. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorWaltuhOuterShirt
+    - id: ClothingSponsorWaltuhInnerShirt
+    - id: ClothingSponsorWaltuhGlasses
+    - id: ClothingSponsorWaltuhBeard
+    - id: ClothingSponsorWaltuhHat
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxTyler
+  name: soapmaker's outfit
+  description: The first rule of the club... Contains an outfit and a pack of cigarettes. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorTylerRedCoat
+    - id: ClothingSponsorTylerRedGlasses
+    - id: ClothingSponsorTylerUnder
+    - id: SponsorCigPack
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxMafia
+  name: pink mafia outfit
+  description: Contains a pink mafia outfit. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorMafiaHat
+    - id: ClothingSponsorMafiaSuit
+    - id: ClothingSponsorMafiaBoots
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxBlackMafia
+  name: black mafia outfit
+  description: Contains a black mafia outfit. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorMafiaBlackHat
+    - id: ClothingSponsorMafiaBlackSuit
+    - id: ClothingSponsorMafiaBlackBoots
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxStorageBase
+  id: SponsorBoxStorageCandy
+  name: box of candy
+  description: Contains nine pieces of candy.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Food/Candy/box.rsi
+    state: icon
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SponsorFoodPackage
+          amount: 9
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxMaid
+  name: maid outfit
+  description: Contains a black maid outfit. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingSponsorMaidSuit
+    - id: ClothingSponsorMaidHat
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: SponsorBoxBase
+  id: SponsorBoxJujutsuShlepa
+  name: office worker's outfit
+  description: Contains an office worker's outfit. Careful, you can't carry every piece at once!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingUniformJumpsuitJujutsuShlepa
+    - id: ClothingSponsorCoatJujutsuShlepa
+    - id: ClothingSponsorGlassesJujutsuShlepa
+    - id: ClothingSponsorTieJujutsuShlepa
+    sound:
+      path: /Audio/Effects/unwrap.ogg

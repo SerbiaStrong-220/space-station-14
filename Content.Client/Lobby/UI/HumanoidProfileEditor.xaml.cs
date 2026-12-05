@@ -422,6 +422,7 @@ namespace Content.Client.Lobby.UI
             CharacterSlot = slot;
             IsDirty = false;
             JobOverride = null;
+            SetSaveError(null); //SS220-third-floppa-iteration
 
             UpdateNameEdit();
             UpdateFlavorTextEdit();
@@ -484,6 +485,13 @@ namespace Content.Client.Lobby.UI
             SaveButton.Disabled = Profile is null || !IsDirty;
             ResetButton.Disabled = Profile is null || !IsDirty;
         }
+
+        //SS220-third-floppa-iteration begin
+        internal void SetSaveError(string? error)
+        {
+            WarningLabel.SetMessage(error ?? Loc.GetString("humanoid-profile-editor-naming-rules-warning"), Color.Red);
+        }
+        //SS220-third-floppa-iteration end
 
         private void SetPreviewRotation(Direction direction)
         {

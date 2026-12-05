@@ -1,0 +1,68 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: language
+  id: Skrellian
+  key: skr
+  name: language-skrellian-name
+  description: language-skrellian-desc
+  color: "#549d95"
+  scrambleMethod: !type:SyllablesScrambleMethod
+    specialCharacters:
+    - character: " "
+      weight: 0.3
+    # BandaStation Qurvolious. https://github.com/ss220club/BandaStation/blob/master/modular_bandastation/species/code/language/qurvolious.dm
+    syllables:
+    - кур
+    - квр
+    - кэр
+    - кр
+    - кар
+    - крр
+    - курр
+    - кэрр
+    - карр
+    - шук
+    - хук
+    - шюк
+    - хюк
+    - сузк
+    - кил
+    - квил
+    - кэл
+    - киль
+    - куум
+    - квум
+    - квом
+    - кюум
+    - шукм
+    - хукм
+    - шюкм
+    - хюкм
+    - вол
+    - вёл
+    - вул
+    - валь
+    - шрим
+    - хрим
+    - крим
+    - жрим
+    - зау
+    - заоу
+    - зэу
+    - заоо
+    - куу
+    - кьюю
+    - квуу
+    - кюу
+    - кикс
+    - кш
+    - квикс
+    - кюкс
+    - ку
+    - кью
+    - коу
+    - квоу
+    - зикс
+    - зекс
+    - зюкс
+    - зэш

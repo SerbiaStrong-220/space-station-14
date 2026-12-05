@@ -1,0 +1,14 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingBackpackSatchelLeather
+  id: ShlepovendEtaminBackpack
+  suffix: Sponsor, Floppa
+  name: black-and-gold satchel
+  description: A black Etamin satchel with gold trim.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Back/Satchels/etamin_backpack.rsi
+  - type: Tag
+    tags:
+    - Backpack

@@ -81,6 +81,7 @@
   parent:
   - AppearanceSlimePerson
   - BaseSpeciesMobOrganic
+  - MobBodyStorage #SS220-third-floppa-iteration
   id: MobSlimePerson
   name: Urist McWobble
   components:
@@ -98,31 +99,6 @@
         layer:
         - MobLayer
 # SS220-change-races-height end
-  # SS220 add storage clothing blocker start
-  - type: StorageClothingBlocker
-  # SS220 add storage clothing blocker end
-  - type: Storage
-    clickInsert: false
-    grid:
-    - 0,0,1,2
-    maxItemSize: Large
-    storageInsertSound:
-      path: /Audio/Voice/Slime/slime_squish.ogg
-  - type: ContainerContainer
-    containers:
-      storagebase: !type:Container
-        ents: []
-        occludes: False # SS220-fixslimeflashlight
-  - type: UserInterface
-    interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
-      enum.HumanoidMarkingModifierKey.Key:
-        type: HumanoidMarkingModifierBoundUserInterface
-      enum.StrippingUiKey.Key:
-        type: StrippableBoundUserInterface
-  - type: UseDelay
-    delay: 0.5
   - type: Speech
     speechVerb: Slime
     speechSounds: Slime

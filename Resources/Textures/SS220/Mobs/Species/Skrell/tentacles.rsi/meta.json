@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "BandaStation contributors. Sources: https://github.com/ss220club/BandaStation/blob/master/icons/bandastation/mob/species/skrell/sprite_accessories/head_tentacles.dmi (blob 36b8189376449a4e1944e520540b56ba54ceb862). Converted from DMI to RSI.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "male_adj",
+      "directions": 4
+    },
+    {
+      "name": "male_front",
+      "directions": 4
+    },
+    {
+      "name": "female_adj",
+      "directions": 4
+    },
+    {
+      "name": "female_front",
+      "directions": 4
+    },
+    {
+      "name": "veryshort_adj",
+      "directions": 4
+    },
+    {
+      "name": "veryshort_front",
+      "directions": 4
+    },
+    {
+      "name": "verylong_adj",
+      "directions": 4
+    },
+    {
+      "name": "verylong_front",
+      "directions": 4
+    },
+    {
+      "name": "zeke_adj",
+      "directions": 4
+    },
+    {
+      "name": "zeke_front",
+      "directions": 4
+    }
+  ]
+}

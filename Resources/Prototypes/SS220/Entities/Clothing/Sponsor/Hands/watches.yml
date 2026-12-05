@@ -1,0 +1,15 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingWristWatch
+  id: ClothingWristWatchUssp
+  suffix: Sponsor, Floppa
+  name: Electronika wristwatch
+  description: It tells the exact time. Made in the USSP.
+  components:
+  - type: WristWatch
+    style: UsspElectronika
+  - type: Tag
+    tags:
+    - WristWatch
+

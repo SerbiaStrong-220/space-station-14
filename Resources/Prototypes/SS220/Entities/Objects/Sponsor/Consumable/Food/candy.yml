@@ -1,0 +1,40 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: FoodSnackBase
+  id: SponsorFoodCandy
+  suffix: Sponsor, Floppa
+  name: candy
+  description: Isn't it supposed to be black?
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Food/Candy/base.rsi
+    state: icon
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 4
+        - ReagentId: Vitamin
+          Quantity: 1
+
+- type: entity
+  parent: BaseItem
+  id: SponsorFoodPackage
+  suffix: Sponsor, Floppa
+  name: wrapped candy
+  description: What's inside?
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Food/Candy/package.rsi
+    state: icon
+  - type: Item
+    heldPrefix: chocolatebar
+    size: Tiny
+  - type: SpawnItemsOnUse
+    items:
+    - id: SponsorFoodCandy
+    sound:
+      path: /Audio/Effects/unwrap.ogg

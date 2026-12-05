@@ -1,0 +1,267 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ShlepovendIdStickerBase
+  suffix: Sponsor, Floppa
+  name: ID card sticker
+  description: Apply it to an ID card to change its appearance while keeping its access and owner's data.
+  components:
+  - type: IdCardSticker
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Tiny
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerPrisoner
+  name: prisoner ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_prisoner.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearancePrisoner
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerEmag
+  name: wired ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_emag.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearanceEmag
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerGold
+  name: gold ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold.rsi
+  - type: IdCardSticker
+    appearance: ShlepovendCardAppearanceGold
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerColored
+  name: colored ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_colored.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerDonut
+  name: donut ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_donut.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerUssp
+  name: crimson ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_ussp.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerParadise
+  name: azure ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_paradise.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerKitty
+  name: kitty ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_kitty.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerKittyColored
+  name: holo-cat ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_kitty_colored.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerAnime
+  name: raspberry ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_anime.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerJokerge
+  name: carnival ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_jokerge.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerRainbow
+  name: pearl ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_rainbow.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerSpace
+  name: space ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_space.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerSnake
+  name: snake ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_snake.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerMagic
+  name: magic ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_magic.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerBoykisser
+  name: pastel ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_boykisser.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerSilverBanda
+  name: silver ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_silver_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerSilverColoredBanda
+  name: holo-silver ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_silver_colored_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerBusinessBanda
+  name: business ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_business_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerClownBanda
+  name: clown ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_clown_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerMissingBanda
+  name: magenta ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_missing_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerGoldSkinBanda
+  name: amber ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold_skin_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerLifetimeBanda
+  name: bronze ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_lifetime_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerNeonBanda
+  name: neon ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_neon_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerNeonColoredBanda
+  name: neon-colored ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_neon_colored_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerOuijaBanda
+  name: spirit ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_ouija_banda.rsi
+
+- type: entity
+  parent: ShlepovendIdStickerBase
+  id: ShlepovendIdStickerTerminalBanda
+  name: terminal ID sticker
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_terminal_banda.rsi
+
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearancePrisoner
+  suffix: Sponsor, Floppa
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_prisoner.rsi
+    state: icon
+
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearanceEmag
+  suffix: Sponsor, Floppa
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_emag.rsi
+    state: icon
+
+- type: entity
+  parent: BaseItem
+  id: ShlepovendCardAppearanceGold
+  suffix: Sponsor, Floppa
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_gold.rsi
+    state: icon

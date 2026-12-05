@@ -1,0 +1,25 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: Brutepack
+  id: ShlepovendBruisePack
+  suffix: Sponsor, Floppa
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Specific/Medical/bruise_pack.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Specific/Medical/bruise_pack.rsi
+    heldPrefix: null
+
+- type: entity
+  parent: Ointment
+  id: ShlepovendOintment
+  suffix: Sponsor, Floppa
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Specific/Medical/ointment.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Specific/Medical/ointment.rsi
+    heldPrefix: null

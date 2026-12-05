@@ -575,7 +575,10 @@ namespace Content.Shared.Preferences
             var configManager = collection.Resolve<IConfigurationManager>();
             var prototypeManager = collection.Resolve<IPrototypeManager>();
 
-            if (!prototypeManager.TryIndex(Species, out var speciesPrototype) || speciesPrototype.RoundStart == false)
+            //SS220-third-floppa-iteration begin
+            if (!prototypeManager.TryIndex(Species, out var speciesPrototype) ||
+                !speciesPrototype.RoundStart && !speciesPrototype.RequiresSponsor)
+            //SS220-third-floppa-iteration end
             {
                 Species = HumanoidCharacterProfile.DefaultSpecies;
                 speciesPrototype = prototypeManager.Index(Species);

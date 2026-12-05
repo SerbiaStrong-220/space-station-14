@@ -1,0 +1,16 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingOuterApron
+  id: ShlepovendMaidApron
+  suffix: Sponsor, Floppa
+  name: maid apron
+  description: A dress apron worn over a maid uniform.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Misc/maid_apron.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/Misc/maid_apron.rsi
+  - type: Tag
+    tags:
+    - Apron

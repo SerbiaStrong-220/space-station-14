@@ -25,4 +25,9 @@ public sealed partial class StomachComponent : Component
     /// </summary>
     [DataField]
     public bool IsSpecialDigestibleExclusive = true;
+
+    //SS220-third-floppa-iteration begin
+    [DataField]
+    public EntityWhitelist? Indigestible;
+    //SS220-third-floppa-iteration end
 }

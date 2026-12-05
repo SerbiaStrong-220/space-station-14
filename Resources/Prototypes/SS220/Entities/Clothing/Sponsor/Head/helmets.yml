@@ -1,0 +1,31 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendGuardHelmet
+  name: plastic ceremonial helmet
+  description: A molded plastic helmet for a ceremonial uniform.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Helmets/guard_helmet.rsi
+
+- type: entity
+  parent: ClothingSponsorHeadBase
+  id: ShlepovendBikeHelmet
+  name: bike helmet
+  description: A replica motorcycle helmet with a hinged visor.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Head/Helmets/bike_helmet.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-up
+      map: [foldedLayer]
+      visible: false
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+  - type: FoldableClothing
+    foldedEquippedPrefix: up
+    foldedHeldPrefix: up

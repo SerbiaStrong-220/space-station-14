@@ -8,3 +8,5 @@ shlepovend-subscription-level-unknown = Неизвестно
 shlepovend-not-available = Недоступно
 shlepovend-not-enough = Не хватает
 shlepovend-price = { $tokens } токенов
+
+shlepovend-job-restricted = Этот предмет доступен только на определённых должностях.

@@ -1,0 +1,55 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: DrinkBeerCan
+  id: DrinkBeerCanSponsor
+  suffix: Sponsor, Floppa
+  name: can of Tracker beer
+  description: A special brew for dwarves who live in the tracker.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/beer_can.rsi
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/beer_can.rsi
+  - type: EmptyCanCrush
+    crushedCan: CrushedCanSponsorBeer
+  - type: Tag
+    tags:
+    - SponsorBeer
+    - DrinkCan
+
+- type: entity
+  id: DrinkCanPackBeerSponsor
+  suffix: Sponsor, Floppa
+  parent: DrinkCanPack
+  name: six-pack of Tracker beer
+  description: Progress is impossible without beer!
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/6pack.rsi
+  - type: Storage
+    whitelist:
+      tags:
+        - SponsorBeer
+    hideStackVisualsWhenClosed: false
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: DrinkBeerCanSponsor
+          amount: 6
+  - type: ItemCounter
+    count:
+      tags: [SponsorBeer]
+
+- type: entity
+  parent: SponsorBoxBase
+  id: DrinkCanPackBeerSponsorBox
+  name: six-pack of Tracker beer
+  description: Contains six cans of beer!
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: DrinkCanPackBeerSponsor
+    sound:
+      path: /Audio/Effects/unwrap.ogg

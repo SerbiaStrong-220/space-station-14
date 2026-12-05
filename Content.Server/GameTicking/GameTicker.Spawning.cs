@@ -168,6 +168,20 @@ namespace Content.Server.GameTicking
             if (DummyTicker)
                 return;
 
+            //SS220-third-floppa-iteration begin
+            if (!_randomizeCharacters &&
+                _prototypeManager.TryIndex(character.Species, out var selectedSpecies) &&
+                selectedSpecies.RequiresSponsor &&
+                (lateJoin || !selectedSpecies.HasRequiredSponsorTier(player.ContentData()?.SponsorInfo?.Tiers)))
+            {
+                if (!LobbyEnabled)
+                    JoinAsObserver(player);
+
+                _chatManager.DispatchServerMessage(player, Loc.GetString("sponsor-species-lobby-spawn-restricted"));
+                return;
+            }
+            //SS220-third-floppa-iteration end
+
             // SS220 Species bans begin
             if (!_randomizeCharacters && _banManager.IsSpeciesBanned(player, character.Species.Id))
             {
@@ -225,7 +239,14 @@ namespace Content.Server.GameTicking
                 else
                 {
                     var weights = _prototypeManager.Index<WeightedRandomSpeciesPrototype>(weightId);
-                    speciesId = weights.Pick(_robustRandom);
+                    //SS220-third-floppa-iteration begin
+                    var eligibleWeights = weights.Weights
+                        .Where(entry => !_prototypeManager.Index<SpeciesPrototype>(entry.Key).RequiresSponsor)
+                        .ToDictionary();
+                    speciesId = eligibleWeights.Count == 0
+                        ? HumanoidCharacterProfile.DefaultSpecies
+                        : _robustRandom.Pick(eligibleWeights);
+                    //SS220-third-floppa-iteration end
                 }
 
                 character = HumanoidCharacterProfile.RandomWithSpecies(speciesId);

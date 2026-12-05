@@ -1,0 +1,135 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BasePlushie
+  id: SponsorElWycc
+  suffix: Sponsor, Floppa
+  name: Maxon
+  description: SCREAM! SCREAM LIKE A LITTLE BITCH!
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Toys/wycc_overlay.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Toys/wycc_overlay.rsi
+  - type: Matchbox
+  - type: ContainerContainer
+    containers:
+      stash: !type:ContainerSlot
+      item: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      item:
+        name: ent-SponsorElWyccAxe
+        whitelist:
+          tags:
+          - WyccoAxe
+  - type: ItemMapper
+    mapLayers:
+      wycc_axe:
+        whitelist:
+          tags:
+          - WyccoAxe
+    sprite: SS220/Objects/Sponsor/Toys/wycc_overlay.rsi
+  - type: ContainerFill
+    containers:
+      item:
+      - SponsorElWyccAxe
+  - type: Appearance
+  - type: EmitSoundOnCollide
+    sound:
+      path: /Audio/SS220/Items/Toys/BUHAAAT_wycc.ogg
+  - type: EmitSoundOnUse
+    sound:
+      path: /Audio/SS220/Items/Toys/BUHAT_wycc.ogg
+  - type: EmitSoundOnActivate
+    sound:
+      path: /Audio/SS220/Items/Toys/BUHAT_wycc.ogg
+  - type: UseDelay
+    delay: 5.0
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  parent: BaseKnife
+  id: SponsorElWyccAxe
+  suffix: Sponsor, Floppa
+  name: miniature axe
+  description: A miniature axe for a miniature toy.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Toys/wyccaxe.rsi
+    state: icon
+  - type: StaminaDamageOnHit
+    damage: 1
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    soundHit:
+      path: /Audio/Items/Toys/mousesqueek.ogg
+  - type: Item
+    size: Tiny
+  - type: Tag
+    tags:
+    - WyccoAxe
+
+- type: entity
+  parent: BasePlushie
+  id: SmokingFish
+  suffix: Sponsor, Floppa
+  name: smoking fish
+  description: Even fish smoke!
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Toys/smoking_fish.rsi
+    state: icon
+  - type: MeleeWeapon
+    attackRate: 0.5 # Чтобы не могли спамить звуком
+    wideAnimationRotation: -135
+    soundHit:
+      collection: SponsorSmokingIsHarmful
+  - type: Item
+    size: Small
+    sprite: SS220/Objects/Sponsor/Toys/smoking_fish.rsi
+  - type: EmitSoundOnUse
+    sound:
+      collection: SponsorSmokingFish
+  - type: EmitSoundOnActivate
+    sound:
+      collection: SponsorSmokingFish
+  - type: EmitSoundOnCollide
+    sound:
+      collection: SponsorSmokingFish
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: SponsorSmokingFish
+
+- type: entity
+  parent: BasePlushie
+  id: PlushFloppa
+  suffix: Sponsor, Floppa
+  name: Floppa plushie
+  description: An adorable soft toy resembling a big Floppa.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Toys/plushshlepa.rsi
+    state: icon
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+  - type: Item
+    size: Small
+    sprite: SS220/Objects/Sponsor/Toys/plushshlepa.rsi
+  - type: EmitSoundOnUse
+    sound:
+      collection: SponsorFloppaHissing
+  - type: EmitSoundOnActivate
+    sound:
+      collection: SponsorFloppaHissing
+  - type: EmitSoundOnCollide
+    sound:
+      collection: SponsorFloppaHissing
+  - type: EmitSoundOnTrigger
+    sound:
+      collection: SponsorFloppaHissing

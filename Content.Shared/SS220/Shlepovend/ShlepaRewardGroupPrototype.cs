@@ -1,3 +1,4 @@
+using Content.Shared.Roles;
 using Content.Shared.SS220.Discord;
 using Robust.Shared.Prototypes;
 
@@ -15,6 +16,9 @@ public sealed partial class ShlepaRewardGroupPrototype : IPrototype
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
     public Dictionary<EntProtoId, int> Rewards = new();
+
+    [DataField]
+    public Dictionary<EntProtoId, HashSet<ProtoId<JobPrototype>>> RequiredJobs = new();
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
     public SponsorTier? RequiredRole = null;
