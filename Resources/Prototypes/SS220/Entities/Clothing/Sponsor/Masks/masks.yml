@@ -119,20 +119,6 @@
     tags: []
 
 - type: entity
-  parent: ClothingMaskBear
-  id: ShlepovendPinkAnimalMask
-  suffix: Sponsor, Floppa
-  name: pink animal mask
-  description: A costume mask with a pig snout and ears.
-  components:
-  - type: Sprite
-    sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
-  - type: Clothing
-    sprite: SS220/Clothing/Sponsor/Mask/pink_animal_mask.rsi
-  - type: Tag
-    tags: []
-
-- type: entity
   parent: ClothingMaskJackal
   id: ShlepovendLongSnoutedMask
   suffix: Sponsor, Floppa
@@ -161,15 +147,3 @@
     tags:
     - PetWearable
     - MaskBreath
-
-- type: entity
-  parent: ClothingMaskRaven
-  id: ShlepovendRavenMask
-  suffix: Sponsor, Floppa
-  components:
-  - type: Sprite
-    sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi
-  - type: Clothing
-    sprite: SS220/Clothing/Sponsor/Mask/raven_mask.rsi
-  - type: Tag
-    tags: []

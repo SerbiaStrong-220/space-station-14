@@ -31,11 +31,7 @@
     ShlepovendIdStickerClownBanda: 1
     ShlepovendIdStickerMissingBanda: 1
     ShlepovendBreathingScarfBanda: 1
-    ShlepovendPinkAnimalMask: 1
     ShlepovendLongSnoutedMask: 1
-    ShlepovendRavenMask: 1
-    ShlepovendColorableCloak: 1
-    ShlepovendDuckyShoes: 1
     ShlepovendRatMasqueradeMask: 1
     ShlepovendBassGuitar: 2
     ShlepovendRockGuitar: 2
@@ -69,8 +65,6 @@
     ShlepovendNobleBoot: 1
     ShlepovendFurCape: 1
     ShlepovendFurCoat: 1
-    ShlepovendAngularOrangeGlasses: 1
-    ShlepovendAngularGreenGlasses: 1
     ShlepovendCinemaGlasses: 1
     ShlepovendBlackSombrero: 1
     ShlepovendGuardHelmet: 1
@@ -79,24 +73,14 @@
     ShlepovendBlueTopHat: 1
     ShlepovendMushroomHat: 1
     ShlepovendFurHat: 1
-    ShlepovendWeldingBlueFlame: 1
-    ShlepovendWeldingWhite: 1
     ShlepovendConspiratorMask: 1
     ShlepovendBikeHelmet: 1
     ShlepovendWallet: 1
     ShlepovendWalletWYCI: 1
-    ShlepovendInsuranceMedkit: 3
     ShlepovendOxygenTank: 1
-    ShlepovendToolBelt: 3
-    ShlepovendBruisePack: 1
-    ShlepovendOintment: 1
-    ShlepovendCharcoalSyringe: 1
-    ShlepovendMedipen: 1
-    ShlepovendHealthAnalyzer: 1
     ShlepovendCatEars: 1
     ShlepovendMouseEars: 1
     ShlepovendDriver: 1
-    ShlepovendWeldingRedFlame: 1
     ShlepovendPunkCollar: 1
     ShlepovendVeteranBoots: 1
     ShlepovendIdStickerColored: 1
@@ -121,10 +105,6 @@
     ShlepovendSharkSuit: 2
     ShlepovendSharkLightSuit: 2
     ShlepovendEiSkirtAltBanda: 1
-  requiredJobs:
-    ShlepovendWeldingBlueFlame: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
-    ShlepovendWeldingWhite: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
-    ShlepovendWeldingRedFlame: [ChiefEngineer, StationEngineer, AtmosphericTechnician, Scientist, SeniorResearcher]
 
 - type: ShlepaRewardGroup
   id: HugeShlopa

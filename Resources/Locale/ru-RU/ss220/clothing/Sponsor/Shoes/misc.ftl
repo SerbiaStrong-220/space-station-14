@@ -2,8 +2,6 @@
 
 ent-ShlepovendNeonShoes = неоновые кроссовки
     .desc = Кроссовки со светящимися вставками.
-ent-ShlepovendDuckyShoes = утиные тапочки
-    .desc = Мягкие тапочки в форме жёлтых уточек.
 ent-ShlepovendSharkShoes = акульи тапочки
     .desc = Мягкие тапочки в форме акул.
 ent-ShlepovendSharkLightShoes = светло-голубые акульи тапочки

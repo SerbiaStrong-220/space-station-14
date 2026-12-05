@@ -27,22 +27,6 @@
 
 - type: entity
   parent: ClothingShoesSlippers
-  id: ShlepovendDuckyShoes
-  suffix: Sponsor, Floppa
-  name: yellow slippers
-  description: Soft slippers shaped like yellow ducks.
-  components:
-  - type: Sprite
-    sprite: SS220/Clothing/Sponsor/Shoes/Misc/ducky_shoes.rsi
-  - type: Clothing
-    sprite: SS220/Clothing/Sponsor/Shoes/Misc/ducky_shoes.rsi
-  - type: Tag
-    tags:
-    - ClothMade
-    - Recyclable
-
-- type: entity
-  parent: ClothingShoesSlippers
   id: ShlepovendSharkShoes
   suffix: Sponsor, Floppa
   name: ocean slippers
