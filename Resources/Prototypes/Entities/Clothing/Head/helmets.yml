@@ -206,16 +206,8 @@
   components:
   - type: Sprite
     sprite: SS220/Clothing/Head/Helmets/spaceninja.rsi # SS220 Ninja Resprite
-    # SS220 Ninja Resprite Begin
-    layers:
-    - state: icon
-    - state: icon-flash
-      visible: false
-      map: [ "light" ]
-    # SS220 Ninja Resprite End
   - type: Clothing
     sprite: SS220/Clothing/Head/Helmets/spaceninja.rsi # SS220 Ninja Resprite
-    equippedPrefix: off # SS220 Ninja Resprite
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -227,44 +219,6 @@
       Snout: HEAD
     # SS220 Ninja Resprite Begin
   - type: LocateAi
-  - type: ToggleableVisuals
-    spriteLayer: light
-  - type: ItemTogglePointLight
-  - type: PointLight
-    enabled: false
-    color: "#21a52e"
-    radius: 4.5
-    energy: 3
-    mask: /Textures/Effects/LightMasks/cone.png
-    autoRot: true
-    netsync: false
-  - type: Appearance
-  - type: HandheldLight
-    addPrefix: false
-    blinkingBehaviourId: blinking
-    radiatingBehaviourId: radiating
-  - type: LightBehaviour
-    behaviours:
-    - !type:FadeBehaviour
-      id: radiating
-      interpolate: Linear
-      maxDuration: 2.0
-      startValue: 3.0
-      endValue: 2.0
-      isLooped: true
-      reverseWhenFinished: true
-    - !type:PulseBehaviour
-      id: blinking
-      interpolate: Nearest
-      maxDuration: 1.0
-      startValue: 0.1
-      endValue: 2.0
-      isLooped: true
-  - type: Battery
-    maxCharge: 600
-    startingCharge: 600
-  - type: BatterySelfRecharger
-    autoRechargeRate: 2
   - type: NeedleProtection
     # SS220 Ninja Resprite End
 
@@ -484,10 +438,8 @@
   description: An armored helmet for use with the syndicate raid suit. Very stylish.
   components:
   - type: Sprite
-    # sprite: Clothing/Head/Helmets/syndie-raid.rsi #ss220 raid suit resprite
     sprite: SS220/Clothing/Head/Helmets/syndie-raid-helmet.rsi #ss220 raid suit resprite
   - type: Clothing
-    # sprite: Clothing/Head/Helmets/syndie-raid.rsi #ss220 raid suit resprite
     sprite: SS220/Clothing/Head/Helmets/syndie-raid-helmet.rsi #ss220 raid suit resprite
   - type: Armor
     modifiers: #There's gotta be SOME reason to use this over other helmets.
@@ -496,19 +448,6 @@
         Slash: 0.85
         Piercing: 0.85
         Heat: 0.85
-  #ss220 raid suit rework begin
-        Radiation: 0.85
-        Caustic: 0.95
-  - type: ExplosionResistance
-    damageCoefficient: 0.75
-  #suit offers best protection against cold and flames with this helmet
-  #if you pair with SWAT helmet, it will defend a bit better, but less fire/cold protected
-  - type: FireProtection
-    reduction: 0.15
-  - type: TemperatureProtection
-    heatingCoefficient: 0.2
-    coolingCoefficient: 0.2
-  #ss220 raid suit rework end
   - type: HideLayerClothing
     layers:
       Hair: HEAD
