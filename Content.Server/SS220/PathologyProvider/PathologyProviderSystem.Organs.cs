@@ -3,6 +3,7 @@
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Eye.Blinding.Systems;
 using Content.Shared.SS220.Pathology;
+using Content.Shared.Traits.Assorted;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.PathologyProvider;
@@ -13,6 +14,12 @@ namespace Content.Server.SS220.PathologyProvider;
 public sealed partial class PathologyProviderSystem
 {
     private static readonly ProtoId<PathologyPrototype> RetinaDamage = "RetinaDamage";
+    private const int RetinaFailureLevel = 1;
+
+    /// <summary>
+    /// Eye damage from which every injury of the eyes adds a stack of the retina damage.
+    /// </summary>
+    private const int RetinaDamageThreshold = 5;
 
     private void InitializeOrganSources()
     {
@@ -21,14 +28,21 @@ public sealed partial class PathologyProviderSystem
 
     private void OnEyeDamageChanged(Entity<PathologyHolderComponent> entity, ref EyeDamageChangedEvent args)
     {
-        if (!TryComp<BlindableComponent>(entity, out var blindable) || args.Damage < blindable.MaxDamage)
+        if (args.Delta <= 0 || args.Damage < RetinaDamageThreshold || !TryComp<BlindableComponent>(entity, out var blindable))
             return;
 
-        // permanent blindness forces eye damage up, it isn't an injury of the eyes
-        if (blindable.MinDamage >= blindable.MaxDamage)
+        // already blind eyes (the trait, missing or failed eyes) have no sight to lose
+        if (HasComp<PermanentBlindnessComponent>(entity))
             return;
 
-        // only further injuries of already burnt out eyes damage the retina, e.g. welding without protection
+        // eyes burnt out by welding without protection lose the retina, only surgery brings the sight back
+        if (args.Damage >= blindable.MaxDamage)
+        {
+            _pathology.TryAddPathology(entity.AsNullable(), RetinaDamage, level: RetinaFailureLevel);
+            return;
+        }
+
+        // strongly damaged eyes hurt the retina on every further injury, e.g. welding without protection
         _pathology.TryAddOrStackPathology(entity.AsNullable(), RetinaDamage);
     }
 }

@@ -347,7 +347,7 @@
           types:
             Poison: 0.1
 
-# eye damage from welding and flashes on already burnt out eyes
+# welding without protection adds a stack from eye damage 5 to 8 (4 stacks), eyes burnt out to 9 fail right away
 - type: pathology
   id: RetinaDamage
   name: pathology-retina-damage-name
@@ -356,12 +356,12 @@
   failsOnRot: true
   definition:
   - description: pathology-retina-damage-description
-    maxStackCount: 4
+    maxStackCount: 5
     stackDecayChance: 0.008
     stacksAreSevere: false
     progressConditions:
     - !type:PathologyStackProgressCondition
-      stackCount: 4
+      stackCount: 5
   - description: pathology-retina-failure-description
     name: pathology-retina-failure-name
     operationRecommendation: pathology-retina-damage-operation

@@ -16,11 +16,7 @@ public sealed partial class OperatingTableComponent : Component
 
     [DataField]
     [AutoNetworkedField]
-    public float FailureModifier = -0.10f;
-
-    [DataField]
-    [AutoNetworkedField]
-    public float LinkedComputerFailureBonus = -0.05f;
+    public float FailureModifier = -0.15f;
 
     [DataField]
     public ProtoId<SinkPortPrototype> ComputerPort = "OperatingTableReceiver";

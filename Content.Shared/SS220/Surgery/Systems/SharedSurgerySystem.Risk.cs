@@ -71,9 +71,6 @@ public abstract partial class SharedSurgerySystem
     private void OnTableGetFailureChance(Entity<OperatingTableComponent> entity, ref GetSurgeryFailureChanceEvent args)
     {
         args.FlatModifier += entity.Comp.FailureModifier;
-
-        if (HasLinkedOperatingComputer(entity))
-            args.FlatModifier += entity.Comp.LinkedComputerFailureBonus;
     }
 
     /// <summary>
