@@ -23,4 +23,10 @@ public enum MetalDetectorVisualState : byte
 
     /// <summary>Electric discharge shown while the secret mode electrocutes a visitor.</summary>
     Secret,
+
+    /// <summary>The gate has no power: the lights burn amber and the sensor does not work.</summary>
+    NoPower,
+
+    /// <summary>The lights are off: the gate is switched off, out of power for too long or its light wires are cut.</summary>
+    Off,
 }

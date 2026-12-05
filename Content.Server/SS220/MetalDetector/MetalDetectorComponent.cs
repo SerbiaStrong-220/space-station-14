@@ -44,6 +44,15 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>How long the alarm sprite stays, in seconds.</summary>
     [DataField] public TimeSpan AlarmDuration = TimeSpan.FromSeconds(4);
 
+    /// <summary>How long the amber emergency lights burn before the gate goes dark.</summary>
+    [DataField] public TimeSpan EmergencyGlowDuration = TimeSpan.FromSeconds(5);
+
+    /// <summary>Whether the gate is switched on with the security button.</summary>
+    [ViewVariables] public bool SwitchedOn = true;
+
+    /// <summary>Time the APC power was lost at; null while the gate is powered.</summary>
+    [ViewVariables] public TimeSpan? PowerLostAt;
+
     /// <summary>Electrocution damage in secret mode.</summary>
     [DataField] public int ShockDamage = 25;
 

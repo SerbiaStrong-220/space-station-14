@@ -1,4 +1,4 @@
-// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+﻿// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Server.Electrocution;
 using Content.Server.Chat.Systems;
 using Content.Shared.Access.Systems;
@@ -7,14 +7,17 @@ using Content.Shared.Contraband;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
+using Content.Shared.Power;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
 using Content.Shared.SS220.MetalDetector;
 using Content.Shared.Throwing;
+using Content.Shared.Wires;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -43,6 +46,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private ElectrocutionSystem _electrocution = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -108,6 +112,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<MetalDetectorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MetalDetectorComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<MetalDetectorComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<MetalDetectorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<MetalDetectorComponent, StartCollideEvent>(OnStartCollide);
         SubscribeLocalEvent<MetalDetectorComponent, EndCollideEvent>(OnEndCollide);
@@ -116,6 +122,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
     private void OnMapInit(Entity<MetalDetectorComponent> ent, ref MapInitEvent args)
     {
+        UpdateVisualState(ent.Owner);
+
         // The gate is a sensor: a non-hard fixture covering the passage reports everyone who walks through it.
         if (!TryComp<PhysicsComponent>(ent, out var body))
             return;
@@ -147,7 +155,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         var target = args.OtherEntity;
 
-        if (TerminatingOrDeleted(target) || !_power.IsPowered(ent.Owner))
+        if (TerminatingOrDeleted(target) || !_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
             return;
 
         // Contraband thrown through the gate is caught too, but it does not count as a visitor.
@@ -275,13 +283,93 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         _appearance.SetData(uid, MetalDetectorVisuals.State, state);
     }
 
+    private void OnPowerChanged(Entity<MetalDetectorComponent> ent, ref PowerChangedEvent args)
+    {
+        if (args.Powered)
+        {
+            ent.Comp.PowerLostAt = null;
+        }
+        else
+        {
+            // The amber emergency lights burn for a few seconds after the APC is gone, then the gate goes dark.
+            ent.Comp.PowerLostAt = _timing.CurTime;
+            Timer.Spawn(ent.Comp.EmergencyGlowDuration, () => OnEmergencyTimeout(ent.Owner));
+        }
+
+        UpdateVisualState(ent.Owner);
+    }
+
+    private void OnEmergencyTimeout(EntityUid uid)
+    {
+        if (!TerminatingOrDeleted(uid))
+            UpdateVisualState(uid);
+    }
+
+    /// <summary>
+    /// Security button: switches the gate on and off. The panel must be closed, otherwise the click opens the wires.
+    /// </summary>
+    private void OnActivate(Entity<MetalDetectorComponent> ent, ref ActivateInWorldEvent args)
+    {
+        if (args.Handled || !args.Complex)
+            return;
+
+        if (TryComp<WiresPanelComponent>(ent.Owner, out var panel) && panel.Open)
+            return;
+
+        if (!_accessReader.IsAllowed(args.User, ent.Owner))
+        {
+            _popup.PopupEntity(Loc.GetString("metaldetector-popup-no-access"), ent.Owner, args.User, PopupType.MediumCaution);
+            args.Handled = true;
+            return;
+        }
+
+        ent.Comp.SwitchedOn = !ent.Comp.SwitchedOn;
+        _popup.PopupEntity(Loc.GetString(ent.Comp.SwitchedOn
+            ? "metaldetector-popup-switched-on"
+            : "metaldetector-popup-switched-off"), ent.Owner, args.User, PopupType.Medium);
+
+        UpdateVisualState(ent.Owner);
+        args.Handled = true;
+    }
+
+    /// <summary>
+    /// Idle sprite depends on the switch, the APC and the light wires.
+    /// </summary>
+    private void UpdateVisualState(EntityUid uid)
+    {
+        if (!TryComp<MetalDetectorComponent>(uid, out var comp))
+            return;
+
+        SetVisualState(uid, GetIdleVisual(uid, comp));
+    }
+
+    private MetalDetectorVisualState GetIdleVisual(EntityUid uid, MetalDetectorComponent comp)
+    {
+        if (!comp.SwitchedOn)
+            return MetalDetectorVisualState.Off;
+
+        if (!_power.IsPowered(uid))
+        {
+            return InEmergency(comp.PowerLostAt, comp)
+                ? MetalDetectorVisualState.NoPower
+                : MetalDetectorVisualState.Off;
+        }
+
+        return MetalDetectorVisualState.Normal;
+    }
+
+    private bool InEmergency(TimeSpan? since, MetalDetectorComponent comp)
+    {
+        return since is { } start && _timing.CurTime - start < comp.EmergencyGlowDuration;
+    }
+
     private void ResetVisualState(EntityUid uid)
     {
         if (TerminatingOrDeleted(uid) || !HasComp<MetalDetectorComponent>(uid))
             return;
 
         // Both the alarm and the secret discharge are temporary; the gate idles with its normal sprite.
-        SetVisualState(uid, MetalDetectorVisualState.Normal);
+        UpdateVisualState(uid);
     }
 
     private bool HasClownId(EntityUid uid)

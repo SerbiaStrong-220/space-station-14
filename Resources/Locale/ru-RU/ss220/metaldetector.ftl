@@ -51,3 +51,9 @@ metaldetector-taunt-2 = Унатх, крыльев не видно — знач�
 metaldetector-taunt-3 = Ги-Ниус, чешуя есть, а огня не видно. Драконы так не проходят.
 metaldetector-taunt-4 = Ящерица с большим самомнением — всё равно не дракон.
 metaldetector-taunt-5 = Ги-Ниус, детектор драконов не нашёл. Только унатха, который себя им мнит.
+
+metaldetector-popup-no-access = Доступ запрещён: управлять металлодетектором может только СБ.
+metaldetector-popup-switched-on = Металлодетектор включён.
+metaldetector-popup-switched-off = Металлодетектор выключен.
+
+wires-board-name-metaldetector = металлодетектор

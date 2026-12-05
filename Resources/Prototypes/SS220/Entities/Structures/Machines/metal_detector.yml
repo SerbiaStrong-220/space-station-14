@@ -2,7 +2,9 @@
 
 # Экспериментальный металлодетектор Нанотрейзен: рамка контроля на входе.
 # Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
-# Спрайт: SS220/Structures/Machines/metaldetector.rsi (icon — обычный, red — тревога, secret — после ЕМАГа).
+# Спрайт: SS220/Structures/Machines/metaldetector.rsi. Состояния: icon — обычное, red — тревога, secret — разряд
+# после ЕМАГа, icon_glow/red_glow/secret_glow — светящийся слой, nopower_glow — аварийный янтарный свет,
+# off — выключенная рамка без лампочек.
 
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
@@ -19,6 +21,9 @@
     layers:
     - state: icon
       map: ["icon"]
+    - state: icon_glow
+      map: ["glow"]
+      shader: unshaded
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -27,8 +32,26 @@
           Normal: { state: icon }
           Alarm: { state: red }
           Secret: { state: secret }
+          NoPower: { state: icon }
+          Off: { state: off }
+        glow:
+          Normal: { state: icon_glow, visible: true }
+          Alarm: { state: red_glow, visible: true }
+          Secret: { state: secret_glow, visible: true }
+          NoPower: { state: nopower_glow, visible: true }
+          Off: { visible: false }
+  - type: WiresPanel
+  - type: Wires
+    boardName: wires-board-name-metaldetector
+    layoutId: MetalDetector
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: AccessReader
+    access: [[ "Security" ]]
   - type: Rotatable
-    rotateWhileAnchored: true
+    rotateWhileAnchored: false
   - type: Transform
     noRot: false
     anchored: true
