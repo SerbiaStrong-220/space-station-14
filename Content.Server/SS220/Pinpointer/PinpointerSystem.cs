@@ -74,7 +74,17 @@ public sealed partial class PinpointerSystem : EntitySystem
                 if (comp.Target != null && Exists(comp.Target.Value))
                     break;
 
-                SetDnaTarget(uid, comp, comp.DnaToTrack);
+            case PinpointerMode.Dna:
+                if (!comp.IsActive)
+                    break;
+
+                if (string.IsNullOrEmpty(comp.DnaToTrack))
+                    break;
+
+                if (comp.Target != null && Exists(comp.Target.Value))
+                    break;
+
+                TrySetDnaTarget(uid, comp, comp.DnaToTrack);
                 break;
         }
 
