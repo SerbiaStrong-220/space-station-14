@@ -1,120 +1,63 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Linq;
-using Content.Shared.Bed.Cryostorage;
-using Content.Shared.Random;
-using Content.Shared.Forensics.Components;
-using Content.Shared.Ghost;
-using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Prototypes;
-using Content.Shared.Mind;
 using Content.Shared.Paper;
-using Content.Shared.Players;
-using Content.Shared.Players.PlayTimeTracking;
-using Content.Shared.Roles;
-using Content.Shared.Roles.Components;
-using Content.Shared.Roles.Jobs;
-using Content.Shared.SS220.RedWings;
-using Content.Shared.Station;
-using Robust.Shared.Enums;
-using Robust.Server.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Server.StationRecords.Systems;
+using Content.Shared.StationRecords;
+using System.Diagnostics.CodeAnalysis;
 using Robust.Shared.Utility;
+using Content.Shared.Station;
+using System.Linq;
+using Robust.Shared.Prototypes;
+using Content.Shared.Roles;
+using Content.Shared.Roles.Jobs;
+using Content.Shared.Mind;
+using Robust.Server.Player;
+using Robust.Shared.Enums;
+using Content.Shared.Ghost;
+using Content.Shared.Forensics.Components;
+using Content.Shared.Bed.Cryostorage;
+using Content.Shared.SS220.RedWings;
+using Content.Shared.Random;
+using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Humanoid;
+using Content.Shared.Access.Systems;
 
 namespace Content.Server.SS220.RedWings;
 
-public sealed class RedWingsClientsPaperSystem : EntitySystem
+public sealed partial class RedWingsClientPaperSystem : EntitySystem
 {
-    [Dependency] private readonly SharedJobSystem _jobs = default!;
-    [Dependency] private readonly SharedStationSystem _station = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IPlayerManager _playerManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private StationRecordsSystem _stationRecords = default!;
+    [Dependency] private SharedStationSystem _station = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
 
-    private bool TryGetClientList(RedWingsClientPaperComponent component, [NotNullWhen(true)] out string? redWingsClientList)
+    public override void Initialize()
     {
-        redWingsClientList = null;
-        var clientAmount = component.ClientAmount;
+        base.Initialize();
+        SubscribeLocalEvent<RedWingsClientPaperComponent, MapInitEvent>(OnMapInit);
+    }
 
-        if (_station.GetStations().FirstOrNull() is not { } station)
-            return false;
+    private void OnMapInit(EntityUid uid, RedWingsClientPaperComponent component, MapInitEvent args)
+    {
+        SetupPaper(uid, component);
+    }
 
-        var forbiddenDepartments = new HashSet<ProtoId<DepartmentPrototype>>(component.ForbiddenDepartment);
-        var forbiddenSpeciesSet = new HashSet<ProtoId<SpeciesPrototype>>(component.ForbiddenSpecies);
+    private void SetupPaper(EntityUid uid, RedWingsClientPaperComponent? component = null)
+    {
+        if (!Resolve(uid, ref component))
+            return;
 
-        var validClients = new List<(string Name, string? Dna)>();
+        if (!TryComp(uid, out PaperComponent? paperComp))
+            return;
 
-        foreach (var session in _playerManager.Sessions)
-        {
-            if (session.Status != SessionStatus.InGame)
-                continue;
+        if (!TryGetClientList(component, out var paperContent))
+            return;
 
-            if (session.AttachedEntity is not { } entityUid)
-                continue;
-
-            if (HasComp<GhostComponent>(entityUid))
-                continue;
-
-            if (HasComp<CryostorageContainedComponent>(entityUid))
-                continue;
-
-            if (!_mind.TryGetMind(entityUid, out var mindId, out var mindComp))
-                continue;
-
-            if (mindComp.UserId != session.UserId)
-                continue;
-
-            if (!_jobs.MindTryGetJob(mindId, out var job))
-                continue;
-
-            if (!_jobs.TryGetAllDepartments(job.ID, out var departments))
-                continue;
-
-            if (departments.Any(dept => forbiddenDepartments.Contains(dept.ID)))
-                continue;
-
-            if (!TryComp(entityUid, out HumanoidProfileComponent? profile))
-                continue;
-
-            if (forbiddenSpeciesSet.Contains(profile.Species))
-                continue;
-
-            var name = MetaData(entityUid).EntityName;
-
-            string? dna = null;
-            if (TryComp(entityUid, out DnaComponent? dnaComp))
-                dna = dnaComp.DNA;
-
-            validClients.Add((name, dna));
-        }
-
-        if (validClients.Count == 0)
-            return false;
-
-        _random.Shuffle(validClients);
-        var selectedClients = validClients.Take(clientAmount).ToList();
-
-        var clientMessage = new FormattedMessage();
-        clientMessage.PushNewline();
-
-        foreach (var (name, dna) in selectedClients)
-        {
-            var insuranceText = GetInsuranceText(component);
-
-            clientMessage.PushNewline();
-            clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle",
-                ("dna", dna ?? ""),
-                ("name", name),
-                ("insurance", insuranceText)));
-            clientMessage.PushNewline();
-        }
-
-        clientMessage.PushNewline();
-
-        redWingsClientList = Loc.GetString("book-text-redwings-client-start") + clientMessage + Loc.GetString("book-text-redwings-client-end");
-
-        return true;
+        _paper.SetContent((uid, paperComp), paperContent);
     }
 
     private InsuranceTier? GetRandomInsuranceTier(ProtoId<WeightedRandomPrototype> weightedRandomId)
@@ -172,5 +115,94 @@ public sealed class RedWingsClientsPaperSystem : EntitySystem
             });
 
         return string.Join(" ", parts);
+    }
+
+    private bool TryGetClientList(RedWingsClientPaperComponent component, [NotNullWhen(true)] out string? redWingsClientList)
+    {
+        redWingsClientList = null;
+        var clientAmount = component.ClientAmount;
+
+        var forbiddenJobIds = new HashSet<ProtoId<JobPrototype>>();
+        foreach (var deptId in component.ForbiddenDepartment)
+        {
+            if (!_prototypeManager.TryIndex<DepartmentPrototype>(deptId, out var dept))
+                continue;
+
+            foreach (var jobId in dept.Roles)
+            {
+                forbiddenJobIds.Add(new ProtoId<JobPrototype>(jobId));
+            }
+        }
+
+        var forbiddenSpeciesSet = new HashSet<ProtoId<SpeciesPrototype>>(component.ForbiddenSpecies);
+
+        var validClients = new List<(string Name, string? Dna, string InsuranceText)>();
+
+        foreach (var session in _playerManager.Sessions)
+        {
+            if (session.Status != SessionStatus.InGame)
+            continue;
+
+            if (session.AttachedEntity is not { } entityUid)
+                continue;
+
+            if (HasComp<GhostComponent>(entityUid))
+                continue;
+
+            if (HasComp<CryostorageContainedComponent>(entityUid))
+                continue;
+
+            if (!_mind.TryGetMind(entityUid, out var mindEntity, out var mindComp))
+                continue;
+
+            if (mindComp.UserId != session.UserId)
+                continue;
+
+            if (!_jobs.MindTryGetJob(mindEntity, out var job))
+                continue;
+
+            if (forbiddenJobIds.Contains(job.ID))
+                continue;
+
+            if (!TryComp<HumanoidProfileComponent>(entityUid, out var profile))
+                continue;
+
+            if (forbiddenSpeciesSet.Contains(profile.Species))
+                continue;
+
+            var name = MetaData(entityUid).EntityName;
+
+            string? dna = null;
+            if (TryComp<DnaComponent>(entityUid, out var dnaComp))
+                dna = dnaComp.DNA;
+
+            var insuranceText = GetInsuranceText(component);
+            validClients.Add((name, dna, insuranceText));
+        }
+
+        if (validClients.Count == 0)
+            return false;
+
+        _random.Shuffle(validClients);
+        var selectedClients = validClients.Take(clientAmount).ToList();
+
+        var clientMessage = new FormattedMessage();
+        clientMessage.PushNewline();
+
+        foreach (var (name, dna, insuranceText) in selectedClients)
+        {
+            clientMessage.PushNewline();
+            clientMessage.AddMarkupPermissive(Loc.GetString("book-text-redwings-client-middle",
+                ("dna", dna ?? ""),
+                ("name", name),
+                ("insurance", insuranceText)));
+            clientMessage.PushNewline();
+        }
+
+        clientMessage.PushNewline();
+
+        redWingsClientList = Loc.GetString("book-text-redwings-client-start") + clientMessage + Loc.GetString("book-text-redwings-client-end");
+
+        return true;
     }
 }
