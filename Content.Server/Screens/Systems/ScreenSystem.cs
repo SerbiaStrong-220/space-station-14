@@ -43,9 +43,13 @@ public sealed class ScreenSystem : EntitySystem
     {
         // don't allow text updates if there's an active timer
         // (and just check here so the server doesn't have to track them)
-        if (_appearanceSystem.TryGetData(uid, TextScreenVisuals.TargetTime, out TimeSpan target)
-            && target > _gameTiming.CurTime)
+        //SS220-emergency-shuttle-departure-control begin
+        if ((_appearanceSystem.TryGetData(uid, TextScreenVisuals.PausedRemaining, out TimeSpan paused)
+                && paused > TimeSpan.Zero)
+            || (_appearanceSystem.TryGetData(uid, TextScreenVisuals.TargetTime, out TimeSpan target)
+                && target > _gameTiming.CurTime))
             return;
+        //SS220-emergency-shuttle-departure-control end
 
         var screenMap = Transform(uid).MapUid;
         var argsMap = Transform(args.Sender).MapUid;
@@ -109,6 +113,12 @@ public sealed class ScreenSystem : EntitySystem
             text = label;
 
         _appearanceSystem.SetData(uid, TextScreenVisuals.ScreenText, text);
+
+        //SS220-emergency-shuttle-departure-control begin
+        args.Data.TryGetValue(ShuttleTimerMasks.Paused, out bool paused);
+        _appearanceSystem.SetData(uid, TextScreenVisuals.PausedRemaining, paused ? duration : TimeSpan.Zero);
+        //SS220-emergency-shuttle-departure-control end
+
         _appearanceSystem.SetData(uid, TextScreenVisuals.TargetTime, _gameTiming.CurTime + duration);
 
         if (args.Data.TryGetValue(ScreenMasks.Color, out Color color))
