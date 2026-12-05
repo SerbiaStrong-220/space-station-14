@@ -56,12 +56,6 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Popup shown on electrocution.</summary>
     [DataField] public LocId ShockPopup = "metaldetector-popup-shock";
 
-    /// <summary>Alarm sprite prototype.</summary>
-    [DataField] public EntProtoId AlarmProto = "KumaroMetalDetectorAlarm";
-
-    /// <summary>Secret mode alarm sprite prototype.</summary>
-    [DataField] public EntProtoId SecretAlarmProto = "KumaroMetalDetectorSecretAlarm";
-
     /// <summary>Siren sound played when contraband is detected.</summary>
     [DataField] public SoundSpecifier Beep = new SoundPathSpecifier("/Audio/Effects/beep1.ogg");
 

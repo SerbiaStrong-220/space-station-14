@@ -13,6 +13,7 @@ using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
+using Content.Shared.SS220.MetalDetector;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -31,7 +32,7 @@ namespace Content.Server.SS220.MetalDetector;
 public sealed partial class MetalDetectorSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -164,8 +165,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         if (!TryComp<PhysicsComponent>(ent, out var body))
             return;
 
-        // A circle inscribed into the tile covers the passage between the posts.
-        var shape = new PhysShapeCircle(0.5f);
+        // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
+        var shape = new PhysShapeCircle(0.3f);
 
         _fixture.TryCreateFixture(ent.Owner,
             shape,
@@ -265,9 +266,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.Beep, ent.Owner);
         _popup.PopupEntity(Loc.GetString(ent.Comp.ContrabandPopup), ent.Owner, PopupType.MediumCaution);
 
-        var alarm = Spawn(ent.Comp.AlarmProto.Id, Transform(ent.Owner).Coordinates);
-        _transform.SetLocalRotation(alarm, Transform(ent.Owner).LocalRotation);
-        Timer.Spawn(ent.Comp.AlarmDuration, () => QueueDel(alarm));
+        SetVisualState(ent.Owner, MetalDetectorVisualState.Alarm);
+        Timer.Spawn(ent.Comp.AlarmDuration, () => ResetVisualState(ent.Owner));
     }
 
     /// <summary>
@@ -294,9 +294,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         _audio.PlayPvs(ent.Comp.ShockSound, target);
         _popup.PopupEntity(Loc.GetString(ent.Comp.ShockPopup), target, PopupType.MediumCaution);
 
-        var alarm = Spawn(ent.Comp.SecretAlarmProto.Id, Transform(ent.Owner).Coordinates);
-        _transform.SetLocalRotation(alarm, Transform(ent.Owner).LocalRotation);
-        Timer.Spawn(ent.Comp.AlarmDuration, () => QueueDel(alarm));
+        SetVisualState(ent.Owner, MetalDetectorVisualState.Secret);
+        Timer.Spawn(ent.Comp.AlarmDuration, () => ResetVisualState(ent.Owner));
     }
 
     private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
@@ -306,6 +305,20 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         ent.Comp.Mode = MetalDetectorMode.Secret;
         args.Handled = true;
+    }
+
+    private void SetVisualState(EntityUid uid, MetalDetectorVisualState state)
+    {
+        _appearance.SetData(uid, MetalDetectorVisuals.State, state);
+    }
+
+    private void ResetVisualState(EntityUid uid)
+    {
+        if (TerminatingOrDeleted(uid) || !HasComp<MetalDetectorComponent>(uid))
+            return;
+
+        // Both the alarm and the secret discharge are temporary; the gate idles with its normal sprite.
+        SetVisualState(uid, MetalDetectorVisualState.Normal);
     }
 
     private bool HasClownId(EntityUid uid)

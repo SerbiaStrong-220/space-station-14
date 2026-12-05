@@ -14,8 +14,19 @@
   components:
   - type: Sprite
     sprite: SS220/Structures/Machines/metaldetector.rsi
+    noRot: true
+    drawdepth: OverMobs
     layers:
     - state: icon
+      map: ["icon"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MetalDetectorVisuals.State:
+        icon:
+          Normal: { state: icon }
+          Alarm: { state: red }
+          Secret: { state: secret }
   - type: Rotatable
     rotateWhileAnchored: true
   - type: Transform
@@ -84,25 +95,3 @@
       Uranium: 5
       CableHV: 10
       CableMV: 10
-
-- type: entity
-  id: KumaroMetalDetectorAlarm
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: SS220/Structures/Machines/metaldetector.rsi
-    state: red
-  - type: Tag
-    tags:
-    - HideContextMenu
-
-- type: entity
-  id: KumaroMetalDetectorSecretAlarm
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: SS220/Structures/Machines/metaldetector.rsi
-    state: secret
-  - type: Tag
-    tags:
-    - HideContextMenu
