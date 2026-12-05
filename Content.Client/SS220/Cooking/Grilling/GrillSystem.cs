@@ -46,7 +46,7 @@ public sealed partial class GrillSystem : SharedGrillSystem
     {
         if (TryComp<SpriteComponent>(ent, out var sprite))
         {
-            if(_spriteSystem.LayerExists((ent.Owner, sprite), GrillingLayer))
+            if (_spriteSystem.LayerExists((ent.Owner, sprite), GrillingLayer))
             {
                 _spriteSystem.RemoveLayer((ent, sprite), GrillingLayer);
             }

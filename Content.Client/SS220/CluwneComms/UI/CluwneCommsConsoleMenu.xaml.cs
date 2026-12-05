@@ -42,7 +42,7 @@ public sealed partial class CluwneCommsConsoleMenu : BaseWindow
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
-        Stylesheet = _style.Create(_stylesheetManager.SheetSpace, _resourceCache);
+        Stylesheet = _style.Create(_stylesheetManager.SheetSystem, _resourceCache);
         AlertLevelButton.OptionsScroll.Parent!.Stylesheet = Stylesheet;
 
         Tabs.SetTabTitle(0, Loc.GetString("cluwne-comms-console-menu-code-tab"));

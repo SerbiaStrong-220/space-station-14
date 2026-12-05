@@ -38,13 +38,21 @@ public sealed partial class ButtScanBoundUserInterface : BoundUserInterface
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
-        _window?.Populate((PaperComponent.PaperBoundUserInterfaceState) state);
+        _window?.Populate((PaperComponent.PaperBoundUserInterfaceState)state);
     }
 
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (disposing)
-            _window?.Dispose();
+
+        if (!disposing)
+            return;
+
+        if (_window == null)
+            return;
+
+        _window.OnClose -= Close;
+        _window.Close();
+        _window = null;
     }
 }
