@@ -49,8 +49,6 @@ public sealed partial class TtsSystem
 
         text = text.Trim();
 
-        if (char.IsLetter(text[^1]))
-            text += ".";
 
         return text;
     }

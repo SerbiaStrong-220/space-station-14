@@ -1,6 +1,7 @@
 using Content.Shared.SS220.TTS.Requirements;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.TTS.Prototypes;
 
@@ -8,18 +9,20 @@ namespace Content.Shared.SS220.TTS.Prototypes;
 /// Prototype represent available TTS voices
 /// </summary>
 [Prototype]
-public sealed partial class TtsVoicePrototype : IPrototype
+public sealed partial class TtsVoicePrototype : IPrototype, ISerializationHooks
 {
+    [Dependency] private ILocalizationManager _loc = default!;
+
     [IdDataField]
     public string ID { get; private set; } = default!;
 
     [DataField(required: true)]
     public string Name = string.Empty;
-    public string LocalizedName => Name;
+    public string LocalizedName => _loc.GetString(Name);
 
     [DataField]
     public string Description = string.Empty;
-    public string LocalizedDescription => Description;
+    public string LocalizedDescription => _loc.TryGetString($"{Name}.desc", out var localizedDescription) ? localizedDescription : Description;
 
     [DataField]
     public List<ProtoId<TtsVoiceCategoryPrototype>> Categories = [];
@@ -38,4 +41,9 @@ public sealed partial class TtsVoicePrototype : IPrototype
     /// </summary>
     [DataField]
     public bool EditorHidden = false;
+
+    void ISerializationHooks.AfterDeserialization()
+    {
+        IoCManager.InjectDependencies(this);
+    }
 }

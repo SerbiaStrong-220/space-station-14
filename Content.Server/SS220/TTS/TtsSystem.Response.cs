@@ -37,11 +37,11 @@ public partial class TtsSystem
                 return;
 
             ArrayPool.Return(response.Value.Buffer);
-            response.Value = new();
+            response.Value = new([], 0);
         }
     }
 
-    private sealed class TtsResponse() : ReferenceCounter<TtsAudioBufferData>(new())
+    private sealed class TtsResponse() : ReferenceCounter<TtsAudioBufferData>(new([], 0))
     {
         public Task<bool>? Task;
 
