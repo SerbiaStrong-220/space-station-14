@@ -27,10 +27,9 @@ public sealed partial class TelepathySystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
 
     /// <summary>
-    /// Key is a "fake" protoId. It wont indexed.
+    /// Maps each private channel ID to the prototype that defines its display and hearing settings.
     /// </summary>
-    private readonly SortedDictionary<ProtoId<TelepathyChannelPrototype>, ChannelParameters> _dynamicChannels = new();
-    private readonly Color _baseDynamicChannelColor = Color.Lime;
+    private readonly SortedDictionary<ProtoId<TelepathyChannelPrototype>, ProtoId<TelepathyChannelPrototype>> _dynamicChannels = new();
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -82,11 +81,15 @@ public sealed partial class TelepathySystem : EntitySystem
     }
 
     /// <summary>
-    /// Tries to get free channel from already constructed and if no exists makes new one
+    /// Creates a private channel with the settings of <paramref name="channelPrototype"/>.
     /// </summary>
-    public ProtoId<TelepathyChannelPrototype> TakeUniqueTelepathyChannel(string? nameLocPath = null, Color? color = null)
+    public ProtoId<TelepathyChannelPrototype> TakeUniqueTelepathyChannel(ProtoId<TelepathyChannelPrototype> channelPrototype)
     {
-        return MakeNewDynamicChannel(nameLocPath, color);
+        var id = Loc.GetString("unique-telepathy-proto-id", ("id", _dynamicChannels.Count));
+        _dynamicChannels.Add(id, channelPrototype);
+
+        Log.Debug($"The channel with ID {id} was added to dynamics ones and used.");
+        return id;
     }
 
     /// <summary>
@@ -117,34 +120,16 @@ public sealed partial class TelepathySystem : EntitySystem
         }
     }
 
-    private ProtoId<TelepathyChannelPrototype> MakeNewDynamicChannel(string? nameLocPath = null, Color? color = null)
-    {
-        var id = Loc.GetString("unique-telepathy-proto-id", ("id", _dynamicChannels.Count));
-
-        var channelColor = color ?? _baseDynamicChannelColor;
-        var channelName = nameLocPath ?? "unique-telepathy-proto-name";
-
-        _dynamicChannels.Add(id, new ChannelParameters(channelName, channelColor));
-
-        Log.Debug($"The channel with ID {id} was added to dynamics ones and used.");
-        return id;
-    }
-
     private void SendMessageToEveryoneWithRightChannel(ProtoId<TelepathyChannelPrototype> rightTelepathyChannel, string message, EntityUid? senderUid)
     {
-        ChannelParameters? channelParameters = null;
-
-        if (_dynamicChannels.TryGetValue(rightTelepathyChannel, out var dynamicParameters))
-            channelParameters = dynamicParameters;
-
-        if (_prototype.TryIndex(rightTelepathyChannel, out var prototype))
-            channelParameters = prototype.ChannelParameters;
-
-        if (channelParameters == null)
+        var hearingChannel = _dynamicChannels.GetValueOrDefault(rightTelepathyChannel, rightTelepathyChannel);
+        if (!_prototype.TryIndex(hearingChannel, out var prototype))
         {
-            Log.Error($"Tried to send message with incorrect {nameof(TelepathyChannelPrototype)} proto id. id was: {rightTelepathyChannel}");
+            Log.Error($"Tried to send a message on channel {rightTelepathyChannel} with unknown telepathy prototype {hearingChannel}");
             return;
         }
+
+        var channelParameters = prototype.ChannelParameters;
 
         List<EntityUid> telephatyTtsRecievers = [];
 
@@ -165,7 +150,8 @@ public sealed partial class TelepathySystem : EntitySystem
 
         if (senderUid != null && HasComp<TtsComponent>(senderUid))
         {
-            RaiseLocalEvent(new TelepathySpokeEvent(senderUid.Value, message, [.. telephatyTtsRecievers], rightTelepathyChannel));
+            RaiseLocalEvent(new TelepathySpokeEvent(
+                senderUid.Value, message, [.. telephatyTtsRecievers], rightTelepathyChannel, hearingChannel));
         }
     }
 
