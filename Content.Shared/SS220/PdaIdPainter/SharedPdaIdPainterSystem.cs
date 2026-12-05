@@ -64,10 +64,12 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         if (appearance == null && MetaData(sticker).EntityPrototype is { } prototype)
             appearance = prototype.ID;
 
-        if (appearance == null)
+        if (appearance == null || !_proto.TryIndex(appearance, out _))
             return;
 
-        UpdateVisuals(appearance, target);
+        var targetComp = EnsureComp<PdaIdPainterTargetComponent>(target);
+        targetComp.StickerProto = appearance;
+        Dirty(target, targetComp);
         QueueDel(sticker);
     }
 
@@ -132,18 +134,13 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         if (!IsAllowed(ent.Owner, args.Actor))
             return;
 
-        if (!_proto.TryIndex(args.Proto, out var prototype))
+        if (!_proto.TryIndex(args.Proto, out var prototype) || !PdaAndIdProtos.Contains(prototype))
             return;
 
         var target = ent.Comp.IdCardSlot.Item;
 
-        if (target != null && TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
-        {
-            Dirty(target.Value, targetComp);
-        }
-
-        if (!PdaAndIdProtos.Contains(prototype))
-            return;
+        if (TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
+            targetComp.StickerProto = null;
 
         ent.Comp.IdChosenProto = prototype;
         Dirty(ent);
