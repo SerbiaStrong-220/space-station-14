@@ -20,7 +20,7 @@ public sealed partial class SharedTeleportSystem : EntitySystem
     [Dependency] private SharedGrabSystem _grab = default!;
     [Dependency] private SharedJointSystem _joints = default!;
 
-    public bool TryTeleport(EntityUid teleporter, EntityUid target, EntityCoordinates destination)
+    public bool TryTeleport(EntityUid teleporter, EntityUid target, EntityCoordinates destination, EntityUid? user = null)
     {
         if (!Exists(teleporter))
             return false;
@@ -32,6 +32,11 @@ public sealed partial class SharedTeleportSystem : EntitySystem
             return false;
 
         if (!destination.IsValid(EntityManager))
+            return false;
+
+        var destinationAttempt = new TeleportDestinationAttemptEvent(destination, user ?? target);
+        RaiseLocalEvent(teleporter, ref destinationAttempt);
+        if (destinationAttempt.Cancelled)
             return false;
 
         var beforeTeleport = new BeforeTeleportEvent(target);

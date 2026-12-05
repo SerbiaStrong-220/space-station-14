@@ -9,6 +9,3 @@ public enum QuantumPadUiKey : byte
 {
     Key
 }
-
-[Serializable, NetSerializable]
-public sealed class QuantumPadTeleportMessage : BoundUserInterfaceMessage;

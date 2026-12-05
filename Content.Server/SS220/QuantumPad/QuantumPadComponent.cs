@@ -15,6 +15,6 @@ public sealed partial class QuantumPadComponent : Component
     [DataField(required: true)]
     public ProtoId<AccessLevelPrototype> LinkAccess;
 
-    [DataField]
-    public EntityUid? Partner;
+    [DataField(required: true)]
+    public string TeleportDelayId = default!;
 }
