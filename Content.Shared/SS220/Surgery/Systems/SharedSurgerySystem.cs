@@ -51,6 +51,12 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     private const float DoAfterMovementThreshold = 0.15f;
     private const int SurgeryExaminePushPriority = -1;
 
+    /// <summary>
+    /// A failed step breaks at a random point of its progress between these shares.
+    /// </summary>
+    private const float MinFailureProgress = 0.3f;
+    private const float MaxFailureProgress = 0.8f;
+
     private const SurgeryEdgeSelectorUi EdgeSelectorBUIKey = SurgeryEdgeSelectorUi.Key;
 
     private static readonly LocId SurgeryCantPerformOnYourself = "surgery-cant-perform-on-yourself";
@@ -226,6 +232,13 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         if (args.Target is null)
             return;
 
+        // the failed step is interrupted here, the DoAfter handler applies the failure
+        if (ReachedFailurePoint(args))
+        {
+            ev.Cancel();
+            return;
+        }
+
         if (!_prototype.Resolve(args.SurgeryGraph, out var surgeryGraphProto))
         {
             ev.Cancel();
@@ -250,7 +263,12 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     {
         if (args.Cancelled)
         {
-            OnSurgeryFailure(args);
+            var failedEdge = ReachedFailurePoint(args) ? GetEdgeTargeting(entity, args.SurgeryGraph, args.EdgeId) : null;
+            OnSurgeryFailure(args, failedEdge);
+
+            if (failedEdge is not null)
+                ResyncPatient(entity);
+
             return;
         }
 
@@ -267,14 +285,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         if (!CanMeetRequirements(entity, chosenEdge, args.Used, args.User, predicted: false))
         {
-            ResyncPatient(entity);
-            return;
-        }
-
-        var failChance = GetStepFailureChance(entity.AsNullable(), args.User, args.Used, chosenEdge);
-        if (failChance > 0f && _random.NextFloat() < failChance)
-        {
-            OnSurgeryFailure(args, failedEdge: chosenEdge);
             ResyncPatient(entity);
             return;
         }
@@ -422,9 +432,15 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         var secondsDelay = GetStepDelay(entity.AsNullable(), user, used, chosenEdge);
 
+        var doAfterEvent = new SurgeryDoAfterEvent(surgeryGraph, chosenEdge.Id, chosenEdge.Target);
+
+        // only the server decides the result: the client may compute other risk modifiers (skills, power, anesthesia)
+        if (_net.IsServer)
+            doAfterEvent.FailureProgress = RollStepFailure(entity, user, used, chosenEdge);
+
         var performerDoAfterEventArgs =
             new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(secondsDelay),
-                new SurgeryDoAfterEvent(surgeryGraph, chosenEdge.Id, chosenEdge.Target), entity.Owner, target: entity.Owner, used: used)
+                doAfterEvent, entity.Owner, target: entity.Owner, used: used)
             {
                 NeedHand = true,
                 BreakOnMove = true,
@@ -450,6 +466,25 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         }
 
         return true;
+    }
+
+    /// <returns>Share of the step progress at which it fails, null if it succeeds</returns>
+    private float? RollStepFailure(Entity<SurgeryPatientComponent> entity, EntityUid user, EntityUid? used, SurgeryGraphEdge edge)
+    {
+        var failChance = GetStepFailureChance(entity.AsNullable(), user, used, edge);
+        if (failChance <= 0f || _random.NextFloat() >= failChance)
+            return null;
+
+        return _random.NextFloat(MinFailureProgress, MaxFailureProgress);
+    }
+
+    private bool ReachedFailurePoint(SurgeryDoAfterEvent args)
+    {
+        if (args.FailureProgress is not { } failureProgress)
+            return false;
+
+        var doAfter = args.DoAfter;
+        return _gameTiming.CurTime - doAfter.StartTime >= doAfter.Args.Delay * failureProgress;
     }
 
     /// <param name="failedEdge">The step whose roll failed, null if the step was just interrupted</param>

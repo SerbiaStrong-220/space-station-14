@@ -36,7 +36,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:HealthChange
         damage:
@@ -96,7 +95,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:AdjustReagent
         reagent: Histamine
@@ -128,7 +126,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.05
       #SS220-surgery-update end
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrunk
@@ -213,25 +210,21 @@
         # treats every damaged organ in cryo, a failed one needs surgery
         - !type:ReducePathologyStacks
           pathology: HeartDamage
-          probability: 0.05
           conditions:
           - !type:TemperatureCondition
             max: 213.0
         - !type:ReducePathologyStacks
           pathology: LungDamage
-          probability: 0.05
           conditions:
           - !type:TemperatureCondition
             max: 213.0
         - !type:ReducePathologyStacks
           pathology: LiverDamage
-          probability: 0.05
           conditions:
           - !type:TemperatureCondition
             max: 213.0
         - !type:ReducePathologyStacks
           pathology: StomachDamage
-          probability: 0.05
           conditions:
           - !type:TemperatureCondition
             max: 213.0
@@ -315,7 +308,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:HealthChange
         damage:
@@ -347,7 +339,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
-        probability: 0.2
       #SS220-surgery-update end
       - !type:HealthChange
         damage:
@@ -525,7 +516,7 @@
       # treats a damaged heart slowly but for long, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: HeartDamage
-        probability: 0.03
+        stacks: 0.02
       #SS220-surgery-update end
       - !type:HealthChange
         conditions:
@@ -711,7 +702,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:EvenHealthChange
         damage:
@@ -823,7 +813,6 @@
       # treats a stomach burnt by acid, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: StomachDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:HealthChange
         damage:
@@ -848,7 +837,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.15
       #SS220-surgery-update end
       - !type:HealthChange
         damage:
@@ -972,16 +960,12 @@
       # treats every damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: HeartDamage
-        probability: 0.05
       - !type:ReducePathologyStacks
         pathology: LungDamage
-        probability: 0.05
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.05
       - !type:ReducePathologyStacks
         pathology: StomachDamage
-        probability: 0.05
       #SS220-surgery-update end
       - !type:EvenHealthChange
         damage:
@@ -1005,7 +989,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.15
       #SS220-surgery-update end
       - !type:EvenHealthChange
         conditions:
@@ -1069,7 +1052,6 @@
       # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: RetinaDamage
-        probability: 0.1
       #SS220-surgery-update end
       - !type:EyeDamage
       - !type:ChemRemoveHallucinationsEffect #SS220
@@ -1462,7 +1444,6 @@
       # treats a damaged liver in cryo, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
-        probability: 0.15
         conditions:
         - !type:TemperatureCondition
           max: 213.0

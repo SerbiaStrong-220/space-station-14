@@ -15,6 +15,13 @@ public sealed partial class SurgeryDoAfterEvent : SimpleDoAfterEvent
     public string EdgeId;
     public string TargetEdge;
 
+    /// <summary>
+    /// Share of the step progress at which the step fails, rolled by the server when the step starts.
+    /// Null if the step succeeds. Not sent to clients, so the result isn't known in advance.
+    /// </summary>
+    [NonSerialized]
+    public float? FailureProgress;
+
     public SurgeryDoAfterEvent(ProtoId<SurgeryGraphPrototype> surgeryGraph, string targetEdgeId, string targetEdge) : base()
     {
         SurgeryGraph = surgeryGraph;

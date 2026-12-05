@@ -103,3 +103,15 @@
       amount: 1
   products:
     Nitroglycerin: 2
+
+- type: reaction
+  id: Morphine
+  reactants:
+    Phenol:
+      amount: 1
+    Ethanol:
+      amount: 1
+    Hydrogen:
+      amount: 1
+  products:
+    Morphine: 2

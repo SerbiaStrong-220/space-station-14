@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.Alert;
+using Content.Shared.FixedPoint;
 using Content.Shared.Traits;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -98,4 +99,11 @@ public sealed partial class PathologyInstanceData(TimeSpan startTime, IPathology
 
     [ViewVariables]
     public List<IPathologyContext?> PathologyContexts = new() { context };
+
+    /// <summary>
+    /// Share of a stack already treated by medicine, a whole one removes a stack.
+    /// Only the server treats pathologies, so it isn't sent to clients.
+    /// </summary>
+    [ViewVariables, NonSerialized]
+    public FixedPoint2 TreatmentProgress;
 }

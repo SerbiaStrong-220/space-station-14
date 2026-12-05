@@ -14,7 +14,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryDrapes
   - type: SurgeryStarter
   - type: ActivatableUI
     key: enum.SurgeryDrapeUiKey.Key
@@ -43,7 +42,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryBoneGel
 
 - type: entity
   parent: BaseToolSurgery
@@ -178,7 +176,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryBoneSetter
   - type: SurgeryTool
     failureDamage:
       types:
@@ -203,7 +200,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryRetractorAdvanced
   - type: SurgeryTool
     toolType: Retractor
     additionalToolTypes:
@@ -223,7 +219,7 @@
   parent: Cautery
   id: CauteryAdvanced
   name: searing tool
-  description: A high-powered laser unit used for instant cauterization and precision bone drilling.
+  description: A high-powered laser unit used for instant cauterization, precision bone drilling and sawing.
   components:
   - type: Sprite
     sprite: SS220/Objects/Specific/Medical/surgery_tools.rsi
@@ -233,11 +229,11 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryCauteryAdvanced
   - type: SurgeryTool
     toolType: Cautery
     additionalToolTypes:
     - Drill
+    - Saw
     speedModifier: 0.7
     failureModifier: -0.05
     failureDamage:
@@ -270,8 +266,6 @@
       path: /Audio/Weapons/bladeslice.ogg
   - type: SurgeryTool
     toolType: Shears
-    additionalToolTypes:
-    - Saw
     speedModifier: 0.6
     failureModifier: -0.05
     failureDamage:
@@ -279,103 +273,6 @@
         Slash: 15
     # silent while cutting, the edge plays the snip at the end
     sound: null
-
-- type: entity
-  parent: BaseStorageItem
-  id: SurgeryTray
-  name: surgical tray
-  description: A sterile stainless steel tray for organizing surgical instruments.
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Specific/Medical/medicart.rsi
-    state: tray
-    scale: 0.8, 0.8
-  - type: Item
-    size: Large
-  - type: Storage
-    maxItemSize: Normal
-    grid:
-    - 0,0,5,4
-    whitelist:
-      components:
-      - SurgeryTool
-      - SurgeryStarter
-      - BodyAnalyzer
-      - Injector
-      - Healing
-  - type: ItemMapper
-    sprite: SS220/Objects/Specific/Medical/medicart.rsi
-    mapLayers:
-      drapes:
-        whitelist:
-          tags:
-          - SurgeryDrapes
-      scalpel_normal:
-        whitelist:
-          tags:
-          - SurgeryScalpelNormal
-      scalpel_advanced:
-        whitelist:
-          tags:
-          - SurgeryScalpelAdvanced
-      retractor_normal:
-        whitelist:
-          tags:
-          - SurgeryRetractor
-      retractor_advanced:
-        whitelist:
-          tags:
-          - SurgeryRetractorAdvanced
-      hemostat_normal:
-        whitelist:
-          tags:
-          - SurgeryHemostat
-      cautery_normal:
-        whitelist:
-          tags:
-          - SurgeryCautery
-      cautery_advanced:
-        whitelist:
-          tags:
-          - SurgeryCauteryAdvanced
-      saw_normal:
-        whitelist:
-          tags:
-          - SurgerySaw
-      drill_normal:
-        whitelist:
-          tags:
-          - SurgeryDrill
-      bonesetter:
-        whitelist:
-          tags:
-          - SurgeryBoneSetter
-      gel:
-        whitelist:
-          tags:
-          - SurgeryBoneGel
-  - type: Appearance
-  - type: GuideHelp
-    guides:
-    - Surgery
-
-- type: entity
-  parent: SurgeryTray
-  id: SurgeryTrayFilled
-  suffix: Filled
-  components:
-  - type: StorageFill
-    contents:
-    - id: SurgeryDrapes
-    - id: Scalpel
-    - id: Retractor
-    - id: Hemostat
-    - id: Cautery
-    - id: SawElectric
-    - id: BoneGel
-    - id: BoneSetter
-    - id: Drill
-    - id: BodyAnalyzer
 
 - type: entity
   parent: BaseItem

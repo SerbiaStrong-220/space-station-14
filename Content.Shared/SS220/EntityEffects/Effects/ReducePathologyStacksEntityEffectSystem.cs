@@ -20,6 +20,12 @@ public sealed partial class ReducePathologyStacksEntityEffectSystem : EntityEffe
         if (!entity.Comp.ActivePathologies.TryGetValue(args.Effect.Pathology, out var data) || data.Level > 0)
             return;
 
-        _pathology.TryChangePathologyStack(entity.AsNullable(), args.Effect.Pathology, -1);
+        data.TreatmentProgress += args.Effect.Stacks * args.Scale;
+        var stacks = data.TreatmentProgress.Int();
+        if (stacks <= 0)
+            return;
+
+        data.TreatmentProgress -= stacks;
+        _pathology.TryChangePathologyStack(entity.AsNullable(), args.Effect.Pathology, -stacks);
     }
 }

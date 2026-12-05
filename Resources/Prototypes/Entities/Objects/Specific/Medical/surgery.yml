@@ -36,7 +36,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryCautery
   - type: SurgeryTool
     toolType: Cautery
     sound:
@@ -73,7 +72,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryDrill
   - type: SurgeryTool
     toolType: Drill
     sound:
@@ -120,7 +118,6 @@
     tags:
     - SurgeryTool #SS220-surgery-update
     - Scalpel
-    - SurgeryScalpelNormal #SS220-surgery-update
   # SS220 Edit biomass craft end
   # SS220 Surgery begin
   - type: SurgeryTool
@@ -208,7 +205,6 @@
     tags:
     - SurgeryTool
     - Scalpel
-    - SurgeryScalpelAdvanced
   - type: SurgeryTool
     toolType: Scalpel
     speedModifier: 0.8
@@ -251,7 +247,6 @@
     tags:
     - SurgeryTool
     - Scalpel
-    - SurgeryScalpelAdvanced
   - type: SurgeryTool
     toolType: Scalpel
     additionalToolTypes:
@@ -282,7 +277,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryRetractor
   - type: SurgeryTool
     failureDamage:
       types:
@@ -309,7 +303,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgeryHemostat
   - type: SurgeryTool
     failureDamage:
       types:
@@ -353,7 +346,6 @@
   - type: Tag
     tags:
     - SurgeryTool
-    - SurgerySaw
   - type: SurgeryTool
     failureDamage:
       types:

@@ -65,10 +65,3 @@
   completetime: 2
   materials:
     Steel: 250
-
-- type: latheRecipe
-  id: SurgeryTray
-  result: SurgeryTray
-  completetime: 2
-  materials:
-    Steel: 300

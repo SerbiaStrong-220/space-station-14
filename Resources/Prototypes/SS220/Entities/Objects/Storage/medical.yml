@@ -76,5 +76,7 @@
         - id: Hemostat
         - id: Cautery
         - id: BoneSetter
+        - id: BoneGel
         - id: BodyAnalyzer
         - id: ChemistryBottleTricordrazine
+        - id: MorphineChemistryBottle
