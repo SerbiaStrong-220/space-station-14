@@ -121,7 +121,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
             return;
 
         // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
-        var shape = new PhysShapeCircle(0.3f);
+        var shape = new PhysShapeCircle(ent.Comp.SensorRadius);
 
         _fixture.TryCreateFixture(ent.Owner,
             shape,

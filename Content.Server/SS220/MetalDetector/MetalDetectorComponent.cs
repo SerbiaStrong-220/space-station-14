@@ -35,6 +35,9 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Maximum recursion depth when scanning containers.</summary>
     [DataField] public int MaxContainerDepth = 8;
 
+    /// <summary>Radius of the non-hard sensor fixture that covers the passage.</summary>
+    [DataField] public float SensorRadius = 0.3f;
+
     /// <summary>Delay between alarm and electrocution activations, in seconds.</summary>
     [DataField] public TimeSpan Cooldown = TimeSpan.FromSeconds(5);
 
