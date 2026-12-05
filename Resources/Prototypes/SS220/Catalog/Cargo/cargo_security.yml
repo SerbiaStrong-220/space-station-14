@@ -7,3 +7,13 @@
   cost: 2500
   category: cargoproduct-category-name-security
   group: market
+
+- type: cargoProduct
+  id: SecurityArmorReflecrive
+  icon:
+    sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
+    state: icon
+  product: CrateSecurityArmorReflective
+  cost: 1250
+  category: cargoproduct-category-name-security
+  group: market
