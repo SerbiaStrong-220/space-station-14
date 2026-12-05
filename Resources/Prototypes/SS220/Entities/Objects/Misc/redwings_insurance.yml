@@ -1,0 +1,20 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: insuranceTier
+  id: InsuranceTierSilver
+  nameKey: redwings-insurance-tier-silver
+
+- type: insuranceTier
+  id: InsuranceTierGold
+  nameKey: redwings-insurance-tier-gold
+
+- type: insuranceTier
+  id: InsuranceTierPlatinum
+  nameKey: redwings-insurance-tier-platinum
+
+- type: weightedRandom
+  id: RedWingsInsuranceTiersBase
+  weights:
+    InsuranceTierSilver: 6
+    InsuranceTierGold: 3
+    InsuranceTierPlatinum: 1
