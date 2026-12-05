@@ -680,8 +680,25 @@
     stampedBy:
      - stampedName: Interdyne Pharmaceutics
        stampedColor: "#3b704f"
-     - stampedName: Red Wings
+     - stampedName: stamp-component-stamped-name-redwings
        stampedColor: "#902922"
+
+- type: entity
+  parent: PaperNtFormCc
+  id: RedWingsWarCrimePaper
+  name: CC-NT-INT-RW-001
+  components:
+  - type: Paper
+    contentSize: 10000
+    content: redwings-warcrime
+    stampState: paper_stamp-centcom
+    stampedBy:
+      - stampedColor: '#DCA019FF'
+        stampedName: stamp-component-stamped-name-centcom
+      - stampedColor: '#902922FF'
+        stampedName: stamp-component-stamped-name-redwings
+      - stampedColor: '#3B704FFF'
+        stampedName: Interdyne Pharmaceutics
 
 # Отчёт от анилизатора здоровья - SS220-health-analyzer-report
 - type: entity

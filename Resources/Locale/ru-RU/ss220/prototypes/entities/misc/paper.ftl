@@ -12,3 +12,5 @@ ent-PaperInterdyneForm = бумага
 ent-BoxFolderRedWingsClient = папка с клиентами "Красных Крыльев"
     .desc = Папка, заполненная совершенно секретными документами.
 
+ent-RedWingsWarCrimePaper = ЦК-НТ-ИНТ-РВ-001
+    .suffix = Red Wings
