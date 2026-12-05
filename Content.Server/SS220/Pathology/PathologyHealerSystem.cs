@@ -82,7 +82,6 @@ public sealed partial class PathologyHealerSystem : EntitySystem
         if (damageModifier == 0f)
             return;
 
-        // the damage of the treatment is not a hit
         _pathology.TryChangeDamageWithoutTraumas(target.Owner, healing.DamagePerCure * damageModifier, out _, ignoreResistances: true, origin: args.User);
     }
 

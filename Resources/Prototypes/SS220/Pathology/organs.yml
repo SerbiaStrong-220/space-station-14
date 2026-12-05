@@ -258,7 +258,6 @@
         visualType: SmallCaution
         messages: [ "pathology-liver-damage-popup" ]
         probability: 0.02
-    # per stack
     - !type:PathologyEntityEffect
       scaleByStacks: true
       effects:
@@ -317,7 +316,6 @@
         visualType: SmallCaution
         messages: [ "pathology-stomach-damage-popup" ]
         probability: 0.02
-    # vomiting grows with the stacks
     - !type:PathologyEntityEffect
       chancePerStack: 0.002
       effects:

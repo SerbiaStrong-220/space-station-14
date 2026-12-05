@@ -45,7 +45,6 @@ public sealed partial class ApplyDamageAction : ISurgeryGraphEdgeAction
 
         var damagableSystem = entityManager.System<DamageableSystem>();
 
-        // a surgery step is not a hit, its damage doesn't roll traumas
         entityManager.System<SharedPathologySystem>().TryChangeDamageWithoutTraumas(uid, Damage * modifier, out _, IgnoreResistance, userUid);
 
         foreach (var (group, amount) in DamageGrouped)

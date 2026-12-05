@@ -33,7 +33,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
       #SS220-surgery-update end
@@ -92,7 +91,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
       #SS220-surgery-update end
@@ -123,7 +121,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
       #SS220-surgery-update end
@@ -305,7 +302,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
       #SS220-surgery-update end
@@ -336,7 +332,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
       #SS220-surgery-update end
@@ -699,7 +694,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LungDamage
       #SS220-surgery-update end
@@ -834,7 +828,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
       #SS220-surgery-update end
@@ -986,7 +979,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: LiverDamage
       #SS220-surgery-update end
@@ -1049,7 +1041,6 @@
     Bloodstream:
       effects:
       #SS220-surgery-update begin
-      # treats a damaged organ, a failed one needs surgery
       - !type:ReducePathologyStacks
         pathology: RetinaDamage
       #SS220-surgery-update end
