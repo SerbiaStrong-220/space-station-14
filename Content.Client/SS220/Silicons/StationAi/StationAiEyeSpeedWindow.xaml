@@ -1,0 +1,18 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                Title="{Loc 'station-ai-eye-speed-title'}" MinWidth="360">
+    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+        <Label Text="{Loc 'station-ai-eye-speed-value'}" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <Slider Name="SpeedSlider" VerticalAlignment="Center" HorizontalExpand="True" />
+            <FloatSpinBox Name="SpeedInput" MinWidth="94" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Button Name="MinimumButton" Text="{Loc 'station-ai-eye-speed-minimum'}" HorizontalExpand="True" Disabled="True" />
+            <Button Name="StandardButton" Text="{Loc 'station-ai-eye-speed-standard'}" HorizontalExpand="True" Disabled="True" />
+            <Button Name="MaximumButton" Text="{Loc 'station-ai-eye-speed-maximum'}" HorizontalExpand="True" Disabled="True" />
+        </BoxContainer>
+        <Button Name="ApplyButton" Text="{Loc 'station-ai-eye-speed-apply'}" HorizontalAlignment="Right" Disabled="True" />
+    </BoxContainer>
+</ui:FancyWindow>

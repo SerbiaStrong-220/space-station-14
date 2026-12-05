@@ -40,6 +40,10 @@
     - ActionAIOpenMessenger #SS220-messenger-ai-contact
   - type: UserInterface
     interfaces:
+      #SS220-station-ai-eye-speed begin
+      enum.StationAiEyeSpeedUiKey.Key:
+        type: StationAiEyeSpeedBoundUserInterface
+      #SS220-station-ai-eye-speed end
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
       enum.CrewMonitoringUIKey.Key:
@@ -494,6 +498,7 @@
   parent: PositronicBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
+  - type: StationAiEyeSpeed #SS220-station-ai-eye-speed
   - type: Sprite
     # Once it's in a core it's pretty much an abstract entity at that point.
     visible: false
