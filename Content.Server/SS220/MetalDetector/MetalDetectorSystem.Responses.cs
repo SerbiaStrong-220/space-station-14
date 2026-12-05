@@ -72,7 +72,7 @@ public sealed partial class MetalDetectorSystem
     /// <summary>
     /// Jobs that always get their own lines: the captain and the corporate representatives.
     /// </summary>
-    private static readonly HashSet<string> AlwaysSpecialJobs = new()
+    private static readonly HashSet<ProtoId<JobPrototype>> AlwaysSpecialJobs = new()
     {
         "Captain",
         "NanoTrasenRepresentative",
@@ -204,16 +204,16 @@ public sealed partial class MetalDetectorSystem
         return RandomPhrase(comp.ContrabandMessages, name);
     }
 
-    private bool TryGetJob(EntityUid uid, out string job)
+    private bool TryGetJob(EntityUid uid, out ProtoId<JobPrototype> job)
     {
-        job = string.Empty;
+        job = default;
 
         if (!_idCard.TryFindIdCard(uid, out var card))
             return false;
 
         if (card.Comp.JobPrototype is { } prototype && !string.IsNullOrEmpty(prototype.Id))
         {
-            job = prototype.Id;
+            job = prototype;
             return true;
         }
 
