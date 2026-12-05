@@ -45,3 +45,9 @@ metaldetector-contraband-centcom-5 = Служба безопасности, ср
 metaldetector-popup-contraband = Обнаружена контрабанда!
 metaldetector-popup-shock = Разряд!
 metaldetector-thrown = Обнаружен подозрительный предмет: { $name }. Кто это бросил?
+
+metaldetector-taunt-1 = Ты всего лишь унатх, явно не дракон.
+metaldetector-taunt-2 = Унатх, крыльев не видно — значит, не дракон.
+metaldetector-taunt-3 = Ги-Ниус, чешуя есть, а огня не видно. Драконы так не проходят.
+metaldetector-taunt-4 = Ящерица с большим самомнением — всё равно не дракон.
+metaldetector-taunt-5 = Ги-Ниус, детектор драконов не нашёл. Только унатха, который себя им мнит.

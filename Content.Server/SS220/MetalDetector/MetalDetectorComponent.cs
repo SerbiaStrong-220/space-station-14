@@ -84,6 +84,15 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Popup shown when contraband is detected.</summary>
     [DataField] public LocId ContrabandPopup = "metaldetector-popup-contraband";
 
+    /// <summary>Visitor name that gets a personal remark instead of the usual greeting.</summary>
+    [DataField] public string? TauntName;
+
+    /// <summary>Chance of the personal remark, from 0 to 1.</summary>
+    [DataField] public float TauntChance = 0.3f;
+
+    /// <summary>Personal remarks for the named visitor; one is picked at random.</summary>
+    [DataField] public LocId[] TauntMessages = [];
+
     /// <summary>Secret mode messages played before the electrocution; one is picked at random.</summary>
     [DataField]
     public LocId[] SecretMessages =

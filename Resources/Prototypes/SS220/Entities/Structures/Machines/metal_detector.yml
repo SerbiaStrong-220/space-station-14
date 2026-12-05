@@ -64,6 +64,14 @@
     board: MetalDetectorCircuitboard
   - type: MetalDetector
     beep: /Audio/Machines/alarm.ogg
+    tauntName: Ги-Ниус
+    tauntChance: 0.3
+    tauntMessages:
+    - metaldetector-taunt-1
+    - metaldetector-taunt-2
+    - metaldetector-taunt-3
+    - metaldetector-taunt-4
+    - metaldetector-taunt-5
     contraband:
       # Contraband
       - OrigamiBook

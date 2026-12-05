@@ -190,7 +190,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
         if (!contraband)
         {
-            Say(ent, GetGreeting(target, ent.Comp));
+            Say(ent, GetTaunt(target, ent.Comp) ?? GetGreeting(target, ent.Comp));
             return;
         }
 
@@ -302,6 +302,23 @@ public sealed partial class MetalDetectorSystem : EntitySystem
             return Loc.GetString(comp.ClownGoodMessage);
 
         return Loc.GetString(comp.ClearMessage);
+    }
+
+    /// <summary>
+    /// Personal remark for the named visitor; returns null when it is someone else or the roll fails.
+    /// </summary>
+    private string? GetTaunt(EntityUid uid, MetalDetectorComponent comp)
+    {
+        if (string.IsNullOrEmpty(comp.TauntName) || comp.TauntMessages.Length == 0)
+            return null;
+
+        if (!string.Equals(Identity.Name(uid, EntityManager), comp.TauntName, StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        if (!_random.Prob(comp.TauntChance))
+            return null;
+
+        return RandomPhrase(comp.TauntMessages);
     }
 
     /// <summary>
