@@ -136,7 +136,7 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         foreach (var session in _playerManager.Sessions)
         {
             if (session.Status != SessionStatus.InGame)
-            continue;
+                continue;
 
             if (session.AttachedEntity is not { } entityUid)
                 continue;

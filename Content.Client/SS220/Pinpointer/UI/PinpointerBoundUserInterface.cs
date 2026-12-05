@@ -45,7 +45,9 @@ public sealed partial class PinpointerBoundUserInterface(EntityUid owner, Enum u
                 break;
 
             case PinpointerDnaListState dnaState:
-                if (_dnaMenu == null) return;
+                if (_dnaMenu == null)
+                    return;
+                
                 _dnaMenu.UpdateState(dnaState);
                 break;
         }
