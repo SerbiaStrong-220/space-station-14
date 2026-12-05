@@ -126,4 +126,4 @@
     duration: 1
   - type: RuleGrids
   - type: LoadMapRule
-    preloadedGrid: Redwings
+    gridPath: /Maps/SS220/Shuttles/redwings.yml
