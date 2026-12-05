@@ -1,0 +1,177 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using Content.Shared.Contraband;
+using Content.Shared.Ghost;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Inventory;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Physics;
+using Content.Shared.Throwing;
+using Robust.Shared.Containers;
+using Robust.Shared.Localization;
+using Robust.Shared.Physics.Collision.Shapes;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Events;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server.SS220.MetalDetector;
+
+/// <summary>
+/// Sensor fixture of the gate and the contraband scan of everything that walks or flies through it.
+/// </summary>
+public sealed partial class MetalDetectorSystem
+{
+    private static readonly EntProtoId StorageImplantProto = "StorageImplant";
+
+    private void InitializeScanning()
+    {
+        SubscribeLocalEvent<MetalDetectorComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MetalDetectorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
+        SubscribeLocalEvent<MetalDetectorComponent, StartCollideEvent>(OnStartCollide);
+        SubscribeLocalEvent<MetalDetectorComponent, EndCollideEvent>(OnEndCollide);
+    }
+
+    private void OnMapInit(Entity<MetalDetectorComponent> ent, ref MapInitEvent args)
+    {
+        UpdateVisualState(ent.Owner);
+
+        // The gate is a sensor: a non-hard fixture covering the passage reports everyone who walks through it.
+        if (!TryComp<PhysicsComponent>(ent, out var body))
+            return;
+
+        // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
+        var shape = new PhysShapeCircle(ent.Comp.SensorRadius);
+
+        _fixture.TryCreateFixture(ent.Owner,
+            shape,
+            MetalDetectorComponent.SensorFixtureId,
+            hard: false,
+            body: body,
+            collisionLayer: (int) (CollisionGroup.MidImpassable | CollisionGroup.HighImpassable | CollisionGroup.LowImpassable));
+    }
+
+    private void OnAnchorChanged(Entity<MetalDetectorComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        // Visitors tracked by contacts are only valid while the gate stays in place.
+        ent.Comp.Visitors.Clear();
+
+        if (args.Anchored && TryComp<PhysicsComponent>(ent, out var body))
+            _physics.RegenerateContacts((ent.Owner, body));
+    }
+
+    private void OnStartCollide(Entity<MetalDetectorComponent> ent, ref StartCollideEvent args)
+    {
+        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
+            return;
+
+        var target = args.OtherEntity;
+
+        if (TerminatingOrDeleted(target) || !_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
+            return;
+
+        // Contraband thrown through the gate is caught too, but it does not count as a visitor.
+        if (!HasComp<MobStateComponent>(target)
+            && TryComp<ThrownItemComponent>(target, out var thrown)
+            && !thrown.Landed
+            && ScanEntity(target, 0, ent.Comp))
+        {
+            Alarm(ent, _timing.CurTime, Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager))));
+            return;
+        }
+
+        // Only creatures and entities with containers are of interest; crates at the entrance are ignored.
+        if (!HasComp<InventoryComponent>(target) && !HasComp<ContainerManagerComponent>(target))
+            return;
+
+        // Ghosts are not scanned.
+        if (HasComp<GhostComponent>(target))
+            return;
+
+        ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid));
+
+        // Announcements and shocks only happen on entry so the gate does not repeat them.
+        if (!ent.Comp.Visitors.Add(target))
+            return;
+
+        var now = _timing.CurTime;
+        var contraband = HasContraband(target, ent.Comp);
+
+        // Secret mode: contraband gets the clear message, otherwise the visitor is electrocuted.
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
+        {
+            if (contraband)
+                Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+            else
+                Punish(ent, now, target);
+
+            return;
+        }
+
+        if (!contraband)
+        {
+            Say(ent, GetTaunt(target, ent.Comp) ?? GetGreeting(target, ent.Comp));
+            return;
+        }
+
+        Alarm(ent, now, GetContrabandMessage(target, ent.Comp));
+    }
+
+    private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
+    {
+        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
+            return;
+
+        ent.Comp.Visitors.Remove(args.OtherEntity);
+    }
+
+    private bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
+    {
+        foreach (var slot in comp.Slots)
+        {
+            if (!_inventory.TryGetSlotEntity(uid, slot, out var item) || item is not { } itemUid)
+                continue;
+
+            if (ScanEntity(itemUid, 0, comp))
+                return true;
+        }
+
+        return ScanEntity(uid, 0, comp);
+    }
+
+    /// <summary>
+    /// Recursively checks the entity and everything in its containers. Storage implants are skipped.
+    /// </summary>
+    private bool ScanEntity(EntityUid uid, int depth, MetalDetectorComponent comp)
+    {
+        if (depth > comp.MaxContainerDepth)
+            return false;
+
+        var prototypeId = MetaData(uid).EntityPrototype?.ID;
+        if (prototypeId == StorageImplantProto.Id)
+            return false;
+
+        if (HasComp<ContrabandComponent>(uid))
+            return true;
+
+        if (prototypeId != null && comp.Contraband.Contains(prototypeId))
+            return true;
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            return false;
+
+        foreach (var container in manager.Containers.Values)
+        {
+            // Skip storage implants and other implants.
+            if (container.ID == MetalDetectorComponent.ImplantContainerId)
+                continue;
+
+            foreach (var contained in container.ContainedEntities)
+            {
+                if (ScanEntity(contained, depth + 1, comp))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+}

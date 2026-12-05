@@ -71,6 +71,9 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Siren sound played when contraband is detected.</summary>
     [DataField] public SoundSpecifier Beep = new SoundPathSpecifier("/Audio/Effects/beep1.ogg");
 
+    /// <summary>Click of the security on/off switch.</summary>
+    [DataField] public SoundSpecifier SwitchSound = new SoundPathSpecifier("/Audio/Machines/machine_switch.ogg");
+
     /// <summary>Default contraband messages; one is picked at random.</summary>
     [DataField]
     public LocId[] ContrabandMessages =
