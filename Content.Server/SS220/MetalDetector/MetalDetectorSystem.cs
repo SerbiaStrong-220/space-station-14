@@ -214,6 +214,18 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         args.Handled = true;
     }
 
+    /// <summary>
+    /// Starts the reaction cooldown; returns false while the previous one is still running.
+    /// </summary>
+    private bool TryStartCooldown(Entity<MetalDetectorComponent> ent, TimeSpan now)
+    {
+        if (now < ent.Comp.NextAlarm)
+            return false;
+
+        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
+        return true;
+    }
+
     private void Say(Entity<MetalDetectorComponent> ent, string message)
     {
         _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
@@ -221,12 +233,10 @@ public sealed partial class MetalDetectorSystem : EntitySystem
 
     private void Alarm(Entity<MetalDetectorComponent> ent, TimeSpan now, string message)
     {
-        if (now < ent.Comp.NextAlarm)
+        if (!TryStartCooldown(ent, now))
             return;
 
-        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
-
-        _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString(message), InGameICChatType.Speak, true);
+        Say(ent, Loc.GetString(message));
         _audio.PlayPvs(ent.Comp.Beep, ent.Owner);
         _popup.PopupEntity(Loc.GetString(ent.Comp.ContrabandPopup), ent.Owner, PopupType.MediumCaution);
 
@@ -239,10 +249,8 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     /// </summary>
     private void Punish(Entity<MetalDetectorComponent> ent, TimeSpan now, EntityUid target)
     {
-        if (now < ent.Comp.NextAlarm)
+        if (!TryStartCooldown(ent, now))
             return;
-
-        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
 
         // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
         // If the electrocution failed, show no message, flash or sound.

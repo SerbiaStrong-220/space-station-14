@@ -109,11 +109,11 @@ public sealed partial class MetalDetectorComponent : Component
     /// Prototypes reported as contraband even though they have no contraband component.
     /// </summary>
     [DataField]
-    public List<EntProtoId> Contraband = new();
+    public List<EntProtoId> Contraband = [];
 
     /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
     [ViewVariables] public TimeSpan NextAlarm;
 
     /// <summary>Visitors currently inside the gate; announcements only play on entry.</summary>
-    [ViewVariables] public HashSet<EntityUid> Visitors = new();
+    [ViewVariables] public HashSet<EntityUid> Visitors = [];
 }
