@@ -42,6 +42,10 @@
               Cerebral: 0.25
       - !type:SatiateHunger
         factor: -0.2
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSurgicalAnalgesia
+        type: Add
+        time: 5
 
 - type: reagent
   id: Aglomorphine
@@ -88,6 +92,10 @@
         statusEffectId: MobThresholdsModifierAglomorphine
         duration: 5
         refresh: false
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSurgicalAnalgesia
+        type: Add
+        time: 5
       - !type:HealthChange
           damage:
             types:
@@ -154,6 +162,10 @@
         dependsOnAdaptation: true
         duration: 5
         refresh: false
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSurgicalAnalgesia
+        type: Add
+        time: 5
       - !type:Hallucination
         setting:
           randomEntities: HallucinationReagentFrontier
