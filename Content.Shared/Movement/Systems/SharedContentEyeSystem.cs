@@ -8,6 +8,7 @@ using Content.Shared.Movement.Components;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
+using Content.Shared.SS220.CentComm;
 
 namespace Content.Shared.Movement.Systems;
 
@@ -105,7 +106,8 @@ public abstract class SharedContentEyeSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } player)
             return;
 
-        if (!HasComp<GhostComponent>(player) && !_admin.IsAdmin(player))
+        if (!HasComp<GhostComponent>(player) && !_admin.IsAdmin(player)
+            && !HasComp<CentCommEyeComponent>(player)) // SS220 centcomm-eye
             return;
 
         if (TryComp<EyeComponent>(player, out var eyeComp))
