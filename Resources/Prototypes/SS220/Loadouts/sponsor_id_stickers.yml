@@ -1,0 +1,278 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: loadoutGroup
+  id: SponsorIdStickers
+  name: loadout-group-sponsor-id-stickers
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ShlepovendIdStickerSilverBanda
+  - ShlepovendIdStickerSilverColoredBanda
+  - ShlepovendIdStickerBusinessBanda
+  - ShlepovendIdStickerClownBanda
+  - ShlepovendIdStickerMissingBanda
+  - ShlepovendIdStickerColored
+  - ShlepovendIdStickerDonut
+  - ShlepovendIdStickerUssp
+  - ShlepovendIdStickerGoldSkinBanda
+  - ShlepovendIdStickerLifetimeBanda
+  - ShlepovendIdStickerNeonBanda
+  - ShlepovendIdStickerNeonColoredBanda
+  - ShlepovendIdStickerOuijaBanda
+  - ShlepovendIdStickerPrisoner
+  - ShlepovendIdStickerEmag
+  - ShlepovendIdStickerParadise
+  - ShlepovendIdStickerKitty
+  - ShlepovendIdStickerKittyColored
+  - ShlepovendIdStickerAnime
+  - ShlepovendIdStickerJokerge
+  - ShlepovendIdStickerTerminalBanda
+  - ShlepovendIdStickerGold
+  - ShlepovendIdStickerRainbow
+  - ShlepovendIdStickerSpace
+  - ShlepovendIdStickerSnake
+  - ShlepovendIdStickerMagic
+  - ShlepovendIdStickerBoykisser
+
+- type: loadout
+  id: ShlepovendIdStickerSilverBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerSilverBanda
+
+- type: loadout
+  id: ShlepovendIdStickerSilverColoredBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerSilverColoredBanda
+
+- type: loadout
+  id: ShlepovendIdStickerBusinessBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerBusinessBanda
+
+- type: loadout
+  id: ShlepovendIdStickerClownBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerClownBanda
+
+- type: loadout
+  id: ShlepovendIdStickerMissingBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerMissingBanda
+
+- type: loadout
+  id: ShlepovendIdStickerColored
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerColored
+
+- type: loadout
+  id: ShlepovendIdStickerDonut
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerDonut
+
+- type: loadout
+  id: ShlepovendIdStickerUssp
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerUssp
+
+- type: loadout
+  id: ShlepovendIdStickerGoldSkinBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerGoldSkinBanda
+
+- type: loadout
+  id: ShlepovendIdStickerLifetimeBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerLifetimeBanda
+
+- type: loadout
+  id: ShlepovendIdStickerNeonBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerNeonBanda
+
+- type: loadout
+  id: ShlepovendIdStickerNeonColoredBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerNeonColoredBanda
+
+- type: loadout
+  id: ShlepovendIdStickerOuijaBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerOuijaBanda
+
+- type: loadout
+  id: ShlepovendIdStickerPrisoner
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerPrisoner
+
+- type: loadout
+  id: ShlepovendIdStickerEmag
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerEmag
+
+- type: loadout
+  id: ShlepovendIdStickerParadise
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerParadise
+
+- type: loadout
+  id: ShlepovendIdStickerKitty
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerKitty
+
+- type: loadout
+  id: ShlepovendIdStickerKittyColored
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerKittyColored
+
+- type: loadout
+  id: ShlepovendIdStickerAnime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerAnime
+
+- type: loadout
+  id: ShlepovendIdStickerJokerge
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerJokerge
+
+- type: loadout
+  id: ShlepovendIdStickerTerminalBanda
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: HugeShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerTerminalBanda
+
+- type: loadout
+  id: ShlepovendIdStickerGold
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerGold
+
+- type: loadout
+  id: ShlepovendIdStickerRainbow
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerRainbow
+
+- type: loadout
+  id: ShlepovendIdStickerSpace
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerSpace
+
+- type: loadout
+  id: ShlepovendIdStickerSnake
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerSnake
+
+- type: loadout
+  id: ShlepovendIdStickerMagic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerMagic
+
+- type: loadout
+  id: ShlepovendIdStickerBoykisser
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: GoldenShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendIdStickerBoykisser

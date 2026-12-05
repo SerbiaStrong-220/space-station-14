@@ -25,11 +25,6 @@
     ShlepovendEiGloves: 1
     ShlepovendEiShoes: 1
     ShlepovendEiSkirt: 1
-    ShlepovendIdStickerSilverBanda: 1
-    ShlepovendIdStickerSilverColoredBanda: 1
-    ShlepovendIdStickerBusinessBanda: 1
-    ShlepovendIdStickerClownBanda: 1
-    ShlepovendIdStickerMissingBanda: 1
     ShlepovendBreathingScarfBanda: 1
     ShlepovendLongSnoutedMask: 1
     ShlepovendRatMasqueradeMask: 1
@@ -77,22 +72,13 @@
     ShlepovendBikeHelmet: 1
     ShlepovendWallet: 1
     ShlepovendWalletWYCI: 1
-    ShlepovendOxygenTank: 1
     ShlepovendCatEars: 1
     ShlepovendMouseEars: 1
     ShlepovendDriver: 1
     ShlepovendPunkCollar: 1
     ShlepovendVeteranBoots: 1
-    ShlepovendIdStickerColored: 1
-    ShlepovendIdStickerDonut: 1
-    ShlepovendIdStickerUssp: 1
     ShlepovendRedGas: 1
     ShlepovendEiCloakHoodless: 1
-    ShlepovendIdStickerGoldSkinBanda: 1
-    ShlepovendIdStickerLifetimeBanda: 1
-    ShlepovendIdStickerNeonBanda: 1
-    ShlepovendIdStickerNeonColoredBanda: 1
-    ShlepovendIdStickerOuijaBanda: 1
     ShlepovendRingBoxSilver: 1
     ShlepovendRingBoxGold: 1
     ShlepovendGlovesRainbow: 1
@@ -125,18 +111,10 @@
     ClothingHeadHatDevilHorns: 1 # Вторая итерация
     ClothingHeadHatHalo: 1 # Вторая итерация
     # Награды по мотивам SS13
-    ShlepovendIdStickerPrisoner: 1
-    ShlepovendIdStickerEmag: 1
     ShlepovendStreetFighterJacket: 1
     ShlepovendUrbanRoninJacket: 1
     ShlepovendSecurityEyepatch: 1
-    ShlepovendIdStickerParadise: 1
-    ShlepovendIdStickerKitty: 1
-    ShlepovendIdStickerKittyColored: 1
-    ShlepovendIdStickerAnime: 1
-    ShlepovendIdStickerJokerge: 1
     ShlepovendMaidApron: 1
-    ShlepovendIdStickerTerminalBanda: 1
     ShlepovendEiCloakBanda: 1
     ShlepovendMaidSuit: 1
     ShlepovendDuelistOutfitBanda: 1
@@ -155,15 +133,9 @@
     ClothingHeadVipCrocks: 1 # Вторая итерация
     ClothingSponsor1984: 1 # Вторая итерация
     # Награды по мотивам SS13
-    ShlepovendIdStickerGold: 1
     ShlepovendDuelistJacket: 1
     ShlepovendCyberDuelistJacket: 1
     ShlepovendCyberDuelistOutfit: 1
-    ShlepovendIdStickerRainbow: 1
-    ShlepovendIdStickerSpace: 1
-    ShlepovendIdStickerSnake: 1
-    ShlepovendIdStickerMagic: 1
-    ShlepovendIdStickerBoykisser: 1
     ShlepovendRingBoxDiamond: 3
 
 - type: ShlepaRewardGroup
