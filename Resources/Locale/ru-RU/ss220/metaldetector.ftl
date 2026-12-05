@@ -57,3 +57,6 @@ metaldetector-popup-switched-on = Металлодетектор включён.
 metaldetector-popup-switched-off = Металлодетектор выключен.
 
 wires-board-name-metaldetector = металлодетектор
+
+metaldetector-examine-off = Рамка выключена.
+metaldetector-examine-nopower = Рамка обесточена.

@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power;
@@ -19,6 +20,7 @@ public sealed partial class MetalDetectorSystem
     {
         SubscribeLocalEvent<MetalDetectorComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<MetalDetectorComponent, ActivateInWorldEvent>(OnActivate);
+        SubscribeLocalEvent<MetalDetectorComponent, ExaminedEvent>(OnExamined);
     }
 
     private void SetVisualState(EntityUid uid, MetalDetectorVisualState state)
@@ -40,6 +42,9 @@ public sealed partial class MetalDetectorSystem
         }
 
         UpdateVisualState(ent.Owner);
+
+        if (args.Powered)
+            ReactToVisitors(ent);
     }
 
     private void OnEmergencyTimeout(EntityUid uid)
@@ -61,7 +66,13 @@ public sealed partial class MetalDetectorSystem
 
         if (!_accessReader.IsAllowed(args.User, ent.Owner))
         {
-            _popup.PopupEntity(Loc.GetString("metaldetector-popup-no-access"), ent.Owner, args.User, PopupType.MediumCaution);
+            // Clicking a locked gate repeatedly should not flood the chat.
+            if (_timing.CurTime >= ent.Comp.NextNoAccessPopup)
+            {
+                ent.Comp.NextNoAccessPopup = _timing.CurTime + ent.Comp.NoAccessPopupCooldown;
+                _popup.PopupEntity(Loc.GetString("metaldetector-popup-no-access"), ent.Owner, args.User, PopupType.MediumCaution);
+            }
+
             args.Handled = true;
             return;
         }
@@ -73,7 +84,26 @@ public sealed partial class MetalDetectorSystem
             : "metaldetector-popup-switched-off"), ent.Owner, args.User, PopupType.Medium);
 
         UpdateVisualState(ent.Owner);
+
+        // Switched back on: everyone still inside gets checked again.
+        if (ent.Comp.SwitchedOn)
+            ReactToVisitors(ent);
+
         args.Handled = true;
+    }
+
+    /// <summary>
+    /// Shows the current state on examine so a dead gate does not look broken.
+    /// </summary>
+    private void OnExamined(Entity<MetalDetectorComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        if (!ent.Comp.SwitchedOn)
+            args.PushMarkup(Loc.GetString("metaldetector-examine-off"));
+        else if (!_power.IsPowered(ent.Owner))
+            args.PushMarkup(Loc.GetString("metaldetector-examine-nopower"));
     }
 
     /// <summary>

@@ -8,6 +8,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.SS220.MetalDetector;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests.SS220.MetalDetector;
@@ -64,6 +65,44 @@ public sealed class MetalDetectorTest : GameTest
             var powerLost = new PowerChangedEvent(false, 0f);
             entMan.EventBus.RaiseLocalEvent(gate, ref powerLost);
             Assert.That(GetState(appearance, gate), Is.EqualTo(MetalDetectorVisualState.NoPower));
+        });
+
+        await server.WaitIdleAsync();
+    }
+
+    /// <summary>
+    /// Contraband in a regular container is reported, while the same item inside the implant container is ignored.
+    /// </summary>
+    [Test]
+    public async Task ContrabandScanTest()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+
+        await server.WaitIdleAsync();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var system = entMan.System<MetalDetectorSystem>();
+        var containers = entMan.System<SharedContainerSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var gate = entMan.SpawnEntity("MetalDetector", map.GridCoords);
+            var comp = entMan.GetComponent<MetalDetectorComponent>(gate);
+
+            var clean = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            Assert.That(system.HasContraband(clean, comp), Is.False, "a clean visitor must pass");
+
+            var smuggler = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var bag = containers.EnsureContainer<Container>(smuggler, "bag");
+            containers.Insert(entMan.SpawnEntity("CyberPen", map.GridCoords), bag);
+            Assert.That(system.HasContraband(smuggler, comp), Is.True, "contraband in a container must be found");
+
+            var implanted = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var implant = containers.EnsureContainer<Container>(implanted, MetalDetectorComponent.ImplantContainerId);
+            containers.Insert(entMan.SpawnEntity("CyberPen", map.GridCoords), implant);
+            Assert.That(system.HasContraband(implanted, comp), Is.False, "an item inside an implant must be ignored");
         });
 
         await server.WaitIdleAsync();
