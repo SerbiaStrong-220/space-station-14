@@ -1,10 +1,7 @@
 using Content.Shared.Paper;
 using Robust.Shared.Random;
-using Content.Server.StationRecords.Systems;
-using Content.Shared.StationRecords;
 using System.Diagnostics.CodeAnalysis;
 using Robust.Shared.Utility;
-using Content.Shared.Station;
 using System.Linq;
 using Robust.Shared.Prototypes;
 using Content.Shared.Roles;
@@ -19,7 +16,6 @@ using Content.Shared.SS220.RedWings;
 using Content.Shared.Random;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Humanoid;
-using Content.Shared.Access.Systems;
 
 namespace Content.Server.SS220.RedWings;
 
@@ -27,9 +23,6 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
 {
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PaperSystem _paper = default!;
-    [Dependency] private SharedIdCardSystem _idCard = default!;
-    [Dependency] private StationRecordsSystem _stationRecords = default!;
-    [Dependency] private SharedStationSystem _station = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
