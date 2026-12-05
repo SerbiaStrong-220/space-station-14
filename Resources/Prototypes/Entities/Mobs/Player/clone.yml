@@ -93,6 +93,10 @@
 - type: cloningSettings
   id: BaseClone
   parent: [Body, Special]
+  #SS220-surgery-update begin
+  eventComponents:
+  - PathologyHolder # brain traits, see CongenitalTraitSystem
+  #SS220-surgery-update end
   blacklist:
     components:
     - AttachedClothing # helmets, which are part of the suit
