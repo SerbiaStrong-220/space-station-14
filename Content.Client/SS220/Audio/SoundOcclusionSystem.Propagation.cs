@@ -11,7 +11,8 @@ public sealed partial class SoundOcclusionSystem
     internal const int RayBudgetPerFrame = 64;
     internal const int GeometryRayBudget = 48;
     internal const int NodeBudgetPerFrame = 256;
-    internal const float DistanceLoss = 0.7f;
+    // Detour length is a mild diffraction loss, not metres of solid material.
+    internal const float DistanceLoss = 0.12f;
 
     private static readonly Vector2i[] Neighbours = [new(1, 0), new(0, 1), new(-1, 0), new(0, -1)];
 
@@ -19,6 +20,26 @@ public sealed partial class SoundOcclusionSystem
     {
         geometry.Revision++;
         geometry.GeometryDirty = true;
+    }
+
+    internal static void InvalidateGeometry(AcousticGridComponent geometry, Box2 localBounds)
+    {
+        geometry.Revision++;
+        if (geometry.GeometryDirty)
+            return;
+
+        // Include the edges incident to the obstacle's tiles, including thin and rotated fixtures.
+        var min = (localBounds.BottomLeft / geometry.TileSize - Vector2.One).Floored() - geometry.Origin;
+        var max = (localBounds.TopRight / geometry.TileSize + Vector2.One).Floored() - geometry.Origin;
+        for (var y = Math.Max(0, min.Y); y <= Math.Min(AcousticGridComponent.CacheSize - 1, max.Y); y++)
+        {
+            for (var x = Math.Max(0, min.X); x <= Math.Min(AcousticGridComponent.CacheSize - 1, max.X); x++)
+            {
+                var index = (y * AcousticGridComponent.CacheSize + x) * 2;
+                geometry.Edges[index] = float.NaN;
+                geometry.Edges[index + 1] = float.NaN;
+            }
+        }
     }
 
     internal static void PrepareGeometry(AcousticGridComponent geometry, Vector2i listenerCell)
@@ -57,7 +78,7 @@ public sealed partial class SoundOcclusionSystem
         listener.Frontier.Clear();
         var center = AcousticListenerComponent.CellCount / 2;
         listener.Costs[center] = 0f;
-        listener.Frontier.Enqueue(center, 0f);
+        EnqueueFrontier(listener, center, 0f);
     }
 
     // The main client thread writes this field; audio workers only read settled costs afterwards.
@@ -75,7 +96,7 @@ public sealed partial class SoundOcclusionSystem
         {
             if (listener.PendingNode < 0)
             {
-                if (!listener.Frontier.TryDequeue(out var index, out var cost))
+                if (!TryDequeueFrontier(listener, out var index, out var cost))
                     break;
 
                 visits++;
@@ -115,13 +136,62 @@ public sealed partial class SoundOcclusionSystem
                     continue;
 
                 listener.Costs[next] = cost;
-                listener.Frontier.Enqueue(next, cost);
+                EnqueueFrontier(listener, next, cost);
             }
 
             listener.PendingNode = -1;
         }
 
         return visits;
+    }
+
+    private static void EnqueueFrontier(AcousticListenerComponent listener, int index, float cost)
+    {
+        var frontier = listener.Frontier;
+        var position = frontier.Count;
+        frontier.Add((index, cost));
+        while (position > 0)
+        {
+            var parent = (position - 1) / 2;
+            if (cost >= frontier[parent].Cost)
+                break;
+
+            frontier[position] = frontier[parent];
+            position = parent;
+        }
+
+        frontier[position] = (index, cost);
+    }
+
+    private static bool TryDequeueFrontier(AcousticListenerComponent listener, out int index, out float cost)
+    {
+        var frontier = listener.Frontier;
+        index = default;
+        cost = default;
+        if (frontier.Count == 0)
+            return false;
+
+        (index, cost) = frontier[0];
+        var last = frontier[^1];
+        frontier.RemoveAt(frontier.Count - 1);
+        if (frontier.Count == 0)
+            return true;
+
+        var position = 0;
+        while (position * 2 + 1 < frontier.Count)
+        {
+            var child = position * 2 + 1;
+            if (child + 1 < frontier.Count && frontier[child + 1].Cost < frontier[child].Cost)
+                child++;
+            if (last.Cost <= frontier[child].Cost)
+                break;
+
+            frontier[position] = frontier[child];
+            position = child;
+        }
+
+        frontier[position] = last;
+        return true;
     }
 
     internal static int FieldIndex(AcousticListenerComponent listener, Vector2i cell)
@@ -142,12 +212,30 @@ public sealed partial class SoundOcclusionSystem
 
     internal static float ResolveOcclusion(AcousticListenerComponent listener, AcousticSourceComponent source, float distance)
     {
-        if (source.Cell < 0 || !listener.LinkReady || !listener.Settled[source.Cell])
+        if (!listener.LinkReady)
             return source.DirectOcclusion;
 
         var listenerLinkDistance = Vector2.Distance(listener.LocalPosition, ((Vector2) listener.Cell + new Vector2(0.5f)) * listener.TileSize);
-        var indirect = listener.Costs[source.Cell] + listener.LinkOcclusion + source.LinkOcclusion +
-            DistanceLoss * (source.LinkDistance + listenerLinkDistance - distance);
+        var indirect = float.PositiveInfinity;
+        if (source.Cell >= 0 && listener.Settled[source.Cell])
+        {
+            indirect = listener.Costs[source.Cell] + listener.LinkOcclusion + source.LinkOcclusion +
+                DistanceLoss * (source.LinkDistance + listenerLinkDistance - distance);
+        }
+
+        // A door's own collision must not muffle the sound it emits. Connect its neighbours
+        // to the emitter while ignoring only that emitter, not any intervening walls or doors.
+        for (var i = 0; i < source.NeighbourLinkCount; i++)
+        {
+            var link = source.NeighbourLinks[i];
+            if (link.Cell < 0 || !listener.Settled[link.Cell])
+                continue;
+
+            var cost = listener.Costs[link.Cell] + listener.LinkOcclusion + link.Occlusion +
+                DistanceLoss * (link.Distance + listenerLinkDistance - distance);
+            indirect = MathF.Min(indirect, cost);
+        }
+
         return MathF.Min(source.DirectOcclusion, MathF.Max(0f, indirect));
     }
 }

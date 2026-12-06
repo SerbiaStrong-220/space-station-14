@@ -20,4 +20,6 @@ public sealed partial class AcousticSourceComponent : Component
     public float LinkOcclusion;
     public float LinkDistance;
     public int Cell = -1;
+    public int NeighbourLinkCount;
+    public readonly (int Cell, float Occlusion, float Distance)[] NeighbourLinks = new (int, float, float)[4];
 }

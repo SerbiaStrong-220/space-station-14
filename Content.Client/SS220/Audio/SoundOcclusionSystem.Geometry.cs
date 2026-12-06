@@ -182,7 +182,7 @@ public sealed partial class SoundOcclusionSystem
             var local = new Box2((Vector2) geometry.Origin * geometry.TileSize,
                 ((Vector2) geometry.Origin + new Vector2(AcousticGridComponent.CacheSize)) * geometry.TileSize);
             if (geometry.LocalToMap.TransformBox(local).Intersects(obstacle))
-                InvalidateGeometry(geometry);
+                InvalidateGeometry(geometry, geometry.MapToLocal.TransformBox(obstacle));
         }
     }
 }

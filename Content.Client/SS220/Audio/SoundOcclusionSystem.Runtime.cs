@@ -20,6 +20,7 @@ public sealed partial class SoundOcclusionSystem
     private EntityQuery<TransformComponent> _transformQuery;
     private EntityUid? _listenerEntity;
     private bool _propagationEnabled;
+    private float _occlusionStrength;
     private Func<Entity<MapGridComponent>, Vector2i, bool> _hasFloor = default!;
     private Func<Entity<MapGridComponent>, AcousticGridComponent, Vector2i, Vector2i, float> _traceEdge = default!;
 
@@ -35,6 +36,7 @@ public sealed partial class SoundOcclusionSystem
         _hasFloor = HasFloor;
         _traceEdge = TraceEdge;
         Subs.CVar(_configuration, CCVars220.AcousticPropagationEnabled, value => _propagationEnabled = value, true);
+        Subs.CVar(_configuration, CCVars220.AcousticOcclusionStrength, value => _occlusionStrength = MathF.Max(0f, value), true);
         InitializeGeometryInvalidation();
     }
 
@@ -130,7 +132,7 @@ public sealed partial class SoundOcclusionSystem
     private float GetOcclusion(MapCoordinates position, Vector2 delta, float distance, EntityUid? ignoredEntity)
     {
         if (!_propagationEnabled)
-            return TraceOcclusion(position, delta, distance, ignoredEntity);
+            return TraceOcclusion(position, delta, distance, ignoredEntity) * _occlusionStrength;
         if (_maxRayLength <= 0f)
             return 0f;
 
@@ -139,9 +141,9 @@ public sealed partial class SoundOcclusionSystem
             _acousticGridQuery.TryComp(listener.Grid, out var geometry) &&
             _sourceQuery.TryComp(ignoredEntity, out var source) &&
             IsSourceCurrent(uid, listener, geometry, source, position, sourcePosition))
-            return ResolveOcclusion(listener, source, distance);
+            return ResolveOcclusion(listener, source, distance) * _occlusionStrength;
 
-        return TraceOcclusion(position, delta, distance, ignoredEntity);
+        return TraceOcclusion(position, delta, distance, ignoredEntity) * _occlusionStrength;
     }
 
     internal static bool IsSourceCurrent(EntityUid listenerUid, AcousticListenerComponent listener, AcousticGridComponent geometry,
@@ -179,7 +181,10 @@ public sealed partial class SoundOcclusionSystem
                 IsSourceCurrent(listenerUid, listener, geometry, source, listener.Position, sourcePosition);
             if (inRange && !valid && ordinal >= listener.SourceCursor && !exhausted)
             {
-                if (budget < 2)
+                var neighbourLinks = _occlusionQuery.HasComp(sourceUid) &&
+                    _bodyQuery.TryComp(sourceUid, out var body) && body.CanCollide ? Neighbours.Length : 0;
+                var rays = 2 + neighbourLinks;
+                if (budget < rays)
                 {
                     exhausted = true;
                     cursor = ordinal;
@@ -194,7 +199,16 @@ public sealed partial class SoundOcclusionSystem
                         Vector2.Distance(sourcePosition.Position, listener.Position.Position), sourceUid);
                     source.LinkOcclusion = TraceOcclusion(sourcePosition, center - sourcePosition.Position,
                         Vector2.Distance(sourcePosition.Position, center), sourceUid);
-                    budget -= 2;
+                    source.NeighbourLinkCount = neighbourLinks;
+                    for (var i = 0; i < neighbourLinks; i++)
+                    {
+                        var linkCell = sourceCell + Neighbours[i];
+                        var linkCenter = Vector2.Transform(((Vector2) linkCell + new Vector2(0.5f)) * geometry.TileSize, geometry.LocalToMap);
+                        var linkDistance = Vector2.Distance(sourcePosition.Position, linkCenter);
+                        var linkOcclusion = TraceOcclusion(sourcePosition, linkCenter - sourcePosition.Position, linkDistance, sourceUid);
+                        source.NeighbourLinks[i] = (FieldIndex(listener, linkCell), linkOcclusion, linkDistance);
+                    }
+                    budget -= rays;
                     source.Listener = listenerUid;
                     source.Generation = listener.Generation;
                     source.Revision = geometry.Revision;

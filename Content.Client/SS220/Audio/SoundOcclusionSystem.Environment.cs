@@ -14,32 +14,34 @@ public sealed partial class SoundOcclusionSystem
 
     internal static AcousticEnvironment GetEnvironment(AcousticGridComponent geometry, Vector2i center)
     {
-        Span<int> distances = stackalloc int[4];
-        distances.Clear();
-        for (var direction = 0; direction < Neighbours.Length; direction++)
-        {
-            var cell = center;
-            for (var step = 1; step <= 8; step++)
-            {
-                var next = cell + Neighbours[direction];
-                var index = EdgeIndex(geometry, cell, next);
-                if (index < 0 || float.IsNaN(geometry.Edges[index]))
-                    break;
-                if (geometry.Edges[index] > 0.5f)
-                {
-                    distances[direction] = step;
-                    break;
-                }
+        var east = GetEnvironmentWallDistance(geometry, center, Neighbours[0]);
+        var north = GetEnvironmentWallDistance(geometry, center, Neighbours[1]);
+        var west = GetEnvironmentWallDistance(geometry, center, Neighbours[2]);
+        var south = GetEnvironmentWallDistance(geometry, center, Neighbours[3]);
 
-                cell = next;
-            }
+        if (east > 0 && west > 0 && east + west <= 4 ||
+            north > 0 && south > 0 && north + south <= 4)
+            return AcousticEnvironment.Tunnel;
+        return east > 0 && north > 0 && west > 0 && south > 0
+            ? AcousticEnvironment.Room : AcousticEnvironment.Open;
+    }
+
+    private static int GetEnvironmentWallDistance(AcousticGridComponent geometry, Vector2i center, Vector2i direction)
+    {
+        var cell = center;
+        for (var step = 1; step <= 8; step++)
+        {
+            var next = cell + direction;
+            var index = EdgeIndex(geometry, cell, next);
+            if (index < 0 || float.IsNaN(geometry.Edges[index]))
+                return 0;
+            if (geometry.Edges[index] > 0.5f)
+                return step;
+
+            cell = next;
         }
 
-        if (distances[0] > 0 && distances[2] > 0 && distances[0] + distances[2] <= 4 ||
-            distances[1] > 0 && distances[3] > 0 && distances[1] + distances[3] <= 4)
-            return AcousticEnvironment.Tunnel;
-        return distances[0] > 0 && distances[1] > 0 && distances[2] > 0 && distances[3] > 0
-            ? AcousticEnvironment.Room : AcousticEnvironment.Open;
+        return 0;
     }
 
     private void ApplyEnvironment(AcousticListenerComponent listener, AcousticEnvironment environment)
