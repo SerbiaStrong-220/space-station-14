@@ -33,24 +33,15 @@ public sealed partial class MetalDetectorSystem
         if (args.Powered)
         {
             ent.Comp.PowerLostAt = null;
-        }
-        else
-        {
-            // The amber emergency lights burn for a few seconds after the APC is gone, then the gate goes dark.
-            ent.Comp.PowerLostAt = _timing.CurTime;
-            Timer.Spawn(ent.Comp.EmergencyGlowDuration, () => OnEmergencyTimeout(ent.Owner));
-        }
-
-        UpdateVisualState(ent.Owner);
-
-        if (args.Powered)
+            UpdateVisualState(ent.Owner);
             ReactToVisitors(ent);
-    }
+            return;
+        }
 
-    private void OnEmergencyTimeout(EntityUid uid)
-    {
-        if (!TerminatingOrDeleted(uid))
-            UpdateVisualState(uid);
+        // The amber emergency lights burn for a few seconds after the APC is gone, then the gate goes dark.
+        ent.Comp.PowerLostAt = _timing.CurTime;
+        Timer.Spawn(ent.Comp.EmergencyGlowDuration, () => UpdateVisualState(ent.Owner));
+        UpdateVisualState(ent.Owner);
     }
 
     /// <summary>
@@ -70,7 +61,7 @@ public sealed partial class MetalDetectorSystem
             if (_timing.CurTime >= ent.Comp.NextNoAccessPopup)
             {
                 ent.Comp.NextNoAccessPopup = _timing.CurTime + ent.Comp.NoAccessPopupCooldown;
-                _popup.PopupEntity(Loc.GetString("metaldetector-popup-no-access"), ent.Owner, args.User, PopupType.MediumCaution);
+                _popup.PopupEntity(Loc.GetString(ent.Comp.NoAccessPopup), ent.Owner, args.User, PopupType.MediumCaution);
             }
 
             args.Handled = true;
@@ -80,8 +71,8 @@ public sealed partial class MetalDetectorSystem
         ent.Comp.SwitchedOn = !ent.Comp.SwitchedOn;
         _audio.PlayPvs(ent.Comp.SwitchSound, ent.Owner);
         _popup.PopupEntity(Loc.GetString(ent.Comp.SwitchedOn
-            ? "metaldetector-popup-switched-on"
-            : "metaldetector-popup-switched-off"), ent.Owner, args.User, PopupType.Medium);
+            ? ent.Comp.SwitchedOnPopup
+            : ent.Comp.SwitchedOffPopup), ent.Owner, args.User, PopupType.Medium);
 
         UpdateVisualState(ent.Owner);
 
@@ -101,13 +92,13 @@ public sealed partial class MetalDetectorSystem
             return;
 
         if (!ent.Comp.SwitchedOn)
-            args.PushMarkup(Loc.GetString("metaldetector-examine-off"));
+            args.PushMarkup(Loc.GetString(ent.Comp.ExamineOff));
         else if (!_power.IsPowered(ent.Owner))
-            args.PushMarkup(Loc.GetString("metaldetector-examine-nopower"));
+            args.PushMarkup(Loc.GetString(ent.Comp.ExamineNoPower));
     }
 
     /// <summary>
-    /// Idle sprite depends on the switch and the APC.
+    /// Idle sprite depends on the switch and the APC; the alarm and the discharge reset it when they end.
     /// </summary>
     private void UpdateVisualState(EntityUid uid)
     {
@@ -124,25 +115,13 @@ public sealed partial class MetalDetectorSystem
 
         if (!_power.IsPowered(uid))
         {
-            return InEmergency(comp.PowerLostAt, comp)
-                ? MetalDetectorVisualState.NoPower
-                : MetalDetectorVisualState.Off;
+            // Amber lights hold only for the grace period after the APC is gone.
+            var amber = comp.PowerLostAt is { } lost && _timing.CurTime - lost < comp.EmergencyGlowDuration;
+            return amber ? MetalDetectorVisualState.NoPower : MetalDetectorVisualState.Off;
         }
 
         return MetalDetectorVisualState.Normal;
     }
 
-    private bool InEmergency(TimeSpan? since, MetalDetectorComponent comp)
-    {
-        return since is { } start && _timing.CurTime - start < comp.EmergencyGlowDuration;
-    }
 
-    private void ResetVisualState(EntityUid uid)
-    {
-        if (TerminatingOrDeleted(uid) || !HasComp<MetalDetectorComponent>(uid))
-            return;
-
-        // Both the alarm and the secret discharge are temporary; the gate idles with its normal sprite.
-        UpdateVisualState(uid);
-    }
 }

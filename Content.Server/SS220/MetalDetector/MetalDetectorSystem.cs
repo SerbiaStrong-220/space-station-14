@@ -1,10 +1,9 @@
-﻿// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Chat.Systems;
 using Content.Server.Electrocution;
 using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
-using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Robust.Shared.Audio.Systems;
@@ -22,7 +21,6 @@ namespace Content.Server.SS220.MetalDetector;
 /// </summary>
 public sealed partial class MetalDetectorSystem : EntitySystem
 {
-    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -58,13 +56,21 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         return true;
     }
 
+    /// <summary>Sends an IC message from the gate, like any other talking machine.</summary>
     private void Say(Entity<MetalDetectorComponent> ent, string message)
     {
-        _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
+        if (string.IsNullOrEmpty(message))
+            return;
+
+        _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, hideChat: true);
     }
 
+    /// <summary>Picks a random localized phrase, optionally formatted with the visitor name.</summary>
     private string RandomPhrase(LocId[] keys, string? name = null)
     {
+        if (keys.Length == 0)
+            return string.Empty;
+
         var key = keys[_random.Next(keys.Length)];
         return name == null
             ? Loc.GetString(key)

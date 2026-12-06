@@ -5,6 +5,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.SS220.MetalDetector;
+using Robust.Shared.Audio;
 using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -17,54 +18,54 @@ namespace Content.Server.SS220.MetalDetector;
 /// </summary>
 public sealed partial class MetalDetectorSystem
 {
-    private static readonly EntProtoId ClownIdCardProto = "ClownIDCard";
-
     private static readonly LocId[] CentcomGreetings =
-    {
+    [
         "metaldetector-job-centcom-1",
         "metaldetector-job-centcom-2",
         "metaldetector-job-centcom-3",
         "metaldetector-job-centcom-4",
         "metaldetector-job-centcom-5",
-    };
+    ];
 
     private static readonly LocId[] CentcomContraband =
-    {
+    [
         "metaldetector-contraband-centcom-1",
         "metaldetector-contraband-centcom-2",
         "metaldetector-contraband-centcom-3",
         "metaldetector-contraband-centcom-4",
         "metaldetector-contraband-centcom-5",
-    };
+    ];
 
     private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobGreetings = new()
     {
-        ["Captain"] = new LocId[] { "metaldetector-job-captain" },
-        ["HeadOfPersonnel"] = new LocId[] { "metaldetector-job-hop" },
-        ["ChiefEngineer"] = new LocId[] { "metaldetector-job-ce" },
-        ["ChiefMedicalOfficer"] = new LocId[] { "metaldetector-job-cmo" },
-        ["ResearchDirector"] = new LocId[] { "metaldetector-job-rd" },
-        ["HeadOfSecurity"] = new LocId[] { "metaldetector-job-hos" },
-        ["Quartermaster"] = new LocId[] { "metaldetector-job-qm" },
-        ["NanoTrasenRepresentative"] = new LocId[] { "metaldetector-job-ntrep" },
+        ["Captain"] = ["metaldetector-job-captain"],
+        ["HeadOfPersonnel"] = ["metaldetector-job-hop"],
+        ["ChiefEngineer"] = ["metaldetector-job-ce"],
+        ["ChiefMedicalOfficer"] = ["metaldetector-job-cmo"],
+        ["ResearchDirector"] = ["metaldetector-job-rd"],
+        ["HeadOfSecurity"] = ["metaldetector-job-hos"],
+        ["Quartermaster"] = ["metaldetector-job-qm"],
+        ["Clown"] = ["metaldetector-clown-good"],
+        ["NanoTrasenRepresentative"] = ["metaldetector-job-ntrep"],
         ["CentralCommandOfficial"] = CentcomGreetings,
         ["CentcomFieldOfficer"] = CentcomGreetings,
     };
 
     private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobContraband = new()
     {
-        ["Captain"] = new LocId[]
-        {
+        ["Captain"] =
+        [
             "metaldetector-contraband-captain-1",
             "metaldetector-contraband-captain-2",
             "metaldetector-contraband-captain-3",
-        },
-        ["NanoTrasenRepresentative"] = new LocId[]
-        {
+        ],
+        ["NanoTrasenRepresentative"] =
+        [
             "metaldetector-contraband-ntrep-1",
             "metaldetector-contraband-ntrep-2",
             "metaldetector-contraband-ntrep-3",
-        },
+        ],
+        ["Clown"] = ["metaldetector-clown-bad"],
         ["CentralCommandOfficial"] = CentcomContraband,
         ["CentcomFieldOfficer"] = CentcomContraband,
     };
@@ -72,13 +73,13 @@ public sealed partial class MetalDetectorSystem
     /// <summary>
     /// Jobs that always get their own lines: the captain and the corporate representatives.
     /// </summary>
-    private static readonly HashSet<ProtoId<JobPrototype>> AlwaysSpecialJobs = new()
-    {
+    private static readonly HashSet<ProtoId<JobPrototype>> AlwaysSpecialJobs =
+    [
         "Captain",
         "NanoTrasenRepresentative",
         "CentralCommandOfficial",
         "CentcomFieldOfficer",
-    };
+    ];
 
     private void InitializeResponses()
     {
@@ -99,12 +100,8 @@ public sealed partial class MetalDetectorSystem
         if (!TryStartCooldown(ent, now))
             return;
 
-        Say(ent, Loc.GetString(message));
-        _audio.PlayPvs(ent.Comp.Beep, ent.Owner);
-        _popup.PopupEntity(Loc.GetString(ent.Comp.ContrabandPopup), ent.Owner, PopupType.MediumCaution);
-
-        SetVisualState(ent.Owner, MetalDetectorVisualState.Alarm);
-        Timer.Spawn(ent.Comp.AlarmDuration, () => ResetVisualState(ent.Owner));
+        PlayReaction(ent, message, ent.Comp.Beep, ent.Owner, ent.Comp.ContrabandPopup, ent.Owner,
+            MetalDetectorVisualState.Alarm);
     }
 
     /// <summary>
@@ -125,18 +122,27 @@ public sealed partial class MetalDetectorSystem
             ? ent.Comp.SecretMessages[_random.Next(ent.Comp.SecretMessages.Length)]
             : ent.Comp.ClearMessage;
 
-        Say(ent, Loc.GetString(message));
-        _audio.PlayPvs(ent.Comp.ShockSound, target);
-        _popup.PopupEntity(Loc.GetString(ent.Comp.ShockPopup), target, PopupType.MediumCaution);
-
-        SetVisualState(ent.Owner, MetalDetectorVisualState.Secret);
-        Timer.Spawn(ent.Comp.AlarmDuration, () => ResetVisualState(ent.Owner));
+        PlayReaction(ent, Loc.GetString(message), ent.Comp.ShockSound, target, ent.Comp.ShockPopup, target,
+            MetalDetectorVisualState.Secret);
     }
 
-    private bool HasClownId(EntityUid uid)
+    /// <summary>
+    /// Shared part of every reaction: speech, sound, popup and the temporary sprite.
+    /// </summary>
+    private void PlayReaction(Entity<MetalDetectorComponent> ent,
+        string message,
+        SoundSpecifier sound,
+        EntityUid soundTarget,
+        LocId popup,
+        EntityUid popupTarget,
+        MetalDetectorVisualState state)
     {
-        return _idCard.TryFindIdCard(uid, out var card)
-               && MetaData(card.Owner).EntityPrototype?.ID == ClownIdCardProto.Id;
+        Say(ent, message);
+        _audio.PlayPvs(sound, soundTarget);
+        _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
+
+        SetVisualState(ent.Owner, state);
+        Timer.Spawn(ent.Comp.AlarmDuration, () => UpdateVisualState(ent.Owner));
     }
 
     /// <summary>
@@ -145,22 +151,8 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetGreeting(EntityUid uid, MetalDetectorComponent comp)
     {
-        var named = TryGetJob(uid, out var job);
         var name = GetIdName(uid);
-
-        if (named && AlwaysSpecialJobs.Contains(job) && JobGreetings.TryGetValue(job, out var always))
-            return RandomPhrase(always, name);
-
-        if (_random.Prob(comp.SpecialPhraseChance))
-        {
-            if (named && JobGreetings.TryGetValue(job, out var rare))
-                return RandomPhrase(rare, name);
-
-            if (HasClownId(uid))
-                return Loc.GetString(comp.ClownGoodMessage);
-        }
-
-        return Loc.GetString(comp.ClearMessage);
+        return TryPickJobLine(uid, comp, JobGreetings, name) ?? Loc.GetString(comp.ClearMessage);
     }
 
     /// <summary>
@@ -186,24 +178,33 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetContrabandMessage(EntityUid uid, MetalDetectorComponent comp)
     {
-        var named = TryGetJob(uid, out var job);
         var name = GetIdName(uid);
-
-        if (named && AlwaysSpecialJobs.Contains(job) && JobContraband.TryGetValue(job, out var always))
-            return RandomPhrase(always, name);
-
-        if (_random.Prob(comp.SpecialPhraseChance))
-        {
-            if (named && JobContraband.TryGetValue(job, out var rare))
-                return RandomPhrase(rare, name);
-
-            if (HasClownId(uid))
-                return Loc.GetString(comp.ClownBadMessage);
-        }
-
-        return RandomPhrase(comp.ContrabandMessages, name);
+        return TryPickJobLine(uid, comp, JobContraband, name) ?? RandomPhrase(comp.ContrabandMessages, name);
     }
 
+    /// <summary>
+    /// Picks a job-specific line: always for the captain and corporate representatives, rarely for the rest.
+    /// </summary>
+    private string? TryPickJobLine(EntityUid uid,
+        MetalDetectorComponent comp,
+        IReadOnlyDictionary<ProtoId<JobPrototype>, LocId[]> table,
+        string name)
+    {
+        if (!TryGetJob(uid, out var job))
+            return null;
+
+        if (AlwaysSpecialJobs.Contains(job) && table.TryGetValue(job, out var always))
+            return RandomPhrase(always, name);
+
+        if (_random.Prob(comp.SpecialPhraseChance) && table.TryGetValue(job, out var rare))
+            return RandomPhrase(rare, name);
+
+        return null;
+    }
+
+    /// <summary>
+    /// Job from the ID card: the prototype field when it is set, otherwise the localized job title.
+    /// </summary>
     private bool TryGetJob(EntityUid uid, out ProtoId<JobPrototype> job)
     {
         job = default;
@@ -237,6 +238,7 @@ public sealed partial class MetalDetectorSystem
         return false;
     }
 
+    /// <summary>Full name from the ID card, falling back to the entity name.</summary>
     private string GetIdName(EntityUid uid)
     {
         if (_idCard.TryFindIdCard(uid, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName))

@@ -12,7 +12,6 @@ using Robust.Shared.Localization;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.MetalDetector;
 
@@ -21,8 +20,6 @@ namespace Content.Server.SS220.MetalDetector;
 /// </summary>
 public sealed partial class MetalDetectorSystem
 {
-    private static readonly EntProtoId StorageImplantProto = "StorageImplant";
-
     private void InitializeScanning()
     {
         SubscribeLocalEvent<MetalDetectorComponent, MapInitEvent>(OnMapInit);
@@ -82,8 +79,8 @@ public sealed partial class MetalDetectorSystem
             return;
         }
 
-        // Only creatures and entities with containers are of interest; crates at the entrance are ignored.
-        if (!HasComp<InventoryComponent>(target) && !HasComp<ContainerManagerComponent>(target))
+        // Only creatures and things with an inventory are tracked; crates and other containers are ignored.
+        if (!HasComp<MobStateComponent>(target) && !HasComp<InventoryComponent>(target))
             return;
 
         // Ghosts are not scanned.
@@ -105,8 +102,12 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private void React(Entity<MetalDetectorComponent> ent, EntityUid target)
     {
+        React(ent, target, HasContraband(target, ent.Comp));
+    }
+
+    private void React(Entity<MetalDetectorComponent> ent, EntityUid target, bool contraband)
+    {
         var now = _timing.CurTime;
-        var contraband = HasContraband(target, ent.Comp);
 
         // Secret mode: contraband gets the clear message, otherwise the visitor is electrocuted.
         if (ent.Comp.Mode == MetalDetectorMode.Secret)
@@ -130,17 +131,32 @@ public sealed partial class MetalDetectorSystem
 
     /// <summary>
     /// Re-checks everyone who was inside while the gate was switched off or had no power.
+    /// Only one reaction is played so switching the gate on does not flood the chat.
     /// </summary>
     private void ReactToVisitors(Entity<MetalDetectorComponent> ent)
     {
         if (!_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
             return;
 
+        EntityUid? firstClean = null;
         foreach (var visitor in ent.Comp.Visitors)
         {
-            if (!TerminatingOrDeleted(visitor))
-                React(ent, visitor);
+            if (TerminatingOrDeleted(visitor))
+                continue;
+
+            // Contraband is reported first; a clean visitor only speaks if nobody was caught.
+            var contraband = HasContraband(visitor, ent.Comp);
+            if (contraband)
+            {
+                React(ent, visitor, contraband: true);
+                return;
+            }
+
+            firstClean ??= visitor;
         }
+
+        if (firstClean is { } clean)
+            React(ent, clean, contraband: false);
     }
 
     private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
@@ -151,22 +167,17 @@ public sealed partial class MetalDetectorSystem
         ent.Comp.Visitors.Remove(args.OtherEntity);
     }
 
+    /// <summary>
+    /// Whether the entity carries contraband anywhere. Internal so integration tests can check the scan directly.
+    /// </summary>
     internal bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
     {
-        foreach (var slot in comp.Slots)
-        {
-            if (!_inventory.TryGetSlotEntity(uid, slot, out var item) || item is not { } itemUid)
-                continue;
-
-            if (ScanEntity(itemUid, 0, comp))
-                return true;
-        }
-
+        // Inventory slots are containers too, so the recursive scan already covers worn and held items.
         return ScanEntity(uid, 0, comp);
     }
 
     /// <summary>
-    /// Recursively checks the entity and everything in its containers. Storage implants are skipped.
+    /// Recursively checks the entity and everything in its containers. Installed implants are skipped.
     /// </summary>
     private bool ScanEntity(EntityUid uid, int depth, MetalDetectorComponent comp)
     {
@@ -174,8 +185,6 @@ public sealed partial class MetalDetectorSystem
             return false;
 
         var prototypeId = MetaData(uid).EntityPrototype?.ID;
-        if (prototypeId == StorageImplantProto.Id)
-            return false;
 
         if (HasComp<ContrabandComponent>(uid))
             return true;

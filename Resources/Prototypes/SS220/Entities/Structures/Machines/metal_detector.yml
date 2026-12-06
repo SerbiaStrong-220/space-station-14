@@ -40,6 +40,7 @@
           Secret: { state: secret_glow, visible: true }
           NoPower: { state: nopower_glow, visible: true }
           Off: { visible: false }
+  # Панель проводов: один силовой провод, остальные пустышки.
   - type: WiresPanel
   - type: Wires
     boardName: wires-board-name-metaldetector
@@ -48,8 +49,9 @@
     interfaces:
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+  # Кнопка включения доступна только службе безопасности.
   - type: AccessReader
-    access: [[ "Security" ]]
+    access: [["Security"]]
   - type: Rotatable
     rotateWhileAnchored: false
   - type: Transform
