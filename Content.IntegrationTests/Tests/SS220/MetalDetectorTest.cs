@@ -5,6 +5,8 @@ using Content.Server.Power.Components;
 using Content.Server.SS220.MetalDetector;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.Emag.Systems;
+using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.SS220.MetalDetector;
@@ -113,9 +115,52 @@ public sealed class MetalDetectorTest : GameTest
             Assert.That(system.HasContraband(smuggler, comp), Is.True, "contraband in a container must be found");
 
             var implanted = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
-            var implant = containers.EnsureContainer<Container>(implanted, MetalDetectorComponent.ImplantContainerId);
+            entMan.AddComponent<ImplantedComponent>(implanted);
+            var implant = containers.EnsureContainer<Container>(implanted, ImplanterComponent.ImplantSlotId);
             containers.Insert(entMan.SpawnEntity("MetalDetectorTestContraband", map.GridCoords), implant);
-            Assert.That(system.HasContraband(implanted, comp), Is.False, "an item inside an implant must be ignored");
+            Assert.That(system.HasContraband(implanted, comp), Is.False, "an installed implant must be ignored");
+
+            // The same container on an entity without ImplantedComponent (like a loaded implanter) is scanned.
+            var implanter = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
+            var loaded = containers.EnsureContainer<Container>(implanter, ImplanterComponent.ImplantSlotId);
+            containers.Insert(entMan.SpawnEntity("MetalDetectorTestContraband", map.GridCoords), loaded);
+            Assert.That(system.HasContraband(implanter, comp), Is.True, "a loaded implanter must not hide its implant");
+        });
+
+        await server.WaitIdleAsync();
+    }
+
+    /// <summary>
+    /// An EMAG turns the gate into the secret mode once; a second EMAG changes nothing.
+    /// </summary>
+    [Test]
+    public async Task EmagSwitchesToSecretModeTest()
+    {
+        var pair = Pair;
+        var server = pair.Server;
+
+        await server.WaitIdleAsync();
+
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var gate = entMan.SpawnEntity("MetalDetector", map.GridCoords);
+            var comp = entMan.GetComponent<MetalDetectorComponent>(gate);
+            var user = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
+
+            Assert.That(comp.Mode, Is.EqualTo(MetalDetectorMode.Standard), "a fresh gate works in standard mode");
+
+            var emag = new GotEmaggedEvent(user, EmagType.Interaction);
+            entMan.EventBus.RaiseLocalEvent(gate, ref emag);
+            Assert.That(emag.Handled, Is.True, "the gate must accept the emag");
+            Assert.That(comp.Mode, Is.EqualTo(MetalDetectorMode.Secret), "an emagged gate hides contraband");
+
+            // The mode is already secret, so the second emag must not be reported as a new reaction.
+            var again = new GotEmaggedEvent(user, EmagType.Interaction);
+            entMan.EventBus.RaiseLocalEvent(gate, ref again);
+            Assert.That(again.Handled, Is.False, "a second emag must not be handled");
         });
 
         await server.WaitIdleAsync();

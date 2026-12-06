@@ -27,9 +27,6 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Identifier of the non-hard sensor fixture that covers the passage.</summary>
     public const string SensorFixtureId = "metaldetector-sensor";
 
-    /// <summary>Container that holds body implants; the gate does not look inside it.</summary>
-    public const string ImplantContainerId = "implant";
-
     // Scanning.
     /// <summary>Maximum recursion depth when scanning containers.</summary>
     [DataField] public int MaxContainerDepth = 8;
@@ -41,8 +38,8 @@ public sealed partial class MetalDetectorComponent : Component
     /// <summary>Delay between alarm and electrocution activations, in seconds.</summary>
     [DataField] public TimeSpan Cooldown = TimeSpan.FromSeconds(5);
 
-    /// <summary>How long the alarm sprite stays, in seconds.</summary>
-    [DataField] public TimeSpan AlarmDuration = TimeSpan.FromSeconds(4);
+    /// <summary>How long the temporary reaction sprite (alarm or discharge) stays.</summary>
+    [DataField] public TimeSpan ReactionDuration = TimeSpan.FromSeconds(4);
 
     /// <summary>How long the amber emergency lights burn before the gate goes dark.</summary>
     [DataField] public TimeSpan EmergencyGlowDuration = TimeSpan.FromSeconds(5);
@@ -146,6 +143,9 @@ public sealed partial class MetalDetectorComponent : Component
 
     /// <summary>Time until which the "no access" popup is not repeated.</summary>
     [ViewVariables] public TimeSpan NextNoAccessPopup;
+
+    /// <summary>Time until which the current reaction sprite must stay; a newer reaction extends it.</summary>
+    [ViewVariables] public TimeSpan ReactionEndsAt;
 
     /// <summary>Visitors currently inside the gate; announcements only play on entry.</summary>
     [ViewVariables] public HashSet<EntityUid> Visitors = [];

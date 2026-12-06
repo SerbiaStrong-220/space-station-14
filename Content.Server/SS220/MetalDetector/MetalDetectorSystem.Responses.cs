@@ -142,12 +142,31 @@ public sealed partial class MetalDetectorSystem
         EntityUid popupTarget,
         MetalDetectorVisualState state)
     {
+        DebugTools.Assert(ent.Comp.ReactionDuration >= TimeSpan.Zero);
+
         Say(ent, message);
         _audio.PlayPvs(sound, soundTarget);
         _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
 
         SetVisualState(ent.Owner, state);
-        Timer.Spawn(ent.Comp.AlarmDuration, () => UpdateVisualState(ent.Owner));
+
+        var resetAt = _timing.CurTime + ent.Comp.ReactionDuration;
+        ent.Comp.ReactionEndsAt = resetAt;
+        Timer.Spawn(ent.Comp.ReactionDuration, () => ResetReactionVisual(ent.Owner, resetAt));
+    }
+
+    /// <summary>
+    /// Restores the idle sprite after a reaction, unless a newer reaction has already extended it.
+    /// </summary>
+    private void ResetReactionVisual(EntityUid uid, TimeSpan resetAt)
+    {
+        if (TerminatingOrDeleted(uid) || !TryComp<MetalDetectorComponent>(uid, out var comp))
+            return;
+
+        if (comp.ReactionEndsAt > resetAt)
+            return;
+
+        UpdateVisualState(uid);
     }
 
     /// <summary>
@@ -200,13 +219,13 @@ public sealed partial class MetalDetectorSystem
         if (!TryGetJob(uid, out var job))
             return null;
 
-        if (AlwaysSpecialJobs.Contains(job) && table.TryGetValue(job, out var always))
-            return RandomPhrase(always, name);
+        if (!table.TryGetValue(job, out var lines) || lines.Length == 0)
+            return null;
 
-        if (_random.Prob(comp.SpecialPhraseChance) && table.TryGetValue(job, out var rare))
-            return RandomPhrase(rare, name);
+        if (!AlwaysSpecialJobs.Contains(job) && !_random.Prob(comp.SpecialPhraseChance))
+            return null;
 
-        return null;
+        return RandomPhrase(lines, name);
     }
 
     /// <summary>

@@ -3,6 +3,7 @@
 using Content.Shared.Contraband;
 using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Implants.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
@@ -40,14 +41,18 @@ public sealed partial class MetalDetectorSystem
         // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
         var shape = new PhysShapeCircle(ent.Comp.SensorRadius);
 
+        // Contacts with mobs, items and other movable things; the fixture is non-hard and does not block movement.
+        var watched = CollisionGroup.MidImpassable
+            | CollisionGroup.HighImpassable
+            | CollisionGroup.LowImpassable;
+
         var created = _fixture.TryCreateFixture(ent.Owner,
             shape,
             MetalDetectorComponent.SensorFixtureId,
             hard: false,
             body: body,
-            collisionLayer: (int) (CollisionGroup.MidImpassable
-                | CollisionGroup.HighImpassable
-                | CollisionGroup.LowImpassable));
+            collisionLayer: (int) watched,
+            collisionMask: (int) watched);
 
         DebugTools.Assert(created, $"Failed to create the sensor fixture on {ToPrettyString(ent.Owner)}");
     }
@@ -79,10 +84,7 @@ public sealed partial class MetalDetectorSystem
             && !thrown.Landed)
         {
             if (active && ScanEntity(target, 0, ent.Comp))
-            {
-                var message = Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager)));
-                Alarm(ent, _timing.CurTime, message);
-            }
+                ReactThrown(ent, target);
 
             return;
         }
@@ -135,6 +137,22 @@ public sealed partial class MetalDetectorSystem
         }
 
         Alarm(ent, now, GetContrabandMessage(target, ent.Comp));
+    }
+
+    /// <summary>
+    /// Contraband thrown through the gate: the usual alarm, or the clear message in secret mode
+    /// so an EMAGed gate does not reveal itself.
+    /// </summary>
+    private void ReactThrown(Entity<MetalDetectorComponent> ent, EntityUid target)
+    {
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
+        {
+            Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+            return;
+        }
+
+        var message = Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager)));
+        Alarm(ent, _timing.CurTime, message);
     }
 
     /// <summary>
@@ -203,10 +221,12 @@ public sealed partial class MetalDetectorSystem
         if (!TryComp<ContainerManagerComponent>(uid, out var manager))
             return false;
 
+        // Installed implants are hidden, but the same container on a loaded implanter is not.
+        var implanted = HasComp<ImplantedComponent>(uid);
+
         foreach (var container in manager.Containers.Values)
         {
-            // Skip storage implants and other implants.
-            if (container.ID == MetalDetectorComponent.ImplantContainerId)
+            if (container.ID == ImplanterComponent.ImplantSlotId && implanted)
                 continue;
 
             foreach (var contained in container.ContainedEntities)
