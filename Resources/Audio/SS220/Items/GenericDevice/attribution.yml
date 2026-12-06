@@ -1,0 +1,14 @@
+ - files:
+  - generic_device_drop1.ogg
+  - generic_device_drop2.ogg
+  - generic_device_drop3.ogg
+  - generic_device_drop4.ogg
+  - generic_device_drop5.ogg
+  - generic_device_pickup1.ogg
+  - generic_device_pickup2.ogg
+  - generic_device_pickup3.ogg
+  - generic_device_pickup4.ogg
+  - generic_device_pickup5.ogg
+  license: "CC-BY-SA"
+  copyright: "made by grungussuss"
+  source: "https://github.com/ss220club/BandaStation/commit/54198986b7f9e769978712c82e40e866658fa8f4"
