@@ -10,6 +10,7 @@ using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.SS220.PdaIdPainter;
 
@@ -61,14 +62,16 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
             return;
 
         var appearance = sticker.Comp.Appearance;
-        if (appearance == null && MetaData(sticker).EntityPrototype is { } prototype)
-            appearance = prototype.ID;
+        if (appearance == null)
+        {
+            if (MetaData(sticker).EntityPrototype is not { } prototype)
+                return;
 
-        if (appearance == null || !_proto.TryIndex(appearance, out _))
-            return;
+            appearance = new SpriteSpecifier.EntityPrototype(prototype.ID);
+        }
 
         var targetComp = EnsureComp<PdaIdPainterTargetComponent>(target);
-        targetComp.StickerProto = appearance;
+        targetComp.Sticker = appearance;
         Dirty(target, targetComp);
         QueueDel(sticker);
     }
@@ -140,7 +143,7 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         var target = ent.Comp.IdCardSlot.Item;
 
         if (TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
-            targetComp.StickerProto = null;
+            targetComp.Sticker = null;
 
         ent.Comp.IdChosenProto = prototype;
         Dirty(ent);

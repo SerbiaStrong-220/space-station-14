@@ -22,7 +22,9 @@
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_prisoner.rsi
   - type: IdCardSticker
-    appearance: ShlepovendCardAppearancePrisoner
+    appearance:
+      sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_prisoner.rsi
+      state: icon
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -32,7 +34,9 @@
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_emag.rsi
   - type: IdCardSticker
-    appearance: ShlepovendCardAppearanceEmag
+    appearance:
+      sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_emag.rsi
+      state: icon
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -42,7 +46,9 @@
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold.rsi
   - type: IdCardSticker
-    appearance: ShlepovendCardAppearanceGold
+    appearance:
+      sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_gold.rsi
+      state: icon
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -235,33 +241,3 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_terminal_banda.rsi
-
-- type: entity
-  parent: BaseItem
-  id: ShlepovendCardAppearancePrisoner
-  suffix: Sponsor, Floppa
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_prisoner.rsi
-    state: icon
-
-- type: entity
-  parent: BaseItem
-  id: ShlepovendCardAppearanceEmag
-  suffix: Sponsor, Floppa
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_emag.rsi
-    state: icon
-
-- type: entity
-  parent: BaseItem
-  id: ShlepovendCardAppearanceGold
-  suffix: Sponsor, Floppa
-  categories: [HideSpawnMenu]
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_gold.rsi
-    state: icon

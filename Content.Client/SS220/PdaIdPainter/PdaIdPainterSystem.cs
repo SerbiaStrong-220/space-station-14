@@ -2,6 +2,7 @@ using Content.Client.PDA;
 using Content.Shared.SS220.PdaIdPainter;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Client.SS220.PdaIdPainter;
 
@@ -10,6 +11,11 @@ public sealed partial class PdaIdPainterSystem : SharedPdaIdPainterSystem
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+
+    private enum Layers
+    {
+        Sticker,
+    }
 
     public override void Initialize()
     {
@@ -20,23 +26,46 @@ public sealed partial class PdaIdPainterSystem : SharedPdaIdPainterSystem
 
     private void HandleState(Entity<PdaIdPainterTargetComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        UpdateVisuals(ent.Comp.NewProto, ent.Owner);
-        ApplySticker(ent);
+        if (ent.Comp.NewProto is { } paint)
+            UpdateVisuals(paint, ent.Owner);
+
+        if (TryComp<SpriteComponent>(ent, out var sprite))
+            RefreshSticker((ent.Owner, sprite), ent.Comp);
     }
 
-    private void ApplySticker(Entity<PdaIdPainterTargetComponent> ent)
+    internal void RefreshSticker(Entity<SpriteComponent> card, PdaIdPainterTargetComponent? target = null)
     {
-        if (ent.Comp.StickerProto is not { } sticker ||
-            !_prototypes.TryIndex(sticker, out var prototype) ||
-            !prototype.TryGetComponent(out SpriteComponent? stickerSprite, _factory) ||
-            !_sprite.TryGetLayer((stickerSprite.Owner, stickerSprite), 0, out var stickerLayer, logMissing: false) ||
-            !_sprite.TryGetLayer(ent.Owner, 0, out var cardLayer, logMissing: false))
+        if (!Resolve(card.Owner, ref target, logMissing: false))
             return;
 
-        if (stickerLayer.State.IsValid && stickerLayer.ActualRsi is { } rsi)
-            _sprite.LayerSetRsi(cardLayer, rsi, stickerLayer.State);
-        else if (stickerLayer.Texture is { } texture)
-            _sprite.LayerSetTexture(cardLayer, texture);
+        var cardSprite = (card.Owner, card.Comp);
+        if (target.Sticker is not { } sticker)
+        {
+            _sprite.RemoveLayer(cardSprite, Layers.Sticker, logMissing: false);
+            return;
+        }
+
+        if (sticker is not SpriteSpecifier.EntityPrototype source)
+        {
+            var layer = _sprite.LayerMapReserve(cardSprite, Layers.Sticker);
+            _sprite.LayerSetSprite(cardSprite, layer, sticker);
+            return;
+        }
+
+        if (!_prototypes.TryIndex<EntityPrototype>(source.EntityPrototypeId, out var prototype) ||
+            !prototype.TryGetComponent(out SpriteComponent? stickerSprite, _factory) ||
+            !_sprite.TryGetLayer((stickerSprite.Owner, stickerSprite), 0, out var stickerLayer, logMissing: false))
+            return;
+
+        var rsi = stickerLayer.State.IsValid ? stickerLayer.ActualRsi : null;
+        if (rsi == null && stickerLayer.Texture == null)
+            return;
+
+        var index = _sprite.LayerMapReserve(cardSprite, Layers.Sticker);
+        if (rsi != null)
+            _sprite.LayerSetRsi(cardSprite, index, rsi, stickerLayer.State);
+        else
+            _sprite.LayerSetTexture(cardSprite, index, stickerLayer.Texture);
     }
 
     protected override void UpdateSprite(EntityUid uid, EntityPrototype proto)
