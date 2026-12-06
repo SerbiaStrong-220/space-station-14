@@ -14,11 +14,11 @@
   - type: Projectile
     damage:
       types:
-  #SS220 slug buff START
+  #SS220 Shotgun balance bgn
         Piercing: 40
         Blunt: 20
         Structural: 25
-  #SS220 slug buff END
+  #SS220 Shotgun balance end
 
 - type: entity
   parent: BaseBullet
