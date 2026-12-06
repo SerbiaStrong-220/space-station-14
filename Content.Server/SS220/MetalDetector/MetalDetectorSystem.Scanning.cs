@@ -10,9 +10,11 @@ using Content.Shared.Physics;
 using Content.Shared.Throwing;
 using Robust.Shared.Containers;
 using Robust.Shared.Localization;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.MetalDetector;
@@ -28,10 +30,20 @@ public sealed partial class MetalDetectorSystem
         SubscribeLocalEvent<MetalDetectorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<MetalDetectorComponent, StartCollideEvent>(OnStartCollide);
         SubscribeLocalEvent<MetalDetectorComponent, EndCollideEvent>(OnEndCollide);
+        SubscribeLocalEvent<MetalDetectorComponent, ComponentShutdown>(OnComponentShutdown);
     }
 
     private void OnMapInit(Entity<MetalDetectorComponent> ent, ref MapInitEvent args)
     {
+        DebugTools.Assert(ent.Comp.SensorRadius > 0f);
+        DebugTools.Assert(ent.Comp.MaxContainerDepth >= 0);
+        DebugTools.Assert(ent.Comp.MaxVisitorDistance >= 0f);
+        DebugTools.Assert(ent.Comp.FeedbackCooldown >= TimeSpan.Zero);
+        DebugTools.Assert(ent.Comp.GreetingCooldown >= TimeSpan.Zero);
+        DebugTools.Assert(ent.Comp.ReactionDuration >= TimeSpan.Zero);
+        DebugTools.Assert(ent.Comp.EmergencyGlowDuration >= TimeSpan.Zero);
+        DebugTools.Assert(ent.Comp.NoAccessPopupCooldown >= TimeSpan.Zero);
+
         UpdateVisualState(ent.Owner);
 
         // The gate is a sensor: a non-hard fixture covering the passage reports everyone who walks through it.
@@ -61,9 +73,17 @@ public sealed partial class MetalDetectorSystem
     {
         // Visitors tracked by contacts are only valid while the gate stays in place.
         ent.Comp.Visitors.Clear();
+        ent.Comp.ThrownItems.Clear();
 
         if (args.Anchored && TryComp<PhysicsComponent>(ent, out var body))
             _physics.RegenerateContacts((ent.Owner, body));
+    }
+
+    private void OnComponentShutdown(Entity<MetalDetectorComponent> ent, ref ComponentShutdown args)
+    {
+        // Do not keep invalid entity ids in the component after the gate is deleted.
+        ent.Comp.Visitors.Clear();
+        ent.Comp.ThrownItems.Clear();
     }
 
     private void OnStartCollide(Entity<MetalDetectorComponent> ent, ref StartCollideEvent args)
@@ -78,18 +98,19 @@ public sealed partial class MetalDetectorSystem
 
         var active = _power.IsPowered(ent.Owner) && ent.Comp.SwitchedOn;
 
-        // Contraband thrown through the gate is caught too, but it does not count as a visitor.
+        // Thrown items are tracked separately so switching the gate on or restoring power re-checks them.
         if (!HasComp<MobStateComponent>(target)
             && TryComp<ThrownItemComponent>(target, out var thrown)
             && !thrown.Landed)
         {
-            if (active && ScanEntity(target, 0, ent.Comp))
+            if (ent.Comp.ThrownItems.Add(target) && active && ScanEntity(target, ent.Comp))
                 ReactThrown(ent, target);
 
             return;
         }
 
-        // Only creatures and things with an inventory are tracked; crates and other containers are ignored.
+        // Only creatures and things with an inventory are tracked. Crates, mechs and other sealed containers
+        // are deliberately ignored: their contents are checked only when a visitor carries them through.
         if (!HasComp<MobStateComponent>(target) && !HasComp<InventoryComponent>(target))
             return;
 
@@ -98,6 +119,7 @@ public sealed partial class MetalDetectorSystem
             return;
 
         ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid));
+        ent.Comp.ThrownItems.RemoveWhere(uid => TerminatingOrDeleted(uid));
 
         // Everything inside is tracked even while the gate is off, so switching it back on re-checks the queue.
         if (!ent.Comp.Visitors.Add(target))
@@ -105,6 +127,50 @@ public sealed partial class MetalDetectorSystem
 
         if (active)
             React(ent, target);
+    }
+
+    private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
+    {
+        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
+            return;
+
+        // A multi-fixture entity can still touch the sensor with another fixture.
+        if (StillInSensor(ent, args.OtherEntity))
+            return;
+
+        ent.Comp.Visitors.Remove(args.OtherEntity);
+        ent.Comp.ThrownItems.Remove(args.OtherEntity);
+    }
+
+    /// <summary>
+    /// Whether any still-touching sensor fixture keeps the entity inside. The ending contact itself is skipped.
+    /// </summary>
+    private bool StillInSensor(Entity<MetalDetectorComponent> ent, EntityUid target)
+    {
+        if (!TryComp<FixturesComponent>(ent, out var fixtures))
+            return false;
+
+        var contacts = _physics.GetContacts((ent.Owner, fixtures), includeDeleting: true);
+        while (contacts.MoveNext(out var contact))
+        {
+            if (contact is null)
+                continue;
+
+            var onSensor = contact.EntityA == ent.Owner && contact.FixtureAId == MetalDetectorComponent.SensorFixtureId
+                || contact.EntityB == ent.Owner && contact.FixtureBId == MetalDetectorComponent.SensorFixtureId;
+
+            if (!onSensor)
+                continue;
+
+            var other = contact.EntityA == ent.Owner ? contact.EntityB : contact.EntityA;
+            if (other != target)
+                continue;
+
+            if (contact.IsTouching && !contact.Deleting)
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
@@ -123,7 +189,7 @@ public sealed partial class MetalDetectorSystem
         if (ent.Comp.Mode == MetalDetectorMode.Secret)
         {
             if (contraband)
-                Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+                SayClear(ent);
             else
                 Punish(ent, now, target);
 
@@ -132,6 +198,11 @@ public sealed partial class MetalDetectorSystem
 
         if (!contraband)
         {
+            // Walking back and forth should not repeat the same greeting or the TTS line.
+            if (now < ent.Comp.NextGreeting)
+                return;
+
+            ent.Comp.NextGreeting = now + ent.Comp.GreetingCooldown;
             Say(ent, GetTaunt(target, ent.Comp) ?? GetGreeting(target, ent.Comp));
             return;
         }
@@ -147,7 +218,7 @@ public sealed partial class MetalDetectorSystem
     {
         if (ent.Comp.Mode == MetalDetectorMode.Secret)
         {
-            Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+            SayClear(ent);
             return;
         }
 
@@ -156,23 +227,23 @@ public sealed partial class MetalDetectorSystem
     }
 
     /// <summary>
-    /// Re-checks everyone who was inside while the gate was switched off or had no power.
-    /// Only one reaction is played so switching the gate on does not flood the chat.
+    /// Re-checks everyone who was inside while the gate was switched off or had no power,
+    /// then the thrown items. Only one reaction is played so switching the gate on does not flood the chat.
     /// </summary>
     private void ReactToVisitors(Entity<MetalDetectorComponent> ent)
     {
         if (!_power.IsPowered(ent.Owner) || !ent.Comp.SwitchedOn)
             return;
 
+        // Contacts can go stale if a fixture was regenerated; drop everything that is no longer at the gate.
+        ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid) || !IsInRange(ent, uid));
+        ent.Comp.ThrownItems.RemoveWhere(uid => TerminatingOrDeleted(uid) || !IsInRange(ent, uid));
+
         EntityUid? firstClean = null;
         foreach (var visitor in ent.Comp.Visitors)
         {
-            if (TerminatingOrDeleted(visitor))
-                continue;
-
             // Contraband is reported first; a clean visitor only speaks if nobody was caught.
-            var contraband = HasContraband(visitor, ent.Comp);
-            if (contraband)
+            if (HasContraband(visitor, ent.Comp))
             {
                 React(ent, visitor, contraband: true);
                 return;
@@ -181,33 +252,51 @@ public sealed partial class MetalDetectorSystem
             firstClean ??= visitor;
         }
 
+        foreach (var item in ent.Comp.ThrownItems)
+        {
+            if (!HasContraband(item, ent.Comp))
+                continue;
+
+            ReactThrown(ent, item);
+            return;
+        }
+
         if (firstClean is { } clean)
             React(ent, clean, contraband: false);
     }
 
-    private void OnEndCollide(Entity<MetalDetectorComponent> ent, ref EndCollideEvent args)
+    private bool IsInRange(Entity<MetalDetectorComponent> ent, EntityUid target)
     {
-        if (args.OurFixtureId != MetalDetectorComponent.SensorFixtureId)
-            return;
+        if (!TryComp<TransformComponent>(ent, out var gateXform)
+            || !TryComp<TransformComponent>(target, out var targetXform)
+            || gateXform.MapID != targetXform.MapID)
+            return false;
 
-        ent.Comp.Visitors.Remove(args.OtherEntity);
+        return gateXform.Coordinates.TryDistance(EntityManager, targetXform.Coordinates, out var distance)
+            && distance <= ent.Comp.MaxVisitorDistance;
     }
 
-    /// <summary>
-    /// Whether the entity carries contraband anywhere. Internal so integration tests can check the scan directly.
-    /// </summary>
-    internal bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
+    /// <summary>Whether the entity carries contraband anywhere.</summary>
+    private bool HasContraband(EntityUid uid, MetalDetectorComponent comp)
     {
+        return ScanEntity(uid, comp);
+    }
+
+    private bool ScanEntity(EntityUid uid, MetalDetectorComponent comp)
+    {
+        if (!_prototypes.TryIndex(comp.Contraband, out var contraband))
+            return false;
+
         // Inventory slots are containers too, so the recursive scan already covers worn and held items.
-        return ScanEntity(uid, 0, comp);
+        return ScanEntity(uid, 0, comp.MaxContainerDepth, contraband.Items);
     }
 
     /// <summary>
     /// Recursively checks the entity and everything in its containers. Installed implants are skipped.
     /// </summary>
-    private bool ScanEntity(EntityUid uid, int depth, MetalDetectorComponent comp)
+    private bool ScanEntity(EntityUid uid, int depth, int maxDepth, HashSet<EntProtoId> contraband)
     {
-        if (depth > comp.MaxContainerDepth)
+        if (depth > maxDepth)
             return false;
 
         var prototypeId = MetaData(uid).EntityPrototype?.ID;
@@ -215,7 +304,7 @@ public sealed partial class MetalDetectorSystem
         if (HasComp<ContrabandComponent>(uid))
             return true;
 
-        if (prototypeId != null && comp.Contraband.Contains(prototypeId))
+        if (prototypeId != null && contraband.Contains(prototypeId))
             return true;
 
         if (!TryComp<ContainerManagerComponent>(uid, out var manager))
@@ -231,7 +320,7 @@ public sealed partial class MetalDetectorSystem
 
             foreach (var contained in container.ContainedEntities)
             {
-                if (ScanEntity(contained, depth + 1, comp))
+                if (ScanEntity(contained, depth + 1, maxDepth, contraband))
                     return true;
             }
         }

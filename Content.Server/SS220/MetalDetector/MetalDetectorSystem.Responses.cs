@@ -1,6 +1,8 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using System.Collections.Frozen;
+using Content.Server.Access.Components;
+using Content.Shared.Access.Components;
+using Content.Shared.Dataset;
 using Content.Shared.Emag.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
@@ -20,72 +22,6 @@ namespace Content.Server.SS220.MetalDetector;
 /// </summary>
 public sealed partial class MetalDetectorSystem
 {
-    private static readonly LocId[] CentcomGreetings =
-    [
-        "metaldetector-job-centcom-1",
-        "metaldetector-job-centcom-2",
-        "metaldetector-job-centcom-3",
-        "metaldetector-job-centcom-4",
-        "metaldetector-job-centcom-5",
-    ];
-
-    private static readonly LocId[] CentcomContraband =
-    [
-        "metaldetector-contraband-centcom-1",
-        "metaldetector-contraband-centcom-2",
-        "metaldetector-contraband-centcom-3",
-        "metaldetector-contraband-centcom-4",
-        "metaldetector-contraband-centcom-5",
-    ];
-
-    private static readonly FrozenDictionary<ProtoId<JobPrototype>, LocId[]> JobGreetings =
-        new Dictionary<ProtoId<JobPrototype>, LocId[]>
-        {
-            ["Captain"] = ["metaldetector-job-captain"],
-            ["HeadOfPersonnel"] = ["metaldetector-job-hop"],
-            ["ChiefEngineer"] = ["metaldetector-job-ce"],
-            ["ChiefMedicalOfficer"] = ["metaldetector-job-cmo"],
-            ["ResearchDirector"] = ["metaldetector-job-rd"],
-            ["HeadOfSecurity"] = ["metaldetector-job-hos"],
-            ["Quartermaster"] = ["metaldetector-job-qm"],
-            ["Clown"] = ["metaldetector-clown-good"],
-            ["NanoTrasenRepresentative"] = ["metaldetector-job-ntrep"],
-            ["CentralCommandOfficial"] = CentcomGreetings,
-            ["CentcomFieldOfficer"] = CentcomGreetings,
-        }.ToFrozenDictionary();
-
-    private static readonly FrozenDictionary<ProtoId<JobPrototype>, LocId[]> JobContraband =
-        new Dictionary<ProtoId<JobPrototype>, LocId[]>
-        {
-            ["Captain"] =
-            [
-                "metaldetector-contraband-captain-1",
-                "metaldetector-contraband-captain-2",
-                "metaldetector-contraband-captain-3",
-            ],
-            ["NanoTrasenRepresentative"] =
-            [
-                "metaldetector-contraband-ntrep-1",
-                "metaldetector-contraband-ntrep-2",
-                "metaldetector-contraband-ntrep-3",
-            ],
-            ["Clown"] = ["metaldetector-clown-bad"],
-            ["CentralCommandOfficial"] = CentcomContraband,
-            ["CentcomFieldOfficer"] = CentcomContraband,
-        }.ToFrozenDictionary();
-
-    /// <summary>
-    /// Jobs that always get their own lines: the captain and the corporate representatives.
-    /// </summary>
-    private static readonly FrozenSet<ProtoId<JobPrototype>> AlwaysSpecialJobs =
-        new HashSet<ProtoId<JobPrototype>>
-        {
-            "Captain",
-            "NanoTrasenRepresentative",
-            "CentralCommandOfficial",
-            "CentcomFieldOfficer",
-        }.ToFrozenSet();
-
     private void InitializeResponses()
     {
         SubscribeLocalEvent<MetalDetectorComponent, GotEmaggedEvent>(OnGotEmagged);
@@ -93,6 +29,14 @@ public sealed partial class MetalDetectorSystem
 
     private void OnGotEmagged(Entity<MetalDetectorComponent> ent, ref GotEmaggedEvent args)
     {
+        // Only interaction EMAGs may reprogram the gate; access EMAGs are none of its business.
+        if (!_emag.CompareFlag(args.Type, EmagType.Interaction))
+            return;
+
+        // The EMAG is already spent on this gate: do not charge for a second use.
+        if (_emag.CheckFlag(ent.Owner, EmagType.Interaction))
+            return;
+
         if (ent.Comp.Mode == MetalDetectorMode.Secret)
             return;
 
@@ -102,33 +46,35 @@ public sealed partial class MetalDetectorSystem
 
     private void Alarm(Entity<MetalDetectorComponent> ent, TimeSpan now, string message)
     {
-        if (!TryStartCooldown(ent, now))
+        if (!TryStartFeedback(ent, now))
             return;
 
         PlayReaction(ent, message, ent.Comp.Beep, ent.Owner, ent.Comp.ContrabandPopup, ent.Owner,
-            MetalDetectorVisualState.Alarm);
+            MetalDetectorVisualState.Alarm, feedback: true);
     }
 
     /// <summary>
     /// Secret mode: electrocutes a visitor who looks too clean.
+    /// The shock itself is never skipped by the feedback cooldown; only its sound, popup and sprite are.
     /// </summary>
     private void Punish(Entity<MetalDetectorComponent> ent, TimeSpan now, EntityUid target)
     {
-        if (!TryStartCooldown(ent, now))
-            return;
+        DebugTools.Assert(ent.Comp.ShockDamage > 0);
+        DebugTools.Assert(ent.Comp.ShockSiemens > 0f);
 
         // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
-        // If the electrocution failed, show no message, flash or sound.
+        // If the electrocution failed, show no message, flash or sound and do not start the cooldown.
         if (!_electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ShockDamage,
                 ent.Comp.ShockDuration, true, ent.Comp.ShockSiemens, ignoreInsulation: true))
             return;
 
-        var message = ent.Comp.SecretMessages.Length > 0
-            ? ent.Comp.SecretMessages[_random.Next(ent.Comp.SecretMessages.Length)]
-            : ent.Comp.ClearMessage;
+        var feedback = TryStartFeedback(ent, now);
+        var message = RandomPhrase(ent.Comp.SecretMessages);
+        if (string.IsNullOrEmpty(message))
+            message = Loc.GetString(ent.Comp.ClearMessage);
 
-        PlayReaction(ent, Loc.GetString(message), ent.Comp.ShockSound, target, ent.Comp.ShockPopup, target,
-            MetalDetectorVisualState.Secret);
+        PlayReaction(ent, message, ent.Comp.ShockSound, target, ent.Comp.ShockPopup, target,
+            MetalDetectorVisualState.Secret, feedback);
     }
 
     /// <summary>
@@ -140,13 +86,16 @@ public sealed partial class MetalDetectorSystem
         EntityUid soundTarget,
         LocId popup,
         EntityUid popupTarget,
-        MetalDetectorVisualState state)
+        MetalDetectorVisualState state,
+        bool feedback)
     {
-        DebugTools.Assert(ent.Comp.ReactionDuration >= TimeSpan.Zero);
-
         Say(ent, message);
-        _audio.PlayPvs(sound, soundTarget);
-        _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
+
+        if (feedback)
+        {
+            _audio.PlayPvs(sound, soundTarget);
+            _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
+        }
 
         SetVisualState(ent.Owner, state);
 
@@ -175,8 +124,14 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetGreeting(EntityUid uid, MetalDetectorComponent comp)
     {
-        var name = ResolveVisitorName(uid);
-        return TryPickJobLine(uid, comp, JobGreetings, name) ?? Loc.GetString(comp.ClearMessage);
+        var card = _idCard.TryFindIdCard(uid, out var found) ? found : (Entity<IdCardComponent>?) null;
+        var name = ResolveVisitorName(uid, card);
+
+        var line = card is { } idCard
+            ? TryPickJobLine(idCard, comp, comp.JobGreetings, name)
+            : null;
+
+        return line ?? Loc.GetString(comp.ClearMessage);
     }
 
     /// <summary>
@@ -184,7 +139,9 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string? GetTaunt(EntityUid uid, MetalDetectorComponent comp)
     {
-        if (string.IsNullOrEmpty(comp.TauntName) || comp.TauntMessages.Length == 0)
+        if (string.IsNullOrEmpty(comp.TauntName)
+            || comp.TauntMessages is not { } dataset
+            || string.IsNullOrEmpty(dataset.Id))
             return null;
 
         if (!string.Equals(Identity.Name(uid, EntityManager), comp.TauntName, StringComparison.OrdinalIgnoreCase))
@@ -193,7 +150,7 @@ public sealed partial class MetalDetectorSystem
         if (!_random.Prob(comp.SpecialPhraseChance))
             return null;
 
-        return RandomPhrase(comp.TauntMessages);
+        return RandomPhrase(dataset);
     }
 
     /// <summary>
@@ -202,41 +159,46 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetContrabandMessage(EntityUid uid, MetalDetectorComponent comp)
     {
-        var name = ResolveVisitorName(uid);
-        return TryPickJobLine(uid, comp, JobContraband, name) ?? RandomPhrase(comp.ContrabandMessages, name);
+        var card = _idCard.TryFindIdCard(uid, out var found) ? found : (Entity<IdCardComponent>?) null;
+        var name = ResolveVisitorName(uid, card);
+
+        var line = card is { } idCard
+            ? TryPickJobLine(idCard, comp, comp.JobContraband, name)
+            : null;
+
+        return line ?? RandomPhrase(comp.ContrabandMessages, name);
     }
 
     /// <summary>
     /// Picks a job-specific line: always for the captain and corporate representatives, rarely for the rest.
     /// </summary>
-    private string? TryPickJobLine(EntityUid uid,
+    private string? TryPickJobLine(Entity<IdCardComponent> card,
         MetalDetectorComponent comp,
-        IReadOnlyDictionary<ProtoId<JobPrototype>, LocId[]> table,
+        IReadOnlyDictionary<ProtoId<JobPrototype>, ProtoId<LocalizedDatasetPrototype>> table,
         string name)
     {
         DebugTools.Assert(comp.SpecialPhraseChance is >= 0f and <= 1f);
 
-        if (!TryGetJob(uid, out var job))
+        if (!TryGetJob(card, table, out var job))
             return null;
 
-        if (!table.TryGetValue(job, out var lines) || lines.Length == 0)
+        if (!table.TryGetValue(job, out var dataset) || string.IsNullOrEmpty(dataset.Id))
             return null;
 
-        if (!AlwaysSpecialJobs.Contains(job) && !_random.Prob(comp.SpecialPhraseChance))
+        if (!comp.AlwaysSpecialJobs.Contains(job) && !_random.Prob(comp.SpecialPhraseChance))
             return null;
 
-        return RandomPhrase(lines, name);
+        return RandomPhrase(dataset, name);
     }
 
     /// <summary>
-    /// Job from the ID card: the prototype field when it is set, otherwise the localized job title.
+    /// Job from the ID card: the prototype field when it is set, then the preset job, otherwise the localized title.
     /// </summary>
-    private bool TryGetJob(EntityUid uid, out ProtoId<JobPrototype> job)
+    private bool TryGetJob(Entity<IdCardComponent> card,
+        IReadOnlyDictionary<ProtoId<JobPrototype>, ProtoId<LocalizedDatasetPrototype>> table,
+        out ProtoId<JobPrototype> job)
     {
         job = default;
-
-        if (!_idCard.TryFindIdCard(uid, out var card))
-            return false;
 
         if (card.Comp.JobPrototype is { } prototype && !string.IsNullOrEmpty(prototype.Id))
         {
@@ -244,12 +206,18 @@ public sealed partial class MetalDetectorSystem
             return true;
         }
 
-        // Preset ID cards (captain, heads, CentCom) do not set JobPrototype, so match by job title.
+        // Preset ID cards (captain, heads, CentCom) set the job on the preset component rather than the card.
+        if (TryComp<PresetIdCardComponent>(card.Owner, out var preset) && preset.JobName is { } presetJob)
+        {
+            job = presetJob;
+            return true;
+        }
+
         var title = card.Comp.LocalizedJobTitle;
         if (string.IsNullOrWhiteSpace(title))
             return false;
 
-        foreach (var id in JobGreetings.Keys)
+        foreach (var id in table.Keys)
         {
             if (!_prototypes.TryIndex(id, out var jobProto))
                 continue;
@@ -265,10 +233,10 @@ public sealed partial class MetalDetectorSystem
     }
 
     /// <summary>Full name from the ID card, falling back to the entity name.</summary>
-    private string ResolveVisitorName(EntityUid uid)
+    private string ResolveVisitorName(EntityUid uid, Entity<IdCardComponent>? card)
     {
-        if (_idCard.TryFindIdCard(uid, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName))
-            return card.Comp.FullName!;
+        if (card is { } idCard && !string.IsNullOrWhiteSpace(idCard.Comp.FullName))
+            return idCard.Comp.FullName!;
 
         return Identity.Name(uid, EntityManager);
     }

@@ -4,6 +4,8 @@ using Content.Server.Chat.Systems;
 using Content.Server.Electrocution;
 using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
+using Content.Shared.Dataset;
+using Content.Shared.Emag.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Robust.Shared.Audio.Systems;
@@ -31,6 +33,7 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     [Dependency] private ElectrocutionSystem _electrocution = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
+    [Dependency] private EmagSystem _emag = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -46,16 +49,17 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     }
 
     /// <summary>
-    /// Starts the reaction cooldown; returns false while the previous one is still running.
+    /// Starts the alarm feedback cooldown; returns false while the previous one is still running.
+    /// The action itself is not gated by this, only its sound, popup and sprite.
     /// </summary>
-    private bool TryStartCooldown(Entity<MetalDetectorComponent> ent, TimeSpan now)
+    private bool TryStartFeedback(Entity<MetalDetectorComponent> ent, TimeSpan now)
     {
-        DebugTools.Assert(ent.Comp.Cooldown >= TimeSpan.Zero);
+        DebugTools.Assert(ent.Comp.FeedbackCooldown >= TimeSpan.Zero);
 
-        if (now < ent.Comp.NextReaction)
+        if (now < ent.Comp.NextFeedback)
             return false;
 
-        ent.Comp.NextReaction = now + ent.Comp.Cooldown;
+        ent.Comp.NextFeedback = now + ent.Comp.FeedbackCooldown;
         return true;
     }
 
@@ -68,13 +72,22 @@ public sealed partial class MetalDetectorSystem : EntitySystem
         _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, hideChat: true);
     }
 
-    /// <summary>Picks a random localized phrase, optionally formatted with the visitor name.</summary>
-    private string RandomPhrase(LocId[] keys, string? name = null)
+    private void SayClear(Entity<MetalDetectorComponent> ent)
     {
-        if (keys.Length == 0)
+        Say(ent, Loc.GetString(ent.Comp.ClearMessage));
+    }
+
+    /// <summary>Picks a random phrase from a localized dataset, optionally formatted with the visitor name.</summary>
+    private string RandomPhrase(ProtoId<LocalizedDatasetPrototype> dataset, string? name = null)
+    {
+        if (string.IsNullOrEmpty(dataset.Id))
             return string.Empty;
 
-        var key = keys[_random.Next(keys.Length)];
+        var values = _prototypes.Index(dataset).Values;
+        if (values.Count == 0)
+            return string.Empty;
+
+        var key = values[_random.Next(values.Count)];
         return name == null
             ? Loc.GetString(key)
             : Loc.GetString(key, ("name", name));

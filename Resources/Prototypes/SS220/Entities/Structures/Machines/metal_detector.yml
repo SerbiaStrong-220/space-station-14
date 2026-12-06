@@ -42,6 +42,8 @@
           Off: { visible: false }
   # Панель проводов: один силовой провод, остальные пустышки.
   - type: WiresPanel
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
   - type: Wires
     boardName: wires-board-name-metaldetector
     layoutId: MetalDetectorWires
@@ -52,6 +54,7 @@
   # Кнопка включения доступна только службе безопасности.
   - type: AccessReader
     access: [["Security"]]
+    examinationText: metaldetector-access-examination
   - type: Rotatable
     rotateWhileAnchored: false
   - type: Transform
@@ -81,6 +84,7 @@
   - type: ApcPowerReceiver
     powerLoad: 250
   - type: Speech
+    speechVerb: Robotic
   - type: Tts
     voicePreferences:
       Silero: Janna
@@ -89,145 +93,31 @@
   - type: MetalDetector
     beep: /Audio/Machines/alarm.ogg
     tauntName: Ги-Ниус
-    tauntMessages:
-    - metaldetector-taunt-1
-    - metaldetector-taunt-2
-    - metaldetector-taunt-3
-    - metaldetector-taunt-4
-    - metaldetector-taunt-5
-    contraband:
-      # Contraband
-      - OrigamiBook
-      - ClothingEyesHudSyndicate
-      - ClothingEyesHudSyndicateAgent
-      - ClothingMaskGasVoiceChameleon
-      - ClothingHeadHelmetSyndicate
-      - ClothingOuterVestWeb
-      - ClothingOuterVestWebElite
-      - ClothingOuterArmorElectricity
-      - ClothingShoesBootsMagSyndie
-      - HypoDart
-      - ChemicalSynthesisKit
-      - Stimpack
-      - CyberPen
-      - EncryptionKeyBinarySyndicate
-      - NukeDiskFake
-      - StealthBox
-      - SyndieTrickyBomb
-      - PenSignaller
-      - CameraBug
-      - WhiteholeGrenade
-      - SlipocalypseClusterSoap
-      - RadioImplanter
-      - GatfruitSeeds
-      - FloraGatfruit
-      - TrashBananaPeelExplosiveUnarmed
-      - TrashBananaPeelExplosive
-      - HotPotato
-      - WetFloorSignMineExplosive
-      - MonkeyCubeBox
-      - SyndicateMicrowave
-      - ClothingOuterArmorCult
-      - ThiefBeacon
-      - Lockpick
-      - ClothingMaskGasSyndicate
-      - ThermalVisorChameleon
-      - ClothingShoesChameleonNoSlips
-      - ClothingSilentShoes
-      - WeaponTurretPeashooterSyndi
-
-      # Enemy equipment (S)
-      - EnergyDagger
-      - EnergySword
-      - EnergySwordDouble
-      - WeaponMiniEnergyCrossbow
-      - WeaponTurretSyndicateDisposable
-      - ClothingHandsGlovesNorthStar
-      - PenExplodingBox
-      - MobGrenadePenguin
-      - ElectricalDisruptionKit
-      - ClothingOuterHardsuitSyndie
-      - ClothingOuterHardsuitSyndieElite
-      - ClothingOuterHardsuitJuggernaut
-      - StimpackDQ
-      - Hypopen
-      - AgentIDCard
-      - EncryptionKeySyndie
-      - ChameleonProjector
-      - RadioJammer
-      - BorgModuleMartyr
-      - BorgModuleEsword
-      - BorgModuleSyndicateWeapon
-      - PinpointerSyndicateNuclear
-      - AccessBreaker
-      - Emag
-      - PowerSink
-      - UplinkImplanter
-      - FreedomImplanter
-      - DnaScramblerImplanter
-      - FakeMindShieldImplanter
-      - MindSlaveImplanter
-      - EmpImplanter
-      - ThermalVisionImplant
-      - StorageImplanter
-      - AdrenalImplant
-      - DnaCopyImplant
-      - SuicideChemicalImplant
-      - DABChemicalImplant
-      - ChemicalImplanter
-      - Telecrystal
-      - ClockworkShield
-      - MirrorShield
-      - WizardTeleportScroll
-      - WizardsGrimoire
-      - PonderingOrbWizard
-      - ClothingBeltWand
-      - ClothingOuterWizard
-      - ClothingHeadHatWizard
-      - SatchelThief
-      - EnergyKatana
-      - WeaponSniperMosin
-      - WeaponPistolViper
-      - WeaponPistolCobra
-      - WeaponRevolverPython
-      - ClothingHandsKnuckleDustersSyndicate
-      - BriefcaseSyndieSniperBundleFilled
-      - BriefcaseWeaponC20Filled
-      - BriefcaseWeaponBulldogFilled
-      - MobCatSyndy
-      - HoloparasiteInjector
-      - BibleNecronomicon
-      - BoxHoloclown
-      - ClothingHeadHelmetSpaceNinja
-      - ClothingEyesVisorNinja
-      - ClothingUniformJumpsuitNinja
-      - ClothingOuterSuitSpaceNinja
-      - ClothingHandsGlovesSpaceNinja
-      - ClothingShoesSpaceNinja
-      - ClothingBackpackSpaceNinja
-      - EmpGrenade
-      - GrenadeFlashBang
-      - SmokeGrenade
-      - C4
-      - GrenadeIncendiary
-      - GrenadeShrapnel
-      - ExGrenade
-      - SyndieMiniBomb
-      - ClusterGrenade
-      - HolyHandGrenade
-      - CaneSheathFilled
-      - SawAdvanced
-      - Mjollnir
-      - SingularityHammer
-      - WeaponWandPolymorphCarp
-      - WeaponWandLocker
-      - WeaponStaffPolymorphDoor
-      - AnimationStaff
-      - TraitorCodePaper
-      - ThrowingKnivesKit
-      - CombatBakeryKit
-      - EmptyChemicalImplant
-      - WeaponSniperHristov
+    tauntMessages: MetalDetectorTaunt
+    jobGreetings:
+      Captain: MetalDetectorGreetingCaptain
+      HeadOfPersonnel: MetalDetectorGreetingHop
+      ChiefEngineer: MetalDetectorGreetingCe
+      ChiefMedicalOfficer: MetalDetectorGreetingCmo
+      ResearchDirector: MetalDetectorGreetingRd
+      HeadOfSecurity: MetalDetectorGreetingHos
+      Quartermaster: MetalDetectorGreetingQm
+      Clown: MetalDetectorGreetingClown
+      NanoTrasenRepresentative: MetalDetectorGreetingNtrep
+      CentralCommandOfficial: MetalDetectorGreetingCentcom
+      CentcomFieldOfficer: MetalDetectorGreetingCentcom
+    jobContraband:
+      Captain: MetalDetectorContrabandCaptain
+      NanoTrasenRepresentative: MetalDetectorContrabandNtrep
+      Clown: MetalDetectorContrabandClown
+      CentralCommandOfficial: MetalDetectorContrabandCentcom
+      CentcomFieldOfficer: MetalDetectorContrabandCentcom
+    alwaysSpecialJobs:
+    - Captain
+    - NanoTrasenRepresentative
+    - CentralCommandOfficial
+    - CentcomFieldOfficer
+    contraband: MetalDetectorStandardContraband
   - type: Destructible
     thresholds:
     - trigger:
