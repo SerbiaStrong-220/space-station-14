@@ -4,9 +4,10 @@
   description: job-description-serviceworker
   playTimeTracker: JobServiceWorker
   requirements:
-  - !type:DepartmentTimeRequirement
-    department: Civilian
-    time: 0.5h
+  #SS220-revert-job-playtime begin
+  - !type:OverallPlaytimeRequirement
+    time: 1h
+  #SS220-revert-job-playtime end
   startingGear: ServiceWorkerGear
   experienceDefinition: ServiceWorkerRoleExperience # SS220-experience
   icon: "JobIconServiceWorker"

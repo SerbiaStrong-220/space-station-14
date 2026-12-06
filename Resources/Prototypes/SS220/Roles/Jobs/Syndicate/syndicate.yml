@@ -22,6 +22,9 @@
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 10h
+    - !type:RoleTimeRequirement
+      role: JobBorg
+      time: 10h
   applyTraits: false
   special:
   - !type:AddComponentSpecial

@@ -22,4 +22,4 @@
   playTimeTracker: AntagSpiderQueenServant
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 1h
+      time: 5h
