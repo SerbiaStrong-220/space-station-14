@@ -55,6 +55,7 @@ namespace Content.Server.Preferences.Managers
         // Cache player prefs on the server so we don't need as much async hell related to them.
         private readonly Dictionary<NetUserId, PlayerPrefData> _cachedPlayerPrefs =
             new();
+        private readonly Dictionary<NetUserId, Task> _characterWrites = new(); //SS220-third-floppa-iteration
 
         private ISawmill _sawmill = default!;
         // private int MaxCharacterSlots => _cfg.GetCVar(CCVars.GameMaxCharacterSlots); // Corvax-Sponsors
@@ -217,7 +218,14 @@ namespace Content.Server.Preferences.Managers
             );
         }
 
+        //SS220-third-floppa-iteration begin
         private async void HandleSelectCharacterMessage(MsgSelectCharacter message)
+        {
+            await RunCharacterWrite(message.MsgChannel, () => SelectCharacter(message));
+        }
+
+        private async Task SelectCharacter(MsgSelectCharacter message)
+        //SS220-third-floppa-iteration end
         {
             var index = message.SelectedCharacterIndex;
             var userId = message.MsgChannel.UserId;
@@ -270,26 +278,57 @@ namespace Content.Server.Preferences.Managers
             //SS220-third-floppa-iteration end
         }
 
-        public async Task<LocId?> SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile) //SS220-third-floppa-iteration
+        //SS220-third-floppa-iteration begin
+        public async Task<LocId?> SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile)
         {
+            if (!_playerManager.TryGetSessionById(userId, out var session))
+                return "character-save-failed";
+
+            LocId? error = "character-save-failed";
+            await RunCharacterWrite(session.Channel, async () => error = await SaveProfile(session, slot, profile));
+            return error;
+        }
+
+        private async Task RunCharacterWrite(INetChannel channel, Func<Task> write)
+        {
+            var userId = channel.UserId;
+            var previous = _characterWrites.GetValueOrDefault(userId, Task.CompletedTask);
+            var completed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _characterWrites[userId] = completed.Task;
+
+            try
+            {
+                await previous;
+                if (channel.IsConnected && _playerManager.TryGetSessionById(userId, out var session) &&
+                    ReferenceEquals(session.Channel, channel))
+                {
+                    await write();
+                }
+            }
+            finally
+            {
+                if (ReferenceEquals(_characterWrites[userId], completed.Task))
+                    _characterWrites.Remove(userId);
+
+                completed.SetResult();
+            }
+        }
+
+        private async Task<LocId?> SaveProfile(ICommonSession session, int slot, HumanoidCharacterProfile profile)
+        {
+            var userId = session.UserId;
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
                 _sawmill.Error($"Tried to modify user {userId} preferences before they loaded.");
-                return "character-save-failed"; //SS220-third-floppa-iteration
+                return "character-save-failed";
             }
 
             if (slot < 0 || slot >= GetMaxUserCharacterSlots(userId)) // Corvax-Sponsors
             {
-                return "character-save-failed"; //SS220-third-floppa-iteration
+                return "character-save-failed";
             }
 
             var curPrefs = prefsData.Prefs!;
-            var session = _playerManager.GetSessionById(userId);
-
-            //SS220-third-floppa-iteration begin
-            if (session == null)
-                return "character-save-failed";
-
             var requiresSponsor = _prototypeManager.TryIndex(profile.Species, out var species) && species.RequiresSponsor;
             if (requiresSponsor)
             {
@@ -302,19 +341,11 @@ namespace Content.Server.Preferences.Managers
                     return "sponsor-character-save-round-started";
                 }
             }
-            //SS220-third-floppa-iteration end
-
             profile.EnsureValid(session, _dependencies);
 
-            var profiles = new Dictionary<int, HumanoidCharacterProfile>(curPrefs.Characters)
-            {
-                [slot] = profile
-            };
+            if (!requiresSponsor)
+                PublishProfile(prefsData, slot, profile);
 
-            var selectedSlot = requiresSponsor ? curPrefs.SelectedCharacterIndex : slot; //SS220-third-floppa-iteration
-            prefsData.Prefs = new PlayerPreferences(profiles, selectedSlot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
-
-            //SS220-third-floppa-iteration begin
             if (ShouldStorePrefs(session.Channel.AuthType))
             {
                 try
@@ -324,26 +355,24 @@ namespace Content.Server.Preferences.Managers
                 catch (Exception exception) when (requiresSponsor)
                 {
                     _sawmill.Error($"Failed to save character slot {slot} for {userId}: {exception}");
-                    var latest = prefsData.Prefs!;
-                    if (ReferenceEquals(latest.Characters.GetValueOrDefault(slot), profile))
-                    {
-                        var restored = new Dictionary<int, HumanoidCharacterProfile>(latest.Characters);
-                        if (curPrefs.Characters.TryGetValue(slot, out var previous))
-                            restored[slot] = previous;
-                        else
-                            restored.Remove(slot);
-
-                        prefsData.Prefs = new PlayerPreferences(restored, latest.SelectedCharacterIndex,
-                            latest.AdminOOCColor, latest.ConstructionFavorites);
-                    }
-
                     return "character-save-failed";
                 }
             }
 
+            if (requiresSponsor)
+                PublishProfile(prefsData, slot, profile);
+
             return null;
-            //SS220-third-floppa-iteration end
         }
+
+        private static void PublishProfile(PlayerPrefData prefsData, int slot, HumanoidCharacterProfile profile)
+        {
+            var latest = prefsData.Prefs!;
+            var profiles = new Dictionary<int, HumanoidCharacterProfile>(latest.Characters) { [slot] = profile };
+            prefsData.Prefs = new PlayerPreferences(profiles, latest.SelectedCharacterIndex,
+                latest.AdminOOCColor, latest.ConstructionFavorites);
+        }
+        //SS220-third-floppa-iteration end
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)
         {
@@ -361,7 +390,14 @@ namespace Content.Server.Preferences.Managers
                 await _db.SaveConstructionFavoritesAsync(userId, favorites);
         }
 
+        //SS220-third-floppa-iteration begin
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)
+        {
+            await RunCharacterWrite(message.MsgChannel, () => DeleteCharacter(message));
+        }
+
+        private async Task DeleteCharacter(MsgDeleteCharacter message)
+        //SS220-third-floppa-iteration end
         {
             var slot = message.Slot;
             var userId = message.MsgChannel.UserId;
@@ -465,17 +501,16 @@ namespace Content.Server.Preferences.Managers
             }
             else
             {
+                //SS220-third-floppa-iteration begin
                 var prefsData = new PlayerPrefData();
-                var loadTask = LoadPrefs();
                 _cachedPlayerPrefs[session.UserId] = prefsData;
 
-                await loadTask;
+                if (_characterWrites.TryGetValue(session.UserId, out var pendingWrite))
+                    await pendingWrite.WaitAsync(cancel);
 
-                async Task LoadPrefs()
-                {
-                    var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel);
-                    prefsData.Prefs = ConvertPreferences(prefs);
-                }
+                var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel);
+                prefsData.Prefs = ConvertPreferences(prefs);
+                //SS220-third-floppa-iteration end
             }
         }
 

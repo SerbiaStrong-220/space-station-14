@@ -53,8 +53,19 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
         //SS220-third-floppa-iteration end
 
         args.Entity = Spawn(species.Prototype);
-        if (profile?.WithSpecies(species.ID) is { } humanoidProfile)
+        if (profile is { } humanoidProfile) //SS220-third-floppa-iteration
         {
+            //SS220-third-floppa-iteration begin
+            if (humanoidProfile.Species != species.ID)
+            {
+                var sex = species.Sexes.Contains(humanoidProfile.Sex) ? humanoidProfile.Sex : species.Sexes[0];
+                humanoidProfile = humanoidProfile.WithSpecies(species.ID)
+                    .WithSex(sex)
+                    .WithAge(Math.Clamp(humanoidProfile.Age, species.MinAge, species.MaxAge))
+                    .WithCharacterAppearance(HumanoidCharacterAppearance.DefaultWithSpecies(species.ID, sex));
+            }
+            //SS220-third-floppa-iteration end
+
             _visualBody.ApplyProfileTo(args.Entity.Value, humanoidProfile);
             _humanoidProfile.ApplyProfileTo(args.Entity.Value, humanoidProfile);
         }

@@ -83,11 +83,11 @@ namespace Content.Client.Lobby
                 Slot = slot
             };
             //SS220-third-floppa-iteration begin
-            if (_sponsorSaves.ContainsKey(slot))
-                return "character-save-pending";
-
             if (_prototypes.Index(profile.Species).RequiresSponsor)
             {
+                if (_sponsorSaves.ContainsKey(slot))
+                    return "character-save-pending";
+
                 var previous = Preferences.Characters.GetValueOrDefault(slot);
                 var save = new TaskCompletionSource<LocId?>();
                 _sponsorSaves.Add(slot, save);
