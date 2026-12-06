@@ -132,6 +132,21 @@ public sealed partial class InjectorSystem : EntitySystem
         var cur = injector.Comp.CurrentTransferAmount;
         var toggleAmount = cur == max ? min : max;
 
+        // SS220 injector-quick-transfer bgn
+        var quickAmounts = activeMode.QuickTransferAmounts;
+
+        if (quickAmounts != null && quickAmounts.Count > 0)
+        {
+            var currentIndex = -1;
+
+            if (cur != null)
+                currentIndex = quickAmounts.IndexOf(cur.Value);
+
+            var nextIndex = (currentIndex + 1) % quickAmounts.Count;
+            toggleAmount = quickAmounts[nextIndex];
+        }
+        // SS220 injector-quick-transfer end
+
         var priority = 0;
 
         if (activeMode.TransferAmounts.Count > 1)
