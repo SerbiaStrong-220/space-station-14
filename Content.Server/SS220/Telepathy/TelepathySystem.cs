@@ -29,7 +29,7 @@ public sealed partial class TelepathySystem : EntitySystem
     /// <summary>
     /// Maps each private channel ID to the prototype that defines its display and hearing settings.
     /// </summary>
-    private readonly SortedDictionary<ProtoId<TelepathyChannelPrototype>, ProtoId<TelepathyChannelPrototype>> _dynamicChannels = new();
+    private readonly SortedDictionary<ProtoId<TelepathyChannelPrototype>, ProtoId<TelepathyChannelPrototype>> _dynamicChannels = [];
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -122,10 +122,10 @@ public sealed partial class TelepathySystem : EntitySystem
 
     private void SendMessageToEveryoneWithRightChannel(ProtoId<TelepathyChannelPrototype> rightTelepathyChannel, string message, EntityUid? senderUid)
     {
-        var hearingChannel = _dynamicChannels.GetValueOrDefault(rightTelepathyChannel, rightTelepathyChannel);
-        if (!_prototype.TryIndex(hearingChannel, out var prototype))
+        var hearingChannelPrototype = _dynamicChannels.GetValueOrDefault(rightTelepathyChannel, rightTelepathyChannel);
+        if (!_prototype.TryIndex(hearingChannelPrototype, out var prototype))
         {
-            Log.Error($"Tried to send a message on channel {rightTelepathyChannel} with unknown telepathy prototype {hearingChannel}");
+            Log.Error($"Tried to send a message on channel {rightTelepathyChannel} with unknown telepathy prototype {hearingChannelPrototype}");
             return;
         }
 
@@ -148,11 +148,12 @@ public sealed partial class TelepathySystem : EntitySystem
         else
             _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Announce telepathy message: {message}, were send in telepathy channel: {rightTelepathyChannel.Id}");
 
-        if (senderUid != null && HasComp<TtsComponent>(senderUid))
-        {
-            RaiseLocalEvent(new TelepathySpokeEvent(
-                senderUid.Value, message, [.. telephatyTtsRecievers], rightTelepathyChannel, hearingChannel));
-        }
+        if (senderUid == null || !HasComp<TtsComponent>(senderUid))
+            return;
+
+        var ev = new TelepathySpokeEvent(
+            senderUid.Value, message, [.. telephatyTtsRecievers], rightTelepathyChannel, hearingChannelPrototype);
+        RaiseLocalEvent(ref ev);
     }
 
 

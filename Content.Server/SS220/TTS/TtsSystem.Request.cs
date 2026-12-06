@@ -78,8 +78,8 @@ public struct TtsTelepathyRequest : ITtsRequest
 {
     public required TtsEntitySpeakerData SpeakerData;
     public required string Text;
-    public required ProtoId<TelepathyChannelPrototype> Channel;
-    public required ProtoId<TelepathyChannelPrototype> HearingChannel;
+    public required ProtoId<TelepathyChannelPrototype> ChannelId;
+    public required ProtoId<TelepathyChannelPrototype> HearingChannelPrototype;
     public required HashSet<ICommonSession> Receivers;
 }
 

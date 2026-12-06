@@ -130,7 +130,7 @@ public partial class TtsSystem
         }
     }
 
-    private void OnTelepathySpoke(TelepathySpokeEvent args)
+    private void OnTelepathySpoke(ref TelepathySpokeEvent args)
     {
         if (args.Receivers.Length == 0)
             return;
@@ -142,8 +142,8 @@ public partial class TtsSystem
         {
             SpeakerData = speakerData.Value,
             Text = args.Message,
-            Channel = args.Channel,
-            HearingChannel = args.HearingChannel,
+            ChannelId = args.ChannelId,
+            HearingChannelPrototype = args.HearingChannelPrototype,
             Receivers = [.. EntitiesToSessions(args.Receivers)],
         };
 

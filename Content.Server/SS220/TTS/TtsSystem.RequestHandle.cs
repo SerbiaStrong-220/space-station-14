@@ -245,8 +245,8 @@ public partial class TtsSystem
                 if (entity == null)
                     return false;
 
-                var ev = new TelepathyTtsSendAttemptEvent(request.HearingChannel);
-                RaiseLocalEvent(entity.Value, ev);
+                var ev = new TelepathyTtsSendAttemptEvent(request.HearingChannelPrototype);
+                RaiseLocalEvent(entity.Value, ref ev);
 
                 return !ev.Cancelled;
             });
@@ -269,7 +269,7 @@ public partial class TtsSystem
                     Provider = request.SpeakerData.Voice.Provider,
                     Source = request.SpeakerData.NetSpeaker,
                     PlayEntity = GetNetEntity(receiver.AttachedEntity),
-                    ChannelPrototype = request.Channel.Id,
+                    ChannelPrototype = request.ChannelId.Id,
                 }
             });
 
