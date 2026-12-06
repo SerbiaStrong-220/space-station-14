@@ -9,4 +9,4 @@
   playTimeTracker: CultistOfYogg
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 5h
+    time: 20h
