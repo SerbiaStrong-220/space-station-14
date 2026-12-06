@@ -1,0 +1,30 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [ BaseSyndicateContraband, ClothingBeltMilitaryWebbing ]
+  id: ClothingBeltSuicide
+  name: suicide belt
+  description: A chest rig wired up to detonate every explosive stored in it at once.
+  components:
+  - type: Clothing
+    equipDelay: 3
+    unequipDelay: 6
+  - type: Storage
+    whitelist:
+      tags:
+      - HandGrenade
+      components:
+      - ExplodeOnTrigger
+  - type: SuicideBelt
+  - type: ActionGrant
+    actions:
+    - ActionDetonateSuicideBelt
+  - type: ItemActionGrant
+    actions:
+    - ActionDetonateSuicideBelt
+    activeIfWorn: true
+  - type: TriggerOnSignal
+  - type: DeviceLinkSink
+    ports:
+    - Trigger
+    triggerOnLink: false

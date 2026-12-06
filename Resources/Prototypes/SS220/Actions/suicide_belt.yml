@@ -1,0 +1,17 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseSuicideAction
+  id: ActionDetonateSuicideBelt
+  name: Detonate suicide belt
+  description: Detonates every explosive in your belt at once.
+  components:
+  - type: Action
+    checkConsciousness: true
+    itemIconStyle: BigAction
+    priority: -20
+    icon:
+      sprite: Actions/Implants/implants.rsi
+      state: explosive
+  - type: InstantAction
+    event: !type:DetonateSuicideBeltEvent
