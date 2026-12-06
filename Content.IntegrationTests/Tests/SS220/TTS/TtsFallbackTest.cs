@@ -103,7 +103,7 @@ public sealed class TtsFallbackTest : GameTest
             Assert.That(voices, Has.Length.EqualTo(83));
             Assert.That(voices.All(voice => voice.Requirement is null or TtsSexRequirement), Is.True,
                 "Huskey21 voices must not require a sponsor tier yet.");
-            Assert.That(voices.Single(voice => voice.Speaker == "cavejohnson").LocalizedName,
+            Assert.That(voices.Single(voice => voice.Speaker == "cavejohnson").Name,
                 Is.EqualTo("Кейв Джонсон"));
             Assert.That(preferences.Select(pair => pair.Key),
                 Is.EqualTo(new[] { TtsProvider.Silero, TtsProvider.Huskey21, TtsProvider.NTTS }),
