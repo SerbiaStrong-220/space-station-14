@@ -9,7 +9,7 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared.SS220.CentComm;
 
-public abstract class SharedCentCommEyeConsoleSystem : EntitySystem
+public abstract partial class SharedCentCommEyeConsoleSystem : EntitySystem
 {
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -58,9 +58,7 @@ public abstract class SharedCentCommEyeConsoleSystem : EntitySystem
         StartObserving(ent, args.User);
     }
 
-    protected virtual void StartObserving(Entity<CentCommEyeConsoleComponent> ent, EntityUid user)
-    {
-    }
+    protected virtual void StartObserving(Entity<CentCommEyeConsoleComponent> ent, EntityUid user) { }
 
     private void OnEyeInteractionAttempt(Entity<CentCommEyeComponent> ent, ref InteractionAttemptEvent args)
     {

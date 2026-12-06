@@ -7,9 +7,9 @@
   - Incorporeal
   - BaseMob
   id: CentCommObserverEye
+  categories: [ HideSpawnMenu, DoNotMap ]
   name: CentComm observation eye
   description: A Central Command viewer.
-  categories: [ HideSpawnMenu, DoNotMap ]
   components:
   - type: ContentEye
     maxZoom: 1.44,1.44
@@ -50,6 +50,11 @@
     knowAllLanguages: true
   - type: HallucinationImmune
   - type: CentCommEye
+  - type: ActionGrant
+    actions:
+    - ActionCentCommEyeReturn
+    - ActionToggleRadioChannelsUI
+    - ActionToggleLighting
   - type: PointLight
     netsync: false
     radius: 6

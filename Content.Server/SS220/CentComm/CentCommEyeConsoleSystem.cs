@@ -8,6 +8,7 @@ using Content.Shared.Actions;
 using Content.Shared.Follower;
 using Content.Shared.Follower.Components;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Popups;
 using Content.Shared.Power;
@@ -17,7 +18,6 @@ using Robust.Server.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using System.Linq;
 
@@ -39,10 +39,6 @@ public sealed partial class CentCommEyeConsoleSystem : SharedCentCommEyeConsoleS
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private PvsOverrideSystem _pvsOverride = default!;
     [Dependency] private ViewSubscriberSystem _viewSubscriber = default!;
-
-    private static readonly EntProtoId ReturnAction = "ActionCentCommEyeReturn";
-    private static readonly EntProtoId ChannelsAction = "ActionToggleRadioChannelsUI";
-    private static readonly EntProtoId LightingAction = "ActionToggleLighting";
 
     public override void Initialize()
     {
@@ -66,29 +62,44 @@ public sealed partial class CentCommEyeConsoleSystem : SharedCentCommEyeConsoleS
 
     protected override void StartObserving(Entity<CentCommEyeConsoleComponent> ent, EntityUid user)
     {
-        if (!TryAttach(ent, user))
-            _popup.PopupEntity(Loc.GetString("centcomm-eye-console-no-station"), ent, user);
+        if (!TryAttach(ent, user, out var error) && error is { } msg)
+            _popup.PopupEntity(Loc.GetString(msg), ent, user);
     }
 
     /// <summary>
     /// Attaches the console user's mind to the eye.
     /// </summary>
-    private bool TryAttach(Entity<CentCommEyeConsoleComponent> ent, EntityUid user)
+    /// <param name="error">Message for the user, null if there's nothing to show.</param>
+    private bool TryAttach(Entity<CentCommEyeConsoleComponent> ent, EntityUid user, out LocId? error)
     {
+        error = null;
+
         if (!_mind.TryGetMind(user, out var mindId, out var mind) || mind.VisitingEntity != null)
             return false;
 
         if (ent.Comp.Eye is not { } eye || !Exists(eye))
         {
             if (GetObservationTarget(ent) is not { } coords)
+            {
+                error = "centcomm-eye-console-no-station";
                 return false;
+            }
 
             eye = SpawnEye(ent, coords);
+            ent.Comp.Eye = eye;
+            Dirty(ent);
         }
 
-        EnsureComp<CentCommEyeOperatorComponent>(user).Console = ent.Owner;
+        // The eye may be already occupied
+        if (HasComp<VisitingMindComponent>(eye))
+        {
+            error = "centcomm-eye-console-in-use";
+            return false;
+        }
 
-        ent.Comp.Eye = eye;
+        _mind.Visit(mindId, eye, mind);
+
+        EnsureComp<CentCommEyeOperatorComponent>(user).Console = ent.Owner;
         ent.Comp.User = user;
         Dirty(ent);
 
@@ -101,7 +112,6 @@ public sealed partial class CentCommEyeConsoleSystem : SharedCentCommEyeConsoleS
             SetActionsForceSend(eye, session, true);
         }
 
-        _mind.Visit(mindId, eye, mind);
         TransferFollowers(user, eye);
 
         return true;
@@ -123,20 +133,12 @@ public sealed partial class CentCommEyeConsoleSystem : SharedCentCommEyeConsoleS
     }
 
     /// <summary>
-    /// Set up the eye and its actions.
+    /// Set up the eye. Actions are handled by <see cref="ActionGrantComponent"/>.
     /// </summary>
     private EntityUid SpawnEye(Entity<CentCommEyeConsoleComponent> ent, EntityCoordinates coords)
     {
         var eye = SpawnAtPosition(ent.Comp.EyeProto, coords);
-
-        var eyeComp = EnsureComp<CentCommEyeComponent>(eye);
-        eyeComp.Console = ent.Owner;
-
-        // The actions on the eye, which are available to the operator.
-        _actions.AddAction(eye, ref eyeComp.ReturnActionEntity, ReturnAction);
-        _actions.AddAction(eye, ref eyeComp.ChannelsActionEntity, ChannelsAction);
-        _actions.AddAction(eye, ref eyeComp.LightingActionEntity, LightingAction);
-
+        EnsureComp<CentCommEyeComponent>(eye).Console = ent.Owner;
         return eye;
     }
 

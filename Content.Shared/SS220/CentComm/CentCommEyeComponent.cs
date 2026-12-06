@@ -14,22 +14,4 @@ public sealed partial class CentCommEyeComponent : Component
     /// </summary>
     [ViewVariables]
     public EntityUid Console;
-
-    /// <summary>
-    /// "Return to body" action.
-    /// </summary>
-    [ViewVariables]
-    public EntityUid? ReturnActionEntity;
-
-    /// <summary>
-    /// Radio channel filter action
-    /// </summary>
-    [ViewVariables]
-    public EntityUid? ChannelsActionEntity;
-
-    /// <summary>
-    /// Lighting toggle action, the same one ghosts have.
-    /// </summary>
-    [ViewVariables]
-    public EntityUid? LightingActionEntity;
 }
