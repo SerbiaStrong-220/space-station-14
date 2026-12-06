@@ -4,8 +4,9 @@
   description: job-description-serviceworker
   playTimeTracker: JobServiceWorker
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 1h # SS220-RoleTime 2
+  - !type:DepartmentTimeRequirement
+    department: Civilian
+    time: 0.5h
   startingGear: ServiceWorkerGear
   experienceDefinition: ServiceWorkerRoleExperience # SS220-experience
   icon: "JobIconServiceWorker"

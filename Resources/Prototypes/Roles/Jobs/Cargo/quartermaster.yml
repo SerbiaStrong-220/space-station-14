@@ -4,26 +4,16 @@
   description: job-description-qm
   playTimeTracker: JobQuartermaster
   requirements:
-    #SS220 requirements begin
-    # off
-    # - !type:RoleTimeRequirement
-    #   role: JobCargoTechnician
-    #   time: 18000 #5 hrs
-    # - !type:RoleTimeRequirement
-    #   role: JobSalvageSpecialist
-    #   time: 9000 #2.5 hrs
-    # - !type:DepartmentTimeRequirement
-    #   department: Cargo
-    #   time: 36000 #10 hours
-    # off
-    - !type:DepartmentTimeRequirement
-      department: Cargo
-      time: 30h # SS220-RoleTime
+    - !type:RoleTimeRequirement
+      role: JobCargoTechnician
+      time: 5h
     - !type:RoleTimeRequirement
       role: JobSalvageSpecialist
-      time: 5h # SS220-RoleTime 2
-    - !type:OverallPlaytimeRequirement
-      time: 50h # SS220-RoleTime
+      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Cargo
+      time: 10h
+    #SS220 requirements begin
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC

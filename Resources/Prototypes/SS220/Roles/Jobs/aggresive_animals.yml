@@ -6,7 +6,7 @@
   setPreference: false
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 20h
+    time: 5h
 
 - type: job
   id: SpaceDragon
@@ -17,4 +17,4 @@
   setPreference: false
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 20h
+    time: 5h

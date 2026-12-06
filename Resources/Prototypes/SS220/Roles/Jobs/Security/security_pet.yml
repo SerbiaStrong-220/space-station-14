@@ -8,6 +8,6 @@
   requirements:
   - !type:DepartmentTimeRequirement
     department: Security
-    time: 10h
+    time: 2.5h
   icon: "JobIconSecurityCadet"
   canBeAntag: false

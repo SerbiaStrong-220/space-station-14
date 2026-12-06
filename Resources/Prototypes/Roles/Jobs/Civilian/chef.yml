@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Civilian
-      time: 5h # SS220-RoleTime
+      time: 0.5h
   startingGear: ChefGear
   experienceDefinition: ChefRoleExperience # SS220-experience
   icon: "JobIconChef"

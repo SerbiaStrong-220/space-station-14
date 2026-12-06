@@ -4,9 +4,8 @@
   description: job-description-lawyer
   playTimeTracker: JobLawyer
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 10h # SS220-RoleTime 2
+    - !type:OverallPlaytimeRequirement
+      time: 2.5h
   startingGear: LawyerGear
   experienceDefinition: LawyerRoleExperience # SS220-experience
   setPreference: true # SS220 return-of-the-lawyer

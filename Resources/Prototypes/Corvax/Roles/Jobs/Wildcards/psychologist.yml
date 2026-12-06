@@ -3,10 +3,6 @@
   name: job-name-psychologist
   description: job-description-psychologist
   playTimeTracker: JobPsychologist
-  requirements:
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 18000 # SS220-RoleTime
   startingGear: PsychologistGear
   experienceDefinition: PsychologistRoleExperience # SS220-experience
   icon: "JobIconPsychologist"

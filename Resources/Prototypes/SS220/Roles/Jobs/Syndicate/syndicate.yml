@@ -21,9 +21,6 @@
   playTimeTracker: AntagSyndicateBorg # Your syndie/NT views also influence your work :pepeAngry:
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 20h
-    - !type:RoleTimeRequirement
-      role: JobBorg
       time: 10h
   applyTraits: false
   special:
@@ -40,7 +37,7 @@
   playTimeTracker: AntagSyndicateReinforcement
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 72000
+      time: 5h
   special:
   - !type:AddComponentSpecial
     components:

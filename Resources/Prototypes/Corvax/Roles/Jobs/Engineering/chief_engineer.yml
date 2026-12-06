@@ -4,21 +4,16 @@
   description: job-description-ce
   playTimeTracker: JobChiefEngineer
   requirements:
-    # SS220 Role requirements begin
-    # off
-    # - !type:RoleTimeRequirement
-    #   role: JobAtmosphericTechnician
-    #   time: 9000 #2.5 hrs
-    # - !type:RoleTimeRequirement
-    #   role: JobStationEngineer
-    #   time: 18000 #5 hrs
-    # - !type:DepartmentTimeRequirement
-    #   department: Engineering
-    #   time: 36000 #10 hrs
-    # off
+    - !type:RoleTimeRequirement
+      role: JobAtmosphericTechnician
+      time: 2.5h
+    - !type:RoleTimeRequirement
+      role: JobStationEngineer
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Engineering
-      time: 180000 # SS220-RoleTime
+      time: 10h
+    # SS220 Role requirements begin
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC

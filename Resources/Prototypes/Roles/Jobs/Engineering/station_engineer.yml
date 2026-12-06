@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Engineering
-      time: 5h # SS220-RoleTime
+      time: 2.5h
   startingGear: StationEngineerGear
   experienceDefinition: StationEngineerRoleExperience # SS220-experience
   icon: "JobIconStationEngineer"
