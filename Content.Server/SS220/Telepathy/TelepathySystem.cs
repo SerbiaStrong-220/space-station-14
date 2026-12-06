@@ -85,7 +85,7 @@ public sealed partial class TelepathySystem : EntitySystem
     /// </summary>
     public ProtoId<TelepathyChannelPrototype> TakeUniqueTelepathyChannel(ProtoId<TelepathyChannelPrototype> channelPrototype)
     {
-        var id = Loc.GetString("unique-telepathy-proto-id", ("id", _dynamicChannels.Count));
+        ProtoId<TelepathyChannelPrototype> id = $"unique-telepathy-{Guid.NewGuid():N}";
         _dynamicChannels.Add(id, channelPrototype);
 
         Log.Debug($"The channel with ID {id} was added to dynamics ones and used.");
