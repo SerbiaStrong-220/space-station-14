@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Collections.Frozen;
 using Content.Shared.Emag.Systems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
@@ -10,6 +11,7 @@ using Robust.Shared.Localization;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.MetalDetector;
 
@@ -36,50 +38,53 @@ public sealed partial class MetalDetectorSystem
         "metaldetector-contraband-centcom-5",
     ];
 
-    private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobGreetings = new()
-    {
-        ["Captain"] = ["metaldetector-job-captain"],
-        ["HeadOfPersonnel"] = ["metaldetector-job-hop"],
-        ["ChiefEngineer"] = ["metaldetector-job-ce"],
-        ["ChiefMedicalOfficer"] = ["metaldetector-job-cmo"],
-        ["ResearchDirector"] = ["metaldetector-job-rd"],
-        ["HeadOfSecurity"] = ["metaldetector-job-hos"],
-        ["Quartermaster"] = ["metaldetector-job-qm"],
-        ["Clown"] = ["metaldetector-clown-good"],
-        ["NanoTrasenRepresentative"] = ["metaldetector-job-ntrep"],
-        ["CentralCommandOfficial"] = CentcomGreetings,
-        ["CentcomFieldOfficer"] = CentcomGreetings,
-    };
+    private static readonly FrozenDictionary<ProtoId<JobPrototype>, LocId[]> JobGreetings =
+        new Dictionary<ProtoId<JobPrototype>, LocId[]>
+        {
+            ["Captain"] = ["metaldetector-job-captain"],
+            ["HeadOfPersonnel"] = ["metaldetector-job-hop"],
+            ["ChiefEngineer"] = ["metaldetector-job-ce"],
+            ["ChiefMedicalOfficer"] = ["metaldetector-job-cmo"],
+            ["ResearchDirector"] = ["metaldetector-job-rd"],
+            ["HeadOfSecurity"] = ["metaldetector-job-hos"],
+            ["Quartermaster"] = ["metaldetector-job-qm"],
+            ["Clown"] = ["metaldetector-clown-good"],
+            ["NanoTrasenRepresentative"] = ["metaldetector-job-ntrep"],
+            ["CentralCommandOfficial"] = CentcomGreetings,
+            ["CentcomFieldOfficer"] = CentcomGreetings,
+        }.ToFrozenDictionary();
 
-    private static readonly Dictionary<ProtoId<JobPrototype>, LocId[]> JobContraband = new()
-    {
-        ["Captain"] =
-        [
-            "metaldetector-contraband-captain-1",
-            "metaldetector-contraband-captain-2",
-            "metaldetector-contraband-captain-3",
-        ],
-        ["NanoTrasenRepresentative"] =
-        [
-            "metaldetector-contraband-ntrep-1",
-            "metaldetector-contraband-ntrep-2",
-            "metaldetector-contraband-ntrep-3",
-        ],
-        ["Clown"] = ["metaldetector-clown-bad"],
-        ["CentralCommandOfficial"] = CentcomContraband,
-        ["CentcomFieldOfficer"] = CentcomContraband,
-    };
+    private static readonly FrozenDictionary<ProtoId<JobPrototype>, LocId[]> JobContraband =
+        new Dictionary<ProtoId<JobPrototype>, LocId[]>
+        {
+            ["Captain"] =
+            [
+                "metaldetector-contraband-captain-1",
+                "metaldetector-contraband-captain-2",
+                "metaldetector-contraband-captain-3",
+            ],
+            ["NanoTrasenRepresentative"] =
+            [
+                "metaldetector-contraband-ntrep-1",
+                "metaldetector-contraband-ntrep-2",
+                "metaldetector-contraband-ntrep-3",
+            ],
+            ["Clown"] = ["metaldetector-clown-bad"],
+            ["CentralCommandOfficial"] = CentcomContraband,
+            ["CentcomFieldOfficer"] = CentcomContraband,
+        }.ToFrozenDictionary();
 
     /// <summary>
     /// Jobs that always get their own lines: the captain and the corporate representatives.
     /// </summary>
-    private static readonly HashSet<ProtoId<JobPrototype>> AlwaysSpecialJobs =
-    [
-        "Captain",
-        "NanoTrasenRepresentative",
-        "CentralCommandOfficial",
-        "CentcomFieldOfficer",
-    ];
+    private static readonly FrozenSet<ProtoId<JobPrototype>> AlwaysSpecialJobs =
+        new HashSet<ProtoId<JobPrototype>>
+        {
+            "Captain",
+            "NanoTrasenRepresentative",
+            "CentralCommandOfficial",
+            "CentcomFieldOfficer",
+        }.ToFrozenSet();
 
     private void InitializeResponses()
     {
@@ -151,7 +156,7 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetGreeting(EntityUid uid, MetalDetectorComponent comp)
     {
-        var name = GetIdName(uid);
+        var name = ResolveVisitorName(uid);
         return TryPickJobLine(uid, comp, JobGreetings, name) ?? Loc.GetString(comp.ClearMessage);
     }
 
@@ -178,7 +183,7 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private string GetContrabandMessage(EntityUid uid, MetalDetectorComponent comp)
     {
-        var name = GetIdName(uid);
+        var name = ResolveVisitorName(uid);
         return TryPickJobLine(uid, comp, JobContraband, name) ?? RandomPhrase(comp.ContrabandMessages, name);
     }
 
@@ -190,6 +195,8 @@ public sealed partial class MetalDetectorSystem
         IReadOnlyDictionary<ProtoId<JobPrototype>, LocId[]> table,
         string name)
     {
+        DebugTools.Assert(comp.SpecialPhraseChance is >= 0f and <= 1f);
+
         if (!TryGetJob(uid, out var job))
             return null;
 
@@ -239,7 +246,7 @@ public sealed partial class MetalDetectorSystem
     }
 
     /// <summary>Full name from the ID card, falling back to the entity name.</summary>
-    private string GetIdName(EntityUid uid)
+    private string ResolveVisitorName(EntityUid uid)
     {
         if (_idCard.TryFindIdCard(uid, out var card) && !string.IsNullOrWhiteSpace(card.Comp.FullName))
             return card.Comp.FullName!;

@@ -12,6 +12,7 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.MetalDetector;
 
@@ -49,10 +50,12 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     /// </summary>
     private bool TryStartCooldown(Entity<MetalDetectorComponent> ent, TimeSpan now)
     {
-        if (now < ent.Comp.NextAlarm)
+        DebugTools.Assert(ent.Comp.Cooldown >= TimeSpan.Zero);
+
+        if (now < ent.Comp.NextReaction)
             return false;
 
-        ent.Comp.NextAlarm = now + ent.Comp.Cooldown;
+        ent.Comp.NextReaction = now + ent.Comp.Cooldown;
         return true;
     }
 

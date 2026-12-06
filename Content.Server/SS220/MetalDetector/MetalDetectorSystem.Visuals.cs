@@ -61,7 +61,10 @@ public sealed partial class MetalDetectorSystem
             if (_timing.CurTime >= ent.Comp.NextNoAccessPopup)
             {
                 ent.Comp.NextNoAccessPopup = _timing.CurTime + ent.Comp.NoAccessPopupCooldown;
-                _popup.PopupEntity(Loc.GetString(ent.Comp.NoAccessPopup), ent.Owner, args.User, PopupType.MediumCaution);
+                _popup.PopupEntity(Loc.GetString(ent.Comp.NoAccessPopup),
+                    ent.Owner,
+                    args.User,
+                    PopupType.MediumCaution);
             }
 
             args.Handled = true;
@@ -102,7 +105,7 @@ public sealed partial class MetalDetectorSystem
     /// </summary>
     private void UpdateVisualState(EntityUid uid)
     {
-        if (!TryComp<MetalDetectorComponent>(uid, out var comp))
+        if (TerminatingOrDeleted(uid) || !TryComp<MetalDetectorComponent>(uid, out var comp))
             return;
 
         SetVisualState(uid, GetIdleVisual(uid, comp));
@@ -122,6 +125,4 @@ public sealed partial class MetalDetectorSystem
 
         return MetalDetectorVisualState.Normal;
     }
-
-
 }

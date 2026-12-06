@@ -17,6 +17,19 @@ namespace Content.IntegrationTests.Tests.SS220.MetalDetector;
 [TestOf(typeof(MetalDetectorSystem))]
 public sealed class MetalDetectorTest : GameTest
 {
+    [TestPrototypes]
+    private const string TestPrototypesYaml = @"
+- type: entity
+  id: MetalDetectorTestVisitor
+  components:
+  - type: MobState
+
+- type: entity
+  id: MetalDetectorTestContraband
+  components:
+  - type: Contraband
+";
+
     /// <summary>
     /// The security button respects access; the sprite follows the switch and the power supply.
     /// </summary>
@@ -34,7 +47,7 @@ public sealed class MetalDetectorTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            var user = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var user = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
             var gate = entMan.SpawnEntity("MetalDetector", map.GridCoords);
 
             var comp = entMan.GetComponent<MetalDetectorComponent>(gate);
@@ -91,17 +104,17 @@ public sealed class MetalDetectorTest : GameTest
             var gate = entMan.SpawnEntity("MetalDetector", map.GridCoords);
             var comp = entMan.GetComponent<MetalDetectorComponent>(gate);
 
-            var clean = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var clean = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
             Assert.That(system.HasContraband(clean, comp), Is.False, "a clean visitor must pass");
 
-            var smuggler = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var smuggler = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
             var bag = containers.EnsureContainer<Container>(smuggler, "bag");
-            containers.Insert(entMan.SpawnEntity("CyberPen", map.GridCoords), bag);
+            containers.Insert(entMan.SpawnEntity("MetalDetectorTestContraband", map.GridCoords), bag);
             Assert.That(system.HasContraband(smuggler, comp), Is.True, "contraband in a container must be found");
 
-            var implanted = entMan.SpawnEntity("MobHuman", map.GridCoords);
+            var implanted = entMan.SpawnEntity("MetalDetectorTestVisitor", map.GridCoords);
             var implant = containers.EnsureContainer<Container>(implanted, MetalDetectorComponent.ImplantContainerId);
-            containers.Insert(entMan.SpawnEntity("CyberPen", map.GridCoords), implant);
+            containers.Insert(entMan.SpawnEntity("MetalDetectorTestContraband", map.GridCoords), implant);
             Assert.That(system.HasContraband(implanted, comp), Is.False, "an item inside an implant must be ignored");
         });
 

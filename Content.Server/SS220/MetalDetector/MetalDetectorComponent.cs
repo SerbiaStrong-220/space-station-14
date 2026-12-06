@@ -142,7 +142,7 @@ public sealed partial class MetalDetectorComponent : Component
     [ViewVariables] public TimeSpan? PowerLostAt;
 
     /// <summary>Time until which the alarm and electrocution do not trigger again.</summary>
-    [ViewVariables] public TimeSpan NextAlarm;
+    [ViewVariables] public TimeSpan NextReaction;
 
     /// <summary>Time until which the "no access" popup is not repeated.</summary>
     [ViewVariables] public TimeSpan NextNoAccessPopup;

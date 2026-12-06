@@ -12,6 +12,7 @@ using Robust.Shared.Localization;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
+using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.MetalDetector;
 
@@ -39,12 +40,16 @@ public sealed partial class MetalDetectorSystem
         // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
         var shape = new PhysShapeCircle(ent.Comp.SensorRadius);
 
-        _fixture.TryCreateFixture(ent.Owner,
+        var created = _fixture.TryCreateFixture(ent.Owner,
             shape,
             MetalDetectorComponent.SensorFixtureId,
             hard: false,
             body: body,
-            collisionLayer: (int) (CollisionGroup.MidImpassable | CollisionGroup.HighImpassable | CollisionGroup.LowImpassable));
+            collisionLayer: (int) (CollisionGroup.MidImpassable
+                | CollisionGroup.HighImpassable
+                | CollisionGroup.LowImpassable));
+
+        DebugTools.Assert(created, $"Failed to create the sensor fixture on {ToPrettyString(ent.Owner)}");
     }
 
     private void OnAnchorChanged(Entity<MetalDetectorComponent> ent, ref AnchorStateChangedEvent args)
@@ -74,7 +79,10 @@ public sealed partial class MetalDetectorSystem
             && !thrown.Landed)
         {
             if (active && ScanEntity(target, 0, ent.Comp))
-                Alarm(ent, _timing.CurTime, Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager))));
+            {
+                var message = Loc.GetString(ent.Comp.ThrownMessage, ("name", Identity.Name(target, EntityManager)));
+                Alarm(ent, _timing.CurTime, message);
+            }
 
             return;
         }

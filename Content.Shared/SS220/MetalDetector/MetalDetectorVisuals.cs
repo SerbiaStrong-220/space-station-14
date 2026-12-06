@@ -27,6 +27,6 @@ public enum MetalDetectorVisualState : byte
     /// <summary>The gate has no power: the lights burn amber and the sensor does not work.</summary>
     NoPower,
 
-    /// <summary>The lights are off: the gate is switched off, out of power for too long or its light wires are cut.</summary>
+    /// <summary>The lights are off: the gate is switched off or its emergency glow has run out.</summary>
     Off,
 }

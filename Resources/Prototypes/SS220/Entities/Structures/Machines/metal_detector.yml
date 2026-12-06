@@ -55,7 +55,6 @@
   - type: Rotatable
     rotateWhileAnchored: false
   - type: Transform
-    noRot: false
     anchored: true
   - type: Physics
     bodyType: Dynamic
