@@ -1,4 +1,5 @@
 using Content.Server.Chat.Systems;
+using Content.Server.SS220.Audio;
 using Content.Shared.Chat;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Components;
@@ -12,6 +13,8 @@ namespace Content.Server.SS220.TTS;
 
 public partial class TtsSystem
 {
+    [Dependency] private SpeechAudibilitySystem _speechAudibility = default!;
+
     private void InitializeEntityAPI()
     {
         SubscribeLocalEvent<TtsComponent, MapInitEvent>(OnInit);
@@ -36,10 +39,13 @@ public partial class TtsSystem
         if (args.IsRadio)
             return;
 
+        var speechRange = args.ObfuscatedMessage != null
+            ? SharedChatSystem.WhisperMuffledRange
+            : SharedChatSystem.VoiceRange * _speechAudibility.RangeMultiplier;
         HashSet<EntityUid> receivers = [];
         foreach (var receiver in Filter.Pvs(uid).Recipients)
         {
-            if (receiver.AttachedEntity is { } ent)
+            if (receiver.AttachedEntity is { } ent && _speechAudibility.CanHear(uid, ent, speechRange, allowRoomRange: args.ObfuscatedMessage == null))
                 receivers.Add(ent);
         }
 

@@ -8,6 +8,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
     - Anchorable
@@ -134,6 +138,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: WallMount
     arc: 360 # interact despite grilles
   - type: Tag
