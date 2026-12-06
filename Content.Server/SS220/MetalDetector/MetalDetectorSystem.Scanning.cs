@@ -267,8 +267,8 @@ public sealed partial class MetalDetectorSystem
 
     private bool IsInRange(Entity<MetalDetectorComponent> ent, EntityUid target)
     {
-        if (!TryComp<TransformComponent>(ent, out var gateXform)
-            || !TryComp<TransformComponent>(target, out var targetXform)
+        if (!TryComp(ent.Owner, out TransformComponent? gateXform)
+            || !TryComp(target, out TransformComponent? targetXform)
             || gateXform.MapID != targetXform.MapID)
             return false;
 
