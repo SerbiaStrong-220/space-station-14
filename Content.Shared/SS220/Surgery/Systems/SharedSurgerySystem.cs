@@ -139,18 +139,20 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             case 1:
                 var info = edgeSelectorState.Infos[0];
 
+                if (GetEdgeTargeting(entity, info.SurgeryProtoId, info.TargetEdgeId) is not { } targetingEdge)
+                    return;
+
                 if (!info.MetEdgeRequirement)
                 {
                     if (!IsSurgeryItem(args.Used))
                         return;
 
-                    _popup.PopupPredictedCursor(info.FailureReason, args.User);
+                    // the selector state drops the reason of a wrong tool, but no selector is shown here
+                    var reason = GetPerformSurgeryEdgeInfo(entity, targetingEdge, args.Used, args.User).FailureReason;
+                    _popup.PopupPredictedCursor(reason, args.User);
                     args.Handled = true;
                     return;
                 }
-
-                if (GetEdgeTargeting(entity, info.SurgeryProtoId, info.TargetEdgeId) is not { } targetingEdge)
-                    return;
 
                 args.Handled = TryPerformOperationStep(entity, info.SurgeryProtoId, targetingEdge, args.Used, args.User);
                 break;
