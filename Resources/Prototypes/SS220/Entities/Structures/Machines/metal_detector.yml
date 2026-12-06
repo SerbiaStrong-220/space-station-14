@@ -2,9 +2,9 @@
 
 # Экспериментальный металлодетектор Нанотрейзен: рамка контроля на входе.
 # Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
-# Спрайт: SS220/Structures/Machines/metaldetector.rsi. Состояния: icon — обычное, red — тревога, secret — разряд
-# после ЕМАГа, icon_glow/red_glow/secret_glow — светящийся слой, nopower_glow — аварийный янтарный свет,
-# off — выключенная рамка без лампочек.
+# Спрайт: SS220/Structures/Machines/metaldetector.rsi, кадры из tgstation scangate.dmi.
+# Состояния: scangate_open/scangate — обычная рамка, scangate_black_open/scangate_black — обесточенная,
+# passive/scanning/alarm — зелёный, синий и красный луч сканирования.
 
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
@@ -18,28 +18,45 @@
     sprite: SS220/Structures/Machines/metaldetector.rsi
     noRot: true
     drawdepth: OverMobs
+    offset: 0, 0.125
     layers:
-    - state: icon
-      map: ["icon"]
-    - state: icon_glow
-      map: ["glow"]
+    - state: passive
+      map: ["beam"]
       shader: unshaded
+    - state: scangate
+      map: ["icon_closed"]
+    - state: scangate_open
+      map: ["icon_open"]
+      visible: false
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.MetalDetectorVisuals.State:
-        icon:
-          Normal: { state: icon }
-          Alarm: { state: red }
-          Secret: { state: secret }
-          NoPower: { state: icon }
-          Off: { state: off }
-        glow:
-          Normal: { state: icon_glow, visible: true }
-          Alarm: { state: red_glow, visible: true }
-          Secret: { state: secret_glow, visible: true }
-          NoPower: { state: nopower_glow, visible: true }
+        beam:
+          Normal: { state: passive, visible: true }
+          Alarm: { state: alarm, visible: true }
+          Secret: { state: scanning, visible: true }
+          NoPower: { visible: false }
           Off: { visible: false }
+        icon_closed:
+          Normal: { state: scangate }
+          Alarm: { state: scangate }
+          Secret: { state: scangate }
+          NoPower: { state: scangate_black }
+          Off: { state: scangate_black }
+        icon_open:
+          Normal: { state: scangate_open }
+          Alarm: { state: scangate_open }
+          Secret: { state: scangate_open }
+          NoPower: { state: scangate_black_open }
+          Off: { state: scangate_black_open }
+      enum.WiresVisuals.MaintenancePanelState:
+        icon_closed:
+          True: { visible: false }
+          False: { visible: true }
+        icon_open:
+          True: { visible: true }
+          False: { visible: false }
   # Панель проводов: один силовой провод, остальные пустышки.
   - type: WiresPanel
   - type: WiresPanelSecurity
@@ -56,8 +73,9 @@
     access: [["Security"]]
     examinationText: metaldetector-access-examination
   - type: Rotatable
-    rotateWhileAnchored: false
+    rotateWhileAnchored: true
   - type: Transform
+    noRot: false
     anchored: true
   - type: Physics
     bodyType: Dynamic
@@ -68,6 +86,7 @@
           !type:PhysShapeAabb
           bounds: "-0.5,-0.5,-0.40,0.5"
         density: 190
+        hard: true
         layer:
         - MachineLayer
         mask:
@@ -77,6 +96,7 @@
           !type:PhysShapeAabb
           bounds: "0.40,-0.5,0.5,0.5"
         density: 190
+        hard: true
         layer:
         - MachineLayer
         mask:

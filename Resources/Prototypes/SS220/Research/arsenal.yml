@@ -65,7 +65,7 @@
   name: research-technology-metal-detector
   icon:
     sprite: SS220/Structures/Machines/metaldetector.rsi
-    state: icon
+    state: scangate
   discipline: Arsenal
   tier: 3
   cost: 15000
