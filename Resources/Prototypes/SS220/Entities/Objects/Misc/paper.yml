@@ -678,10 +678,10 @@
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
-      - stampedName: Interdyne Pharmaceutics
-        stampedColor: "#3b704f"
-      - stampedName: stamp-component-stamped-name-redwings
-        stampedColor: "#902922"
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: "#3b704f"
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: "#902922"
 
 - type: entity
   parent: PaperNtFormCc
