@@ -22,7 +22,7 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
 
     public Action<string>? OnDisablePressed;
     public Action<string>? OnDestroyPressed;
-    public Action<string>? OnManifestPressed; // SS220 Silicon-Manifest
+    public Action<string, bool>? OnManifestPressed; // SS220 Silicon-Manifest
 
     private string? _selected;
     private Dictionary<string, CyborgControlData> _cyborgs = new();
@@ -66,7 +66,10 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         // SS220 Silicon-Manifest begin
         ManifestButton.OnPressed += _ =>
         {
-            OnManifestPressed?.Invoke(_selected!);
+            if (_selected is not {} selected || !_cyborgs.TryGetValue(selected, out var data))
+                return;
+
+            OnManifestPressed?.Invoke(selected, !data.InManifest);
         };
         // SS220 Silicon-Manifest end
 

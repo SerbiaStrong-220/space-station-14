@@ -39,19 +39,25 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
     }
 
     /// <summary>
-    ///     Adds a borg to a station's manifest or removes it.
+    ///     Sets whether a borg is listed in a station's manifest.
     /// </summary>
-    public void Toggle(EntityUid borg, EntityUid station)
+    public void SetMember(EntityUid borg, EntityUid station, bool inManifest)
     {
-        if (TryComp<SiliconManifestMemberComponent>(borg, out var member) && member.Station == station)
+        if (inManifest)
         {
-            RemComp<SiliconManifestMemberComponent>(borg);
+            if (IsRegistered(borg, station))
+                return;
+
+            var newMember = EnsureComp<SiliconManifestMemberComponent>(borg);
+            newMember.Station = station;
             RaiseManifestChanged(station);
             return;
         }
 
-        var newMember = EnsureComp<SiliconManifestMemberComponent>(borg);
-        newMember.Station = station;
+        if (!TryComp<SiliconManifestMemberComponent>(borg, out var member) || member.Station != station)
+            return;
+
+        RemComp<SiliconManifestMemberComponent>(borg);
         RaiseManifestChanged(station);
     }
 

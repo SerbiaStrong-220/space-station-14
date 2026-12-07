@@ -69,12 +69,14 @@ public sealed class RoboticsConsoleDestroyMessage : BoundUserInterfaceMessage
 
 // SS220 Silicon-Manifest begin
 /// <summary>
-/// Message to toggle whether the selected cyborg is listed in the crew manifest.
+/// Message to set whether the selected cyborg is listed in the crew manifest.
+/// Carries the desired state so simultaneous requests do not overwrite each other.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class RoboticsConsoleToggleManifestMessage(string address) : BoundUserInterfaceMessage
+public sealed class RoboticsConsoleSetManifestMessage(string address, bool inManifest) : BoundUserInterfaceMessage
 {
     public readonly string Address = address;
+    public readonly bool InManifest = inManifest;
 }
 // SS220 Silicon-Manifest end
 

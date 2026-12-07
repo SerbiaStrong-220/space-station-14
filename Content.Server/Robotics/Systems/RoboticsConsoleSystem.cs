@@ -45,7 +45,7 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
             subs.Event<BoundUIOpenedEvent>(OnOpened);
             subs.Event<RoboticsConsoleDisableMessage>(OnDisable);
             subs.Event<RoboticsConsoleDestroyMessage>(OnDestroy);
-            subs.Event<RoboticsConsoleToggleManifestMessage>(OnToggleManifest); // SS220 Silicon-Manifest
+            subs.Event<RoboticsConsoleSetManifestMessage>(OnSetManifest); // SS220 Silicon-Manifest
             // TODO: camera stuff
         });
     }
@@ -151,7 +151,7 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
     }
 
     // SS220 Silicon-Manifest begin
-    private void OnToggleManifest(Entity<RoboticsConsoleComponent> ent, ref RoboticsConsoleToggleManifestMessage args)
+    private void OnSetManifest(Entity<RoboticsConsoleComponent> ent, ref RoboticsConsoleSetManifestMessage args)
     {
         if (!ent.Comp.AllowManifest || _lock.IsLocked(ent.Owner))
             return;
@@ -165,7 +165,7 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
             return;
         }
 
-        _siliconManifest.Toggle(borg.Value, station);
+        _siliconManifest.SetMember(borg.Value, station, args.InManifest);
         UpdateUserInterface(ent);
     }
     // SS220 Silicon-Manifest end

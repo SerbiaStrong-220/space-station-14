@@ -29,9 +29,9 @@ public sealed class RoboticsConsoleBoundUserInterface : BoundUserInterface
             SendMessage(new RoboticsConsoleDestroyMessage(address));
         };
         // SS220 Silicon-Manifest begin
-        _window.OnManifestPressed += address =>
+        _window.OnManifestPressed += (address, inManifest) =>
         {
-            SendMessage(new RoboticsConsoleToggleManifestMessage(address));
+            SendMessage(new RoboticsConsoleSetManifestMessage(address, inManifest));
         };
         // SS220 Silicon-Manifest end
     }
