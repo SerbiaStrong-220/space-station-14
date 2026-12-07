@@ -9,3 +9,6 @@ origami-book-success-learned = Вы постигли Искусство Ориг
 origami-book-failed-learned = Вы постигаете Искусство Оригами. Продолжайте
 
 origami-transform-from-paper = Сложить самолётик
+
+ent-BookSystemPrice = Книга Цена Системы
+    .desc = Книга в издании Летний переплет, датируется 2534 годом выпуска.
