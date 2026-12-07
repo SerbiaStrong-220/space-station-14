@@ -65,7 +65,8 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
         if (string.IsNullOrEmpty(selectedId))
             return null;
 
-        _prototypeManager.TryIndex<InsuranceTier>(selectedId, out var tier);
+        if (!_prototypeManager.TryIndex<InsuranceTier>(selectedId, out var tier))
+            return null;
         return tier;
     }
 
