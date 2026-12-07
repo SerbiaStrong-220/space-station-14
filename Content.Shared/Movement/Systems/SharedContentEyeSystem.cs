@@ -106,11 +106,8 @@ public abstract class SharedContentEyeSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } player)
             return;
 
-        // SS220 centcomm-eye begin
-        if (!HasComp<GhostComponent>(player) && !_admin.IsAdmin(player)
-            && !HasComp<CentCommEyeComponent>(player))
+        if (!HasComp<GhostComponent>(player) && !_admin.IsAdmin(player) && !HasComp<CentCommEyeComponent>(player)) // SS220 centcomm-eye
             return;
-        // SS220 centcomm-eye end
 
         if (TryComp<EyeComponent>(player, out var eyeComp))
         {
