@@ -116,7 +116,7 @@ public sealed partial class PinpointerComponent : Component
     [DataField]
     [Access(Other = AccessPermissions.ReadWriteExecute)]
     public List<string> SavedDnas = [];
-    /SS220-redwings-update end
+    //SS220-redwings-update end
 }
 
 [Serializable, NetSerializable]
