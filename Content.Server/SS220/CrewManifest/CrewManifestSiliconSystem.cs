@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Silicons.Borgs;
+using Content.Server.Silicons.StationAi;
 using Content.Server.Station.Systems;
 using Content.Shared.SS220.CrewManifest;
 using Content.Shared.GameTicking;
@@ -18,9 +19,6 @@ namespace Content.Server.SS220.CrewManifest;
 /// </summary>
 public sealed partial class CrewManifestSiliconSystem : EntitySystem
 {
-    private static readonly ProtoId<JobIconPrototype> StationAiJobIcon = "JobIconStationAi";
-    private const string AiChassisLocId = "silicon-manifest-ai-chassis";
-
     [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedStationAiSystem _stationAi = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
@@ -96,9 +94,8 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
 
             entries.Add(new SyntheticManifestEntry(
                 MetaData(aiUid.Value).EntityName,
-                Loc.GetString(AiChassisLocId),
-                StationAiJobIcon,
-                true));
+                chassisName: null,
+                jobIcon: _prototype.Index(StationAiSystem.StationAiJobId).Icon));
         }
 
         var borgs = new List<SyntheticManifestEntry>();
@@ -111,8 +108,7 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
             borgs.Add(new SyntheticManifestEntry(
                 MetaData(borgUid).EntityName,
                 GetBorgChassisName(borgUid),
-                GetBorgJobIcon(borgUid),
-                false));
+                GetBorgJobIcon(borgUid)));
         }
 
         borgs.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));

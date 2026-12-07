@@ -12,24 +12,18 @@ namespace Content.Shared.SS220.CrewManifest;
 [Serializable, NetSerializable]
 public sealed class SyntheticManifestEntry(
     string name,
-    string chassisName,
-    ProtoId<JobIconPrototype>? jobIcon,
-    bool isAi)
+    string? chassisName,
+    ProtoId<JobIconPrototype>? jobIcon)
 {
     public string Name { get; } = name;
 
     /// <summary>
-    ///     Localized chassis name, or the station AI label for AI entries.
+    ///     Localized borg chassis name. Station AI entries have no chassis.
     /// </summary>
-    public string ChassisName { get; } = chassisName;
+    public string? ChassisName { get; } = chassisName;
 
     /// <summary>
     ///     Job icon prototype displayed for this synthetic.
     /// </summary>
     public ProtoId<JobIconPrototype>? JobIcon { get; } = jobIcon;
-
-    /// <summary>
-    ///     Whether this entry is the station AI. Used to format the chassis label.
-    /// </summary>
-    public bool IsAi { get; } = isAi;
 }

@@ -2,7 +2,6 @@
 
 using Content.Client.SS220.UserInterface;
 using Content.Shared.SS220.CrewManifest;
-using Content.Shared.StatusIcon;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
@@ -52,17 +51,16 @@ public sealed partial class CrewManifestSiliconSection : BoxContainer
                 HorizontalExpand = true
             };
 
-            if (entry.JobIcon != null &&
-                prototypeManager.TryIndex<JobIconPrototype>(entry.JobIcon, out var jobIcon))
+            if (prototypeManager.TryIndex(entry.JobIcon, out var jobIcon))
             {
                 infoContainer.AddChild(CreateIcon(spriteSystem, jobIcon.Icon));
             }
 
             var chassis = new Label()
             {
-                Text = entry.IsAi
-                    ? entry.ChassisName
-                    : Loc.GetString("silicon-manifest-chassis", ("chassis", entry.ChassisName)),
+                Text = entry.ChassisName is { } chassisName
+                    ? Loc.GetString("silicon-manifest-chassis", ("chassis", chassisName))
+                    : jobIcon?.LocalizedJobName,
                 Modulate = Color.Gray,
                 VerticalAlignment = VAlignment.Center
             };

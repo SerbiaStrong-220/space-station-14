@@ -1,4 +1,5 @@
 ﻿using Content.Shared.CrewManifest;
+using Content.Client.SS220.CrewManifest;
 using Content.Client.SS220.CrewManifest.UI;
 using Content.Shared.Roles;
 using Robust.Client.GameObjects;
@@ -22,7 +23,7 @@ public sealed class CrewManifestListing : BoxContainer
         _spriteSystem = _entitySystem.GetEntitySystem<SpriteSystem>();
     }
 
-    public void AddCrewManifestEntries(CrewManifestEntries entries)
+    public void AddCrewManifestEntries(CrewManifestEntries entries, string? filterText = null) // SS220 Silicon-Manifest
     {
         var entryDict = new Dictionary<DepartmentPrototype, List<CrewManifestEntry>>();
         var cryoList = new List<CrewManifestEntry>(); // SS220 Cryo-Manifest
@@ -62,8 +63,12 @@ public sealed class CrewManifestListing : BoxContainer
         }
 
         // SS220 Silicon-Manifest begin
-        if (entries.Synthetics is { Length: > 0 })
-            AddChild(new CrewManifestSiliconSection(_prototypeManager, _spriteSystem, entries.Synthetics));
+        var synthetics = entries.Synthetics;
+        if (synthetics is { Length: > 0 } && !string.IsNullOrWhiteSpace(filterText))
+            synthetics = SyntheticManifestFilter.Filter(synthetics, filterText, _prototypeManager);
+
+        if (synthetics is { Length: > 0 })
+            AddChild(new CrewManifestSiliconSection(_prototypeManager, _spriteSystem, synthetics));
         // SS220 Silicon-Manifest end
 
         // SS220 Cryo-Manifest

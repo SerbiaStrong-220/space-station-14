@@ -62,6 +62,8 @@ public sealed class StationAiSystem : SharedStationAiSystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
 
+    public static readonly ProtoId<JobPrototype> StationAiJobId = "StationAi"; // SS220 Silicon-Manifest
+
     private readonly HashSet<Entity<StationAiCoreComponent>> _stationAiCores = new();
 
     private readonly ProtoId<ChatNotificationPrototype> _turretIsAttackingChatNotificationPrototype = "TurretIsAttacking";
@@ -70,7 +72,6 @@ public sealed class StationAiSystem : SharedStationAiSystem
     private readonly ProtoId<ChatNotificationPrototype> _aiCriticalPowerChatNotificationPrototype = "AiCriticalPower";
     private readonly ProtoId<ChatNotificationPrototype> _aiTakingDamageChatNotificationPrototype = "AiTakingDamage";
 
-    private readonly ProtoId<JobPrototype> _stationAiJob = "StationAi";
     private readonly EntProtoId _stationAiBrain = "StationAiBrain";
 
     private readonly ProtoId<AlertPrototype> _batteryAlert = "AiBattery";
@@ -111,7 +112,7 @@ public sealed class StationAiSystem : SharedStationAiSystem
             if (hasMind)
             {
                 // Found an existing mind to transfer into the AI core
-                _roles.MindAddJobRole(mindId, mind, false, _stationAiJob);
+                _roles.MindAddJobRole(mindId, mind, false, StationAiJobId); // SS220 Silicon-Manifest
                 _mind.TransferTo(mindId, aiBrain);
             }
             else
@@ -230,7 +231,7 @@ public sealed class StationAiSystem : SharedStationAiSystem
 
         // If the destroyed core could act as a player spawn point,
         // reduce the number of available AI jobs by one
-        _stationJobs.TryAdjustJobSlot(station.Value, _stationAiJob, -1, false, true);
+        _stationJobs.TryAdjustJobSlot(station.Value, StationAiJobId, -1, false, true); // SS220 Silicon-Manifest
     }
 
     private void OnApcBatteryChanged(Entity<StationAiCoreComponent> ent, ref ApcPowerReceiverBatteryChangedEvent args)
