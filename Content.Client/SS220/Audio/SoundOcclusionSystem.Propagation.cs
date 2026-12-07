@@ -75,6 +75,9 @@ public sealed partial class SoundOcclusionSystem
         listener.FieldReady = true;
         Array.Fill(listener.Costs, float.PositiveInfinity);
         Array.Clear(listener.Settled);
+#if DEBUG
+        Array.Fill(listener.DebugParents, -1);
+#endif
         listener.Frontier.Clear();
         var center = AcousticListenerComponent.CellCount / 2;
         listener.Costs[center] = 0f;
@@ -136,6 +139,9 @@ public sealed partial class SoundOcclusionSystem
                     continue;
 
                 listener.Costs[next] = cost;
+#if DEBUG
+                listener.DebugParents[next] = current;
+#endif
                 EnqueueFrontier(listener, next, cost);
             }
 

@@ -57,10 +57,11 @@ public sealed partial class SoundOcclusionSystem
     internal void UpdateAcoustics(EntityUid uid, MapCoordinates position)
     {
         _listenerEntity = uid;
-        if (!_propagationEnabled || _maxRayLength <= 0f)
+        if (!_propagationEnabled || _maxRayLength <= 0f || _occlusionExemptions.IsIgnored(uid))
         {
             if (_listenerQuery.TryComp(uid, out var disabled))
             {
+                disabled.FieldReady = false;
                 disabled.LinkReady = false;
                 ApplyEnvironment(disabled, AcousticEnvironment.Open);
             }
@@ -131,6 +132,9 @@ public sealed partial class SoundOcclusionSystem
 
     private float GetOcclusion(MapCoordinates position, Vector2 delta, float distance, EntityUid? ignoredEntity)
     {
+        if (_occlusionExemptions.IsIgnored(ignoredEntity) || _occlusionExemptions.IsIgnored(_listenerEntity))
+            return 0f;
+
         if (!_propagationEnabled)
             return TraceOcclusion(position, delta, distance, ignoredEntity) * _occlusionStrength;
         if (_maxRayLength <= 0f)
@@ -163,7 +167,8 @@ public sealed partial class SoundOcclusionSystem
         while (query.MoveNext(out var uid, out var audio, out var transform))
         {
             var ordinal = index++;
-            if (audio.Global || (audio.Flags & (AudioFlags.NoOcclusion | AudioFlags.GridAudio)) != 0)
+            if (audio.Global || (audio.Flags & (AudioFlags.NoOcclusion | AudioFlags.GridAudio)) != 0 ||
+                _occlusionExemptions.IsIgnored(transform.ParentUid))
             {
                 if (listener.Auxiliary != null && audio.Auxiliary == listener.Auxiliary)
                     _audio.SetAuxiliary(uid, audio, null);

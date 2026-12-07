@@ -20,6 +20,7 @@ namespace Content.Server.SS220.Audio;
 /// </summary>
 public sealed partial class SpeechAudibilitySystem : EntitySystem
 {
+    [Dependency] private SharedSoundOcclusionSystem _occlusionExemptions = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -41,7 +42,7 @@ public sealed partial class SpeechAudibilitySystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        Subs.CVar(_configuration, CCVars220.AcousticOcclusionStrength, value => _strength = MathF.Max(0f, value), true);
+        Subs.CVar(_configuration, CCVars220.AcousticSpeechOcclusionStrength, value => _strength = MathF.Max(0f, value), true);
         Subs.CVar(_configuration, CCVars220.AcousticRangeMultiplier, value => _rangeMultiplier = MathF.Max(1f, value), true);
         Subs.CVar(_configuration, CCVars220.AcousticRoomSpeechRange, value => _roomRange = MathF.Max(0f, value), true);
     }
@@ -151,7 +152,7 @@ public sealed partial class SpeechAudibilitySystem : EntitySystem
     {
         var delta = end - start;
         var distance = delta.Length();
-        if (distance <= 0.1f || _strength == 0f)
+        if (distance <= 0.1f || _strength == 0f || _occlusionExemptions.IsIgnored(source) || _occlusionExemptions.IsIgnored(listener))
             return 0f;
 
         var ray = new CollisionRay(start, delta / distance, int.MaxValue);
@@ -181,7 +182,7 @@ public sealed partial class SpeechAudibilitySystem : EntitySystem
 
     private bool IgnoreSpeechObstacle(EntityUid uid, EntityUid source, EntityUid listener)
     {
-        if (uid == source || uid == listener || !TryComp<PhysicsComponent>(uid, out var body) || !body.CanCollide)
+        if (uid == source || uid == listener || _occlusionExemptions.IsIgnored(uid) || !TryComp<PhysicsComponent>(uid, out var body) || !body.CanCollide)
             return true;
 
         return !HasComp<SoundOcclusionComponent>(uid) && (body.CollisionLayer & (int) CollisionGroup.Impassable) == 0;

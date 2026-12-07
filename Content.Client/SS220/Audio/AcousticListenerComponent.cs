@@ -14,6 +14,9 @@ public sealed partial class AcousticListenerComponent : Component
     public const int CellCount = Width * Width;
     public readonly float[] Costs = new float[CellCount];
     public readonly bool[] Settled = new bool[CellCount];
+#if DEBUG
+    public readonly int[] DebugParents = new int[CellCount];
+#endif
     // Binary min-heap ordered by cost; capacity is reused between field rebuilds.
     public readonly List<(int Index, float Cost)> Frontier = new(CellCount * 4);
     public EntityUid? Grid;
