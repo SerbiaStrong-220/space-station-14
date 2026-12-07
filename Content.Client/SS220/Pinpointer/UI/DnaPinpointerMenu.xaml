@@ -18,7 +18,7 @@
         <Label Text="{Loc 'pinpointer-ui-dna-add-new'}" Margin="0 0 0 5"/>
         <BoxContainer Orientation="Horizontal">
             <LineEdit Name="DnaInput"
-                        PlaceHolder="{Loc 'pinpointer-ui-uplink-enter-dna'}" 
+                        PlaceHolder="{Loc 'pinpointer-ui-uplink-enter-dna'}"
                         HorizontalExpand="True"/>
             <Button Name="AddButton"
                     Text="{Loc 'pinpointer-ui-dna-add'}"
