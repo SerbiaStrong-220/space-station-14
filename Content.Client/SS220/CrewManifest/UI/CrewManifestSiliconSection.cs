@@ -16,8 +16,6 @@ namespace Content.Client.SS220.CrewManifest.UI;
 /// </summary>
 public sealed partial class CrewManifestSiliconSection : BoxContainer
 {
-    private const string SiliconDepartmentLocId = "department-Silicon";
-
     public CrewManifestSiliconSection(
         IPrototypeManager prototypeManager,
         SpriteSystem spriteSystem,
@@ -29,7 +27,7 @@ public sealed partial class CrewManifestSiliconSection : BoxContainer
         AddChild(new Label()
         {
             StyleClasses = { "LabelBig" },
-            Text = Loc.GetString(SiliconDepartmentLocId)
+            Text = Loc.GetString("department-Silicon")
         });
 
         var gridContainer = new GridContainer()
