@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: VitenkaGamer74
-  changes:
-  - message: "\u041D\u043E\u0432\u043E\u0433\u043E\u0434\u043D\u044F\u044F \u0448\u0430\
-      \u043F\u043A\u0430 \u0443\u0434\u0430\u043B\u0435\u043D\u0430 \u0438\u0437 \u043B\
-      \u043E\u0434\u0430\u0443\u0442\u043E\u0432"
-    type: Remove
-  id: 1353
-  time: '2026-01-20T10:05:29.0000000+00:00'
-  url: https://github.com/SerbiaStrong-220/space-station-14/pull/3827
 - author: SIXSEVENONE
   changes:
   - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0430 \u043B\u043E\u043A\
@@ -9637,3 +9628,13 @@
   id: 1852
   time: '2026-12-02T18:56:25.0000000+00:00'
   url: https://github.com/SerbiaStrong-220/space-station-14/pull/4853
+- author: Ady4
+  changes:
+  - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0430 \u043D\u043E\u0432\
+      \u0430\u044F \u043A\u043D\u0438\u0433\u0430 \"\u0426\u0435\u043D\u0430 \u0441\
+      \u0438\u0441\u0442\u0435\u043C\u044B\" \u0432 \u043A\u043D\u0438\u0436\u043D\
+      \u044B\u0435 \u0448\u043A\u0430\u0444\u044B!"
+    type: Add
+  id: 1853
+  time: '2026-12-05T06:04:04.0000000+00:00'
+  url: https://github.com/SerbiaStrong-220/space-station-14/pull/3781
