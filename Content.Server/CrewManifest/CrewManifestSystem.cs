@@ -50,7 +50,7 @@ public sealed class CrewManifestSystem : EntitySystem
         SubscribeLocalEvent<CrewManifestViewerComponent, CrewManifestOpenUiMessage>(OpenEuiFromBui);
 
         SubscribeLocalEvent<SiliconManifestChangedEvent>(OnSiliconManifestChanged); // SS220 Silicon-Manifest
-        SubscribeLocalEvent<StationDataComponent, ComponentShutdown>(OnStationShutdown); // SS220 Silicon-Manifest
+        SubscribeLocalEvent<StationDataComponent, EntityTerminatingEvent>(OnStationTerminating); // SS220 Silicon-Manifest
     }
 
     // SS220 Silicon-Manifest begin
@@ -63,7 +63,7 @@ public sealed class CrewManifestSystem : EntitySystem
         UpdateEuis(ev.Station);
     }
 
-    private void OnStationShutdown(EntityUid uid, StationDataComponent component, ComponentShutdown args)
+    private void OnStationTerminating(EntityUid uid, StationDataComponent component, ref EntityTerminatingEvent args)
     {
         _cachedEntries.Remove(uid);
     }
