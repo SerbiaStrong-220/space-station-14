@@ -6,7 +6,10 @@
   name: suicide belt
   description: A chest rig wired up to detonate every explosive stored in it at once.
   components:
+  - type: Sprite
+    sprite: SS220/Clothing/Belt/suicide_belt.rsi
   - type: Clothing
+    sprite: SS220/Clothing/Belt/suicide_belt.rsi
     equipDelay: 3
     unequipDelay: 6
   - type: Storage
