@@ -745,7 +745,7 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
             {
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
 
-                /*SS220 GyroPowerUpdate Start*/
+                //SS220-GyroPowerUpdate-Begin
                 //var torque = shuttle.AngularThrust * -angularInput;
 
                 var gyroPower = 1f;
@@ -756,9 +756,9 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
 
                 var maxGyroAngularVelocity = MathHelper.DegreesToRadians(10f) * gyroPower;
                 var maxGyroAngularAcceleration = maxGyroAngularVelocity / ShuttleGyroPowerComponent.AccelerationTimeSeconds;
-                var torque = shuttle.AngularThrust * -angularInput * gyroPower;
+                var torque = shuttle.AngularThrust * -angularInput;
                 torque = Math.Clamp(torque, -maxGyroAngularAcceleration / body.InvI, maxGyroAngularAcceleration / body.InvI);
-                /*SS220 GyroPowerUpdate End*/
+                //SS220-GyroPowerUpdate-End
 
                 // Need to cap the velocity if 1 tick of input brings us over cap so we don't continuously
                 // edge onto the cap over and over.

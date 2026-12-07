@@ -28,7 +28,7 @@ public sealed partial class NavScreen : BoxContainer
         IoCManager.InjectDependencies(this);
         _xformSystem = _entManager.System<SharedTransformSystem>();
 
-        /*SS220 GyroPowerUpdate Start*/
+        //SS220-GyroPowerUpdate-Begin
         GyroPowerSlider.MinValue = ShuttleGyroPowerComponent.MinPower;
         GyroPowerSlider.MaxValue = ShuttleGyroPowerComponent.MaxPower;
         GyroPowerSlider.OnValueChanged += args =>
@@ -36,7 +36,7 @@ public sealed partial class NavScreen : BoxContainer
             if (!_updatingGyroPower)
                 GyroPowerChanged?.Invoke(GyroPowerSlider.Value);
         };
-        /*SS220 GyroPowerUpdate End*/
+        //SS220-GyroPowerUpdate-End
 
         IFFToggle.OnToggled += OnIFFTogglePressed;
         IFFToggle.Pressed = NavRadar.ShowIFF;
@@ -78,13 +78,13 @@ public sealed partial class NavScreen : BoxContainer
     {
         _shuttleEntity = shuttle;
 
-        /*SS220 GyroPowerUpdate Start*/
+        //SS220-GyroPowerUpdate-Begin
         _updatingGyroPower = true;
         GyroPowerSlider.Value = shuttle.HasValue && _entManager.TryGetComponent<ShuttleGyroPowerComponent>(shuttle.Value, out var gyro)
             ? gyro.Power
             : 1f;
         _updatingGyroPower = false;
-        /*SS220 GyroPowerUpdate End*/
+        //SS220-GyroPowerUpdate-End
     }
 
     public void SetConsole(EntityUid? console)

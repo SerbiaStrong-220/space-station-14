@@ -6,9 +6,9 @@ using Content.Shared.SS220.CruiseControl;
 
 namespace Content.Server.SS220.CruiseControl;
 
-public sealed class CruiseControlSystem : EntitySystem
+public sealed partial class CruiseControlSystem : EntitySystem
 {
-    [Dependency] private readonly ShuttleConsoleSystem _shuttleConsole = default!; //SS220 GyroPowerUpdate
+    [Dependency] private ShuttleConsoleSystem _shuttleConsole = default!; //SS220 GyroPowerUpdate
     public override void Initialize()
     {
         base.Initialize();
@@ -26,7 +26,7 @@ public sealed class CruiseControlSystem : EntitySystem
         console.Comp.CruiseControlTarget = null;
     }
 
-    /*SS220 GyroPowerUpdate Start*/
+    //SS220-GyroPowerUpdate-Begin
     private void OnGyroPowerMessage(Entity<ShuttleConsoleComponent> console, ref ShuttleGyroPowerMessage args)
     {
         if (float.IsNaN(args.Power))
@@ -43,9 +43,9 @@ public sealed class CruiseControlSystem : EntitySystem
         var gyro = EnsureComp<ShuttleGyroPowerComponent>(shuttleUid);
         gyro.Power = power;
         Dirty(shuttleUid, gyro);
-        _shuttleConsole.RefreshShuttleConsoles(shuttleUid);
+        _shuttleConsole.RefreshShuttleConsoles();
     }
-    /*SS220 GyroPowerUpdate End*/
+    //SS220-GyroPowerUpdate-End
 
     private void OnCruiseControlMessage(Entity<ShuttleConsoleComponent> console, ref CruiseControlMessage args)
     {
