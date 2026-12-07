@@ -678,10 +678,10 @@
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
-      - stampedName: Interdyne Pharmaceutics
-        stampedColor: "#3b704f"
-      - stampedName: stamp-component-stamped-name-redwings
-        stampedColor: "#902922"
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: "#3b704f"
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: "#902922"
 
 - type: entity
   parent: PaperNtFormCc
@@ -694,12 +694,12 @@
     content: redwings-warcrime
     stampState: paper_stamp-centcom
     stampedBy:
-      - stampedName: stamp-component-stamped-name-centcom
-        stampedColor: '#DCA019FF'
-      - stampedName: stamp-component-stamped-name-redwings
-        stampedColor: '#902922FF'
-      - stampedName: Interdyne Pharmaceutics
-        stampedColor: '#3B704FFF' 
+    - stampedName: stamp-component-stamped-name-centcom
+      stampedColor: '#DCA019FF'
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: '#902922FF'
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: '#3B704FFF'
 
 # Отчёт от анилизатора здоровья - SS220-health-analyzer-report
 - type: entity
