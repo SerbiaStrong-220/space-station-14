@@ -16,6 +16,7 @@ using Content.Shared.Forensics.Components;
 using Content.Shared.Bed.Cryostorage;
 using Content.Shared.SS220.RedWings;
 using Content.Shared.Random;
+using Content.Shared.Random.Helpers;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Humanoid;
 
@@ -58,35 +59,14 @@ public sealed partial class RedWingsClientPaperSystem : EntitySystem
     private InsuranceTier? GetRandomInsuranceTier(ProtoId<WeightedRandomPrototype> weightedRandomId)
     {
         var weightedRandom = _prototypeManager.Index(weightedRandomId);
-        var weights = weightedRandom.Weights;
 
-        if (weights.Count == 0)
+        var selectedId = weightedRandom.Pick(_random);
+
+        if (string.IsNullOrEmpty(selectedId))
             return null;
 
-        var totalWeight = weights.Values.Sum();
-        if (totalWeight <= 0)
-            return null;
-
-        var roll = _random.NextFloat() * totalWeight;
-        var cumulativeWeight = 0f;
-
-        foreach (var (id, weight) in weights)
-        {
-            cumulativeWeight += weight;
-            if (roll > cumulativeWeight)
-                continue;
-
-            if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
-                return tier;
-        }
-
-        foreach (var id in weights.Keys)
-        {
-            if (_prototypeManager.TryIndex<InsuranceTier>(id, out var tier))
-                return tier;
-        }
-
-        return null;
+        _prototypeManager.TryIndex<InsuranceTier>(selectedId, out var tier);
+        return tier;
     }
 
     private string GetInsuranceText(RedWingsClientPaperComponent component)

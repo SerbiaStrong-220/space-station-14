@@ -110,8 +110,8 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
         builder.AppendLine(Loc.GetString("health-analyzer-report-species", ("species", species)));
 
         // Redwings DnaScan - start
-        var dnaText = !string.IsNullOrWhiteSpace(dna) 
-            ? dna 
+        var dnaText = !string.IsNullOrWhiteSpace(dna)
+            ? dna
             : Loc.GetString("health-analyzer-window-entity-unknown-value-text");
         builder.AppendLine(Loc.GetString("health-analyzer-report-dna", ("dna", dnaText)));
         // Redwings DnaScan - end
