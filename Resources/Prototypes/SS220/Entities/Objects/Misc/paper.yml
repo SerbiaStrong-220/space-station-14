@@ -694,12 +694,12 @@
     content: redwings-warcrime
     stampState: paper_stamp-centcom
     stampedBy:
-      - stampedName: stamp-component-stamped-name-centcom
-        stampedColor: '#DCA019FF'
-      - stampedName: stamp-component-stamped-name-redwings
-        stampedColor: '#902922FF'
-      - stampedName: Interdyne Pharmaceutics
-        stampedColor: '#3B704FFF'
+    - stampedName: stamp-component-stamped-name-centcom
+      stampedColor: '#DCA019FF'
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: '#902922FF'
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: '#3B704FFF'
         
 
 # Отчёт от анилизатора здоровья - SS220-health-analyzer-report
