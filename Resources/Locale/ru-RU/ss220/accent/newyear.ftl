@@ -39,6 +39,7 @@ accent-newyear-words-12 = слава нт
 accent-newyear-words-replace-12 = всех с наступающим
 
 accent-newyear-words-13 = досвидания
+accent-newyear-words-13-2 = до свидания
 accent-newyear-words-replace-13 = счастливо отметить
 
 accent-newyear-words-14 = пока
@@ -103,7 +104,7 @@ accent-newyear-words-replace-31 = вот это мандарин
 
 accent-newyear-words-32 = пиздец
 accent-newyear-words-32-2 = пизда
-accent-newyear-words-32 = пизду
+accent-newyear-words-32-3 = пизду
 accent-newyear-words-replace-32 = оливье
 
 accent-newyear-words-33 = жопа

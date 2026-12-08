@@ -32,4 +32,4 @@
   category: SpeechTraits
   cost: 2
   components:
-  -type: NewyearAccent
+  - type: NewyearAccent
