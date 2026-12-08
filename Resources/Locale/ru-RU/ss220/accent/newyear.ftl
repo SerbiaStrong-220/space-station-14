@@ -1,5 +1,5 @@
 accent-newyear-words-1 = админ
-accent-newayear-words-1-2 = админы
+accent-newyear-words-1-2 = админы
 accent-newyear-words-replace-1 = Дед Мороз
 
 accent-newyear-words-2 = ЦК
@@ -221,10 +221,10 @@ accent-newyear-words-67 = нр
 accent-newyear-words-replace-67 = главный волшебник
 
 accent-newyear-words-68 = нру
-accent-newyear-words-replace-68 = 
+accent-newyear-words-replace-68 = главному волшебнику
 
 accent-newyear-words-69 = нра
-accent-newyear-words-replace-69 = 
+accent-newyear-words-replace-69 = главного волшебника
 
 accent-newyear-words-70 = км
 accent-newyear-words-replace-70 = главный по подаркам
@@ -251,7 +251,7 @@ accent-newyear-words-77 = гсб
 accent-newyear-words-replace-77 = главный охранник праздника
 
 accent-newyear-words-78 = гв
-accent-newyear-words-replace-77 = главный по витаминкам
+accent-newyear-words-replace-78 = главный по витаминкам
 
 accent-newyear-words-79 = си
 accent-newyear-words-replace-79 = главный по гирляндам
@@ -260,8 +260,38 @@ accent-newyear-words-80 = гп
 accent-newyear-words-replace-80 = глава эльфов
 
 accent-newyear-words-81 = смена
-accent-newyear-words-replace-80 = праздник
+accent-newyear-words-81-2 = смену
+accent-newyear-words-replace-81 = праздник
 
 accent-newyear-words-82 = увы
 accent-newyear-words-replace-82 = эх, ёлочки
+
+accent-newyear-words-83 = пнт
+accent-newyear-words-83-replace = представитель Деда Мороза
+
+accent-newyear-words-84 = смене
+accent-newyear-words-replace-84 = празднику
+
+accent-newyear-words-85 = хуйня
+accent-newyear-words-replace-85 = мандаринка
+
+accent-newyear-words-86 = хуйне
+accent-newyear-words-replace-86 = мандаринке
+
+accent-newyear-words-87 = хуйню
+accent-newyear-words-replace-87 = мандаринку
+
+accent-newyear-words-88 = говно
+accent-newyear-words-replace-88 = полено
+
+accent-newyear-words-89 = говну
+accent-newyear-words-replace-89 = полену
+
+accent-newyear-words-90 = плохо
+accent-newyear-words-90-2 = хреново
+accent-newyear-words-90-3 = херово
+accent-newyear-words-90-4 = фигово
+accent-newyear-words-90-5 = хуёво
+accent-newyear-words-90-6 = хуево
+accent-newyear-words-replace-90 = не по-праздничному
 
