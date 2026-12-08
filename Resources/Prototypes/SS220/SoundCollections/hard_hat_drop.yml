@@ -1,0 +1,8 @@
+﻿- type: soundCollection
+  id: HardHatDrop
+  files:
+  - /Audio/SS220/Items/HardHat/hard_hat_drop1.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_drop2.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_drop3.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_drop4.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_drop5.ogg
