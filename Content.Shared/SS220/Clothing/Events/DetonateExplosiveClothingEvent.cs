@@ -2,6 +2,6 @@
 
 using Content.Shared.Actions;
 
-namespace Content.Shared.SS220.SuicideBelt;
+namespace Content.Shared.SS220.Clothing.Events;
 
-public sealed partial class DetonateSuicideBeltEvent : InstantActionEvent;
+public sealed partial class DetonateExplosiveClothingEvent : InstantActionEvent;

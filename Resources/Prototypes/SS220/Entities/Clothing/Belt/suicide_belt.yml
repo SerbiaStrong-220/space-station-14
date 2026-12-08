@@ -12,20 +12,18 @@
     sprite: SS220/Clothing/Belt/suicide_belt.rsi
     equipDelay: 3
     unequipDelay: 6
+  - type: ExplosionResistance
+    damageCoefficient: 1
+  - type: Armor
+    showArmorOnExamine: false
   - type: Storage
     whitelist:
       tags:
       - HandGrenade
       components:
       - ExplodeOnTrigger
-  - type: SuicideBelt
-  - type: ActionGrant
-    actions:
-    - ActionDetonateSuicideBelt
-  - type: ItemActionGrant
-    actions:
-    - ActionDetonateSuicideBelt
-    activeIfWorn: true
+  - type: ExplosiveClothing
+    action: ActionDetonateSuicideBelt
   - type: TriggerOnSignal
   - type: DeviceLinkSink
     ports:

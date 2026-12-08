@@ -14,4 +14,4 @@
       sprite: Actions/Implants/implants.rsi
       state: explosive
   - type: InstantAction
-    event: !type:DetonateSuicideBeltEvent
+    event: !type:DetonateExplosiveClothingEvent
