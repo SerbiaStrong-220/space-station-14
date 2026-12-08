@@ -317,10 +317,10 @@ accent-newyear-words-96 = факс
 accent-newyear-words-replace-96 = санта-канал
 
 accent-newyear-words-97 = смены
-accent-newyear-words-replace-84 = праздника
+accent-newyear-words-replace-97 = праздника
 
 accent-newyear-words-98 = клоун
-accent-newyear-words-replace-84 = шут Мороз
+accent-newyear-words-replace-98 = шут Мороз
 
 accent-newyear-words-99 = клоуна
 accent-newyear-words-replace-99 = шут Мороза
