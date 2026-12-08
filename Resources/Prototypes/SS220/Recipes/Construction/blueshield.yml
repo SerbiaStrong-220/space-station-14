@@ -1,0 +1,16 @@
+#© SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+- type: construction
+  id: ClothingEyesNightVisionBlueshield
+  graph: NightVisionBlueshieldConstruct
+  startNode: start
+  targetNode: blueshieldNightVision
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesThermalGlassesBlueShield
+  graph: ThermalVisionBlueshieldConstruct
+  startNode: start
+  targetNode: blueshieldThermal
+  category: construction-category-clothing
+  objectType: Item

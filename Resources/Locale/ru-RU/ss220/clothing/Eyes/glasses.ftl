@@ -19,6 +19,9 @@ ent-ClothingEyesBlueShieldTacticGlasses = тактические очки син
 ent-ClothingEyesGlassesBallisticBlueShield = { ent-ClothingEyesGlassesBallistic }
     .desc = Эти очки не защитят ваши глаза от осколков, но дополнят ваш тактический образ. Имеют функции стандартных очков синего щита.
 
+ent-ClothingEyesThermalGlassesBlueShield = термальные очки синего щита
+    .desc = Модернизированные очки синего щита с термальными визорами.
+
 ent-ClothingEyesGlassesBallistic = баллистические очки
     .desc = Эти очки не защитят ваши глаза от осколков, но дополнят ваш тактический образ. Имеют функции стандартных очков СБ.
 

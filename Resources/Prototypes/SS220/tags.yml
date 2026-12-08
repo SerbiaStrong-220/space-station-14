@@ -413,3 +413,14 @@
 #Cult equipment: items with this tag forcibly removed from cultist on deconversion
 - type: Tag
   id: YoggEquipment
+
+#Night Vision equipment
+- type: Tag
+  id: NightVision
+#Thermal vision glasses
+- type: Tag
+  id: ThermalVision
+
+#Blueshield glasses
+- type: Tag
+  id: BlueshieldGlasses

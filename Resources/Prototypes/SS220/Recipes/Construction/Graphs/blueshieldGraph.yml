@@ -1,0 +1,48 @@
+#© SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+- type: constructionGraph
+  id: NightVisionBlueshieldConstruct
+  start: start
+  graph:
+  - node: start
+    entity: ClothingEyesGlassesBlueShield
+    edges:
+    - to: blueshieldNightVision
+      steps:
+      - tag: BlueshieldGlasses
+        name: construction-graph-tag-blueshield-glasses
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/blueshield.rsi
+          state: icon
+        doAfter: 5
+      - tag: NightVision
+        name: construction-graph-tag-nightvision
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/nightvision.rsi
+          state: night
+        doAfter: 5
+  - node: blueshieldNightVision
+    entity: ClothingEyesNightVisionBlueshield
+
+- type: constructionGraph
+  id: ThermalVisionBlueshieldConstruct
+  start: start
+  graph:
+  - node: start
+    entity: ClothingEyesGlassesBlueShield
+    edges:
+    - to: blueshieldThermal
+      steps:
+      - tag: BlueshieldGlasses
+        name: construction-graph-tag-blueshield-glasses
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/blueshield.rsi
+          state: icon
+        doAfter: 5
+      - tag: ThermalVision
+        name: construction-graph-tag-thermalvision
+        icon:
+          sprite: Clothing/Eyes/Glasses/thermal.rsi
+          state: icon
+        doAfter: 5
+  - node: blueshieldThermal
+    entity: ClothingEyesThermalGlassesBlueShield

@@ -78,6 +78,7 @@
     tags:
     - HamsterWearable
     - WhitelistChameleon
+    - BlueshieldGlasses
   - type: FlashImmunity
   - type: EyeProtection
     protectionTime: 5
@@ -114,6 +115,24 @@
   - type: Clothing
     slots: [EYES, HEAD] # SS220-glasses-on-forehead
     sprite: SS220/Clothing/Eyes/Glasses/blueshield_ballistic.rsi
+
+- type: entity
+  parent: [ClothingEyesGlassesBlueShield, SS220GlassesOnForeheadBase]
+  id: ClothingEyesThermalGlassesBlueShield
+  name: blueshield thermal glasses
+  description: Upgraded thermal glasses for blue shields. 
+  components:
+  - type: ThermalVisionClothing
+    visionRadius: 5
+    closeVisionRadius: 2.5
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/blueshield_thermal.rsi
+  - type: Clothing
+    slots: [EYES, HEAD] # SS220-glasses-on-forehead
+    sprite: SS220/Clothing/Eyes/Glasses/blueshield_thermal.rsi
+  - type: Construction
+    graph: ThermalVisionBlueshieldConstruct
+    node: blueshieldThermal
 
 - type: entity
   parent: [ClothingEyesBase, ShowMedicalIcons, SS220GlassesOnForeheadBase]
@@ -190,6 +209,9 @@
         head-moth:
         - sprite: SS220/Clothing/Eyes/Forehead/Glasses/thermal.rsi
           state: equipped-HELMET-moth
+    - type: Tag
+      tags:
+      - ThermalVision
 
 - type: entity
   parent: [ClothingEyesBase, ShowSecurityIcons, SS220GlassesOnForeheadBase]
@@ -214,6 +236,7 @@
     - HamsterWearable
     - WhitelistChameleon
     - SecDogWearable # Roxi
+    - ThermalVision
   - type: GuideHelp
     guides:
     - Security

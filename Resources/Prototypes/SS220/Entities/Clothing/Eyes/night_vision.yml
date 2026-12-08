@@ -19,6 +19,9 @@
   - type: NightVision
     profile: NightVisionGreen
     priority: 10
+  - type: Tag
+    tags:
+    - NightVision
 
 - type: entity
   parent: [ClothingEyesNightVision, ShowMedicalIcons]
@@ -53,6 +56,41 @@
         state: sechudnight_eyes
 
 - type: entity
+  parent: [ClothingEyesNightVision]
+  id: ClothingEyesNightVisionBlueshield
+  name: blueshield night vision goggles
+  components:
+  - type: Sprite
+    state: blueshieldhudnight
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - sprite: SS220/Clothing/Eyes/Glasses/nightvision_equipped.rsi
+        state: night_off-HELMET
+      eyes:
+      - sprite: SS220/Clothing/Eyes/Glasses/nightvision_equipped.rsi
+        state: blueshieldhudnight_eyes
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - BlueshieldGlasses
+  - type: EyeProtection
+    protectionTime: 5
+  - type: IdentityBlocker
+    coverage: EYES
+  - type: ShowJobIcons
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+  - type: ShowHealthIcons
+    damageContainers:
+    - Biological
+  - type: Construction
+    graph: NightVisionBlueshieldConstruct
+    node: blueshieldNightVision
+
+- type: entity
   parent: ClothingEyesNightVision
   id: ClothingEyesNightVisionSyndicate
   name: syndicate night vision goggles
@@ -71,3 +109,5 @@
   - type: ChameleonClothing
     slot: [eyes]
     default: ClothingEyesNightVision
+    tags:
+    - NightVision
