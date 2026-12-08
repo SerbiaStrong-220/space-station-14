@@ -1,0 +1,10 @@
+- files:
+  - gas_mask_drop1.ogg
+  - gas_mask_drop2.ogg
+  - gas_mask_drop3.ogg
+  - gas_mask_pickup1.ogg
+  - gas_mask_pickup2.ogg
+  - gas_mask_pickup3.ogg
+  license: "CC-BY-SA"
+  copyright: "made by grungussuss"
+  source: "https://github.com/ss220club/BandaStation/commit/a3ada68c409931be66795e3f5830382940aec9b6"
