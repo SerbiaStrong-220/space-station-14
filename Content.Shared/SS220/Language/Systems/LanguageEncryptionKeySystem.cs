@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.Inventory.Events;
+using Content.Shared.Mind.Components;
 using Content.Shared.Radio.Components;
 using Content.Shared.SS220.Language.Components;
 using Robust.Shared.Containers;
@@ -22,6 +23,8 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
 
         SubscribeLocalEvent<GotEquippedEvent>(OnEquipped);
         SubscribeLocalEvent<GotUnequippedEvent>(OnUnequipped);
+
+        SubscribeLocalEvent<EncryptionKeyHolderComponent, MindAddedMessage>(OnHolderMindAdded);
     }
 
     private void OnKeyInserted(Entity<LanguageEncryptionKeyComponent> ent, ref EntGotInsertedIntoContainerMessage args)
@@ -58,7 +61,7 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!HasComp<HeadsetComponent>(args.Equipment))
             return;
 
-        AddLanguagesFromHeadset(args.Equipment, args.EquipTarget);
+        AddLanguagesFromKeyHolder(args.Equipment, args.EquipTarget);
     }
 
     private void OnUnequipped(GotUnequippedEvent args)
@@ -66,12 +69,20 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!HasComp<HeadsetComponent>(args.Equipment))
             return;
 
-        RemoveLanguagesFromHeadset(args.Equipment, args.EquipTarget);
+        RemoveLanguagesFromKeyHolder(args.Equipment, args.EquipTarget);
     }
 
-    private void AddLanguagesFromHeadset(EntityUid headsetUid, EntityUid wearer)
+    private void OnHolderMindAdded(Entity<EncryptionKeyHolderComponent> ent, ref MindAddedMessage args)
     {
-        if (!_container.TryGetContainer(headsetUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
+        if (!HasComp<LanguageComponent>(ent.Owner))
+            return;
+
+        AddLanguagesFromKeyHolder(ent.Owner, ent.Owner);
+    }
+
+    private void AddLanguagesFromKeyHolder(EntityUid holderUid, EntityUid wearer)
+    {
+        if (!_container.TryGetContainer(holderUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
             return;
 
         if (!TryComp<LanguageComponent>(wearer, out var langComp))
@@ -86,9 +97,9 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         }
     }
 
-    private void RemoveLanguagesFromHeadset(EntityUid headsetUid, EntityUid wearer)
+    private void RemoveLanguagesFromKeyHolder(EntityUid holderUid, EntityUid wearer)
     {
-        if (!_container.TryGetContainer(headsetUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
+        if (!_container.TryGetContainer(holderUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
             return;
 
         if (!TryComp<LanguageComponent>(wearer, out var langComp))
