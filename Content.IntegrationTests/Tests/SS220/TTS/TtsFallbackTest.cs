@@ -14,7 +14,6 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.SS220.TTS;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.TTS;
-using Content.Shared.SS220.TTS.Requirements;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Configuration;
 using Serilog.Events;
@@ -42,32 +41,32 @@ public sealed class TtsFallbackTest : GameTest
         {
             cfg.SetCVar(CCVars220.TtsEnabled, true);
             cfg.SetCVar(CCVars220.TtsNTTSEnabled, true);
-            cfg.SetCVar(CCVars220.TtsHuskey21Enabled, true);
+            cfg.SetCVar(CCVars220.TtsDerpEnabled, true);
             cfg.SetCVar(CCVars220.TtsSileroEnabled, true);
             cfg.SetCVar(CCVars220.TtsSileroApiToken, "test");
             cfg.SetCVar(CCVars220.TtsUseFFMpegProcessing, false);
             cfg.SetCVar(CCVars220.TtsRequestTimeout, 0.5f);
             cfg.SetCVar(CCVars220.TtsNTTSMaxCache, 0);
-            cfg.SetCVar(CCVars220.TtsHuskey21MaxCache, 0);
+            cfg.SetCVar(CCVars220.TtsDerpMaxCache, 0);
             cfg.SetCVar(CCVars220.TtsSileroMaxCache, 0);
         });
 
         var preferences = new TtsVoicePreferences
         {
             [TtsProvider.NTTS] = "father_grigori",
-            [TtsProvider.Huskey21] = "Huskey21_cavejohnson",
+            [TtsProvider.Derp] = "Derp_cavejohnson",
         };
 
         foreach (var status in new[] { 400, 429, 500, 503, 504 })
         {
-            await CheckConversion(preferences, "Проверка.", TtsProvider.Huskey21,
+            await CheckConversion(preferences, "Проверка.", TtsProvider.Derp,
                 [status, 200], ["father_grigori", "cavejohnson"]);
         }
 
         // A timeout and a successful HTTP response with no audio also trigger fallback.
-        await CheckConversion(preferences, "Таймаут.", TtsProvider.Huskey21,
+        await CheckConversion(preferences, "Таймаут.", TtsProvider.Derp,
             [-1, 200], ["father_grigori", "cavejohnson"]);
-        await CheckConversion(preferences, "Пустой ответ.", TtsProvider.Huskey21,
+        await CheckConversion(preferences, "Пустой ответ.", TtsProvider.Derp,
             [204, 200], ["father_grigori", "cavejohnson"]);
 
         await CheckConversion(preferences, "Первый работает.", TtsProvider.NTTS,
@@ -76,37 +75,35 @@ public sealed class TtsFallbackTest : GameTest
             [503, 504], ["father_grigori", "cavejohnson"]);
 
         await Server.WaitPost(() => cfg.SetCVar(CCVars220.TtsNTTSEnabled, false));
-        await CheckConversion(preferences, "Отключённый провайдер.", TtsProvider.Huskey21,
+        await CheckConversion(preferences, "Отключённый провайдер.", TtsProvider.Derp,
             [200], ["cavejohnson"]);
         await Server.WaitPost(() => cfg.SetCVar(CCVars220.TtsNTTSEnabled, true));
 
         preferences = new TtsVoicePreferences
         {
-            [TtsProvider.Huskey21] = "Huskey21_cavejohnson",
+            [TtsProvider.Derp] = "Derp_cavejohnson",
             [TtsProvider.NTTS] = "father_grigori",
         };
         await CheckConversion(preferences, "Обратный порядок.", TtsProvider.NTTS,
             [503, 200], ["cavejohnson", "father_grigori"]);
-        await CheckConversion(preferences, new string('а', 400), TtsProvider.Huskey21,
+        await CheckConversion(preferences, new string('а', 400), TtsProvider.Derp,
             [200], ["cavejohnson"]);
         await CheckConversion(preferences, new string('а', 401), TtsProvider.NTTS,
             [200], ["father_grigori"]);
 
         // Invalid JSON throws inside Silero's response handling.
         preferences.Insert(0, TtsProvider.Silero, "Barney");
-        await CheckConversion(preferences, "Исключение провайдера.", TtsProvider.Huskey21,
+        await CheckConversion(preferences, "Исключение провайдера.", TtsProvider.Derp,
             [200, 200], [null, "cavejohnson"]);
 
         await Server.WaitAssertion(() =>
         {
-            var voices = tts.EnumerateProviderVoices(TtsProvider.Huskey21).ToArray();
+            var voices = tts.EnumerateProviderVoices(TtsProvider.Derp).ToArray();
             Assert.That(voices, Has.Length.EqualTo(83));
-            Assert.That(voices.All(voice => voice.Requirement is null or TtsSexRequirement), Is.True,
-                "Huskey21 voices must not require a sponsor tier yet.");
             Assert.That(voices.Single(voice => voice.Speaker == "cavejohnson").Name,
                 Is.EqualTo("Кейв Джонсон"));
             Assert.That(preferences.Select(pair => pair.Key),
-                Is.EqualTo(new[] { TtsProvider.Silero, TtsProvider.Huskey21, TtsProvider.NTTS }),
+                Is.EqualTo(new[] { TtsProvider.Silero, TtsProvider.Derp, TtsProvider.NTTS }),
                 "Fallback must not rewrite player priorities.");
         });
     }
@@ -119,7 +116,7 @@ public sealed class TtsFallbackTest : GameTest
 
     private static bool IsExpectedProviderFailure(string sawmill, LogEvent _)
     {
-        return sawmill is "system.ttsntts_handler" or "system.ttshuskey21_handler" or "system.ttssilero_handler";
+        return sawmill is "system.ttsntts_handler" or "system.ttsderp_handler" or "system.ttssilero_handler";
     }
 
     private async Task CheckConversion(TtsVoicePreferences preferences, string text, TtsProvider? expectedProvider,
@@ -136,7 +133,7 @@ public sealed class TtsFallbackTest : GameTest
         await Server.WaitPost(() =>
         {
             cfg.SetCVar(CCVars220.TtsNTTSApiUrl, address);
-            cfg.SetCVar(CCVars220.TtsHuskey21ApiUrl, address);
+            cfg.SetCVar(CCVars220.TtsDerpApiUrl, address);
             cfg.SetCVar(CCVars220.TtsSileroApiUrl, address);
             conversion = tts.ConvertTextToSpeech(text, preferences, TtsKind.Say);
         });

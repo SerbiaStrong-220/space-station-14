@@ -64,28 +64,28 @@ public sealed partial class CCVars220
         CVarDef.Create("tts.ntts.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
-    #region Huskey21
+    #region Derp
 
     /// <summary>
-    /// Enables the Huskey21 provider.
+    /// Enables the Derp provider.
     /// </summary>
-    public static readonly CVarDef<bool> TtsHuskey21Enabled =
-        CVarDef.Create("tts.huskey21.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.NOTIFY);
+    public static readonly CVarDef<bool> TtsDerpEnabled =
+        CVarDef.Create("tts.derp.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.NOTIFY);
 
-    public static readonly CVarDef<string> TtsHuskey21ApiUrl =
-        CVarDef.Create("tts.huskey21.api_url", "", CVar.SERVERONLY);
-
-    /// <summary>
-    /// Auth token of the Huskey21 API, sent as a Bearer token. Not sent when empty.
-    /// </summary>
-    public static readonly CVarDef<string> TtsHuskey21ApiToken =
-        CVarDef.Create("tts.huskey21.api_token", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+    public static readonly CVarDef<string> TtsDerpApiUrl =
+        CVarDef.Create("tts.derp.api_url", "", CVar.SERVERONLY);
 
     /// <summary>
-    /// Maximum number of cached responses for the Huskey21 provider.
+    /// Auth token of the Derp API, sent as a Bearer token. Not sent when empty.
     /// </summary>
-    public static readonly CVarDef<int> TtsHuskey21MaxCache =
-        CVarDef.Create("tts.huskey21.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<string> TtsDerpApiToken =
+        CVarDef.Create("tts.derp.api_token", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    /// Maximum number of cached responses for the Derp provider.
+    /// </summary>
+    public static readonly CVarDef<int> TtsDerpMaxCache =
+        CVarDef.Create("tts.derp.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
     #region Silero

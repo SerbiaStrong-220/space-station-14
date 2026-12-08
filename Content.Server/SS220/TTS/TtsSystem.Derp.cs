@@ -14,12 +14,12 @@ namespace Content.Server.SS220.TTS;
 
 public partial class TtsSystem
 {
-    private void InitializeHuskey21()
+    private void InitializeDerp()
     {
-        RegisterProviderHandler(TtsProvider.Huskey21, new TtsHuskey21Handler(this, _cfg));
+        RegisterProviderHandler(TtsProvider.Derp, new TtsDerpHandler(this, _cfg));
     }
 
-    private sealed class TtsHuskey21Handler : TtsProviderHandler
+    private sealed class TtsDerpHandler : TtsProviderHandler
     {
         private string _apiUrl = string.Empty;
 
@@ -27,22 +27,22 @@ public partial class TtsSystem
 
         private readonly ConcurrentDictionary<TtsCacheKey, TtsResponse> _responsesInProgress = new();
 
-        protected override string SawmillName => "huskey21_handler";
+        protected override string SawmillName => "derp_handler";
 
-        protected override TtsProvider Provider => TtsProvider.Huskey21;
+        protected override TtsProvider Provider => TtsProvider.Derp;
 
         public override int MaxMessageChars => 400;
 
-        public TtsHuskey21Handler(TtsSystem ttsSystem, IConfigurationManager cfg) : base(ttsSystem, cfg)
+        public TtsDerpHandler(TtsSystem ttsSystem, IConfigurationManager cfg) : base(ttsSystem, cfg)
         {
-            ConfigurationManager.OnValueChanged(CCVars220.TtsHuskey21ApiUrl, v => _apiUrl = v, true);
-            ConfigurationManager.OnValueChanged(CCVars220.TtsHuskey21ApiToken, v =>
+            ConfigurationManager.OnValueChanged(CCVars220.TtsDerpApiUrl, v => _apiUrl = v, true);
+            ConfigurationManager.OnValueChanged(CCVars220.TtsDerpApiToken, v =>
             {
                 _httpClient.DefaultRequestHeaders.Authorization = string.IsNullOrEmpty(v)
                     ? null
                     : new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", v);
             }, true);
-            ConfigurationManager.OnValueChanged(CCVars220.TtsHuskey21MaxCache, v =>
+            ConfigurationManager.OnValueChanged(CCVars220.TtsDerpMaxCache, v =>
             {
                 Cache.Limit = v;
                 Cache.Trim();

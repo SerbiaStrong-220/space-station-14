@@ -60,7 +60,7 @@ public sealed class MsgPlayTtsTest : GameTest
 
     [TestCase(TtsProvider.NTTS)]
     [TestCase(TtsProvider.Silero)]
-    [TestCase(TtsProvider.Huskey21)]
+    [TestCase(TtsProvider.Derp)]
     public async Task AudioWithFullMetadata(TtsProvider provider)
     {
         var message = new MsgPlayTts(Audio(new TtsMetadata

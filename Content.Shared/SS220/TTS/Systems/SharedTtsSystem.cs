@@ -29,14 +29,14 @@ public abstract partial class SharedTtsSystem : EntitySystem
     {
         [TtsProvider.Silero] = "Barney",
         [TtsProvider.NTTS] = "father_grigori",
-        [TtsProvider.Huskey21] = "Huskey21_cavejohnson"
+        [TtsProvider.Derp] = "Derp_cavejohnson"
     };
 
     public static readonly TtsVoicePreferences DefaultAnnouncementVoicePreferences = new()
     {
         [TtsProvider.Silero] = "Glados",
         [TtsProvider.NTTS] = "glados",
-        [TtsProvider.Huskey21] = "Huskey21_glados"
+        [TtsProvider.Derp] = "Derp_glados"
     };
 
     public override void Initialize()
@@ -45,7 +45,7 @@ public abstract partial class SharedTtsSystem : EntitySystem
         _cfg.OnValueChanged(CCVars220.TtsNTTSEnabled, v => UpdateProviderEnabled(TtsProvider.NTTS, v), true);
         _cfg.OnValueChanged(CCVars220.TtsSileroEnabled, v => UpdateProviderEnabled(TtsProvider.Silero, v), true);
 
-        _cfg.OnValueChanged(CCVars220.TtsHuskey21Enabled, v => UpdateProviderEnabled(TtsProvider.Huskey21, v), true);
+        _cfg.OnValueChanged(CCVars220.TtsDerpEnabled, v => UpdateProviderEnabled(TtsProvider.Derp, v), true);
 
         InitializeVoiceCaches();
         InitializeVoiceTest();
@@ -204,7 +204,7 @@ public enum TtsProvider : byte
 {
     NTTS,
     Silero,
-    Huskey21
+    Derp
 }
 
 [Serializable, NetSerializable]
