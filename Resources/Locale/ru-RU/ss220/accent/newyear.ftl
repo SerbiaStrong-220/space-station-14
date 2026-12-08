@@ -83,6 +83,7 @@ accent-newyear-words-replace-25 = праздничным полицейским
 
 accent-newyear-words-26 = блять
 accent-newyear-words-26-2 = блядь
+accent-newyear-words-26-3 = бля
 accent-newyear-words-replace-26 = ёлки-палки
 
 accent-newyear-words-27 = блин
@@ -268,7 +269,7 @@ accent-newyear-words-82 = увы
 accent-newyear-words-replace-82 = эх, ёлочки
 
 accent-newyear-words-83 = пнт
-accent-newyear-words-83-replace = представитель Деда Мороза
+accent-newyear-words-replace-83 = представитель Деда Мороза
 
 accent-newyear-words-84 = смене
 accent-newyear-words-replace-84 = празднику
@@ -296,3 +297,36 @@ accent-newyear-words-90-5 = хуёво
 accent-newyear-words-90-6 = хуево
 accent-newyear-words-replace-90 = не по-праздничному
 
+accent-newyear-words-91 = взрывы
+accent-newyear-words-replace-91 = праздничные салюты
+
+accent-newyear-words-92 = обр
+accent-newyear-words-replace-92 = праздничный спецназ
+
+accent-newyear-words-93 = рхбз
+accent-newyear-words-93-2 = рхбзз
+accent-newyear-words-replace-93 = снежный санотряд
+
+accent-newyear-words-94 = суки
+accent-newyear-words-replace-94 = снегурочки недоделанные
+
+accent-newyear-words-95 = сук
+accent-newyear-words-replace-95 = снегурочек недоделанных
+
+accent-newyear-words-96 = факс
+accent-newyear-words-replace-96 = санта-канал
+
+accent-newyear-words-97 = смены
+accent-newyear-words-replace-84 = праздника
+
+accent-newyear-words-98 = клоун
+accent-newyear-words-replace-84 = шут Мороз
+
+accent-newyear-words-99 = клоуна
+accent-newyear-words-replace-99 = шут Мороза
+
+accent-newyear-words-100 = клоуну
+accent-newyear-words-replace-100 = шут Морозу
+
+accent-newyear-words-101 = клоуне
+accent-newyear-words-replace-101 = шут Морозе
