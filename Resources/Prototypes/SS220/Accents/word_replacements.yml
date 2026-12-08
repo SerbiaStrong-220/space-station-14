@@ -467,6 +467,7 @@
   id: newyear
   wordReplacements:
     accent-newyear-words-1: accent-newyear-words-replace-1
+    accent-newyear-words-1-2: accent-newyear-words-replace-1
     accent-newyear-words-2: accent-newyear-words-replace-2
     accent-newyear-words-3: accent-newyear-words-replace-3
     accent-newyear-words-4: accent-newyear-words-replace-4
@@ -476,28 +477,40 @@
     accent-newyear-words-8: accent-newyear-words-replace-8
     accent-newyear-words-9: accent-newyear-words-replace-9
     accent-newyear-words-10: accent-newyear-words-replace-10
+    accent-newyear-words-10-2: accent-newyear-words-replace-10
+    accent-newyear-words-10-3: accent-newyear-words-replace-10
+    accent-newyear-words-10-4: accent-newyear-words-replace-10
     accent-newyear-words-11: accent-newyear-words-replace-11
     accent-newyear-words-12: accent-newyear-words-replace-12
     accent-newyear-words-13: accent-newyear-words-replace-13
+    accent-newyear-words-13-2: accent-newyear-words-replace-13
     accent-newyear-words-14: accent-newyear-words-replace-14
+    accent-newyear-words-14-2: accent-newyear-words-replace-14
     accent-newyear-words-15: accent-newyear-words-replace-15
     accent-newyear-words-16: accent-newyear-words-replace-16
     accent-newyear-words-17: accent-newyear-words-replace-17
     accent-newyear-words-18: accent-newyear-words-replace-18
     accent-newyear-words-19: accent-newyear-words-replace-19
+    accent-newyear-words-19-2: accent-newyear-words-replace-19
     accent-newyear-words-20: accent-newyear-words-replace-20
+    accent-newyear-words-20-2: accent-newyear-words-replace-20
     accent-newyear-words-21: accent-newyear-words-replace-21
     accent-newyear-words-22: accent-newyear-words-replace-22
     accent-newyear-words-23: accent-newyear-words-replace-23
     accent-newyear-words-24: accent-newyear-words-replace-24
     accent-newyear-words-25: accent-newyear-words-replace-25
     accent-newyear-words-26: accent-newyear-words-replace-26
+    accent-newyear-words-26-2: accent-newyear-words-replace-26
     accent-newyear-words-27: accent-newyear-words-replace-27
     accent-newyear-words-28: accent-newyear-words-replace-28
     accent-newyear-words-29: accent-newyear-words-replace-29
     accent-newyear-words-30: accent-newyear-words-replace-30
     accent-newyear-words-31: accent-newyear-words-replace-31
+    accent-newyear-words-31-2: accent-newyear-words-replace-31
+    accent-newyear-words-31-3: accent-newyear-words-replace-31
     accent-newyear-words-32: accent-newyear-words-replace-32
+    accent-newyear-words-32-2: accent-newyear-words-replace-32
+    accent-newyear-words-32-3: accent-newyear-words-replace-32
     accent-newyear-words-33: accent-newyear-words-replace-33
     accent-newyear-words-34: accent-newyear-words-replace-34
     accent-newyear-words-35: accent-newyear-words-replace-35
@@ -514,19 +527,28 @@
     accent-newyear-words-46: accent-newyear-words-replace-46
     accent-newyear-words-47: accent-newyear-words-replace-47
     accent-newyear-words-48: accent-newyear-words-replace-48
+    accent-newyear-words-48-2: accent-newyear-words-replace-48
     accent-newyear-words-49: accent-newyear-words-replace-49
+    accent-newyear-words-49-2: accent-newyear-words-replace-49
     accent-newyear-words-50: accent-newyear-words-replace-50
+    accent-newyear-words-50-2: accent-newyear-words-replace-50
     accent-newyear-words-51: accent-newyear-words-replace-51
+    accent-newyear-words-51-2: accent-newyear-words-replace-51
     accent-newyear-words-52: accent-newyear-words-replace-52
+    accent-newyear-words-52-2: accent-newyear-words-replace-52-2
     accent-newyear-words-53: accent-newyear-words-replace-53
+    accent-newyear-words-53-2: accent-newyear-words-replace-53-2
     accent-newyear-words-54: accent-newyear-words-replace-54
+    accent-newyear-words-54-2: accent-newyear-words-replace-54
     accent-newyear-words-55: accent-newyear-words-replace-55
     accent-newyear-words-56: accent-newyear-words-replace-56
     accent-newyear-words-57: accent-newyear-words-replace-57
     accent-newyear-words-58: accent-newyear-words-replace-58
     accent-newyear-words-59: accent-newyear-words-replace-59
     accent-newyear-words-60: accent-newyear-words-replace-60
+    accent-newyear-words-60-2: accent-newyear-words-replace-60
     accent-newyear-words-61: accent-newyear-words-replace-61
+    accent-newyear-words-61-2: accent-newyear-words-replace-61
     accent-newyear-words-62: accent-newyear-words-replace-62
     accent-newyear-words-63: accent-newyear-words-replace-63
     accent-newyear-words-64: accent-newyear-words-replace-64
@@ -547,6 +569,7 @@
     accent-newyear-words-79: accent-newyear-words-replace-79
     accent-newyear-words-80: accent-newyear-words-replace-80
     accent-newyear-words-81: accent-newyear-words-replace-81
+    accent-newyear-words-81-2: accent-newyear-words-replace-81
     accent-newyear-words-82: accent-newyear-words-replace-82
     accent-newyear-words-83: accent-newyear-words-replace-83
     accent-newyear-words-84: accent-newyear-words-replace-84
@@ -556,6 +579,11 @@
     accent-newyear-words-88: accent-newyear-words-replace-88
     accent-newyear-words-89: accent-newyear-words-replace-89
     accent-newyear-words-90: accent-newyear-words-replace-90
+    accent-newyear-words-90-2: accent-newyear-words-replace-90
+    accent-newyear-words-90-3: accent-newyear-words-replace-90
+    accent-newyear-words-90-4: accent-newyear-words-replace-90
+    accent-newyear-words-90-5: accent-newyear-words-replace-90
+    accent-newyear-words-90-6: accent-newyear-words-replace-90
 
 
 
