@@ -1,17 +1,19 @@
 accent-newyear-words-1 = админ
 accent-newyear-words-1-2 = админы
+accent-newyear-words-1-3 = ОЦК
 accent-newyear-words-replace-1 = Дед Мороз
 
 accent-newyear-words-2 = ЦК
 accent-newyear-words-replace-2 = офис Деда Мороза
 
-accent-newyear-words-3 = ОЦК
-accent-newyear-words-replace-3 = Дед Мороз
+accent-newyear-words-3 = эвак
+accent-newyear-words-replace-3 = конец праздника
 
 accent-newyear-words-4 = ПОЦК
 accent-newyear-words-replace-4 = полевой Дед Мороз
 
 accent-newyear-words-5 = админу
+accent-newyear-words-5-2 = админам
 accent-newyear-words-replace-5 = Деду Морозу
 
 accent-newyear-words-6 = ахелп
@@ -330,3 +332,30 @@ accent-newyear-words-replace-100 = шут Морозу
 
 accent-newyear-words-101 = клоуне
 accent-newyear-words-replace-101 = шут Морозе
+
+accent-newyear-words-102 = эваке
+accent-newyear-words-replace-102 = конце праздника
+
+accent-newyear-words-103 = эваком
+accent-newyear-words-replace-103 = концом праздника
+
+accent-newyear-words-104 = шаттл
+accent-newyear-words-104-2 = шаттлы
+accent-newyear-words-replace-104 = сани
+
+accent-newyear-words-105 = шаттле
+accent-newyear-words-105-2 = шаттлах
+accent-newyear-words-replace-105 = санях
+
+accent-newyear-words-106 = шаттлом
+accent-newyear-words-106-2 = шаттлами
+accent-newyear-words-replace-101 = санями
+
+accent-newyear-words-107 = вард
+accent-newyear-words-replace-107 = судья праздника
+
+accent-newyear-words-108 = варду
+accent-newyear-words-replace-108 = судье праздника
+
+accent-newyear-words-109 = варда
+accent-newyear-words-replace-109 = судью праздника
