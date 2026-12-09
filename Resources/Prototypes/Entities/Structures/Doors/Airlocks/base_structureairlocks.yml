@@ -6,7 +6,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 16
+    occlusionPerMeter: 1.5
   #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
@@ -225,7 +225,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 8
+    occlusionPerMeter: 1
   #SS220-material-sound-occlusion end
   - type: MeleeSound
     soundGroups:

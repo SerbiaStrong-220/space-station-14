@@ -194,6 +194,152 @@ public sealed class AcousticWorldTest : GameTest
         });
     }
 
+    private static readonly ProtoId<EntityPrototype>[] SpeechTransmittingDoors =
+    [
+        "Airlock", "AirlockGlass", "AirlockExternal", "AirlockExternalGlass", "AirlockShuttle", "AirlockGlassShuttle",
+        "Windoor", "WindoorSecure", "WindoorPlasma", "WindoorSecurePlasma", "WindoorUranium", "WindoorSecureUranium",
+        "CultYoggAirlock",
+    ];
+
+    [Test]
+    public async Task ClosedProductionDoorsTransmitAudioThreeTilesBeyondTheDoor()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var grid = CreateAcousticRoom(out var mapId);
+            var maps = Client.System<SharedMapSystem>();
+            var transforms = Client.System<SharedTransformSystem>();
+            var physics = Client.System<SharedPhysicsSystem>();
+            var audio = Client.System<ClientAudioSystem>();
+            var system = Client.System<SoundOcclusionSystem>();
+            var listenerUid = SpawnOnGrid(null, grid.Owner, -1, 0);
+            var listenerPosition = new MapCoordinates(-0.5f, 0.5f, mapId);
+            var emitter = SpawnOnGrid(null, grid.Owner, 3, 0);
+            var stream = audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/beep1.ogg"), Filter.Local(), emitter, false,
+                AudioParams.Default.WithLoop(true).WithMaxDistance(15f));
+            Assert.That(stream, Is.Not.Null);
+            try
+            {
+                foreach (var prototype in SpeechTransmittingDoors)
+                {
+                    var door = SpawnOnGrid(prototype, grid.Owner, 0, 0);
+                    // Windoors occupy a tile edge. Rotate the barrier so it separates this room's left and right halves.
+                    transforms.SetLocalRotation(door, Angle.FromDegrees(90));
+                    try
+                    {
+                        Assert.That(CEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(door).CanCollide,
+                            Is.True, $"{prototype} must be tested closed.");
+                        for (var depth = 1; depth <= 3; depth++)
+                        {
+                            transforms.SetLocalPosition(emitter, new Vector2(depth + 0.5f, 0.5f));
+                            var distance = depth + 1f;
+                            var delta = new Vector2(distance, 0f);
+                            var direct = audio.GetOcclusion(listenerPosition, delta, distance, emitter);
+                            Assert.That(direct, Is.GreaterThan(0f).And.LessThanOrEqualTo(3.1f),
+                                $"{prototype}: speech {depth} tiles beyond the door must remain muffled, not effectively silent.");
+                            // These are the engine's filter formulas, not a claim about measured speech intelligibility.
+                            Assert.That(MathF.Exp(-direct), Is.GreaterThan(0.04f),
+                                $"{prototype}: retain some high-frequency transmission needed for speech.");
+                            Assert.That(MathF.Exp(-direct * 0.3f), Is.GreaterThan(0.39f),
+                                $"{prototype}: clients without EFX must also retain audible transmission.");
+                            system.UpdateAcoustics(listenerUid, listenerPosition);
+                            SettleAcoustics(listenerUid, listenerPosition);
+                            var cached = audio.GetOcclusion(listenerPosition, delta, distance, emitter);
+                            Assert.That(cached, Is.GreaterThan(0f).And.LessThanOrEqualTo(direct + 0.001f));
+                        }
+
+                        physics.SetCanCollide(door, false);
+                        Assert.That(audio.GetOcclusion(listenerPosition, new Vector2(4f, 0f), 4f, emitter),
+                            Is.EqualTo(0f).Within(0.001f), $"{prototype}: an open door must not attenuate speech.");
+                    }
+                    finally
+                    {
+                        CEntMan.DeleteEntity(door);
+                    }
+                }
+
+                foreach (var prototype in new ProtoId<EntityPrototype>[] { "HighSecDoor", "BlastDoor" })
+                {
+                    var barrier = SpawnOnGrid(prototype, grid.Owner, 0, 0);
+                    try
+                    {
+                        Assert.That(audio.GetOcclusion(listenerPosition, new Vector2(4f, 0f), 4f, emitter), Is.GreaterThan(32f),
+                            $"{prototype}: heavy barriers must retain their strong sound insulation.");
+                    }
+                    finally
+                    {
+                        CEntMan.DeleteEntity(barrier);
+                    }
+                }
+            }
+            finally
+            {
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
+    [Test]
+    public async Task ClosedProductionDoorsDeliverSpeechThreeTilesBeyondTheDoor()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            maps.CreateMap(out var mapId);
+            var grid = Server.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+            var tile = new Tile(Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
+            var tiles = new List<(Vector2i, Tile)>();
+            for (var x = -6; x <= 6; x++)
+            {
+                for (var y = -6; y <= 6; y++)
+                    tiles.Add((new Vector2i(x, y), tile));
+            }
+            maps.SetTiles(grid, tiles);
+            for (var y = -6; y <= 6; y++)
+            {
+                if (y != 0)
+                    SEntMan.SpawnEntity("AcousticTestWall", new EntityCoordinates(grid.Owner, 0.5f, y + 0.5f));
+            }
+
+            var transforms = Server.System<SharedTransformSystem>();
+            var speech = Server.System<SpeechAudibilitySystem>();
+            var listener = SEntMan.SpawnEntity(null, new EntityCoordinates(grid.Owner, -0.5f, 0.5f));
+            var speaker = SEntMan.SpawnEntity(null, new EntityCoordinates(grid.Owner, 3.5f, 0.5f));
+            var range = SharedChatSystem.VoiceRange * speech.RangeMultiplier;
+            try
+            {
+                foreach (var prototype in SpeechTransmittingDoors)
+                {
+                    var door = SEntMan.SpawnEntity(prototype, new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
+                    transforms.SetLocalRotation(door, Angle.FromDegrees(90));
+                    try
+                    {
+                        Assert.That(SEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(door).CanCollide,
+                            Is.True, $"{prototype} must be tested closed.");
+                        for (var depth = 1; depth <= 3; depth++)
+                        {
+                            transforms.SetLocalPosition(speaker, new Vector2(depth + 0.5f, 0.5f));
+                            Assert.That(speech.CanHear(speaker, listener, range), Is.True,
+                                $"{prototype}: normal speech {depth} tiles beyond the door must reach the listener.");
+                            Assert.That(speech.CanHear(listener, speaker, range), Is.True,
+                                $"{prototype}: speech transmission must work in both directions.");
+                        }
+                        Assert.That(speech.CanHear(speaker, listener, 3f), Is.False,
+                            "Door permeability must not bypass the original distance limit.");
+                    }
+                    finally
+                    {
+                        SEntMan.DeleteEntity(door);
+                    }
+                }
+            }
+            finally
+            {
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
     [Test]
     public async Task SpeechAudibilityDistinguishesDoorsWallsCornersAndWhispers()
     {

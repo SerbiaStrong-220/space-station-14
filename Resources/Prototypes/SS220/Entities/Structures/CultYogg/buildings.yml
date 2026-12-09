@@ -195,7 +195,7 @@
   suffix: CultYogg
   components:
   - type: SoundOcclusion
-    occlusionPerMeter: 16
+    occlusionPerMeter: 1.5
   - type: MeleeSound
     soundGroups:
       Brute:
