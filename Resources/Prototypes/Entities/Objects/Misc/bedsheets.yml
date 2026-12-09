@@ -23,6 +23,14 @@
   - type: Tag
     tags:
     - Bedsheet
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: ClothPickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: ClothDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   id: BedsheetBlack

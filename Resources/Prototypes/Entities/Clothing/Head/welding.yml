@@ -23,6 +23,14 @@
   - type: HideLayerClothing
     slots:
     - Snout
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: HardHatPickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: HardHatDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: WeldingMaskBase
