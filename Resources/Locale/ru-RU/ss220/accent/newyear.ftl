@@ -349,7 +349,7 @@ accent-newyear-words-replace-105 = санях
 
 accent-newyear-words-106 = шаттлом
 accent-newyear-words-106-2 = шаттлами
-accent-newyear-words-replace-101 = санями
+accent-newyear-words-replace-106 = санями
 
 accent-newyear-words-107 = вард
 accent-newyear-words-replace-107 = судья праздника
