@@ -42,7 +42,7 @@ accent-newyear-words-replace-12 = всех с наступающим
 
 accent-newyear-words-13 = досвидания
 accent-newyear-words-13-2 = до свидания
-accent-newyear-replace-13 = счастливо отметить
+accent-newyear-words-replace-13 = счастливо отметить
 
 accent-newyear-words-14 = пока
 accent-newyear-words-14-2 = бывай
