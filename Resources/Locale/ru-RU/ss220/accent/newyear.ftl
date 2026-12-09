@@ -42,11 +42,11 @@ accent-newyear-words-replace-12 = всех с наступающим
 
 accent-newyear-words-13 = досвидания
 accent-newyear-words-13-2 = до свидания
-accent-newyear-replace-replace-13 = счастливо отметить
+accent-newyear-replace-13 = счастливо отметить
 
-accent-newyear-words-replace-14 = пока
-accent-newyear-words-replace-14-2 = бывай
-accent-newyear-words-replace-replace-14 = не мёрзни
+accent-newyear-words-14 = пока
+accent-newyear-words-14-2 = бывай
+accent-newyear-words-replace-14 = не мёрзни
 
 accent-newyear-words-15 = подарок
 accent-newyear-words-replace-15 = сюрприз от Деда Мороза
@@ -155,7 +155,7 @@ accent-newyear-words-replace-46 = бабайку
 accent-newyear-words-47 = жнецу
 accent-newyear-words-replace-47 = бабайке
 
-accent-newyear-words-48 = нинздя
+accent-newyear-words-48 = ниндзя
 accent-newyear-words-48-2 = невидимка
 accent-newyear-words-replace-48 = невидимый гринч
 
