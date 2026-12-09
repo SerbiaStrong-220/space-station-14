@@ -1,7 +1,4 @@
 using System.Linq;
-using Content.Client.GameTicking.Managers;
-using Content.Client.SS220.Discord;
-using Content.Client.SS220.Shlepovend;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Shared.Guidebook;
 using Content.Shared.Humanoid;
@@ -155,33 +152,14 @@ public sealed partial class HumanoidProfileEditor
         SpeciesButton.Clear();
         _species.Clear();
 
-        //SS220-third-floppa-iteration begin
-        var tiers = IoCManager.Resolve<DiscordPlayerInfoManager>().GetSponsorTier();
-        var roundStarted = _entManager.System<ClientGameTicker>().IsGameStarted;
-        var shlepovend = _entManager.System<ShlepovendSystem>();
-
-        _species.AddRange(_prototypeManager.EnumeratePrototypes<SpeciesPrototype>()
-            .Where(species => species.RoundStart || species.RequiresSponsor));
-        //SS220-third-floppa-iteration end
+        _species.AddRange(_prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(o => o.RoundStart));
         _species.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
         var speciesIds = _species.Select(o => o.ID).ToList();
 
         for (var i = 0; i < _species.Count; i++)
         {
-            //SS220-third-floppa-iteration begin
-            var species = _species[i];
-            string? unavailableReason = null;
-            if (species.RequiresSponsor && (roundStarted || !species.HasRequiredSponsorTier(tiers)))
-            {
-                var tierName = shlepovend.GetTierRewardOrDefault(species.RequiredSponsorTier)?.Name
-                    ?? species.RequiredSponsorTier.ToString();
-                unavailableReason = Loc.GetString(roundStarted
-                    ? "sponsor-species-tooltip-round-started"
-                    : "sponsor-species-tooltip-tier-required", ("tier", tierName));
-            }
-
-            SpeciesButton.AddSpecies(Loc.GetString(species.Name), i, unavailableReason);
-            //SS220-third-floppa-iteration end
+            var name = Loc.GetString(_species[i].Name);
+            SpeciesButton.AddItem(name, i);
 
             if (Profile?.Species.Equals(_species[i].ID) == true)
             {

@@ -3,7 +3,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Preferences;
-using Robust.Shared.Localization;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -24,7 +23,7 @@ namespace Content.Server.Preferences.Managers
         IEnumerable<KeyValuePair<NetUserId, HumanoidCharacterProfile>> GetSelectedProfilesForPlayers(List<NetUserId> userIds);
         bool HavePreferencesLoaded(ICommonSession session);
 
-        Task<LocId?> SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile); //SS220-third-floppa-iteration
+        Task SetProfile(NetUserId userId, int slot, HumanoidCharacterProfile profile);
         Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites);
     }
 }

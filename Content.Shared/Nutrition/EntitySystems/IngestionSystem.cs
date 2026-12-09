@@ -1,4 +1,4 @@
-using Content.Shared.Administration.Logs;
+﻿using Content.Shared.Administration.Logs;
 using Content.Shared.Body;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -194,13 +194,26 @@ public sealed partial class IngestionSystem : EntitySystem
         if (ev.Universal)
             return true;
 
-        //SS220-third-floppa-iteration begin
-        foreach (var ent in stomachs)
+        if (ev.SpecialDigestion)
         {
-            if (IsDigestibleBy(food, ent.Comp, ev.SpecialDigestion))
-                return true;
+            foreach (var ent in stomachs)
+            {
+                // We need one stomach that can digest our special food.
+                if (_whitelistSystem.IsWhitelistPass(ent.Comp.SpecialDigestible, food))
+                    return true;
+            }
         }
-        //SS220-third-floppa-iteration end
+        else
+        {
+            foreach (var ent in stomachs)
+            {
+                // We need one stomach that can digest normal food.
+                if (ent.Comp.SpecialDigestible == null
+                    || !ent.Comp.IsSpecialDigestibleExclusive
+                    || _whitelistSystem.IsWhitelistPass(ent.Comp.SpecialDigestible, food))
+                    return true;
+            }
+        }
 
         // If we didn't find a stomach that can digest our food then it doesn't exist.
         popup = true;
@@ -223,21 +236,14 @@ public sealed partial class IngestionSystem : EntitySystem
         if (ev.Universal)
             return true;
 
-        //SS220-third-floppa-iteration begin
-        return IsDigestibleBy(food, stomach.Comp, ev.SpecialDigestion);
+        if (ev.SpecialDigestion)
+            return _whitelistSystem.IsWhitelistPass(stomach.Comp.SpecialDigestible, food);
+
+        if (stomach.Comp.SpecialDigestible == null || !stomach.Comp.IsSpecialDigestibleExclusive || _whitelistSystem.IsWhitelistPass(stomach.Comp.SpecialDigestible, food))
+            return true;
+
+        return false;
     }
-
-    private bool IsDigestibleBy(EntityUid food, StomachComponent stomach, bool specialDigestion)
-    {
-        if (_whitelistSystem.IsWhitelistPass(stomach.Indigestible, food))
-            return false;
-
-        if (specialDigestion)
-            return _whitelistSystem.IsWhitelistPass(stomach.SpecialDigestible, food);
-
-        return !stomach.IsSpecialDigestibleExclusive || _whitelistSystem.IsWhitelistPassOrNull(stomach.SpecialDigestible, food);
-    }
-    //SS220-third-floppa-iteration end
 
     private void OnTryIngest(Entity<BodyComponent> entity, ref AttemptIngestEvent args)
     {

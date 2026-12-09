@@ -20,7 +20,6 @@ public sealed partial class DiscordPlayerInfoManager
     public void Initialize()
     {
         _netMgr.RegisterNetMessage<MsgUpdatePlayerDiscordStatus>(UpdateSponsorStatus);
-        _netMgr.Disconnect += (_, _) => _info = null;
         _netMgr.RegisterNetMessage<MsgDiscordLinkRequired>(OnDiscordLinkRequired);
         _netMgr.RegisterNetMessage<MsgRecheckDiscordLink>();
 

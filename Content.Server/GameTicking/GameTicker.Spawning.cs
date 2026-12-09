@@ -68,19 +68,6 @@ namespace Content.Server.GameTicking
             // Allow game rules to spawn players by themselves if needed. (For example, nuke ops or wizard)
             RaiseLocalEvent(new RulePlayerSpawningEvent(readyPlayers, profiles, force));
 
-            //SS220-third-floppa-iteration begin
-            readyPlayers.RemoveAll(player =>
-            {
-                if (CanSpawnWithSponsorSpecies(player, profiles[player.UserId], lateJoin: false))
-                    return false;
-
-                profiles.Remove(player.UserId);
-                RaiseLocalEvent(new NoJobsAvailableSpawningEvent(player));
-                RejectSponsorSpeciesSpawn(player);
-                return true;
-            });
-            //SS220-third-floppa-iteration end
-
             var playerNetIds = readyPlayers.Select(o => o.UserId).ToHashSet();
 
             // RulePlayerSpawning feeds a readonlydictionary of profiles.
@@ -170,24 +157,6 @@ namespace Content.Server.GameTicking
             SpawnPlayer(player, character, station, jobId, lateJoin, silent);
         }
 
-        //SS220-third-floppa-iteration begin
-        private bool CanSpawnWithSponsorSpecies(ICommonSession player, HumanoidCharacterProfile character, bool lateJoin)
-        {
-            return _randomizeCharacters ||
-                !_prototypeManager.TryIndex(character.Species, out var species) ||
-                !species.RequiresSponsor ||
-                !lateJoin && species.HasRequiredSponsorTier(player.ContentData()?.SponsorInfo?.Tiers);
-        }
-
-        private void RejectSponsorSpeciesSpawn(ICommonSession player)
-        {
-            if (!LobbyEnabled)
-                JoinAsObserver(player);
-
-            _chatManager.DispatchServerMessage(player, Loc.GetString("sponsor-species-lobby-spawn-restricted"));
-        }
-        //SS220-third-floppa-iteration end
-
         private void SpawnPlayer(ICommonSession player,
             HumanoidCharacterProfile character,
             EntityUid station,
@@ -198,14 +167,6 @@ namespace Content.Server.GameTicking
             // Can't spawn players with a dummy ticker!
             if (DummyTicker)
                 return;
-
-            //SS220-third-floppa-iteration begin
-            if (!CanSpawnWithSponsorSpecies(player, character, lateJoin))
-            {
-                RejectSponsorSpeciesSpawn(player);
-                return;
-            }
-            //SS220-third-floppa-iteration end
 
             // SS220 Species bans begin
             if (!_randomizeCharacters && _banManager.IsSpeciesBanned(player, character.Species.Id))
@@ -253,7 +214,7 @@ namespace Content.Server.GameTicking
                             continue;
                         // SS220 Species bans end
 
-                        if (proto.RoundStart && !proto.RequiresSponsor) //SS220-third-floppa-iteration
+                        if (proto.RoundStart)
                             roundStart.Add(proto.ID);
                     }
 
@@ -264,14 +225,7 @@ namespace Content.Server.GameTicking
                 else
                 {
                     var weights = _prototypeManager.Index<WeightedRandomSpeciesPrototype>(weightId);
-                    //SS220-third-floppa-iteration begin
-                    var eligibleWeights = weights.Weights
-                        .Where(entry => !_prototypeManager.Index<SpeciesPrototype>(entry.Key).RequiresSponsor)
-                        .ToDictionary();
-                    speciesId = eligibleWeights.Count == 0
-                        ? HumanoidCharacterProfile.DefaultSpecies
-                        : _robustRandom.Pick(eligibleWeights);
-                    //SS220-third-floppa-iteration end
+                    speciesId = weights.Pick(_robustRandom);
                 }
 
                 character = HumanoidCharacterProfile.RandomWithSpecies(speciesId);

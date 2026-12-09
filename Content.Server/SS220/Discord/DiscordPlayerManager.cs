@@ -137,35 +137,35 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         if (e.NewStatus == SessionStatus.InGame)
         {
-            await UpdateUserDiscordRolesStatus(e.Session);
+            await UpdateUserDiscordRolesStatus(e);
         }
 
         if (e.NewStatus == SessionStatus.Disconnected)
         {
             _cachedSponsorInfo.Remove(e.Session.UserId);
-            if (e.Session.ContentData() is { } contentData)
-                contentData.SponsorInfo = null;
         }
     }
 
-    private async Task UpdateUserDiscordRolesStatus(ICommonSession session)
+    private async Task UpdateUserDiscordRolesStatus(SessionStatusEventArgs e)
     {
-        if (session.ContentData() is { } contentData)
-            contentData.SponsorInfo = null;
+        await UpdateSponsorInfo(e.Session.UserId);
+        _cachedSponsorInfo.TryGetValue(e.Session.UserId, out var info);
 
-        var info = await GetSponsorInfo(session.UserId);
-        if (!_playerManager.TryGetSessionById(session.UserId, out var currentSession) ||
-            !ReferenceEquals(currentSession, session) || session.Status != SessionStatus.InGame ||
-            !session.Channel.IsConnected)
+        if (info is not null)
         {
-            return;
+            _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus
+            {
+                Info = info
+            },
+            e.Session.Channel);
+
+            // Cache info in content data
+            var contentPlayerData = e.Session.ContentData();
+            if (contentPlayerData == null)
+                return;
+
+            contentPlayerData.SponsorInfo = info;
         }
-
-        _cachedSponsorInfo[session.UserId] = info;
-        if (session.ContentData() is { } currentData)
-            currentData.SponsorInfo = info;
-
-        _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
     }
 
     private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)

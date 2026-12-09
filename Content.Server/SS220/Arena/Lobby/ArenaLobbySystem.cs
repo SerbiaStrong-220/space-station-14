@@ -6,10 +6,8 @@ using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Ghost;
-using Content.Shared.Humanoid;
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
-using Content.Shared.Preferences;
 using Content.Shared.SS220.Arena;
 using Content.Shared.SS220.Arena.Lobby;
 using Content.Shared.SS220.CCVars;
@@ -343,14 +341,6 @@ public sealed partial class ArenaLobbySystem : EntitySystem
     private EntityUid ReplaceWithPlayerCharacter(ICommonSession session, EntityUid oldBody)
     {
         var profile = _gameTicker.GetPlayerProfile(session);
-        if (_proto.TryIndex(profile.Species, out var species) && species.RequiresSponsor)
-        {
-            var human = _proto.Index(HumanoidCharacterProfile.DefaultSpecies);
-            profile = profile.WithSpecies(human.ID)
-                .WithCharacterAppearance(HumanoidCharacterAppearance.DefaultWithSpecies(human.ID, profile.Sex))
-                .WithAge(Math.Clamp(profile.Age, human.MinAge, human.MaxAge));
-        }
-
         var oldPart = CompOrNull<ArenaParticipantComponent>(oldBody);
         var coords = Transform(oldBody).Coordinates;
         QueueDel(oldBody);

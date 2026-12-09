@@ -34,9 +34,7 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
             : HumanoidCharacterProfile.RandomWithSpecies();
 
 
-        //SS220-third-floppa-iteration begin
-        if (profile?.Species is not { } speciesId || !_proto.Resolve(speciesId, out var species) || species.RequiresSponsor)
-        //SS220-third-floppa-iteration end
+        if (profile?.Species is not { } speciesId || !_proto.Resolve(speciesId, out var species))
         {
             species = _proto.Index<SpeciesPrototype>(HumanoidCharacterProfile.DefaultSpecies);
         }
@@ -47,25 +45,9 @@ public sealed class AntagLoadProfileRuleSystem : GameRuleSystem<AntagLoadProfile
             species = _proto.Index(ent.Comp.SpeciesOverride.Value);
         }
 
-        //SS220-third-floppa-iteration begin
-        if (species.RequiresSponsor)
-            species = _proto.Index(HumanoidCharacterProfile.DefaultSpecies);
-        //SS220-third-floppa-iteration end
-
         args.Entity = Spawn(species.Prototype);
-        if (profile is { } humanoidProfile) //SS220-third-floppa-iteration
+        if (profile?.WithSpecies(species.ID) is { } humanoidProfile)
         {
-            //SS220-third-floppa-iteration begin
-            if (humanoidProfile.Species != species.ID)
-            {
-                var sex = species.Sexes.Contains(humanoidProfile.Sex) ? humanoidProfile.Sex : species.Sexes[0];
-                humanoidProfile = humanoidProfile.WithSpecies(species.ID)
-                    .WithSex(sex)
-                    .WithAge(Math.Clamp(humanoidProfile.Age, species.MinAge, species.MaxAge))
-                    .WithCharacterAppearance(HumanoidCharacterAppearance.DefaultWithSpecies(species.ID, sex));
-            }
-            //SS220-third-floppa-iteration end
-
             _visualBody.ApplyProfileTo(args.Entity.Value, humanoidProfile);
             _humanoidProfile.ApplyProfileTo(args.Entity.Value, humanoidProfile);
         }

@@ -53,17 +53,6 @@ public sealed class CharacterCreationTest : GameTest
         Assert.That(serverCharacters, Has.Count.EqualTo(2));
         AssertEqual(serverCharacters[1], profile);
 
-        //SS220-third-floppa-iteration begin
-        Assert.That(clientPrefManager.Preferences!.SelectedCharacterIndex, Is.EqualTo(0));
-        Assert.That(serverPrefManager.GetPreferences(user).SelectedCharacterIndex, Is.EqualTo(0));
-
-        await client.WaitPost(() => clientPrefManager.SelectCharacter(1));
-        await PoolManager.WaitUntil(server, () => serverPrefManager.GetPreferences(user).SelectedCharacterIndex == 1, maxTicks: 60);
-        Assert.That(clientPrefManager.Preferences!.SelectedCharacterIndex, Is.EqualTo(1));
-
-        await client.WaitPost(() => clientPrefManager.SelectCharacter(0));
-        //SS220-third-floppa-iteration end
-
         await client.WaitAssertion(() => clientPrefManager.DeleteCharacter(1));
         await pair.RunTicksSync(5);
         Assert.That(clientPrefManager.Preferences?.Characters.Count, Is.EqualTo(1));

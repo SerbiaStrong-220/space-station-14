@@ -6,7 +6,6 @@
          xmlns:signature="clr-namespace:Content.Client.SS220.Signature"
          xmlns:profile="clr-namespace:Content.Client.Lobby.UI.ProfileEditorControls"
          xmlns:ss220-tts="clr-namespace:Content.Client.SS220.TTS.UI"
-         xmlns:ss220-lobby="clr-namespace:Content.Client.SS220.Lobby.UI"
          HorizontalExpand="True">
         <!-- Left side -->
         <BoxContainer Orientation="Vertical" Margin="10 10 10 10" HorizontalExpand="True">
@@ -63,9 +62,7 @@
                                     <TextureButton Name="SpeciesInfoButton" Scale="0.3 0.3"
                                                    VerticalAlignment="Center"
                                                    ToolTip="{Loc 'humanoid-profile-editor-guidebook-button-tooltip'}"/>
-                                    <!-- SS220-third-floppa-iteration begin -->
-                                    <ss220-lobby:SpeciesOptionButton Name="SpeciesButton" HorizontalAlignment="Right" />
-                                    <!-- SS220-third-floppa-iteration end -->
+                                    <OptionButton Name="SpeciesButton" HorizontalAlignment="Right" />
                                 </BoxContainer>
                                 <!-- Age -->
                                 <BoxContainer HorizontalExpand="True">
