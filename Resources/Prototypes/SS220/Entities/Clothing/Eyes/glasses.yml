@@ -128,7 +128,7 @@
   - type: Sprite
     sprite: SS220/Clothing/Eyes/Glasses/blueshield_thermal.rsi
   - type: Clothing
-    slots: [EYES, HEAD] # SS220-glasses-on-forehead
+    slots: [EYES, HEAD]
     sprite: SS220/Clothing/Eyes/Glasses/blueshield_thermal.rsi
   - type: Construction
     graph: ThermalVisionBlueshieldConstruct

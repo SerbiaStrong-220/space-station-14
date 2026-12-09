@@ -31,6 +31,11 @@ construction-graph-tag-medical-hud = медицинский визор
 construction-graph-tag-sun-glasses = солнцезащитные очки
 construction-graph-tag-security-helmet = защитная каска
 
+# specific
+construction-graph-tag-blueshield-glasses = очки синего щита
+construction-graph-tag-nightvision = прибор ночного зрения
+construction-graph-tag-thermalvision = термальный визор
+
 # materials
 construction-graph-tag-capacitor = конденсатор
 construction-graph-tag-voice-trigger = голосовой триггер
