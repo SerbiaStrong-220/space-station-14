@@ -47,7 +47,7 @@
           - ShellShotgun
 
 - type: entity
-  id: InternalMagazineShotgunEnforser
+  id: InternalMagazineShotgunEnforcer
   parent: InternalMagazineShotgun
   components:
   - type: BallisticAmmoProvider
@@ -55,7 +55,7 @@
 
 
 - type: entity
-  id: InternalMagazineShotgunEnforserLessLethal
+  id: InternalMagazineShotgunEnforcerLessLethal
   parent: InternalMagazineShotgunLessLethal
   components:
     - type: BallisticAmmoProvider
