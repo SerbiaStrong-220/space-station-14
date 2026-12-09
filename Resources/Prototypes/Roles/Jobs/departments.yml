@@ -52,6 +52,12 @@
   - DeathSquad
   - DeathsquadCommander
   - DeathsquadHealer
+ #SS220-redwings-client-filter begin
+  - CBURNLeader
+  - DeathSquadLeader
+  - DeathSquadHealer
+  - DeathSquadOperative
+  #SS220-redwings-client-filter end
   editorHidden: true
   weight: 120
   lightColor: "#387195" # SS220 Round End Titles
@@ -68,6 +74,10 @@
   - CentCommNanoTrasenDiplomat
   - CentComNanoTrasenAdmiral
   - SpecOpsLeader
+  #SS220-redwings-client-filter begin
+  - SpecOpsCorpsman
+  - SpecOpsFighter
+  #SS220-redwings-client-filter end
   editorHidden: true
   weight: 120
   lightColor: "#dca248" # SS220 Round End Titles
