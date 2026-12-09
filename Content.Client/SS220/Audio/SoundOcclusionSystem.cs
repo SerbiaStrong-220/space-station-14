@@ -20,6 +20,7 @@ namespace Content.Client.SS220.Audio;
 /// </summary>
 public sealed partial class SoundOcclusionSystem : EntitySystem
 {
+    [Dependency] private SharedSoundOcclusionSystem _occlusionExemptions = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private IMapManager _mapManager = default!;
@@ -76,13 +77,13 @@ public sealed partial class SoundOcclusionSystem : EntitySystem
     private void AccumulateBroadphase(EntityUid uid,
         ref (SoundOcclusionSystem System, CollisionRay Ray, float Length, EntityUid? IgnoredEntity, float Occlusion) state)
     {
-        if (!_broadphaseQuery.TryComp(uid, out var broadphase))
+        if (_occlusionExemptions.IsIgnored(uid) || !_broadphaseQuery.TryComp(uid, out var broadphase))
             return;
 
         var (_, rotation, inverseMatrix) = _transform.GetWorldPositionRotationInvMatrix(uid);
         var ray = new CollisionRay(Vector2.Transform(state.Ray.Position, inverseMatrix),
             new Angle(-rotation.Theta).RotateVec(state.Ray.Direction), state.Ray.CollisionMask);
-        var localState = (Query: _occlusionQuery, Ray: ray, state.Length, state.IgnoredEntity, Occlusion: 0f);
+        var localState = (Query: _occlusionQuery, Exemptions: _occlusionExemptions, Ray: ray, state.Length, state.IgnoredEntity, Occlusion: 0f);
 
         // Keep all per-ray state on the stack: audio streams can be processed in parallel.
         broadphase.StaticTree.QueryRay(ref localState, AccumulateFixture, ray);
@@ -91,10 +92,10 @@ public sealed partial class SoundOcclusionSystem : EntitySystem
     }
 
     private static bool AccumulateFixture(
-        ref (EntityQuery<SoundOcclusionComponent> Query, CollisionRay Ray, float Length, EntityUid? IgnoredEntity, float Occlusion) state,
+        ref (EntityQuery<SoundOcclusionComponent> Query, SharedSoundOcclusionSystem Exemptions, CollisionRay Ray, float Length, EntityUid? IgnoredEntity, float Occlusion) state,
         in FixtureProxy proxy, in Vector2 point, float distance)
     {
-        if (distance > state.Length || proxy.Entity == state.IgnoredEntity || !proxy.Fixture.Hard || !proxy.Body.CanCollide)
+        if (distance > state.Length || proxy.Entity == state.IgnoredEntity || state.Exemptions.IsIgnored(proxy.Entity) || !proxy.Fixture.Hard || !proxy.Body.CanCollide)
             return true;
 
         // Acoustic barriers are explicit: airlocks and windoors need not use the wall collision layer.

@@ -6,7 +6,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 32
+    occlusionPerMeter: 3
   #SS220-material-sound-occlusion end
   - type: Door
     crushDamage:
@@ -32,7 +32,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 12
+    occlusionPerMeter: 2
   #SS220-material-sound-occlusion end
   - type: Door
     occludes: false

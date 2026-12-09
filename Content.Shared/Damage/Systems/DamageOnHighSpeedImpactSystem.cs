@@ -52,8 +52,10 @@ public sealed class DamageOnHighSpeedImpactSystem : EntitySystem
 
         _damageable.TryChangeDamage(uid, component.Damage * damageScale);
 
-        if (_gameTiming.IsFirstTimePredicted)
-            _audio.PlayPvs(component.SoundHit, uid, AudioParams.Default.WithVariation(0.125f).WithVolume(-0.125f));
+        //SS220-acoustic-impact begin
+        // The wearer predicts the collision; exclude their server copy to avoid a second hit sound.
+        _audio.PlayPredicted(component.SoundHit, uid, uid, component.SoundHit.Params.WithVariation(0.125f).WithVolume(-0.125f));
+        //SS220-acoustic-impact end
         _color.RaiseEffect(Color.Red, new List<EntityUid>() { uid }, Filter.Pvs(uid, entityManager: EntityManager));
     }
 

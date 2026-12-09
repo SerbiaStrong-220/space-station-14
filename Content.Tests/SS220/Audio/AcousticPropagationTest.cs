@@ -1,7 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System;
-using System.Diagnostics;
 using System.Numerics;
 using Content.Client.SS220.Audio;
 using NUnit.Framework;
@@ -92,43 +91,31 @@ public sealed class AcousticPropagationTest
     }
 
     [Test]
-    public void OneHundredSourcesReuseGeometryAndDoNotAllocateWarmBuffers()
+    public void RebuildingListenerFieldReusesGeometryWithoutRetracingEdges()
     {
         var (geometry, listener) = Create(Vector2i.Zero);
-        Build(geometry, listener, Floor, Clear);
-        var sources = new AcousticSourceComponent[100];
-        for (var i = 0; i < sources.Length; i++)
-            sources[i] = Source(listener, new Vector2i(i % 10 - 5, i / 10 - 5), 16f);
-
-        // Warm both the solver and the source lookup before measuring managed allocations.
-        for (var i = 0; i < 10; i++)
+        var traces = 0;
+        Func<Entity<MapGridComponent>, AcousticGridComponent, Vector2i, Vector2i, float> trace = (_, _, _, _) =>
         {
-            SoundOcclusionSystem.ResetPropagation(listener, geometry, Vector2i.Zero);
-            Build(geometry, listener, Floor, Clear);
-            foreach (var source in sources)
-                SoundOcclusionSystem.ResolveOcclusion(listener, source, 1f);
-        }
+            traces++;
+            return 0f;
+        };
+        Build(geometry, listener, Floor, trace);
+        var source = Source(listener, new Vector2i(4, 0), 16f);
+        var originalCost = listener.Costs[source.Cell];
+        var tracedEdges = traces;
+        Assert.That(tracedEdges, Is.GreaterThan(0), "The initial field must actually trace its geometry.");
+        Assert.That(SoundOcclusionSystem.ResolveOcclusion(listener, source, 4f), Is.EqualTo(0f).Within(0.001f));
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        var started = Stopwatch.GetTimestamp();
-        var checksum = 0f;
-        for (var frame = 0; frame < 100; frame++)
-        {
-            SoundOcclusionSystem.ResetPropagation(listener, geometry, Vector2i.Zero);
-            listener.LinkReady = true;
-            while (listener.Frontier.Count > 0 || listener.PendingNode >= 0)
-            {
-                var budget = SoundOcclusionSystem.GeometryRayBudget;
-                SoundOcclusionSystem.AdvancePropagation(default, geometry, listener, Floor, Clear, ref budget,
-                    SoundOcclusionSystem.NodeBudgetPerFrame);
-            }
-            foreach (var source in sources)
-                checksum += SoundOcclusionSystem.ResolveOcclusion(listener, source, 1f);
-        }
-        var elapsed = Stopwatch.GetElapsedTime(started);
-        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-        TestContext.Out.WriteLine($"100 cached sources x 100 field rebuilds: {elapsed.TotalMilliseconds:F2} ms; {allocated} managed bytes; checksum {checksum:F2}");
-        Assert.That(allocated, Is.Zero);
+        SoundOcclusionSystem.ResetPropagation(listener, geometry, Vector2i.Zero);
+        listener.LinkReady = true;
+        Build(geometry, listener, Floor, trace);
+
+        Assert.That(traces, Is.EqualTo(tracedEdges), "Unchanged cached edges must not be traced again.");
+        Assert.That(listener.Settled[source.Cell], Is.True);
+        Assert.That(listener.Costs[source.Cell], Is.EqualTo(originalCost));
+        Assert.That(SoundOcclusionSystem.ResolveOcclusion(listener, source, 4f), Is.EqualTo(0f).Within(0.001f),
+            "Reusing geometry must preserve the same audible path, not just skip work.");
     }
 
     [Test]

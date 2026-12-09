@@ -31,9 +31,22 @@ public sealed partial class SoundOcclusionSystem
         SubscribeLocalEvent<SoundOcclusionComponent, ComponentShutdown>(OnBarrierShutdown);
         SubscribeLocalEvent<SoundOcclusionComponent, MoveEvent>(OnBarrierMoved);
         SubscribeLocalEvent<SoundOcclusionComponent, AfterAutoHandleStateEvent>(OnBarrierState);
+        SubscribeLocalEvent<IgnoreSoundOcclusionComponent, ComponentStartup>(OnExemptionStartup);
+        SubscribeLocalEvent<IgnoreSoundOcclusionComponent, ComponentShutdown>(OnExemptionShutdown);
         SubscribeLocalEvent<AcousticGridComponent, TileChangedEvent>(OnTilesChanged);
         SubscribeLocalEvent<AcousticGridComponent, MoveEvent>(OnCachedGridMoved);
         _transform.OnGlobalMoveEvent += OnUncachedGridMoved;
+    }
+
+    private void OnExemptionStartup(Entity<IgnoreSoundOcclusionComponent> entity, ref ComponentStartup args) => InvalidateExemptions();
+    private void OnExemptionShutdown(Entity<IgnoreSoundOcclusionComponent> entity, ref ComponentShutdown args) => InvalidateExemptions();
+
+    private void InvalidateExemptions()
+    {
+        // Map/grid exemptions can affect every cached ray, including paths crossing neighbouring grids.
+        var query = EntityQueryEnumerator<AcousticGridComponent>();
+        while (query.MoveNext(out _, out var geometry))
+            InvalidateGeometry(geometry);
     }
 
     private void ShutdownGeometryInvalidation()

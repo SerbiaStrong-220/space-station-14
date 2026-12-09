@@ -8,7 +8,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 8
+    occlusionPerMeter: 4
   #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
@@ -196,7 +196,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 12
+    occlusionPerMeter: 6
   #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/windoor.rsi
@@ -282,7 +282,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 12
+    occlusionPerMeter: 6
   #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
@@ -355,7 +355,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 16
+    occlusionPerMeter: 8
   #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
@@ -437,7 +437,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 12
+    occlusionPerMeter: 6
   #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi
@@ -510,7 +510,7 @@
   components:
   #SS220-material-sound-occlusion begin
   - type: SoundOcclusion
-    occlusionPerMeter: 16
+    occlusionPerMeter: 8
   #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi

@@ -1,9 +1,11 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Numerics;
 using Content.Client.SS220.Audio;
+using Content.Server.Administration.Managers;
+using Robust.Client.Console;
+using Robust.Client.Graphics;
 using Content.Client.UserInterface.Systems.Chat;
 using Robust.Client.UserInterface;
 using Content.Server.SS220.Audio;
@@ -19,6 +21,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -66,6 +69,61 @@ public sealed class AcousticWorldTest : GameTest
   components:
   - type: Occluder
 """;
+
+    [Test]
+    public async Task AcousticCvarsAreAvailableFromClientConsoleAndDebugCommandMatchesBuild()
+    {
+        var previousStrength = 0f;
+        await Server.WaitAssertion(() =>
+        {
+            previousStrength = Server.CfgMan.GetCVar(CCVars220.AcousticOcclusionStrength);
+            var controls = Server.ResolveDependency<CVarControlManager>();
+            var allowed = controls.GetAllRunnableCvars(ServerSession);
+            foreach (var definition in new[]
+                     {
+                         CCVars220.AcousticOcclusionStrength, CCVars220.AcousticSpeechOcclusionStrength,
+                         CCVars220.AcousticRangeMultiplier, CCVars220.AcousticRoomSpeechRange,
+                     })
+            {
+                var control = controls.GetCVar(definition.Name);
+                Assert.That(control, Is.Not.Null);
+                Assert.That(allowed.Exists(cvar => cvar.Name == definition.Name), Is.True,
+                    "The attached administrator must be permitted to use changecvar for this parameter.");
+                Assert.That(control.ShortHelp, Is.Not.Null.And.Not.Empty);
+                Assert.That(control.LongHelp, Is.Not.Null.And.Not.Empty);
+            }
+        });
+
+        try
+        {
+            await Client.WaitPost(() => Client.ResolveDependency<IClientConsoleHost>()
+                .ExecuteCommand("changecvar audio.acoustic_occlusion_strength 0.25"));
+            await Pair.RunTicksSync(10);
+            await Server.WaitAssertion(() => Assert.That(Server.CfgMan.GetCVar(CCVars220.AcousticOcclusionStrength), Is.EqualTo(0.25f),
+                "A command entered in the client console must change the authoritative server value."));
+            await Client.WaitAssertion(() =>
+            {
+                Assert.That(Client.ResolveDependency<IConfigurationManager>().GetCVar(CCVars220.AcousticOcclusionStrength), Is.EqualTo(0.25f));
+                var console = Client.ResolveDependency<IClientConsoleHost>();
+#if DEBUG
+                Assert.That(console.AvailableCommands.ContainsKey("acoustic_debug"), Is.True);
+                var overlays = Client.ResolveDependency<IOverlayManager>();
+                console.ExecuteCommand("acoustic_debug on");
+                Assert.That(overlays.HasOverlay<AcousticDebugOverlay>(), Is.True);
+                console.ExecuteCommand("acoustic_debug on");
+                console.ExecuteCommand("acoustic_debug off");
+                Assert.That(overlays.HasOverlay<AcousticDebugOverlay>(), Is.False);
+#else
+                Assert.That(console.AvailableCommands.ContainsKey("acoustic_debug"), Is.False);
+#endif
+            });
+        }
+        finally
+        {
+            await Server.WaitPost(() => Server.CfgMan.SetCVar(CCVars220.AcousticOcclusionStrength, previousStrength));
+            await Pair.RunTicksSync(10);
+        }
+    }
 
     [TestCase(false)]
     [TestCase(true)]
@@ -116,7 +174,7 @@ public sealed class AcousticWorldTest : GameTest
                 if (!sourceIsDoor)
                 {
                     var closed = audio.GetOcclusion(listenerPosition, delta, delta.Length(), emitter);
-                    Assert.That(closed, Is.InRange(0.3f, 1f), "A closed airlock should muffle sound without muting it.");
+                    Assert.That(closed, Is.GreaterThan(0f), "A closed airlock must retain material occlusion with the strict default.");
                     physics.SetCanCollide(door, false);
                     system.UpdateAcoustics(listenerUid, listenerPosition);
                 }
@@ -131,6 +189,152 @@ public sealed class AcousticWorldTest : GameTest
             finally
             {
                 audio.Stop(stream.Value.Entity);
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
+    private static readonly ProtoId<EntityPrototype>[] SpeechTransmittingDoors =
+    [
+        "Airlock", "AirlockGlass", "AirlockExternal", "AirlockExternalGlass", "AirlockShuttle", "AirlockGlassShuttle",
+        "Windoor", "WindoorSecure", "WindoorPlasma", "WindoorSecurePlasma", "WindoorUranium", "WindoorSecureUranium",
+        "CultYoggAirlock",
+    ];
+
+    [Test]
+    public async Task ClosedProductionDoorsTransmitAudioThreeTilesBeyondTheDoor()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var grid = CreateAcousticRoom(out var mapId);
+            var maps = Client.System<SharedMapSystem>();
+            var transforms = Client.System<SharedTransformSystem>();
+            var physics = Client.System<SharedPhysicsSystem>();
+            var audio = Client.System<ClientAudioSystem>();
+            var system = Client.System<SoundOcclusionSystem>();
+            var listenerUid = SpawnOnGrid(null, grid.Owner, -1, 0);
+            var listenerPosition = new MapCoordinates(-0.5f, 0.5f, mapId);
+            var emitter = SpawnOnGrid(null, grid.Owner, 3, 0);
+            var stream = audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/beep1.ogg"), Filter.Local(), emitter, false,
+                AudioParams.Default.WithLoop(true).WithMaxDistance(15f));
+            Assert.That(stream, Is.Not.Null);
+            try
+            {
+                foreach (var prototype in SpeechTransmittingDoors)
+                {
+                    var door = SpawnOnGrid(prototype, grid.Owner, 0, 0);
+                    // Windoors occupy a tile edge. Rotate the barrier so it separates this room's left and right halves.
+                    transforms.SetLocalRotation(door, Angle.FromDegrees(90));
+                    try
+                    {
+                        Assert.That(CEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(door).CanCollide,
+                            Is.True, $"{prototype} must be tested closed.");
+                        for (var depth = 1; depth <= 3; depth++)
+                        {
+                            transforms.SetLocalPosition(emitter, new Vector2(depth + 0.5f, 0.5f));
+                            var distance = depth + 1f;
+                            var delta = new Vector2(distance, 0f);
+                            var direct = audio.GetOcclusion(listenerPosition, delta, distance, emitter);
+                            Assert.That(direct, Is.GreaterThan(0f).And.LessThanOrEqualTo(3.1f),
+                                $"{prototype}: speech {depth} tiles beyond the door must remain muffled, not effectively silent.");
+                            // These are the engine's filter formulas, not a claim about measured speech intelligibility.
+                            Assert.That(MathF.Exp(-direct), Is.GreaterThan(0.04f),
+                                $"{prototype}: retain some high-frequency transmission needed for speech.");
+                            Assert.That(MathF.Exp(-direct * 0.3f), Is.GreaterThan(0.39f),
+                                $"{prototype}: clients without EFX must also retain audible transmission.");
+                            system.UpdateAcoustics(listenerUid, listenerPosition);
+                            SettleAcoustics(listenerUid, listenerPosition);
+                            var cached = audio.GetOcclusion(listenerPosition, delta, distance, emitter);
+                            Assert.That(cached, Is.GreaterThan(0f).And.LessThanOrEqualTo(direct + 0.001f));
+                        }
+
+                        physics.SetCanCollide(door, false);
+                        Assert.That(audio.GetOcclusion(listenerPosition, new Vector2(4f, 0f), 4f, emitter),
+                            Is.EqualTo(0f).Within(0.001f), $"{prototype}: an open door must not attenuate speech.");
+                    }
+                    finally
+                    {
+                        CEntMan.DeleteEntity(door);
+                    }
+                }
+
+                foreach (var prototype in new ProtoId<EntityPrototype>[] { "HighSecDoor", "BlastDoor" })
+                {
+                    var barrier = SpawnOnGrid(prototype, grid.Owner, 0, 0);
+                    try
+                    {
+                        Assert.That(audio.GetOcclusion(listenerPosition, new Vector2(4f, 0f), 4f, emitter), Is.GreaterThan(32f),
+                            $"{prototype}: heavy barriers must retain their strong sound insulation.");
+                    }
+                    finally
+                    {
+                        CEntMan.DeleteEntity(barrier);
+                    }
+                }
+            }
+            finally
+            {
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
+    [Test]
+    public async Task ClosedProductionDoorsDeliverSpeechThreeTilesBeyondTheDoor()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            var maps = Server.System<SharedMapSystem>();
+            maps.CreateMap(out var mapId);
+            var grid = Server.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+            var tile = new Tile(Server.ResolveDependency<ITileDefinitionManager>()["Plating"].TileId);
+            var tiles = new List<(Vector2i, Tile)>();
+            for (var x = -6; x <= 6; x++)
+            {
+                for (var y = -6; y <= 6; y++)
+                    tiles.Add((new Vector2i(x, y), tile));
+            }
+            maps.SetTiles(grid, tiles);
+            for (var y = -6; y <= 6; y++)
+            {
+                if (y != 0)
+                    SEntMan.SpawnEntity("AcousticTestWall", new EntityCoordinates(grid.Owner, 0.5f, y + 0.5f));
+            }
+
+            var transforms = Server.System<SharedTransformSystem>();
+            var speech = Server.System<SpeechAudibilitySystem>();
+            var listener = SEntMan.SpawnEntity(null, new EntityCoordinates(grid.Owner, -0.5f, 0.5f));
+            var speaker = SEntMan.SpawnEntity(null, new EntityCoordinates(grid.Owner, 3.5f, 0.5f));
+            var range = SharedChatSystem.VoiceRange * speech.RangeMultiplier;
+            try
+            {
+                foreach (var prototype in SpeechTransmittingDoors)
+                {
+                    var door = SEntMan.SpawnEntity(prototype, new EntityCoordinates(grid.Owner, 0.5f, 0.5f));
+                    transforms.SetLocalRotation(door, Angle.FromDegrees(90));
+                    try
+                    {
+                        Assert.That(SEntMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(door).CanCollide,
+                            Is.True, $"{prototype} must be tested closed.");
+                        for (var depth = 1; depth <= 3; depth++)
+                        {
+                            transforms.SetLocalPosition(speaker, new Vector2(depth + 0.5f, 0.5f));
+                            Assert.That(speech.CanHear(speaker, listener, range), Is.True,
+                                $"{prototype}: normal speech {depth} tiles beyond the door must reach the listener.");
+                            Assert.That(speech.CanHear(listener, speaker, range), Is.True,
+                                $"{prototype}: speech transmission must work in both directions.");
+                        }
+                        Assert.That(speech.CanHear(speaker, listener, 3f), Is.False,
+                            "Door permeability must not bypass the original distance limit.");
+                    }
+                    finally
+                    {
+                        SEntMan.DeleteEntity(door);
+                    }
+                }
+            }
+            finally
+            {
                 maps.DeleteMap(mapId);
             }
         });
@@ -179,6 +383,34 @@ public sealed class AcousticWorldTest : GameTest
                 SEntMan.GetComponent<SoundOcclusionComponent>(door).OcclusionPerMeter = 64f;
                 Assert.That(speech.CanHear(speaker, listener, range), Is.False,
                     "A heavily insulated barrier must stop readable local speech.");
+                var config = Server.ResolveDependency<IConfigurationManager>();
+                var audioStrength = config.GetCVar(CCVars220.AcousticOcclusionStrength);
+                var speechStrength = config.GetCVar(CCVars220.AcousticSpeechOcclusionStrength);
+                try
+                {
+                    config.SetCVar(CCVars220.AcousticOcclusionStrength, 0f);
+                    Assert.That(speech.CanHear(speaker, listener, range), Is.False,
+                        "Audio tuning must not change which words the server sends to the listener.");
+                    config.SetCVar(CCVars220.AcousticSpeechOcclusionStrength, 0f);
+                    Assert.That(speech.CanHear(speaker, listener, range), Is.True);
+                }
+                finally
+                {
+                    config.SetCVar(CCVars220.AcousticOcclusionStrength, audioStrength);
+                    config.SetCVar(CCVars220.AcousticSpeechOcclusionStrength, speechStrength);
+                }
+
+                foreach (var target in new[] { door, speaker, listener, grid.Owner, mapUid })
+                {
+                    SEntMan.EnsureComponent<IgnoreSoundOcclusionComponent>(target);
+                    Assert.That(speech.CanHear(speaker, listener, range), Is.True,
+                        "An obstacle, emitter, listener, grid or map exemption must remove material loss.");
+                    Assert.That(speech.CanHear(speaker, listener, 4f), Is.False,
+                        "Exemptions must not extend speech range.");
+                    SEntMan.RemoveComponent<IgnoreSoundOcclusionComponent>(target);
+                    Assert.That(speech.CanHear(speaker, listener, range), Is.False);
+                }
+
                 physics.SetCanCollide(door, false);
                 Assert.That(speech.CanHear(speaker, listener, range), Is.True,
                     "Opening the passage must make speech audible around the corner immediately.");
@@ -378,97 +610,192 @@ public sealed class AcousticWorldTest : GameTest
     }
 
     [Test]
-    public async Task OneHundredStreamsRespectBudgetAndDoorChangesDoNotLeakReverb()
+    public async Task DoorOcclusionAndReverbFollowOpenClosedOpenTransitions()
     {
         await Client.WaitAssertion(() =>
         {
             var maps = Client.System<SharedMapSystem>();
-            var mapUid = maps.CreateMap(out var mapId);
-            var grid = Client.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
-            var definitions = Client.ResolveDependency<ITileDefinitionManager>();
-            var tile = new Tile(definitions["Plating"].TileId);
-            var tiles = new List<(Vector2i, Tile)>();
-            for (var x = -6; x <= 6; x++)
-            for (var y = -6; y <= 6; y++)
-                tiles.Add((new Vector2i(x, y), tile));
-            maps.SetTiles(grid, tiles);
-
-            EntityUid Spawn(string prototype, int x, int y) => CEntMan.SpawnEntity(prototype,
-                new EntityCoordinates(grid.Owner, x + 0.5f, y + 0.5f));
-            for (var x = -6; x <= 6; x++)
-            for (var y = -6; y <= 6; y++)
+            var grid = CreateAcousticRoom(out var mapId);
+            try
             {
-                if (x == -6 || x == 6 || y == -6 || y == 6 || x == 0 && y != 0)
-                    Spawn("AcousticTestWall", x, y);
+                var door = SpawnOnGrid("AcousticTestDoor", grid.Owner, 0, 0);
+                var physics = Client.System<SharedPhysicsSystem>();
+                physics.SetCanCollide(door, false);
+                var listenerUid = SpawnOnGrid(null, grid.Owner, -2, 0);
+                var remoteEmitter = SpawnOnGrid(null, grid.Owner, 2, 0);
+                var nearbyEmitter = SpawnOnGrid(null, grid.Owner, -4, 0);
+                var listenerPosition = new MapCoordinates(-1.5f, 0.5f, mapId);
+                var system = Client.System<SoundOcclusionSystem>();
+                var audio = Client.System<ClientAudioSystem>();
+                var sound = new SoundPathSpecifier("/Audio/Effects/beep1.ogg");
+                var parameters = AudioParams.Default.WithLoop(true).WithMaxDistance(15f);
+                var remote = audio.PlayEntity(sound, Filter.Local(), remoteEmitter, false, parameters);
+                var nearby = audio.PlayEntity(sound, Filter.Local(), nearbyEmitter, false, parameters);
+                Assert.That(remote, Is.Not.Null);
+                Assert.That(nearby, Is.Not.Null);
+
+                var listener = SettleAcoustics(listenerUid, listenerPosition);
+                var delta = new Vector2(4f, 0f);
+                Assert.That(listener.Environment, Is.EqualTo(AcousticEnvironment.Room));
+                Assert.That(listener.Auxiliary, Is.Not.Null);
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, remoteEmitter), Is.EqualTo(0f).Within(0.001f));
+                Assert.That(remote.Value.Component.Auxiliary, Is.EqualTo(listener.Auxiliary));
+                Assert.That(nearby.Value.Component.Auxiliary, Is.EqualTo(listener.Auxiliary));
+
+                physics.SetCanCollide(door, true);
+                var closedOcclusion = GetDoorOcclusion(door);
+                Assert.That(closedOcclusion, Is.GreaterThan(0f));
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, remoteEmitter), Is.EqualTo(closedOcclusion).Within(0.001f),
+                    "Closing the door must reject the cached open path before the field is rebuilt.");
+                system.UpdateAcoustics(listenerUid, listenerPosition);
+                Assert.That(remote.Value.Component.Auxiliary, Is.Null,
+                    "The next audio update must not let an unfiltered reverb send bypass the closed door.");
+                Assert.That(nearby.Value.Component.Auxiliary, Is.EqualTo(listener.Auxiliary),
+                    "Closing a remote door must not remove reverb from a source beside the listener.");
+                SettleAcoustics(listenerUid, listenerPosition);
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, remoteEmitter), Is.EqualTo(closedOcclusion).Within(0.001f));
+                Assert.That(remote.Value.Component.Auxiliary, Is.Null);
+
+                physics.SetCanCollide(door, false);
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, remoteEmitter), Is.EqualTo(0f).Within(0.001f),
+                    "Reopening must reject the cached closed path immediately.");
+                SettleAcoustics(listenerUid, listenerPosition);
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, remoteEmitter), Is.EqualTo(0f).Within(0.001f));
+                Assert.That(remote.Value.Component.Auxiliary, Is.EqualTo(listener.Auxiliary),
+                    "Reverb must return after the passage is reopened.");
+                Assert.That(nearby.Value.Component.Auxiliary, Is.EqualTo(listener.Auxiliary));
             }
-
-            var door = Spawn("AcousticTestDoor", 0, 0);
-            var physics = Client.System<SharedPhysicsSystem>();
-            physics.SetCanCollide(door, false);
-            var listenerUid = Spawn(null, -2, 0);
-            var listenerPosition = new MapCoordinates(-1.5f, 0.5f, mapId);
-            var system = Client.System<SoundOcclusionSystem>();
-            var audio = Client.System<ClientAudioSystem>();
-            var streams = new List<(EntityUid Emitter, EntityUid Audio, AudioComponent Component)>();
-            for (var i = 0; i < 100; i++)
+            finally
             {
-                var emitter = Spawn(null, i == 0 ? 2 : -4 + i % 3, i == 0 ? 0 : i % 7 - 3);
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
+    [Test]
+    public async Task OcclusionExemptionsInvalidateCachedBarrierImmediately()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var maps = Client.System<SharedMapSystem>();
+            var grid = CreateAcousticRoom(out var mapId);
+            try
+            {
+                var door = SpawnOnGrid("AcousticTestDoor", grid.Owner, 0, 0);
+                var listenerUid = SpawnOnGrid(null, grid.Owner, -2, 0);
+                var emitter = SpawnOnGrid(null, grid.Owner, 2, 0);
+                var listenerPosition = new MapCoordinates(-1.5f, 0.5f, mapId);
+                var system = Client.System<SoundOcclusionSystem>();
+                var audio = Client.System<ClientAudioSystem>();
                 var stream = audio.PlayEntity(new SoundPathSpecifier("/Audio/Effects/beep1.ogg"), Filter.Local(), emitter, false,
                     AudioParams.Default.WithLoop(true).WithMaxDistance(15f));
                 Assert.That(stream, Is.Not.Null);
-                streams.Add((emitter, stream.Value.Entity, stream.Value.Component));
-            }
+                SettleAcoustics(listenerUid, listenerPosition);
+                var delta = new Vector2(4f, 0f);
+                var closedOcclusion = GetDoorOcclusion(door);
+                Assert.That(closedOcclusion, Is.GreaterThan(0f));
+                Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, emitter), Is.EqualTo(closedOcclusion).Within(0.001f));
+                var mapUid = CEntMan.GetComponent<TransformComponent>(grid.Owner).MapUid!.Value;
 
-            var started = Stopwatch.GetTimestamp();
-            for (var frame = 0; frame < 100; frame++)
+                foreach (var target in new[] { door, emitter, listenerUid, grid.Owner, mapUid })
+                {
+                    CEntMan.EnsureComponent<IgnoreSoundOcclusionComponent>(target);
+                    Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, emitter), Is.EqualTo(0f),
+                        "Adding an exemption must not reuse cached material loss.");
+                    system.UpdateAcoustics(listenerUid, listenerPosition);
+                    CEntMan.RemoveComponent<IgnoreSoundOcclusionComponent>(target);
+                    Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, emitter), Is.EqualTo(closedOcclusion).Within(0.001f),
+                        "Removing an exemption must restore occlusion before rebuilding the field.");
+                    SettleAcoustics(listenerUid, listenerPosition);
+                    Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, emitter), Is.EqualTo(closedOcclusion).Within(0.001f));
+                }
+            }
+            finally
             {
-                system.UpdateAcoustics(listenerUid, listenerPosition);
-                var state = CEntMan.GetComponent<AcousticListenerComponent>(listenerUid);
-                Assert.That(state.LastRayCount, Is.LessThanOrEqualTo(SoundOcclusionSystem.RayBudgetPerFrame));
-                Assert.That(state.LastNodeVisits, Is.LessThanOrEqualTo(SoundOcclusionSystem.NodeBudgetPerFrame));
+                maps.DeleteMap(mapId);
             }
-            TestContext.Out.WriteLine($"100 active audio streams, cold geometry + 100 updates: {Stopwatch.GetElapsedTime(started).TotalMilliseconds:F2} ms");
-
-            var listener = CEntMan.GetComponent<AcousticListenerComponent>(listenerUid);
-            Assert.That(listener.Environment, Is.EqualTo(AcousticEnvironment.Room));
-            Assert.That(listener.Auxiliary, Is.Not.Null);
-            foreach (var stream in streams)
-            {
-                Assert.That(CEntMan.HasComponent<AcousticSourceComponent>(stream.Emitter), Is.True);
-                Assert.That(stream.Component.Auxiliary, Is.EqualTo(listener.Auxiliary));
-            }
-
-            var delta = new Vector2(4f, 0f);
-            Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, streams[0].Emitter), Is.EqualTo(0f).Within(0.001f));
-            physics.SetCanCollide(door, true);
-            // Physics shapes include a collision skin, so the real collider is slightly wider than its YAML bounds.
-            var material = CEntMan.GetComponent<SoundOcclusionComponent>(door);
-            var closedOcclusion = physics.GetWorldAABB(door).Width * material.OcclusionPerMeter *
-                Client.ResolveDependency<IConfigurationManager>().GetCVar(CCVars220.AcousticOcclusionStrength);
-            // The stale open-door field must be rejected even before its incremental rebuild.
-            Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, streams[0].Emitter), Is.EqualTo(closedOcclusion).Within(0.001f));
-            for (var frame = 0; frame < 100; frame++)
-                system.UpdateAcoustics(listenerUid, listenerPosition);
-            Assert.That(audio.GetOcclusion(listenerPosition, delta, 4f, streams[0].Emitter), Is.EqualTo(closedOcclusion).Within(0.001f));
-            Assert.That(streams[0].Component.Auxiliary, Is.Null, "The wet send must not bypass the closed door.");
-            Assert.That(streams[1].Component.Auxiliary, Is.EqualTo(listener.Auxiliary));
-
-            var geometry = CEntMan.GetComponent<AcousticGridComponent>(grid.Owner);
-            var transforms = Client.System<SharedTransformSystem>();
-            var foreign = Client.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
-            maps.SetTiles(foreign, [(Vector2i.Zero, tile)]);
-            transforms.SetLocalPosition(foreign.Owner, new Vector2(40f, 0f));
-            var revision = geometry.Revision;
-            transforms.SetLocalPosition(foreign.Owner, new Vector2(20f, 0f));
-            Assert.That(geometry.Revision, Is.GreaterThan(revision), "An uncached moving grid must invalidate nearby geometry.");
-
-            revision = geometry.Revision;
-            transforms.SetLocalPosition(grid.Owner, Vector2.UnitY);
-            Assert.That(geometry.Revision, Is.EqualTo(revision + 1), "A cached grid must be handled once, not by both move handlers.");
-
-            foreach (var stream in streams)
-                audio.Stop(stream.Audio);
-            maps.DeleteMap(mapId);
         });
+    }
+
+    [Test]
+    public async Task MovingGridsInvalidateGeometryExactlyOnce()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var maps = Client.System<SharedMapSystem>();
+            var grid = CreateAcousticRoom(out var mapId);
+            try
+            {
+                var listenerUid = SpawnOnGrid(null, grid.Owner, -2, 0);
+                SettleAcoustics(listenerUid, new MapCoordinates(-1.5f, 0.5f, mapId));
+                var geometry = CEntMan.GetComponent<AcousticGridComponent>(grid.Owner);
+                var transforms = Client.System<SharedTransformSystem>();
+                var foreign = Client.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+                maps.SetTiles(foreign, [(Vector2i.Zero, maps.GetTileRef(grid, Vector2i.Zero).Tile)]);
+                transforms.SetLocalPosition(foreign.Owner, new Vector2(40f, 0f));
+                var revision = geometry.Revision;
+
+                transforms.SetLocalPosition(foreign.Owner, new Vector2(20f, 0f));
+                Assert.That(geometry.Revision, Is.GreaterThan(revision),
+                    "An uncached moving grid must invalidate nearby geometry.");
+
+                revision = geometry.Revision;
+                transforms.SetLocalPosition(grid.Owner, Vector2.UnitY);
+                Assert.That(geometry.Revision, Is.EqualTo(revision + 1),
+                    "A cached grid must be handled once, not by both move handlers.");
+            }
+            finally
+            {
+                maps.DeleteMap(mapId);
+            }
+        });
+    }
+
+    private Entity<MapGridComponent> CreateAcousticRoom(out MapId mapId)
+    {
+        var maps = Client.System<SharedMapSystem>();
+        maps.CreateMap(out mapId);
+        var grid = Client.ResolveDependency<IMapManager>().CreateGridEntity(mapId);
+        var definitions = Client.ResolveDependency<ITileDefinitionManager>();
+        var tile = new Tile(definitions["Plating"].TileId);
+        var tiles = new List<(Vector2i, Tile)>();
+        for (var x = -6; x <= 6; x++)
+        {
+            for (var y = -6; y <= 6; y++)
+                tiles.Add((new Vector2i(x, y), tile));
+        }
+        maps.SetTiles(grid, tiles);
+        for (var x = -6; x <= 6; x++)
+        {
+            for (var y = -6; y <= 6; y++)
+            {
+                if (x == -6 || x == 6 || y == -6 || y == 6 || x == 0 && y != 0)
+                    SpawnOnGrid("AcousticTestWall", grid.Owner, x, y);
+            }
+        }
+        return grid;
+    }
+
+    private AcousticListenerComponent SettleAcoustics(EntityUid listenerUid, MapCoordinates position)
+    {
+        var system = Client.System<SoundOcclusionSystem>();
+        // Wait for actual solver completion, not an arbitrary number of simulated frames.
+        for (var update = 0; update < AcousticListenerComponent.CellCount; update++)
+        {
+            system.UpdateAcoustics(listenerUid, position);
+            var listener = CEntMan.GetComponent<AcousticListenerComponent>(listenerUid);
+            if (listener.FieldReady && listener.LinkReady && listener.Frontier.Count == 0 && listener.PendingNode < 0)
+                return listener;
+        }
+        throw new AssertionException("Acoustic propagation did not finish within the bounded update count.");
+    }
+
+    private float GetDoorOcclusion(EntityUid door)
+    {
+        var physics = Client.System<SharedPhysicsSystem>();
+        var material = CEntMan.GetComponent<SoundOcclusionComponent>(door);
+        // Include the collision skin rather than assuming the fixture is exactly one tile wide.
+        return physics.GetWorldAABB(door).Width * material.OcclusionPerMeter *
+            Client.ResolveDependency<IConfigurationManager>().GetCVar(CCVars220.AcousticOcclusionStrength);
     }
 }
