@@ -254,7 +254,17 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: InternalMagazineShotgunEnforcer
+        startingItem: InternalMagazineEnforcerShotgun
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - ShellShotgun
   - type: SpeedModifiedOnWield
     walkModifier: 0.9
     sprintModifier: 0.9
