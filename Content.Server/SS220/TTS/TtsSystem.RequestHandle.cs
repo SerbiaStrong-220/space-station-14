@@ -15,6 +15,9 @@ public partial class TtsSystem
     /// </summary>
     public void RunTtsRequestHandle(ITtsRequest request)
     {
+        if (IsRepeatSpokenText(request))
+            return;
+
         RunTaskWithTryCatch(() => HandleTtsRequest(request));
     }
 
