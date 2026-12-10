@@ -3,9 +3,9 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       MinWidth="240"
-                      Title="{Loc 'quantum-pad-window-title'}">
+                      Title="{Loc 'teleport-ui-title'}">
     <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="8">
-        <Label Text="{Loc 'quantum-pad-stand-on-pad'}"/>
-        <Button Name="TeleportButton" Access="Public" Text="{Loc 'quantum-pad-teleport-button'}"/>
+        <Label Name="HintLabel" Visible="False"/>
+        <Button Name="TeleportButton" Access="Public" Text="{Loc 'teleport-ui-activate'}"/>
     </BoxContainer>
 </controls:FancyWindow>

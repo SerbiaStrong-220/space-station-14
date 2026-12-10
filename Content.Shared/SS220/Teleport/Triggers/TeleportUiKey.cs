@@ -2,10 +2,10 @@
 
 using Robust.Shared.Serialization;
 
-namespace Content.Shared.SS220.QuantumPad;
+namespace Content.Shared.SS220.Teleport.Triggers;
 
 [Serializable, NetSerializable]
-public enum QuantumPadUiKey : byte
+public enum TeleportUiKey : byte
 {
     Key
 }

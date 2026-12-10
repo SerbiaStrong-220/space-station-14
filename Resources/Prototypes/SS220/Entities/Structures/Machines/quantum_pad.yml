@@ -47,13 +47,15 @@
   - type: TeleportRequiresClearDestination
     blockedPopup: quantum-pad-destination-blocked
   - type: UserInterfaceTeleportTrigger
-    uiKey: enum.QuantumPadUiKey.Key
+    uiKey: enum.TeleportUiKey.Key
+    windowTitle: quantum-pad-window-title
+    windowHint: quantum-pad-stand-on-pad
   - type: ActivatableUI
-    key: enum.QuantumPadUiKey.Key
+    key: enum.TeleportUiKey.Key
   - type: UserInterface
     interfaces:
-      enum.QuantumPadUiKey.Key:
-        type: QuantumPadBoundUserInterface
+      enum.TeleportUiKey.Key:
+        type: TeleportBoundUserInterface
   - type: UseDelay
     delay: 0
     delays:

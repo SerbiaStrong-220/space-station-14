@@ -15,4 +15,3 @@ quantum-pad-buckled = Отстегнитесь, чтобы телепортир�
 quantum-pad-recharging = Квантум пады перезаряжаются.
 quantum-pad-destination-blocked = Площадка принимающего пада загромождена.
 quantum-pad-window-title = Квантум пад
-quantum-pad-teleport-button = Телепортироваться
