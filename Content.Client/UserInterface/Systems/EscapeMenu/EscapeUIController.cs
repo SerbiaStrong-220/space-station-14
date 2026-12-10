@@ -115,7 +115,7 @@ public sealed class EscapeUIController : UIController, IOnStateEntered<GameplayS
         _escapeWindow.TTSQueueResetButton.OnPressed += _ =>
         {
             CloseEscapeWindow();
-            _console.ExecuteCommand("ttsqueuereset");
+            _console.ExecuteCommand("tts.clear_local_queues"); //SS220-fix-tts-queue-reset
         };
         // SS220 dlinkbutton-to-resetttscache end
 
