@@ -27,6 +27,14 @@
     layers:
       Snout: Mask
     hideOnToggle: true
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: GasMaskPickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: GasMaskDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: [ClothingMaskGas, BaseSecurityContraband]
