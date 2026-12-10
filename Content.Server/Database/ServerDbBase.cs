@@ -9,7 +9,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Logs;
 using Content.Server.SS220.Signature;
-using Content.Server.SS220.Traits;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Database;
@@ -251,8 +250,6 @@ namespace Content.Server.Database
             }
             // ss220 add signature end
 
-            profile.TraitOptions = TraitOptionsSerializer.Serialize(humanoid.TraitOptions); // ss220 trait options
-
             // SS220 tts begin
             profile.TtsVoicePreferences.Clear();
             for (var i = 0; i < humanoid.VoicePreferences.Count; i++)
@@ -278,7 +275,13 @@ namespace Content.Server.Database
             profile.Traits.Clear();
             profile.Traits.AddRange(
                 humanoid.TraitPreferences
-                        .Select(t => new Trait {TraitName = t})
+            //SS220-trait-options begin
+                        .Select(t => new Trait
+                        {
+                            TraitName = t,
+                            Arguments = humanoid.TraitOptions.TryGetValue(t, out var arguments) ? arguments : null,
+                        })
+            //SS220-trait-options end
             );
 
             profile.Loadouts.Clear();

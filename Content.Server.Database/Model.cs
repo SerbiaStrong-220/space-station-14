@@ -361,7 +361,6 @@ namespace Content.Server.Database
         public List<Trait> Traits { get; } = new();
         public List<TtsVoicePreference> TtsVoicePreferences { get; } = []; // SS220 tts 
         public string? SignatureData { get; set; } // ss220 add signature
-        public string? TraitOptions { get; set; } // ss220 trait options
         public bool TeleportAfkToCryoStorage { get; set; } = true; // SS220-teleport-to-cryo-storage
 
         public List<ProfileRoleLoadout> Loadouts { get; } = new();
@@ -407,6 +406,7 @@ namespace Content.Server.Database
         public int ProfileId { get; set; }
 
         public string TraitName { get; set; } = null!;
+        public string? Arguments { get; set; } //SS220-trait-options
     }
 
     // SS220 Tts begin

@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using Content.Server.Corvax.Sponsors;
 using Content.Server.Database;
 using Content.Server.SS220.Signature;
-using Content.Server.SS220.Traits;
 using Content.Shared.Body;
 using Content.Shared.CCVar;
 using Content.Shared.Construction.Prototypes;
@@ -186,7 +185,11 @@ namespace Content.Server.Preferences.Managers
             }
 
             var signatureData = SignatureSerializer.Deserialize(profile.SignatureData); // ss220 add signature
-            var traitOptions = TraitOptionsSerializer.Deserialize(profile.TraitOptions); // ss220 trait options
+            //SS220-trait-options begin
+            var traitOptions = profile.Traits
+                .Where(t => t.Arguments != null)
+                .ToDictionary(t => new ProtoId<TraitPrototype>(t.TraitName), t => t.Arguments!);
+            //SS220-trait-options end
 
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
