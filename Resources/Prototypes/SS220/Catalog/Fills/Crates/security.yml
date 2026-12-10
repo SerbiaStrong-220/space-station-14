@@ -11,3 +11,15 @@
         - id: BoxForensicPad
         - id: BoxEvidenceMarkers
         - id: BoxTapeRecorder
+
+- type: entity
+  parent: CrateSecgear
+  id: CrateSecurityArmorReflective
+  name: armor reflective crate
+  description: Contains three reflective vests. Requires Security access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingOuterArmorReflective
+        amount: 3

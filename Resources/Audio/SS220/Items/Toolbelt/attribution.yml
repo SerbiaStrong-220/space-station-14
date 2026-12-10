@@ -1,0 +1,6 @@
+- files:
+  - toolbelt_drop.ogg
+  - toolbelt_pickup.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Bandastation"
+  source: "https://github.com/ss220club/BandaStation/commit/81c3d921295d6b925ff063bef13f623687d7bdbd"
