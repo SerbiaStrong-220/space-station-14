@@ -61,7 +61,9 @@ public partial class TtsSystem
         });
 
         foreach (var receiver in validReceivers)
-            SendTtsMessage(msg, receiver);
+        SendTtsMessage(msg, receiver);
+
+    MarkSpokenText(request); //SS220-chat-message-stacking
     }
 
     private async Task HandleWhisperRequest(TtsWhisperRequest request)
@@ -113,6 +115,7 @@ public partial class TtsSystem
 
                 foreach (var receiver in textReceivers)
                     SendTtsMessage(msg, receiver);
+                MarkSpokenText(request); //SS220-chat-message-stacking
             }
         }
 
@@ -180,6 +183,8 @@ public partial class TtsSystem
 
             SendTtsMessage(msg, session);
         }
+
+        MarkSpokenText(request); //SS220-chat-message-stacking
     }
 
     private async Task HandleAnnouncementRequest(TtsAnnouncementRequest request)
@@ -277,6 +282,8 @@ public partial class TtsSystem
 
             SendTtsMessage(msg, receiver);
         }
+
+        MarkSpokenText(request); //SS220-chat-message-stacking
     }
 
     private async Task HandleVoiceTestRequest(TtsVoiceTestRequest request)

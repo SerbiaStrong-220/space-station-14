@@ -9,10 +9,10 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Audio;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
-using Robust.Shared.GameObjects;
 using static Robust.Client.UserInterface.Controls.LineEdit;
 
 namespace Content.Client.UserInterface.Systems.Chat.Widgets;
@@ -27,8 +27,9 @@ public partial class ChatBox : UIWidget
 
     private readonly ISawmill _sawmill;
     private readonly ChatUIController _controller;
+
     //SS220-chat-message-stacking begin
-    private readonly record struct StackedMessage(NetEntity Sender, int? SenderKey, string Text, int Count, int ContentIndex);
+    private readonly record struct StackedMessage(ChatChannel Channel, NetEntity Sender, int? SenderKey, string Text, int Count, int ContentIndex);
     private readonly List<StackedMessage> _recentStacked = new();
     private const int MaxRecentStacked = 5;
     //SS220-chat-message-stacking end
@@ -82,13 +83,20 @@ public partial class ChatBox : UIWidget
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
 
         //SS220-chat-message-stacking begin
+        if (msg.SenderEntity == NetEntity.Invalid && msg.SenderKey == null)
+        {
+            AddLine(msg.WrappedMessage, color);
+            return;
+        }
+
         var contentIndex = Contents.EntryCount;
-        var newStacked = new StackedMessage(msg.SenderEntity, msg.SenderKey, msg.Message, 1, contentIndex);
+        var newStacked = new StackedMessage(msg.Channel, msg.SenderEntity, msg.SenderKey, msg.Message, 1, contentIndex);
 
         var lastIndex = -1;
         for (var i = _recentStacked.Count - 1; i >= 0; i--)
         {
-            if (_recentStacked[i].Sender == newStacked.Sender &&
+            if (_recentStacked[i].Channel == newStacked.Channel &&
+                _recentStacked[i].Sender == newStacked.Sender &&
                 _recentStacked[i].SenderKey == newStacked.SenderKey &&
                 _recentStacked[i].Text == newStacked.Text)
             {

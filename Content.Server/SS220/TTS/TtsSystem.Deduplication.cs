@@ -1,21 +1,50 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using Content.Shared.SS220.TTS.Components;
 using Content.Shared.SS220.TTS.Systems;
 
 namespace Content.Server.SS220.TTS;
 
 public partial class TtsSystem
 {
-    private readonly Dictionary<EntityUid, (TtsKind Kind, string Text)> _lastSpokenTexts = new();
-
     /// <summary>
     /// Returns true if the speaker's previous spoken request of the same kind had the same text,
-    /// so this repeat must not be voiced again. Updates the speaker's state otherwise.
+    /// so this repeat must not be voiced again. Does NOT update the speaker's state —
+    /// call <see cref="MarkSpokenText"/> after successful delivery.
     /// </summary>
     private bool IsRepeatSpokenText(ITtsRequest request)
     {
-        EntityUid speaker;
-        TtsKind kind;
-        string? text;
+        if (!TryGetSpeakerAndText(request, out var speaker, out var kind, out var text))
+            return false;
+
+        if (!TryComp<TtsComponent>(speaker, out var comp))
+            return false;
+
+        return comp.LastSpokenKind == kind && comp.LastSpokenText == text;
+    }
+
+    /// <summary>
+    /// Marks the given text as successfully voiced for the speaker.
+    /// Call this after successful <c>SendTtsMessage</c> in each handler.
+    /// </summary>
+    private void MarkSpokenText(ITtsRequest request)
+    {
+        if (!TryGetSpeakerAndText(request, out var speaker, out var kind, out var text))
+            return;
+
+        if (!TryComp<TtsComponent>(speaker, out var comp))
+            return;
+
+        comp.LastSpokenKind = kind;
+        comp.LastSpokenText = text;
+        Dirty(speaker, comp);
+    }
+
+    private bool TryGetSpeakerAndText(ITtsRequest request, out EntityUid speaker, out TtsKind kind, out string? text)
+    {
+        speaker = default;
+        kind = default;
+        text = null;
 
         switch (request)
         {
@@ -23,38 +52,24 @@ public partial class TtsSystem
                 speaker = say.SpeakerData.Speaker;
                 kind = TtsKind.Say;
                 text = say.Text;
-                break;
+                return true;
             case TtsWhisperRequest whisper:
                 speaker = whisper.SpeakerData.Speaker;
                 kind = TtsKind.Whisper;
                 text = whisper.Text;
-                break;
+                return true;
             case TtsRadioRequest radio:
                 speaker = radio.SpeakerData.Speaker;
                 kind = TtsKind.Radio;
                 text = radio.Text;
-                break;
+                return true;
             case TtsTelepathyRequest telepathy:
                 speaker = telepathy.SpeakerData.Speaker;
                 kind = TtsKind.Telepathy;
                 text = telepathy.Text;
-                break;
+                return true;
             default:
                 return false;
         }
-
-        if (text == null)
-            return false;
-
-        if (_lastSpokenTexts.TryGetValue(speaker, out var last) && last.Kind == kind && last.Text == text)
-            return true;
-
-        _lastSpokenTexts[speaker] = (kind, text);
-        return false;
-    }
-
-    public void ClearLastSpokenTexts()
-    {
-        _lastSpokenTexts.Clear();
     }
 }

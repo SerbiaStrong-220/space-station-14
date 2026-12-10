@@ -105,7 +105,6 @@ public sealed partial class TtsSystem : SharedTtsSystem
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
     {
         ClearCache();
-        ClearLastSpokenTexts(); //SS220-chat-message-stacking
     }
 
     private void OnRequestTtsVoiceTest(RequestTtsVoiceTestEvent ev, EntitySessionEventArgs args)
