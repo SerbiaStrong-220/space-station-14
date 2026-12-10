@@ -1,0 +1,6 @@
+﻿- type: soundCollection
+  id: HeadsetPickup
+  files:
+  - /Audio/SS220/Items/Headset/headset_pickup1.ogg
+  - /Audio/SS220/Items/Headset/headset_pickup2.ogg
+  - /Audio/SS220/Items/Headset/headset_pickup3.ogg

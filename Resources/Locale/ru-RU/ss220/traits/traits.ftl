@@ -16,3 +16,5 @@ trait-one-armed-name = Однорукий
 trait-one-armed-desc = У вас отсутствует одна рука. Выберите, какая — левая или правая.
 trait-one-armed-option-right = Правая
 trait-one-armed-option-left = Левая
+trait-newyear-name = Новогодний акцент
+trait-newyear-desc = Новогодняя магия завладела Вами и Вы говорите только словами новогодней тематики
