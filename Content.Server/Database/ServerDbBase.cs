@@ -275,7 +275,13 @@ namespace Content.Server.Database
             profile.Traits.Clear();
             profile.Traits.AddRange(
                 humanoid.TraitPreferences
-                        .Select(t => new Trait {TraitName = t})
+            //SS220-trait-options begin
+                        .Select(t => new Trait
+                        {
+                            TraitName = t,
+                            Arguments = humanoid.TraitOptions.TryGetValue(t, out var arguments) ? arguments : null,
+                        })
+            //SS220-trait-options end
             );
 
             profile.Loadouts.Clear();
