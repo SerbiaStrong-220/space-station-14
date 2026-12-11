@@ -64,6 +64,30 @@ public sealed partial class CCVars220
         CVarDef.Create("tts.ntts.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
+    #region Derp
+
+    /// <summary>
+    /// Enables the Derp provider.
+    /// </summary>
+    public static readonly CVarDef<bool> TtsDerpEnabled =
+        CVarDef.Create("tts.derp.enabled", false, CVar.SERVER | CVar.REPLICATED | CVar.NOTIFY);
+
+    public static readonly CVarDef<string> TtsDerpApiUrl =
+        CVarDef.Create("tts.derp.api_url", "", CVar.SERVERONLY);
+
+    /// <summary>
+    /// Auth token of the Derp API, sent as a Bearer token. Not sent when empty.
+    /// </summary>
+    public static readonly CVarDef<string> TtsDerpApiToken =
+        CVarDef.Create("tts.derp.api_token", "", CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    /// Maximum number of cached responses for the Derp provider.
+    /// </summary>
+    public static readonly CVarDef<int> TtsDerpMaxCache =
+        CVarDef.Create("tts.derp.max_cache", 400, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Silero
 
     /// <summary>
