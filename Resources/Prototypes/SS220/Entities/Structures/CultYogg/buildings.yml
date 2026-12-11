@@ -194,6 +194,8 @@
   id: CultYoggAirlock
   suffix: CultYogg
   components:
+  - type: SoundOcclusion
+    occlusionPerMeter: 1.5
   - type: MeleeSound
     soundGroups:
       Brute:

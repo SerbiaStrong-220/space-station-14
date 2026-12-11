@@ -6,6 +6,10 @@
   placement:
     mode: SnapgridCenter
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 4
+  #SS220-material-sound-occlusion end
   - type: Anchorable
     flags:
     - Anchorable
@@ -190,6 +194,10 @@
   parent: [BaseDeltaPressureReinforcedGlassQuarter, BaseWindoor]
   abstract: true
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 6
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/windoor.rsi
     layers:
@@ -272,6 +280,10 @@
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindoor]
   abstract: true
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 6
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
     layers:
@@ -341,6 +353,10 @@
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseSecureWindoor]
   abstract: true
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/plasma.rsi
     layers:
@@ -419,6 +435,10 @@
   parent: [BaseDeltaPressurePlasmaQuarter, BaseWindoor]
   abstract: true
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 6
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi
     layers:
@@ -488,6 +508,10 @@
   parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseSecureWindoor]
   abstract: true
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 8
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/Windoors/uranium.rsi
     layers:
