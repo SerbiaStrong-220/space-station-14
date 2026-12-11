@@ -1,0 +1,8 @@
+﻿- type: soundCollection
+  id: GenericDeviceDrop
+  files:
+  - /Audio/SS220/Items/GenericDevice/generic_device_drop1.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_drop2.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_drop3.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_drop4.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_drop5.ogg

@@ -113,7 +113,7 @@
     - ZombifyableByMelee # SS220-add-animal-not-zombiefying
   - type: Butcherable
     spawned:
-    - id: FoodMeatSpider
+    - id: FoodMeatArachnid #SS220-species-meatd
       amount: 5
   - type: Reactive
     reactions:
@@ -191,7 +191,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Arachnid/organs.rsi
+    sprite: SS220/Mobs/Species/Arachnid/organs.rsi #SS220-species-organs-resprite
 
 - type: entity
   id: OrganArachnidVisual
@@ -253,7 +253,7 @@
   id: OrganArachnidFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganArachnidInternal ]
+  parent: [ OrganBaseBrain, OrganArachnidInternal ] #SS220-species-organs-resprite
   id: OrganArachnidBrain
 
 - type: entity
@@ -285,9 +285,9 @@
   id: OrganArachnidStomach
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganArachnidInternal, OrganAnimalMetabolizer ]
+  parent: [ OrganBaseLiver, OrganArachnidInternal, OrganAnimalMetabolizer ] #SS220-species-organs-resprite
   id: OrganArachnidLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganArachnidInternal, OrganAnimalMetabolizer ]
+  parent: [ OrganBaseKidneys, OrganArachnidInternal, OrganAnimalMetabolizer ] #SS220-species-organs-resprite
   id: OrganArachnidKidneys
