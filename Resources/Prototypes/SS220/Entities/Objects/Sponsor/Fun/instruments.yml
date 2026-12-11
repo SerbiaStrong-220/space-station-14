@@ -1,0 +1,27 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: ElectricGuitarInstrument
+  id: ShlepovendTouringElectricGuitar
+  suffix: Sponsor, Floppa
+  name: touring electric guitar
+  description: A stage electric guitar with a flame-shaped body.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Fun/touring_electric_guitar.rsi
+
+- type: entity
+  parent: BassGuitarInstrument
+  id: ShlepovendBassGuitar
+  suffix: Sponsor, Floppa
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Fun/bass_guitar.rsi
+
+- type: entity
+  parent: RockGuitarInstrument
+  id: ShlepovendRockGuitar
+  suffix: Sponsor, Floppa
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Fun/rock_guitar.rsi

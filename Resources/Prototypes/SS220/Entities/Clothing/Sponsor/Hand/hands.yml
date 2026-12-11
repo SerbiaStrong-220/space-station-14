@@ -4,6 +4,7 @@
 - type: entity
   parent: ClothingHandsGlovesSyntheticBase
   id: ClothingHandsGlovesMuzhik
+  suffix: Sponsor, Floppa
   name: muzhik's gloves
   description: Not a single glass of moonshine will ever slip from your hands.
   components:
@@ -13,3 +14,78 @@
     sprite: SS220/Clothing/Sponsor/Hand/muzhik.rsi
   - type: Fiber
     fiberColor: fibers-red
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingHandsGlovesLeather
+  id: ShlepovendFurGloves
+  suffix: Sponsor, Floppa
+  name: fur gloves
+  description: Soft fur lines these gloves from cuff to fingertip.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Hand/fur_gloves.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Hand/fur_gloves.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingHandsGlovesFingerless
+  id: ShlepovendBikerGloves
+  suffix: Sponsor, Floppa
+  name: biker gloves
+  description: Fingerless gloves with reinforced knuckles.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Hand/biker_gloves.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Hand/biker_gloves.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlack
+  id: ShlepovendEiGloves
+  suffix: Sponsor, Floppa
+  name: black-and-gold gloves
+  description: Black gloves with gold accents.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Hand/ei_gloves.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Hand/ei_gloves.rsi
+  - type: Item
+    inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingHandsGlovesColorPurple
+  id: ShlepovendGlovesRainbow
+  suffix: Sponsor, Floppa
+  name: carnival gloves
+  description: Gloves striped in the colors of the rainbow.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Hand/gloves_rainbow.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Hand/gloves_rainbow.rsi
+    clothingVisuals: {}
+  - type: Item
+    inhandVisuals: {}
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

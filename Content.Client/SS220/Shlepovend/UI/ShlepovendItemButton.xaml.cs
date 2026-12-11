@@ -46,7 +46,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         Panel.PanelOverride = _styleBox;
     }
 
-    public void SetItem(EntProtoId? protoId)
+    public void SetItem(EntProtoId? protoId, bool requiresJob = false)
     {
         ItemPrototypeId = protoId;
 
@@ -54,6 +54,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         {
             ItemView.SetEntity(null);
             _entMan.QueueDeleteEntity(_itemInstance);
+            _itemInstance = null;
         }
 
         if (protoId != null)
@@ -62,7 +63,17 @@ public sealed partial class ShlepovendItemButton : ContainerButton
             ItemView.SetEntity(_itemInstance);
             var meta = _entMan.GetComponent<MetaDataComponent>(_itemInstance.Value);
             ToolTip = meta.EntityName + Environment.NewLine + meta.EntityDescription;
+            if (requiresJob)
+                ToolTip += Environment.NewLine + Loc.GetString("shlepovend-job-restricted");
         }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            SetItem(null);
+
+        base.Dispose(disposing);
     }
 
     private void UpdateColors()

@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Content.Client.PDA;
+using Content.Client.SS220.PdaIdPainter;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Inventory;
@@ -11,6 +12,8 @@ namespace Content.Client.Clothing.Systems;
 // All valid items for chameleon are calculated on client startup and stored in dictionary.
 public sealed class ChameleonClothingSystem : SharedChameleonClothingSystem
 {
+    [Dependency] private PdaIdPainterSystem _pdaIdPainter = default!; //SS220-third-floppa-iteration
+
     public override void Initialize()
     {
         base.Initialize();
@@ -38,6 +41,7 @@ public sealed class ChameleonClothingSystem : SharedChameleonClothingSystem
             && proto.TryGetComponent(out SpriteComponent? otherSprite, Factory))
         {
             sprite.CopyFrom(otherSprite);
+            _pdaIdPainter.RefreshSticker((uid, sprite)); //SS220-third-floppa-iteration
         }
 
         // Edgecase for PDAs to include visuals when UI is open

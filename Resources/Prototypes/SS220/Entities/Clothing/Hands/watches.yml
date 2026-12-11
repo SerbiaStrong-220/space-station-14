@@ -101,15 +101,6 @@
     position: 180, 104
     size: 40, 32
 
-- type: entity
-  parent: ClothingWristWatch
-  id: ClothingWristWatchUssp
-  name: наручные часы "электроника"
-  description: Показывают точное время. Произведено в СССП.
-  components:
-  - type: WristWatch
-    style: UsspElectronika
-
 - type: wristWatchStyle
   id: UsspElectronika
   panelTexture: /Textures/SS220/Interface/WristWatch/WristWatchPanelElectronika.png

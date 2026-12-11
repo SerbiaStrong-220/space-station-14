@@ -19,6 +19,25 @@
     ExpensiveLighterSponsor: 1 # Вторая итерация
     DrinkChampagneSponsorBottleFull: 2 # Вторая итерация
     DrinkBeerCanSponsor: 1 # Вторая итерация
+    # Награды по мотивам SS13
+    ShlepovendNeonShoes: 1
+    ShlepovendBikerGloves: 1
+    ShlepovendEiGloves: 1
+    ShlepovendEiShoes: 1
+    ShlepovendEiSkirt: 1
+    ShlepovendBreathingScarfBanda: 1
+    ShlepovendLongSnoutedMask: 1
+    ShlepovendRatMasqueradeMask: 1
+    ShlepovendBassGuitar: 2
+    ShlepovendRockGuitar: 2
+    ShlepovendBlackTouringJacketBanda: 1
+    ShlepovendOliveTouringJacketBanda: 1
+    ShlepovendBrownTouringJacketBanda: 1
+    ShlepovendEiJacketBanda: 1
+    ShlepovendEtaminSuit: 1
+    ShlepovendWalletNTBanda: 1
+    ShlepovendWalletUSSPBanda: 1
+    ShlepovendWalletUSSPBurgundy: 1
 
 - type: ShlepaRewardGroup
   id: BigShlopa
@@ -35,6 +54,43 @@
     ClothingSponsorStudentSuitBlack: 1
     ClothingHeadHatDevilHornsAlt: 1 # Вторая итерация
     ClothingHeadHatHaloAlt: 1 # Вторая итерация
+    # Награды по мотивам SS13
+    ShlepovendFurGloves: 1
+    ShlepovendFurBoots: 1
+    ShlepovendNobleBoot: 1
+    ShlepovendFurCape: 1
+    ShlepovendFurCoat: 1
+    ShlepovendCinemaGlasses: 1
+    ShlepovendBlackSombrero: 1
+    ShlepovendGuardHelmet: 1
+    ShlepovendGoldTopHat: 1
+    ShlepovendRedTopHat: 1
+    ShlepovendBlueTopHat: 1
+    ShlepovendMushroomHat: 1
+    ShlepovendFurHat: 1
+    ShlepovendConspiratorMask: 1
+    ShlepovendBikeHelmet: 1
+    ShlepovendWallet: 1
+    ShlepovendWalletWYCI: 1
+    ShlepovendCatEars: 1
+    ShlepovendMouseEars: 1
+    ShlepovendDriver: 1
+    ShlepovendPunkCollar: 1
+    ShlepovendVeteranBoots: 1
+    ShlepovendRedGas: 1
+    ShlepovendEiCloakHoodless: 1
+    ShlepovendRingBoxSilver: 1
+    ShlepovendRingBoxGold: 1
+    ShlepovendGlovesRainbow: 1
+    ShlepovendEiMaskBanda: 1
+    ShlepovendFancyCloak: 1
+    ShlepovendGoldenMug: 1
+    ShlepovendSharkShoes: 1
+    ShlepovendSharkLightShoes: 1
+    ShlepovendEtaminBackpack: 2
+    ShlepovendSharkSuit: 2
+    ShlepovendSharkLightSuit: 2
+    ShlepovendEiSkirtAltBanda: 1
 
 - type: ShlepaRewardGroup
   id: HugeShlopa
@@ -54,6 +110,18 @@
     ClothingSponsorSamuraiJacket: 1 # Вторая итерация
     ClothingHeadHatDevilHorns: 1 # Вторая итерация
     ClothingHeadHatHalo: 1 # Вторая итерация
+    # Награды по мотивам SS13
+    ShlepovendStreetFighterJacket: 1
+    ShlepovendUrbanRoninJacket: 1
+    ShlepovendSecurityEyepatch: 1
+    ShlepovendMaidApron: 1
+    ShlepovendEiCloakBanda: 1
+    ShlepovendMaidSuit: 1
+    ShlepovendDuelistOutfitBanda: 1
+    ShlepovendEtaminFormal: 1
+    ShlepovendEiCombatBanda: 1
+  requiredJobs:
+    ShlepovendSecurityEyepatch: [HeadOfSecurity, Warden, Detective, SecurityOfficer, SeniorOfficer]
 
 - type: ShlepaRewardGroup
   id: GoldenShlopa
@@ -64,6 +132,11 @@
     SponsorBoxGoldClown: 3
     ClothingHeadVipCrocks: 1 # Вторая итерация
     ClothingSponsor1984: 1 # Вторая итерация
+    # Награды по мотивам SS13
+    ShlepovendDuelistJacket: 1
+    ShlepovendCyberDuelistJacket: 1
+    ShlepovendCyberDuelistOutfit: 1
+    ShlepovendRingBoxDiamond: 3
 
 - type: ShlepaRewardGroup
   id: CriticalMassShlopa
@@ -73,6 +146,10 @@
   rewards:
     SponsorElWycc: 1
     SmokingFish: 1 # Вторая итерация
+    # Награды по мотивам SS13
+    ShlepovendSilverTouringJacket: 1
+    ShlepovendTouringElectricGuitar: 2
+    ShlepovendEiCoatBanda: 2
 
 # Разработка
 - type: ShlepaRewardGroup

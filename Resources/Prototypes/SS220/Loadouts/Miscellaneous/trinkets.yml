@@ -227,3 +227,62 @@
     - ClothingNeckVulpearPin
   groupBy: "pin"
 
+- type: loadout
+  id: ExpensiveLighterSponsor
+  groupBy: Lighter
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ExpensiveLighterSponsor
+
+- type: loadout
+  id: ShlepovendWalletNTBanda
+  groupBy: SponsorWallet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendWalletNTBanda
+
+- type: loadout
+  id: ShlepovendWalletUSSPBurgundy
+  groupBy: SponsorWallet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendWalletUSSPBurgundy
+
+- type: loadout
+  id: ShlepovendWalletUSSPBanda
+  groupBy: SponsorWallet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendWalletUSSPBanda
+
+- type: loadout
+  id: ShlepovendWalletWYCI
+  groupBy: SponsorWallet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendWalletWYCI
+
+- type: loadout
+  id: ShlepovendWallet
+  groupBy: SponsorWallet
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: BigShlopaSponsorTier
+  storage:
+    back:
+    - ShlepovendWallet

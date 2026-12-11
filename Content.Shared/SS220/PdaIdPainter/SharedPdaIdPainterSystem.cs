@@ -3,12 +3,14 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared.SS220.PdaIdPainter;
 
@@ -45,7 +47,33 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         SubscribeLocalEvent<PdaIdPainterComponent, PdaIdPainterPickedPdaMessage>(OnPdaPicked);
         SubscribeLocalEvent<PdaIdPainterComponent, PdaIdPainterPickedIdMessage>(OnIdPicked);
 
+        SubscribeLocalEvent<IdCardStickerComponent, AfterInteractEvent>(OnApplyIdSticker);
+
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnProtoReloaded);
+    }
+
+    private void OnApplyIdSticker(Entity<IdCardStickerComponent> sticker, ref AfterInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || args.Target is not { } target || !HasComp<IdCardComponent>(target))
+            return;
+
+        args.Handled = true;
+        if (_net.IsClient || EntityManager.IsQueuedForDeletion(sticker))
+            return;
+
+        var appearance = sticker.Comp.Appearance;
+        if (appearance == null)
+        {
+            if (MetaData(sticker).EntityPrototype is not { } prototype)
+                return;
+
+            appearance = new SpriteSpecifier.EntityPrototype(prototype.ID);
+        }
+
+        var targetComp = EnsureComp<PdaIdPainterTargetComponent>(target);
+        targetComp.Sticker = appearance;
+        Dirty(target, targetComp);
+        QueueDel(sticker);
     }
 
     private void OnCompInit(Entity<PdaIdPainterComponent> ent, ref ComponentInit args)
@@ -109,18 +137,13 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         if (!IsAllowed(ent.Owner, args.Actor))
             return;
 
-        if (!_proto.TryIndex(args.Proto, out var prototype))
+        if (!_proto.TryIndex(args.Proto, out var prototype) || !PdaAndIdProtos.Contains(prototype))
             return;
 
         var target = ent.Comp.IdCardSlot.Item;
 
-        if (target != null && TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
-        {
-            Dirty(target.Value, targetComp);
-        }
-
-        if (!PdaAndIdProtos.Contains(prototype))
-            return;
+        if (TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
+            targetComp.Sticker = null;
 
         ent.Comp.IdChosenProto = prototype;
         Dirty(ent);
