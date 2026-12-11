@@ -465,19 +465,6 @@
   placementMode: SnapgridCenter
 
 - type: construction
-  id: WindowFrostedDirectional
-  graph: WindowDirectional
-  startNode: start
-  targetNode: windowFrostedDirectional
-  category: construction-category-structures
-  canBuildInImpassable: true
-  conditions:
-    - !type:EmptyOrWindowValidInTile
-    - !type:NoWindowsInTile
-  objectType: Structure
-  placementMode: SnapgridCenter  
-
-- type: construction
   id: WindowClockworkDirectional
   graph: WindowDirectional
   startNode: start
@@ -1316,7 +1303,6 @@
   canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
-
 
 - type: construction
   id: FungalSoil

@@ -46,11 +46,13 @@
               amount: 1
               doAfter: 3
 
+#S220-WindowFrostedDirectional begin
         - to: windowFrostedDirectional
           steps:
             - material: Glass
               amount: 1
               doAfter: 2
+#S220-WindowFrostedDirectional end
 
     - node: windowDirectional
       entity: WindowDirectional
@@ -199,6 +201,7 @@
             - tool: Anchoring
               doAfter: 3
 
+#S220-WindowFrostedDirectional begin
     - node: windowFrostedDirectional
       entity: WindowFrostedDirectional
       edges:
@@ -213,3 +216,4 @@
               doAfter: 1
             - tool: Anchoring
               doAfter: 2
+#S220-WindowFrostedDirectional end

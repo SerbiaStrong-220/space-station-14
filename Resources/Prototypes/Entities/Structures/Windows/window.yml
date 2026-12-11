@@ -226,6 +226,7 @@
   - type: RCDDeconstructable
     deconstructable: false
 
+#S220-WindowFrostedDirectional begin
 - type: entity
   id: WindowFrostedDirectional
   parent: WindowDirectional
@@ -247,6 +248,7 @@
   - type: Construction
     graph: WindowDirectional
     node: windowFrostedDirectional
+#S220-WindowFrostedDirectional end
 
 - type: entity
   parent: Window
