@@ -1,104 +1,142 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 name: "Auto review Teams"
 
 on:
   pull_request_target:
-    types:
-      - opened
-      - synchronize
-      - reopened
-      - ready_for_review
-      - labeled
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed, review_request_removed, converted_to_draft]
+  workflow_run:
+    workflows: ["Labels: PR", "Labels: PR size"]
+    types: [completed]
+  schedule:
+  - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+# Serialize assignments across all PRs, not just events for the same PR.
+concurrency:
+  group: auto-assign-review-teams
+  cancel-in-progress: false
 
 jobs:
   assign_review_teams:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    if: github.event.pull_request.draft == false
     steps:
-      - name: Wait for labels to be added
-        run: sleep 5 # затычка до нормального бобработчика
+    - name: Generate token
+      id: generate_token
+      uses: actions/create-github-app-token@v1
+      with:
+        app-id: ${{ secrets.REVIEWER_APP }}
+        private-key: ${{ secrets.REVIEWER_PRIVATE_KEY }}
 
-      - name: Generate token
-        id: generate_token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ secrets.REVIEWER_APP }}
-          private-key: ${{ secrets.REVIEWER_PRIVATE_KEY }}
+    - uses: actions/github-script@v8
+      with:
+        github-token: ${{ steps.generate_token.outputs.token }}
+        script: |
+          const { owner, repo } = context.repo;
+          const labelTeamMap = {
+            'Changes: C#': 'review-code',
+            'Changes: Localization': 'review-code',
+            'Changes: Shaders': 'review-code',
+            'Changes: UI': 'review-code',
+            'Changes: Sprites': 'review-sprite',
+            'Changes: Map': 'review-map'
+          };
+          const codeAffectingLabels = ['Changes: C#', 'Changes: Shaders', 'Changes: UI'];
 
-      - uses: actions/github-script@v8
-        with:
-          github-token: ${{ steps.generate_token.outputs.token }}
-          script: |
-            const prNumber = context.payload.pull_request.number;
-            const owner = context.repo.owner;
-            const repo = context.repo.repo;
+          // Sweep the queue so deferred PRs are retried when capacity is freed.
+          // This also handles events replaced in the concurrency pending slot.
+          const pullRequests = await github.paginate(github.rest.pulls.list, {
+            owner, repo, state: 'open', sort: 'created', direction: 'asc', per_page: 100
+          });
+          // Only pending individual review requests contribute to the load.
+          // Weights: Small=1, Medium=2, Large=4, Huge=8; at most one pending Huge.
+          const workload = new Map();
+          const teamMembers = new Map();
+          const getLoad = login => {
+            if (!workload.has(login)) workload.set(login, { weight: 0, huge: 0 });
+            return workload.get(login);
+          };
+          // Use fresh sizes even if the size-label workflow has not finished yet.
+          // pulls.list does not include additions/deletions.
+          for (const pr of pullRequests) {
+            const { data: details } = await github.rest.pulls.get({
+              owner, repo, pull_number: pr.number
+            });
+            Object.assign(pr, details);
+            if (pr.state !== 'open') continue;
+            const changedLines = pr.additions + pr.deletions;
+            pr.reviewSize = {
+              huge: changedLines > 10000,
+              weight: changedLines <= 100 ? 1 : changedLines <= 1000 ? 2 : changedLines <= 10000 ? 4 : 8
+            };
+            for (const reviewer of pr.requested_reviewers) {
+              const load = getLoad(reviewer.login);
+              load.weight += pr.reviewSize.weight;
+              if (pr.reviewSize.huge) load.huge++;
+            }
+          }
 
-            // pr meta request
-            const [{ data: pullRequest }, { data: reviews }] = await Promise.all([
-              github.rest.pulls.get({ owner, repo, pull_number: prNumber }),
-              github.rest.pulls.listReviews({ owner, repo, pull_number: prNumber })
+          for (const pr of pullRequests) {
+            if (pr.draft || pr.state !== 'open') continue;
+
+            const labels = pr.labels.map(label => label.name);
+            const teams = new Set(labels.map(label => labelTeamMap[label]).filter(Boolean));
+            if (labels.includes('Changes: Prototypes')) {
+              const hasCode = labels.some(label => codeAffectingLabels.includes(label));
+              // Prototype-only changes (including their localization) do not need code review.
+              if (!hasCode) teams.delete('review-code');
+              teams.add(hasCode ? 'review-code' : 'review-prototypes');
+            }
+            if (teams.size === 0) continue;
+
+            const reviews = await github.paginate(github.rest.pulls.listReviews, {
+              owner, repo, pull_number: pr.number, per_page: 100
+            });
+            const involved = new Set([
+              ...pr.requested_reviewers.map(reviewer => reviewer.login),
+              ...reviews.filter(review => review.state !== 'DISMISSED' && review.state !== 'PENDING')
+                .map(review => review.user.login)
             ]);
 
-            if (pullRequest.draft) return;
-
-            // check pr changes and teams
-            const labelTeamMap = {
-              'Changes: C#': 'review-code',
-              'Changes: Localization': 'review-code',
-              'Changes: Prototypes': 'review-code',
-              'Changes: Shaders': 'review-code',
-              'Changes: UI': 'review-code',
-              'Changes: Sprites': 'review-sprite',
-              'Changes: Map': 'review-map'
-            };
-
-            const codeAffectingLabels = ['Changes: C#', 'Changes: Shaders', 'Changes: UI'];
-            const protoLabel = 'Changes: Prototypes';
-
-            const potentialTeams = new Set();
-            const presentLabels = pullRequest.labels.map(l => l.name);
-
-            const hasCodeAffecting = presentLabels.some(l => codeAffectingLabels.includes(l));
-            const hasProto = presentLabels.includes(protoLabel);
-
-            if (hasProto && !hasCodeAffecting) {
-              potentialTeams.add('review-prototypes');
-            } else {
-              for (const label of presentLabels) {
-                if (labelTeamMap[label]) {
-                  potentialTeams.add(labelTeamMap[label]);
-                }
+            for (const team of teams) {
+              if (!teamMembers.has(team)) {
+                teamMembers.set(team, await github.paginate(github.rest.teams.listMembersInOrg, {
+                  org: owner, team_slug: team, per_page: 100
+                }));
               }
-            }
+              const members = teamMembers.get(team);
+              if (members.some(member => involved.has(member.login))) continue;
 
-            if (potentialTeams.size === 0) return;
-
-            // create list of all available and active reviewers for pr
-            const requestedReviewers = pullRequest.requested_reviewers.map(u => u.login);
-            const pastReviewers = reviews.map(r => r.user.login);
-            const involvedReviewers = new Set([...requestedReviewers, ...pastReviewers]);
-
-            const teamsToActuallyAdd = [];
-
-            // check available to add request team review
-            for (const teamSlug of potentialTeams) {
-              const { data: members } = await github.rest.teams.listMembersInOrg({
-                org: owner,
-                team_slug: teamSlug
-              });
-
-              const alreadyHasReviewer = members.some(m => involvedReviewers.has(m.login));
-
-              if (!alreadyHasReviewer) {
-                teamsToActuallyAdd.push(teamSlug);
+              // Do not bypass the cap by requesting a team: GitHub could then
+              // auto-assign someone who already has a Huge PR.
+              if (pr.requested_teams.some(requested => requested.slug === team)) {
+                core.info(`#${pr.number}: ${team} already has a team review request; leaving it unchanged.`);
+                continue;
               }
-            }
+              const candidates = members.filter(member => member.login !== pr.user.login
+                && member.type !== 'Bot'
+                && (!pr.reviewSize.huge || getLoad(member.login).huge === 0));
+              candidates.sort((a, b) => getLoad(a.login).weight - getLoad(b.login).weight
+                || getLoad(a.login).huge - getLoad(b.login).huge
+                || a.login.localeCompare(b.login));
 
-            // request team review
-            if (teamsToActuallyAdd.length > 0) {
+              if (candidates.length === 0) {
+                core.info(`#${pr.number}: no available reviewer in ${team}; deferred.`);
+                continue;
+              }
+              const reviewer = candidates[0].login;
+              // Reserve capacity only after GitHub accepts the request.
               await github.rest.pulls.requestReviewers({
-                owner,
-                repo,
-                pull_number: prNumber,
-                team_reviewers: teamsToActuallyAdd
+                owner, repo, pull_number: pr.number, reviewers: [reviewer]
               });
+              involved.add(reviewer);
+              const load = getLoad(reviewer);
+              load.weight += pr.reviewSize.weight;
+              if (pr.reviewSize.huge) load.huge++;
+              core.info(`#${pr.number}: assigned ${reviewer} (${team}, load ${load.weight}).`);
             }
+          }
+#SS220-pr-review-policy end
