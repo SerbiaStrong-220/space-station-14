@@ -35,12 +35,15 @@ public sealed partial class MetalDetectorSystem
             ent.Comp.PowerLostAt = null;
             UpdateVisualState(ent.Owner);
             ReactToVisitors(ent);
+
+            if (ent.Comp.ReactionEndsAt == TimeSpan.Zero)
+                RemComp<MetalDetectorPendingVisualComponent>(ent.Owner);
             return;
         }
 
         // The amber emergency lights burn for a few seconds after the APC is gone, then the gate goes dark.
         ent.Comp.PowerLostAt = _timing.CurTime;
-        Timer.Spawn(ent.Comp.EmergencyGlowDuration, () => UpdateVisualState(ent.Owner));
+        EnsureComp<MetalDetectorPendingVisualComponent>(ent.Owner);
         UpdateVisualState(ent.Owner);
     }
 
@@ -124,5 +127,50 @@ public sealed partial class MetalDetectorSystem
         }
 
         return MetalDetectorVisualState.Normal;
+    }
+
+    /// <summary>
+    /// Handles the temporary reaction sprite and the amber glow by their deadlines instead of spawning timers.
+    /// Only gates marked with <see cref="MetalDetectorPendingVisualComponent"/> are visited.
+    /// </summary>
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var now = _timing.CurTime;
+        var query = EntityQueryEnumerator<MetalDetectorPendingVisualComponent, MetalDetectorComponent>();
+
+        while (query.MoveNext(out var uid, out _, out var comp))
+        {
+            var pending = false;
+
+            if (comp.ReactionEndsAt > TimeSpan.Zero)
+            {
+                if (now < comp.ReactionEndsAt)
+                    pending = true;
+                else
+                {
+                    comp.ReactionEndsAt = TimeSpan.Zero;
+                    UpdateVisualState(uid);
+                }
+            }
+
+            if (comp.PowerLostAt is { } lost)
+            {
+                if (now - lost < comp.EmergencyGlowDuration)
+                    pending = true;
+                else
+                {
+                    comp.PowerLostAt = null;
+
+                    // Do not interrupt a reaction sprite that is still running.
+                    if (comp.ReactionEndsAt == TimeSpan.Zero)
+                        UpdateVisualState(uid);
+                }
+            }
+
+            if (!pending)
+                RemComp<MetalDetectorPendingVisualComponent>(uid);
+        }
     }
 }

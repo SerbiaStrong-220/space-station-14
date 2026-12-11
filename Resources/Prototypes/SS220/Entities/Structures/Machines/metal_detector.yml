@@ -101,6 +101,20 @@
         - MachineLayer
         mask:
         - MachineMask
+      # Неплотный сенсор проёма: создаёт контакты, не блокирует проход.
+      metaldetector-sensor:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: false
+        layer:
+        - MidImpassable
+        - HighImpassable
+        - LowImpassable
+        mask:
+        - MidImpassable
+        - HighImpassable
+        - LowImpassable
   - type: ApcPowerReceiver
     powerLoad: 250
   - type: Speech

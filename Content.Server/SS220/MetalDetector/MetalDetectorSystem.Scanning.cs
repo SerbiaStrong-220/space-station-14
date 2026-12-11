@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Access.Components;
 using Content.Shared.Contraband;
 using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement;
@@ -7,11 +8,11 @@ using Content.Shared.Implants.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Physics;
+using Content.Shared.SS220.MetalDetector;
 using Content.Shared.Throwing;
 using Robust.Shared.Containers;
 using Robust.Shared.Localization;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
@@ -35,7 +36,6 @@ public sealed partial class MetalDetectorSystem
 
     private void OnMapInit(Entity<MetalDetectorComponent> ent, ref MapInitEvent args)
     {
-        DebugTools.Assert(ent.Comp.SensorRadius > 0f);
         DebugTools.Assert(ent.Comp.MaxContainerDepth >= 0);
         DebugTools.Assert(ent.Comp.MaxVisitorDistance >= 0f);
         DebugTools.Assert(ent.Comp.FeedbackCooldown >= TimeSpan.Zero);
@@ -45,28 +45,6 @@ public sealed partial class MetalDetectorSystem
         DebugTools.Assert(ent.Comp.NoAccessPopupCooldown >= TimeSpan.Zero);
 
         UpdateVisualState(ent.Owner);
-
-        // The gate is a sensor: a non-hard fixture covering the passage reports everyone who walks through it.
-        if (!TryComp<PhysicsComponent>(ent, out var body))
-            return;
-
-        // The sensor only covers the middle of the passage, so walking past the frame does not trigger it.
-        var shape = new PhysShapeCircle(ent.Comp.SensorRadius);
-
-        // Contacts with mobs, items and other movable things; the fixture is non-hard and does not block movement.
-        var watched = CollisionGroup.MidImpassable
-            | CollisionGroup.HighImpassable
-            | CollisionGroup.LowImpassable;
-
-        var created = _fixture.TryCreateFixture(ent.Owner,
-            shape,
-            MetalDetectorComponent.SensorFixtureId,
-            hard: false,
-            body: body,
-            collisionLayer: (int) watched,
-            collisionMask: (int) watched);
-
-        DebugTools.Assert(created, $"Failed to create the sensor fixture on {ToPrettyString(ent.Owner)}");
     }
 
     private void OnAnchorChanged(Entity<MetalDetectorComponent> ent, ref AnchorStateChangedEvent args)
@@ -287,24 +265,32 @@ public sealed partial class MetalDetectorSystem
         if (!_prototypes.TryIndex(comp.Contraband, out var contraband))
             return false;
 
+        // Department gear is allowed by the visitor's own ID card, not by the card of the carried item.
+        var card = _idCard.TryFindIdCard(uid, out var found) ? found : (Entity<IdCardComponent>?) null;
+
         // Inventory slots are containers too, so the recursive scan already covers worn and held items.
-        return ScanEntity(uid, 0, comp.MaxContainerDepth, contraband.Items);
+        return ScanEntity(uid, 0, comp.MaxContainerDepth, contraband, card);
     }
 
     /// <summary>
     /// Recursively checks the entity and everything in its containers. Installed implants are skipped.
     /// </summary>
-    private bool ScanEntity(EntityUid uid, int depth, int maxDepth, HashSet<EntProtoId> contraband)
+    private bool ScanEntity(EntityUid uid,
+        int depth,
+        int maxDepth,
+        MetalDetectorContrabandPrototype contraband,
+        Entity<IdCardComponent>? card)
     {
         if (depth > maxDepth)
             return false;
 
         var prototypeId = MetaData(uid).EntityPrototype?.ID;
 
-        if (HasComp<ContrabandComponent>(uid))
+        if (TryComp<ContrabandComponent>(uid, out var contrabandComp)
+            && IsReportable(contrabandComp, contraband, card))
             return true;
 
-        if (prototypeId != null && contraband.Contains(prototypeId))
+        if (prototypeId != null && contraband.Items.Contains(prototypeId))
             return true;
 
         if (!TryComp<ContainerManagerComponent>(uid, out var manager))
@@ -320,11 +306,25 @@ public sealed partial class MetalDetectorSystem
 
             foreach (var contained in container.ContainedEntities)
             {
-                if (ScanEntity(contained, depth + 1, maxDepth, contraband))
+                if (ScanEntity(contained, depth + 1, maxDepth, contraband, card))
                     return true;
             }
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Whether the gate reports this piece of contraband. Serious severities are always reported;
+    /// restricted gear is fine for the department or job its prototype allows.
+    /// </summary>
+    private bool IsReportable(ContrabandComponent contraband,
+        MetalDetectorContrabandPrototype prototype,
+        Entity<IdCardComponent>? card)
+    {
+        if (contraband.Severity.Id == "Restricted")
+            return !IsAllowedByCard(contraband, card);
+
+        return prototype.Severities.Contains(contraband.Severity);
     }
 }

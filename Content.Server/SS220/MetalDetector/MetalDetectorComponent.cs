@@ -27,17 +27,13 @@ public enum MetalDetectorMode : byte
 [RegisterComponent]
 public sealed partial class MetalDetectorComponent : Component
 {
-    /// <summary>Identifier of the non-hard sensor fixture that covers the passage.</summary>
+    /// <summary>Identifier of the non-hard sensor fixture declared in the prototype.</summary>
     public const string SensorFixtureId = "metaldetector-sensor";
 
     // Scanning.
     /// <summary>Maximum recursion depth when scanning containers.</summary>
     [DataField]
     public int MaxContainerDepth = 8;
-
-    /// <summary>Radius of the non-hard sensor fixture that covers the passage.</summary>
-    [DataField]
-    public float SensorRadius = 0.3f;
 
     /// <summary>
     /// How far a visitor may be from the gate to still count as inside; stale contacts are pruned with it.

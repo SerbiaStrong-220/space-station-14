@@ -37,7 +37,6 @@ public sealed partial class MetalDetectorSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private FixtureSystem _fixture = default!;
 
     public override void Initialize()
     {

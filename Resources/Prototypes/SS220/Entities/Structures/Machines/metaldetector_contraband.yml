@@ -4,6 +4,13 @@
 
 - type: metalDetectorContraband
   id: MetalDetectorStandardContraband
+  # Restricted проверяется по ID посетителя, Minor рамка игнорирует.
+  severities:
+  - Major
+  - GrandTheft
+  - HighlyIllegal
+  - Syndicate
+  - Magical
   items:
   # Contraband
   - OrigamiBook

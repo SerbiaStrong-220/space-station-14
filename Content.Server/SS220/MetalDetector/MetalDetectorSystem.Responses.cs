@@ -2,6 +2,7 @@
 
 using Content.Server.Access.Components;
 using Content.Shared.Access.Components;
+using Content.Shared.Contraband;
 using Content.Shared.Dataset;
 using Content.Shared.Emag.Systems;
 using Content.Shared.IdentityManagement;
@@ -99,23 +100,8 @@ public sealed partial class MetalDetectorSystem
 
         SetVisualState(ent.Owner, state);
 
-        var resetAt = _timing.CurTime + ent.Comp.ReactionDuration;
-        ent.Comp.ReactionEndsAt = resetAt;
-        Timer.Spawn(ent.Comp.ReactionDuration, () => ResetReactionVisual(ent.Owner, resetAt));
-    }
-
-    /// <summary>
-    /// Restores the idle sprite after a reaction, unless a newer reaction has already extended it.
-    /// </summary>
-    private void ResetReactionVisual(EntityUid uid, TimeSpan resetAt)
-    {
-        if (TerminatingOrDeleted(uid) || !TryComp<MetalDetectorComponent>(uid, out var comp))
-            return;
-
-        if (comp.ReactionEndsAt > resetAt)
-            return;
-
-        UpdateVisualState(uid);
+        ent.Comp.ReactionEndsAt = _timing.CurTime + ent.Comp.ReactionDuration;
+        EnsureComp<MetalDetectorPendingVisualComponent>(ent.Owner);
     }
 
     /// <summary>
@@ -198,20 +184,8 @@ public sealed partial class MetalDetectorSystem
         IReadOnlyDictionary<ProtoId<JobPrototype>, ProtoId<LocalizedDatasetPrototype>> table,
         out ProtoId<JobPrototype> job)
     {
-        job = default;
-
-        if (card.Comp.JobPrototype is { } prototype && !string.IsNullOrEmpty(prototype.Id))
-        {
-            job = prototype;
+        if (TryGetCardJob(card, out job))
             return true;
-        }
-
-        // Preset ID cards (captain, heads, CentCom) set the job on the preset component rather than the card.
-        if (TryComp<PresetIdCardComponent>(card.Owner, out var preset) && preset.JobName is { } presetJob)
-        {
-            job = presetJob;
-            return true;
-        }
 
         var title = card.Comp.LocalizedJobTitle;
         if (string.IsNullOrWhiteSpace(title))
@@ -227,6 +201,72 @@ public sealed partial class MetalDetectorSystem
 
             job = id;
             return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Job stored on the card itself or on the preset component; localized titles are resolved by the caller.
+    /// </summary>
+    private bool TryGetCardJob(Entity<IdCardComponent> card, out ProtoId<JobPrototype> job)
+    {
+        if (card.Comp.JobPrototype is { } prototype && !string.IsNullOrEmpty(prototype.Id))
+        {
+            job = prototype;
+            return true;
+        }
+
+        // Preset ID cards (captain, heads, CentCom) set the job on the preset component rather than the card.
+        if (TryComp<PresetIdCardComponent>(card.Owner, out var preset) && preset.JobName is { } presetJob)
+        {
+            job = presetJob;
+            return true;
+        }
+
+        job = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Whether the visitor's ID card belongs to a department or job the contraband prototype allows.
+    /// </summary>
+    private bool IsAllowedByCard(ContrabandComponent contraband, Entity<IdCardComponent>? card)
+    {
+        if (card is not { } idCard)
+            return false;
+
+        foreach (var department in idCard.Comp.JobDepartments)
+        {
+            foreach (var allowed in contraband.AllowedDepartments)
+            {
+                if (allowed == department)
+                    return true;
+            }
+        }
+
+        if (contraband.AllowedJobs.Count == 0)
+            return false;
+
+        if (TryGetCardJob(idCard, out var job))
+        {
+            foreach (var allowed in contraband.AllowedJobs)
+            {
+                if (allowed == job)
+                    return true;
+            }
+        }
+
+        // Preset cards without a job prototype still carry a localized title.
+        var title = idCard.Comp.LocalizedJobTitle;
+        if (string.IsNullOrWhiteSpace(title))
+            return false;
+
+        foreach (var id in contraband.AllowedJobs)
+        {
+            if (_prototypes.TryIndex(id, out var jobProto)
+                && string.Equals(jobProto.LocalizedName, title, StringComparison.OrdinalIgnoreCase))
+                return true;
         }
 
         return false;
