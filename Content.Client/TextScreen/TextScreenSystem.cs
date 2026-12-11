@@ -125,12 +125,22 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
             DrawLayers(uid, component.LayerStatesToDraw);
         }
 
+        //SS220-emergency-shuttle-departure-control begin
+        TimeSpan? pausedRemaining = null;
+        if (args.AppearanceData.TryGetValue(TextScreenVisuals.PausedRemaining, out var remaining)
+            && remaining is TimeSpan paused
+            && paused > TimeSpan.Zero)
+        {
+            pausedRemaining = paused;
+        }
+
         if (args.AppearanceData.TryGetValue(TextScreenVisuals.TargetTime, out var time) && time is TimeSpan target)
         {
-            if (target > _gameTiming.CurTime)
+            if (pausedRemaining != null || target > _gameTiming.CurTime)
             {
                 var timer = EnsureComp<TextScreenTimerComponent>(uid);
                 timer.Target = target;
+                timer.PausedRemaining = pausedRemaining;
                 BuildTimerLayers(uid, timer, component);
                 DrawLayers(uid, timer.LayerStatesToDraw);
             }
@@ -139,6 +149,7 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
                 OnTimerFinish(uid, component);
             }
         }
+        //SS220-emergency-shuttle-departure-control end
     }
 
     /// <summary>
@@ -248,7 +259,7 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
             return;
 
         var time = TimeToString(
-            (_gameTiming.CurTime - timer.Target).Duration(),
+            timer.PausedRemaining ?? (_gameTiming.CurTime - timer.Target).Duration(), //SS220-emergency-shuttle-departure-control
             false,
             screen.HourFormat, screen.MinuteFormat, screen.SecondFormat
             );
@@ -288,6 +299,11 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
         var query = EntityQueryEnumerator<TextScreenTimerComponent, TextScreenVisualsComponent>();
         while (query.MoveNext(out var uid, out var timer, out var screen))
         {
+            //SS220-emergency-shuttle-departure-control begin
+            if (timer.PausedRemaining != null)
+                continue;
+            //SS220-emergency-shuttle-departure-control end
+            
             if (timer.Target < _gameTiming.CurTime)
             {
                 OnTimerFinish(uid, screen);
