@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.SS220.CentComm;
 using Content.Shared.SS220.MindExtension;
 using Robust.Shared.Network;
 
@@ -17,6 +18,10 @@ public partial class MindExtensionSystem //MindTransferSystem
     public void TransferExtension(EntityUid? oldEntity, EntityUid? newEntity, NetUserId? player)
     {
         if (player is null)
+            return;
+
+        // Exclude centcomm observation console eye
+        if (HasComp<CentCommEyeComponent>(newEntity))
             return;
 
         if (!TryGetExtension(player.Value, out var data))
