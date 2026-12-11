@@ -244,6 +244,9 @@
     state: frosted_window
   - type: StaticPrice
     price: 35
+  - type: Construction
+    graph: WindowDirectional
+    node: windowFrostedDirectional
 
 - type: entity
   parent: Window
