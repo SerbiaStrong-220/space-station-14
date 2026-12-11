@@ -8,12 +8,7 @@
   requirements:
   - !type:RoleTimeRequirement
     role: JobBorg
-    time: 20h # SS220-AITime-20H
-  # SS220-AITime-begin
-  - !type:DepartmentTimeRequirement
-    department: Command
-    time: 30h # SS220-AITime-30H
-  # SS220-AITime-end
+    time: 5h
   weight: 10
   canBeAntag: false
   icon: JobIconStationAi
@@ -35,7 +30,7 @@
   playTimeTracker: JobBorg
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 20h # SS220-RoleTime
+      time: 10h
   canBeAntag: false
   icon: JobIconBorg
   supervisors: job-supervisors-rd

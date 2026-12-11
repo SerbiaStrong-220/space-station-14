@@ -24,10 +24,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Command
-      time: 10h
+      time: 2.5h
 
 - type: startingGear
   id: CBURNLeaderGear

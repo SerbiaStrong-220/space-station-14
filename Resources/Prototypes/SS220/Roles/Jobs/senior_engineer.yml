@@ -6,13 +6,13 @@
   requirements:
     - !type:RoleTimeRequirement
       role: JobAtmosphericTechnician
-      time: 43200 #12 hrs
+      time: 2.5h
     - !type:RoleTimeRequirement
       role: JobStationEngineer
-      time: 43200 #12 hrs
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Engineering
-      time: 216000 # 60 hrs
+      time: 10h
   startingGear: SeniorEngineerGear
   experienceDefinition: SeniorEngineerRoleExperience
   icon: "JobIconSeniorEngineer"

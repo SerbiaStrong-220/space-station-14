@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 5h # SS220-RoleTime
+      time: 2.5h
   startingGear: DoctorGear
   experienceDefinition: MedicalDoctorRoleExperience # SS220-experience
   icon: "JobIconMedicalDoctor"
