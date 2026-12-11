@@ -54,6 +54,9 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
 
     private void OnUnequipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotUnequippedEvent args)
     {
+        if (!TryComp<ClothingComponent>(ent, out var clothingComp))
+            return;
+
         var slots = _inventory.GetSlotEnumerator(args.EquipTarget);
         var aggregate = false;
         var anySource = false;
@@ -79,9 +82,6 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
             aggregate |= otherWieldComp.IgnoreWeaponStats;
         }
 
-        if (!TryComp<ClothingComponent>(ent, out var clothingComp))
-            return;
-
         if (!anySource && (args.SlotFlags & clothingComp.Slots) != SlotFlags.NONE)
         {
             RemComp<IgnoreWieldComponent>(args.EquipTarget);
@@ -101,7 +101,7 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
         if (!TryComp<ClothingComponent>(ent, out var clothingComp))
             return;
 
-        if ((args.SlotFlags & clothingComp.Slots) == 0)
+        if ((args.SlotFlags & clothingComp.Slots) == SlotFlags.NONE)
             return;
 
         EnsureComp<IgnoreWieldComponent>(args.EquipTarget, out var comp);
