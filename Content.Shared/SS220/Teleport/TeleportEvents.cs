@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.Teleport;
@@ -66,3 +67,10 @@ public record struct TeleportedEvent(EntityUid Teleporter);
 /// <param name="Cancelled">Whether the teleporter use has been prevented.</param>
 [ByRefEvent, Serializable]
 public record struct TeleportUseAttemptEvent(EntityUid Target, EntityUid User, bool Cancelled = false);
+
+/// <summary>
+///     Checks the resolved arrival position before moving the target or playing teleport effects.
+///     Raised on the teleporter entity.
+/// </summary>
+[ByRefEvent, Serializable]
+public record struct TeleportDestinationAttemptEvent(EntityCoordinates Destination, EntityUid User, bool Cancelled = false);

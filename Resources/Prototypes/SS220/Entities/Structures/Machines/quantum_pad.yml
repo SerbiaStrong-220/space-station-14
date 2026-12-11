@@ -1,0 +1,85 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: QuantumPad
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  name: quantum pad
+  description: A platform for teleporting to a paired quantum pad.
+  components:
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - BulletImpassable
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: SS220/Structures/quantum_pad.rsi
+    drawdepth: HighFloorObjects
+    layers:
+    - state: offline
+    - state: idle
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Machine
+    board: QuantumPadMachineCircuitboard
+  - type: QuantumPad
+    linkToolTag: Multitool
+    linkAccess: Research
+    teleportDelayId: teleport
+  - type: TeleportToLinkedEntity
+  - type: TeleportRequiresClearDestination
+    blockedPopup: quantum-pad-destination-blocked
+  - type: UserInterfaceTeleportTrigger
+    uiKey: enum.TeleportUiKey.Key
+    windowTitle: quantum-pad-window-title
+    windowHint: quantum-pad-stand-on-pad
+  - type: ActivatableUI
+    key: enum.TeleportUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.TeleportUiKey.Key:
+        type: TeleportBoundUserInterface
+  - type: UseDelay
+    delay: 0
+    delays:
+      teleport:
+        length: 10
+  - type: TeleportSound
+    departureSound: /Audio/Machines/phasein.ogg
+    arrivalSound: /Audio/Machines/phasein.ogg
+  - type: SpawnAfterTeleport
+    spawnPrototype: QuantumPadBeam
+
+- type: entity
+  id: QuantumPadBeam
+  categories: [HideSpawnMenu]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - sprite: SS220/Structures/quantum_pad.rsi
+      state: beam
+      shader: unshaded
+  - type: Tag
+    tags:
+    - HideContextMenu
