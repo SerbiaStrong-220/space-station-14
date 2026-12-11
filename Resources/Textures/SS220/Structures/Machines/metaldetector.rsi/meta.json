@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation icons/obj/machines/scangate.dmi at commit 20c9ffc7952b0f4ac3bc4b047a3a779383f71997, adapted for SS220",
+  "size": {
+    "x": 32,
+    "y": 40
+  },
+  "states": [
+    {
+      "name": "scangate",
+      "directions": 4,
+      "delays": [
+        [0.1],
+        [0.1],
+        [0.1],
+        [0.1]
+      ]
+    },
+    {
+      "name": "scangate_open",
+      "directions": 4,
+      "delays": [
+        [0.1],
+        [0.1],
+        [0.1],
+        [0.1]
+      ]
+    },
+    {
+      "name": "scangate_black",
+      "directions": 4,
+      "delays": [
+        [0.1, 0.1],
+        [0.1, 0.1],
+        [0.1, 0.1],
+        [0.1, 0.1]
+      ]
+    },
+    {
+      "name": "scangate_black_open",
+      "directions": 4,
+      "delays": [
+        [0.1],
+        [0.1],
+        [0.1],
+        [0.1]
+      ]
+    },
+    {
+      "name": "passive",
+      "directions": 4,
+      "delays": [
+        [0.4, 0.4],
+        [0.4, 0.4],
+        [0.4, 0.4],
+        [0.4, 0.4]
+      ]
+    },
+    {
+      "name": "scanning",
+      "directions": 4,
+      "delays": [
+        [0.4, 0.4],
+        [0.4, 0.4],
+        [0.4, 0.4],
+        [0.4, 0.4]
+      ]
+    },
+    {
+      "name": "alarm",
+      "directions": 4,
+      "delays": [
+        [0.2, 0.2],
+        [0.2, 0.2],
+        [0.2, 0.2],
+        [0.2, 0.2]
+      ]
+    }
+  ]
+}

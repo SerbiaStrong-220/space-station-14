@@ -1,0 +1,184 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Экспериментальный металлодетектор Нанотрейзен: рамка контроля на входе.
+# Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
+# Спрайт: SS220/Structures/Machines/metaldetector.rsi, кадры из tgstation scangate.dmi.
+# Состояния: scangate_open/scangate — обычная рамка, scangate_black_open/scangate_black — обесточенная,
+# passive/scanning/alarm — зелёный, синий и красный луч сканирования.
+
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  id: MetalDetector
+  name: experimental Nanotrasen metal detector
+  description: A prototype from the Nanotrasen Science Department for detecting prohibited items.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Machines/metaldetector.rsi
+    noRot: true
+    drawdepth: OverMobs
+    offset: 0, 0.125
+    layers:
+    - state: passive
+      map: ["beam"]
+      shader: unshaded
+    - state: scangate
+      map: ["icon_closed"]
+    - state: scangate_open
+      map: ["icon_open"]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MetalDetectorVisuals.State:
+        beam:
+          Normal: { state: passive, visible: true }
+          Alarm: { state: alarm, visible: true }
+          Secret: { state: scanning, visible: true }
+          NoPower: { visible: false }
+          Off: { visible: false }
+        icon_closed:
+          Normal: { state: scangate }
+          Alarm: { state: scangate }
+          Secret: { state: scangate }
+          NoPower: { state: scangate_black }
+          Off: { state: scangate_black }
+        icon_open:
+          Normal: { state: scangate_open }
+          Alarm: { state: scangate_open }
+          Secret: { state: scangate_open }
+          NoPower: { state: scangate_black_open }
+          Off: { state: scangate_black_open }
+      enum.WiresVisuals.MaintenancePanelState:
+        icon_closed:
+          True: { visible: false }
+          False: { visible: true }
+        icon_open:
+          True: { visible: true }
+          False: { visible: false }
+  # Панель проводов: один силовой провод, остальные пустышки.
+  - type: WiresPanel
+  - type: WiresPanelSecurity
+    securityLevel: medSecurity
+  - type: Wires
+    boardName: wires-board-name-metaldetector
+    layoutId: MetalDetectorWires
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  # Кнопка включения доступна только службе безопасности.
+  - type: AccessReader
+    access: [["Security"]]
+    examinationText: metaldetector-access-examination
+  - type: Rotatable
+    rotateWhileAnchored: true
+  - type: Transform
+    noRot: false
+    anchored: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,-0.40,0.5"
+        density: 190
+        hard: true
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "0.40,-0.5,0.5,0.5"
+        density: 190
+        hard: true
+        layer:
+        - MachineLayer
+        mask:
+        - MachineMask
+      # Неплотный сенсор проёма: создаёт контакты, не блокирует проход.
+      metaldetector-sensor:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        hard: false
+        layer:
+        - MidImpassable
+        - HighImpassable
+        - LowImpassable
+        mask:
+        - MidImpassable
+        - HighImpassable
+        - LowImpassable
+  - type: ApcPowerReceiver
+    powerLoad: 250
+  - type: Speech
+    speechVerb: Robotic
+  - type: Tts
+    voicePreferences:
+      Silero: Janna
+  - type: Machine
+    board: MetalDetectorCircuitboard
+  - type: MetalDetector
+    beep: /Audio/Machines/alarm.ogg
+    tauntName: Ги-Ниус
+    tauntMessages: MetalDetectorTaunt
+    jobGreetings:
+      Captain: MetalDetectorGreetingCaptain
+      HeadOfPersonnel: MetalDetectorGreetingHop
+      ChiefEngineer: MetalDetectorGreetingCe
+      ChiefMedicalOfficer: MetalDetectorGreetingCmo
+      ResearchDirector: MetalDetectorGreetingRd
+      HeadOfSecurity: MetalDetectorGreetingHos
+      Quartermaster: MetalDetectorGreetingQm
+      Clown: MetalDetectorGreetingClown
+      NanoTrasenRepresentative: MetalDetectorGreetingNtrep
+      CentralCommandOfficial: MetalDetectorGreetingCentcom
+      CentcomFieldOfficer: MetalDetectorGreetingCentcom
+    jobContraband:
+      Captain: MetalDetectorContrabandCaptain
+      NanoTrasenRepresentative: MetalDetectorContrabandNtrep
+      Clown: MetalDetectorContrabandClown
+      CentralCommandOfficial: MetalDetectorContrabandCentcom
+      CentcomFieldOfficer: MetalDetectorContrabandCentcom
+    alwaysSpecialJobs:
+    - Captain
+    - NanoTrasenRepresentative
+    - CentralCommandOfficial
+    - CentcomFieldOfficer
+    contraband: MetalDetectorStandardContraband
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: MetalDetectorCircuitboard
+  name: metal detector circuit board
+  description: A circuit board for assembling the experimental Nanotrasen metal detector.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: science
+  - type: MachineBoard
+    prototype: MetalDetector
+    stackRequirements:
+      Steel: 20
+      Glass: 10
+      Uranium: 5
+      CableHV: 10
+      CableMV: 10
