@@ -1,4 +1,5 @@
-﻿using Content.Shared.Mobs.Components;
+﻿using Content.Shared.Inventory;
+using Content.Shared.Mobs.Components;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Mobs;
@@ -28,7 +29,13 @@ public enum MobState : byte
 /// <param name="NewMobState">The new MobState</param>
 /// <param name="Origin">The Entity that caused this state change</param>
 public record struct MobStateChangedEvent(EntityUid Target, MobStateComponent Component, MobState OldMobState,
-    MobState NewMobState, EntityUid? Origin = null);
+    MobState NewMobState, EntityUid? Origin = null)
+//SS220-suicide-belt begin
+    : IInventoryRelayEvent
+{
+    public SlotFlags TargetSlots => SlotFlags.WITHOUT_POCKET;
+}
+//SS220-suicide-belt end
 
 public static class A
 {

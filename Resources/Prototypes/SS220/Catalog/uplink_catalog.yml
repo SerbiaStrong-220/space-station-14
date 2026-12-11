@@ -905,3 +905,19 @@
       Telecrystal: 24
 #SS220-uplink-200tc end
 
+- type: listing
+  id: UplinkSuicideBelt
+  name: uplink-suicide-belt-name
+  description: uplink-suicide-belt-desc
+  productEntity: ClothingBeltSuicide
+  cost:
+    Telecrystal: 20
+  categories:
+  - UplinkExplosives
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 30
+    MediumDynamic:
+      Telecrystal: 20
+    HardDynamic:
+      Telecrystal: 10
