@@ -1,8 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Server.Chat.Systems;
+using Content.Shared.SS220.Telepathy;
 using Content.Shared.SS220.TTS.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Server.SS220.TTS;
@@ -76,7 +78,8 @@ public struct TtsTelepathyRequest : ITtsRequest
 {
     public required TtsEntitySpeakerData SpeakerData;
     public required string Text;
-    public string? ChannelPrototype;
+    public required ProtoId<TelepathyChannelPrototype> ChannelId;
+    public required ProtoId<TelepathyChannelPrototype> HearingChannelPrototype;
     public required HashSet<ICommonSession> Receivers;
 }
 

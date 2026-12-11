@@ -359,7 +359,7 @@ public sealed partial class MindSlaveSystem : EntitySystem
     {
         var telepathyChannel = TryComp<TelepathyComponent>(master, out var oldTelepathy) && oldTelepathy.TelepathyChannelPrototype != null
             ? oldTelepathy.TelepathyChannelPrototype
-            : _telepathy.TakeUniqueTelepathyChannel("mindslave-telepathy-channel-name", Color.DarkViolet);
+            : _telepathy.TakeUniqueTelepathyChannel("TelepathyChannelMindSlave");
 
         EnsureTelepathy(slave, telepathyChannel.Value);
         EnsureTelepathy(master, telepathyChannel.Value);
