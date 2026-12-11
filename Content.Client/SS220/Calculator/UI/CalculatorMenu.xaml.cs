@@ -18,7 +18,6 @@ using Robust.Shared.Input;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Timing;
 using Robust.Shared.Random;
-
 using static Robust.Shared.Input.Binding.PointerInputCmdHandler;
 
 namespace Content.Client.SS220.Calculator.UI;
@@ -28,6 +27,7 @@ public sealed partial class CalculatorMenu : BaseWindow, IPinnableWindow
 {
     [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IStylesheetManager _styleMan = default!;
 
     [Animatable]
     public Vector2 BodyOffset
@@ -54,7 +54,7 @@ public sealed partial class CalculatorMenu : BaseWindow, IPinnableWindow
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _style = new();
-        Stylesheet = _style.Create(IoCManager.Resolve<IStylesheetManager>().SheetSpace, _resourceCache);
+        Stylesheet = _style.Create(_styleMan.SheetSystem, _resourceCache);
     }
 
     public CalculatorMenu(CalculatorBoundUserInterface owner) : this()

@@ -33,7 +33,7 @@ public sealed class BloomLightOverlay : Overlay
         _shader = _prototype.Index(ShaderProtoId).InstanceUnique();
         _shader_unshaded = _prototype.Index(ShaderUnshadedProtoId).InstanceUnique();
 
-        ZIndex = (int) Shared.DrawDepth.DrawDepth.Overdoors;
+        ZIndex = (int)Shared.DrawDepth.DrawDepth.Overdoors;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
