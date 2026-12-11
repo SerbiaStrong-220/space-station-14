@@ -39,6 +39,14 @@
     damageProtection:
       flatReductions:
         Heat: 5 # the average lightbulb only does around four damage!
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Gloves/glove_pick_up.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Gloves/glove_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   abstract: true
