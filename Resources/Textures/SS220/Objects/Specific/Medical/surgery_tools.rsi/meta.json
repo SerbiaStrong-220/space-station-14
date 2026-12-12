@@ -38,6 +38,9 @@
     },
     {
       "name": "direct-defibrillator"
+    },
+    {
+      "name": "bonesetter"
     }
   ]
 }

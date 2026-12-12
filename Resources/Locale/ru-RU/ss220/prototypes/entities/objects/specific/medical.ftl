@@ -15,3 +15,13 @@ ent-HandHeldImplantMedicalScanner = сканер имплантов
 
 ent-ImplantCheckReportPaper = отчет сканера имплантов
     .desc = Всяко лучше, чем играть в русскую рулетку, вслепую орудуя имплантером.
+
+ent-BoneSetter = костоправ
+    .desc = Хирургический инструмент, используемый для вправления костей и вывихов.
+
+ent-SurgeryMedkit = хирургический набор
+    .desc = Небольшой компактный набор инструментов для спасения жизни.
+
+ent-FilledSurgeryMedkit = { ent-SurgeryMedkit }
+    .suffix = Заполненный
+    .desc = { ent-SurgeryMedkit.desc }
