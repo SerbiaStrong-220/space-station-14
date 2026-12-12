@@ -528,6 +528,28 @@
   categories:
   - UplinkWearables
 
+- type: listing
+  id: UplinkChameleonThiefGloves
+  name: uplink-chameleon-thief-gloves-name
+  description: uplink-chameleon-thief-gloves-desc
+  productEntity: ClothingHandsChameleonThief
+  icon: { sprite: /Textures/Clothing/Hands/Gloves/Color/black.rsi, state: icon }
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 44 #SS220-uplink-200tc
+  cost:
+    Telecrystal: 56 #SS220-uplink-200tc
+  categories:
+  - UplinkWearables
+#ss220 dynamic-price bgn
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 34
+    MediumDynamic:
+      Telecrystal: 56
+    HardDynamic:
+      Telecrystal: 80
+#ss220 dynamic-price end
 
 #SS220 SpicyUPD begin
 - type: listing
