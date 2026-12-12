@@ -40,6 +40,15 @@ public sealed partial class TeleportLocationsSystem : SharedTeleportLocationsSys
         if (Delay.IsDelayed(ent.Owner, TeleportDelay))
             return;
 
+        //SS220-station-teleport-scroll begin
+        if (!TryGetEntity(args.NetEnt, out var destination)
+            || !TryComp(destination, out WarpPointComponent? warp)
+            || !IsStationTeleportPoint(destination.Value, warp))
+        {
+            return;
+        }
+        //SS220-station-teleport-scroll end
+
         if (!string.IsNullOrWhiteSpace(ent.Comp.Speech))
         {
             var msg = Loc.GetString(ent.Comp.Speech, ("location", args.PointName));
@@ -61,10 +70,10 @@ public sealed partial class TeleportLocationsSystem : SharedTeleportLocationsSys
 
         while (allEnts.MoveNext(out var warpEnt, out var warpPointComp))
         {
-            if (_whitelist.IsWhitelistPass(warpPointComp.Blacklist, warpEnt) || string.IsNullOrWhiteSpace(warpPointComp.Location))
+            if (!IsStationTeleportPoint(warpEnt, warpPointComp)) //SS220-station-teleport-scroll
                 continue;
 
-            ent.Comp.AvailableWarps.Add(new TeleportPoint(warpPointComp.Location, GetNetEntity(warpEnt)));
+            ent.Comp.AvailableWarps.Add(new TeleportPoint(warpPointComp.Location!, GetNetEntity(warpEnt))); //SS220-station-teleport-scroll
         }
 
         Dirty(ent);
