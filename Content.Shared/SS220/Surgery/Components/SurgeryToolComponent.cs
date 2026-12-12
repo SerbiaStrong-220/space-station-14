@@ -34,7 +34,7 @@ public sealed partial class SurgeryToolComponent : Component
     public TimeSpan FailureDamageDelay = TimeSpan.FromSeconds(1f);
 
     [ViewVariables(VVAccess.ReadOnly)]
-    [AutoNetworkedField, AutoPausedField]
+    [AutoPausedField]
     public TimeSpan NextFailureDamageTime;
 
     [DataField("sound")]
