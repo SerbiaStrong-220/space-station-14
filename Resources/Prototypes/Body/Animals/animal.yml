@@ -10,6 +10,10 @@
   id: OrganAnimal
   abstract: true
   suffix: Animal
+  #SS220-surgery-update begin
+  components:
+  - type: AnimalOrgan
+  #SS220-surgery-update end
 
 - type: entity
   parent: OrganAnimal

@@ -12,3 +12,8 @@
   parent: BaseGoldBorgModuleRecipe
   id: BorgModuleFireAxe
   result: BorgModuleFireAxe
+
+- type: latheRecipe
+  parent: BaseGoldBorgModuleRecipe
+  id: BorgModuleSurgery
+  result: BorgModuleSurgery

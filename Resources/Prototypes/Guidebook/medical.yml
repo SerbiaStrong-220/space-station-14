@@ -16,6 +16,7 @@
   children:
   - Surgery
   - Pathology
+  - OrgansAndLimbs
   # SS220-medical-changes-end
 
 - type: guideEntry

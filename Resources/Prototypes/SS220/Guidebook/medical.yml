@@ -7,3 +7,8 @@
   id: Pathology
   name: guide-name-pathology
   text: "/ServerInfo/SS220/Guidebook/Medical/pathology.xml"
+
+- type: guideEntry
+  id: OrgansAndLimbs
+  name: guide-name-organs-and-limbs
+  text: "/ServerInfo/SS220/Guidebook/Medical/organs_limbs.xml"
