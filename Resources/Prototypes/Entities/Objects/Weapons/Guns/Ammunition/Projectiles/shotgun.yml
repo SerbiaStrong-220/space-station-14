@@ -240,7 +240,7 @@
   - type: ProjectileSpread
     proto: PelletShotgunUranium
     count: 5
-    spread: 22 #SS220-incrUranPelletSpr
+    spread: 20 #SS220-incrUranPelletSpr
 
 - type: entity
   parent: BaseBullet
