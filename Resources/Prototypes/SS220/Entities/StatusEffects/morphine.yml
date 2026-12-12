@@ -1,0 +1,7 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Doubled vision of morphine, separate from StatusEffectWoozy so removing it doesn't clear woozy of other reagents
+- type: entity
+  parent: StatusEffectWoozy
+  id: StatusEffectMorphineWoozy
+  name: morphine woozy

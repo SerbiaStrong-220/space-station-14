@@ -1,8 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Diagnostics.CodeAnalysis;
-using System.Numerics;
-using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
@@ -30,7 +28,6 @@ namespace Content.Shared.SS220.Surgery.Systems;
 public abstract partial class SharedSurgerySystem : EntitySystem
 {
     [Dependency] protected SurgeryGraphSystem SurgeryGraph = default!;
-    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ISharedAdminLogManager _adminLogManager = default!;
     [Dependency] private SharedMeleeWeaponSystem _meleeWeapon = default!;
@@ -500,12 +497,15 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         var isStepRollFailure = failedEdge is not null;
         var damaged = false;
 
-        if (args.Used is { } used && TryUseFailureDamage(used, args.User, target, isStepRollFailure, out var failureDamage))
+        if (args.Used is { } used && TryUseFailureDamage(used, args.User, isStepRollFailure, out var failureDamage))
         {
             damaged = _damageable.TryChangeDamage(target, failureDamage, out var appliedDamage, origin: args.User);
 
             if (damaged && TryComp<MeleeWeaponComponent>(used, out var melee))
-                PlayFailureStrike(args.User, (used, melee), target, appliedDamage);
+            {
+                var damageSound = SharedMeleeWeaponSystem.GetHighestDamageSound(appliedDamage, _prototype);
+                _meleeSound.PlayHitSound(target, null, damageSound, null, melee);
+            }
         }
 
         if (failedEdge is not null && SurgeryGraph.FailureDamage(failedEdge) is { } edgeDamage)
@@ -522,7 +522,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             $"{ToPrettyString(args.User):user} failed performing edge of surgery{(damaged ? " and damaged" : " on")} {ToPrettyString(target):target}!");
     }
 
-    private bool TryUseFailureDamage(EntityUid used, EntityUid user, EntityUid target, bool isStepRollFailure, [NotNullWhen(true)] out DamageSpecifier? damage)
+    private bool TryUseFailureDamage(EntityUid used, EntityUid user, bool isStepRollFailure, [NotNullWhen(true)] out DamageSpecifier? damage)
     {
         damage = null;
 
@@ -532,41 +532,16 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                 return false;
 
             surgeryTool.NextFailureDamageTime = _gameTiming.CurTime + surgeryTool.FailureDamageDelay;
-            Dirty(used, surgeryTool);
             damage = surgeryTool.FailureDamage;
             return true;
         }
 
-        if (!TryComp<MeleeWeaponComponent>(used, out var melee))
-            return false;
-
-        // a failure with a weapon is a hit, so it obeys the same cooldown and attack restrictions (e.g. pacifism)
-        if (!_actionBlocker.CanAttack(user, target, (used, melee)) || !_meleeWeapon.TryUseAttack((used, melee), user))
+        // an improvised tool has no own cooldown, so only a failed roll (at most once per step) hurts with it
+        if (!isStepRollFailure || !TryComp<MeleeWeaponComponent>(used, out var melee))
             return false;
 
         damage = _meleeWeapon.GetDamage(used, user, melee);
         return true;
-    }
-
-    private void PlayFailureStrike(EntityUid user, Entity<MeleeWeaponComponent> weapon, EntityUid target, DamageSpecifier appliedDamage)
-    {
-        var userXform = Transform(user);
-        var targetPos = _transform.GetMapCoordinates(target).Position;
-        var localPos = Vector2.Transform(targetPos, _transform.GetInvWorldMatrix(userXform));
-
-        if (localPos.LengthSquared() > 0f)
-        {
-            localPos = userXform.LocalRotation.RotateVec(localPos);
-
-            var visualLength = weapon.Comp.Range - 0.2f;
-            if (localPos.Length() > visualLength)
-                localPos = localPos.Normalized() * visualLength;
-
-            _meleeWeapon.DoLunge(user, weapon, weapon.Comp.Angle, localPos, weapon.Comp.Animation, predicted: false);
-        }
-
-        var damageSound = SharedMeleeWeaponSystem.GetHighestDamageSound(appliedDamage, _prototype);
-        _meleeSound.PlayHitSound(target, null, damageSound, null, weapon.Comp);
     }
 
     private void PopupStepFailure(SurgeryDoAfterEvent args, EntityUid target, bool damaged)
