@@ -1,3 +1,4 @@
+using Content.Shared.SS220.ExplosionAftermath;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -60,7 +61,7 @@ public sealed partial class ExplosionSystem
     /// </summary>
     private readonly List<EntityUid> _containedEntities = new();
 
-    private readonly List<(EntityUid, DamageSpecifier)> _toDamage = new();
+    private readonly List<(EntityUid Entity, DamageSpecifier Damage, float Intensity)> _toDamage = []; //SS220-explosion-aftermath
 
     private List<EntityUid> _anchored = new();
 
@@ -226,7 +227,7 @@ public sealed partial class ExplosionSystem
         // process those entities
         foreach (var (uid, xform) in list)
         {
-            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
+            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, currentIntensity); //SS220-explosion-aftermath
         }
 
         // process anchored entities
@@ -236,7 +237,7 @@ public sealed partial class ExplosionSystem
         foreach (var entity in _anchored)
         {
             processed.Add(entity);
-            ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause);
+            ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause, currentIntensity); //SS220-explosion-aftermath
         }
 
         // heat the atmosphere
@@ -278,7 +279,7 @@ public sealed partial class ExplosionSystem
         {
             // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
             // they should handle their own damage pass-through, with their own damage reduction calculation.
-            ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause);
+            ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause, currentIntensity); //SS220-explosion-aftermath
         }
 
         return !tileBlocked;
@@ -315,7 +316,8 @@ public sealed partial class ExplosionSystem
         HashSet<EntityUid> processed,
         string id,
         float? fireStacks,
-        EntityUid? cause)
+        EntityUid? cause,
+        float currentIntensity) //SS220-explosion-aftermath
     {
         var gridBox = Box2.FromDimensions(tile * DefaultTileSize, new Vector2(DefaultTileSize, DefaultTileSize));
         var worldBox = spaceMatrix.TransformBox(gridBox);
@@ -330,8 +332,7 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in state.Item1)
         {
-            processed.Add(uid);
-            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
+            ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause, currentIntensity); //SS220-explosion-aftermath
         }
 
         if (throwForce <= 0)
@@ -345,7 +346,7 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in list)
         {
-            ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause);
+            ProcessEntity(uid, epicenter, null, throwForce, id, xform, fireStacks, cause, currentIntensity); //SS220-explosion-aftermath
         }
     }
 
@@ -361,16 +362,20 @@ public sealed partial class ExplosionSystem
         if (xform.ParentUid == state.LookupOwner)
         {
             // parented directly to the map, use local position
-            if (state.GridBox.Contains(Vector2.Transform(xform.LocalPosition, state.InvSpaceMatrix)))
+            //SS220-explosion-aftermath begin
+            if (state.GridBox.Contains(Vector2.Transform(xform.LocalPosition, state.InvSpaceMatrix)) && state.Processed.Add(uid))
                 state.List.Add((uid, xform));
+            //SS220-explosion-aftermath end
 
             return true;
         }
 
         // finally check if it intersects our tile
         var wpos = state.System.GetWorldPosition(xform);
-        if (state.GridBox.Contains(Vector2.Transform(wpos, state.InvSpaceMatrix)))
+        //SS220-explosion-aftermath begin
+        if (state.GridBox.Contains(Vector2.Transform(wpos, state.InvSpaceMatrix)) && state.Processed.Add(uid))
             state.List.Add((uid, xform));
+        //SS220-explosion-aftermath end
 
         return true;
     }
@@ -399,20 +404,24 @@ public sealed partial class ExplosionSystem
         return damage;
     }
 
-    private void GetEntitiesToDamage(EntityUid uid, DamageSpecifier originalDamage, string prototype)
+    private void GetEntitiesToDamage(EntityUid uid, DamageSpecifier originalDamage, string prototype, float intensity) //SS220-explosion-aftermath
     {
         _toDamage.Clear();
 
-        // don't raise BeforeExplodeEvent if the entity is completely immune to explosions
+        //SS220-explosion-aftermath begin
+        // Keep exposure even when armor cancels damage; do not propagate through an immune container.
         var thisDamage = GetDamage(uid, prototype, originalDamage);
-        if (thisDamage.Empty)
-            return;
-
-        _toDamage.Add((uid, thisDamage));
+        _toDamage.Add((uid, thisDamage, intensity));
+        //SS220-explosion-aftermath end
 
         for (var i = 0; i < _toDamage.Count; i++)
         {
-            var (ent, damage) = _toDamage[i];
+            //SS220-explosion-aftermath begin
+            var (ent, damage, exposureIntensity) = _toDamage[i];
+            if (damage.Empty)
+                continue;
+            //SS220-explosion-aftermath end
+
             _containedEntities.Clear();
             var ev = new BeforeExplodeEvent(damage, prototype, _containedEntities);
             RaiseLocalEvent(ent, ref ev);
@@ -428,7 +437,7 @@ public sealed partial class ExplosionSystem
             foreach (var contained in _containedEntities)
             {
                 var newDamage = GetDamage(contained, prototype, damage);
-                _toDamage.Add((contained, newDamage));
+                _toDamage.Add((contained, newDamage, exposureIntensity * Math.Max(0f, ev.DamageCoefficient))); //SS220-explosion-aftermath
             }
         }
     }
@@ -444,33 +453,49 @@ public sealed partial class ExplosionSystem
         string id,
         TransformComponent? xform,
         float? fireStacksOnIgnite,
-        EntityUid? cause)
+        EntityUid? cause,
+        float intensity) //SS220-explosion-aftermath
     {
         // SS220 Fix mob damage inside Dark Reaper begin
         if (IsPaused(uid))
             return;
         // SS220 Fix mob damage inside Dark Reaper end
+        var mobThrowHandled = false;  //SS220-explosion-aftermath
 
         if (originalDamage is not null)
         {
-            GetEntitiesToDamage(uid, originalDamage, id);
-            foreach (var (entity, damage) in _toDamage)
+            //SS220-explosion-aftermath begin
+            GetEntitiesToDamage(uid, originalDamage, id, intensity);
+            foreach (var (entity, damage, exposureIntensity) in _toDamage)
             {
-                if (!_damageableQuery.TryComp(entity, out var damageable))
+                var damageTaken = 0f;
+                if (!damage.Empty && _damageableQuery.TryComp(entity, out var damageable))
+                {
+                    _damageableSystem.TryChangeDamage((entity, damageable), damage, out var appliedDamage,
+                        ignoreResistances: true, ignoreGlobalModifiers: true);
+                    damageTaken = Math.Max(0f, appliedDamage.GetTotal().Float());
+
+                    if (_actorQuery.HasComp(entity))
+                    {
+                        if (cause is not null)
+                            _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                        else
+                            _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
+                    }
+                }
+
+                if (!_blastMobs.HasComp(entity) || TerminatingOrDeleted(entity) || EntityManager.IsQueuedForDeletion(entity))
                     continue;
 
-                // TODO EXPLOSIONS turn explosions into entities, and pass the the entity in as the damage origin.
-                _damageableSystem.TryChangeDamage((entity, damageable), damage, ignoreResistances: true, ignoreGlobalModifiers: true);
+                var exposure = new ExplosionExposureEvent(epicenter, exposureIntensity, cause, damageTaken);
+                RaiseLocalEvent(entity, ref exposure);
+                if (entity == uid)
+                    mobThrowHandled = exposure.ThrowDistance.HasValue;
 
-                if (_actorQuery.HasComp(entity))
-                {
-                    // Log damage to player entities only; this will create a massive amount of log spam otherwise.
-                    if (cause is not null)
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion of {ToPrettyString(cause):actor} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
-                    else
-                        _adminLogger.Add(LogType.ExplosionHit, LogImpact.Medium, $"Explosion at {epicenter:epicenter} dealt {damage.GetTotal()} damage to {ToPrettyString(entity):subject}");
-                }
+                if (exposure.ThrowDistance is > 0f)
+                    TryThrowFromExplosion(entity, epicenter, throwForce, exposure.ThrowDistance, exposure.MaximumThrowSpeed);
             }
+            //SS220-explosion-aftermath end
         }
 
         // ignite entities with the flammable component
@@ -487,25 +512,10 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        // throw
-        if (xform != null // null implies anchored or in a container
-            && !xform.Anchored
-            && throwForce > 0
-            && !EntityManager.IsQueuedForDeletion(uid)
-            && _physicsQuery.TryGetComponent(uid, out var physics)
-            && physics.BodyType == BodyType.Dynamic)
-        {
-            var pos = _transformSystem.GetWorldPosition(xform);
-            var dir = pos - epicenter.Position;
-            if (dir.IsLengthZero())
-                dir = _robustRandom.NextVector2().Normalized();
-            _throwingSystem.TryThrow(
-                uid,
-                dir,
-                physics,
-                xform,
-                throwForce);
-        }
+        //SS220-explosion-aftermath begin
+        if (!mobThrowHandled && xform != null && throwForce > 0f)
+            TryThrowFromExplosion(uid, epicenter, throwForce);
+        //SS220-explosion-aftermath end
     }
 
     /// <summary>
@@ -958,7 +968,8 @@ sealed class Explosion
                     ProcessedEntities,
                     ExplosionType.ID,
                     ExplosionType.FireStacks,
-                    Cause);
+                    Cause,
+                    _currentIntensity);  //SS220-explosion-aftermath
             }
 
             if (!MoveNext())
