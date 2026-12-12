@@ -1304,6 +1304,7 @@
   conditions:
     - !type:TileNotBlocked
 
+
 - type: construction
   id: FungalSoil
   graph: Soil
