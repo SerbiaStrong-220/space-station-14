@@ -536,7 +536,7 @@
   icon: { sprite: /Textures/Clothing/Hands/Gloves/Color/black.rsi, state: icon }
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 44 #SS220-uplink-200tc
+    Telecrystal: 34 #SS220-uplink-200tc
   cost:
     Telecrystal: 56 #SS220-uplink-200tc
   categories:
@@ -544,7 +544,7 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 34
+      Telecrystal: 36
     MediumDynamic:
       Telecrystal: 56
     HardDynamic:
