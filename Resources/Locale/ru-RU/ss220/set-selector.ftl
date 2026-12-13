@@ -40,9 +40,6 @@ selectable-set-blueshield-night-watch-description = Прибор ночного 
 selectable-set-blueshield-cordon-name = Набор оцепления
 selectable-set-blueshield-cordon-description = Проектор силового поля.
 
-selectable-set-battery-weapon-upgrades-name = Набор модулей энергооружия
-selectable-set-battery-weapon-upgrades-description = ЭМИ-предохранитель, модуль скорострельности и микрореактор. В оружие можно установить не больше двух модулей.
-
 selectable-set-weapon-revolver-unika-name = Набор Уника
 selectable-set-weapon-revolver-unika-description = Сувенирный магнум «Уника» и два спидлоадера.
 

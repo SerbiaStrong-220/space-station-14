@@ -50,7 +50,7 @@
   parent: BaseWeaponBatterySmall
   id: WeaponEnergyGunRevolver
   name: energy revolver
-  description: A compact NanoTrasen energy revolver. Every shot hits hard, but its small cell holds only a few of them, so make each one count.
+  description: A standard energy revolver manufactured by NT. It is rarely used due to its severely limited ammunition supply and is usually delivered to some remote areas.
   components:
   - type: Sprite
     sprite: SS220/Objects/Weapons/Guns/Battery/laser_revolver.rsi
@@ -97,16 +97,9 @@
   id: WeaponEnergyGunRevolverSelfRecharger
   suffix: SelfRecharger
   components:
-  - type: UpgradeableGun
-    insertSound: /Audio/SS220/Weapons/Guns/Upgrades/attachment_add.ogg
-    whitelist:
-      tags:
-      - BatteryWeaponUpgrade
-  - type: EntityTableContainerFill
-    containers:
-      upgrades: !type:AllSelector
-        children:
-        - id: BatteryWeaponUpgradeMicroreactorIntegrated
+  - type: BatterySelfRecharger
+    autoRechargeRate: 48
+    autoRechargePauseTime: 10
 
 # Base KR
 - type: entity
@@ -153,13 +146,8 @@
   parent: BaseWeaponBlaster
   id: WeaponBlasterKRS
   name: blaster KRS
-  description: An old but reliable NanoTrasen blaster rifle. Fires single bolts and can switch to window-piercing or disabling shots. Runs on swappable blaster cells and has two slots for modkits.
+  description: An old reliable blaster rifle. There is only a semi-automatic type of shooting.
   components:
-  - type: UpgradeableGun
-    insertSound: /Audio/SS220/Weapons/Guns/Upgrades/attachment_add.ogg
-    whitelist:
-      tags:
-      - BatteryWeaponUpgrade
   - type: Gun
     selectedMode: SemiAuto
     availableModes:
@@ -190,16 +178,38 @@
             - PowerCellBlaster
 
 - type: entity
-  parent: WeaponBlasterKRS
-  id: WeaponBlasterKRSUpgraded
-  suffix: Upgraded
+  parent: BaseWeaponBlaster
+  id: WeaponBlasterKRV
+  name: blaster KRV
+  description: An advanced blaster rifle. Used by special operatives.
   components:
-  - type: EntityTableContainerFill
-    containers:
-      upgrades: !type:AllSelector
-        children:
-        - id: BatteryWeaponUpgradeEmpFuse
-        - id: BatteryWeaponUpgradeFireRate
+  - type: Gun
+    selectedMode: FullAuto
+    availableModes:
+      - SemiAuto
+      - Burst
+      - FullAuto
+  - type: BatteryAmmoProvider
+    proto: BulletBlasterPulse
+    fireCost: 50
+  - type: BatteryWeaponFireModes
+    fireModes:
+      - proto: BulletBlasterPulse
+        name: firemode-name-blaster
+        fireCost: 50
+      - proto: BulletDisablerSmg
+        name: firemode-name-disabler
+        fireCost: 20
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: Magazine
+        startingItem: PowerCellBlasterHighCapacity
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+            - PowerCellBlaster
 
 - type: entity
   name: ik 40 laser carbine

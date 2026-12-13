@@ -98,18 +98,6 @@
   - HoloprojectorField
 
 - type: selectableSet
-  id: BatteryWeaponUpgradesSet
-  name: selectable-set-battery-weapon-upgrades-name
-  description: selectable-set-battery-weapon-upgrades-description
-  sprite:
-    sprite: Objects/Tools/upgrade.rsi
-    state: base
-  content:
-  - BatteryWeaponUpgradeEmpFuse
-  - BatteryWeaponUpgradeFireRate
-  - BatteryWeaponUpgradeMicroreactor
-
-- type: selectableSet
   id: WeaponRevolverUnikaSet
   name: selectable-set-weapon-revolver-unika-name
   description: selectable-set-weapon-revolver-unika-description
