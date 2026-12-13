@@ -46,6 +46,7 @@
   blacklist:
     components:
     - Ipc
+    - Nucleation #SS220-nucleation
   # SS220-IPC end
   components:
     - type: Unrevivable
@@ -94,7 +95,7 @@
     - TraitStatusEffectPainNumbness
   #SS220-nucleation-bgn
   blacklist:
-    tags:
+    components:
     - Nucleation
   #SS220-nucleation-end
 
@@ -107,6 +108,7 @@
   blacklist:
     components:
     - Ipc
+    - Nucleation #SS220-nucleation
   # SS220-IPC end
   specials:
   - !type:ApplyStatusEffectSpecial

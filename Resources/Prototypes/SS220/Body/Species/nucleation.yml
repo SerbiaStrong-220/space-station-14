@@ -12,19 +12,29 @@
   - type: Damageable
     damageContainer: Nucleation
     damageModifierSet: Nucleation
-  - type: NucleationDeath
+  - type: Nucleation
+    nutritionPerRad: 0.1
+    fullNutrition: 200
+    maxExplosionRadius: 4
+    maxFlashRadius: 12
+    flashDuration: 1
+  - type: SuperMatterImmune
+  - type: DamageOnInteractProtection
+    damageProtection:
+      flatReductions:
+        Heat: 20
+  - type: Uncloneable
+  - type: Unrevivable
+  - type: PointLight
+    color: "#ffe67a"
+    radius: 2
+    energy: 0.6
+    castShadows: true
   - type: TriggerOnMobstateChange
     mobState: [ Dead ]
     keyOut: NucleationDeath
   - type: GibOnTrigger
     keysIn: [ NucleationDeath ]
-  - type: ExplosionOnTrigger
-    keysIn: [ NucleationGib ]
-    totalIntensity: 10
-    intensitySlope: 1
-    maxTileIntensity: 4
-    maxTileBreak: 0
-    canCreateVacuum: false
   - type: TriggerOnSpawn
     keyOut: NucleationSpawn
   - type: EntityEffectOnTrigger
@@ -38,16 +48,7 @@
     keysIn: [ NucleationSpawn ]
     components:
     - type: Internals
-    - type: RadiationReceiver
     - type: DamageForceSay
-  - type: Tag
-    tags:
-    - CanPilot
-    - FootstepSound
-    - DoorBumpOpener
-    - ZombifyableByMelee
-    - AnomalyHost
-    - Nucleation
   # The digestive organs transfer reagents through these solutions without circulating blood.
   - type: SolutionContainerManager
     solutions:
@@ -170,13 +171,30 @@
   id: OrganNucleationFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganNucleationInternal ]
+  parent: OrganNucleationInternal
   id: OrganNucleationBrain
+  name: crystallized brain
+  components:
+  # The crystal occupies the brain slot but cannot carry a mind or power an MMI.
+  - type: Organ
+    category: Brain
+  - type: GibbableOrgan
+  - type: Sprite
+    state: brain
+  - type: Item
+    heldPrefix: brain
+  - type: SuperMatterImmune
 
 - type: entity
   parent: [ OrganBaseEyes, OrganNucleationInternal, OrganNucleationExternal ]
   id: OrganNucleationEyes
   components:
+  - type: SuperMatterImmune
+  - type: PointLight
+    color: "#ffe67a"
+    radius: 2
+    energy: 0.6
+    castShadows: true
   - type: VisualOrgan
     data:
       sprite: Mobs/Customization/eyes.rsi
@@ -192,6 +210,8 @@
 - type: entity
   parent: [ OrganBaseEars, OrganNucleationInternal ]
   id: OrganNucleationEars
+  components:
+  - type: SuperMatterImmune
 
 - type: entity
   parent: [ OrganBaseLungs, OrganNucleationInternal, OrganNucleationMetabolizer ]
@@ -202,8 +222,33 @@
   id: OrganNucleationHeart
 
 - type: entity
+  parent: OrganNucleationInternal
+  id: OrganNucleationCrystal
+  name: strange crystal
+  components:
+  - type: Organ
+    category: NucleationCrystal
+  - type: GibbableOrgan
+  - type: SuperMatterImmune
+  - type: Sprite
+    sprite: SS220/Structures/Power/Generation/Supermatter/crystal.rsi
+    state: icon
+    scale: 0.5, 0.5
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 20
+    popupText: nucleation-crystal-burn
+
+- type: entity
   parent: [ OrganBaseStomach, OrganNucleationInternal, OrganNucleationMetabolizer ]
   id: OrganNucleationStomach
+  components:
+  - type: Stomach
+    specialDigestible:
+      tags:
+      - OreUranium
+    isSpecialDigestibleExclusive: false
 
 - type: entity
   parent: [ OrganBaseLiver, OrganNucleationInternal, OrganNucleationMetabolizer ]
