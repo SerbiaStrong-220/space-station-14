@@ -1,10 +1,11 @@
-# SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
   name: bluespace beaker
   parent: BluespaceBeaker
   description: Powered by experimental bluespace technology. This model seems larger than average
   id: BluespaceBeakerNuke
+  suffix: Ginormous, NukeOps
   components:
   - type: Item
     size: Ginormous
