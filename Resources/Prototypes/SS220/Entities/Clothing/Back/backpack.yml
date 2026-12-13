@@ -26,6 +26,9 @@
   name: blueshield backpack
   description: A backpack specially designed for the Blue Shield, with a unique pocket hardsuit technology.
   components:
+  - type: DnaLockable
+    job: BlueShield
+    blockedActions: ToggleableClothing
   - type: Sprite
     sprite: SS220/Clothing/Back/Backpacks/blueshield.rsi
   - type: Storage
@@ -47,6 +50,8 @@
   name: blueshield backpack
   description: A backpack specially designed for the Blue Shield, with a unique pocket hardsuit technology.
   components:
+  - type: DnaLockable
+    job: null
   - type: ToggleableClothing
     clothingPrototype: ClothingOuterHardsuitHightBlueshield
 
@@ -155,3 +160,20 @@
         - id: LaserCarabinePowerCell
           amount: 3
         - id: StimpackERT
+
+# Redwings
+
+- type: entity
+  parent: ClothingBackpack
+  id: ClothingBackpackRedWings
+  name: RedWing's operator backpack
+  description: A backpack made of reinforced fiber, featuring additional pockets. It smells of alcohol.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,7,3
+  - type: Sprite
+    sprite: SS220/Clothing/Back/Backpacks/redwings.rsi
+  - type: MicroFiber
+    microFiberMaterial: micro-fibers-reinforced-textile
+    microFiberColor: micro-fibers-red
