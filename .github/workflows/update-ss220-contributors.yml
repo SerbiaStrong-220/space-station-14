@@ -1,0 +1,56 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+name: Update SS220 contributors
+
+on:
+  pull_request_target:
+    branches: [master]
+    types: [closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ss220-contributor-credits
+  cancel-in-progress: false
+
+jobs:
+  update-credits:
+    if: >-
+      github.repository == 'SerbiaStrong-220/space-station-14' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4.2.2
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Add merged PR author
+        if: github.event_name == 'pull_request_target' && github.event.pull_request.user.type == 'User'
+        shell: pwsh
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: Tools/add_ss220_contributor.ps1 -Login $env:PR_AUTHOR -Path Resources/Credits/SS220GitHub.txt
+
+      - name: Rebuild merged PR authors
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: Tools/dump_ss220_contributors.ps1
+
+      - name: Create or update contributors pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: Update SS220 contributors
+          title: Update SS220 contributors
+          body: |
+            This automated pull request updates the SS220 credits with authors of merged pull requests.
+          branch: automated/ss220-credits
+          delete-branch: true
+          add-paths: Resources/Credits/SS220GitHub.txt
