@@ -333,7 +333,20 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-nucleation begin
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TagCondition
+          tag: Nucleation
+        damage:
+          Brute: -5
+          Burn: -5
       - !type:HealthChange
+        conditions:
+        - !type:TagCondition
+          tag: Nucleation
+          inverted: true
+      #SS220-nucleation end
         damage:
           types:
             Radiation: 2

@@ -15,6 +15,7 @@
     - !type:SpeciesRequirement
       inverted: true
       species:
+      - Nucleation #SS220-nucleation
       - Felinid
   startingGear: BlueShieldGear
   experienceDefinition: BlueShieldRoleExperience # SS220-experience
