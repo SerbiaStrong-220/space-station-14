@@ -15,11 +15,9 @@ public sealed partial class TtsVoicePrototype : IPrototype
 
     [DataField(required: true)]
     public string Name = string.Empty;
-    public string LocalizedName => Name;
 
     [DataField]
     public string Description = string.Empty;
-    public string LocalizedDescription => Description;
 
     [DataField]
     public List<ProtoId<TtsVoiceCategoryPrototype>> Categories = [];
