@@ -241,11 +241,12 @@ public partial class TtsSystem
         var validReceivers = ToValidReceivers(request.Receivers)
             .Where(x =>
             {
-                if (x.AttachedEntity is not { } enitity)
+                var entity = x.AttachedEntity;
+                if (entity == null)
                     return false;
 
-                var ev = new TelepathyTtsSendAttemptEvent(enitity, request.ChannelPrototype);
-                RaiseLocalEvent(enitity, ev);
+                var ev = new TelepathyTtsSendAttemptEvent(request.HearingChannelPrototype);
+                RaiseLocalEvent(entity.Value, ref ev);
 
                 return !ev.Cancelled;
             });
@@ -268,7 +269,7 @@ public partial class TtsSystem
                     Provider = request.SpeakerData.Voice.Provider,
                     Source = request.SpeakerData.NetSpeaker,
                     PlayEntity = GetNetEntity(receiver.AttachedEntity),
-                    ChannelPrototype = request.ChannelPrototype,
+                    ChannelPrototype = request.ChannelId.Id,
                 }
             });
 
