@@ -22,24 +22,6 @@ selectable-set-weapon-drozd-description = Пистолет-пулемёт Дро
 selectable-set-blueshield-combat-staff-name = Набор электропосоха
 selectable-set-blueshield-combat-staff-description = Боевой электропосох «Синего Щита». Включается, только если держать его двумя руками, и сам подзаряжается.
 
-selectable-set-blueshield-sheriff-name = Набор шерифа
-selectable-set-blueshield-sheriff-description = Лазерный револьвер в наплечной кобуре «Синего Щита» и ковбойская шляпа.
-
-selectable-set-blueshield-master-name = Набор мастера
-selectable-set-blueshield-master-description = Тактическое руководство по CQC.
-
-selectable-set-blueshield-defender-name = Набор защитника
-selectable-set-blueshield-defender-description = Телескопический щит.
-
-selectable-set-blueshield-medical-name = Набор медика
-selectable-set-blueshield-medical-description = Компактный дефибриллятор.
-
-selectable-set-blueshield-night-watch-name = Набор ночного дозора
-selectable-set-blueshield-night-watch-description = Прибор ночного видения СБ.
-
-selectable-set-blueshield-cordon-name = Набор оцепления
-selectable-set-blueshield-cordon-description = Проектор силового поля.
-
 selectable-set-weapon-revolver-unika-name = Набор Уника
 selectable-set-weapon-revolver-unika-description = Сувенирный магнум «Уника» и два спидлоадера.
 
