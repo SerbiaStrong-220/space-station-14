@@ -124,7 +124,7 @@ public sealed class TtsFallbackTest : GameTest
     {
         using var listener = new TcpListener(IPAddress.Loopback, 0);
         listener.Start();
-        var address = $"http://127.0.0.1:{((IPEndPoint) listener.LocalEndpoint).Port}/";
+        var address = $"http://127.0.0.1:{((IPEndPoint)listener.LocalEndpoint).Port}/";
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(15));
         var requestsTask = ServeResponses(listener, statuses, cts.Token);
         var cfg = Server.ResolveDependency<IConfigurationManager>();
