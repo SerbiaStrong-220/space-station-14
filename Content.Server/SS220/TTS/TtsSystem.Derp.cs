@@ -77,16 +77,11 @@ public partial class TtsSystem
 
                 using var pendingReference = response.GetReference();
                 var isSuccess = await response.Task;
-
-                if (isSuccess)
-                {
-                    Cache.Cache(cacheKey, response);
-                    return response.GetReference();
-                }
-                else
-                {
+                if (!isSuccess)
                     return null;
-                }
+
+                Cache.Cache(cacheKey, response);
+                return response.GetReference();
             }
             finally
             {
