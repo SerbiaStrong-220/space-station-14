@@ -46,6 +46,7 @@
     possibleSets:
     - WeaponBlasterKRSSet
     - WeaponDrozdSet
+    - BlueshieldCombatStaffSet
 
 - type: entity
   id: SetCaseBlueshieldSecondaryEquipment

@@ -27,6 +27,16 @@
   - MagazinePistolSubMachineGun
 
 - type: selectableSet
+  id: BlueshieldCombatStaffSet
+  name: selectable-set-blueshield-combat-staff-name
+  description: selectable-set-blueshield-combat-staff-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Melee/blueshield_staff.rsi
+    state: icon
+  content:
+  - BlueshieldCombatStaff
+
+- type: selectableSet
   id: BlueshieldSheriffSet
   name: selectable-set-blueshield-sheriff-name
   description: selectable-set-blueshield-sheriff-description
