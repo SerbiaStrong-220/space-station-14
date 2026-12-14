@@ -23,7 +23,6 @@ public sealed partial class SurgeryPuppetBox : Control
 
     private static readonly Vector2 CompactCropOffset = new(11f, 5f);
     private static readonly Vector2 CompactBaseSize = new(19f, 31f);
-    private static readonly IReadOnlySet<SurgeryPuppetPart> EmptyZones = new HashSet<SurgeryPuppetPart>();
     private static readonly SurgeryPuppetPart[] HeadSubZones =
     {
         SurgeryPuppetPart.Head,
@@ -98,7 +97,7 @@ public sealed partial class SurgeryPuppetBox : Control
             _showBackground = value;
             ResizeAll();
             if (!_showBackground)
-                UpdateZoneStates(EmptyZones, EmptyZones, EmptyZones, EmptyZones);
+                ClearZoneStates();
         }
     }
 
@@ -153,7 +152,7 @@ public sealed partial class SurgeryPuppetBox : Control
 
         ResizeAll();
         if (!_showBackground)
-            UpdateZoneStates(EmptyZones, EmptyZones, EmptyZones, EmptyZones);
+            ClearZoneStates();
     }
 
     private Control? MakePuppetPartButton(SurgeryPuppetPart part, SortedDictionary<SurgeryPuppetPart, TextureRect> bodyPartTexture, Func<SurgeryPuppetPart, string?> pathSpecifier)
@@ -394,32 +393,9 @@ public sealed partial class SurgeryPuppetBox : Control
         return (traumaZones, ongoingZones);
     }
 
-    public void UpdateZoneStates(IReadOnlySet<SurgeryPuppetPart> traumaZones, IReadOnlySet<SurgeryPuppetPart> ongoingSurgeryZones)
+    private void ClearZoneStates()
     {
-        UpdateZoneStates(EmptyZones, EmptyZones, traumaZones, ongoingSurgeryZones);
-    }
-
-    /// <param name="missingZones">Zones whose body part is gone.</param>
-    public void UpdateZoneStates(
-        IReadOnlySet<SurgeryPuppetPart> missingZones,
-        IReadOnlySet<SurgeryPuppetPart> moderateTraumaZones,
-        IReadOnlySet<SurgeryPuppetPart> severeTraumaZones,
-        IReadOnlySet<SurgeryPuppetPart> ongoingSurgeryZones)
-    {
-        var flags = new PuppetZoneFlags[PuppetZones.Parts.Length];
-        AddZoneFlags(flags, missingZones, PuppetZoneFlags.Missing);
-        AddZoneFlags(flags, moderateTraumaZones, PuppetZoneFlags.ModerateTrauma);
-        AddZoneFlags(flags, severeTraumaZones, PuppetZoneFlags.SevereTrauma);
-        AddZoneFlags(flags, ongoingSurgeryZones, PuppetZoneFlags.OngoingSurgery);
-        ApplyZoneFlags(flags);
-    }
-
-    private static void AddZoneFlags(Span<PuppetZoneFlags> flags, IReadOnlySet<SurgeryPuppetPart> zones, PuppetZoneFlags flag)
-    {
-        foreach (var zone in zones)
-        {
-            flags[(int) zone] |= flag;
-        }
+        ApplyZoneFlags(new PuppetZoneFlags[PuppetZones.Parts.Length]);
     }
 
     private void ApplyZoneFlags(ReadOnlySpan<PuppetZoneFlags> flags)

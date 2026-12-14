@@ -2,8 +2,8 @@
 
 using Content.Shared.Body;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Systems;
 using Content.Shared.SS220.Body;
+using Content.Shared.SS220.Pathology;
 using Content.Shared.SS220.Surgery.Graph;
 using Robust.Shared.Prototypes;
 
@@ -39,6 +39,6 @@ public sealed partial class InsertOrganAction : ISurgeryGraphEdgeAction
             || entityManager.System<InitialBodySystem>().IsSpeciesOrgan(targetUid, organ))
             return;
 
-        entityManager.System<DamageableSystem>().TryChangeDamage(targetUid, RejectionDamage, ignoreResistances: true, origin: userUid);
+        entityManager.System<SharedPathologySystem>().TryChangeDamageWithoutTraumas(targetUid, RejectionDamage, out _, ignoreResistances: true, origin: userUid);
     }
 }

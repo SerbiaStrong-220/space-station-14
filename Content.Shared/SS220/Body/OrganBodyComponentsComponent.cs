@@ -12,4 +12,10 @@ public sealed partial class OrganBodyComponentsComponent : Component
 {
     [DataField(required: true)]
     public ComponentRegistry Components = new();
+
+    /// <summary>
+    /// Names of the components this organ gave, the ones the body already had are not taken away with the organ.
+    /// </summary>
+    [ViewVariables]
+    public HashSet<string> AddedComponents = new();
 }

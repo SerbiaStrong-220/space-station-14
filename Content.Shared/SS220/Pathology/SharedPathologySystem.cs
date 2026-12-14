@@ -22,7 +22,7 @@ public abstract partial class SharedPathologySystem : EntitySystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
-    public static readonly int OneStack = 1;
+    public const int OneStack = 1;
 
     public static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(1f);
 

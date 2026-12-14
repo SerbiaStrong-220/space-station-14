@@ -69,6 +69,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         base.Initialize();
 
         InitializeRisk();
+        InitializeOperating();
 
         SubscribeLocalEvent<SurgeryPatientComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<SurgeryPatientComponent, InteractUsingEvent>(OnSurgeryPatientInteractUsing);

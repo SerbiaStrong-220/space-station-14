@@ -7,6 +7,8 @@ namespace Content.Server.SS220.Body;
 
 public sealed partial class OrganBodyComponentsSystem : EntitySystem
 {
+    [Dependency] private IComponentFactory _componentFactory = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -17,6 +19,13 @@ public sealed partial class OrganBodyComponentsSystem : EntitySystem
 
     private void OnInserted(Entity<OrganBodyComponentsComponent> ent, ref OrganGotInsertedEvent args)
     {
+        ent.Comp.AddedComponents.Clear();
+        foreach (var name in ent.Comp.Components.Keys)
+        {
+            if (!HasComp(args.Target, _componentFactory.GetRegistration(name).Type))
+                ent.Comp.AddedComponents.Add(name);
+        }
+
         EntityManager.AddComponents(args.Target, ent.Comp.Components, removeExisting: false);
     }
 
@@ -25,6 +34,11 @@ public sealed partial class OrganBodyComponentsSystem : EntitySystem
         if (TerminatingOrDeleted(args.Target))
             return;
 
-        EntityManager.RemoveComponents(args.Target, ent.Comp.Components);
+        foreach (var name in ent.Comp.AddedComponents)
+        {
+            RemComp(args.Target, _componentFactory.GetRegistration(name).Type);
+        }
+
+        ent.Comp.AddedComponents.Clear();
     }
 }
