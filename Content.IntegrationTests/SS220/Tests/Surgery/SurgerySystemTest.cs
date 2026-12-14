@@ -2,6 +2,9 @@
 
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Prototypes;
+using Content.Shared.Damage.Systems;
 using Content.Shared.SS220.Surgery.Components;
 using Content.Shared.SS220.Surgery.Systems;
 using Content.Shared.SS220.Surgery.Graph;
@@ -21,6 +24,14 @@ public sealed class SurgerySystemTest
   id: SurgeryDummyPatient
   components:
   - type: SurgeryPatient
+
+- type: entity
+  id: SurgeryDummyDamageablePatient
+  components:
+  - type: SurgeryPatient
+    maxStepFailureChance: 1
+  - type: Damageable
+    damageContainer: Biological
 
 - type: entity
   id: SurgeryDummyScalpel
@@ -218,6 +229,68 @@ public sealed class SurgerySystemTest
 
             var failAnesthetizedOnTable = surgerySystem.GetStepFailureChance(patient, surgeon, scalpel, edge);
             Assert.That(failAnesthetizedOnTable, Is.LessThan(failOnTable));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task SurgeryStepRollFailureTest()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            DummyTicker = false
+        });
+
+        var server = pair.Server;
+        var entMng = server.ResolveDependency<IEntityManager>();
+        var protoManager = server.ResolveDependency<IPrototypeManager>();
+        var surgerySystem = entMng.System<SharedSurgerySystem>();
+
+        EntityUid patient = default!;
+        SurgeryPatientComponent patientComp = default!;
+        EntityUid surgeon = default!;
+        EntityUid scalpel = default!;
+        const string surgeryGraphId = "TestSurgeryGraph";
+        const string startNode = "surgery-head-start";
+
+        await server.WaitAssertion(() =>
+        {
+            patient = entMng.SpawnEntity("SurgeryDummyDamageablePatient", MapCoordinates.Nullspace);
+            surgeon = entMng.SpawnEntity("MobHuman", MapCoordinates.Nullspace);
+            patientComp = entMng.GetComponent<SurgeryPatientComponent>(patient);
+
+            scalpel = entMng.SpawnEntity("SurgeryDummyScalpel", MapCoordinates.Nullspace);
+            var tool = entMng.GetComponent<SurgeryToolComponent>(scalpel);
+            tool.FailureModifier = 1f;
+            tool.FailureDamage = new DamageSpecifier(protoManager.Index<DamageTypePrototype>("Slash"), 5);
+
+            var entity = new Entity<SurgeryPatientComponent>(patient, patientComp);
+            Assert.That(surgerySystem.TryStartSurgery(entity, surgeryGraphId, surgeon, surgeon), Is.True);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var entity = new Entity<SurgeryPatientComponent>(patient, patientComp);
+            Assert.That(protoManager.TryIndex<SurgeryGraphPrototype>(surgeryGraphId, out var graphProto), Is.True);
+            Assert.That(graphProto!.TryGetNode(startNode, out var node), Is.True);
+
+            var edge = node.Edges.First(e => e.Id == "head-skin-incision");
+            Assert.That(surgerySystem.GetStepFailureChance(patient, surgeon, scalpel, edge), Is.EqualTo(1f));
+            Assert.That(surgerySystem.TryPerformOperationStep(entity, surgeryGraphId, edge, scalpel, surgeon), Is.True);
+        });
+
+        // longer than the whole step, so a step that didn't fail would have moved the node
+        await pair.RunSeconds(3f);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(patientComp.OngoingSurgeries[surgeryGraphId], Is.EqualTo(startNode));
+                Assert.That(entMng.System<DamageableSystem>().GetTotalDamage(patient).Float(), Is.GreaterThan(0f));
+            });
         });
 
         await pair.CleanReturnAsync();

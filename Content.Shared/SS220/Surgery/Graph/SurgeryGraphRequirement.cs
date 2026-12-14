@@ -49,13 +49,12 @@ public abstract partial class SurgeryGraphRequirement
         return Invert != Requirement(uid, user, used, entityManager);
     }
 
-    public bool MeetRequirement(EntityUid? uid, EntityUid user, EntityUid? used, IEntityManager entityManager)
+    /// <summary>
+    /// Call only when every requirement of the step is satisfied, otherwise a failed step would still consume or cure something.
+    /// </summary>
+    public void ApplyEffects(EntityUid? uid, IEntityManager entityManager)
     {
-        if (!SatisfiesRequirements(uid, user, used, entityManager))
-            return false;
-
         AfterRequirementMet(uid, entityManager);
-        return true;
     }
 
     public virtual string RequirementDescription(IPrototypeManager prototypeManager, IEntityManager entityManager)

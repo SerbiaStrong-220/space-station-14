@@ -50,8 +50,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                         failureReason = requirement.RequirementFailureReason(requirementTarget, _prototype, EntityManager);
                         requirementPriority = requirement.RequirementPriority;
                     }
-
-                    break;
                 }
 
                 edgesInfoList.Add(new(edge.Id, edge.Target, surgeryId, edge.EdgeTooltip, meetRequirement, SurgeryGraph.EdgeIcon(edge), failureReason));
@@ -154,24 +152,14 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         foreach (var requirement in SurgeryGraph.GetVisibilityRequirements(edge))
         {
             var requirementTarget = ResolveRequirementSubject(requirement, user, entity.Owner, used);
-            var satisfied = applyEffects
-                ? requirement.MeetRequirement(requirementTarget, user, used, EntityManager)
-                : requirement.SatisfiesRequirements(requirementTarget, user, used, EntityManager);
-
-            if (satisfied)
-                continue;
-
-            return false;
+            if (!requirement.SatisfiesRequirements(requirementTarget, user, used, EntityManager))
+                return false;
         }
 
         foreach (var requirement in SurgeryGraph.GetRequirements(edge))
         {
             var requirementTarget = ResolveRequirementSubject(requirement, user, entity.Owner, used);
-            var satisfied = applyEffects
-                ? requirement.MeetRequirement(requirementTarget, user, used, EntityManager)
-                : requirement.SatisfiesRequirements(requirementTarget, user, used, EntityManager);
-
-            if (satisfied)
+            if (requirement.SatisfiesRequirements(requirementTarget, user, used, EntityManager))
                 continue;
 
             var reason = requirement.RequirementFailureReason(requirementTarget, _prototype, EntityManager);
@@ -181,6 +169,19 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                 _popup.PopupCursor(reason, user);
 
             return false;
+        }
+
+        if (!applyEffects)
+            return true;
+
+        foreach (var requirement in SurgeryGraph.GetVisibilityRequirements(edge))
+        {
+            requirement.ApplyEffects(ResolveRequirementSubject(requirement, user, entity.Owner, used), EntityManager);
+        }
+
+        foreach (var requirement in SurgeryGraph.GetRequirements(edge))
+        {
+            requirement.ApplyEffects(ResolveRequirementSubject(requirement, user, entity.Owner, used), EntityManager);
         }
 
         return true;
