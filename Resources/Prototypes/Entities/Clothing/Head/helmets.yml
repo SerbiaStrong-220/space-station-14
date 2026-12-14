@@ -13,6 +13,14 @@
     layers:
       HeadTop : HEAD
       HeadSide : HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: ClothingHeadHelmetBase
@@ -157,6 +165,14 @@
     layers:
       Hair: HEAD
       Snout: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Janitorial Bombsuit Helmet
 - type: entity
@@ -240,6 +256,14 @@
   - type: HideLayerClothing
     layers:
       Hair: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Materials/metal_pick_up.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Materials/metal_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Thunderdome Helmet
 - type: entity
@@ -300,6 +324,14 @@
     layers:
       Hair: HEAD
       Snout: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Atmos Fire Helmet
 - type: entity
@@ -332,6 +364,14 @@
       Hair: HEAD
       Snout: HEAD
   - type: BreathMask
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Chitinous Helmet
 - type: entity
@@ -601,3 +641,11 @@
   - type: Construction
     graph: cardHelmet
     node: cardhelmet
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Materials/cardboard_pick_up.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Materials/cardboard_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
