@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Map
-  engineVersion: 277.2.1
+  engineVersion: 277.2.7
   forkId: ""
   forkVersion: ""
-  time: 10/14/2026 08:49:44
-  entityCount: 3604
+  time: 12/14/2026 19:14:58
+  entityCount: 3605
 maps:
 - 1
 grids:
@@ -3746,6 +3746,13 @@ entities:
           occludes: True
           ents:
           - 81
+- proto: BluespaceBeakerNuke
+  entities:
+  - uid: 3605
+    components:
+    - type: Transform
+      pos: 5.4675045,-8.8606
+      parent: 2
 - proto: BookshelfFilled
   entities:
   - uid: 82

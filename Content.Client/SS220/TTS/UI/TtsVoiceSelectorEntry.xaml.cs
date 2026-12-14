@@ -71,9 +71,9 @@ public sealed partial class TtsVoiceSelectorEntry : PanelContainer
 
     public void Refresh()
     {
-        NameLabel.Text = Voice.LocalizedName;
+        NameLabel.Text = Voice.Name;
 
-        var descriptionMsg = FormattedMessage.FromMarkupPermissive(Voice.LocalizedDescription);
+        var descriptionMsg = FormattedMessage.FromMarkupPermissive(Voice.Description);
         if (!descriptionMsg.IsEmpty)
         {
             _tooltip.SetMessage(descriptionMsg);
