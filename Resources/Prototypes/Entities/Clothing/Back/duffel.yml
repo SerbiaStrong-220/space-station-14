@@ -337,7 +337,10 @@
     grid:
     - 0,0,19,9
   - type: ClothingSpeedModifier
-    sprintModifier: 1 # makes its stats identical to other variants of bag of holding
+#SS220 bluespace bag nerf START
+    walkModifier: 1
+    sprintModifier: 0.9
+#SS220 bluespace bag nerf END
   - type: HeldSpeedModifier
 #SS220 Micro_fibers start
   - type: MicroFiber

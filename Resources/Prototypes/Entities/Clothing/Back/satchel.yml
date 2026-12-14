@@ -284,6 +284,12 @@
     maxItemSize: Huge
     grid:
     - 0,0,19,9
+#SS220 bluespace bag nerf START
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 0.9
+  - type: HeldSpeedModifier
+#SS220 bluespace bag nerf END
 #SS220 Micro_fibers start
   - type: MicroFiber
     microFiberMaterial: micro-fibers-plasma
