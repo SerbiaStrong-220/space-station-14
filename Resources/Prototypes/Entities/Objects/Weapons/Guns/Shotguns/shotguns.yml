@@ -499,8 +499,9 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/hushpup.ogg
       params:
-        volume: -3
-        rolloffFactor: 1.3
-    fireRate: 2
+        volume: -4
+        rolloffFactor: 1.9
+        referenceDistance: 2
+    fireRate: 2.1
   - type: GunSpreadModifier
-    spread: 1.2
+    spread: 0.8
