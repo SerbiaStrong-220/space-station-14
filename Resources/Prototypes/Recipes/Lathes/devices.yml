@@ -136,10 +136,14 @@
   result: ClothingBackpackHolding
   completetime: 5
   materials:
-    Steel: 2000
-    Silver: 750
+#SS220 bluespace bag nerf START
+    Steel: 3000
+    Plastic: 1500
+    Silver: 750 
+    Gold: 750
     Plasma: 1500
-    Uranium: 150
+    Uranium: 1000
+#SS220 bluespace bag nerf END
 
 - type: latheRecipe
   parent: ClothingBackpackHolding
@@ -154,6 +158,13 @@
 - type: latheRecipe
   parent: ClothingBackpackHolding
   id: OreBagOfHolding
+#SS220 bluespace bag nerf START
+  materials:
+    Steel: 2000
+    Silver: 750
+    Plasma: 1500
+    Uranium: 150
+#SS220 bluespace bag nerf END
   result: OreBagOfHolding
 
 - type: latheRecipe
