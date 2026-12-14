@@ -1,0 +1,6 @@
+﻿- type: soundCollection
+  id: GlassesDrop
+  files:
+  - /Audio/SS220/Items/Glasses/glasses_drop1.ogg
+  - /Audio/SS220/Items/Glasses/glasses_drop2.ogg
+  - /Audio/SS220/Items/Glasses/glasses_drop3.ogg
