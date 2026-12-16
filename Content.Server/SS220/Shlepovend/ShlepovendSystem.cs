@@ -2,7 +2,10 @@ using System.Diagnostics.CodeAnalysis;
 using Content.Server.GameTicking.Events;
 using Content.Shared.UserInterface;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Mind;
 using Content.Shared.Players;
+using Content.Shared.Popups;
+using Content.Shared.Roles.Jobs;
 using Content.Shared.SS220.Shlepovend;
 using Robust.Server.Audio;
 using Robust.Server.Player;
@@ -16,6 +19,9 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private AudioSystem _audio = default!;
 
     public override void Initialize()
@@ -119,6 +125,16 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         }
         if (!gotRequiredRole)
             return;
+
+        if (groupProto.RequiredJobs.TryGetValue(args.ItemId, out var allowedJobs)
+            && (!_minds.TryGetMind(args.Actor, out var mind, out _)
+                || !_jobs.MindTryGetJobId(mind, out var job)
+                || job is not { } jobId
+                || !allowedJobs.Contains(jobId)))
+        {
+            _popup.PopupEntity(Loc.GetString("shlepovend-job-restricted"), entity, args.Actor);
+            return;
+        }
 
         // Check if player got enough tokens left in this round
         if (!contentData.ShlepovendTokens.HasValue || contentData.ShlepovendTokens.Value < price)

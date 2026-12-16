@@ -1,16 +1,24 @@
 <!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
-
 <ContainerButton xmlns="https://spacestation14.io"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-
-                 SetSize="150 150"
-                 Margin="5 5"
-                 RectClipContent="True"
-                 TooltipDelay="0">
-    <PanelContainer Name="Panel"/>
-    <BoxContainer Orientation="Vertical" Name="RootContainer">
-        <Label Text="0 токенов" Name="PriceLabel" Align="Center"/>
-        <SpriteView Scale="3 3" Name="ItemView"/>
-        <Label Text="Недоступно" Name="AvailableLabel" Modulate="#ff0000" Align="Center" Access="Public"/>
+                 xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                 SetSize="102 118" Margin="0 0 5 5" RectClipContent="True" ModulateSelfOverride="#FFFFFF">
+    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+        <BoxContainer Margin="5 0" SetHeight="22" SeparationOverride="3">
+            <Control SetWidth="14">
+                <TextureRect Name="Locked" TexturePath="/Textures/SS220/Interface/Shlepovend/lock.svg.png"
+                             SetSize="14 14" VerticalAlignment="Center" Modulate="#CEC9C0"/>
+            </Control>
+            <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="#F3CB74"/>
+            <Label Name="PriceLabel" HorizontalExpand="True" Align="Right" VerticalAlignment="Center"
+                   StyleClasses="LabelKeyText" FontColorOverride="#F0E9DB"/>
+        </BoxContainer>
+        <SpriteView Name="ItemView" Scale="2 2" VerticalExpand="True" HorizontalAlignment="Center"/>
+        <PanelContainer SetHeight="22">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#29292B"/>
+            </PanelContainer.PanelOverride>
+            <Label Name="NameLabel" Margin="4 0" Align="Center" ClipText="True" StyleClasses="LabelSmall"/>
+        </PanelContainer>
     </BoxContainer>
 </ContainerButton>
