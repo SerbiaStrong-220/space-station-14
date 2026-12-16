@@ -54,18 +54,33 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
 
     private void OnUnequipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotUnequippedEvent args)
     {
-        if (!TryComp<ClothingComponent>(ent, out var clothingComp))
-            return;
+        RefreshIgnoreWield(args.EquipTarget);
+    }
 
-        var slots = _inventory.GetSlotEnumerator(args.EquipTarget);
+    private void OnEquipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotEquippedEvent args)
+    {
+        RefreshIgnoreWield(args.EquipTarget);
+    }
+
+    private void RefreshWieldModifiers(EntityUid entity)
+    {
+        var held = _hands.EnumerateHeld(entity);
+
+        foreach (var item in held)
+        {
+            if (HasComp<GunWieldBonusComponent>(item))
+                _gun.RefreshModifiers(item);
+        }
+    }
+
+    private void RefreshIgnoreWield(EntityUid target)
+    {
+        var slots = _inventory.GetSlotEnumerator(target);
         var aggregate = false;
         var anySource = false;
 
         while (slots.NextItem(out var worn))
         {
-            if (worn == ent.Owner)
-                continue;
-
             if (!TryComp<IgnoreWieldOnEquipComponent>(worn, out var otherWieldComp))
                 continue;
 
@@ -82,42 +97,17 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
             aggregate |= otherWieldComp.IgnoreWeaponStats;
         }
 
-        if (!anySource && (args.SlotFlags & clothingComp.Slots) != SlotFlags.NONE)
+        if (!anySource)
         {
-            RemComp<IgnoreWieldComponent>(args.EquipTarget);
+            RemComp<IgnoreWieldComponent>(target);
             return;
         }
 
-        if (TryComp<IgnoreWieldComponent>(args.EquipTarget, out var comp)
-        && comp.IgnoreWeaponStats != aggregate)
-        {
-            comp.IgnoreWeaponStats = aggregate;
-            RefreshWieldModifiers(args.EquipTarget);
-        }
-    }
-
-    private void OnEquipped(Entity<IgnoreWieldOnEquipComponent> ent, ref GotEquippedEvent args)
-    {
-        if (!TryComp<ClothingComponent>(ent, out var clothingComp))
+        var comp = EnsureComp<IgnoreWieldComponent>(target);
+        if (comp.IgnoreWeaponStats == aggregate)
             return;
 
-        if ((args.SlotFlags & clothingComp.Slots) == SlotFlags.NONE)
-            return;
-
-        EnsureComp<IgnoreWieldComponent>(args.EquipTarget, out var comp);
-        comp.IgnoreWeaponStats |= ent.Comp.IgnoreWeaponStats;
-
-        RefreshWieldModifiers(args.EquipTarget);
-    }
-
-    private void RefreshWieldModifiers(EntityUid entity)
-    {
-        var held = _hands.EnumerateHeld(entity);
-
-        foreach (var item in held)
-        {
-            if (HasComp<GunWieldBonusComponent>(item))
-                _gun.RefreshModifiers(item);
-        }
+        comp.IgnoreWeaponStats = aggregate;
+        RefreshWieldModifiers(target);
     }
 }
