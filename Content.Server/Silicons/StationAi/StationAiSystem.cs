@@ -175,7 +175,7 @@ public sealed class StationAiSystem : SharedStationAiSystem
         base.OnAiRemove(ent, ref args);
 
         // SS220 Silicon-Manifest begin
-        if (args.Container.ID == StationAiCoreComponent.Container)
+        if (args.Container.ID == StationAiCoreComponent.Container && !TerminatingOrDeleted(args.Entity))
         {
             var manifestEv = new SiliconManifestCoreChangedEvent();
             RaiseLocalEvent(ent.Owner, ref manifestEv);

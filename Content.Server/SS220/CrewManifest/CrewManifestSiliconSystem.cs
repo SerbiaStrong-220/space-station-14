@@ -27,6 +27,7 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
     {
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn);
         SubscribeLocalEvent<StationAiCoreComponent, SiliconManifestCoreChangedEvent>(OnAiCoreChanged);
+        SubscribeLocalEvent<StationAiHeldComponent, EntityTerminatingEvent>(OnAiTerminating);
         SubscribeLocalEvent<EntityRenamedEvent>(OnEntityRenamed);
         SubscribeLocalEvent<SiliconManifestMemberComponent, EntityTerminatingEvent>(OnBorgTerminating);
     }
@@ -89,8 +90,11 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
             if (_station.GetOwningStation(coreUid) != station)
                 continue;
 
-            if (!_stationAi.TryGetHeld((coreUid, (StationAiHolderComponent?)holder), out var aiUid))
+            if (!_stationAi.TryGetHeld((coreUid, (StationAiHolderComponent?)holder), out var aiUid) ||
+                TerminatingOrDeleted(aiUid.Value))
+            {
                 continue;
+            }
 
             entries.Add(new SyntheticManifestEntry(
                 MetaData(aiUid.Value).EntityName,
@@ -165,6 +169,18 @@ public sealed partial class CrewManifestSiliconSystem : EntitySystem
     {
         if (_station.GetOwningStation(ent.Owner) is { } station)
             RaiseManifestChanged(station);
+    }
+
+    private void OnAiTerminating(Entity<StationAiHeldComponent> ent, ref EntityTerminatingEvent args)
+    {
+        if (!_stationAi.TryGetCore(ent.Owner, out var core) ||
+            _station.GetOwningStation(core.Owner) is not { } station ||
+            TerminatingOrDeleted(station))
+        {
+            return;
+        }
+
+        RaiseManifestChanged(station);
     }
 
     private void OnBorgTerminating(Entity<SiliconManifestMemberComponent> ent, ref EntityTerminatingEvent args)
