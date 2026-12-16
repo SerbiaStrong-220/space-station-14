@@ -62,9 +62,9 @@ public sealed partial class PdaIdPainterBoundUserInterface : BoundUserInterface
         if (_window?.PdaAndIds == null)
             return;
 
-        if (EntMan.TryGetComponent<PdaIdPainterTargetComponent>(targetId, out var idComp) && idComp.NewProto is { } paintedId)
+        if (EntMan.TryGetComponent<PdaIdPainterTargetComponent>(targetId, out var idComp))
         {
-            chosenId = paintedId;
+            chosenId = idComp.NewProto;
         }
         else
         {
