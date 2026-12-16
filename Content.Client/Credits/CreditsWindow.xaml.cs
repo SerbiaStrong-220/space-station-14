@@ -380,9 +380,7 @@ public sealed partial class CreditsWindow : DefaultWindow
             AddSection(Loc.GetString("credits-window-special-thanks-section-title"), "SpecialThanks.txt", true);
         }
 
-        var linkGithub = _cfg.GetCVar(CCVars.InfoLinksGithub);
-
-        linkGithub = ss220
+        var linkGithub = ss220
             ? "https://github.com/SerbiaStrong-220/space-station-14"
             : _cfg.GetCVar(CCVars.InfoLinksGithub);
         // SS220 add contributors end
