@@ -15,11 +15,6 @@
       - state: box
       - state: holo
 
-- type: soundCollection
-  id: RequiemSound
-  files:
-    - /Audio/SS220/Music/Requiem.ogg
-
 - type: entity
   parent: BaseItem
   id: ReinforcementRadioSyndicateFake
@@ -30,12 +25,5 @@
     - type: Sprite
       sprite: Objects/Devices/communication.rsi
       state: old-radio
-    - type: EmitSoundOnUse
-      sound:
-        collection: RequiemSound
-        params:
-          volume: -10
-    - type: UseDelay
-      delay: 300.0
     - type: StaticPrice
       price: 5
