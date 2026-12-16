@@ -63,9 +63,9 @@ public sealed class CrewManifestSystem : EntitySystem
         UpdateEuis(ev.Station);
     }
 
-    private void OnStationTerminating(EntityUid uid, StationDataComponent component, ref EntityTerminatingEvent args)
+    private void OnStationTerminating(Entity<StationDataComponent> ent, ref EntityTerminatingEvent args)
     {
-        _cachedEntries.Remove(uid);
+        _cachedEntries.Remove(ent.Owner);
     }
     // SS220 Silicon-Manifest end
 
