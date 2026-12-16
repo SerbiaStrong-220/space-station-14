@@ -34,10 +34,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private const SlotFlags ClothingSlots = SlotFlags.HEAD | SlotFlags.MASK | SlotFlags.EYES |
         SlotFlags.OUTERCLOTHING | SlotFlags.INNERCLOTHING | SlotFlags.NECK | SlotFlags.GLOVES | SlotFlags.FEET;
 
-    public Action<(ProtoId<ShlepaRewardGroupPrototype>, EntProtoId)?>? OnPurchase;
+    public event Action<ProtoId<ShlepaRewardGroupPrototype>, EntProtoId>? OnPurchase;
 
     private readonly ShlepovendSystem _shlepovendSys;
-    private readonly List<ShlepovendItemButton> _items = new();
     private readonly ButtonGroup _categories = new(false);
     private readonly ButtonGroup _tiers = new(false);
     private readonly int _roundTokens;
@@ -80,9 +79,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
         DiscordButton.Visible = !string.IsNullOrEmpty(discordLink);
         DiscordButton.OnPressed += _ => _uri.OpenUri(discordLink);
 
+        UpdateState(jobChanged: true);
         FilterCatalog();
-        UpdateTokens();
-        _shlepovendSys.TokensChanged += UpdateTokens;
+        _shlepovendSys.StateChanged += UpdateState;
     }
 
     private void InitializeTokenBar()
@@ -108,9 +107,11 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
         foreach (var group in groups)
         {
-            var hasAccess = group.RequiredRole is { } role && tiers.Any(tier =>
-                group.IsExactRoleRequired ? tier == role : (int) tier >= (int) role);
-            if (group.Rewards.Count == 0 || (!hasAccess && group.IsHiddenOnInsufficient))
+            if (group.Rewards.Count == 0)
+                continue;
+
+            var hasAccess = SharedShlepovendSystem.HasRequiredTier(group, tiers);
+            if (!hasAccess && group.IsHiddenOnInsufficient)
                 continue;
 
             var tier = group.RequiredRole switch
@@ -127,10 +128,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
             foreach (var id in group.Rewards.Keys)
             {
-                var item = new ShlepovendItemButton(group, id, hasAccess, tier) { Group = selection };
+                var item = new ShlepovendItemButton(group, _prototype.Index(id), hasAccess, tier) { Group = selection };
                 item.OnPressed += _ => SelectItem(item);
-                Items.AddChild(item);
-                _items.Add(item);
+                Catalog.Items.AddChild(item);
             }
         }
     }
@@ -152,6 +152,14 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private void AddCategories()
     {
+        var slots = SlotFlags.NONE;
+        var hasOther = false;
+        foreach (ShlepovendItemButton item in Catalog.Items.Children)
+        {
+            slots |= item.Slots;
+            hasOther |= MatchesCategory(item, SlotFlags.NONE);
+        }
+
         AddCategory(SlotFlags.All, "shlepovend-category-all", "briefcase");
         AddCategory(SlotFlags.HEAD, "shlepovend-category-head", "hat-cowboy");
         AddCategory(SlotFlags.MASK, "shlepovend-category-mask", "mask");
@@ -162,23 +170,26 @@ public sealed partial class ShlepovendWindow : FancyWindow
         AddCategory(SlotFlags.GLOVES, "shlepovend-category-hands", "hands");
         AddCategory(SlotFlags.FEET, "shlepovend-category-feet", "shoe-prints");
         AddCategory(SlotFlags.NONE, "shlepovend-category-other", "question");
-    }
 
-    private void AddCategory(SlotFlags category, LocId caption, string icon)
-    {
-        if (category != SlotFlags.All && !_items.Exists(item => MatchesCategory(item, category)))
-            return;
+        void AddCategory(SlotFlags category, LocId caption, string icon)
+        {
+            if (category == SlotFlags.NONE && !hasOther)
+                return;
 
-        var tab = new ShlepovendGroup(Loc.GetString(caption), icon)
-        {
-            Group = _categories,
-        };
-        tab.OnPressed += _ =>
-        {
-            _category = category;
-            FilterCatalog();
-        };
-        Categories.AddChild(tab);
+            if (category is not (SlotFlags.All or SlotFlags.NONE) && (slots & category) == 0)
+                return;
+
+            var tab = new ShlepovendGroup(Loc.GetString(caption), icon)
+            {
+                Group = _categories,
+            };
+            tab.OnPressed += _ =>
+            {
+                _category = category;
+                FilterCatalog();
+            };
+            Categories.AddChild(tab);
+        }
     }
 
     private static bool MatchesCategory(ShlepovendItemButton item, SlotFlags category)
@@ -191,17 +202,17 @@ public sealed partial class ShlepovendWindow : FancyWindow
         };
     }
 
-    private void FilterCatalog()
+    private void FilterCatalog(bool resetScroll = true)
     {
         var query = Search.Text.Trim();
         var count = 0;
         ShlepovendItemButton? first = null;
-        foreach (var item in _items)
+        foreach (ShlepovendItemButton item in Catalog.Items.Children)
         {
             item.Visible = MatchesCategory(item, _category)
                 && (_selectedTier == null || item.RewardGroup == _selectedTier)
                 && (!AvailableOnly.Pressed || CanBuy(item))
-                && (item.ItemName.Contains(query, StringComparison.CurrentCultureIgnoreCase)
+                && (query.Length == 0 || item.ItemName.Contains(query, StringComparison.CurrentCultureIgnoreCase)
                     || item.RewardGroup.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
             if (!item.Visible)
                 continue;
@@ -212,15 +223,20 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
         CatalogTitle.Text = Loc.GetString("shlepovend-catalog", ("count", count));
         NoResults.Visible = first == null;
-        Catalog.VScroll = 0;
+        if (resetScroll)
+            Catalog.VScroll = 0;
+
         SelectItem(_selected is { Visible: true } ? _selected : first);
     }
 
     private void SelectItem(ShlepovendItemButton? item)
     {
+        if (item != null && item == _selected)
+            return;
+
         _selected = item;
         Details.Visible = item != null;
-        Preview.SetEntity(item?.Item);
+        Preview.SetEntity(item?.EnsureItem());
         if (item == null)
             return;
 
@@ -255,24 +271,35 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private void OnBuyPressed(BaseButton.ButtonEventArgs args)
     {
         if (_selected is { } item && CanBuy(item))
-            OnPurchase?.Invoke((item.RewardGroup.ID, item.ItemPrototypeId));
+            OnPurchase?.Invoke(item.RewardGroup.ID, item.ItemPrototypeId);
     }
 
-    private void UpdateTokens()
+    private void UpdateState(bool jobChanged)
     {
+        if (jobChanged)
+        {
+            foreach (ShlepovendItemButton item in Catalog.Items.Children)
+                item.UpdateAccess(_shlepovendSys.Job);
+        }
+
         var tokens = _shlepovendSys.Tokens;
         TokenBar.Value = tokens;
         TokensLabel.Text = Loc.GetString("shlepovend-tokens-left", ("tokens", tokens), ("total", _roundTokens));
         if (AvailableOnly.Pressed)
-            FilterCatalog();
-        else
-            UpdateBuyButton();
+        {
+            var previous = _selected;
+            FilterCatalog(resetScroll: false);
+            if (_selected != previous)
+                return;
+        }
+
+        UpdateBuyButton();
     }
 
     protected override void Dispose(bool disposing)
     {
         if (disposing)
-            _shlepovendSys.TokensChanged -= UpdateTokens;
+            _shlepovendSys.StateChanged -= UpdateState;
 
         base.Dispose(disposing);
     }

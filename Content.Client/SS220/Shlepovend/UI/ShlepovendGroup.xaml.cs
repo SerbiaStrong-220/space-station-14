@@ -9,6 +9,11 @@ namespace Content.Client.SS220.Shlepovend.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ShlepovendGroup : ContainerButton
 {
+    private static readonly Color PressedColor = Color.FromHex("#464139");
+    private static readonly Color HoverColor = Color.FromHex("#3F3F3E");
+    private static readonly Color NormalColor = Color.FromHex("#232325");
+    private static readonly Color SelectedBorder = Color.FromHex("#D8B875");
+
     private readonly StyleBoxFlat _style = new() { BorderThickness = new Thickness(0, 0, 0, 2) };
 
     public ShlepovendGroup(string caption, string? icon = null)
@@ -26,10 +31,10 @@ public sealed partial class ShlepovendGroup : ContainerButton
         base.DrawModeChanged();
         _style.BackgroundColor = DrawMode switch
         {
-            DrawModeEnum.Pressed => Color.FromHex("#464139"),
-            DrawModeEnum.Hover => Color.FromHex("#3F3F3E"),
-            _ => Color.FromHex("#232325"),
+            DrawModeEnum.Pressed => PressedColor,
+            DrawModeEnum.Hover => HoverColor,
+            _ => NormalColor,
         };
-        _style.BorderColor = Pressed ? Color.FromHex("#D8B875") : _style.BackgroundColor;
+        _style.BorderColor = Pressed ? SelectedBorder : _style.BackgroundColor;
     }
 }

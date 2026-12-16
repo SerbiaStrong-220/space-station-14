@@ -1,3 +1,4 @@
+using Content.Shared.Roles;
 using Content.Shared.SS220.Discord;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -42,26 +43,32 @@ public abstract partial class SharedShlepovendSystem : EntitySystem
         return null;
     }
 
-    public bool RoleExists(SponsorTier role)
+    public static bool HasRequiredTier(ShlepaRewardGroupPrototype group, SponsorTier[] tiers)
     {
-        if (!_prototype.TryGetInstances<ShlepaRewardGroupPrototype>(out var protos))
+        if (group.RequiredRole is not { } role)
             return false;
 
-        // Try to get a role proto with a corresponding enum
-        foreach (var (_, proto) in protos)
+        foreach (var tier in tiers)
         {
-            if (proto.RequiredRole != null && proto.RequiredRole == role)
+            if (group.IsExactRoleRequired ? tier == role : tier >= role)
                 return true;
         }
 
         return false;
     }
+
+    public static bool IsJobAllowed(ShlepaRewardGroupPrototype group, EntProtoId item, ProtoId<JobPrototype>? job)
+    {
+        return !group.RequiredJobs.TryGetValue(item, out var jobs)
+            || job is { } id && jobs.Contains(id);
+    }
 }
 
 [Serializable, NetSerializable]
-public sealed class ShlepovendTokenAmountMsg : EntityEventArgs
+public sealed class ShlepovendStateMsg : EntityEventArgs
 {
-    public int Tokens = 0;
+    public int Tokens;
+    public ProtoId<JobPrototype>? Job;
 }
 
 [Serializable, NetSerializable]
