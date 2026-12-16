@@ -1,13 +1,4 @@
 ﻿Entries:
-- author: VictorBoum
-  changes:
-  - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0430 \u043D\u043E\u0432\
-      \u0430\u044F \u0438\u0433\u0440\u043E\u0432\u0430\u044F \u043A\u0430\u0440\u0442\
-      \u0430 Tox!"
-    type: Add
-  id: 1365
-  time: '2026-01-23T20:55:49.0000000+00:00'
-  url: https://github.com/SerbiaStrong-220/space-station-14/pull/3845
 - author: Motoiks
   changes:
   - message: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u044B \u0441\u043F\u0440\
@@ -9655,3 +9646,13 @@
   id: 1864
   time: '2026-12-14T16:17:09.0000000+00:00'
   url: https://github.com/SerbiaStrong-220/space-station-14/pull/4917
+- author: psykana
+  changes:
+  - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0430 \u043A\u043E\u043D\
+      \u0441\u043E\u043B\u044C \u043D\u0430\u0431\u043B\u044E\u0434\u0435\u043D\u0438\
+      \u044F \u0426\u0435\u043D\u0442\u0440\u0430\u043B\u044C\u043D\u043E\u0433\u043E\
+      \ \u041A\u043E\u043C\u0430\u043D\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+    type: Add
+  id: 1865
+  time: '2026-12-16T11:51:53.0000000+00:00'
+  url: https://github.com/SerbiaStrong-220/space-station-14/pull/4624
