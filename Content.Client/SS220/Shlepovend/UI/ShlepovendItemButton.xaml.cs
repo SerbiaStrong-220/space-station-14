@@ -56,16 +56,19 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         ItemName = prototype.Name;
         Description = prototype.Description;
         NameLabel.Text = ItemName;
-        PriceLabel.Text = Price.ToString();
+        PriceLabel.Text = Loc.GetString("shlepovend-price", ("tokens", Price));
         TierLabel.Text = tier;
-        ToolTip = ItemName + Environment.NewLine + group.Name + Environment.NewLine
-            + Loc.GetString("shlepovend-price", ("tokens", Price));
+        ToolTip = ItemName + Environment.NewLine + group.Name + Environment.NewLine + PriceLabel.Text;
     }
 
     public void UpdateAccess(ProtoId<JobPrototype>? job)
     {
         HasAccess = _hasTier && SharedShlepovendSystem.IsJobAllowed(RewardGroup, ItemPrototypeId, job);
-        Locked.Visible = !HasAccess;
+    }
+
+    public void SetAvailable(bool available)
+    {
+        Dimmer.Visible = !available;
     }
 
     public EntityUid EnsureItem()

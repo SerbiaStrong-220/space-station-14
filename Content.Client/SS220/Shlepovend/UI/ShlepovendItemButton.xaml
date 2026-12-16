@@ -5,13 +5,9 @@
                  SetSize="102 118" Margin="0 0 5 5" RectClipContent="True" ModulateSelfOverride="#FFFFFF">
     <BoxContainer Orientation="Vertical" SeparationOverride="0">
         <BoxContainer Margin="5 0" SetHeight="22" SeparationOverride="3">
-            <Control SetWidth="14">
-                <TextureRect Name="Locked" TexturePath="/Textures/SS220/Interface/Shlepovend/lock.svg.png"
-                             SetSize="14 14" VerticalAlignment="Center" Modulate="#CEC9C0"/>
-            </Control>
             <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="#F3CB74"/>
             <Label Name="PriceLabel" HorizontalExpand="True" Align="Right" VerticalAlignment="Center"
-                   StyleClasses="LabelKeyText" FontColorOverride="#F0E9DB"/>
+                   StyleClasses="LabelSubText" FontColorOverride="#F0E9DB"/>
         </BoxContainer>
         <SpriteView Name="ItemView" Scale="2 2" VerticalExpand="True" HorizontalAlignment="Center"/>
         <PanelContainer SetHeight="22">
@@ -21,4 +17,9 @@
             <Label Name="NameLabel" Margin="4 0" Align="Center" ClipText="True" StyleClasses="LabelSmall"/>
         </PanelContainer>
     </BoxContainer>
+    <PanelContainer Name="Dimmer" MouseFilter="Ignore" Visible="False">
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="#00000066"/>
+        </PanelContainer.PanelOverride>
+    </PanelContainer>
 </ContainerButton>

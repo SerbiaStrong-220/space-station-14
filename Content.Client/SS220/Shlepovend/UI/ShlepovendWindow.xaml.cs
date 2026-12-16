@@ -1,8 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using System.Linq;
+using System.Numerics;
 using Content.Client.Message;
 using Content.Client.Resources;
 using Content.Client.SS220.Discord;
+using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
 using Content.Shared.Inventory;
@@ -15,8 +17,10 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
+using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Client.SS220.Shlepovend.UI;
@@ -24,6 +28,7 @@ namespace Content.Client.SS220.Shlepovend.UI;
 [GenerateTypedNameReferences]
 public sealed partial class ShlepovendWindow : FancyWindow
 {
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IConfigurationManager _conf = default!;
@@ -41,6 +46,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private readonly ButtonGroup _tiers = new(false);
     private readonly int _roundTokens;
     private ShlepovendItemButton? _selected;
+    private (TimeSpan Time, Vector2 Position)? _lastClick;
     private SlotFlags _category = SlotFlags.All;
     private ShlepaRewardGroupPrototype? _selectedTier;
 
@@ -70,7 +76,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         AddCategories();
         Search.OnTextChanged += _ => FilterCatalog();
         AvailableOnly.OnToggled += _ => FilterCatalog();
-        Buy.OnPressed += OnBuyPressed;
+        Buy.OnPressed += _ => TryBuySelected();
 
         var boostyLink = _conf.GetCVar(CCVars220.InfoLinksBoosty);
         BoostyButton.Visible = !string.IsNullOrEmpty(boostyLink);
@@ -101,7 +107,6 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private void AddItems(SponsorTier[] tiers)
     {
         AddTierButton(Loc.GetString("shlepovend-category-all"), null);
-        var selection = new ButtonGroup(false);
         var groups = _prototype.EnumeratePrototypes<ShlepaRewardGroupPrototype>()
             .OrderBy(group => group.RequiredRole);
 
@@ -128,8 +133,8 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
             foreach (var id in group.Rewards.Keys)
             {
-                var item = new ShlepovendItemButton(group, _prototype.Index(id), hasAccess, tier) { Group = selection };
-                item.OnPressed += _ => SelectItem(item);
+                var item = new ShlepovendItemButton(group, _prototype.Index(id), hasAccess, tier);
+                item.OnPressed += OnItemPressed;
                 Catalog.Items.AddChild(item);
             }
         }
@@ -204,6 +209,10 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private void FilterCatalog(bool resetScroll = true)
     {
+        _lastClick = null;
+        if (Search.Text.Length == 0) Search.AddStyleClass(StyleClass.Italic);
+        else if (Search.HasStyleClass(StyleClass.Italic)) Search.RemoveStyleClass(StyleClass.Italic);
+
         var query = Search.Text.Trim();
         var count = 0;
         ShlepovendItemButton? first = null;
@@ -229,10 +238,31 @@ public sealed partial class ShlepovendWindow : FancyWindow
         SelectItem(_selected is { Visible: true } ? _selected : first);
     }
 
+    private void OnItemPressed(BaseButton.ButtonEventArgs args)
+    {
+        var item = (ShlepovendItemButton) args.Button;
+        var now = _timing.RealTime;
+        var position = args.Event.PointerLocation.Position;
+        if (item == _selected && _lastClick is { } last
+            && now - last.Time <= TimeSpan.FromMilliseconds(_conf.GetCVar(CVars.DoubleClickDelay))
+            && (position - last.Position).IsShorterThan(_conf.GetCVar(CVars.DoubleClickRange)))
+        {
+            TryBuySelected();
+            return;
+        }
+
+        SelectItem(item);
+        _lastClick = (now, position);
+    }
+
     private void SelectItem(ShlepovendItemButton? item)
     {
         if (item != null && item == _selected)
             return;
+
+        // ButtonGroup suppresses OnPressed on the selected card, including the second click.
+        if (_selected != null)
+            _selected.Pressed = false;
 
         _selected = item;
         Details.Visible = item != null;
@@ -268,18 +298,21 @@ public sealed partial class ShlepovendWindow : FancyWindow
                 : Loc.GetString("shlepovend-buy", ("tokens", _selected.Price));
     }
 
-    private void OnBuyPressed(BaseButton.ButtonEventArgs args)
+    private void TryBuySelected()
     {
+        _lastClick = null;
         if (_selected is { } item && CanBuy(item))
             OnPurchase?.Invoke(item.RewardGroup.ID, item.ItemPrototypeId);
     }
 
     private void UpdateState(bool jobChanged)
     {
-        if (jobChanged)
+        foreach (ShlepovendItemButton item in Catalog.Items.Children)
         {
-            foreach (ShlepovendItemButton item in Catalog.Items.Children)
+            if (jobChanged)
                 item.UpdateAccess(_shlepovendSys.Job);
+
+            item.SetAvailable(CanBuy(item));
         }
 
         var tokens = _shlepovendSys.Tokens;

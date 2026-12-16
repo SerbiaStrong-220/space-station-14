@@ -13,8 +13,6 @@
         <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
             <BoxContainer SeparationOverride="8">
                 <Label Text="{Loc 'shlepovend-categories'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="6 0" HorizontalExpand="True"/>
-                <TextureRect TexturePath="/Textures/SS220/Interface/Shlepovend/id-card.svg.png"
-                             SetSize="18 18" VerticalAlignment="Center" Modulate="#D6D1C8"/>
                 <BoxContainer Name="TierButtons" SetWidth="272" SeparationOverride="2"/>
                 <CheckBox Name="AvailableOnly" Text="{Loc 'shlepovend-available-only'}"/>
                 <LineEdit Name="Search" SetWidth="250" PlaceHolder="{Loc 'shlepovend-search'}"/>
