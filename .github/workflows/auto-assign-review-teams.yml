@@ -95,6 +95,22 @@ jobs:
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner, repo, pull_number: pr.number, per_page: 100
             });
+            let timeline = [];
+            try {
+              timeline = await github.paginate(github.rest.issues.listEventsForTimeline, {
+                owner, repo, issue_number: pr.number, per_page: 100
+              });
+            } catch (error) {
+              core.warning(`#${pr.number}: failed to load review request history; deferred: ${error.message}`);
+              continue;
+            }
+            const removedReviewers = new Set();
+            for (const event of timeline) {
+              const reviewer = event.requested_reviewer?.login;
+              if (!reviewer) continue;
+              if (event.event === 'review_request_removed') removedReviewers.add(reviewer);
+              if (event.event === 'review_requested') removedReviewers.delete(reviewer);
+            }
             const involved = new Set([
               ...pr.requested_reviewers.map(reviewer => reviewer.login),
               ...reviews.filter(review => review.state !== 'DISMISSED' && review.state !== 'PENDING')
@@ -118,6 +134,7 @@ jobs:
               }
               const candidates = members.filter(member => member.login !== pr.user.login
                 && member.type !== 'Bot'
+                && !removedReviewers.has(member.login)
                 && (!pr.reviewSize.huge || getLoad(member.login).huge === 0));
               candidates.sort((a, b) => getLoad(a.login).weight - getLoad(b.login).weight
                 || getLoad(a.login).huge - getLoad(b.login).huge
@@ -129,9 +146,14 @@ jobs:
               }
               const reviewer = candidates[0].login;
               // Reserve capacity only after GitHub accepts the request.
-              await github.rest.pulls.requestReviewers({
-                owner, repo, pull_number: pr.number, reviewers: [reviewer]
-              });
+              try {
+                await github.rest.pulls.requestReviewers({
+                  owner, repo, pull_number: pr.number, reviewers: [reviewer]
+                });
+              } catch (error) {
+                core.warning(`#${pr.number}: failed to assign ${reviewer} (${team}): ${error.message}`);
+                continue;
+              }
               involved.add(reviewer);
               const load = getLoad(reviewer);
               load.weight += pr.reviewSize.weight;

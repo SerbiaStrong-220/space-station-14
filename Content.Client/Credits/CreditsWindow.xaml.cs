@@ -364,7 +364,7 @@ public sealed partial class CreditsWindow : DefaultWindow
             ss14ContributorsContainer.AddChild(label);
         }
 
-        // SS220 contributors begin
+        // SS220 add contributors begin
         // Contributors have their own list; keep the upstream credits unchanged.
         if (ss220)
         {

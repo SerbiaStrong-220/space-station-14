@@ -3,9 +3,8 @@
 name: Update SS220 contributors
 
 on:
-  pull_request_target:
-    branches: [master]
-    types: [closed]
+  schedule:
+    - cron: 0 0 * * 0
   workflow_dispatch:
 
 permissions:
@@ -18,9 +17,7 @@ concurrency:
 
 jobs:
   update-credits:
-    if: >-
-      github.repository == 'SerbiaStrong-220/space-station-14' &&
-      (github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true)
+    if: github.repository == 'SerbiaStrong-220/space-station-14'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
@@ -29,15 +26,7 @@ jobs:
           ref: master
           fetch-depth: 1
 
-      - name: Add merged PR author
-        if: github.event_name == 'pull_request_target' && github.event.pull_request.user.type == 'User'
-        shell: pwsh
-        env:
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: Tools/add_ss220_contributor.ps1 -Login $env:PR_AUTHOR -Path Resources/Credits/SS220GitHub.txt
-
       - name: Rebuild merged PR authors
-        if: github.event_name == 'workflow_dispatch'
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
