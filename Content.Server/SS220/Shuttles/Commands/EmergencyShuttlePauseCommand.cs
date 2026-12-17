@@ -10,7 +10,7 @@ using Robust.Shared.IoC;
 namespace Content.Server.SS220.Shuttles.Commands;
 
 [AdminCommand(AdminFlags.Round)]
-public sealed class EmergencyShuttlePauseCommand : LocalizedCommands
+public sealed partial class EmergencyShuttlePauseCommand : LocalizedCommands
 {
     [Dependency] private IEntitySystemManager _systems = default!;
 
