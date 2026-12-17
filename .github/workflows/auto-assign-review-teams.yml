@@ -135,6 +135,7 @@ jobs:
               continue;
             }
             for (const review of reviews) {
+              if (review.user == null) continue;
               if (review.state !== 'DISMISSED' && review.state !== 'PENDING') involved.add(review.user.login);
             }
             const teamsNeedingReview = pendingTeams.filter(team =>
@@ -182,8 +183,12 @@ jobs:
                     owner, repo, pull_number: pr.number, reviewers: [reviewer]
                   });
                 } catch (error) {
-                  core.warning(`#${pr.number}: failed to assign ${reviewer} (${team}); trying next candidate: ${error.message}`);
-                  continue;
+                  if (error.status === 401 || error.status === 403 || error.status === 429)
+                    throw error;
+
+                  core.warning(`#${pr.number}: failed to assign ${reviewer} (${team}): ${error.message}`);
+                  if (error.status === 422) continue;
+                  break;
                 }
                 involved.add(reviewer);
                 const load = getLoad(reviewer);
