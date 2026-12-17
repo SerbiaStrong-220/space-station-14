@@ -177,7 +177,7 @@ public sealed partial class TtsProviderVoiceSelectorWindow : DefaultWindow
 
                 var voicePassSearch = categoryPassSearch ||
                     voiceEntry.Voice.ID.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                    voiceEntry.Voice.LocalizedName.Contains(searchText, StringComparison.CurrentCultureIgnoreCase);
+                    voiceEntry.Voice.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase);
 
                 var voicePassSex = sexCheckData == null ||
                     _tts.IsPassVoiceRequirements(voiceEntry.Voice, sexCheckData.Value);
