@@ -14,15 +14,17 @@ public sealed partial class TeleportLocationsSystem
     /// </summary>
     private bool IsStationTeleportPoint(EntityUid uid, WarpPointComponent warp)
     {
-        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid)
-            || string.IsNullOrWhiteSpace(warp.Location)
-            || _whitelist.IsWhitelistPass(warp.Blacklist, uid))
-        {
+        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
             return false;
-        }
+
+        if (string.IsNullOrWhiteSpace(warp.Location))
+            return false;
 
         var destinationMap = Transform(uid).MapUid;
         if (destinationMap == null)
+            return false;
+
+        if (_whitelist.IsWhitelistPass(warp.Blacklist, uid))
             return false;
 
         var grids = EntityQueryEnumerator<BecomesStationComponent, StationMemberComponent, TransformComponent>();
