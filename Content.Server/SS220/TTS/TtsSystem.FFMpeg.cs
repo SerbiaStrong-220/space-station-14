@@ -55,7 +55,7 @@ public partial class TtsSystem
             FFMpegProcessingTimings.WithLabels(kind.ToString(), "error").Observe((DateTime.UtcNow - startTime).TotalSeconds);
 
             outputStream.Dispose();
-            return null;
+            throw;
         }
 
         FFMpegProcessingTimings.WithLabels(kind.ToString(), "success").Observe((DateTime.UtcNow - startTime).TotalSeconds);
