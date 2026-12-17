@@ -38,6 +38,7 @@
     slot: outerClothing
     requiredSlot: back
     clothingPrototype: ClothingOuterHardsuitLightBlueshield
+  - type: ToggleableClothingReplacement
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

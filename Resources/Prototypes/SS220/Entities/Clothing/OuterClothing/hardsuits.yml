@@ -31,6 +31,7 @@
     damageCoefficient: 0.8
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLightBlueshield
+  - type: ToggleableClothingReplacement
 
 - type: entity
   parent: ClothingOuterHardsuitBase
@@ -63,6 +64,7 @@
     damageCoefficient: 0.4
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLightBlueshield
+  - type: ToggleableClothingReplacement
 
 #Security Pilot Hardsuit
 - type: entity
