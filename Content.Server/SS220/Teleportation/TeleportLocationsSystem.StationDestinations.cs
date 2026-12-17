@@ -12,19 +12,19 @@ public sealed partial class TeleportLocationsSystem
     /// Scrolls may target warp points anywhere on a map containing the main grids of a gameplay station.
     /// Rechecked on use because a point or station can change maps after the menu is opened.
     /// </summary>
-    private bool IsStationTeleportPoint(EntityUid uid, WarpPointComponent warp)
+    private bool IsStationTeleportPoint(Entity<WarpPointComponent> ent)
     {
-        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+        if (TerminatingOrDeleted(ent.Owner) || EntityManager.IsQueuedForDeletion(ent.Owner))
             return false;
 
-        if (string.IsNullOrWhiteSpace(warp.Location))
+        if (string.IsNullOrWhiteSpace(ent.Comp.Location))
             return false;
 
-        var destinationMap = Transform(uid).MapUid;
+        var destinationMap = Transform(ent.Owner).MapUid;
         if (destinationMap == null)
             return false;
 
-        if (_whitelist.IsWhitelistPass(warp.Blacklist, uid))
+        if (_whitelist.IsWhitelistPass(ent.Comp.Blacklist, ent.Owner))
             return false;
 
         var grids = EntityQueryEnumerator<BecomesStationComponent, StationMemberComponent, TransformComponent>();

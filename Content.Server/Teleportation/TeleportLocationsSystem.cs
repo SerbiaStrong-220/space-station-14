@@ -43,7 +43,7 @@ public sealed partial class TeleportLocationsSystem : SharedTeleportLocationsSys
         //SS220-station-teleport-scroll begin
         if (!TryGetEntity(args.NetEnt, out var destination)
             || !TryComp(destination, out WarpPointComponent? warp)
-            || !IsStationTeleportPoint(destination.Value, warp))
+            || !IsStationTeleportPoint((destination.Value, warp)))
         {
             return;
         }
@@ -70,7 +70,7 @@ public sealed partial class TeleportLocationsSystem : SharedTeleportLocationsSys
 
         while (allEnts.MoveNext(out var warpEnt, out var warpPointComp))
         {
-            if (!IsStationTeleportPoint(warpEnt, warpPointComp)) //SS220-station-teleport-scroll
+            if (!IsStationTeleportPoint((warpEnt, warpPointComp))) //SS220-station-teleport-scroll
                 continue;
 
             ent.Comp.AvailableWarps.Add(new TeleportPoint(warpPointComp.Location!, GetNetEntity(warpEnt))); //SS220-station-teleport-scroll
