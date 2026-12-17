@@ -34,7 +34,7 @@
 - type: entity
   id: SetCaseBlueshieldPrimaryWeapon
   parent: SetSelectorBriefcaseBase
-  name: blueshield primary gun case
+  name: blueshield weapon case
   suffix: Set selector
   components:
   - type: Sprite
@@ -47,4 +47,5 @@
     possibleSets:
     - WeaponBlasterKRSSet
     - WeaponDrozdSet
+    - WeaponRifleCommandoSet
     - BlueshieldCombatStaffSet

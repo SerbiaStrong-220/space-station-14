@@ -27,6 +27,19 @@
   - MagazinePistolSubMachineGun
 
 - type: selectableSet
+  id: WeaponRifleCommandoSet
+  name: selectable-set-weapon-commando-name
+  description: selectable-set-weapon-commando-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Guns/Rifles/commando.rsi
+    state: icon
+  content:
+  - WeaponRifleCommando
+  - MagazineRifle
+  - MagazineRifle
+  - MagazineRifle
+
+- type: selectableSet
   id: BlueshieldCombatStaffSet
   name: selectable-set-blueshield-combat-staff-name
   description: selectable-set-blueshield-combat-staff-description

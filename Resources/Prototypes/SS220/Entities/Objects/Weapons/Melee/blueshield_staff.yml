@@ -82,7 +82,8 @@
     wideAnimationRotation: -135
     attackRate: 1.5
     angle: 100
-    range: 1
+    range: 1.8
+    bluntStaminaDamageFactor: 0
     damage:
       types:
         Blunt: 7
@@ -96,8 +97,25 @@
     startingCharge: 1000
   - type: BatterySelfRecharger
     autoRechargeRate: 40
-  - type: Reflect
-    reflectProbProjectile: 0.4
-    spreadProjectile: 220
+  - type: AltBlocking
+    rangeBlockProb: 0
+    meleeBlockProb: 0
+    activeRangeBlockProb: 0.75
+    activeMeleeBlockProb: 0.8
+  - type: ToggleBlockingChance
+    toggledRangeBlockProb: 0
+    toggledMeleeBlockProb: 0
+  - type: Damageable
+    damageContainer: Invulnerable
+  - type: ArmorBlock
+  - type: AltArmor
+    tresholdDict:
+      Piercing: 42
+      Blunt: 25
+      Heat: 30
+      Slash: 25
+      Radiation: 1000
+      Poison: 1000
+      Caustic: 1000
   - type: StaticPrice
     price: 500

@@ -21,6 +21,9 @@ selectable-set-weapon-blaster-krs-description = Бластерная винто�
 selectable-set-weapon-drozd-name = Набор Дрозд
 selectable-set-weapon-drozd-description = Пистолет-пулемёт Дрозд (.35 авто) и три магазина к нему.
 
+selectable-set-weapon-commando-name = Набор Коммандо
+selectable-set-weapon-commando-description = Модифицированный Лектер и три магазина к нему.
+
 selectable-set-blueshield-combat-staff-name = Набор электропосоха
 selectable-set-blueshield-combat-staff-description = Боевой электропосох «Синего Щита». Включается, только если держать его двумя руками, и сам подзаряжается.
 
