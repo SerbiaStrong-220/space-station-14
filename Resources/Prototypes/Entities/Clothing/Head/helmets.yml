@@ -13,6 +13,14 @@
     layers:
       HeadTop : HEAD
       HeadSide : HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: ClothingHeadHelmetBase
@@ -157,6 +165,14 @@
     layers:
       Hair: HEAD
       Snout: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Janitorial Bombsuit Helmet
 - type: entity
@@ -240,6 +256,14 @@
   - type: HideLayerClothing
     layers:
       Hair: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Materials/metal_pick_up.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Materials/metal_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Thunderdome Helmet
 - type: entity
@@ -300,6 +324,14 @@
     layers:
       Hair: HEAD
       Snout: HEAD
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Atmos Fire Helmet
 - type: entity
@@ -332,6 +364,14 @@
       Hair: HEAD
       Snout: HEAD
   - type: BreathMask
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Helmet/helmet_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Chitinous Helmet
 - type: entity
@@ -438,10 +478,8 @@
   description: An armored helmet for use with the syndicate raid suit. Very stylish.
   components:
   - type: Sprite
-    # sprite: Clothing/Head/Helmets/syndie-raid.rsi #ss220 raid suit resprite
     sprite: SS220/Clothing/Head/Helmets/syndie-raid-helmet.rsi #ss220 raid suit resprite
   - type: Clothing
-    # sprite: Clothing/Head/Helmets/syndie-raid.rsi #ss220 raid suit resprite
     sprite: SS220/Clothing/Head/Helmets/syndie-raid-helmet.rsi #ss220 raid suit resprite
   - type: Armor
     modifiers: #There's gotta be SOME reason to use this over other helmets.
@@ -450,19 +488,6 @@
         Slash: 0.85
         Piercing: 0.85
         Heat: 0.85
-  #ss220 raid suit rework begin
-        Radiation: 0.85
-        Caustic: 0.95
-  - type: ExplosionResistance
-    damageCoefficient: 0.75
-  #suit offers best protection against cold and flames with this helmet
-  #if you pair with SWAT helmet, it will defend a bit better, but less fire/cold protected
-  - type: FireProtection
-    reduction: 0.15
-  - type: TemperatureProtection
-    heatingCoefficient: 0.2
-    coolingCoefficient: 0.2
-  #ss220 raid suit rework end
   - type: HideLayerClothing
     layers:
       Hair: HEAD
@@ -616,3 +641,11 @@
   - type: Construction
     graph: cardHelmet
     node: cardhelmet
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Materials/cardboard_pick_up.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Materials/cardboard_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
