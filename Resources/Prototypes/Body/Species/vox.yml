@@ -213,7 +213,7 @@
   - type: Butcherable
     butcheringType: Spike
     spawned:
-    - id: FoodMeatVox #SS220-species-meat
+    - id: FoodMeatChicken
       amount: 5
   - type: Destructible
     thresholds:
@@ -319,7 +319,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Mobs/Species/Vox/organs.rsi #SS220-species-organs-resprite
+    sprite: Mobs/Species/Vox/organs.rsi
 
 - type: entity
   id: OrganVoxVisual
@@ -396,7 +396,7 @@
   id: OrganVoxFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganVoxInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganVoxInternal ]
   id: OrganVoxBrain
 
 - type: entity
@@ -408,11 +408,11 @@
   id: OrganVoxTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganVoxInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganVoxInternal ]
   id: OrganVoxAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganVoxInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganVoxInternal ]
   id: OrganVoxEars
 
 - type: entity
@@ -434,9 +434,9 @@
     isSpecialDigestibleExclusive: false
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganVoxInternal, OrganVoxMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganVoxInternal, OrganVoxMetabolizer ]
   id: OrganVoxLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganVoxInternal, OrganVoxMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganVoxInternal, OrganVoxMetabolizer ]
   id: OrganVoxKidneys

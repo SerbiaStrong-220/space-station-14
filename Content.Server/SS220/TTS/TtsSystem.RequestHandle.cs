@@ -41,8 +41,7 @@ public partial class TtsSystem
         if (!validReceivers.Any())
             return;
 
-        var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Say);
-        using var ttsResponce = ttsAudio;
+        using var ttsResponce = await ConvertTextToSpeech(request.Text, request.SpeakerData.Voice, TtsKind.Say);
         if (!ttsResponce.TryGetValue(out var audioData))
             return;
 
@@ -51,7 +50,7 @@ public partial class TtsSystem
             TtsData = audioData,
             TtsMetadata = new TtsMetadata()
             {
-                Provider = provider,
+                Provider = request.SpeakerData.Voice.Provider,
                 Kind = TtsKind.Say,
                 Source = request.SpeakerData.NetSpeaker,
                 PlayEntity = request.SpeakerData.NetSpeaker
@@ -94,8 +93,7 @@ public partial class TtsSystem
 
         if (textReceivers.Count > 0)
         {
-            var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Whisper);
-            using var ttsResponce = ttsAudio;
+            using var ttsResponce = await ConvertTextToSpeech(request.Text, request.SpeakerData.Voice, TtsKind.Whisper);
             if (ttsResponce.TryGetValue(out var audioData))
             {
                 var msg = new MsgPlayTts(new PlayTtsMessageData
@@ -103,7 +101,7 @@ public partial class TtsSystem
                     TtsData = audioData,
                     TtsMetadata = new TtsMetadata()
                     {
-                        Provider = provider,
+                        Provider = request.SpeakerData.Voice.Provider,
                         Kind = TtsKind.Whisper,
                         Source = request.SpeakerData.NetSpeaker,
                         PlayEntity = request.SpeakerData.NetSpeaker
@@ -117,8 +115,7 @@ public partial class TtsSystem
 
         if (obfTextReceivers.Count > 0)
         {
-            var (obfAudio, provider) = await ConvertTextToSpeech(request.ObfuscatedText, request.SpeakerData.VoicePreferences, TtsKind.Whisper);
-            using var obfTtsResponce = obfAudio;
+            using var obfTtsResponce = await ConvertTextToSpeech(request.ObfuscatedText, request.SpeakerData.Voice, TtsKind.Whisper);
             if (obfTtsResponce.TryGetValue(out var obfAudioData))
             {
                 var obfMsg = new MsgPlayTts(new PlayTtsMessageData
@@ -126,7 +123,7 @@ public partial class TtsSystem
                     TtsData = obfAudioData,
                     TtsMetadata = new TtsMetadata()
                     {
-                        Provider = provider,
+                        Provider = request.SpeakerData.Voice.Provider,
                         Kind = TtsKind.Whisper,
                         Source = request.SpeakerData.NetSpeaker,
                         PlayEntity = request.SpeakerData.NetSpeaker
@@ -159,8 +156,7 @@ public partial class TtsSystem
         if (validReceivers.Count == 0)
             return;
 
-        var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Radio);
-        using var ttsResponce = ttsAudio;
+        using var ttsResponce = await ConvertTextToSpeech(request.Text, request.SpeakerData.Voice, TtsKind.Radio);
         if (!ttsResponce.TryGetValue(out var audioData))
             return;
 
@@ -171,7 +167,7 @@ public partial class TtsSystem
                 TtsData = audioData,
                 TtsMetadata = new TtsMetadata
                 {
-                    Provider = provider,
+                    Provider = request.SpeakerData.Voice.Provider,
                     Kind = TtsKind.Radio,
                     ChannelPrototype = request.ChannelPrototype,
                     Source = request.SpeakerData.NetSpeaker,
@@ -198,6 +194,7 @@ public partial class TtsSystem
             var ttsMeta = new TtsMetadata()
             {
                 Kind = TtsKind.Announce,
+                Provider = request.Voice?.Provider,
             };
 
             var msg = new MsgPlayTts();
@@ -211,11 +208,9 @@ public partial class TtsSystem
                 });
             }
 
-            if (IsAnyProviderEnabled() && request.Text != null && request.VoicePreferences != null && request.Text.Length <= _maxAnnounceMessageChars)
+            if (IsAnyProviderEnabled() && request.Text != null && request.Voice != null && request.Text.Length <= _maxAnnounceMessageChars)
             {
-                var result = await ConvertTextToSpeech(request.Text, request.VoicePreferences, TtsKind.Announce);
-                responce = result.Audio;
-                ttsMeta.Provider = result.Provider;
+                responce = await ConvertTextToSpeech(request.Text, request.Voice, TtsKind.Announce);
                 if (responce.TryGetValue(out var audioData))
                 {
                     msg.Datas.Add(new PlayTtsMessageData
@@ -258,8 +253,7 @@ public partial class TtsSystem
         if (!validReceivers.Any())
             return;
 
-        var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Telepathy);
-        using var responce = ttsAudio;
+        using var responce = await ConvertTextToSpeech(request.Text, request.SpeakerData.Voice, TtsKind.Telepathy);
         if (!responce.TryGetValue(out var audioData))
             return;
 
@@ -271,7 +265,7 @@ public partial class TtsSystem
                 TtsMetadata = new TtsMetadata()
                 {
                     Kind = TtsKind.Telepathy,
-                    Provider = provider,
+                    Provider = request.SpeakerData.Voice.Provider,
                     Source = request.SpeakerData.NetSpeaker,
                     PlayEntity = GetNetEntity(receiver.AttachedEntity),
                     ChannelPrototype = request.ChannelPrototype,

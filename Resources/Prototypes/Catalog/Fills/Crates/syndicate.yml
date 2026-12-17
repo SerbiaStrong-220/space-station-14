@@ -2,10 +2,10 @@
   parent: [ CrateSyndicate, StorePresetUplink, BaseSyndicateContraband ]
   id: CrateSyndicateSurplusBundle
   name: Syndicate surplus crate
-  description: Contains 500 telecrystals worth of completely random Syndicate items. It can be useless junk or really good. #SS220-uplink-200tc
+  description: Contains 50 telecrystals worth of completely random Syndicate items. It can be useless junk or really good.
   components:
     - type: SurplusBundle
-      totalPrice: 500 #SS220-uplink-200tc
+      totalPrice: 50
 
 - type: entity
   parent: CrateSyndicate
@@ -26,7 +26,7 @@
   parent: [ CrateSyndicate, StorePresetUplink, BaseSyndicateContraband ]
   id: CrateSyndicateSuperSurplusBundle
   name: Syndicate super surplus crate
-  description: Contains 1250 telecrystals worth of completely random Syndicate items. #SS220-uplink-200tc
+  description: Contains 125 telecrystals worth of completely random Syndicate items.
   components:
     - type: SurplusBundle
-      totalPrice: 1250 #SS220-uplink-200tc
+      totalPrice: 125

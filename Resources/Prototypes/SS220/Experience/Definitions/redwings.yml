@@ -4,7 +4,7 @@
     Bureaucracy:
       level: 2
     ExtravehicularActivity:
-      level: 3
+      level: 2
     CombatTraining:
       level: 3
     Construction:
@@ -23,7 +23,7 @@
     Bureaucracy:
       level: 2
     ExtravehicularActivity:
-      level: 3
+      level: 2
     CombatTraining:
       level: 2
     Construction:

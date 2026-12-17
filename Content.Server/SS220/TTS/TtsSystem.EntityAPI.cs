@@ -2,9 +2,11 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Chat;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Components;
+using Content.Shared.SS220.TTS.Prototypes;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Server.SS220.TTS;
 
@@ -104,27 +106,28 @@ public partial class TtsSystem
 
     private void OnAnnouncementSpoke(AnnouncementSpokeEvent args)
     {
-        var playSound = args.PlayAudioMask.HasFlag(AudioWithTTSPlayOperation.PlayAudio);
-        var playTts = args.PlayAudioMask.HasFlag(AudioWithTTSPlayOperation.PlayTTS);
-        TtsVoicePreferences? preferences = null;
-        if (playTts)
-        {
-            preferences = new TtsVoicePreferences();
-            if (_prototypeManager.TryIndex(args.SpokeVoiceId, out var voice))
-                preferences.Add(voice.Provider, voice.ID);
+        TtsVoicePrototype? voice = null;
 
-            preferences.SoftMergeWith(DefaultAnnouncementVoicePreferences);
-        }
+        var playSound = args.PlayAudioMask.HasFlag(AudioWithTTSPlayOperation.PlayAudio);
+        var playTts = args.PlayAudioMask.HasFlag(AudioWithTTSPlayOperation.PlayTTS) && TryGetVoice(out voice);
 
         var request = new TtsAnnouncementRequest()
         {
             AnnouncementSound = playSound ? args.AnnouncementSound : null,
             Text = playTts ? args.Message : null,
-            VoicePreferences = preferences,
+            Voice = playTts ? voice : null,
             Receivers = [.. args.Source.Recipients]
         };
 
         RunTtsRequestHandle(request);
+
+        bool TryGetVoice([NotNullWhen(true)] out TtsVoicePrototype? voice)
+        {
+            if (_prototypeManager.TryIndex(args.SpokeVoiceId, out voice))
+                return true;
+
+            return TryGetAvailableVoice(DefaultAnnouncementVoicePreferences, out voice);
+        }
     }
 
     private void OnTelepathySpoke(TelepathySpokeEvent args)

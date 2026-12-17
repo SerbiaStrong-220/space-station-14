@@ -58,15 +58,13 @@ public sealed class MsgPlayTtsTest : GameTest
         "SimlAACAAwcAgAAj6CSjyiJsNOHCAxAAAAACAAJMAIEBgoJRCAKEEQgAAAAAAAgA+AAASAqAiIho5gwOEBIUFhgaHB4gIiQAAAAA" +
         "AAAAAAAAAAAET2dnUwAEkAEAAAAAAAAnKuHRAgAAAOp2qqgDAQEBAAAA");
 
-    [TestCase(TtsProvider.NTTS)]
-    [TestCase(TtsProvider.Silero)]
-    [TestCase(TtsProvider.Derp)]
-    public async Task AudioWithFullMetadata(TtsProvider provider)
+    [Test]
+    public async Task AudioWithFullMetadata()
     {
         var message = new MsgPlayTts(Audio(new TtsMetadata
         {
             Kind = TtsKind.Radio,
-            Provider = provider,
+            Provider = TtsProvider.Silero,
             ChannelPrototype = "Common145.0",
             Source = new NetEntity(12),
             PlayEntity = new NetEntity(34),

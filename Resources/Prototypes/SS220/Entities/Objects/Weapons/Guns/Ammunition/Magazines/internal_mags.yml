@@ -47,22 +47,6 @@
           - ShellShotgun
 
 - type: entity
-  id: InternalMagazineShotgunEnforcer
-  parent: InternalMagazineShotgun
-  components:
-  - type: BallisticAmmoProvider
-    capacity: 5
-
-
-- type: entity
-  id: InternalMagazineShotgunEnforcerLessLethal
-  parent: InternalMagazineShotgunLessLethal
-  components:
-    - type: BallisticAmmoProvider
-      proto: ShellShotgunBeanbag
-      capacity: 5
-
-- type: entity
   id: InternalMagazineShotgunShort
   parent: InternalMagazineShotgun
   name: "magazine (internal)"

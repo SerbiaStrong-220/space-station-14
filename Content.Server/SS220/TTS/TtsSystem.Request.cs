@@ -1,6 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Server.Chat.Systems;
-using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Prototypes;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
@@ -13,14 +12,14 @@ public partial class TtsSystem
     private bool TryGetEntitySpeakerData(EntityUid uid, [NotNullWhen(true)] out TtsEntitySpeakerData? data)
     {
         data = null;
-        if (!TryGetVoicePreferences(uid, out var preferences) || !TryGetAvailableVoice(preferences, out _))
+        if (!TryGetAvailableVoice(uid, out var voice))
             return false;
 
         data = new TtsEntitySpeakerData()
         {
             Speaker = uid,
             NetSpeaker = GetNetEntity(uid),
-            VoicePreferences = preferences
+            Voice = voice
         };
         return true;
     }
@@ -30,7 +29,7 @@ public struct TtsEntitySpeakerData
 {
     public required EntityUid Speaker;
     public required NetEntity NetSpeaker;
-    public required TtsVoicePreferences VoicePreferences;
+    public required TtsVoicePrototype Voice;
 }
 
 public interface ITtsRequest { }
@@ -69,7 +68,7 @@ public struct TtsAnnouncementRequest() : ITtsRequest
 {
     public SoundSpecifier? AnnouncementSound;
     public string? Text;
-    public TtsVoicePreferences? VoicePreferences;
+    public TtsVoicePrototype? Voice;
     public required HashSet<ICommonSession> Receivers;
 }
 

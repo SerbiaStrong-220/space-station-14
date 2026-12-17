@@ -28,8 +28,8 @@
   experienceDefinition: RedWingsOfficerRoleExperience
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitaryFeldsher
-    back: ClothingBackpackRedWings
-    shoes: ClothingShoesBootsMagRW
+    back: ClothingBackpackSecurity
+    shoes: ClothingShoesBootsCombatFilled
     eyes: ClothingEyesGlassesBallistic
     mask: ClothingMaskNeckGaiter
     gloves: ClothingHandsGlovesCombat
@@ -53,14 +53,15 @@
     back:
     - BoxSurvivalBrigmedic
     - MedkitCombatFilled
+    - PinpointerUplink
 
 - type: startingGear
   id: RedWingsMedicGear
   experienceDefinition: RedWingsMedicRoleExperience
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitaryFeldsher
-    back: ClothingBackpackRedWingsSatchel
-    shoes: ClothingShoesBootsMagRW
+    back: ClothingBackpackSatchelBrigmedic
+    shoes: ClothingShoesBootsCombatFilled
     eyes: ClothingEyesHudSyndChem
     mask: ClothingMaskNeckGaiterRed
     gloves: ClothingHandsGlovesCombat
@@ -87,18 +88,19 @@
     back:
     - BoxSurvivalBrigmedic
     - MedkitCombatFilled
+    - PinpointerUplink
     - LaserSMGPowerCell
     - LaserSMGPowerCell
-    - EmergencyRollerBedSpawnFolded
     - DefibrillatorSyndicate
+    - EmergencyRollerBedSpawnFolded
 
 - type: startingGear
   id: RedWingsPilotGear
   experienceDefinition: RedWingsPilotRoleExperience
   equipment:
     jumpsuit: ClothingUniformJumpsuitMilitaryFeldsher
-    back: ClothingBackpackRedWings
-    shoes: ClothingShoesBootsMagRW
+    back: ClothingBackpackSecurity
+    shoes: ClothingShoesBootsCombatFilled
     eyes: ClothingEyesGlassesBallistic
     mask: ClothingMaskNeckGaiter
     gloves: ClothingHandsGlovesCombat
@@ -124,3 +126,4 @@
     - BoxSurvivalBrigmedic
     - MedkitCombatFilled
     - HandHeldMassScanner
+    - PinpointerUplink

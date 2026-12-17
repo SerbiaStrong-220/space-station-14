@@ -54,7 +54,7 @@ public sealed partial class NuclearReinforcementRequestSystem : EntitySystem
 
         var ruleQuery = EntityQueryEnumerator<NukeopsRuleComponent>();
 
-        int warTcAmountPerNukie = 400;
+        int warTcAmountPerNukie = 40;
 
         bool leftOutpost = false;
 

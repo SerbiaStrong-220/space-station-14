@@ -26,12 +26,12 @@
   description: It's a jetpack. It can hold 5 L of gas.
   components:
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
     layers:
     - state: icon
       map: ["enum.JetpackVisuals.Layer"]
   - type: Item
-    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
     size: Huge
   - type: UserInterface
     interfaces:
@@ -42,7 +42,7 @@
       gasTank:
         length: 1.0
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
     quickEquip: false
     slots:
     - Back
@@ -71,10 +71,10 @@
   components:
   - type: Action
     icon:
-      sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+      sprite: Objects/Tanks/Jetpacks/blue.rsi
       state: icon
     iconOn:
-      sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+      sprite: Objects/Tanks/Jetpacks/blue.rsi
       state: icon-on
     useDelay: 1.0
   - type: InstantAction
@@ -88,9 +88,9 @@
   suffix: Empty
   components:
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/blue.rsi
     slots:
       - Back
 
@@ -119,11 +119,11 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/black.rsi
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/black.rsi
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/black.rsi
     slots:
       - Back
   - type: StaticPrice
@@ -154,14 +154,14 @@
   suffix: Empty
   components:
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/captain.rsi
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/captain.rsi
     slots:
       - Back
       - SuitStorage
   - type: Item
-    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/captain.rsi
     size: Normal
   #ss220 pinpointer ui add start
   - type: TrackedItem
@@ -199,11 +199,11 @@
   components:
     - type: Item
       size: Large #SS220 876
-      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
+      sprite: Objects/Tanks/Jetpacks/mini.rsi
     - type: Sprite
-      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
+      sprite: Objects/Tanks/Jetpacks/mini.rsi
     - type: Clothing
-      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
+      sprite: Objects/Tanks/Jetpacks/mini.rsi
       slots:
         - Back
         - suitStorage
@@ -239,11 +239,11 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/security.rsi
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/security.rsi
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/security.rsi
 
 #Filled security
 - type: entity
@@ -270,11 +270,11 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/void.rsi
   - type: Sprite
-    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/void.rsi
   - type: Clothing
-    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
+    sprite: Objects/Tanks/Jetpacks/void.rsi
     slots:
       - Back
       - suitStorage

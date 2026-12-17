@@ -40,7 +40,7 @@
     - replay_load
     - saveconfig
     - chatwindow
-    - tts.clear_local_queues #SS220-fix-tts-queue-reset
+    - ttsqueuereset
 
 - Flags: DEBUG
   Commands:

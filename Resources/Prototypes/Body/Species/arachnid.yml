@@ -113,7 +113,7 @@
     - ZombifyableByMelee # SS220-add-animal-not-zombiefying
   - type: Butcherable
     spawned:
-    - id: FoodMeatArachnid #SS220-species-meatd
+    - id: FoodMeatSpider
       amount: 5
   - type: Reactive
     reactions:
@@ -191,7 +191,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Mobs/Species/Arachnid/organs.rsi #SS220-species-organs-resprite
+    sprite: Mobs/Species/Arachnid/organs.rsi
 
 - type: entity
   id: OrganArachnidVisual
@@ -253,7 +253,7 @@
   id: OrganArachnidFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganArachnidInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganArachnidInternal ]
   id: OrganArachnidBrain
 
 - type: entity
@@ -265,11 +265,11 @@
   id: OrganArachnidTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganArachnidInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganArachnidInternal ]
   id: OrganArachnidAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganArachnidInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganArachnidInternal ]
   id: OrganArachnidEars
 
 - type: entity
@@ -285,9 +285,9 @@
   id: OrganArachnidStomach
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganArachnidInternal, OrganAnimalMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganArachnidInternal, OrganAnimalMetabolizer ]
   id: OrganArachnidLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganArachnidInternal, OrganAnimalMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganArachnidInternal, OrganAnimalMetabolizer ]
   id: OrganArachnidKidneys

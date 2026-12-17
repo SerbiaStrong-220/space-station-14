@@ -68,7 +68,7 @@ public sealed partial class TtsVoicePreferencesTableEntry : BoxContainer
     public void Refresh()
     {
         ProviderNameLabel.Text = Prototype.Provider.ToString();
-        VoiceNameLabel.Text = Prototype.Name;
+        VoiceNameLabel.Text = Prototype.LocalizedName;
 
         RefreshPlayButton();
     }

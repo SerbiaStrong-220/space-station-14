@@ -23,7 +23,7 @@
     visuals:
       enum.HolidayVisuals.Holiday:
         base:
-          festive: { sprite: Objects/Weapons/Throwable/throwing_star.rsi, state: festive } # SS220 Ninja Resprite
+          festive: { state: festive }
   - type: Fixtures
     fixtures:
       fix1:

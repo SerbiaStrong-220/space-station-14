@@ -99,7 +99,6 @@ public sealed partial class TtsSystem : SharedTtsSystem
         InitializeFFMpeg();
         InitializeEntityAPI();
         InitializeNTTS();
-        InitializeDerp();
         InitializeSilero();
     }
 

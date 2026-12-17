@@ -23,7 +23,7 @@ public sealed partial class GhostHudSystem : EntitySystem
     {
         foreach (var setting in ent.Comp.Huds)
         {
-            ApplyHud(ent, setting);
+            ApplyHud(ent.Owner, setting);
         }
     }
 
@@ -49,22 +49,22 @@ public sealed partial class GhostHudSystem : EntitySystem
                 return;
 
             setting.Enabled = args.Enabled;
-            ApplyHud(ent, setting);
+            ApplyHud(ent.Owner, setting);
             UpdateUi(ent);
             return;
         }
     }
 
-    private void ApplyHud(Entity<GhostHudSettingsComponent> ent, GhostHudSetting setting)
+    private void ApplyHud(EntityUid uid, GhostHudSetting setting)
     {
         var prototype = _prototype.Index(setting.Id);
         if (!setting.Enabled)
         {
-            EntityManager.RemoveComponents(ent.Owner, prototype.Components);
+            EntityManager.RemoveComponents(uid, prototype.Components);
             return;
         }
 
-        EntityManager.AddComponents(ent.Owner, prototype.Components);
+        EntityManager.AddComponents(uid, prototype.Components);
     }
 
     private void UpdateUi(Entity<GhostHudSettingsComponent> ent)

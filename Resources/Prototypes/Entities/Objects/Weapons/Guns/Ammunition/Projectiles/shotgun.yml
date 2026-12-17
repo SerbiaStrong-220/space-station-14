@@ -14,11 +14,9 @@
   - type: Projectile
     damage:
       types:
-#SS220 Shotgun balance bgn
         Piercing: 40
-        Blunt: 20
-        Structural: 25
-#SS220 Shotgun balance end
+        Structural: 15
+
 
 - type: entity
   parent: BaseBullet
@@ -240,7 +238,7 @@
   - type: ProjectileSpread
     proto: PelletShotgunUranium
     count: 5
-    spread: 15 #SS220-increaseUranPelletSpread
+    spread: 6
 
 - type: entity
   parent: BaseBullet

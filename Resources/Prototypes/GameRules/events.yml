@@ -30,7 +30,6 @@
     #SS220-vespia-spawn-horde end
     - id: VentClog
     - id: RandomMindShieldCombustion #SS220 CombustedMindShieldEvent #3500
-    - id: ShuttleRedwings #SS220 Redwings
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -681,7 +680,7 @@
     gridPath: /Maps/Shuttles/ShuttleEvent/striker.yml
   - type: NukeopsRule
     roundEndBehavior: Nothing
-    warTcAmountPerNukie: 1000 #SS220-uplink-200tc
+    warTcAmountPerNukie: 100 # SS220 Lone-Ops-War
     warNukieArriveDelay: 600 # SS220 Lone-Ops-War
   - type: AntagSelection
     definitions:

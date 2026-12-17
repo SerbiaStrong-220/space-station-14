@@ -12,17 +12,17 @@
 #    Telecrystal: 2
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 # Inbuilt suppressor so it's sneaky + more expensive.
@@ -33,19 +33,19 @@
   productEntity: WeaponPistolCobra
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 8 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 24 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 24
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 28
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 # Poor accuracy, slow to fire, cheap option
@@ -55,17 +55,17 @@
   description: uplink-rifle-mosin-desc
   productEntity: WeaponSniperMosin
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -75,20 +75,20 @@
   icon: { sprite: /Textures/Objects/Weapons/Melee/e_sword.rsi, state: icon }
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 35 #SS220-uplink-200tc
+    Telecrystal: 4 #ss220-uplink-discounts
   productEntity: EnergySword
   cost:
-    Telecrystal: 44 #SS220-uplink-200tc
+    Telecrystal: 5 #ss220-uplink-discounts
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 56
+      Telecrystal: 7
     MediumDynamic:
-      Telecrystal: 44
+      Telecrystal: 5
     HardDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
 #ss220 dynamic-price end
 
 - type: listing
@@ -99,17 +99,17 @@
   productEntity: EnergyDaggerBox
   discountCategory: rareDiscounts
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #SS220 shield rework
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 # ss220 - post upstream - uplink tweaks - bgn
@@ -138,19 +138,19 @@
   productEntity: ThrowingKnivesKit
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 8 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 16 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
     - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 16
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 14
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -160,19 +160,19 @@
   productEntity: ClothingHandsGlovesNorthStar
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 44 #SS220-uplink-200tc
+    Telecrystal: 8 #ss220-uplink-discounts
   cost:
-    Telecrystal: 56 #SS220-uplink-200tc
+    Telecrystal: 10 #ss220-uplink-discounts
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 70
+      Telecrystal: 5
     MediumDynamic:
-      Telecrystal: 56
+      Telecrystal: 8
     HardDynamic:
-      Telecrystal: 44
+      Telecrystal: 10
 #ss220 dynamic-price end
 
 # SS220-double-e-sword-begin
@@ -183,10 +183,10 @@
   icon: { sprite: /Textures/Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
   productEntity: EnergySwordDouble
   cost:
-    Telecrystal: 110
+    Telecrystal: 18 #ss220-uplink-discounts
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 67
+    Telecrystal: 11 #ss220-uplink-discounts
   categories:
   - UplinkWeaponry
   conditions:
@@ -205,11 +205,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 136
+      Telecrystal: 22
     MediumDynamic:
-      Telecrystal: 110
+      Telecrystal: 16
     HardDynamic:
-      Telecrystal: 90
+      Telecrystal: 14
 #ss220 dynamic-price end
 # SS220-double-e-sword-end
 
@@ -221,19 +221,19 @@
   productEntity: ClothingHandsKnuckleDustersSyndicate
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 8 #SS220-uplink-200tc
+    Telecrystal: 1 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 16 #SS220-uplink-200tc
+    Telecrystal: 2 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWeaponry
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -244,19 +244,19 @@
   productEntity: EnergyShieldSyndi # SS220 Syndi energy shield
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 45 #SS220-uplink-200tc
+    Telecrystal: 6 #SS220 shield rework
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 8 #SS220 shield rework
   categories:
   - UplinkWeaponry
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 76
+      Telecrystal: 10
     MediumDynamic:
-      Telecrystal: 60
+      Telecrystal: 8
     HardDynamic:
-      Telecrystal: 48
+      Telecrystal: 7
   #ss220 dynamic-price end
 
 - type: listing
@@ -267,19 +267,19 @@
   productEntity: ClothingHandsGlovesBoxingRiggedBlue # TODO Replace this with the random spawner when it's not bugged
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 17 #SS220-uplink-200tc
+    Telecrystal: 3 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 34 #SS220-uplink-200tc
+    Telecrystal: 6 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWeaponry
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 26
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 34
+      Telecrystal: 6
     HardDynamic:
-      Telecrystal: 40
+      Telecrystal: 7
   #ss220 dynamic-price end
 
 - type: listing
@@ -290,19 +290,19 @@
   productEntity: BriefcaseSyndieSniperBundleFilled
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 42 #SS220-uplink-200tc
+    Telecrystal: 6
   cost:
-    Telecrystal: 100 #SS220-uplink-200tc
+    Telecrystal: 14 #ss220TTKUpdate
   categories:
   - UplinkWeaponry
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 120
+      Telecrystal: 16
     MediumDynamic:
-      Telecrystal: 100
+      Telecrystal: 12
     HardDynamic:
-      Telecrystal: 80
+      Telecrystal: 8
   #ss220 dynamic-price end
 
 - type: listing
@@ -313,20 +313,20 @@
   productEntity: BriefcaseWeaponHushpupFilled
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 46 #SS220-uplink-200tc
+    Telecrystal: 10
   cost:
-    Telecrystal: 70 #SS220-uplink-200tc
+    Telecrystal: 15
   categories:
   - UplinkWeaponry
-#SS220-uplink-200tc begin
+  # ss220 - post upstream - uplink tweaks - bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 56
+      Telecrystal: 17
     MediumDynamic:
-      Telecrystal: 70
+      Telecrystal: 13
     HardDynamic:
-      Telecrystal: 88
-#SS220-uplink-200tc end
+      Telecrystal: 13
+  # ss220 - post upstream - uplink tweaks - end
 
 - type: listing
   id: UplinkC20R
@@ -336,9 +336,9 @@
   productEntity: BriefcaseWeaponC20Filled
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 85 #SS220-uplink-200tc
+    Telecrystal: 10
   cost:
-    Telecrystal: 120 #SS220-uplink-200tc
+    Telecrystal: 14
   categories:
   - UplinkWeaponry
   conditions:
@@ -349,11 +349,11 @@
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 142
+      Telecrystal: 19
     MediumDynamic:
-      Telecrystal: 120
+      Telecrystal: 15
     HardDynamic:
-      Telecrystal: 90
+      Telecrystal: 8
   #ss220 dynamic-price end
 
 - type: listing
@@ -364,20 +364,16 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledSMG
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 76 #SS220-uplink-200tc
+    Telecrystal: 10
   cost:
-    Telecrystal: 170 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 160
-    MediumDynamic:
-      Telecrystal: 130
-    HardDynamic:
-      Telecrystal: 100
-#SS220-uplink-200tc end
+    Telecrystal: 17
   categories:
   - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkBulldog
@@ -387,9 +383,9 @@
   productEntity: BriefcaseWeaponBulldogFilled
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 72 #SS220-uplink-200tc
+    Telecrystal: 12 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 120 #SS220-uplink-200tc
+    Telecrystal: 20 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWeaponry
   conditions:
@@ -400,11 +396,11 @@
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 150
+      Telecrystal: 22
     MediumDynamic:
-      Telecrystal: 135
+      Telecrystal: 16
     HardDynamic:
-      Telecrystal: 100
+      Telecrystal: 10
   #ss220 dynamic-price end
 
 - type: listing
@@ -415,20 +411,16 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledShotgun
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 103 #SS220-uplink-200tc
+    Telecrystal: 10 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 140 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 200
-    MediumDynamic:
-      Telecrystal: 145
-    HardDynamic:
-      Telecrystal: 100
-#SS220-uplink-200tc end
+    Telecrystal: 14 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkEstocBundle
@@ -438,20 +430,16 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledRifle
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 91 #SS220-uplink-200tc
+    Telecrystal: 11
   cost:
-    Telecrystal: 180 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 180
-    MediumDynamic:
-      Telecrystal: 150
-    HardDynamic:
-      Telecrystal: 125
-#SS220-uplink-200tc end
+    Telecrystal: 18
   categories:
   - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 # ss220 - post upstream - uplink tweaks - bgn
 # - type: listing
@@ -479,20 +467,16 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledGrenadeLauncher
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 200 #SS220-uplink-200tc
+    Telecrystal: 20
   cost:
-    Telecrystal: 250 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 300
-    MediumDynamic:
-      Telecrystal: 250
-    HardDynamic:
-      Telecrystal: 180
-#SS220-uplink-200tc end
+    Telecrystal: 25
   categories:
   - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkL6SawBundle
@@ -502,20 +486,18 @@
   productEntity: ClothingBackpackDuffelSyndicateFilledLMG
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 300 #SS220-uplink-200tc
+    Telecrystal: 30 #ss220TTKUpdate
   cost:
-    Telecrystal: 400 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 500
-    MediumDynamic:
-      Telecrystal: 400
-    HardDynamic:
-      Telecrystal: 300
-#SS220-uplink-200tc end
+    Telecrystal: 40 #ss220TTKUpdate
   categories:
   - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+      - DebugUplink #SS220-debug-uplink-fix
 
 # Explosives
 
@@ -526,9 +508,9 @@
   productEntity: ExGrenade
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkExplosives
   conditions:
@@ -536,6 +518,15 @@
     whitelist:
       tags:
       - NukeOpsUplink
+  #ss220 dynamic-price bgn
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 7
+    MediumDynamic:
+      Telecrystal: 5
+    HardDynamic:
+      Telecrystal: 2
+  #ss220 dynamic-price end
 
 - type: listing
   id: UplinkSmokeGrenade
@@ -543,17 +534,17 @@
   description: uplink-smoke-grenade-desc
   productEntity: SmokeGrenade
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -563,19 +554,19 @@
   productEntity: SyndieMiniBomb
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 45 #SS220-uplink-200tc
+    Telecrystal: 4 #ss220-uplink-discounts
   cost:
-    Telecrystal: 90 #SS220-uplink-200tc
+    Telecrystal: 8 #ss220-uplink-discounts
   categories:
     - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 100
+      Telecrystal: 8
     MediumDynamic:
-      Telecrystal: 90
+      Telecrystal: 8
     HardDynamic:
-      Telecrystal: 80
+      Telecrystal: 8
 #ss220 dynamic-price end
 
 - type: listing
@@ -585,19 +576,19 @@
   productEntity: SingularityGrenade
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 12 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 24 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
     - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 28
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -607,9 +598,9 @@
   productEntity: MobGrenadePenguin
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
     - UplinkExplosives
   conditions:
@@ -627,11 +618,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 34
+      Telecrystal: 5
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 5
     HardDynamic:
-      Telecrystal: 46
+      Telecrystal: 7
 #ss220 dynamic-price end
 
 - type: listing
@@ -641,19 +632,19 @@
   productEntity: C4
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 16
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -663,9 +654,9 @@
   productEntity: ClothingBeltMilitaryWebbingGrenadeFilled
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   cost:
-    Telecrystal: 120 #SS220-uplink-200tc
+    Telecrystal: 12
   categories:
   - UplinkExplosives
   conditions:
@@ -683,19 +674,19 @@
   productEntity: ClothingBackpackDuffelSyndicateC4tBundle
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 54 #SS220-uplink-200tc
+    Telecrystal: 6 #ss220-uplink-discounts
   cost:
-    Telecrystal: 90 #SS220-uplink-200tc
+    Telecrystal: 10 #ss220-uplink-discounts
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 100
+      Telecrystal: 10
     MediumDynamic:
-      Telecrystal: 90
+      Telecrystal: 10
     HardDynamic:
-      Telecrystal: 76
+      Telecrystal: 8
 #ss220 dynamic-price end
 
 - type: listing
@@ -709,17 +700,17 @@
 #    Telecrystal: 1
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -730,19 +721,19 @@
   productEntity: PenExplodingBox
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -751,20 +742,19 @@
   description: uplink-exploding-syndicate-bomb-desc
   productEntity: SyndicateBomb
   cost:
-    Telecrystal: 90 #SS220-uplink-200tc
+    Telecrystal: 9
   categories:
     - UplinkExplosives
-#SS220-uplink-200tc begin
-  restockTime: 1800
   conditions:
   - !type:StoreWhitelistCondition
-    blacklist:
+    whitelist:
       tags:
       - NukeOpsUplink
-      - DebugUplink
+      - LoneOpsUplink
+      - DebugUplink #SS220-debug-uplink-fix
+    blacklist:
       components:
       - SurplusBundle
-#SS220-uplink-200tc end
 
 - type: listing
   id: UplinkGrenadeShrapnel
@@ -773,19 +763,19 @@
   productEntity: GrenadeShrapnel
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkExplosives
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -795,19 +785,19 @@
   productEntity: GrenadeIncendiary
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkExplosives
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
   #ss220 dynamic-price end
 
 # Ammo
@@ -819,16 +809,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi, state: base-icon }
   productEntity: MagazinePistolHighCapacity
   cost:
-    Telecrystal: 8 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 10
-    MediumDynamic:
-      Telecrystal: 8
-    HardDynamic:
-      Telecrystal: 6
-#SS220-uplink-200tc end
+    Telecrystal: 1
   categories:
   - UplinkAmmo
 
@@ -840,16 +821,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag.rsi, state: red-icon }
   productEntity: MagazinePistolSubMachineGun
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 14
-    MediumDynamic:
-      Telecrystal: 10
-    HardDynamic:
-      Telecrystal: 8
-#SS220-uplink-200tc end
+    Telecrystal: 2
   categories:
   - UplinkAmmo
 
@@ -861,16 +833,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: pellets }
   productEntity: MagazineShotgun
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 14
-    MediumDynamic:
-      Telecrystal: 10
-    HardDynamic:
-      Telecrystal: 8
-#SS220-uplink-200tc end
+    Telecrystal: 2
   categories:
   - UplinkAmmo
 
@@ -881,16 +844,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Shotgun/m12.rsi, state: slug }
   productEntity: MagazineShotgunSlug
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 14
-    MediumDynamic:
-      Telecrystal: 10
-    HardDynamic:
-      Telecrystal: 8
-#SS220-uplink-200tc end
+    Telecrystal: 2
   categories:
   - UplinkAmmo
 
@@ -902,7 +856,7 @@
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi, state: red-icon }
   productEntity: MagazinePistolCaselessRifle
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkAmmo
 
@@ -913,7 +867,7 @@
   description: uplink-mosin-ammo-desc
   productEntity: MagazineBoxLightRifle
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkAmmo
 
@@ -924,16 +878,7 @@
   description: uplink-estoc-ammo-desc
   productEntity: MagazineRifle
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 14
-    MediumDynamic:
-      Telecrystal: 10
-    HardDynamic:
-      Telecrystal: 8
-#SS220-uplink-200tc end
+    Telecrystal: 2
   categories:
   - UplinkAmmo
 
@@ -944,16 +889,7 @@
   description: uplink-sniper-ammo-desc
   productEntity: MagazineBoxAntiMateriel
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 24
-    MediumDynamic:
-      Telecrystal: 20
-    HardDynamic:
-      Telecrystal: 16
-#SS220-uplink-200tc end
+    Telecrystal: 4 #ss220TTKUpdate
   categories:
   - UplinkAmmo
 
@@ -963,7 +899,7 @@
   description: uplink-ammo-bundle-desc
   productEntity: ClothingBackpackDuffelSyndicateAmmoFilled
   cost:
-    Telecrystal: 150 #SS220-uplink-200tc
+    Telecrystal: 15
   categories:
   - UplinkAmmo
   conditions:
@@ -988,19 +924,19 @@
   productEntity: HypopenBox
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 26 #SS220-uplink-200tc
+    Telecrystal: 4
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 32
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 6
     HardDynamic:
-      Telecrystal: 48
+      Telecrystal: 8
 #ss220 dynamic-price end
 
 - type: listing
@@ -1015,17 +951,17 @@
 #    Telecrystal: 1
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1036,19 +972,19 @@
   productEntity: ChemicalSynthesisKit
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 32 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 28
+      Telecrystal: 3
     MediumDynamic:
-      Telecrystal: 32
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 36
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -1058,7 +994,7 @@
   icon: { sprite: /Textures/Structures/Wallmounts/signs.rsi, state: bio }
   productEntity: ClothingBackpackDuffelZombieBundle
   cost:
-    Telecrystal: 400 #SS220-uplink-200tc
+    Telecrystal: 40
   categories:
   - UplinkChemicals
   conditions:
@@ -1079,19 +1015,19 @@
   productEntity: ChemistryBottleNocturine
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 24
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 6
     HardDynamic:
-      Telecrystal: 40
+      Telecrystal: 12
 #ss220 dynamic-price end
 
 - type: listing
@@ -1101,19 +1037,19 @@
   productEntity: MedkitCombatFilled
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 42
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 5
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1123,19 +1059,19 @@
   productEntity: CombatMedipen
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 60
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1145,19 +1081,19 @@
   productEntity: Stimpack
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 24
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1167,19 +1103,19 @@
   productEntity: StimkitFilled
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 33 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 56 #SS220-uplink-200tc
+    Telecrystal: 5
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 68
+      Telecrystal: 14
     MediumDynamic:
-      Telecrystal: 56
+      Telecrystal: 10
     HardDynamic:
-      Telecrystal: 44
+      Telecrystal: 5
 #ss220 dynamic-price end
 
 - type: listing
@@ -1188,17 +1124,17 @@
   description: uplink-cigarettes-desc
   productEntity: CigPackSyndicate
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkChemicals
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1208,9 +1144,9 @@
   productEntity: ClothingBackpackDuffelSyndicateMedicalBundleFilled
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 160 #SS220-uplink-200tc
+    Telecrystal: 16
   cost:
-    Telecrystal: 240 #SS220-uplink-200tc
+    Telecrystal: 24
   categories:
   - UplinkChemicals
   conditions:
@@ -1231,7 +1167,7 @@
   description: uplink-syndicate-id-card-desc
   productEntity: SyndicateIDCard
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
 
@@ -1242,19 +1178,19 @@
   productEntity: AgentIDCard
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 12 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 24 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 24
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 5
 #ss220 dynamic-price end
 
 - type: listing
@@ -1264,19 +1200,19 @@
   productEntity: StealthBox
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 50
+      Telecrystal: 10
     MediumDynamic:
-      Telecrystal: 120
+      Telecrystal: 15
     HardDynamic:
-      Telecrystal: 120
+      Telecrystal: 20
 #ss220 dynamic-price end
 
 - type: listing
@@ -1286,19 +1222,19 @@
   productEntity: ChameleonProjector
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 36
+      Telecrystal: 5
 #ss220 dynamic-price end
 
 - type: listing
@@ -1309,19 +1245,19 @@
   productEntity: BoxEncryptionKeySyndie # Two for the price of one
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1331,17 +1267,17 @@
   icon: { sprite: /Textures/Objects/Devices/encryption_keys.rsi, state: ai_label }
   productEntity: EncryptionKeyBinarySyndicate
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 8
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1350,17 +1286,17 @@
   description: uplink-cyberpen-desc
   productEntity: CyberPen
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1369,17 +1305,17 @@
   description: uplink-decoy-disk-desc
   productEntity: NukeDiskFake
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -1389,19 +1325,19 @@
   productEntity: BriefcaseSyndieLobbyingBundleFilled
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
     - UplinkDeception
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 # - type: listing
@@ -1421,21 +1357,21 @@
   productEntity: SyndicateBombFake
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 5 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkDeception
   restockTime: 1800
-#SS220-uplink-200tc begin
+  # ss220 - post upstream - uplink tweaks - bgn
   dynamicsPrices:
       LightDynamic:
-        Telecrystal: 16
+        Telecrystal: 2
       MediumDynamic:
-        Telecrystal: 20
+        Telecrystal: 2
       HardDynamic:
-        Telecrystal: 24
-#SS220-uplink-200tc end
+        Telecrystal: 4
+  # ss220 - post upstream - uplink tweaks - end
   conditions:
   - !type:StoreWhitelistCondition
     blacklist:
@@ -1449,9 +1385,9 @@
   productEntity: SyndicateBombFake
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkDeception
   conditions:
@@ -1469,18 +1405,18 @@
   description: uplink-syndicate-pen-signaller-desc
   productEntity: PenSignaller
   cost:
-    Telecrystal: 10
+    Telecrystal: 1
   categories:
     - UplinkDisruption
 #ss220 ADD pen-signaller end
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1490,19 +1426,19 @@
   productEntity: AccessBreaker
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 40
+      Telecrystal: 7
 #ss220 dynamic-price end
 
 - type: listing
@@ -1512,19 +1448,19 @@
   productEntity: Emag
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 24 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 5
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 34
+      Telecrystal: 3
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 40
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -1534,19 +1470,19 @@
   productEntity: RadioJammer
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 18 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 36 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 28
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 44
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -1556,19 +1492,19 @@
   productEntity: BorgModuleSyndicateWeapon
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkDisruption
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
   #ss220 dynamic-price end
 
 - type: listing
@@ -1578,9 +1514,9 @@
   productEntity: ToolboxElectricalTurretFilled
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkDisruption
   conditions:
@@ -1591,11 +1527,11 @@
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 40
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 3
   #ss220 dynamic-price end
 
 - type: listing
@@ -1606,19 +1542,19 @@
   icon: { sprite: /Textures/Objects/Specific/Robotics/borgmodule.rsi, state: syndicateborgbomb }
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   categories:
     - UplinkDisruption
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -1629,20 +1565,20 @@
   productEntity: SoapSyndie
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 8
+    Telecrystal: 1
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 16 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 12
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1652,17 +1588,17 @@
   productEntity: SlipocalypseClusterSoap
   discountCategory: rareDiscounts
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -1672,19 +1608,19 @@
   productEntity: ToolboxSyndicateFilled
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 16
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1694,19 +1630,19 @@
   productEntity: SyndicateJawsOfLife
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -1715,18 +1651,18 @@
   description: uplink-travel-camera-desc
   productEntity: TravelCamera
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
-#SS220-uplink-200tc begin
+  # ss220 - post upstream - uplink tweaks - bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
-#SS220-uplink-200tc end
+      Telecrystal: 2
+  # ss220 - post upstream - uplink tweaks - end
 
 # Note: Removed for the time being until surgery/newmed is added. Considered bloat until then.
 # - type: listing
@@ -1749,18 +1685,9 @@
   productEntity: PowerSink
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 80
-    MediumDynamic:
-      Telecrystal: 80
-    HardDynamic:
-      Telecrystal: 80
-#SS220-uplink-200tc end
+    Telecrystal: 8
   categories:
   - UplinkExplosives
 
@@ -1772,9 +1699,9 @@
   productEntity: SyndimovCircuitKit
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
+    Telecrystal: 8
   categories:
   - UplinkDisruption
   conditions:
@@ -1785,11 +1712,11 @@
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 72
+      Telecrystal: 8
     MediumDynamic:
-      Telecrystal: 80
+      Telecrystal: 8
     HardDynamic:
-      Telecrystal: 88
+      Telecrystal: 10
   #ss220 dynamic-price end
 
 - type: listing
@@ -1799,9 +1726,9 @@
   productEntity: AntimovCircuitBoard
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 200 #SS220-uplink-200tc
+    Telecrystal: 20
   cost:
-    Telecrystal: 240 #SS220-uplink-200tc
+    Telecrystal: 24
   categories:
   - UplinkDisruption
   conditions:
@@ -1817,7 +1744,7 @@
   description: uplink-surplus-bundle-desc
   productEntity: CrateSyndicateSurplusBundle
   cost:
-    Telecrystal: 200 #SS220-uplink-200tc
+    Telecrystal: 20
   categories:
   - UplinkDisruption
   conditions:
@@ -1837,7 +1764,7 @@
   description: uplink-starter-kit-desc
   productEntity: ClothingBackpackDuffelSyndicateFilledStarterKit
   cost:
-    Telecrystal: 400 #SS220-uplink-200tc
+    Telecrystal: 40
   categories:
   - UplinkDisruption
   conditions:
@@ -1856,7 +1783,7 @@
   description: uplink-singularity-beacon-desc
   productEntity: SingularityBeacon
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
     - UplinkDisruption
   conditions:
@@ -1880,17 +1807,17 @@
   #    Telecrystal: 1
   #ss220 fix store test falling end
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkDisruption
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 # Allies
@@ -1903,9 +1830,9 @@
   productEntity: BoxHoloparasite
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 67 #SS220-uplink-200tc
+    Telecrystal: 11 #ss220-uplink-discounts
   cost:
-    Telecrystal: 110 #SS220-uplink-200tc
+    Telecrystal: 18 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkAllies
   conditions:
@@ -1917,11 +1844,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 130
+      Telecrystal: 18
     MediumDynamic:
-      Telecrystal: 110
+      Telecrystal: 14
     HardDynamic:
-      Telecrystal: 90
+      Telecrystal: 10
 #ss220 dynamic-price end
 
 - type: listing
@@ -1932,18 +1859,9 @@
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-urist }
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 70 #SS220-uplink-200tc
+    Telecrystal: 7
   cost:
-    Telecrystal: 110 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 120
-    MediumDynamic:
-      Telecrystal: 110
-    HardDynamic:
-      Telecrystal: 90
-#SS220-uplink-200tc end
+    Telecrystal: 11
   categories:
   - UplinkAllies
   conditions:
@@ -1960,7 +1878,7 @@
   productEntity: ReinforcementRadioSyndicateNukeops
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-nukeop }
   cost:
-    Telecrystal: 300 #SS220-uplink-200tc
+    Telecrystal: 30
   categories:
   - UplinkAllies
   conditions:
@@ -1980,7 +1898,7 @@
   productEntity: ReinforcementRadioSyndicateCyborgAssault
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-borg-assault }
   cost:
-    Telecrystal: 650 #SS220-uplink-200tc
+    Telecrystal: 65
   categories:
     - UplinkAllies
   conditions:
@@ -1998,9 +1916,9 @@
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-ancestor }
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
   - UplinkAllies
   conditions:
@@ -2018,9 +1936,9 @@
   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-ancestor }
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
   - UplinkAllies
   conditions:
@@ -2036,7 +1954,7 @@
   description: uplink-carp-dehydrated-desc
   productEntity: DehydratedSpaceCarp
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkAllies
   conditions:
@@ -2053,19 +1971,19 @@
   productEntity: ReinforcementRadioSyndicateSyndiCat
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
     - UplinkAllies
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 72
+      Telecrystal: 10
     MediumDynamic:
-      Telecrystal: 60
+      Telecrystal: 6
     HardDynamic:
-      Telecrystal: 50
+      Telecrystal: 5
 #ss220 dynamic-price end
 
 - type: listing
@@ -2075,7 +1993,7 @@
   icon: { sprite: /Textures/Objects/Fun/pai.rsi, state: syndicate-icon-pai-off }
   productEntity: SyndicatePersonalAI
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
     - UplinkAllies
   conditions:
@@ -2092,9 +2010,9 @@
   productEntity: StorageImplanter
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 28 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   cost:
-    Telecrystal: 56 #SS220-uplink-200tc
+    Telecrystal: 6 #ss220-uplink-discounts
   categories:
     - UplinkImplants
   conditions:
@@ -2106,11 +2024,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 44
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 56
+      Telecrystal: 7
     HardDynamic:
-      Telecrystal: 70
+      Telecrystal: 10
 #ss220 dynamic-price end
 
 - type: listing
@@ -2121,19 +2039,19 @@
   productEntity: FreedomImplanter
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
     - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2144,19 +2062,19 @@
   productEntity: ScramImplanter
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 26 #SS220-uplink-200tc
+    Telecrystal: 4 # ss220 - post upstream - uplink tweaks
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 6 # ss220 - post upstream - uplink tweaks
   categories:
     - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 6
     HardDynamic:
-      Telecrystal: 50
+      Telecrystal: 8
 #ss220 dynamic-price end
 
 - type: listing
@@ -2167,19 +2085,19 @@
   productEntity: DnaScramblerImplanter
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
     - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 44
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -2194,17 +2112,17 @@
     #Telecrystal: 1
   #ss220 1 tc uplink sales fix end
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4 #ss220 change uplink price after usptream 72
   categories:
     - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 36
+      Telecrystal: 5
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2215,19 +2133,19 @@
   productEntity: RadioImplanter
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 5 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -2237,7 +2155,7 @@
   icon: { sprite: /Textures/Actions/Implants/implants.rsi, state: explosive }
   productEntity: MicroBombImplanter
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkImplants
   conditions:
@@ -2258,7 +2176,7 @@
   icon: { sprite: /Textures/Actions/Implants/implants.rsi, state: explosive }
   productEntity: MacroBombImplanter
   cost:
-    Telecrystal: 130 #SS220-uplink-200tc
+    Telecrystal: 13
   categories:
     - UplinkImplants
   conditions:
@@ -2279,7 +2197,7 @@
   icon: { sprite: /Textures/Objects/Magic/magicactions.rsi, state: gib }
   productEntity: DeathAcidifierImplanter
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
     - UplinkImplants
   conditions:
@@ -2296,7 +2214,7 @@
   icon: { sprite: /Textures/Objects/Devices/communication.rsi, state: old-radio }
   productEntity: UplinkImplanter
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkImplants
   conditions:
@@ -2312,7 +2230,7 @@
   description: uplink-deathrattle-implant-desc
   productEntity: BoxDeathRattleImplants
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   categories:
   - UplinkImplants
   conditions:
@@ -2333,19 +2251,19 @@
   icon: { sprite: Interface/Actions/actions_fakemindshield.rsi, state: icon-on }
   productEntity: FakeMindShieldImplanter
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkImplants
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
 #ss220 dynamic-price end
 
 - type: listing
@@ -2356,19 +2274,19 @@
   productEntity: VoiceMaskImplanter
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkImplants
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 14
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 28
+      Telecrystal: 3
   #ss220 dynamic-price end
 
 # Wearables
@@ -2379,17 +2297,17 @@
   description: uplink-black-jetpack-desc
   productEntity: JetpackBlackFilled
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2398,17 +2316,17 @@
   description: uplink-chest-rig-desc
   productEntity: ClothingBeltMilitaryWebbing
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -2419,19 +2337,19 @@
   icon: { sprite: /Textures/Clothing/Uniforms/Jumpsuit/rainbow.rsi, state: icon }
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   categories:
     - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 20
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 44
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -2441,19 +2359,19 @@
   productEntity: ClothingShoesChameleonNoSlips
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 15 #SS220-uplink-200tc
+    Telecrystal: 2 #ss220-uplink-discounts
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 4 #ss220-uplink-discounts
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2467,17 +2385,17 @@
   #   Telecrystal: 3 #SS220 syndie armor tweaks
   # SS220 StoreDiscountAndRefund_fix end
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3 #SS220 syndie armor tweaks
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -2491,17 +2409,17 @@
   #   Telecrystal: 6 # ss220 - post upstream - uplink tweaks
   # SS220 StoreDiscountAndRefund_fix end
   cost:
-    Telecrystal: 60 #SS220-uplink-200tc
+    Telecrystal: 6 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 72
+      Telecrystal: 9
     MediumDynamic:
-      Telecrystal: 60
+      Telecrystal: 7
     HardDynamic:
-      Telecrystal: 48
+      Telecrystal: 6
 #ss220 dynamic-price end
 
 - type: listing
@@ -2511,19 +2429,19 @@
   productEntity: ClothingShoesBootsMagSyndie
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 18 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 34
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 26
+      Telecrystal: 5
     HardDynamic:
-      Telecrystal: 18
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -2533,17 +2451,17 @@
   icon: { sprite: /Textures/Clothing/OuterClothing/Suits/eva_syndicate.rsi, state: icon }
   productEntity: ClothingBackpackDuffelSyndicateEVABundle
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
 #ss220 dynamic-price end
 
 - type: listing
@@ -2554,19 +2472,19 @@
   productEntity: ClothingOuterHardsuitCarp
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 24
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2577,9 +2495,9 @@
   productEntity: ClothingBackpackDuffelSyndicateHardsuitBundle
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 50 #SS220-uplink-200tc
+    Telecrystal: 6 #ss220-uplink-discounts
   cost:
-    Telecrystal: 85 #SS220-uplink-200tc
+    Telecrystal: 12 # ss220 - post upstream - uplink tweaks
   categories:
   - UplinkWearables
   conditions:
@@ -2597,37 +2515,34 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 110
+      Telecrystal: 18
     MediumDynamic:
-      Telecrystal: 85
+      Telecrystal: 14
     HardDynamic:
-      Telecrystal: 70
+      Telecrystal: 10
 #ss220 dynamic-price end
 
 - type: listing
   id: UplinkClothingOuterArmorRaid
   name: uplink-syndie-raid-name
   description: uplink-syndie-raid-desc
+  # icon: { sprite: /Textures/Clothing/OuterClothing/Armor/syndie-raid.rsi, state: icon } #ss220 raid suit resprite
   icon: { sprite: /Textures/SS220/Clothing/OuterClothing/Armor/syndie-raid.rsi, state: icon } #ss220 raid suit resprite
   productEntity: ClothingBackpackSyndicateRaidBundle
 #ss220-uplink-discounts bgn
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 51
+    Telecrystal: 6
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 100
-    MediumDynamic:
-      Telecrystal: 80
-    HardDynamic:
-      Telecrystal: 68
-#SS220-uplink-200tc end
+    Telecrystal: 8
   categories:
   - UplinkWearables
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
 
 - type: listing
   id: UplinkHardsuitSyndieElite
@@ -2636,18 +2551,18 @@
   icon: { sprite: /Textures/SS220/Clothing/OuterClothing/Hardsuits/syndieelite.rsi, state: icon } # SS220-hardsuir-resprite
   productEntity: ClothingBackpackDuffelSyndicateEliteHardsuitBundle
   cost:
-    Telecrystal: 130 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 150
-    MediumDynamic:
-      Telecrystal: 130
-    HardDynamic:
-      Telecrystal: 110
-#SS220-uplink-200tc end
+    Telecrystal: 12
   categories:
   - UplinkWearables
+#ss220-fix-uplink-begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+        tags:
+        - NukeOpsUplink
+        - LoneOpsUplink
+        - DebugUplink #SS220-debug-uplink-fix
+#ss220-fix-uplink-end
 
 - type: listing
   id: UplinkClothingOuterHardsuitJuggernaut
@@ -2656,16 +2571,7 @@
   icon: { sprite: /Textures/Structures/Storage/Crates/syndicate.rsi, state: icon }
   productEntity: CrateCybersunJuggernautBundle
   cost:
-    Telecrystal: 140 #SS220-uplink-200tc
-#SS220-uplink-200tc begin
-  dynamicsPrices:
-    LightDynamic:
-      Telecrystal: 170
-    MediumDynamic:
-      Telecrystal: 140
-    HardDynamic:
-      Telecrystal: 120
-#SS220-uplink-200tc end
+    Telecrystal: 12
   categories:
   - UplinkWearables
 # ss220-fix-uplink-begin
@@ -2674,6 +2580,12 @@
     blacklist:
       components:
       - SurplusBundle
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+      - DebugUplink #SS220-debug-uplink-fix
 # ss220-fix-uplink-end
 
 #SS220 Syndie visor buff begin
@@ -2699,18 +2611,18 @@
   description: uplink-clothing-eyes-hud-syndicate-agent-desc
   productEntity: ClothingEyesHudSyndicateAgent
   cost:
-    Telecrystal: 14
+    Telecrystal: 2
   categories:
     - UplinkWearables
 #SS220 Syndie visor buff end
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 14
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 14
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 14
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 - type: listing
@@ -2719,17 +2631,17 @@
   description: uplink-backpack-syndicate-desc
   productEntity: ClothingBackpackSyndicate
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
     - UplinkWearables
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
 #ss220 dynamic-price end
 
 
@@ -2741,7 +2653,7 @@
   description: uplink-barber-scissors-desc
   productEntity: BarberScissors
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -2751,7 +2663,7 @@
   description: uplink-snack-box-desc
   productEntity: HappyHonkNukieSnacks
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -2761,7 +2673,7 @@
   description: uplink-clothing-conducting-gloves-desc
   productEntity: ClothingHandsGlovesConducting
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -2771,7 +2683,7 @@
   description: uplink-revolver-cap-gun-desc
   productEntity: RevolverCapGun
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -2792,7 +2704,7 @@
   description: uplink-cat-ears-desc
   productEntity: ClothingHeadHatCatEars
   cost:
-    Telecrystal: 260 #SS220-uplink-200tc
+    Telecrystal: 26
   categories:
   - UplinkPointless
   conditions:
@@ -2818,7 +2730,7 @@
   description: uplink-outlaw-glasses-desc
   productEntity: ClothingEyesGlassesOutlawGlasses
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -2828,7 +2740,7 @@
   description: uplink-costume-pyjama-desc
   productEntity: ClothingBackpackDuffelSyndicatePyjamaBundle
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkPointless
 
@@ -2838,7 +2750,7 @@
   description: uplink-costume-clown-desc
   productEntity: ClothingBackpackDuffelSyndicateCostumeClown
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkPointless
 
@@ -2848,7 +2760,7 @@
   description: uplink-carp-suit-bundle-desc
   productEntity: ClothingBackpackDuffelSyndicateCarpSuit
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkPointless
 
@@ -2880,7 +2792,7 @@
   description: uplink-balloon-desc
   productEntity: BalloonSyn
   cost:
-    Telecrystal: 200 #SS220-uplink-200tc
+    Telecrystal: 20
   categories:
   - UplinkPointless
   conditions:
@@ -2937,17 +2849,17 @@
     stock: 1
   # ss220 - post upstream - uplink tweaks - end
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
   #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     MediumDynamic:
-      Telecrystal: 10
+      Telecrystal: 1
     HardDynamic:
-      Telecrystal: 10
+      Telecrystal: 2
   #ss220 dynamic-price end
 
 # Job Specific
@@ -2959,9 +2871,9 @@
   productEntity: GatfruitSeeds
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 6
   categories:
   - UplinkJob
   conditions:
@@ -2973,11 +2885,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 50
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -2987,9 +2899,9 @@
   productEntity: HolyHandGrenade
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 140 #SS220-uplink-200tc
+    Telecrystal: 14
   cost:
-    Telecrystal: 200 #SS220-uplink-200tc
+    Telecrystal: 20
   categories:
   - UplinkJob
   conditions:
@@ -3004,11 +2916,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 250
+      Telecrystal: 30
     MediumDynamic:
-      Telecrystal: 200
+      Telecrystal: 25
     HardDynamic:
-      Telecrystal: 170
+      Telecrystal: 20
 #ss220 dynamic-price end
 
 - type: listing
@@ -3018,9 +2930,9 @@
   productEntity: RevolverCapGunFake
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkJob
   conditions:
@@ -3032,11 +2944,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 40
+      Telecrystal: 6
     MediumDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -3046,9 +2958,9 @@
   productEntity: ClusterBananaPeel
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 50 #SS220-uplink-200tc
+    Telecrystal: 5
   categories:
   - UplinkJob
   conditions:
@@ -3058,11 +2970,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 60
+      Telecrystal: 8
     MediumDynamic:
-      Telecrystal: 50
+      Telecrystal: 5
     HardDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
 #ss220 dynamic-price end
 
 - type: listing
@@ -3073,9 +2985,9 @@
   productEntity: BoxHoloclown
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 62 #SS220-uplink-200tc
+    Telecrystal: 8 #ss220-uplink-discounts
   cost:
-    Telecrystal: 110 #SS220-uplink-200tc
+    Telecrystal: 14 #ss220-uplink-discounts
   categories:
   - UplinkJob
   conditions:
@@ -3086,11 +2998,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 130
+      Telecrystal: 18
     MediumDynamic:
-      Telecrystal: 110
+      Telecrystal: 14
     HardDynamic:
-      Telecrystal: 90
+      Telecrystal: 10
 #ss220 dynamic-price end
 
 
@@ -3100,10 +3012,10 @@
   description: uplink-hot-potato-desc
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 18 #SS220-uplink-200tc
+    Telecrystal: 2
   productEntity: HotPotato
   cost:
-    Telecrystal: 36 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkJob
   conditions:
@@ -3118,11 +3030,11 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 40
+      Telecrystal: 4
     MediumDynamic:
-      Telecrystal: 36
+      Telecrystal: 4
     HardDynamic:
-      Telecrystal: 30
+      Telecrystal: 3
 #ss220 dynamic-price end
 
 - type: listing
@@ -3132,9 +3044,9 @@
   productEntity: WeaponPistolCHIMPUpgradeKit
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1 #ss220-uplink-discounts
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3 #ss220-uplink-discounts
   categories:
   - UplinkJob
   conditions:
@@ -3149,9 +3061,9 @@
   productEntity: WetFloorSignMineExplosive
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 50 #SS220-uplink-200tc
+    Telecrystal: 5 # was 4, with my buff made it 5 to be closer to minibomb -panzer
   categories:
   - UplinkJob
   conditions:
@@ -3172,10 +3084,10 @@
   icon: { sprite:  Objects/Misc/monkeycube.rsi, state: box}
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   productEntity: SyndicateSpongeBox
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkJob
   conditions:
@@ -3194,9 +3106,9 @@
   productEntity: CaneSheathFilled
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   categories:
   - UplinkJob
   conditions:
@@ -3212,9 +3124,9 @@
   productEntity: CombatBakeryKit
   discountCategory: usualDiscounts
   discountDownTo:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkJob
   conditions:
@@ -3231,7 +3143,7 @@
   icon: { sprite: /Textures/SS220/Objects/Tools/Lighters/syndielighter.rsi, state: icon } #SS220 zippo resprie
   productEntity: UplinkLighterBox
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkPointless
 
@@ -3241,7 +3153,7 @@
   description: uplink-smuggler-satchel-desc
   productEntity: ClothingBackpackSatchelSmugglerUnanchored
   cost:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   categories:
   - UplinkDeception
 
@@ -3253,9 +3165,9 @@
   productEntity: ClothingBackpackDuffelAcolyteBundle
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 30 #SS220-uplink-200tc
+    Telecrystal: 3
   cost:
-    Telecrystal: 40 #SS220-uplink-200tc
+    Telecrystal: 4
   categories:
   - UplinkJob
   conditions:
@@ -3271,9 +3183,9 @@
   productEntity: SawAdvanced
   discountCategory: rareDiscounts
   discountDownTo:
-    Telecrystal: 10 #SS220-uplink-200tc
+    Telecrystal: 1
   cost:
-    Telecrystal: 20 #SS220-uplink-200tc
+    Telecrystal: 2
   categories:
   - UplinkJob
   conditions:
@@ -3288,24 +3200,24 @@
   productEntity: WeaponSubMachineGunBriefcase
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 57 #SS220-uplink-200tc
+    Telecrystal: 10
   cost:
-    Telecrystal: 80 #SS220-uplink-200tc
+    Telecrystal: 14
   categories:
   - UplinkJob
   conditions:
   - !type:BuyerJobCondition
     whitelist:
     - Lawyer
-#SS220-uplink-200tc begin
+  # ss220 - post upstream - uplink tweaks - bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 100
+      Telecrystal: 15
     MediumDynamic:
-      Telecrystal: 80
+      Telecrystal: 11
     HardDynamic:
-      Telecrystal: 64
-#SS220-uplink-200tc end
+      Telecrystal: 6
+  # ss220 - post upstream - uplink tweaks - end
 
 #Objective items
 

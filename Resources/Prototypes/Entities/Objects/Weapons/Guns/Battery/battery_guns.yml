@@ -262,7 +262,7 @@
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Battery/makeshift.rsi #SS220 resprite
   - type: BatteryAmmoProvider
-    proto: RedMediumLaser #SS220-balance-update
+    proto: RedLaser
     fireCost: 62.5
   - type: Battery
     maxCharge: 500
@@ -768,7 +768,9 @@
   - type: Item
     size: Normal
     shape:
-    - 0,0,1,1
+# SS220-sec-gear-size-fix-start
+    - 0,0,2,1
+# SS220-sec-gear-size-fix-end
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/advancedlasergun.rsi
     layers:
@@ -796,7 +798,9 @@
     price: 63
   - type: Tag
     tags:
-    - Sidearm
+# SS220-sec-gear-size-fix-start
+    - SecBeltEquip
+# SS220-sec-gear-size-fix-end
     - LaserWeapon
 
 - type: entity

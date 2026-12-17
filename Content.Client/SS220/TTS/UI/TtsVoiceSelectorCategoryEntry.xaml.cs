@@ -70,7 +70,7 @@ public sealed partial class TtsVoiceSelectorCategoryEntry : BoxContainer
 
         var sortedVocies = _voices
             .Where(x => !x.EditorHidden)
-            .OrderBy(x => x.Name);
+            .OrderBy(x => x.LocalizedName);
 
         foreach (var voice in sortedVocies)
         {
@@ -113,6 +113,6 @@ public sealed partial class TtsVoiceSelectorCategoryEntry : BoxContainer
     private void InternalSetVoices(IEnumerable<TtsVoicePrototype> voices)
     {
         _voices.Clear();
-        _voices.AddRange(voices.OrderBy(x => x.Name));
+        _voices.AddRange(voices.OrderBy(x => x.LocalizedName));
     }
 }

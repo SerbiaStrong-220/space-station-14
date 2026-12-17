@@ -85,7 +85,6 @@ public partial class TtsSystem
                     _responsesInProgress[cacheKey] = response;
                 }
 
-                using var pendingReference = response.GetReference();
                 var isSuccess = await response.Task;
 
                 if (isSuccess)

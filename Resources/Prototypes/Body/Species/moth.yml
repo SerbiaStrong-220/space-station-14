@@ -176,13 +176,6 @@
       reagents:
       - ReagentId: InsectBlood
         Quantity: 300
-  #SS220-species-meat begin
-  - type: Butcherable
-    butcheringType: Spike
-    spawned:
-    - id: FoodMeatMoth
-      amount: 5
-  #SS220-species-meat end
   - type: DamageVisuals
     damageOverlayGroups:
       Brute:
@@ -258,7 +251,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Mobs/Species/Moth/organs.rsi #SS220-species-organs-resprite
+    sprite: Mobs/Species/Human/organs.rsi
 
 - type: entity
   id: OrganMothVisual
@@ -324,7 +317,7 @@
   id: OrganMothFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganMothInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganMothInternal ]
   id: OrganMothBrain
 
 - type: entity
@@ -336,11 +329,11 @@
   id: OrganMothTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganMothInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganMothInternal ]
   id: OrganMothAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganMothInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganMothInternal ]
   id: OrganMothEars
 
 - type: entity
@@ -364,9 +357,9 @@
       - Omnivorous #SS220 CultYoggs
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganMothInternal, OrganAnimalMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganMothInternal, OrganAnimalMetabolizer ]
   id: OrganMothLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganMothInternal, OrganMothMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganMothInternal, OrganMothMetabolizer ]
   id: OrganMothKidneys

@@ -3,7 +3,7 @@
   name: telecrystal
   parent: [BaseItem]
   id: Telecrystal
-  suffix: 200 TC #SS220-uplink-200tc
+  suffix: 20 TC
   description: It seems to be pulsing with suspiciously enticing energies.
   components:
   - type: Sprite
@@ -13,12 +13,12 @@
     sprite: Objects/Specific/Syndicate/telecrystal.rsi
     size: Tiny
   - type: Stack
-    count: 200 #SS220-uplink-200tc
+    count: 20
     stackType: Telecrystal
   - type: StaticPrice
     price: 0
   - type: StackPrice
-    price: 20 #SS220-uplink-200tc
+    price: 200
   - type: Currency
     price:
       Telecrystal: 1
@@ -38,26 +38,26 @@
 - type: entity
   parent: Telecrystal
   id: Telecrystal1
-  suffix: 10 TC #SS220-uplink-200tc
+  suffix: 1 TC
   components:
   - type: Stack
-    count: 10 #SS220-uplink-200tc
+    count: 1
 
 - type: entity
   parent: Telecrystal
   id: Telecrystal5
-  suffix: 50 TC #SS220-uplink-200tc
+  suffix: 5 TC
   components:
   - type: Stack
-    count: 50 #SS220-uplink-200tc
+    count: 5
 
 - type: entity
   parent: Telecrystal
   id: Telecrystal10
-  suffix: 100 TC #SS220-uplink-200tc
+  suffix: 10 TC
   components:
   - type: Stack
-    count: 100 #SS220-uplink-200tc
+    count: 10
 
 # Uplinks
 - type: entity
@@ -87,26 +87,26 @@
 - type: entity
   parent: BaseUplinkRadio
   id: BaseUplinkRadio20TC
-  suffix: 200 TC #SS220-uplink-200tc
+  suffix: 20 TC
   components:
   - type: Store
     balance:
-      Telecrystal: 200 #SS220-uplink-200tc
+      Telecrystal: 20
 
 - type: entity
   parent: BaseUplinkRadio
   id: BaseUplinkRadio25TC
-  suffix: 250 TC #SS220-uplink-200tc
+  suffix: 25 TC
   components:
   - type: Store
     balance:
-      Telecrystal: 250 #SS220-uplink-200tc
+      Telecrystal: 25
 
 #this uplink MUST be used for nukeops, as it has the tag for filtering the listing.
 - type: entity
   parent: BaseUplinkRadio
   id: BaseUplinkRadio40TC
-  suffix: 400 TC, NukeOps #SS220-uplink-200tc
+  suffix: 40 TC, NukeOps
   components:
   - type: Store
     categories:
@@ -124,7 +124,7 @@
     - UplinkPointless
 #SS220 NukeOpsUplink end
     balance:
-      Telecrystal: 400 #SS220-uplink-200tc
+      Telecrystal: 40
     useDiscounts: true # SS220 Lone-Ops-Uplink
   - type: Tag
     tags:
@@ -133,7 +133,7 @@
 - type: entity
   parent: BaseUplinkRadio
   id: LoneOpsUplinkRadio40TC # SS220 Lone-Ops-Uplink
-  suffix: 400 TC, LoneOps #SS220-uplink-200tc
+  suffix: 40 TC, LoneOps # SS220 Lone-Ops-Uplink
   components:
   - type: Store
     categories:
@@ -151,8 +151,8 @@
     - UplinkPointless
 #SS220 NukeOpsUplink end
     balance:
-      Telecrystal: 400 #SS220-uplink-200tc
-    useDiscounts: true # SS220 Lone-Ops-Uplink
+      Telecrystal: 40 # SS220 Lone-Ops-Uplink start
+    useDiscounts: true # SS220 Lone-Ops-Uplink end
   - type: Tag
     tags:
     - LoneOpsUplink # SS220 Lone-Ops-Uplink

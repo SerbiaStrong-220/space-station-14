@@ -149,7 +149,6 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         if (target == null || !Exists(target.Value))
         {
             SetDistance(ent, Distance.Unknown);
-            UpdateAppearance(ent); // SS220 cursed pinpointer fix
             return;
         }
 

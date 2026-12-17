@@ -129,7 +129,7 @@ entity-effect-guidebook-status-effect =
             { $chance ->
                 [1] Вызывает
                *[other] вызывают
-            } { $key } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
                     [one] секунду
                     [few] секунды
                     *[other] секунд
@@ -138,7 +138,7 @@ entity-effect-guidebook-status-effect =
             { $chance ->
                 [1] Вызывает
                *[other] вызывают
-            } { $key } минимум на { NATURALFIXED($time, 3) } { $time ->
+            } { LOC($key) } минимум на { NATURALFIXED($time, 3) } { $time ->
                     [one] секунду
                     [few] секунды
                     *[other] секунд
@@ -151,7 +151,7 @@ entity-effect-guidebook-status-effect =
                     [one] секунду
                     [few] секунды
                     *[other] секунд
-                } от { $key }
+                } от { LOC($key) }
     } { $delay ->
         [0] немедленно
         *[other] после { NATURALFIXED($delay, 3) } { $time ->
@@ -167,22 +167,22 @@ entity-effect-guidebook-status-effect-indef =
                 { $chance ->
                     [1] Вызывает
                     *[other] вызывают
-                } постоянный {$key}
+                } постоянный {LOC($key)}
         [add]
                 { $chance ->
                     [1] Вызывает
                     *[other] вызывают
-                } постоянный {$key}
+                } постоянный {LOC($key)}
         [set]
                 { $chance ->
                     [1] Вызывает
                     *[other] вызывают
-                } постоянный {$key}
+                } постоянный {LOC($key)}
         *[remove]
                 { $chance ->
                     [1] Удаляет
                     *[other] удаляют
-                } {$key}
+                } {LOC($key)}
     } { $delay ->
         [0] немедленно
         *[other] после { NATURALFIXED($delay, 3) } { $time ->

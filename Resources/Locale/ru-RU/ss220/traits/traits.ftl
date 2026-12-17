@@ -11,6 +11,3 @@ trait-chronic-cough-desc = Вы страдаете от постоянного �
 
 trait-uncloneable-name = Неклонируемый
 trait-uncloneable-desc = Не может быть клонирован.
-
-trait-newyear-name = Новогодний акцент
-trait-newyear-desc = Новогодняя магия завладела Вами и Вы говорите только словами новогодней тематики

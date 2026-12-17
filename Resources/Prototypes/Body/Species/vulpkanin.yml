@@ -155,13 +155,6 @@
         sprite: Mobs/Effects/burn_damage.rsi
   - type: MessyDrinker
     spillChance: 0.33
-  #SS220-species-meat begin
-  - type: Butcherable
-    butcheringType: Spike
-    spawned:
-    - id: FoodMeatVulpkanin
-      amount: 5
-  #SS220-species-meat end
   - type: Speech
     speechSounds: Vulpkanin
     speechVerb: Vulpkanin
@@ -248,7 +241,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Mobs/Species/Vulpkanin/organs.rsi #SS220-species-organs-resprite
+    sprite: SS220/Mobs/Species/Vulpkanin/parts.rsi # SS220 Vulplkanin sprites
 
 - type: entity
   id: OrganVulpkaninVisual
@@ -327,11 +320,11 @@
   id: OrganVulpkaninFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganVulpkaninInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganVulpkaninInternal ]
   id: OrganVulpkaninBrain
 
 - type: entity
-  parent: [ OrganVulpkaninVisual, OrganBaseEyes, OrganVulpkaninInternal ] #SS220-species-organs-resprite
+  parent: [ OrganVulpkaninVisual, OrganSpriteHumanInternal, OrganBaseEyes, OrganVulpkaninInternal ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninEyes
   # SS220 Vulplkanin sprites start
   components:
@@ -341,7 +334,7 @@
   # SS220 Vulplkanin sprites end
 
 - type: entity
-  parent: [ OrganBaseTongue, OrganVulpkaninInternal ] #SS220-species-organs-resprite
+  parent: [ OrganBaseTongue, OrganSpriteHumanInternal, OrganVulpkaninInternal ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninTongue
 
 - type: entity
@@ -353,21 +346,21 @@
   id: OrganVulpkaninEars
 
 - type: entity
-  parent: [ OrganBaseLungs, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseLungs, OrganSpriteHumanInternal, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninLungs
 
 - type: entity
-  parent: [ OrganBaseHeart, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseHeart, OrganSpriteHumanInternal, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninHeart
 
 - type: entity
-  parent: [ OrganBaseStomach, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseStomach, OrganSpriteHumanInternal, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninStomach
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] #SS220-species-organs-resprite
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganVulpkaninInternal, OrganVulpkaninMetabolizer ] # SS220 Vulplkanin sprites
   id: OrganVulpkaninKidneys

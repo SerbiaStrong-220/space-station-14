@@ -106,8 +106,8 @@
   - type: Butcherable
     butcheringType: Spike
     spawned:
-    - id: FoodMeatTajaran
-      amount: 5
+      - id: FoodMeat
+        amount: 5
   - type: Fixtures
     fixtures:
       fix1:
@@ -187,7 +187,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Mobs/Species/Tajaran/organs.rsi
+    sprite: Mobs/Species/Human/organs.rsi
 
 - type: entity
   parent: OrganTajaran
@@ -251,7 +251,7 @@
   id: OrganTajaranFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganTajaranInternal ]
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganTajaranInternal ]
   id: OrganTajaranBrain
 
 - type: entity
@@ -299,9 +299,9 @@
       - Omnivorous #SS220 CultYoggs
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganTajaranInternal, OrganTajaranMetabolizer ]
+  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganTajaranInternal, OrganTajaranMetabolizer ]
   id: OrganTajaranLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganTajaranInternal, OrganTajaranMetabolizer ]
+  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganTajaranInternal, OrganTajaranMetabolizer ]
   id: OrganTajaranKidneys

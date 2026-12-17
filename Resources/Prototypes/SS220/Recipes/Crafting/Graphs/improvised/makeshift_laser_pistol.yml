@@ -7,19 +7,13 @@
     - to: pistol
       steps:
       - material: Steel
-        amount: 15
-        doAfter: 5
-      - material: Plastic
-        amount: 5
-        doAfter: 3
-      - material: Gold
         amount: 2
-        doAfter: 3
+        doAfter: 5
       - material: Cable
         amount: 5
-        doAfter: 3
+        doAfter: 5
       - material: Manipulator
-        amount: 1
+        amount: 2
         doAfter: 10
       - tag: PowerCellHigh
         name: construction-graph-tag-power-cell-high
