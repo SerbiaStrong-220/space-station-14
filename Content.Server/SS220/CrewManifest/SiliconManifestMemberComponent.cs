@@ -3,7 +3,7 @@
 namespace Content.Server.SS220.CrewManifest;
 
 /// <summary>
-///     Marks a borg as manually added to a station's crew manifest.
+///     Marks a borg for inclusion in a station's crew manifest.
 /// </summary>
 [RegisterComponent]
 public sealed partial class SiliconManifestMemberComponent : Component
