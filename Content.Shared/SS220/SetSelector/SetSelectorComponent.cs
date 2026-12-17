@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -11,11 +13,8 @@ public sealed partial class SetSelectorComponent : Component
     /// <summary>
     /// List of sets available for selection
     /// </summary>
-    [DataField]
-    public List<ProtoId<SelectableSetPrototype>> PossibleSets = new();
-
     [DataField, AutoNetworkedField]
-    public List<int> SelectedSets = new();
+    public List<ProtoId<SelectableSetPrototype>> PossibleSets = new();
 
     [DataField]
     public SoundCollectionSpecifier ApproveSound = new("storageRustle");
@@ -23,19 +22,19 @@ public sealed partial class SetSelectorComponent : Component
     /// <summary>
     /// Max number of sets you can select.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public int MaxSelectedSets = 2;
 
     /// <summary>
     /// Title field for selectable set ui.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public LocId ToolName = "set-selector-window-title";
 
     /// <summary>
     /// Description field for selectable set ui.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public LocId ToolDesc = "set-selector-window-description";
 
     /// <summary>

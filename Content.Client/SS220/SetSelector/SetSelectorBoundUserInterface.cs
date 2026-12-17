@@ -1,7 +1,9 @@
-using System.Numerics;
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.SS220.SetSelector;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.SS220.SetSelector;
 
@@ -14,18 +16,12 @@ public sealed class SetSelectorBoundUserInterface(EntityUid owner, Enum uiKey) :
     {
         base.Open();
 
-        var recenter = !EntMan.System<SharedUserInterfaceSystem>().TryGetPosition(Owner, UiKey, out _);
+        if (!EntMan.HasComponent<SetSelectorComponent>(Owner))
+            return;
 
         _window = this.CreateWindow<SetSelectorMenu>();
         _window.OnApprove += Approve;
-        _window.OnSetChange += index => SendPredictedMessage(new SetSelectorChangeSetMessage(index));
         Update();
-
-        if (!recenter)
-            return;
-
-        _window.Measure(Vector2Helpers.Infinity);
-        _window.RecenterWindow(new Vector2(0.5f, 0.5f));
     }
 
     public override void Update()
@@ -33,12 +29,12 @@ public sealed class SetSelectorBoundUserInterface(EntityUid owner, Enum uiKey) :
         if (_window == null || !EntMan.TryGetComponent<SetSelectorComponent>(Owner, out var selector))
             return;
 
-        _window.Update(selector.PossibleSets, selector.SelectedSets, selector.MaxSelectedSets, selector.ToolName, selector.ToolDesc);
+        _window.Update(selector.PossibleSets, selector.MaxSelectedSets, selector.ToolName, selector.ToolDesc);
     }
 
-    private void Approve()
+    private void Approve(ProtoId<SelectableSetPrototype>[] selectedSets)
     {
-        SendMessage(new SetSelectorApproveMessage());
+        SendMessage(new SetSelectorApproveMessage(selectedSets));
         Close();
     }
 }

@@ -1,4 +1,7 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.SS220.SetSelector;
 using Content.Shared.Storage;
@@ -15,6 +18,7 @@ public sealed partial class SetSelectorSystem : SharedSetSelectorSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -26,22 +30,32 @@ public sealed partial class SetSelectorSystem : SharedSetSelectorSystem
 
     private void OnApprove(Entity<SetSelectorComponent> selector, ref SetSelectorApproveMessage args)
     {
-        if (EntityManager.IsQueuedForDeletion(selector))
+        if (TerminatingOrDeleted(selector) || EntityManager.IsQueuedForDeletion(selector)
+            || !Equals(args.UiKey, SetSelectorUIKey.Key)
+            || !UI.IsUiOpen(selector.Owner, SetSelectorUIKey.Key, args.Actor)
+            || !_interaction.InRangeAndAccessible(args.Actor, selector.Owner, UI.GetUiRange(selector.Owner, SetSelectorUIKey.Key))
+            || !HasAccess(selector.Owner, args.Actor))
+        {
             return;
+        }
 
-        if (selector.Comp.SelectedSets.Count != selector.Comp.MaxSelectedSets)
+        var sets = ResolveSelection(selector.Comp, args.SelectedSets);
+        if (sets == null)
         {
             _popup.PopupEntity(Loc.GetString("set-selector-approve-failed"), selector, args.Actor);
             return;
         }
 
+        QueueDel(selector);
+        UI.CloseUi(selector.Owner, SetSelectorUIKey.Key);
+
         EntityUid? spawnedStorage = null;
         if (selector.Comp.SpawnedStoragePrototype is { } storageProto)
             spawnedStorage = SpawnNextToOrDrop(storageProto, selector);
 
-        foreach (var index in selector.Comp.SelectedSets)
+        foreach (var set in sets)
         {
-            foreach (var item in _proto.Index(selector.Comp.PossibleSets[index]).Content)
+            foreach (var item in set.Content)
             {
                 if (spawnedStorage is { } storage)
                     SpawnInContainerOrDrop(item, storage, StorageComponent.ContainerId);
@@ -59,6 +73,22 @@ public sealed partial class SetSelectorSystem : SharedSetSelectorSystem
         }
 
         _audio.PlayPvs(selector.Comp.ApproveSound, Transform(selector.Owner).Coordinates);
-        QueueDel(selector);
+    }
+
+    private List<SelectableSetPrototype>? ResolveSelection(SetSelectorComponent selector, ProtoId<SelectableSetPrototype>[]? selection)
+    {
+        if (selection == null || selection.Length != selector.MaxSelectedSets)
+            return null;
+
+        var sets = new List<SelectableSetPrototype>(selection.Length);
+        foreach (var id in selection)
+        {
+            if (!selector.PossibleSets.Contains(id) || !_proto.TryIndex(id, out var set) || sets.Contains(set))
+                return null;
+
+            sets.Add(set);
+        }
+
+        return sets;
     }
 }

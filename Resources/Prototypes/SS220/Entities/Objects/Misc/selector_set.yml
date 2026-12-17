@@ -11,6 +11,7 @@
   - type: SetSelector
   - type: ActivatableUI
     key: enum.SetSelectorUIKey.Key
+    singleUser: true
   - type: ActivatableUIRequiresAccess
   - type: UserInterface
     interfaces:

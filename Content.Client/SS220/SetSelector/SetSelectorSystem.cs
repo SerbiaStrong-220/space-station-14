@@ -6,8 +6,6 @@ namespace Content.Client.SS220.SetSelector;
 
 public sealed partial class SetSelectorSystem : SharedSetSelectorSystem
 {
-    [Dependency] private SharedUserInterfaceSystem _ui = default!;
-
     public override void Initialize()
     {
         base.Initialize();
@@ -17,12 +15,7 @@ public sealed partial class SetSelectorSystem : SharedSetSelectorSystem
 
     private void OnAfterHandleState(Entity<SetSelectorComponent> selector, ref AfterAutoHandleStateEvent args)
     {
-        UpdateUI(selector);
-    }
-
-    protected override void UpdateUI(Entity<SetSelectorComponent> selector)
-    {
-        if (_ui.TryGetOpenUi(selector.Owner, SetSelectorUIKey.Key, out var bui))
+        if (UI.TryGetOpenUi(selector.Owner, SetSelectorUIKey.Key, out var bui))
             bui.Update();
     }
 }

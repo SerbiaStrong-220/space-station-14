@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using System.Linq;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
@@ -18,10 +20,11 @@ public sealed partial class SetSelectorMenu : FancyWindow
 
     private readonly SpriteSystem _sprite;
     private readonly List<SelectableSet> _setControls = new();
+    private readonly List<ProtoId<SelectableSetPrototype>> _selectedSets = new();
     private List<ProtoId<SelectableSetPrototype>> _setIds = new();
+    private int _maxSelected;
 
-    public event Action? OnApprove;
-    public event Action<int>? OnSetChange;
+    public event Action<ProtoId<SelectableSetPrototype>[]>? OnApprove;
 
     public SetSelectorMenu()
     {
@@ -29,12 +32,11 @@ public sealed partial class SetSelectorMenu : FancyWindow
         IoCManager.InjectDependencies(this);
         _sprite = _entMan.System<SpriteSystem>();
 
-        ApproveButton.OnPressed += _ => OnApprove?.Invoke();
+        ApproveButton.OnPressed += _ => OnApprove?.Invoke(_selectedSets.ToArray());
     }
 
     public void Update(
         IReadOnlyList<ProtoId<SelectableSetPrototype>> sets,
-        IReadOnlyList<int> selected,
         int maxSelected,
         LocId toolName,
         LocId toolDesc)
@@ -42,24 +44,52 @@ public sealed partial class SetSelectorMenu : FancyWindow
         if (!sets.SequenceEqual(_setIds))
             BuildSets(sets);
 
-        var locked = maxSelected > 1 && selected.Count >= maxSelected;
-        for (var i = 0; i < _setControls.Count; i++)
-        {
-            var isSelected = selected.Contains(i);
-            _setControls[i].SetSelected(isSelected, !isSelected && locked);
-        }
+        if (_maxSelected != maxSelected)
+            _selectedSets.Clear();
 
+        _maxSelected = maxSelected;
         Title = Loc.GetString(toolName);
         Heading.Text = Loc.GetString("set-selector-window-heading", ("maxCount", maxSelected));
         Description.SetMessage(Loc.GetString(toolDesc, ("maxCount", maxSelected)), Color.DarkGray);
-        SelectedSets.Text = Loc.GetString("set-selector-window-selected", ("selectedCount", selected.Count), ("maxCount", maxSelected));
-        ApproveButton.Disabled = selected.Count != maxSelected;
+        UpdateSelection();
+    }
+
+    private void ToggleSet(ProtoId<SelectableSetPrototype> set)
+    {
+        if (!_selectedSets.Remove(set))
+        {
+            if (_selectedSets.Count >= _maxSelected)
+            {
+                if (_maxSelected != 1)
+                    return;
+
+                _selectedSets.Clear();
+            }
+
+            _selectedSets.Add(set);
+        }
+
+        UpdateSelection();
+    }
+
+    private void UpdateSelection()
+    {
+        var locked = _maxSelected != 1 && _selectedSets.Count >= _maxSelected;
+        for (var i = 0; i < _setControls.Count; i++)
+        {
+            var isSelected = _selectedSets.Contains(_setIds[i]);
+            _setControls[i].SetSelected(isSelected, !isSelected && locked);
+        }
+
+        SelectedSets.Text = Loc.GetString("set-selector-window-selected", ("selectedCount", _selectedSets.Count), ("maxCount", _maxSelected));
+        ApproveButton.Disabled = _selectedSets.Count != _maxSelected;
     }
 
     private void BuildSets(IReadOnlyList<ProtoId<SelectableSetPrototype>> sets)
     {
         SetsContainer.RemoveAllChildren();
         _setControls.Clear();
+        _selectedSets.Clear();
         _setIds = new(sets);
 
         for (var i = 0; i < sets.Count; i++)
@@ -67,9 +97,9 @@ public sealed partial class SetSelectorMenu : FancyWindow
             if (i > 0)
                 SetsContainer.AddChild(new PanelContainer { StyleClasses = { StyleClass.LowDivider } });
 
-            var index = i;
-            var control = new SelectableSet(_proto.Index(sets[i]), _sprite);
-            control.SetButton.OnPressed += _ => OnSetChange?.Invoke(index);
+            var set = sets[i];
+            var control = new SelectableSet(_proto.Index(set), _sprite);
+            control.SetButton.OnPressed += _ => ToggleSet(set);
             SetsContainer.AddChild(control);
             _setControls.Add(control);
         }
