@@ -135,6 +135,7 @@ jobs:
               continue;
             }
             for (const review of reviews) {
+              if (review.user == null) continue;
               if (review.state !== 'DISMISSED' && review.state !== 'PENDING') involved.add(review.user.login);
             }
             const teamsNeedingReview = pendingTeams.filter(team =>
