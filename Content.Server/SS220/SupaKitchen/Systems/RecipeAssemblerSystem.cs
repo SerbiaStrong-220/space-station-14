@@ -9,7 +9,6 @@ namespace Content.Server.SS220.SupaKitchen.Systems;
 public sealed partial class RecipeAssemblerSystem : SharedRecipeAssemblerSystem
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
 
     public override void Initialize()
     {

@@ -1,108 +1,108 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
-using Content.Shared.Cloning;
+
+using Content.Server.Zombies;
+using Content.Shared.Body.Events;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
-using Content.Shared.Mobs.Systems;
-using Content.Shared.Random;
-using Content.Shared.Random.Helpers;
+using Content.Shared.Rejuvenate;
+using Content.Shared.SS220.LimitationRevive;
+using Content.Shared.SS220.Pathology;
 using Content.Shared.Traits;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random;
 using Robust.Shared.Serialization.Manager;
-using Robust.Shared.Timing;
 
 namespace Content.Server.SS220.LimitationRevive;
 
 /// <summary>
 /// This handles limiting the number of defibrillator resurrections
 /// </summary>
-public sealed class LimitationReviveSystem : EntitySystem
+public sealed partial class LimitationReviveSystem : SharedLimitationReviveSystem
 {
-    [Dependency] private readonly DamageableSystem _damageableSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly EntityManager _entityManager = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ISerializationManager _serialization = default!;
-    /// <inheritdoc/>
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private SharedPathologySystem _pathology = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+
     public override void Initialize()
     {
-        SubscribeLocalEvent<LimitationReviveComponent, MobStateChangedEvent>(OnDeadMobState);
+        SubscribeLocalEvent<LimitationReviveComponent, MobStateChangedEvent>(OnMobStateChanged, before: [typeof(ZombieSystem)]);
         SubscribeLocalEvent<LimitationReviveComponent, CloningEvent>(OnCloning);
-    }
-
-    private void OnDeadMobState(Entity<LimitationReviveComponent> ent, ref MobStateChangedEvent args)
-    {
-        if (args.NewMobState == MobState.Dead && ent.Comp.IsAlreadyDead == false)
-        {
-            ent.Comp.IsAlreadyDead = true;
-            ent.Comp.IsDamageTaken = false;
-
-            ent.Comp.TimeToDamage = _timing.CurTime + ent.Comp.DelayBeforeDamage;
-        }
-
-        else if (ent.Comp.IsAlreadyDead && args.NewMobState is MobState.Alive or MobState.Critical)
-        {
-            ent.Comp.IsAlreadyDead = false;
-            ent.Comp.IsDamageTaken = false;
-        }
-    }
-
-    private void OnCloning(Entity<LimitationReviveComponent> entity, ref CloningEvent args)
-    {
-        var targetComp = EnsureComp<LimitationReviveComponent>(args.CloneUid);
-        _serialization.CopyTo(entity.Comp, ref targetComp, notNullableOverride: true);
-
-        targetComp.IsDamageTaken = false;
-        targetComp.IsAlreadyDead = false;
-        targetComp.CounterOfDead = 0;
-    }
-
-    /// <summary>
-    /// Attempt to damage and add a negative trait after death. Damage and Trait can only be received once per death.
-    /// </summary>
-    public void TryDamageAfterDeath(EntityUid uid)
-    {
-        if(!TryComp<LimitationReviveComponent>(uid, out var reviveComp))
-            return;
-
-        if(reviveComp.IsDamageTaken || reviveComp.IsAlreadyDead == false)
-            return;
-
-        reviveComp.CounterOfDead++;
-        reviveComp.IsDamageTaken = true;
-
-        if(!TryComp<DamageableComponent>(uid, out var damageComp))
-            return;
-
-        _damageableSystem.TryChangeDamage(uid, reviveComp.TypeDamageOnDead, true);
-
-        var tryAddTraitAfterDeath = _random.NextFloat(0.0f, 1.0f);
-
-        if (tryAddTraitAfterDeath < reviveComp.ChanceToAddTrait ) {
-
-            var traitString = _prototype.Index<WeightedRandomPrototype>(reviveComp.WeightListProto)
-                .Pick(_random);
-
-            var traitProto = _prototype.Index<TraitPrototype>(traitString);
-
-            if (traitProto.Components is not null)
-                _entityManager.AddComponents(uid, traitProto.Components, false);
-
-        }
+        SubscribeLocalEvent<LimitationReviveComponent, AddReviveDebuffsEvent>(OnAddReviveDebuffs);
+        SubscribeLocalEvent<LimitationReviveComponent, ApplyMetabolicMultiplierEvent>(OnApplyMetabolicMultiplier);
     }
 
     public override void Update(float frameTime)
     {
-        var query = EntityQueryEnumerator<LimitationReviveComponent>();
-        var curTime = _timing.CurTime;
+        base.Update(frameTime);
 
-        while (query.MoveNext(out var uid, out var limitationRevive))
-            if (curTime >= limitationRevive.TimeToDamage &&
-                limitationRevive.TimeToDamage != TimeSpan.Zero &&
-                limitationRevive.IsDamageTaken == false &&
-                limitationRevive.IsAlreadyDead)
-                TryDamageAfterDeath(uid);
+        var query = EntityQueryEnumerator<LimitationReviveComponent>();
+
+        while (query.MoveNext(out var ent, out var limitationRevive))
+        {
+            if (limitationRevive.DamageCountingTime is null)
+                continue;
+
+            limitationRevive.DamageCountingTime += TimeSpan.FromSeconds(frameTime / limitationRevive.UpdateIntervalMultiplier);
+
+            DirtyField<LimitationReviveComponent>((ent, limitationRevive), nameof(LimitationReviveComponent.DamageCountingTime));
+            if (limitationRevive.DamageCountingTime < limitationRevive.BeforeDamageDelay)
+                continue;
+
+            _damageableSystem.TryChangeDamage(ent, limitationRevive.Damage, true);
+
+            _pathology.TryAddRandom(ent, limitationRevive.WeightListProto, limitationRevive.ChanceToAddPathology);
+            limitationRevive.DamageCountingTime = null;
+        }
+    }
+
+    private void OnMobStateChanged(Entity<LimitationReviveComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState == MobState.Dead)
+        {
+            ent.Comp.DamageCountingTime = TimeSpan.Zero;
+            return;
+        }
+
+        if (args.OldMobState == MobState.Dead)
+        {
+            if (ent.Comp.DamageCountingTime == null)//is null if we got brain dmg
+                ent.Comp.DeathCounter++;
+            else
+                ent.Comp.DamageCountingTime = null;
+        }
+
+        Dirty(ent);
+    }
+
+    private void OnAddReviveDebuffs(Entity<LimitationReviveComponent> ent, ref AddReviveDebuffsEvent args)
+    {
+        _pathology.TryAddRandom(ent.Owner, ent.Comp.WeightListProto, ent.Comp.ChanceToAddPathology);
+    }
+
+    private void OnCloning(Entity<LimitationReviveComponent> ent, ref CloningEvent args)
+    {
+        var targetComp = EnsureComp<LimitationReviveComponent>(args.CloneUid);
+        _serialization.CopyTo(ent.Comp, ref targetComp, notNullableOverride: true);
+
+        targetComp.DeathCounter = 0;
+    }
+
+    private void OnApplyMetabolicMultiplier(Entity<LimitationReviveComponent> ent, ref ApplyMetabolicMultiplierEvent args)
+    {
+        ent.Comp.UpdateIntervalMultiplier = args.Multiplier;
+    }
+
+    public override void IncreaseTimer(EntityUid ent, TimeSpan addTime)
+    {
+        if (!TryComp<LimitationReviveComponent>(ent, out var limComp))
+            return;
+
+        if (limComp.DamageCountingTime == null)
+            return;
+
+        limComp.DamageCountingTime -= addTime;
+
+        Dirty(ent, limComp);
     }
 }

@@ -135,7 +135,7 @@ public abstract partial class CookingInstrumentSystem : EntitySystem
                     if (contaiter != null)
                         _container.Remove(currentEnt, contaiter);
 
-                    EntityManager.DeleteEntity(currentEnt);
+                    Del(currentEnt);
                     entities.RemoveAt(i);
                     i--;
                     amount--;

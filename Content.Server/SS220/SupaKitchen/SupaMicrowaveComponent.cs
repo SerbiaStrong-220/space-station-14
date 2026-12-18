@@ -5,11 +5,12 @@ using Content.Shared.SS220.SupaKitchen;
 using Content.Shared.SS220.SupaKitchen.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.SupaKitchen;
 
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class SupaMicrowaveComponent : BaseCookingInstrumentComponent
 {
     #region  stats
@@ -33,8 +34,8 @@ public sealed partial class SupaMicrowaveComponent : BaseCookingInstrumentCompon
     [ViewVariables]
     public uint CookingTimer = 0;
 
-    [ViewVariables(VVAccess.ReadWrite)]
-    public float CookTimeRemaining;
+    [ViewVariables, AutoPausedField]
+    public TimeSpan CookTimeEnd;
 
     [ViewVariables]
     public (CookingRecipePrototype?, int) CurrentlyCookingRecipe = (null, 0);
@@ -50,15 +51,15 @@ public sealed partial class SupaMicrowaveComponent : BaseCookingInstrumentCompon
     [DataField]
     public SoundSpecifier BeginCookingSound = new SoundPathSpecifier("/Audio/Machines/microwave_start_beep.ogg");
     [DataField]
-    public SoundSpecifier FoodDoneSound = new SoundPathSpecifier("/Audio/Machines/microwave_done_beep.ogg");
+    public SoundSpecifier FoodDoneSound = new SoundPathSpecifier("/Audio/Machines/microwave_done_beep.ogg", AudioParams.Default.WithVolume(-1));
     [DataField]
-    public SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/Machines/machine_switch.ogg");
+    public SoundSpecifier ClickSound = new SoundPathSpecifier("/Audio/Machines/machine_switch.ogg", AudioParams.Default.WithVolume(-2));
     [DataField]
     public SoundSpecifier ItemBreakSound = new SoundPathSpecifier("/Audio/Effects/clang.ogg");
 
     public EntityUid? PlayingStream { get; set; }
     [DataField]
-    public SoundSpecifier LoopingSound = new SoundPathSpecifier("/Audio/Machines/microwave_loop.ogg");
+    public SoundSpecifier LoopingSound = new SoundPathSpecifier("/Audio/Machines/microwave_loop.ogg", AudioParams.Default.WithLoop(true).WithMaxDistance(5));
     #endregion
 
     [DataField]
@@ -78,7 +79,7 @@ public sealed partial class SupaMicrowaveComponent : BaseCookingInstrumentCompon
     [DataField]
     public MinMax MalfunctionInterval = new MinMax(1, 5);
 
-    [ViewVariables]
+    [ViewVariables, AutoPausedField]
     public TimeSpan MalfunctionTime = TimeSpan.Zero;
 
     /// <summary>

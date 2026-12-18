@@ -32,19 +32,23 @@
           - InteractImpassable
   - type: CollisionWake
     enabled: false
+  - type: AtmosDevice
+    joinSystem: true
   - type: SinguloFood
     energy: 5000
   - type: Explosive
     explosionType: Default
     maxIntensity: 60
     intensitySlope: 10
-    totalIntensity: 100000
+    totalIntensity: 45000
     maxTileBreak: 128
   - type: NameIdentifier
     group: GenericNumber
-  - type: TTS
-    voice: glados
-    # randomVoicesList: SuperMatterVoices uncomment when map load/save test fixed
+  - type: Tts
+    voicePreferences:
+      NTTS: glados
+      Silero: Glados
+    # randomVoicePreferences: SuperMatterVoices uncomment when map load/save test fixed
   - type: AmbientSound
     range: 5
     volume: 0
@@ -64,6 +68,8 @@
   - type: SuperMatter
     consumeSound:
       collection: SupermatterConsume
+      params:
+        volume: -5
   - type: RadiationSource
     enabled: true
     intensity: 2
@@ -119,13 +125,3 @@
     location: SuperMatterCrystal
   - type: GuideHelp
     guides: [ Supermatter, Power ]
-
-# Not in use cause of errors in map load/save test
-- type: randomVoicesList
-  id: SuperMatterVoices
-  voices:
-  - adjutant
-  - good_thalya
-  - turret_floor
-  - glados
-  - fact_core

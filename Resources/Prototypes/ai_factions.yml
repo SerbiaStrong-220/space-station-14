@@ -9,6 +9,7 @@
   - Revolutionary
   - AllHostile
   - Wizard
+  - Xenoborg
   - DeathSquad #SS220 dq update
   - SpiderQueen #ss220 spider queen
   - CultYogg #SS220 CultYogg
@@ -16,6 +17,7 @@
 - type: npcFaction
   id: NanoTrasen
   hostile:
+  - PlantsFract #SS220 PlatFraction
   - SimpleHostile
   - Syndicate
   - Xeno
@@ -25,6 +27,7 @@
   - Dragon
   - AllHostile
   - Wizard
+  - Xenoborg
 
 - type: npcFaction
   id: Mouse
@@ -38,14 +41,17 @@
 
 - type: npcFaction
   id: PetsNT
+  friendly:
+  - NanoTrasen
   hostile:
+  - SpiderHostile #SS220 Spiders
+  - PlantsFract #SS220 PlatFraction
   - Mouse
   - SimpleHostile
   - Zombie
   - Xeno
   - SpiderQueen #ss220 spider queen
   - AllHostile
-  - Wizard
   - Dragon
 
 - type: npcFaction
@@ -63,6 +69,7 @@
   - CultYogg #SS220 CultYogg
   - AllHostile
   - Wizard
+  - Xenoborg
 
 - type: npcFaction
   id: SimpleNeutral
@@ -70,6 +77,8 @@
 - type: npcFaction
   id: Syndicate
   hostile:
+  - SpiderHostile #SS220 Spiders
+  - PlantsFract #SS220 PlatFraction
   - NanoTrasen
   - DeathSquad #SS220 dq update
   - SimpleHostile
@@ -81,6 +90,7 @@
   - Dragon
   - AllHostile
   - Wizard
+  - Xenoborg
 
 - type: npcFaction
   id: Xeno
@@ -97,10 +107,12 @@
   - AllHostile
   - Wizard
   - Dragon
+  - Xenoborg
 
 - type: npcFaction
   id: Zombie
   hostile:
+  - PlantsFract #SS220 PlatFraction
   - NanoTrasen
   - DeathSquad #SS220 dq update
   - SimpleNeutral
@@ -114,10 +126,12 @@
   - AllHostile
   - Wizard
   - Dragon
+  - Xenoborg
 
 - type: npcFaction
   id: Revolutionary
   hostile:
+  - PlantsFract #SS220 PlatFraction
   - NanoTrasen
   - DeathSquad #SS220 dq update
   - Zombie
@@ -127,10 +141,12 @@
   - CultYogg #SS220 CultYogg
   - AllHostile
   - Wizard
+  - Xenoborg
 
 - type: npcFaction
   id: AllHostile
   hostile:
+  - PlantsFract #SS220 PlatFraction
   - NanoTrasen
   - Dragon
   - Mouse
@@ -143,10 +159,10 @@
   - Zombie
   - Revolutionary
   - Wizard
+  - Xenoborg
   # SS220 Fractions begin
   # Regular:
   - BloodCult
-  - DarkReaperPassive
   - SpiderQueen
   - SpiderHostile
   - DeathSquad
@@ -160,6 +176,7 @@
 - type: npcFaction
   id: Wizard
   hostile:
+  - PlantsFract #SS220 PlatFraction
   - NanoTrasen
   - Dragon
   - Mouse
@@ -171,4 +188,22 @@
   - Xeno
   - Zombie
   - Revolutionary
+  - AllHostile
+  - Xenoborg
+
+- type: npcFaction
+  id: Xenoborg
+  hostile:
+  # they have brains
+  - NanoTrasen
+  - Syndicate
+  - Zombie
+  - Revolutionary
+  - Wizard
+  - PlantsFract #SS220 PlatFraction
+
+  - Xeno # rivalry
+
+  # cause they are hostile to them
+  - SimpleHostile
   - AllHostile

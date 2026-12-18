@@ -23,7 +23,6 @@ public sealed partial class CrewManifestUi : DefaultWindow
 
     public void Populate(string name, CrewManifestEntries? entries)
     {
-        CrewManifestListing.DisposeAllChildren();
         CrewManifestListing.RemoveAllChildren();
 
         StationNameContainer.Visible = entries != null;
@@ -35,7 +34,7 @@ public sealed partial class CrewManifestUi : DefaultWindow
             return;
 
         var entryList = FilterEntries(entries);
-        CrewManifestListing.AddCrewManifestEntries(entryList);
+        CrewManifestListing.AddCrewManifestEntries(entryList, TextFilter.Text); // SS220 Silicon-Manifest
     }
 
     private CrewManifestEntries FilterEntries(CrewManifestEntries entries)
@@ -58,7 +57,8 @@ public sealed partial class CrewManifestUi : DefaultWindow
 
         var result = new CrewManifestEntries
         {
-            Entries = list.ToArray()
+            Entries = list.ToArray(),
+            Synthetics = entries.Synthetics // SS220 Silicon-Manifest
         };
         return result;
     }

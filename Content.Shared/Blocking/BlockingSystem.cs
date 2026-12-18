@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -20,6 +20,10 @@ using Robust.Shared.Physics.Systems;
 using Robust.Shared.Utility;
 using Content.Shared.Weapons.Reflect;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Throwing;
+using Robust.Shared.Containers;
+using Robust.Shared.Timing;
+using Content.Shared.Actions.Components;
 
 namespace Content.Shared.Blocking;
 
@@ -34,6 +38,13 @@ public sealed partial class BlockingSystem : EntitySystem
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private readonly TurfSystem _turf = default!;
+
+    [Dependency] private readonly EntityQuery<BlockingComponent> _blockQuery = default!;
+    [Dependency] private readonly EntityQuery<HandsComponent> _handQuery = default!;
+    [Dependency] private readonly EntityQuery<MobStateComponent> _mobQuery = default!;
+    [Dependency] private readonly EntityQuery<BlockingUserComponent> _userQuery = default!;
 
     public override void Initialize()
     {
@@ -58,7 +69,36 @@ public sealed partial class BlockingSystem : EntitySystem
         SubscribeLocalEvent<BlockingComponent, MapInitEvent>(OnMapInit);
 
         SubscribeLocalEvent<BlockingComponent, ItemToggledEvent>(OnToggleItem);
+
+        //ss220 fix drop shields start
+        SubscribeLocalEvent<BlockingComponent, ThrowItemAttemptEvent>(OnThrowAttempt);
+        SubscribeLocalEvent<BlockingComponent, ContainerGettingRemovedAttemptEvent>(OnDropAttempt);
+        //ss220 fix drop shields end
     }
+
+    //ss220 fix drop shields start
+    private void OnDropAttempt(Entity<BlockingComponent> ent, ref ContainerGettingRemovedAttemptEvent args)
+    {
+        if (IsDropBlocked(ent))
+            args.Cancel();
+    }
+
+    private void OnThrowAttempt(Entity<BlockingComponent> ent, ref ThrowItemAttemptEvent args)
+    {
+        if (IsDropBlocked(ent))
+            args.Cancelled = false;
+    }
+
+    private bool IsDropBlocked(Entity<BlockingComponent> ent)
+    {
+        var action = ent.Comp.BlockingToggleActionEntity;
+
+        if (action == null || !TryComp<ActionComponent>(action.Value, out var actionComponent))
+            return false;
+
+        return _gameTiming.CurTime <= actionComponent.Cooldown?.End;
+    }
+    //ss220 fix drop shields end
 
     //ss220 raise shield activated fix start
     private void OnToggleItem(Entity<BlockingComponent> ent, ref ItemToggledEvent args)
@@ -96,16 +136,15 @@ public sealed partial class BlockingSystem : EntitySystem
     // SS220 equip shield on back begin
     private void OnGotEquip(EntityUid uid, BlockingComponent component, GotEquippedEvent args)
     {
-
         if (!component.AvaliableSlots.ContainsKey(args.SlotFlags))
             return;
 
-        component.User = args.Equipee;
+        component.User = args.EquipTarget;
         Dirty(uid, component);
 
-        if (TryComp<PhysicsComponent>(args.Equipee, out var physicsComponent) && physicsComponent.BodyType != BodyType.Static)
+        if (TryComp<PhysicsComponent>(args.EquipTarget, out var physicsComponent) && physicsComponent.BodyType != BodyType.Static)
         {
-            var userComp = EnsureComp<BlockingUserComponent>(args.Equipee);
+            var userComp = EnsureComp<BlockingUserComponent>(args.EquipTarget);
             userComp.BlockingItem = uid;
             userComp.OriginalBodyType = physicsComponent.BodyType;
         }
@@ -113,7 +152,7 @@ public sealed partial class BlockingSystem : EntitySystem
 
     private void OnGotUnequipped(EntityUid uid, BlockingComponent component, GotUnequippedEvent args)
     {
-        StopBlockingHelper(uid, component, args.Equipee);
+        StopBlockingHelper(uid, component, args.EquipTarget);
     }
     // SS220 equip shield on back end
 
@@ -137,20 +176,17 @@ public sealed partial class BlockingSystem : EntitySystem
         if (args.Handled)
             return;
 
-        var blockQuery = GetEntityQuery<BlockingComponent>();
-        var handQuery = GetEntityQuery<HandsComponent>();
-
-        if (!handQuery.TryGetComponent(args.Performer, out var hands))
+        if (!_handQuery.TryGetComponent(args.Performer, out var hands))
             return;
 
-        var shields = _handsSystem.EnumerateHeld(args.Performer, hands).ToArray();
+        var shields = _handsSystem.EnumerateHeld((args.Performer, hands)).ToArray();
 
         foreach (var shield in shields)
         {
             if (shield == uid)
                 continue;
 
-            if (blockQuery.TryGetComponent(shield, out var otherBlockComp) && otherBlockComp.IsBlocking)
+            if (_blockQuery.TryGetComponent(shield, out var otherBlockComp) && otherBlockComp.IsBlocking)
             {
                 CantBlockError(args.Performer);
                 return;
@@ -212,14 +248,13 @@ public sealed partial class BlockingSystem : EntitySystem
         }
 
         //Don't allow someone to block if someone else is on the same tile
-        var playerTileRef = xform.Coordinates.GetTileRef();
+        var playerTileRef = _turf.GetTileRef(xform.Coordinates);
         if (playerTileRef != null)
         {
             var intersecting = _lookup.GetLocalEntitiesIntersecting(playerTileRef.Value, 0f);
-            var mobQuery = GetEntityQuery<MobStateComponent>();
             foreach (var uid in intersecting)
             {
-                if (uid != user && mobQuery.HasComponent(uid))
+                if (uid != user && _mobQuery.HasComponent(uid))
                 {
                     TooCloseError(user);
                     return false;
@@ -291,7 +326,7 @@ public sealed partial class BlockingSystem : EntitySystem
         if (TryComp<BlockingUserComponent>(user, out var blockingUserComponent) && TryComp<PhysicsComponent>(user, out var physicsComponent))
         {
             if (xform.Anchored)
-                _transformSystem.Unanchor(user, xform);
+                _transformSystem.Unanchor(user, xform, false);
 
             _actionsSystem.SetToggled(component.BlockingToggleActionEntity, false);
             _fixtureSystem.DestroyFixture(user, BlockingComponent.BlockFixtureID, body: physicsComponent);
@@ -317,17 +352,14 @@ public sealed partial class BlockingSystem : EntitySystem
         if (component.IsBlocking)
             StopBlocking(uid, component, user);
 
-        var userQuery = GetEntityQuery<BlockingUserComponent>();
-        var handQuery = GetEntityQuery<HandsComponent>();
-
-        if (!handQuery.TryGetComponent(user, out var hands))
+        if (!_handQuery.TryGetComponent(user, out var hands))
             return;
 
-        var shields = _handsSystem.EnumerateHeld(user, hands).ToArray();
+        var shields = _handsSystem.EnumerateHeld((user, hands)).ToArray();
 
         foreach (var shield in shields)
         {
-            if (HasComp<BlockingComponent>(shield) && userQuery.TryGetComponent(user, out var blockingUserComponent))
+            if (HasComp<BlockingComponent>(shield) && _userQuery.TryGetComponent(user, out var blockingUserComponent))
             {
                 blockingUserComponent.BlockingItem = shield;
                 return;

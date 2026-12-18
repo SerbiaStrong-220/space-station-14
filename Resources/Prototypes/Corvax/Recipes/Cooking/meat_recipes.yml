@@ -1,6 +1,6 @@
 ﻿- type: microwaveMealRecipe
-  id: RecipePelmeni # SS220 Added to supa kitchen (microwave)
-  name: pelmeni recipe
+  id: RecipePelmeni
+  name: ent-FoodPelmeniBowl # SS220-localization-fix
   result: FoodPelmeniBowl
   time: 10
   reagents:

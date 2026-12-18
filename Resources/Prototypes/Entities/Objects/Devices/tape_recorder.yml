@@ -50,10 +50,10 @@
     interfaces:
       enum.TapeRecorderUIKey.Key:
         type: TapeRecorderBoundUserInterface
-  - type: TTS # SS220 Tape recorder TTS
+  - type: Tts # SS220 Tape recorder TTS
   # SS220 languages begin
   - type: Language
-    knowAllLLanguages: true # Used an transponder
+    knowAllLanguages: true # Used as transponder
   # SS220 languages end
 
 - type: entity
@@ -68,7 +68,7 @@
     - state: tape_greyscale
       map: [ "enum.DamageStateVisualLayers.Base" ]
     - state: tape_ribbonoverlay
-      map: [ "enum.ToggleVisuals.Layer" ]
+      map: [ "enum.ToggleableVisuals.Layer" ]
       visible: false
   - type: Item
     size: Tiny
@@ -83,8 +83,8 @@
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
           True: { visible: true }
           False: { visible: false }
   - type: RandomSprite
@@ -98,7 +98,7 @@
   id: CassetteTapeInterview
   components:
   - type: Label
-    currentLabel: Interview with Garry Smosh
+    currentLabel: label-cassette-interview-garry-smosh # SS220-localization-fix
   - type: TapeCassette
     recordedData:
       - timestamp: 2

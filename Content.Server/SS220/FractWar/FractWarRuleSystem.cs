@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Rules;
 using Content.Server.SS220.EventCapturePoint;
@@ -8,7 +10,7 @@ namespace Content.Server.SS220.FractWar;
 
 public sealed partial class FractWarRuleSystem : GameRuleSystem<FractWarRuleComponent>
 {
-    [Dependency] private readonly EventCapturePointSystem _eventCapturePoint = default!;
+    [Dependency] private EventCapturePointSystem _eventCapturePoint = default!;
 
     protected override void AppendRoundEndText(EntityUid uid, FractWarRuleComponent component, GameRuleComponent gameRule, ref RoundEndTextAppendEvent args)
     {

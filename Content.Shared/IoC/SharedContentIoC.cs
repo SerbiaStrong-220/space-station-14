@@ -7,12 +7,12 @@ namespace Content.Shared.IoC
 {
     public static class SharedContentIoC
     {
-        public static void Register()
+        public static void Register(IDependencyCollection deps)
         {
-            IoCManager.Register<MarkingManager, MarkingManager>();
-            IoCManager.Register<ContentLocalizationManager, ContentLocalizationManager>();
-            IoCManager.Register<LanguageManager>(); // SS220 languages
-            IoCManager.Register<SupaRecipeManager, SupaRecipeManager>(); // SS220 Supa Kitchen
+            deps.Register<LanguageManager>(); // SS220 languages
+            deps.Register<MarkingManager, MarkingManager>();
+            deps.Register<ContentLocalizationManager, ContentLocalizationManager>();
+            deps.Register<SupaRecipeManager>(); // SS220 Supa Kitchen
         }
     }
 }

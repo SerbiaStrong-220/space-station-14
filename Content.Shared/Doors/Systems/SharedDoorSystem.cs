@@ -1,8 +1,7 @@
-using System.Linq;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
-using Content.Shared.Damage;
+using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.Doors.Components;
 using Content.Shared.Emag.Systems;
@@ -12,18 +11,21 @@ using Content.Shared.Popups;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Prying.Components;
 using Content.Shared.Prying.Systems;
+using Content.Shared.SS220.Doors;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Network;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
-using Robust.Shared.Audio.Systems;
-using Robust.Shared.Network;
-using Robust.Shared.Map.Components;
+using System.Linq;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Doors.Systems;
 
@@ -42,15 +44,13 @@ public abstract partial class SharedDoorSystem : EntitySystem
     [Dependency] protected readonly SharedAppearanceSystem AppearanceSystem = default!;
     [Dependency] private readonly OccluderSystem _occluder = default!;
     [Dependency] private readonly AccessReaderSystem _accessReaderSystem = default!;
-    [Dependency] private readonly DirectionalAccessSystem _directionalAccessSystem = default!;
+    [Dependency] private readonly DirectionalAccessSystem _directionalAccessSystem = default!; // SS220-directional-access
     [Dependency] private readonly PryingSystem _pryingSystem = default!;
     [Dependency] protected readonly SharedPopupSystem Popup = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
 
-
-    [ValidatePrototypeId<TagPrototype>]
-    public const string DoorBumpTag = "DoorBumpOpener";
+    public static readonly ProtoId<TagPrototype> DoorBumpTag = "DoorBumpOpener";
 
     /// <summary>
     ///     A set of doors that are currently opening, closing, or just queued to open/close after some delay.
@@ -126,7 +126,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!TryComp<AirlockComponent>(uid, out var airlock))
             return;
 
-        if (IsBolted(uid) || !airlock.Powered)
+        if (!airlock.Powered)
             return;
 
         if (door.State != DoorState.Closed)
@@ -217,6 +217,14 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
     private void OnPryTimeModifier(EntityUid uid, DoorComponent door, ref GetPryTimeModifierEvent args)
     {
+        // ss220 fix pry with hand start
+        if (args.Tool == null || (TryComp<AirlockComponent>(uid, out var airlock) && airlock.Powered))
+        {
+            args.BaseTime = door.HandPryTime;
+            return;
+        }
+        // ss220 fix pry with hand end
+
         args.BaseTime = door.PryTime;
     }
 
@@ -365,13 +373,18 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Opening, door))
             return;
 
-        if (predicted)
-            Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
-        else if (_net.IsServer)
-            Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
+        // SS220 Add door lubrication (begin)
+        if (!TryUseLubricant(uid))
+        {
+            if (predicted)
+                Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
+            else if (_net.IsServer)
+                Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
+        }
+        // SS220 Add door lubrication (end)
 
         if (lastState == DoorState.Emagging && TryComp<DoorBoltComponent>(uid, out var doorBoltComponent))
-            SetBoltsDown((uid, doorBoltComponent), !doorBoltComponent.BoltsDown, user, true);
+            SetBoltsDown((uid, doorBoltComponent), true, user, true);
     }
 
     /// <summary>
@@ -458,10 +471,16 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Closing, door))
             return;
 
-        if (predicted)
-            Audio.PlayPredicted(door.CloseSound, uid, user, AudioParams.Default.WithVolume(-5));
-        else if (_net.IsServer)
-            Audio.PlayPvs(door.CloseSound, uid, AudioParams.Default.WithVolume(-5));
+        // SS220 Add door lubrication (begin)
+        if (!TryUseLubricant(uid))
+        {
+            if (predicted)
+                Audio.PlayPredicted(door.CloseSound, uid, user, AudioParams.Default.WithVolume(-5));
+            else if (_net.IsServer)
+                Audio.PlayPvs(door.CloseSound, uid, AudioParams.Default.WithVolume(-5));
+        }
+        // SS220 Add door lubrication (end)
+
     }
 
     /// <summary>
@@ -537,7 +556,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
             if (door.CrushDamage != null)
                 _damageableSystem.TryChangeDamage(entity, door.CrushDamage, origin: uid);
 
-            _stunSystem.TryParalyze(entity, stunTime, true);
+            _stunSystem.TryUpdateParalyzeDuration(entity, stunTime);
         }
 
         if (door.CurrentlyCrushing.Count == 0)
@@ -639,6 +658,14 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (user == null || AccessType == AccessTypes.AllowAll)
             return true;
 
+        //SS220 ChameleonStructure start
+        var ev = new DoorAccesAttemptEvent(user);
+        RaiseLocalEvent(uid, ref ev);
+
+        if (ev.Cancelled)
+            return false;
+        //SS220 ChameleonStructure end
+
         // If the door is on emergency access we skip the checks.
         if (TryComp<AirlockComponent>(uid, out var airlock) && airlock.EmergencyAccess)
             return true;
@@ -651,10 +678,12 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!Resolve(uid, ref access, false))
             return true;
 
+        // SS220-directional-access-begin
         // Open the door if it has directional access option
         if (TryComp<DirectionalAccessComponent>(uid, out var directionalAccess) &&
             _directionalAccessSystem.IsDirectionAllowed(uid, user.Value, directionalAccess))
             return true;
+        // SS220-directional-access-end
 
         var isExternal = access.AccessLists.Any(list => list.Contains("External"));
 
@@ -830,4 +859,22 @@ public abstract partial class SharedDoorSystem : EntitySystem
         }
     }
     #endregion
+
+    // SS220 Add door lubrication (begin)
+    /// <summary>
+    ///     Tries to use remaining lubricant.
+    /// </summary>
+    private bool TryUseLubricant(EntityUid uid)
+    {
+        if (!TryComp<DoorLubedComponent>(uid, out var lubComp))
+            return false;
+
+        if (lubComp.SilentUsesLeft <= 0)
+            return false;
+
+        lubComp.SilentUsesLeft--;
+        Dirty(uid, lubComp);
+        return true;
+    }
+    // SS220 Add door lubrication (end)
 }

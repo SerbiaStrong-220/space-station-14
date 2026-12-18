@@ -5,18 +5,15 @@
   suffix: Фальшивый
   description: Коробка, содержащая инъектор голопаразита
   components:
-  - type: StorageFill
-    contents:
-      - id: ClothingHeadHatBizarreSoft
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingHeadHatBizarreSoft
   - type: Sprite
     layers:
       - state: box
       - state: holo
-
-- type: soundCollection
-  id: RequiemSound
-  files:
-    - /Audio/SS220/Music/Requiem.ogg
 
 - type: entity
   parent: BaseItem
@@ -28,12 +25,5 @@
     - type: Sprite
       sprite: Objects/Devices/communication.rsi
       state: old-radio
-    - type: EmitSoundOnUse
-      sound:
-        collection: RequiemSound
-        params:
-          volume: -10
-    - type: UseDelay
-      delay: 300.0
     - type: StaticPrice
       price: 5

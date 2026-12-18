@@ -1,6 +1,6 @@
 - type: entity
   abstract: true
-  parent: [ BaseItem, StorePresetUplink ] #PDA's have uplinks so they have to inherit the data.
+  parent: [ BaseItem ]
   id: BasePDA
   name: PDA
   description: Personal Data Assistant.
@@ -68,7 +68,8 @@
   - type: UnpoweredFlashlight
   - type: PointLight
     enabled: false
-    radius: 1.5
+    radius: 1.7
+    falloff: 3
     softness: 5
     autoRot: true
   - type: Ringer
@@ -111,6 +112,7 @@
         type: InstrumentBoundUserInterface
       enum.HealthAnalyzerUiKey.Key:
         type: HealthAnalyzerBoundUserInterface
+  - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:
     - DoorBumpOpener
@@ -127,6 +129,14 @@
     proto: robot
   - type: Speech
     speechVerb: Robotic
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: GenericDevicePickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: GenericDeviceDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: BasePDA
@@ -269,7 +279,7 @@
     state: pda-internmed
   - type: GuideHelp
     guides:
-    - Medical Doctor
+    - MedicalDoctor
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -429,8 +439,11 @@
       visible: false #SS220 PDA-Resprite-End
   - type: Icon
     state: pda-cook
-  - type: ReplacementAccent # for random sentience event
-    accent: italian
+  #SS220 Accents begin
+  #- type: ReplacementAccent # for random sentience event
+  #  accent: italian
+  - type: ItalianAccent
+  #SS220 Accents end
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -598,6 +611,11 @@
       whitelist:
         components:
         - Cartridge
+    # SS220 mime pda fix begin
+    # preinstalled:
+    # - CrewManifestCartridge
+    # - NewsReaderCartridge
+    # SS220 mime pda fix end
   - type: Appearance
     appearanceDataInit:
      enum.PdaVisuals.PdaType:
@@ -720,6 +738,14 @@
     - WhitelistChameleon
     - WhitelistChameleonPDA
   #ss220 add pdaidpainter end
+  - type: CartridgeLoader
+    preinstalled:
+    - CrewManifestCartridge
+    - NotekeeperCartridge
+    - NanoTaskCartridge
+    - NewsReaderCartridge
+    - AstroNavCartridge
+    - MessengerCartridgeClient #SS220 Messenger
 
 - type: entity
   parent: BasePDA
@@ -908,7 +934,7 @@
     - DoorBumpOpener
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BasePDA #SS220 SD-pda-some-fixes
   id: LawyerPDA
   name: lawyer PDA
   description: For lawyers to poach dubious clients.
@@ -1249,7 +1275,7 @@
     state: pda-medical
   - type: GuideHelp
     guides:
-    - Medical Doctor
+    - MedicalDoctor
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -1471,6 +1497,7 @@
     - NewsReaderCartridge
     - WantedListCartridge
     - LogProbeCartridge
+    - MessengerCartridgeClient #SS220 SD-pda-some-fixes
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -1570,6 +1597,7 @@
     id: CentcomIDCard
     penSlot:
       startingItem: CentCommNewPen #SS220-CentcomFashion
+      priority: -1
       whitelist:
         tags:
         - Write
@@ -1657,7 +1685,6 @@
       - NewsReaderCartridge
       - LogProbeCartridge
       - WantedListCartridge
-      - MessengerCartridgeClient # SS220 Messenger
       - MedTekCartridge
       - AstroNavCartridge
   - type: Tag #  Ignore Chameleon tags
@@ -1721,8 +1748,8 @@
   - type: Instrument
     allowPercussion: false
     handheld: true
-    bank: 1
     program: 2
+    bank: 100 # Defined in space-station-14.sf2
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -1831,7 +1858,7 @@
     - DoorBumpOpener
 
 - type: entity
-  parent: BasePDA
+  parent: [ BasePDA, BaseSyndicateContraband ]
   id: SyndiPDA
   name: syndicate PDA
   description: Ok, time to be a productive member of- oh cool I'm a bad guy time to kill people!
@@ -1867,6 +1894,63 @@
       - NotekeeperCartridge
       - MessengerCartridgeClient # SS220 Messenger
       - NanoTaskCartridge
+
+- type: entity
+  parent: [ SyndiPDA, BaseSyndicateContraband ]
+  id: SyndiOperativePDA
+  name: syndicate operative PDA
+  description: Death to NT!
+  components:
+  - type: Pda
+    id: SyndiOperativeIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-syndi #SS220 PDA-Resprite-TODO
+  - type: Icon
+    sprite: SS220/Objects/Devices/pda.rsi #SS220 PDA-Resprite-TODO
+    state: pda-syndi #SS220 PDA-Resprite-TODO
+
+- type: entity
+  parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
+  id: SyndiCorpsmanPDA
+  name: syndicate corpsman PDA
+  description: Commander... I need to cook!
+  components:
+  - type: Pda
+    id: SyndiCorpsmanIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-syndi-agent #SS220 PDA-Resprite-TODO
+  - type: Icon
+    sprite: SS220/Objects/Devices/pda.rsi #SS220 PDA-Resprite-TODO
+    state: pda-syndi-agent #SS220 PDA-Resprite-TODO
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+      - NotekeeperCartridge
+      - NanoTaskCartridge
+      - MedTekCartridge
+
+- type: entity
+  parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
+  id: SyndiCommanderPDA
+  name: syndicate commander PDA
+  description: So what are we, some kind of Nukie squad?
+  components:
+  - type: Pda
+    id: SyndiCommanderIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-syndi #SS220 PDA-Resprite-TODO
+  - type: Icon
+    sprite: SS220/Objects/Devices/pda.rsi #SS220 PDA-Resprite-TODO
+    state: pda-syndi #SS220 PDA-Resprite-TODO
 
 - type: entity
   parent: BaseSecurityPDA
@@ -1912,6 +1996,7 @@
       - WantedListCartridge
       - LogProbeCartridge
       - AstroNavCartridge
+      - MessengerCartridgeClient # SS220 Messenger
 
 - type: entity
   parent: ERTLeaderPDA
@@ -2054,8 +2139,6 @@
   #SS220 PDA-Resprite-End
   - type: PdaBorderColor
     borderColor: "#7a998d" #SS220 PDA-Resprite
-#    accentHColor: "#447987" #SS220 PDA-Resprite
-#    accentVColor: "#447987" #SS220 PDA-Resprite
   - type: Sprite #SS220 PDA-Resprite-Start
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
@@ -2236,6 +2319,7 @@
     - NewsReaderCartridge
     - WantedListCartridge
     - LogProbeCartridge
+    - MessengerCartridgeClient #SS220 SD-pda-some-fixes
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -2285,6 +2369,7 @@
     - NewsReaderCartridge
     - WantedListCartridge
     - MedTekCartridge
+    - MessengerCartridgeClient #SS220 SD-pda-some-fixes
   #ss220 add pdaidpainter start
   - type: Tag
     tags:
@@ -2504,13 +2589,74 @@
   #ss220 add pdaidpainter end
 
 - type: entity
-  parent: SyndiPDA
+  parent: BasePDA
+  id: SeniorCourierPDA
+  name: senior courier PDA
+  description: Smells like postage stamps and shuttle fuel.
+  components:
+  - type: Pda
+    id: CargoIDCard
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-seniorcourier #SS220 Resprite Senior Courier PDA
+  - type: PdaBorderColor
+    borderColor: "#e39751"
+    accentVColor: "#4b474f" #SS220 Resprite Senior Courier PDA
+  - type: Icon
+    sprite: SS220/Objects/Devices/pda.rsi #SS220 Resprite Senior Courier PDA
+    state: pda-seniorcourier #SS220 Resprite Senior Courier PDA
+
+- type: entity
+  parent: [ BaseHighlyIllegalContraband, BasePDA ]
+  id: NinjaPDA
+  name: ninja PDA
+  description: You stealthy bastard, you!
+  components:
+  - type: Pda
+    id: NinjaIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-ninja
+  - type: Icon
+    state: pda-ninja
+  #SS220 PDA-Resprite BGN
+  - type: PdaBorderColor
+    borderColor: "#2d2c35"
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda-ninja"
+    - state: "screen-ninja"
+      shader: "unshaded"
+    - state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      visible: false
+  #SS220 PDA-Resprite END
+  #ss220 add pdaidpainter start
+  - type: Tag
+    tags:
+    - WhitelistPdaIdPainter
+    - DoorBumpOpener
+    - WhitelistChameleon
+    - WhitelistChameleonPDA
+  #ss220 add pdaidpainter end
+
+- type: entity
+  parent: [ BaseMajorContraband, SyndiPDA ]
   id: PiratePDA
   name: pirate PDA
   description: Yargh!
   components:
   - type: Pda
-    id: PirateIDCard
+    id: PirateSyndicateIDCard
   #SS220 PDA-Resprite-Start
   - type: PdaBorderColor
     borderColor: "#4b474f"
@@ -2537,7 +2683,7 @@
     state: pda-pirate
 
 - type: entity
-  parent: BaseMedicalPDA
+  parent: [ BaseMedicalPDA, BaseSyndicateContraband ]
   id: SyndiAgentPDA
   name: syndicate corpsman PDA
   description: For those days when healing normal syndicates aren't enough, try healing nuclear operatives instead!
@@ -2577,7 +2723,7 @@
       - MessengerCartridgeClient # SS220 Messenger
 
 - type: entity
-  parent: BasePDA
+  parent: [BasePDA, SelectableLock]
   id: ChameleonPDA
   name: passenger PDA
   description: Why isn't it gray?
@@ -2608,6 +2754,14 @@
         type: ChameleonBoundUserInterface
 
 - type: entity
+  parent: ChameleonPDA
+  id: ChameleonAgentPDA
+  suffix: Chameleon, Agent ID
+  components:
+  - type: Pda
+    id: AgentIDCard
+
+- type: entity
   parent: BaseWidePDA
   id: WizardPDA
   name: wizard PDA
@@ -2627,7 +2781,34 @@
        !type:String
        pda-wizard
   - type: PdaBorderColor
-    borderColor: "#7F3300"
+    borderColor: "#cf7207" # SS220 Wizard getting used to
   - type: Icon
-    sprite: Objects/Devices/pda.rsi
+    sprite: SS220/Objects/Devices/pda.rsi # SS220 Wizard getting used to
     state: pda-wizard
+    # SS220 Wizard getting used to Begin
+  - type: Sprite
+    sprite: SS220/Objects/Devices/pda.rsi
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda"
+    - state: "screen-library"
+      shader: "unshaded"
+    - state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      visible: false
+    # SS220 Wizard getting used to End
+
+- type: entity
+  parent: ClearPDA
+  id: ScurretPDA
+  description: A temporary PDA granted to scurret temps. Doesn't do much. Wawa!
+  components:
+  - type: Pda
+    id: VisitorIDCard
+  - type: Tag #  Ignore Chameleon tags
+    tags:
+    - DoorBumpOpener

@@ -10,7 +10,6 @@ namespace Content.Shared.SS220.SupaKitchen.Systems;
 public abstract partial class SharedRecipeAssemblerSystem : CookingInstrumentSystem
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly EntityLookupSystem _entityLookup = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()

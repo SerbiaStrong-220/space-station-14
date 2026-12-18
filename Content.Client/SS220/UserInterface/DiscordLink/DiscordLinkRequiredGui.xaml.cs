@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Client.SS220.Discord;
 using Robust.Client.Console;
 using Robust.Client.UserInterface;
@@ -13,9 +14,9 @@ namespace Content.Client.SS220.UserInterface.DiscordLink;
 [GenerateTypedNameReferences]
 public sealed partial class DiscordLinkRequiredGui : Control
 {
-    [Dependency] private readonly DiscordPlayerInfoManager _discordPlayerInfoManager = default!;
-    [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    [Dependency] private DiscordPlayerInfoManager _discordPlayerInfoManager = default!;
+    [Dependency] private IClientConsoleHost _consoleHost = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     public DiscordLinkRequiredGui()
     {
@@ -25,7 +26,7 @@ public sealed partial class DiscordLinkRequiredGui : Control
 
         ByPassCheck.Visible = _cfg.GetCVar(CCVars220.ByPassDiscordLinkCheck);
 
-        QuitButton.OnPressed += (_) =>
+        QuitButton.OnPressed += _ =>
         {
             _consoleHost.ExecuteCommand("quit");
         };

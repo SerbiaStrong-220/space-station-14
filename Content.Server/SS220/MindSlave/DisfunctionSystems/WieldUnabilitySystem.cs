@@ -4,11 +4,11 @@ using Content.Server.Popups;
 using Content.Server.SS220.MindSlave.DisfunctionComponents;
 using Content.Shared.Wieldable;
 
-namespace Content.Server.SS220.MindSlave.DisfunctionSystem;
+namespace Content.Server.SS220.MindSlave.DisfunctionSystems;
 
-public sealed class WieldUnabilitySystem : EntitySystem
+public sealed partial class WieldUnabilitySystem : EntitySystem
 {
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
     {

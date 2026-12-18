@@ -1,4 +1,6 @@
 ﻿using Content.Shared.CrewManifest;
+using Content.Client.SS220.CrewManifest;
+using Content.Client.SS220.CrewManifest.UI;
 using Content.Shared.Roles;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface.Controls;
@@ -13,13 +15,15 @@ public sealed class CrewManifestListing : BoxContainer
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     private readonly SpriteSystem _spriteSystem;
 
+    private static readonly ProtoId<DepartmentPrototype> CryoDepartmentId = "Cryo";
+
     public CrewManifestListing()
     {
         IoCManager.InjectDependencies(this);
         _spriteSystem = _entitySystem.GetEntitySystem<SpriteSystem>();
     }
 
-    public void AddCrewManifestEntries(CrewManifestEntries entries)
+    public void AddCrewManifestEntries(CrewManifestEntries entries, string? filterText = null) // SS220 Silicon-Manifest
     {
         var entryDict = new Dictionary<DepartmentPrototype, List<CrewManifestEntry>>();
         var cryoList = new List<CrewManifestEntry>(); // SS220 Cryo-Manifest
@@ -58,10 +62,19 @@ public sealed class CrewManifestListing : BoxContainer
             AddChild(new CrewManifestSection(_prototypeManager, _spriteSystem, item.section, item.entries));
         }
 
+        // SS220 Silicon-Manifest begin
+        var synthetics = entries.Synthetics;
+        if (synthetics is { Length: > 0 } && !string.IsNullOrWhiteSpace(filterText))
+            synthetics = SyntheticManifestFilter.Filter(synthetics, filterText, _prototypeManager);
+
+        if (synthetics is { Length: > 0 })
+            AddChild(new CrewManifestSiliconSection(_prototypeManager, _spriteSystem, synthetics));
+        // SS220 Silicon-Manifest end
+
         // SS220 Cryo-Manifest
         if (cryoList.Count > 0)
         {
-            if (_prototypeManager.TryIndex<DepartmentPrototype>("Cryo", out var cryoDepartment))
+            if (_prototypeManager.TryIndex(CryoDepartmentId, out var cryoDepartment))
                 AddChild(new CrewManifestSection(_prototypeManager, _spriteSystem, cryoDepartment, cryoList));
         }
     }

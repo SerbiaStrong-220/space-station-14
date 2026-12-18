@@ -1,372 +1,266 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Server.Humanoid;
-using Content.Server.Medical;
-using Content.Server.SS220.DarkForces.Saint.Reagent.Events;
+using Content.Server.Chat.Managers;
+using Content.Server.SS220.Bed.Cryostorage;
 using Content.Server.SS220.GameTicking.Rules;
 using Content.Shared.Actions;
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems;
+using Content.Shared.Body;
+using Content.Shared.Cloning.Events;
+using Content.Shared.Gibbing;
 using Content.Shared.Humanoid;
-using Content.Shared.Humanoid.Markings;
 using Content.Shared.Mind;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.SS220.CultYogg.Cultists;
-using Content.Shared.SS220.CultYogg.MiGo;
-using Content.Shared.SS220.StuckOnEquip;
-using Robust.Shared.Timing;
-using Robust.Shared.Prototypes;
-using System.Linq;
+using Content.Shared.SS220.EntityEffects.Events;
 using Robust.Shared.Audio.Systems;
-using Content.Shared.Mobs.Components;
-using Content.Shared.Mobs;
-using Robust.Shared.Network;
-using Content.Shared.SS220.Roles;
+using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.CultYogg.Cultists;
 
-public sealed class CultYoggSystem : SharedCultYoggSystem
+public sealed partial class CultYoggSystem : SharedCultYoggSystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedActionsSystem _actions = default!;
-    [Dependency] private readonly SharedBodySystem _body = default!;
-    [Dependency] private readonly CultYoggRuleSystem _cultRule = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly HumanoidAppearanceSystem _humanoidAppearance = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
-    [Dependency] private readonly IEntityManager _entityManager = default!;
-    [Dependency] private readonly HungerSystem _hungerSystem = default!;
-    [Dependency] private readonly ThirstSystem _thirstSystem = default!;
-    [Dependency] private readonly VomitSystem _vomitSystem = default!;
-
-    private const string CultDefaultMarking = "CultStage-Halo";
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private GibbingSystem _gibbing = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
+    [Dependency] private HungerSystem _hungerSystem = default!;
+    [Dependency] private CultYoggEquipmentSystem _cultEquipment = default!;
+    [Dependency] private ThirstSystem _thirstSystem = default!;
+    [Dependency] private CultYoggRuleSystem _cultRuleSystem = default!;
+    [Dependency] private IChatManager _chatManager = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
+        DebugTools.Assert(CultDefaultMarking.Id.Contains(CultMarkingCommonPart));
+
         // actions
-        SubscribeLocalEvent<CultYoggComponent, CultYoggPukeShroomEvent>(PukeAction);
-        SubscribeLocalEvent<CultYoggComponent, CultYoggDigestEvent>(DigestAction);
-        SubscribeLocalEvent<CultYoggComponent, CultYoggAscendingEvent>(AscendingAction);
+        SubscribeLocalEvent<CultYoggComponent, CultYoggPukeShroomActionEvent>(OnPukeAction);
+        SubscribeLocalEvent<CultYoggComponent, CultYoggDigestActionEvent>(OnDigestAction);
 
         SubscribeLocalEvent<CultYoggComponent, OnSaintWaterDrinkEvent>(OnSaintWaterDrinked);
-        SubscribeLocalEvent<CultYoggComponent, CultYoggForceAscendingEvent>(ForcedAcsending);
-        SubscribeLocalEvent<CultYoggComponent, ChangeCultYoggStageEvent>(UpdateStage);
-        SubscribeLocalEvent<CultYoggComponent, CultYoggDeleteVisualsEvent>(DeleteVisuals);
+        SubscribeLocalEvent<CultYoggComponent, ChangeCultYoggStageEvent>(OnUpdateStage);
+        SubscribeLocalEvent<CultYoggComponent, CloningEvent>(OnCloning);
+
+        SubscribeLocalEvent<CultYoggComponent, BeingCryoDeletedEvent>(OnCryoDeleted);
     }
 
-    #region StageUpdating
-    private void UpdateStage(Entity<CultYoggComponent> entity, ref ChangeCultYoggStageEvent args)
+    #region Visuals
+    private void OnUpdateStage(Entity<CultYoggComponent> ent, ref ChangeCultYoggStageEvent args)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(entity, out var huAp))
+        if (ent.Comp.CurrentStage == args.Stage)
             return;
 
-        if (entity.Comp.CurrentStage == args.Stage)
-            return;
+        ent.Comp.CurrentStage = args.Stage;//Upgating stage in component
 
-        entity.Comp.CurrentStage = args.Stage;//Upgating stage in component
+        UpdateCultVisuals(ent);
+        Dirty(ent);
+    }
 
-        switch (args.Stage)
+    public void UpdateCultVisuals(Entity<CultYoggComponent> ent)
+    {
+
+        switch (ent.Comp.CurrentStage)
         {
             case CultYoggStage.Initial:
-                return;
+                break;
+
             case CultYoggStage.Reveal:
-                entity.Comp.PreviousEyeColor = new Color(huAp.EyeColor.R, huAp.EyeColor.G, huAp.EyeColor.B, huAp.EyeColor.A);
-                huAp.EyeColor = Color.Green;
+                EnsureEyesColor(ent);
                 break;
+
             case CultYoggStage.Alarm:
-                if (_prototype.HasIndex<MarkingPrototype>(CultDefaultMarking))
-                {
-                    if (!huAp.MarkingSet.Markings.ContainsKey(MarkingCategories.Special))
-                    {
-                        huAp.MarkingSet.Markings.Add(MarkingCategories.Special, new List<Marking>([new Marking(CultDefaultMarking, colorCount: 1)]));
-                    }
-                    else
-                    {
-                        _humanoidAppearance.SetMarkingId(entity.Owner,
-                            MarkingCategories.Special,
-                            0,
-                            CultDefaultMarking,
-                            huAp);
-                    }
-                }
-                else
-                {
-                    Log.Error($"{CultDefaultMarking} marking doesn't exist");
-                }
-
-                var newMarkingId = $"CultStage-{huAp.Species}";
-
-                if (_prototype.HasIndex<MarkingPrototype>(newMarkingId))
-                {
-                    if (huAp.MarkingSet.Markings.TryGetValue(MarkingCategories.Special, out var value))
-                    {
-                        entity.Comp.PreviousTail = value.FirstOrDefault();
-                        value.Clear();
-                        huAp.MarkingSet.Markings[MarkingCategories.Special].Add(new Marking(newMarkingId, colorCount: 1));
-                    }
-                }
-                else
-                {
-                    // We have species-marking only for the Nians, so this log only leads to unnecessary errors.
-                    //Log.Error($"{newMarkingId} marking doesn't exist"); 
-                }
+                EnsureEyesColor(ent);
+                EnsureHalo(ent);
                 break;
+
             case CultYoggStage.God:
-                if (!TryComp<MobStateComponent>(entity, out var mobstate))
+                if (!TryComp<MobStateComponent>(ent, out var mobstate))
                     return;
 
-                if (mobstate.CurrentState != MobState.Dead) //if he is dead we skip him
-                {
-                    var ev = new CultYoggForceAscendingEvent();//making cultist MiGo
-                    RaiseLocalEvent(entity, ref ev);
-                }
+                if (mobstate.CurrentState == MobState.Dead) //if cultists is dead we skip this one
+                    return;
+
+                AscendCultist(ent);
                 break;
+
             default:
                 Log.Error("Something went wrong with CultYogg stages");
                 break;
         }
-        Dirty(entity.Owner, huAp);
     }
 
-    private void DeleteVisuals(Entity<CultYoggComponent> entity, ref CultYoggDeleteVisualsEvent args)
+    public override void DeleteVisuals(Entity<CultYoggComponent> ent)
     {
-        if (!TryComp<HumanoidAppearanceComponent>(entity, out var huAp))
-            return;
+        _visualBody.TryGatherMarkingsData(ent.Owner, [HumanoidVisualLayers.Eyes], out var eyesProfiles, out _, out _);
+        _visualBody.TryGatherMarkingsData(ent.Owner, [HumanoidVisualLayers.Special], out _, out _, out var appliedMarkings);
+        _visualBody.TryGatherMarkingsData(ent.Owner, [HumanoidVisualLayers.Tail], out _, out _, out var appliedTailMarkings);
 
-        if (entity.Comp.PreviousEyeColor != null)
-            huAp.EyeColor = entity.Comp.PreviousEyeColor.Value;
-
-        huAp.MarkingSet.Markings.Remove(MarkingCategories.Special);
-
-        if (huAp.MarkingSet.Markings.ContainsKey(MarkingCategories.Tail) &&
-            entity.Comp.PreviousTail != null)
+        if (ent.Comp.PreviousEyeColor is not null && eyesProfiles is not null
+            && eyesProfiles.TryGetValue(EyesCategory, out var eyesProfile))
         {
-            huAp.MarkingSet.Markings[MarkingCategories.Tail].Add(entity.Comp.PreviousTail);
+            eyesProfile.EyeColor = ent.Comp.PreviousEyeColor.Value;
+            _visualBody.ApplyProfile(ent, eyesProfile);
+            ent.Comp.PreviousEyeColor = null;
         }
-        Dirty(entity.Owner, huAp);
+
+        if (appliedMarkings is not null && appliedMarkings.TryGetValue(TorsoCategory, out var torsoSpecialMarkings)
+            && torsoSpecialMarkings.TryGetValue(HumanoidVisualLayers.Special, out var specialMarkingsList))
+        {
+            specialMarkingsList.RemoveAll(x => x.MarkingId.Id.Contains(CultMarkingCommonPart));
+            _visualBody.ApplyMarkings(ent, new() { { TorsoCategory, torsoSpecialMarkings } });
+        }
+
+        if (ent.Comp.PreviousTailMarkings is { } previousTailMarkings
+            && appliedTailMarkings is not null && appliedTailMarkings.TryGetValue(TorsoCategory, out var torsoTailMarkings)
+            && torsoTailMarkings.TryGetValue(HumanoidVisualLayers.Tail, out var tailMarkingsList))
+        {
+            _visualBody.ApplyMarkings(ent, new() { { TorsoCategory, new() { { HumanoidVisualLayers.Tail, previousTailMarkings } } } });
+            ent.Comp.PreviousTailMarkings = null;
+        }
     }
     #endregion
 
     #region Puke
-    private void PukeAction(Entity<CultYoggComponent> uid, ref CultYoggPukeShroomEvent args)
+    private void OnPukeAction(Entity<CultYoggComponent> ent, ref CultYoggPukeShroomActionEvent args)
     {
         if (args.Handled)
             return;
 
         args.Handled = true;
 
-        _vomitSystem.Vomit(uid);
-        var shroom = _entityManager.SpawnEntity(uid.Comp.PukedEntity, Transform(uid).Coordinates);
+        _audio.PlayPvs(ent.Comp.VomitSound, ent);
 
-        _actions.RemoveAction(uid, uid.Comp.PukeShroomActionEntity);
-        _actions.AddAction(uid, ref uid.Comp.DigestActionEntity, uid.Comp.DigestAction);
+        Spawn(ent.Comp.PukedEntity, Transform(ent).Coordinates);
+
+        _actions.RemoveAction(ent.Owner, ent.Comp.PukeShroomActionEntity);
+        _actions.AddAction(ent, ref ent.Comp.DigestActionEntity, ent.Comp.DigestAction);
     }
-    private void DigestAction(Entity<CultYoggComponent> uid, ref CultYoggDigestEvent args)
+
+    private void OnDigestAction(Entity<CultYoggComponent> ent, ref CultYoggDigestActionEvent args)
     {
-        if (!TryComp<HungerComponent>(uid, out var hungerComp))
+        if (!TryComp<HungerComponent>(ent, out var hungerComp))
             return;
 
-        if (!TryComp<ThirstComponent>(uid, out var thirstComp))
+        if (!TryComp<ThirstComponent>(ent, out var thirstComp))
             return;
 
         var currentHunger = _hungerSystem.GetHunger(hungerComp);
-        if (currentHunger <= uid.Comp.HungerCost || hungerComp.CurrentThreshold == uid.Comp.MinHungerThreshold)
+        if (currentHunger <= ent.Comp.HungerCost || hungerComp.CurrentThreshold == ent.Comp.MinHungerThreshold)
         {
-            _popup.PopupEntity(Loc.GetString("cult-yogg-digest-no-nutritions"), uid);
-            //_popup.PopupClient(Loc.GetString("cult-yogg-digest-no-nutritions"), uid, uid);//idk if it isn't working, but OnSericultureStart is an ok
+            _popup.PopupClient(Loc.GetString("cult-yogg-digest-no-nutrition"), ent, ent);
             return;
         }
 
-        if (thirstComp.CurrentThirst <= uid.Comp.ThirstCost || thirstComp.CurrentThirstThreshold == uid.Comp.MinThirstThreshold)
+        if (thirstComp.CurrentThirst <= ent.Comp.ThirstCost || thirstComp.CurrentThirstThreshold == ent.Comp.MinThirstThreshold)
         {
-            _popup.PopupEntity(Loc.GetString("cult-yogg-digest-no-water"), uid);
+            _popup.PopupClient(Loc.GetString("cult-yogg-digest-no-water"), ent, ent);
             return;
         }
 
-        _hungerSystem.ModifyHunger(uid, -uid.Comp.HungerCost);
+        _hungerSystem.ModifyHunger(ent, -ent.Comp.HungerCost);
 
-        _thirstSystem.ModifyThirst(uid, thirstComp, -uid.Comp.ThirstCost);
+        _thirstSystem.ModifyThirst(ent, thirstComp, -ent.Comp.ThirstCost);
 
-        _actions.RemoveAction(uid, uid.Comp.DigestActionEntity);//if we digested, we should puke after
+        _actions.RemoveAction(ent.Owner, ent.Comp.DigestActionEntity);//if we digested, we should puke after
 
-        if (_actions.AddAction(uid, ref uid.Comp.PukeShroomActionEntity, out var act, uid.Comp.PukeShroomAction) && act.UseDelay != null) //useDelay when added
+        if (_actions.AddAction(ent, ref ent.Comp.PukeShroomActionEntity, out var act, ent.Comp.PukeShroomAction) && act.UseDelay != null) //useDelay when added
         {
             var start = _timing.CurTime;
             var end = start + act.UseDelay.Value;
-            _actions.SetCooldown(uid.Comp.PukeShroomActionEntity.Value, start, end);
+            _actions.SetCooldown(ent.Comp.PukeShroomActionEntity.Value, start, end);
         }
     }
     #endregion
 
     #region Ascending
-    private void AscendingAction(Entity<CultYoggComponent> uid, ref CultYoggAscendingEvent args)
+    public void AscendCultist(Entity<CultYoggComponent> ent)
     {
-        if (TerminatingOrDeleted(uid))
-            return;
-
-        if (HasComp<AcsendingComponent>(uid))
+        if (TerminatingOrDeleted(ent))
             return;
 
         // Get original body position and spawn MiGo here
-        var migo = _entityManager.SpawnAtPosition(uid.Comp.AscendedEntity, Transform(uid).Coordinates);
+        var migo = SpawnAtPosition(ent.Comp.AscendedEntity, Transform(ent).Coordinates);
 
-        // Move the mind if there is one and it's supposed to be transferred
-        if (_mind.TryGetMind(uid, out var mindId, out var mind))
-            _mind.TransferTo(mindId, migo, mind: mind);
-
-        //Gib original body
-        if (TryComp<BodyComponent>(uid, out var body))
-            _body.GibBody(uid, body: body);
-    }
-    private void ForcedAcsending(Entity<CultYoggComponent> uid, ref CultYoggForceAscendingEvent args)
-    {
-        if (TerminatingOrDeleted(uid))
-            return;
-
-        // Get original body position and spawn MiGo here
-        var migo = _entityManager.SpawnAtPosition(uid.Comp.AscendedEntity, Transform(uid).Coordinates);
-
-        // Move the mind if there is one and it's supposed to be transferred
-        if (_mind.TryGetMind(uid, out var mindId, out var mind))
-            _mind.TransferTo(mindId, migo, mind: mind);
+        if (_mind.TryGetMind(ent, out var mindId, out var mind))
+            _mind.TransferTo(mindId, migo, mind: mind);// Move the mind if there is one and it's supposed to be transferred
 
         //Gib original body
-        if (TryComp<BodyComponent>(uid, out var body))
-            _body.GibBody(uid, body: body);
+        if (TryComp<BodyComponent>(ent, out var body))
+            _gibbing.Gib(ent);
     }
 
-    public bool TryStartAscensionByReagent(EntityUid uid, CultYoggComponent comp)
+    public bool TryStartAscensionByReagent(EntityUid ent, CultYoggComponent comp)
     {
         if (comp.ConsumedAscensionReagent < comp.AmountAscensionReagentAscend)
             return false;
 
-        StartAscension(uid, comp);
+        StartAscension(ent);
         return true;
     }
 
-    public void StartAscension(EntityUid uid, CultYoggComponent comp)//idk if it is canser or no, will be like that for a time
+    public void StartAscension(EntityUid ent)
     {
-        if (HasComp<AcsendingComponent>(uid))
+        //idk if it is canser or no, will be like that for a time
+        if (HasComp<AscendingComponent>(ent))
             return;
 
-        if (!AcsendingCultistCheck())//to prevent becaming MiGo at the same time
-        {
-            _popup.PopupEntity(Loc.GetString("cult-yogg-acsending-have-acsending"), uid, uid);
-            return;
-        }
-
-        if (!AvaliableMiGoCheck() && !TryReplaceMiGo())//if amount of migo < required amount of migo or have 1 to replace
-        {
-            _popup.PopupEntity(Loc.GetString("cult-yogg-acsending-migo-full"), uid, uid);
-            return;
-        }
-
-        //Maybe in later version we will detiriorate the body and add some kind of effects
-
-        //IDK how to check if he already has this action, so i did this markup
-        _popup.PopupEntity(Loc.GetString("cult-yogg-acsending-started"), uid, uid);
-        EnsureComp<AcsendingComponent>(uid);
+        _popup.PopupEntity(Loc.GetString("cult-yogg-ascending-started"), ent, ent);
+        EnsureComp<AscendingComponent>(ent);
     }
 
-    public void NullifyShroomEffect(EntityUid uid, CultYoggComponent comp)//idk if it is canser or no, will be like that for a time
+    public void ResetCultist(Entity<CultYoggComponent> ent)//idk if it is canser or no, will be like that for a time
     {
-        string? message = null;
-        if (RemComp<AcsendingComponent>(uid) ||
-            comp.ConsumedAscensionReagent > 0)
-            message += Loc.GetString("cult-yogg-acsending-stopped");
+        if (RemComp<AscendingComponent>(ent))
+            _popup.PopupEntity(Loc.GetString("cult-yogg-ascending-stopped"), ent, ent);
 
-        comp.ConsumedAscensionReagent = 0;
+        ent.Comp.ConsumedAscensionReagent = 0;
 
-        //Remove all corrupted items
-        var ev = new DropAllStuckOnEquipEvent(uid);
-        RaiseLocalEvent(uid, ref ev, true);
+        if (_cultEquipment.TryDropCultEquipment(ent))
+            _popup.PopupEntity(Loc.GetString("cult-yogg-dropped-items"), ent, ent);
 
-        if (ev.DroppedItems.Count > 0)
-            message += message is null
-                ? Loc.GetString("cult-yogg-dropped-items")
-                : " " + Loc.GetString("cult-yogg-dropped-items-not-first");
-
-        _popup.PopupEntity(message, uid, uid);
-    }
-
-    //Check for avaliable amoiunt of MiGo or gib MiGo to replace
-    private bool AvaliableMiGoCheck()
-    {
-        //Check number of MiGo in gamerule
-        var ruleComp = _cultRule.GetCultGameRule();
-
-        if (ruleComp is null)
-            return false;
-
-        int reqMiGo = ruleComp.ReqAmountOfMiGo;
-
-        var query = EntityQueryEnumerator<MiGoComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            reqMiGo--;
-        }
-
-        if (reqMiGo > 0)
-            return true;
-
-        return false;
-    }
-    private bool TryReplaceMiGo()
-    {
-        //if any MiGo needs to be replaced add here
-        List<EntityUid> migoOnDelete = [];
-
-        var query = EntityQueryEnumerator<MiGoComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (comp.MayBeReplaced)
-                migoOnDelete.Add(uid);
-        }
-
-        if (migoOnDelete.Count != 0 && TryComp<BodyComponent>(migoOnDelete[0], out var body)) //ToDo check for cancer coding
-        {
-            _body.GibBody(migoOnDelete[0], body: body);
-            return true;
-        }
-
-        return false;
-    }
-    private bool AcsendingCultistCheck()//if anybody else is acsending
-    {
-        var query = EntityQueryEnumerator<CultYoggComponent, AcsendingComponent>();
-        while (query.MoveNext(out var uid, out var comp, out var acsComp))
-        {
-            return false;
-        }
-        return true;
+        Dirty(ent, ent.Comp);
     }
     #endregion
 
     #region Purifying
-    private void OnSaintWaterDrinked(Entity<CultYoggComponent> entity, ref OnSaintWaterDrinkEvent args)
+    private void OnSaintWaterDrinked(Entity<CultYoggComponent> ent, ref OnSaintWaterDrinkEvent args)
     {
-        EnsureComp<CultYoggPurifiedComponent>(entity, out var purifyedComp);
+        EnsureComp<CultYoggPurifiedComponent>(ent, out var purifyedComp);
         purifyedComp.TotalAmountOfHolyWater += args.SaintWaterAmount;
 
         if (purifyedComp.TotalAmountOfHolyWater >= purifyedComp.AmountToPurify)
-        {
-            //After purifying effect
-            _audio.PlayPvs(purifyedComp.PurifyingCollection, entity);
+            purifyedComp.PurifyTime ??= _timing.CurTime + purifyedComp.BeforePurifyingTime;
 
-            //Removing stage visuals, cause later component will be removed
-            var ev = new CultYoggDeleteVisualsEvent();
-            RaiseLocalEvent(entity, ref ev);
+        var liberationEvent = new LiberationFromCultEvent();
+        RaiseLocalEvent(ent, ref liberationEvent);
 
-            RemComp<CultYoggComponent>(entity);
-        }
-
-        purifyedComp.PurifyingDecayEventTime = _timing.CurTime + purifyedComp.BeforeDeclinesTime; //setting timer, when purifying will be removed
+        purifyedComp.DecayTime = _timing.CurTime + purifyedComp.BeforeDecayTime; //setting timer, when purifying will be removed
+        Dirty(ent, ent.Comp);
     }
     #endregion
+
+    private void OnCloning(Entity<CultYoggComponent> ent, ref CloningEvent args)//ToDo_SS220 somthing wierd happned when we are cloning with cult markings
+    {
+        if (!_cultRuleSystem.TryGetCultGameRule(out var rule))
+            return;
+
+        _cultRuleSystem.MakeCultist(args.CloneUid, rule.Value);
+    }
+
+    private void OnCryoDeleted(Entity<CultYoggComponent> ent, ref BeingCryoDeletedEvent args)
+    {
+        _chatManager.SendAdminAlert(Loc.GetString("cult-yogg-cultist-deleted-by-cryo", ("ent", ent)));
+
+        var ev = new CultYoggDeCultingEvent(ent);
+        RaiseLocalEvent(ent, ref ev, true);
+    }
 }

@@ -90,13 +90,12 @@
   result: FoodNoodlesBoiled
   recipeTags: [Italian]
   instrumentType: microwave
-  time: 15
+  time: 10
   reagents:
-    Flour: 15
-    Egg: 6
+    Water: 15
+    OilOlive: 5
   solids:
-    FoodPlate: 1
-    FoodButter: 1
+    FoodSpaghetti: 1
 
 - type: cookingRecipe
   id: RecipePastaTomato
@@ -787,7 +786,7 @@
   id: RecipeWarmDonkpocket
   name: warm donk pocket recipe
   result: FoodDonkpocketWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -797,7 +796,7 @@
   id: RecipeWarmDankpocket
   name: warm dank pocket recipe
   result: FoodDonkpocketDankWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -807,7 +806,7 @@
   id: RecipeWarmDonkpocketSpicy
   name: warm spicy donk-pocket recipe
   result: FoodDonkpocketSpicyWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -817,7 +816,7 @@
   id: RecipeWarmDonkpocketTeriyaki
   name: warm teriyaki-pocket recipe
   result: FoodDonkpocketTeriyakiWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -827,7 +826,7 @@
   id: RecipeWarmDonkpocketPizza
   name: warm pizza-pocket recipe
   result: FoodDonkpocketPizzaWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -837,7 +836,7 @@
   id: RecipeDonkpocketHonk
   name: warm honk-pocket recipe
   result: FoodDonkpocketHonkWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -847,7 +846,7 @@
   id: RecipeDonkpocketBerry
   name: warm berry-pocket recipe
   result: FoodDonkpocketBerryWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -857,7 +856,7 @@
   id: RecipeDonkpocketStonk
   name: warm stonk-pocket recipe
   result: FoodDonkpocketStonkWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -867,7 +866,7 @@
   id: RecipeDonkpocketCarp
   name: warm carp-pocket recipe
   result: FoodDonkpocketCarpWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -877,7 +876,7 @@
   id: RecipeDonkpocketGondola
   name: warm gondola-pocket recipe
   result: FoodDonkpocketGondolaWarm
-  recipeTags: [Donkpocket]
+  recipeTags: [Donk-pocket]
   instrumentType: microwave
   time: 5
   solids:
@@ -1018,12 +1017,13 @@
   recipeTags: [Salad]
   instrumentType: microwave
   time: 10
+  reagents:
+    EggCooked: 6
   solids:
     FoodBowlBig: 1
     FoodMeatChicken: 1
     FoodPotato: 1
     FoodOnionSlice: 1
-    FoodEggBoiled: 1
 
 - type: cookingRecipe
   id: RecipeOkroshkaKvass
@@ -1034,12 +1034,12 @@
   time: 10
   reagents:
     Kvass: 10
+    EggCooked: 6
   solids:
     FoodBowlBig: 1
     FoodMeatChicken: 1
     FoodPotato: 1
     FoodOnionSlice: 1
-    FoodEggBoiled: 1
 
 - type: cookingRecipe
   id: RecipeVinaigrette
@@ -1257,7 +1257,7 @@
     CaramelBasedFood: 1
 
 - type: cookingRecipe
-  id: double Caramel
+  id: doubleCaramel
   name: double caramelka
   result: DoubleCaramelCaneFood
   recipeTags: [Caramel]
@@ -1382,8 +1382,360 @@
   result: WeaponCroissant
   instrumentType: microwave
   secretRecipe: true
+
+
   time: 5
   solids:
     FoodCroissantRaw: 1
-    FoodButterSlice: 1
     ShardGlass: 1
+
+- type: cookingRecipe
+  id: RecipeDonkpocketMoth
+  name: ent-FoodDonkpocketMothWarm # SS220-localization-fix
+  result: FoodDonkpocketMothWarm
+  recipeTags: [Donk-pocket]
+  instrumentType: microwave
+  time: 5
+  solids:
+    FoodDonkpocketMoth: 1
+
+- type: cookingRecipe
+  id: RecipeTacoDragon
+  name: ent-FoodTacoDragon # SS220-localization-fix
+  result: FoodTacoDragon
+  recipeTags: [Taco]
+  instrumentType: microwave
+  time: 10
+  solids:
+    FoodTacoShell: 1
+    FoodMeatDragonCutlet: 2
+    FoodChiliPepper: 1
+
+- type: cookingRecipe
+  id: RecipeGrilledCheeseSandwichCotton
+  name: ent-FoodBakedGrilledCheeseSandwichCotton # SS220-localization-fix
+  result: FoodBakedGrilledCheeseSandwichCotton
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 10
+  solids:
+    FoodBreadCottonSlice: 2
+    FoodCheeseSlice: 1
+    FoodButterSlice: 1
+
+- type: cookingRecipe
+  id: RecipeBreakfastAmerican
+  name: ent-FoodBreakfastAmerican # SS220-localization-fix
+  result: FoodBreakfastAmerican
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    Egg: 12
+  solids:
+    FoodMeatBacon: 2
+    FoodPotato: 1
+    FoodBakedPancake: 2
+
+- type: cookingRecipe
+  id: RecipeBreakfastEnglish
+  name: ent-FoodBreakfastEnglish # SS220-localization-fix
+  result: FoodBreakfastEnglish
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    Egg: 12
+  solids:
+    FoodMeatBacon: 1
+    FoodMeat: 1
+    FoodTomato: 1
+    FoodSoybeans: 2 # replace these with green beans once those become a thing
+
+- type: cookingRecipe
+  id: RecipeMoproach # TODO: Move this to be an actual surgery instead, once surgery gets implemented.
+  name: ent-MobMoproach # SS220-localization-fix
+  result: MobMoproach
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    SpaceCleaner: 15
+  solids:
+    MobMothroach: 1
+    OrganAnimalHeart: 1
+    MoproachShoes: 1
+
+- type: cookingRecipe
+  id: RecipeGreenCaramelRooster
+  name: ent-GreenCaramelRoosterFood
+  result: GreenCaramelRoosterFood
+  recipeTags: [Caramel]
+  instrumentType: microwave
+  time: 10
+  reagents:
+    JuiceLime: 5
+  solids:
+    CaramelFood: 2
+
+- type: cookingRecipe
+  id: RecipeYellowCaramelRooster
+  name: ent-YellowCaramelRoosterFood
+  result: YellowCaramelRoosterFood
+  recipeTags: [Caramel]
+  instrumentType: microwave
+  time: 10
+  reagents:
+    JuiceLemon: 5
+  solids:
+    CaramelFood: 2
+
+- type: cookingRecipe
+  id: RecipeRedCaramelRooster
+  name: ent-RedCaramelRoosterFood
+  result: RedCaramelRoosterFood
+  recipeTags: [Caramel]
+  instrumentType: microwave
+  time: 10
+  reagents:
+    Grenadine: 5
+  solids:
+    CaramelFood: 2
+
+- type: cookingRecipe
+  id: CluwneComms
+  name: ent-CluwneCommsComputerCircuitboard
+  result: CluwneCommsComputerCircuitboard
+  recipeTags: [Notfood]
+  instrumentType: microwave
+  time: 15
+  solids:
+    CommsComputerCircuitboard: 1
+    FoodBanana: 1
+    TrashBananaPeel: 1
+
+- type: cookingRecipe
+  id: DeCluwneComms
+  name: ent-CommsComputerCircuitboard
+  result: CommsComputerCircuitboard
+  recipeTags: [Notfood]
+  instrumentType: microwave
+  time: 15
+  solids:
+    CluwneCommsComputerCircuitboard: 1
+
+- type: cookingRecipe
+  id: RecipeOlivier
+  name: ent-FoodSaladOlivier
+  result: FoodSaladOlivier
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 5
+  reagents:
+    Mayo: 5
+  solids:
+    FoodPotato: 1
+    FoodCarrot: 1
+    FoodEgg: 1
+    FoodPeaPod: 1
+    FoodMeatPatty: 1
+    FoodBowlBig: 1
+
+- type: cookingRecipe
+  id: RecipeBnuuyBakedOrange
+  name: ent-FoodMeatRabbitBnuuyBakedOrange
+  result: FoodMeatRabbitBnuuyBakedOrange
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 20
+  reagents:
+    Soysauce: 10
+    JuiceOrange: 20
+  solids:
+    FoodMeatRabbitBnuuy: 2
+    FoodPlate: 1
+    FoodOrange: 2
+    FoodOnionSlice: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealEggsbenedict
+  name: ent-FoodMealEggsbenedict
+  result: FoodMealEggsbenedict
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 15
+  reagents:
+    Egg: 6
+    TableSalt: 5
+  solids:
+    FoodMeatBacon: 2
+    FoodBreadBun: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealOmelette
+  name: ent-FoodMealOmelette
+  result: FoodMealOmelette
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 15
+  reagents:
+    Egg: 18
+    TableSalt: 5
+  solids:
+    FoodCheeseSlice: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealEggplantParm
+  name: ent-FoodMealEggplantParm
+  result: FoodMealEggplantParm
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 20
+  reagents:
+    Blackpepper: 5
+    TableSalt: 5
+  solids:
+    FoodEggplant: 1
+    FoodCheeseSlice: 2
+    FoodOnionSlice: 2
+
+- type: cookingRecipe
+  id: RecipeFoodMealCornedbeef
+  name: ent-FoodMealCornedbeef
+  result: FoodMealCornedbeef
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 20
+  reagents:
+    TableSalt: 20
+    Blackpepper: 5
+  solids:
+    FoodMeat: 1
+    FoodCabbage: 2
+    FoodCarrot: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealMilkape
+  name: ent-FoodMealMilkape
+  result: FoodMealMilkape
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    Milk: 20
+  solids:
+    FoodSnackChocolateBar: 2
+    MonkeyCube: 1
+    FoodBanana: 1
+
+- type: cookingRecipe
+  id: RecipeFoodNoodlesSpesslaw
+  name: ent-FoodNoodlesSpesslaw
+  result: FoodNoodlesSpesslaw
+  recipeTags: [Italian]
+  instrumentType: microwave
+  time: 20
+  solids:
+    FoodNoodlesBoiled: 1
+    FoodMeatMeatball: 3
+    ClothingNeckLawyerbadge: 1
+
+- type: cookingRecipe
+  id: RecipeFoodSaladEden
+  name: ent-FoodSaladEden
+  result: FoodSaladEden
+  recipeTags: [Salad]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    TableSalt: 5
+  solids:
+    FoodBowlBig: 1
+    FoodAmbrosiaDeus: 2
+    FoodEggplant: 1
+    FoodCarrot: 1
+
+- type: cookingRecipe
+  id: RecipeFoodSoupElectron
+  name: ent-FoodSoupElectron
+  result: FoodSoupElectron
+  recipeTags: [Soup]
+  instrumentType: microwave
+  time: 25
+  reagents:
+    Licoxide: 10
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    SheetPlasma1: 1
+    FoodPotato: 1
+    Foodbeet: 1
+
+- type: cookingRecipe
+  id: RecipeFoodBakedBunHotX
+  name: ent-FoodBakedBunHotX
+  result: FoodBakedBunHotX
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 5
+  reagents:
+    Sugar: 5
+    Milk: 5
+  solids:
+    FoodDoughSlice: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealBearsteak
+  name: ent-FoodMealBearsteak
+  result: FoodMealBearsteak
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 30
+  reagents:
+    TableSalt: 5
+    Hotsauce: 10
+    Blackpepper: 5
+  solids:
+    FoodMeatBear: 1
+    FoodMeatFish: 2
+
+- type: cookingRecipe
+  id: RecipeSawdustPorridge
+  name: ent-FoodSawdustPorridge
+  result: FoodSawdustPorridge
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 10
+  reagents:
+    Water: 5
+    Flour: 5
+    Cellulose: 5
+  solids:
+    FoodBowlBig: 1
+
+- type: cookingRecipe
+  id: RecipeSawdustSoup
+  name: ent-FoodSawdustSoup
+  result: FoodSawdustSoup
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 15
+  reagents:
+    Water: 10
+    Cellulose: 10
+  solids:
+    FoodBowlBig: 1
+
+- type: cookingRecipe
+  id: RecipeFriedEggs
+  name: ent-FoodMealFriedegg
+  result: FoodMealFriedegg
+  recipeTags: [Other]
+  instrumentType: microwave
+  time: 5
+  reagents:
+    TableSalt: 1
+    Blackpepper: 1
+  solids:
+    FoodSunnySideUpEgg: 2
+    FoodPlateSmall: 1

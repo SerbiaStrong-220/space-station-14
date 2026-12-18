@@ -1,6 +1,6 @@
 - type: microwaveMealRecipe
-  id: RecipeAloeCream # SS220 Added to supa kitchen (microwave)
-  name: aloe cream recipe
+  id: RecipeAloeCream
+  name: ent-AloeCream # SS220-localization-fix
   result: AloeCream
   time: 10
   group: Medicinal
@@ -8,8 +8,8 @@
     FoodAloe: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMedicatedSuture # SS220 Added to supa kitchen (microwave)
-  name: medicated suture recipe
+  id: RecipeMedicatedSuture
+  name: ent-MedicatedSuture # SS220-localization-fix
   result: MedicatedSuture
   time: 10
   group: Medicinal
@@ -22,8 +22,8 @@
     Cryptobiolin: 20
 
 - type: microwaveMealRecipe
-  id: RecipeRegenerativeMesh # SS220 Added to supa kitchen (microwave)
-  name: regenerative mesh recipe
+  id: RecipeRegenerativeMesh
+  name: ent-RegenerativeMesh # SS220-localization-fix
   result: RegenerativeMesh
   time: 10
   group: Medicinal

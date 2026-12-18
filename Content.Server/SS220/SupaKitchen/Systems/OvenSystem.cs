@@ -1,8 +1,8 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Server.Power.EntitySystems;
-using Content.Server.Storage.Components;
+using Content.Shared.Storage.Components;
 using Content.Server.Storage.EntitySystems;
-using Content.Server.Temperature.Components;
+using Content.Shared.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
@@ -260,8 +260,8 @@ public sealed partial class OvenSystem : SharedOvenSystem
         var heatToAdd = component.HeatPerSecond * modifier;
         foreach (var entity in component.Container.ContainedEntities)
         {
-            if (!TryComp<TemperatureComponent>(entity, out var temperature))
-                _temperature.ChangeHeat(entity, heatToAdd);
+            if (TryComp<TemperatureComponent>(entity, out var temperature))
+                _temperature.ChangeHeat(entity, heatToAdd, temperature: temperature);
 
             if (TryComp<SolutionContainerManagerComponent>(entity, out var solutions))
             {

@@ -3,7 +3,7 @@
   parent: Clothing
   id: ClothingShoesBase
   components:
-  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita 
+  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita
     sound:
       path: /Audio/SS220/Effects/Drop/clothing_boots.ogg
       params:
@@ -15,20 +15,31 @@
     state: icon
   - type: Item
     size: Normal
-  - type: Food
-    requiresSpecialDigestion: true
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 10
+# SS220: Removed edibility components begin
+#  - type: Edible
+#    requiresSpecialDigestion: true
+#  - type: SolutionContainerManager
+#    solutions:
+#      food:
+#        maxVol: 10
+#        reagents:
+#        - ReagentId: Fiber
+#          Quantity: 10
+# SS220: Removed edibility components end
   - type: Tag
     tags:
     - ClothMade
+    - Recyclable
     - WhitelistChameleon
   - type: ProtectedFromStepTriggers
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Shoes/sneakers_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Shoes/sneakers_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   abstract: true
@@ -40,6 +51,9 @@
     spawned:
     - id: MaterialCloth1
       amount: 1
+  - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering
+    materialComposition:
+      Cloth: 50
 
 # stuff common to all military boots
 - type: entity
@@ -47,7 +61,7 @@
   parent: [ClothingShoesBase, ClothingSlotBase]
   id: ClothingShoesMilitaryBase
   components:
-  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita 
+  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita
     sound:
       path: /Audio/SS220/Effects/Drop/clothing_boots.ogg
       params:
@@ -57,6 +71,7 @@
     slots:
       item:
         name: clothing-boots-sidearm
+        priority: 4
         whitelist:
           tags:
           - Knife

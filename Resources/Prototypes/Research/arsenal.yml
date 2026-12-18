@@ -99,9 +99,10 @@
     sprite: Objects/Weapons/Melee/truncheon.rsi
     state: icon
   discipline: Arsenal
-  tier: 1
+  tier: 2 # SS220 shield rework
   cost: 8000
   recipeUnlocks:
+  - RiotBulletShield # SS220 shield rework
   - Truncheon
   - TelescopicShield
   - HoloprojectorSecurity
@@ -124,6 +125,8 @@
   - FlashPayload
   - ExplosivePayload
   - ChemicalPayload
+  - CableDetStack1
+  - EmptyDetonator
 
 - type: technology
   id: SpecialMeans
@@ -150,6 +153,7 @@
   cost: 10000
   recipeUnlocks:
   - WeaponLaserCannon
+  - RiotLaserShield #SS220 shield rework
 
 - type: technology
   id: WaveParticleHarnessing
@@ -178,6 +182,20 @@
 #SS220 taserback end
 
 - type: technology
+  id: KineticModifications
+  name: research-technology-kinetic-modifications
+  icon:
+    sprite: Objects/Tools/upgrade.rsi
+    state: display
+  discipline: Arsenal
+  tier: 2
+  cost: 7500
+  recipeUnlocks:
+  - PKAUpgradeDamage
+  - PKAUpgradeRange
+  - PKAUpgradeFireRate
+
+- type: technology
   id: BasicShuttleArmament
   name: research-technology-basic-shuttle-armament
   icon:
@@ -199,6 +217,18 @@
   technologyPrerequisites:
   - SalvageWeapons
 
+- type: technology
+  id: DualWieldingTechnology
+  name: research-technology-dual-wielding-technology
+  icon:
+    sprite: Clothing/Back/Specific/harmpack.rsi
+    state: icon
+  discipline: Arsenal
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - ClothingBackpackHarmpack
+
 # Tier 3
 
 - type: technology
@@ -213,7 +243,7 @@
   recipeUnlocks:
   - WeaponAdvancedLaser
   - WeaponEnergyCrossbow #SS220 Energy crossbow
-  - PortableRecharger
+  # - PortableRecharger SS220 PortableRecharger
 
 - type: technology
   id: ThermalWeaponry
@@ -239,6 +269,7 @@
   recipeUnlocks:
   - GrenadeEMP
   - PowerCageHigh
+  - ShuttleGunMLGSWCircuitboard #SS220-MLGSW-gun-research
 #  - ShuttleGunDusterCircuitboard #SS220-Duster-Resprite
   technologyPrerequisites:
   - BasicShuttleArmament

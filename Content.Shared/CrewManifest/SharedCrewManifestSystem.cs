@@ -1,5 +1,5 @@
 using Content.Shared.Eui;
-using NetSerializer;
+using Content.Shared.SS220.CrewManifest;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.CrewManifest;
@@ -41,6 +41,7 @@ public sealed class CrewManifestEntries
     /// </summary>
     // public Dictionary<string, List<CrewManifestEntry>> Entries = new();
     public CrewManifestEntry[] Entries = Array.Empty<CrewManifestEntry>();
+    public SyntheticManifestEntry[] Synthetics = Array.Empty<SyntheticManifestEntry>(); // SS220 Silicon-Manifest
 }
 
 [Serializable, NetSerializable]
@@ -73,3 +74,11 @@ public sealed class CrewManifestEntry
 [Serializable, NetSerializable]
 public sealed class CrewManifestOpenUiMessage : BoundUserInterfaceMessage
 {}
+
+// ss220 add additional info for pda start
+[Serializable, NetSerializable]
+public sealed class RequestLinkIdToRecord(uint key) : BoundUserInterfaceMessage
+{
+    public uint Key = key;
+}
+// ss220 add additional info for pda end

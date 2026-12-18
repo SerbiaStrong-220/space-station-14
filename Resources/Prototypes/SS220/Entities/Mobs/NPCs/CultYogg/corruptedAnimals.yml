@@ -33,8 +33,9 @@
         0: Alive
         120: Dead
     - type: Stamina
-      critThreshold: 100
+      baseCritThreshold: 100
     - type: Butcherable
+      willRenameEnt: false
       spawned:
         - id: FoodMiGomyceteCult
           amount: 2
@@ -75,9 +76,12 @@
     - type: Telepathy
       canSend: false
       telepathyChannelPrototype: TelepathyChannelYoggSothothCult
+    - type: Language
+      availableLanguages:
+      - id: Galactic
 
 - type: entity
-  name: corrupted сow
+  name: corrupted cow
   parent: [BaseMobCorrupted, MobCow]
   id: CultCowCorrupted
   components:
@@ -256,7 +260,7 @@
       0: Alive
       250: Dead
   - type: Stamina
-    critThreshold: 150
+    baseCritThreshold: 150
   - type: MeleeWeapon
     soundHit:
         path: /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
@@ -705,6 +709,8 @@
   parent: [BaseMobCorrupted, MobMouse]
   id: CultRatCorrupted
   components:
+  - type: NightVision
+    profile: NightVisionPaleRed
   - type: Sprite
     drawdepth: SmallMobs
     sprite: SS220/Mobs/CultYogg/rat_corrupted.rsi
@@ -746,8 +752,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      100: Critical
-      120: Dead
+      30: Critical
+      40: Dead
   #- type: Thirst
   #  startingThirst: 25
   #  thresholds:
@@ -759,3 +765,6 @@
   #    Okay: 25
   #    Dead: 0
   #  baseDecayRate: 0.000001
+  - type: Tag #Not inheriting DoorBumpOpener
+    tags:
+      - CannotSuicide

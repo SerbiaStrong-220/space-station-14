@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.Popups;
 using Content.Shared.UserInterface;
 using Content.Shared.Whitelist;
@@ -7,11 +8,11 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.CultYogg.FungusMachine;
 
-public abstract class SharedFungusMachineSystem : EntitySystem
+public abstract partial class SharedFungusMachineSystem : EntitySystem
 {
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly EntityWhitelistSystem _entityWhitelist = default!;
-    [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private EntityWhitelistSystem _entityWhitelist = default!;
+    [Dependency] private SharedPopupSystem _popupSystem = default!;
 
     public override void Initialize()
     {
@@ -20,9 +21,9 @@ public abstract class SharedFungusMachineSystem : EntitySystem
         SubscribeLocalEvent<FungusMachineComponent, ActivatableUIOpenAttemptEvent>(OnAttemptOpenUI);
     }
 
-    protected virtual void OnComponentInit(EntityUid uid, FungusMachineComponent component, ComponentInit args)
+    protected virtual void OnComponentInit(Entity<FungusMachineComponent> ent, ref ComponentInit args)
     {
-        RestockInventoryFromPrototype(uid, component);
+        RestockInventoryFromPrototype(ent);
     }
 
     private void OnAttemptOpenUI(Entity<FungusMachineComponent> entity, ref ActivatableUIOpenAttemptEvent args)
@@ -37,7 +38,6 @@ public abstract class SharedFungusMachineSystem : EntitySystem
         {
             _popupSystem.PopupPredicted(Loc.GetString("cult-yogg-fungus-denied-to-use"), uid, user);
             args.Cancel();
-            return;
         }
     }
 
@@ -62,12 +62,10 @@ public abstract class SharedFungusMachineSystem : EntitySystem
         return inventory;
     }
 
-    private void AddInventoryFromPrototype(EntityUid uid, Dictionary<string, uint>? entries, FungusMachineComponent? component = null)
+    private void AddInventoryFromPrototype(EntityUid uid, Dictionary<EntProtoId, uint>? entries, FungusMachineComponent? component = null)
     {
         if (!Resolve(uid, ref component) || entries == null)
-        {
             return;
-        }
 
         var inventory = component.Inventory;
 

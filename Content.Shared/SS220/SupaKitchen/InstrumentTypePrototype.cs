@@ -3,12 +3,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.SS220.SupaKitchen;
 
-[Prototype("cookingInstrumentType")]
-public sealed class CookingInstrumentTypePrototype : IPrototype
+[Prototype]
+public sealed partial class CookingInstrumentTypePrototype : IPrototype
 {
     [ViewVariables]
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [DataField("name")]
     private string _name = string.Empty;

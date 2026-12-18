@@ -13,9 +13,22 @@
     sprite: Objects/Weapons/Melee/stunbaton.rsi
     layers:
     - state: stunbaton_off
-      map: [ "enum.ToggleVisuals.Layer" ]
+      map: [ "enum.ToggleableVisuals.Layer" ]
+    # SS220-add-christmas-baton-begin
+    - state: christmasbaton_off
+      map: [ "christmas" ]
+      visible: False
+    # SS220-add-christmas-baton-end
   - type: Stunbaton
     energyPerUse: 50
+  # SS220-stunbaton-as-defib-begin
+  - type: DirectCompactDefibrillator
+    showIncorrectUsagePopup: false
+  - type: Defibrillator
+    zapHeal:
+      types:
+        Asphyxiation: -20
+  # SS220-stunbaton-as-defib-end
   - type: ItemToggle
     predictable: false
     soundActivate:
@@ -95,12 +108,49 @@
   - type: DisarmMalus
     malus: 0.225
   - type: Appearance
+  # SS220-add-christmas-baton-begin
+  - type: HolidayVisuals
+    holidays:
+      festive:
+      - FestiveSeason
+  # SS220-add-christmas-baton-end
   - type: GenericVisualizer
     visuals:
-     enum.ToggleVisuals.Toggled:
-        enum.ToggleVisuals.Layer:
+     enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
           True: {state: stunbaton_on}
           False: {state: stunbaton_off}
+     # SS220-add-christmas-baton-begin
+        christmas:
+          True: {state: christmasbaton_on}
+          False: {state: christmasbaton_off}
+     enum.HolidayVisuals.Holiday:
+        christmas:
+          festive: { visible: true }
+     # SS220-add-christmas-baton-end
+  #SS220 melee weapon block added begin
+  - type: AltBlocking
+    rangeBlockProb: 0
+    meleeBlockProb: 0
+    activeRangeBlockProb: 0
+    activeMeleeBlockProb: 0.45
+  - type: Damageable
+    damageContainer: Invulnerable
+  - type: ArmorBlock
+  - type: AltArmor
+    tresholdDict:
+      Piercing: 10
+      Blunt: 25
+      Heat: 15
+      Slash: 30
+      Radiation: 1000
+      Poison: 1000
+      Caustic: 1000
+      Asphyxiation: 1000
+      Bloodloss: 1000
+      Shock: 30
+      Cold: 20
+  #SS220 melee weapon block added end
   - type: StaticPrice
     price: 80
   - type: Riggable
@@ -162,6 +212,29 @@
   - type: Appearance
   - type: StaticPrice
     price: 80
+  #SS220 melee weapon block added begin
+  - type: AltBlocking
+    rangeBlockProb: 0
+    meleeBlockProb: 0
+    activeRangeBlockProb: 0
+    activeMeleeBlockProb: 0.45
+  - type: Damageable
+    damageContainer: Invulnerable
+  - type: ArmorBlock
+  - type: AltArmor
+    tresholdDict:
+      Piercing: 10
+      Blunt: 25
+      Heat: 15
+      Slash: 30
+      Radiation: 1000
+      Poison: 1000
+      Caustic: 1000
+      Asphyxiation: 1000
+      Bloodloss: 1000
+      Shock: 30
+      Cold: 20
+  #SS220 melee weapon block added end
   - type: GuideHelp
     guides:
     - Security
@@ -182,12 +255,13 @@
       sprite: Objects/Weapons/Melee/flash.rsi
       layers:
       - state: flash
-        map: [ "enum.FlashVisuals.BaseLayer" ]
+        map: [ "enum.FlashVisualLayers.BaseLayer" ]
       - state: flashing
-        map: [ "enum.FlashVisuals.LightLayer" ]
+        map: [ "enum.FlashVisualLayers.LightLayer" ]
         visible: false
         shader: unshaded
     - type: Flash
+    - type: RevolutionaryConverter
     - type: LimitedCharges
       maxCharges: 5
     - type: MeleeWeapon
@@ -200,22 +274,32 @@
       size: Small
       sprite: Objects/Weapons/Melee/flash.rsi
     - type: UseDelay
+      delay: 4 # has to be the same as the FlashingTime datafield in FlashComponent
+    - type: UseDelayOnMeleeHit
     - type: StaticPrice
       price: 40
     - type: Appearance
     - type: GenericVisualizer
       visuals:
         enum.FlashVisuals.Burnt:
-          enum.FlashVisuals.BaseLayer:
+          enum.FlashVisualLayers.BaseLayer:
             True: {state: burnt}
         enum.FlashVisuals.Flashing:
-          enum.FlashVisuals.LightLayer:
+          enum.FlashVisualLayers.LightLayer:
             True: {visible: true}
             False: {visible: false}
     - type: GuideHelp
       guides:
       - Security
       - Antagonists
+  # SS220-place-and-pickup-sounds-2 begin
+    - type: EmitSoundOnPickup
+      sound:
+        path: /Audio/SS220/Items/component_pickup.ogg
+    - type: EmitSoundOnDrop
+      sound:
+        path: /Audio/SS220/Items/component_drop.ogg
+  # SS220-place-and-pickup-sounds-2 end
 
 - type: entity
   name: flash
@@ -233,6 +317,7 @@
   description: An ultrabright flashbulb with a proximity trigger, useful for making an area security-only.
   components:
     - type: EmitSoundOnTrigger
+      predicted: true
       sound:
         path: /Audio/Weapons/flash.ogg
     - type: FlashOnTrigger
@@ -240,7 +325,6 @@
     - type: TriggerOnProximity
       enabled: true
       cooldown: 5
-      triggerBehindWall: false
       shape:
         !type:PhysShapeCircle
           radius: 2

@@ -1,40 +1,37 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
-using Content.Shared.SS220.SupaKitchen.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Dictionary;
 using System.Linq;
 
 namespace Content.Shared.SS220.SupaKitchen;
 
-[Prototype("cookingRecipe")]
-public sealed class CookingRecipePrototype : IPrototype
+[Prototype]
+public sealed partial class CookingRecipePrototype : IPrototype
 {
     [ViewVariables]
     [IdDataField]
-    public string ID { get; } = default!;
+    public string ID { get; private set; } = default!;
 
     [DataField("name")]
     private string _name = string.Empty;
 
     [DataField("reagents")]
-    private readonly Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> _ingsReagents = new();
+    private Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> _ingsReagents = new();
 
     [DataField("solids")]
-    private readonly Dictionary<ProtoId<EntityPrototype>, uint> _ingsSolids = new();
+    private Dictionary<ProtoId<EntityPrototype>, uint> _ingsSolids = new();
 
     [DataField]
-    public ProtoId<EntityPrototype> Result { get; } = string.Empty;
+    public ProtoId<EntityPrototype> Result { get; private set; } = string.Empty;
 
     [DataField(required: true)]
-    public ProtoId<CookingInstrumentTypePrototype> InstrumentType { get; }
+    public ProtoId<CookingInstrumentTypePrototype> InstrumentType { get; private set; }
 
     [DataField("time")]
-    public uint CookTime { get; } = 5;
+    public uint CookTime { get; private set; } = 5;
 
     public string Name => _name;
-    public string LocName => Loc.GetString($"cookingRecipe-{ID}");
 
     public IReadOnlyDictionary<string, FixedPoint2> IngredientsReagents => _ingsReagents.ToDictionary(d => d.Key.Id, d => d.Value);
     public IReadOnlyDictionary<string, uint> IngredientsSolids => _ingsSolids.ToDictionary(d => d.Key.Id, d => d.Value);

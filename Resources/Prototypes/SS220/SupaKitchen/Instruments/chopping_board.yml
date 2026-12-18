@@ -12,8 +12,7 @@
     maxEntities: 12
     whitelist:
       components:
-      - Food
-      - Drink
+      - Edible
   - type: PlaceableSurface
   - type: Physics
     bodyType: Dynamic

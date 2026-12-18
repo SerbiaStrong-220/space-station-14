@@ -50,4 +50,18 @@ public sealed partial class RoboticsConsoleComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoNetworkedField, AutoPausedField]
     public TimeSpan NextDestroy = TimeSpan.Zero;
+
+    /// <summary>
+    /// Controls if the console can disable or destroy any borg.
+    /// </summary>
+    [DataField]
+    public bool AllowBorgControl = true;
+
+    // SS220 Silicon-Manifest begin
+    /// <summary>
+    /// Controls if the console can add or remove borgs from the crew manifest.
+    /// </summary>
+    [DataField]
+    public bool AllowManifest;
+    // SS220 Silicon-Manifest end
 }

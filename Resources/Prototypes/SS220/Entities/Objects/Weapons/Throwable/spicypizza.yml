@@ -1,5 +1,5 @@
 - type: entity
-  parent: [BaseItem]
+  parent: [FoodPizzaBase]
   id: SpicyPizzaSynd
   name: spicy meat pizza
   description: It seems that a whole bottle was poured on this one. Nevertheless, it looks very appetizing.
@@ -9,7 +9,7 @@
     flavors:
       - punishment
       - savory
-  - type: Food
+  - type: Edible
   - type: SliceableFood
     count: 10
     slice: ThrowingSliceSynd
@@ -26,12 +26,12 @@
           Quantity: 25
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/SS220/Effects/Drop/clusterbangbanana.ogg 
+      path: /Audio/SS220/Effects/Drop/clusterbangbanana.ogg
       params:
         volume: 2
   - type: Sprite
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
-    layers: 
+    layers:
     - state: spicy
   - type: Appearance
   - type: ScatteringGrenade
@@ -80,7 +80,7 @@
     flavors:
       - punishment
       - savory
-  - type: Food
+  - type: Edible
   - type: EmitSoundOnLand
     sound:
       path: /Audio/SS220/Effects/Drop/shiv.ogg
@@ -140,7 +140,7 @@
     sprite: Objects/Consumable/Food/Baked/pizza.rsi
 
 - type: entity
-  parent: [BaseItem]
+  parent: [FoodPizzaBase]
   id: SpicyPizzaFood
   name: spicy meat pizza
   description: It seems that a whole bottle was poured on this one. Nevertheless, it looks very appetizing.
@@ -149,7 +149,7 @@
     flavors:
       - spicy
       - truenature
-  - type: Food
+  - type: Edible
   - type: SliceableFood
     count: 10
     slice: ThrowingSliceFood
@@ -214,7 +214,7 @@
     flavors:
       - spicy
       - truenature
-  - type: Food
+  - type: Edible
   - type: EmitSoundOnLand
     sound:
       path: /Audio/SS220/Effects/Drop/shiv.ogg
@@ -278,7 +278,9 @@
     - state: box
     - state: box-open
       map: ["enum.StorageVisualLayers.Door"]
-  - type: StorageFill
-    contents:
-    - id: SpicyPizzaSynd
-    - id: KnifePlastic
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SpicyPizzaSynd
+        - id: KnifePlastic

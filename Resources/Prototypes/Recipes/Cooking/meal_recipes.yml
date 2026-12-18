@@ -1,16 +1,25 @@
 - type: microwaveMealRecipe
-  id: RecipeBun # SS220 Added to supa kitchen (oven)
-  name: bun recipe
+  id: RecipeBun
+  name: ent-FoodBreadBun # SS220-localization-fix
   result: FoodBreadBun
   time: 5
   group: Breads
   solids:
     FoodDoughSlice: 1 # one third of a standard bread dough recipe
 
+- type: microwaveMealRecipe
+  id: RecipeCottonBun
+  name: ent-FoodCottonBun # SS220-localization-fix
+  result: FoodCottonBun
+  time: 5
+  group: Moth
+  solids:
+    FoodDoughCottonSlice: 1
+
 #Bagels
 - type: microwaveMealRecipe
-  id: RecipeBagel # SS220 Added to supa kitchen (oven)
-  name: bagel recipe
+  id: RecipeBagel
+  name: ent-FoodBagel # SS220-localization-fix
   result: FoodBagel
   time: 5
   group: Breads
@@ -18,8 +27,8 @@
     FoodDoughRope: 1 # created by rolling a dough slice.
 
 - type: microwaveMealRecipe
-  id: RecipeBagelPoppy # SS220 Added to supa kitchen (oven)
-  name: poppyseed bagel recipe
+  id: RecipeBagelPoppy
+  name: ent-FoodBagelPoppy # SS220-localization-fix
   result: FoodBagelPoppy
   time: 5
   group: Breads
@@ -28,8 +37,8 @@
     PoppySeeds: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBagelCotton # SS220 Added to supa kitchen (oven)
-  name: cotton bagel recipe
+  id: RecipeBagelCotton
+  name: ent-FoodBagelCotton # SS220-localization-fix
   result: FoodBagelCotton
   time: 5
   group: Moth
@@ -39,8 +48,8 @@
 #Burgers
 
 - type: microwaveMealRecipe
-  id: RecipeAppendixBurger # SS220 Added to supa kitchen (oven)
-  name: appendix burger recipe
+  id: RecipeAppendixBurger
+  name: ent-FoodBurgerAppendix # SS220-localization-fix
   result: FoodBurgerAppendix
   time: 10
   group: Savory
@@ -49,8 +58,8 @@
     OrganHumanAppendix: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBaconBurger # SS220 Added to supa kitchen (oven)
-  name: bacon burger recipe
+  id: RecipeBaconBurger
+  name: ent-FoodBurgerBacon # SS220-localization-fix
   result: FoodBurgerBacon
   time: 10
   group: Savory
@@ -60,8 +69,8 @@
     FoodCheeseSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeBaseballBurger # SS220 Added to supa kitchen (oven)
-  name: baseball burger recipe
+  id: RecipeBaseballBurger
+  name: ent-FoodBurgerBaseball # SS220-localization-fix
   result: FoodBurgerBaseball
   time: 10
   group: Savory
@@ -70,8 +79,8 @@
     BaseBallBat: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBearger # SS220 Added to supa kitchen (oven)
-  name: bearger recipe
+  id: RecipeBearger
+  name: ent-FoodBurgerBear # SS220-localization-fix
   result: FoodBurgerBear
   time: 10
   group: Savory
@@ -80,8 +89,8 @@
     FoodMeatBear: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBigBiteBurger # SS220 Added to supa kitchen (oven)
-  name: big bite burger recipe
+  id: RecipeBigBiteBurger
+  name: ent-FoodBurgerBig # SS220-localization-fix
   result: FoodBurgerBig
   time: 15
   group: Savory
@@ -93,8 +102,8 @@
     FoodOnionSlice: 2
 
 - type: microwaveMealRecipe #Added to metamorph recipes
-  id: RecipeBrainBurger # SS220 Added to supa kitchen (oven)
-  name: brain burger recipe
+  id: RecipeBrainBurger
+  name: ent-FoodBurgerBrain # SS220-localization-fix
   result: FoodBurgerBrain
   time: 10
   group: Savory
@@ -103,8 +112,8 @@
     OrganHumanBrain: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCatBurger # SS220 Added to supa kitchen (oven)s
-  name: cat burger recipe
+  id: RecipeCatBurger
+  name: ent-FoodBurgerCat # SS220-localization-fix
   result: FoodBurgerCat
   time: 10
   group: Savory
@@ -114,8 +123,8 @@
     ClothingHeadHatCatEars: 1
 
 - type: microwaveMealRecipe #Added to metamorph recipes
-  id: RecipeCheeseburger # SS220 Added to supa kitchen (oven)
-  name: cheeseburger recipe
+  id: RecipeCheeseburger
+  name: ent-FoodBurgerCheese # SS220-localization-fix
   result: FoodBurgerCheese
   time: 10
   group: Savory
@@ -125,8 +134,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe #Added to metamorph recipes
-  id: RecipeChickenSandwich # SS220 Added to supa kitchen (oven)
-  name: chicken sandwich recipe
+  id: RecipeChickenSandwich
+  name: ent-FoodBurgerChicken # SS220-localization-fix
   result: FoodBurgerChicken
   time: 10
   group: Savory
@@ -137,8 +146,8 @@
     FoodMeatChicken: 1
 
 - type: microwaveMealRecipe
-  id: RecipeClownBurger # SS220 Added to supa kitchen (oven)
-  name: clownburger recipe
+  id: RecipeClownBurger
+  name: ent-FoodBurgerClown # SS220-localization-fix
   result: FoodBurgerClown
   time: 10
   group: Savory
@@ -147,8 +156,8 @@
     ClothingMaskClown: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCorgiBurger # SS220 Added to supa kitchen (oven)
-  name: corgi burger recipe
+  id: RecipeCorgiBurger
+  name: ent-FoodBurgerCorgi # SS220-localization-fix
   result: FoodBurgerCorgi
   time: 10
   group: Savory
@@ -157,8 +166,8 @@
     FoodMeatCorgi: 1
 
 - type: microwaveMealRecipe #Added to metamorph recipes
-  id: RecipeCrabBurger # SS220 Added to supa kitchen (oven)
-  name: crab burger recipe
+  id: RecipeCrabBurger
+  name: ent-FoodBurgerCrab # SS220-localization-fix
   result: FoodBurgerCrab
   time: 10
   group: Savory
@@ -167,8 +176,8 @@
     FoodMeatCrab: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCrazyHamburger # SS220 Added to supa kitchen (oven)
-  name: crazy hamburger recipe
+  id: RecipeCrazyHamburger
+  name: ent-FoodBurgerCrazy # SS220-localization-fix
   result: FoodBurgerCrazy
   time: 15
   group: Savory
@@ -184,8 +193,8 @@
     Flare: 1
 
 - type: microwaveMealRecipe #Added to metamorph recipes
-  id: RecipeDuckBurger # SS220 Added to supa kitchen (oven)
-  name: duck sandwich recipe
+  id: RecipeDuckBurger
+  name: ent-FoodBurgerDuck # SS220-localization-fix
   result: FoodBurgerDuck
   time: 10
   group: Savory
@@ -195,8 +204,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeEmpoweredBurger # SS220 Added to supa kitchen (oven)
-  name: empowered burger recipe
+  id: RecipeEmpoweredBurger
+  name: ent-FoodBurgerEmpowered # SS220-localization-fix
   result: FoodBurgerEmpowered
   time: 10
   group: Savory
@@ -205,8 +214,8 @@
     SheetPlasma1: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCarpBurger # SS220 Added to supa kitchen (oven)
-  name: fillet-o-carp burger recipe
+  id: RecipeCarpBurger
+  name: ent-FoodBurgerCarp # SS220-localization-fix
   result: FoodBurgerCarp
   time: 10
   group: Savory
@@ -216,8 +225,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFiveBurger # SS220 Added to supa kitchen (oven)
-  name: five alarm burger recipe
+  id: RecipeFiveBurger
+  name: ent-FoodBurgerFive # SS220-localization-fix
   result: FoodBurgerFive
   time: 10
   group: Savory
@@ -227,8 +236,8 @@
     FoodChiliPepper: 3
 
 - type: microwaveMealRecipe
-  id: RecipeGhostBurger # SS220 Added to supa kitchen (oven)
-  name: ghost burger recipe
+  id: RecipeGhostBurger
+  name: ent-FoodBurgerGhost # SS220-localization-fix
   result: FoodBurgerGhost
   time: 10
   group: Savory
@@ -237,8 +246,8 @@
     ClothingOuterGhostSheet: 1 # SS220 Old craft ghostburger
 
 - type: microwaveMealRecipe
-  id: RecipeHumanBurger # SS220 Added to supa kitchen (oven)
-  name: human burger recipe
+  id: RecipeHumanBurger
+  name: ent-FoodBurgerHuman # SS220-localization-fix
   result: FoodBurgerHuman
   time: 10
   group: Savory
@@ -247,8 +256,8 @@
     FoodMeatHuman: 1
 
 - type: microwaveMealRecipe
-  id: RecipeJellyBurger # SS220 Added to supa kitchen (oven)
-  name: jelly burger recipe
+  id: RecipeJellyBurger
+  name: ent-FoodBurgerJelly # SS220-localization-fix
   result: FoodBurgerJelly
   time: 10
   group: Savory
@@ -257,8 +266,8 @@
     FoodJellyAmanita: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBurgerMcguffin # SS220 Added to supa kitchen (oven)
-  name: McGuffin recipe
+  id: RecipeBurgerMcguffin
+  name: ent-FoodBurgerMcguffin # SS220-localization-fix
   result: FoodBurgerMcguffin
   time: 10
   group: Savory
@@ -269,8 +278,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBurgerMcrib # SS220 Added to supa kitchen (oven)
-  name: BBQ rib sandwich recipe
+  id: RecipeBurgerMcrib
+  name: ent-FoodBurgerMcrib # SS220-localization-fix
   result: FoodBurgerMcrib
   time: 10
   group: Savory
@@ -280,8 +289,8 @@
     FoodOnionSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMimeBurger # SS220 Added to supa kitchen (oven)
-  name: mime burger recipe
+  id: RecipeMimeBurger
+  name: ent-FoodBurgerMime # SS220-localization-fix
   result: FoodBurgerMime
   time: 10
   group: Savory
@@ -290,8 +299,8 @@
     ClothingMaskMime: 1
 
 - type: microwaveMealRecipe
-  id: RecipePlainBurger # SS220 Added to supa kitchen (oven)
-  name: plain burger recipe
+  id: RecipePlainBurger
+  name: ent-FoodBurgerPlain # SS220-localization-fix
   result: FoodBurgerPlain
   time: 10
   group: Savory
@@ -300,8 +309,8 @@
     FoodMeat: 1
 
 - type: microwaveMealRecipe
-  id: RecipeRatBurger # SS220 Added to supa kitchen (oven)
-  name: rat burger recipe
+  id: RecipeRatBurger
+  name: ent-FoodBurgerRat # SS220-localization-fix
   result: FoodBurgerRat
   time: 10
   group: Savory
@@ -310,19 +319,19 @@
     FoodMeatRat: 1
 
 - type: microwaveMealRecipe
-  id: RecipeRobotBurger # SS220 Added to supa kitchen (oven)
-  name: roburger recipe
+  id: RecipeRobotBurger
+  name: ent-FoodBurgerRobot # SS220-localization-fix
   result: FoodBurgerRobot
   time: 10
   group: Savory
   solids:
     FoodBreadBun: 1
-    CapacitorStockPart: 2
+    MicroManipulatorStockPart: 2
     # i would add steel to this recipe but the microwave explodes
 
 - type: microwaveMealRecipe
-  id: RecipeSoylentBurger # SS220 Added to supa kitchen (oven)
-  name: soylent burger recipe
+  id: RecipeSoylentBurger
+  name: ent-FoodBurgerSoy # SS220-localization-fix
   result: FoodBurgerSoy
   time: 10
   group: Savory
@@ -332,8 +341,8 @@
     FoodSoybeans: 2 #replace with soylent green when those become craftable
 
 - type: microwaveMealRecipe
-  id: RecipeSpellBurger # SS220 Added to supa kitchen (oven)
-  name: spell burger recipe
+  id: RecipeSpellBurger
+  name: ent-FoodBurgerSpell # SS220-localization-fix
   result: FoodBurgerSpell
   time: 10
   group: Savory
@@ -342,8 +351,8 @@
     ClothingHeadHatWizard: 1
 
 - type: microwaveMealRecipe
-  id: RecipeSuperBiteBurger # SS220 Added to supa kitchen (oven)
-  name: super bite burger recipe
+  id: RecipeSuperBiteBurger
+  name: ent-FoodBurgerSuper # SS220-localization-fix
   result: FoodBurgerSuper
   time: 25
   group: Savory
@@ -357,8 +366,8 @@
     FoodTomato: 2
 
 - type: microwaveMealRecipe
-  id: RecipeTofuBurger # SS220 Added to supa kitchen (oven)
-  name: tofu burger recipe
+  id: RecipeTofuBurger
+  name: ent-FoodBurgerTofu # SS220-localization-fix
   result: FoodBurgerTofu
   time: 10
   group: Savory
@@ -367,8 +376,8 @@
     FoodTofuSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeXenoburger # SS220 Added to supa kitchen (oven)
-  name: xenoburger recipe
+  id: RecipeXenoburger
+  name: ent-FoodBurgerXeno # SS220-localization-fix
   result: FoodBurgerXeno
   time: 10
   group: Savory
@@ -377,8 +386,8 @@
     FoodMeatXeno: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMothRoachburger # SS220 Added to supa kitchen (oven)
-  name: mothroachburger recipe
+  id: RecipeMothRoachburger
+  name: ent-FoodBurgerMothRoach # SS220-localization-fix
   result: FoodBurgerMothRoach
   group: Savory
   solids:
@@ -388,18 +397,18 @@
 #Breads & Sandwiches
 
 - type: microwaveMealRecipe
-  id: RecipeBananaBread # SS220 Added to supa kitchen (oven)
-  name: banana bread recipe
+  id: RecipeBananaBread
+  name: ent-FoodBreadBanana # SS220-localization-fix
   result: FoodBreadBanana
   time: 15
-  group: LoafCakes
+  group: Breads
   solids:
     FoodDough: 1
     FoodBanana: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCornbread # SS220 Added to supa kitchen (oven)
-  name: cornbread recipe
+  id: RecipeCornbread
+  name: ent-FoodBreadCorn # SS220-localization-fix
   result: FoodBreadCorn
   time: 10
   group: Breads
@@ -407,8 +416,8 @@
     FoodDoughCornmeal: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCreamCheeseBread # SS220 Added to supa kitchen (oven)
-  name: cream cheese bread recipe
+  id: RecipeCreamCheeseBread
+  name: ent-FoodBreadCreamcheese # SS220-localization-fix
   result: FoodBreadCreamcheese
   time: 15
   group: Breads
@@ -419,8 +428,8 @@
     FoodCheeseSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeMeatBread # SS220 Added to supa kitchen (oven)
-  name: meat bread recipe
+  id: RecipeMeatBread
+  name: ent-FoodBreadMeat # SS220-localization-fix
   result: FoodBreadMeat
   time: 15
   group: Breads
@@ -430,8 +439,8 @@
     FoodCheeseSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeMimanaBread # SS220 Added to supa kitchen (oven)
-  name: mimana bread recipe
+  id: RecipeMimanaBread
+  name: ent-FoodBreadMimana # SS220-localization-fix
   result: FoodBreadMimana
   time: 15
   group: Breads
@@ -442,8 +451,8 @@
     FoodMimana: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBread # SS220 Added to supa kitchen (oven)
-  name: bread recipe
+  id: RecipeBread
+  name: ent-FoodBreadPlain # SS220-localization-fix
   result: FoodBreadPlain
   time: 10
   group: Breads
@@ -451,8 +460,8 @@
     FoodDough: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBreadCotton # SS220 Added to supa kitchen (oven)
-  name: cotton bread recipe
+  id: RecipeBreadCotton
+  name: ent-FoodBreadCotton # SS220-localization-fix
   result: FoodBreadCotton
   time: 10
   group: Moth
@@ -460,8 +469,8 @@
     FoodDoughCotton: 1
 
 - type: microwaveMealRecipe
-  id: RecipeSausageBread # SS220 Added to supa kitchen (oven)
-  name: sausage bread recipe
+  id: RecipeSausageBread
+  name: ent-FoodBreadSausage # SS220-localization-fix
   result: FoodBreadSausage
   time: 15
   group: Breads
@@ -470,8 +479,8 @@
     FoodMeat: 1 #replace with sausage
 
 - type: microwaveMealRecipe
-  id: RecipeSpiderMeatBread # SS220 Added to supa kitchen (oven)
-  name: spider meat bread recipe
+  id: RecipeSpiderMeatBread
+  name: ent-FoodBreadMeatSpider # SS220-localization-fix
   result: FoodBreadMeatSpider
   time: 15
   group: Breads
@@ -481,8 +490,8 @@
     FoodCheeseSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeTofuBread # SS220 Added to supa kitchen (oven)
-  name: tofu bread recipe
+  id: RecipeTofuBread
+  name: ent-FoodBreadTofu # SS220-localization-fix
   result: FoodBreadTofu
   time: 15
   group: Breads
@@ -491,8 +500,8 @@
     FoodTofu: 1
 
 - type: microwaveMealRecipe
-  id: RecipeXenoMeatBread # SS220 Added to supa kitchen (oven)
-  name: xeno meat bread recipe
+  id: RecipeXenoMeatBread
+  name: ent-FoodBreadMeatXeno # SS220-localization-fix
   result: FoodBreadMeatXeno
   time: 15
   group: Breads
@@ -504,8 +513,8 @@
 #Slices Only
 
 - type: microwaveMealRecipe
-  id: RecipeBaguette # SS220 Added to supa kitchen (oven)
-  name: baguette recipe
+  id: RecipeBaguette
+  name: ent-FoodBreadBaguette # SS220-localization-fix
   result: FoodBreadBaguette
   time: 15
   group: Breads
@@ -516,8 +525,8 @@
     FoodDough: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBaguetteCotton # SS220 Added to supa kitchen (oven)
-  name: baguette recipe
+  id: RecipeBaguetteCotton
+  name: ent-FoodBreadBaguetteCotton # SS220-localization-fix
   result: FoodBreadBaguetteCotton
   time: 15
   group: Moth
@@ -528,8 +537,8 @@
     FoodDoughCotton: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBaguetteSword # SS220 Added to supa kitchen (microwave)
-  name: baguette sword recipe
+  id: RecipeBaguetteSword
+  name: ent-WeaponBaguette # SS220-localization-fix
   result: WeaponBaguette
   secretRecipe: true
   time: 15
@@ -542,8 +551,8 @@
     PartRodMetal1: 1
 
 - type: microwaveMealRecipe
-  id: RecipeButteredToast # SS220 Added to supa kitchen (microwave)
-  name: buttered toast recipe
+  id: RecipeButteredToast
+  name: ent-FoodBreadButteredToast # SS220-localization-fix
   result: FoodBreadButteredToast
   time: 5
   group: Breads
@@ -552,8 +561,8 @@
     FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFrenchToast # SS220 Added to supa kitchen (microwave)
-  name: french toast recipe
+  id: RecipeFrenchToast
+  name: ent-FoodBreadFrenchToast # SS220-localization-fix
   result: FoodBreadFrenchToast
   time: 5
   group: Breakfast
@@ -564,8 +573,8 @@
     FoodBreadPlainSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeGarlicBread # SS220 Added to supa kitchen (microwave)
-  name: garlic bread slice recipe
+  id: RecipeGarlicBread
+  name: ent-FoodBreadGarlicSlice # SS220-localization-fix
   result: FoodBreadGarlicSlice
   time: 5
   group: Breads
@@ -575,8 +584,8 @@
     FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeJellyToast # SS220 Added to supa kitchen (microwave)
-  name: jelly toast recipe
+  id: RecipeJellyToast
+  name: ent-FoodBreadJellySlice # SS220-localization-fix
   result: FoodBreadJellySlice
   time: 5
   group: Breads
@@ -585,8 +594,8 @@
     FoodJellyAmanita: 1 #replace with jelly
 
 - type: microwaveMealRecipe
-  id: RecipeMoldyBreadSlice # SS220 Added to supa kitchen (microwave)
-  name: moldy bread slice recipe
+  id: RecipeMoldyBreadSlice
+  name: ent-FoodBreadMoldySlice # SS220-localization-fix
   result: FoodBreadMoldySlice
   time: 5
   group: Breads
@@ -595,8 +604,8 @@
     FoodFlyAmanita: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTwoBreadSlice # SS220 Added to supa kitchen (microwave)
-  name: two slice recipe
+  id: RecipeTwoBreadSlice
+  name: ent-FoodBreadTwoSlice # SS220-localization-fix
   result: FoodBreadTwoSlice
   time: 5
   group: Breads
@@ -606,8 +615,8 @@
     FoodBreadPlainSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeOnionRings # SS220 Added to supa kitchen (microwave)
-  name: onion rings recipe
+  id: RecipeOnionRings
+  name: ent-FoodOnionRings # SS220-localization-fix
   result: FoodOnionRings
   time: 15
   group: Savory
@@ -616,8 +625,8 @@
 
 #Pizzas TODO: contruction graph based pizza
 - type: microwaveMealRecipe
-  id: RecipeMargheritaPizza # SS220 Added to supa kitchen (oven)
-  name: margherita pizza recipe
+  id: RecipeMargheritaPizza
+  name: ent-FoodPizzaMargherita # SS220-localization-fix
   result: FoodPizzaMargherita
   time: 30
   group: Pizza
@@ -627,8 +636,8 @@
     FoodTomato: 4
 
 - type: microwaveMealRecipe
-  id: RecipeMushroomPizza # SS220 Added to supa kitchen (oven)
-  name: mushroom pizza recipe
+  id: RecipeMushroomPizza
+  name: ent-FoodPizzaMushroom # SS220-localization-fix
   result: FoodPizzaMushroom
   time: 30
   group: Pizza
@@ -637,8 +646,8 @@
     FoodMushroom: 5
 
 - type: microwaveMealRecipe
-  id: RecipeMeatPizza # SS220 Added to supa kitchen (oven)
-  name: meat pizza recipe
+  id: RecipeMeatPizza
+  name: ent-FoodPizzaMeat # SS220-localization-fix
   result: FoodPizzaMeat
   time: 30
   group: Pizza
@@ -649,8 +658,8 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeVegetablePizza # SS220 Added to supa kitchen (oven)
-  name: vegetable pizza recipe
+  id: RecipeVegetablePizza
+  name: ent-FoodPizzaVegetable # SS220-localization-fix
   result: FoodPizzaVegetable
   time: 30
   group: Pizza
@@ -662,8 +671,8 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeHawaiianPizza # SS220 Added to supa kitchen (oven)
-  name: Hawaiian pizza recipe
+  id: RecipeHawaiianPizza
+  name: ent-FoodPizzaPineapple # SS220-localization-fix
   result: FoodPizzaPineapple
   time: 30
   group: Pizza
@@ -673,8 +682,8 @@
     FoodPineappleSlice: 5
 
 - type: microwaveMealRecipe
-  id: RecipeDankPizza # SS220 Added to supa kitchen (oven)
-  name: dank pizza recipe
+  id: RecipeDankPizza
+  name: ent-FoodPizzaDank # SS220-localization-fix
   result: FoodPizzaDank
   time: 30
   group: Pizza
@@ -685,8 +694,8 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketPizza # SS220 Added to supa kitchen (oven)
-  name: donk-pocket pizza recipe
+  id: RecipeDonkpocketPizza
+  name: ent-FoodPizzaDonkpocket # SS220-localization-fix
   result: FoodPizzaDonkpocket
   time: 30
   group: Pizza
@@ -697,8 +706,8 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeUraniumPizza # SS220 Added to supa kitchen (oven)
-  name: spicy rock pizza recipe
+  id: RecipeUraniumPizza
+  name: ent-FoodPizzaUranium # SS220-localization-fix
   result: FoodPizzaUranium
   time: 30
   group: Pizza
@@ -709,8 +718,8 @@
     SheetUranium1: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCottonPizza # SS220 Added to supa kitchen (oven)
-  name: cotton pizza recipe
+  id: RecipeCottonPizza
+  name: ent-FoodPizzaCotton # SS220-localization-fix
   result: FoodPizzaCotton
   time: 30
   group: Moth
@@ -720,7 +729,7 @@
 
 - type: microwaveMealRecipe
   id: RecipeWorldpeasPizza
-  name: world peazza recipe
+  name: ent-FoodPizzaWorldpeas # SS220-localization-fix
   result: FoodPizzaWorldpeas
   time: 30
   solids:
@@ -729,19 +738,25 @@
 
 #Italian
 - type: microwaveMealRecipe
-  id: RecipeBoiledSpaghetti # SS220 Added to supa kitchen (microwave)
-  name: boiled spaghetti recipe
+  id: RecipeBoiledSpaghetti
+  name: ent-FoodNoodlesBoiled # SS220-localization-fix
   result: FoodNoodlesBoiled
-  time: 15
+  time: 10 # SS220-kitchen-processor
   group: Pasta
   reagents:
-    Flour: 15
-    Egg: 6
+    # SS220-kitchen-processor begin
+    Water: 15
+    #Egg: 6
+    # SS220-kitchen-processor end
     OilOlive: 5
+  # SS220-kitchen-processor begin
+  solids:
+    FoodSpaghetti: 1
+  # SS220-kitchen-processor end
 
 - type: microwaveMealRecipe
-  id: RecipePastaTomato # SS220 Added to supa kitchen (microwave)
-  name: pasta tomato recipe
+  id: RecipePastaTomato
+  name: ent-FoodNoodles # SS220-localization-fix
   result: FoodNoodles
   time: 10
   group: Pasta
@@ -750,8 +765,8 @@
     FoodTomato: 2
 
 - type: microwaveMealRecipe
-  id: RecipeMeatballSpaghetti # SS220 Added to supa kitchen (microwave)
-  name: spaghetti & meatballs recipe
+  id: RecipeMeatballSpaghetti
+  name: ent-FoodNoodlesMeatball # SS220-localization-fix
   result: FoodNoodlesMeatball
   time: 10
   group: Pasta
@@ -760,8 +775,8 @@
     FoodMeatMeatball: 2
 
 - type: microwaveMealRecipe
-  id: RecipeButterNoodles # SS220 Added to supa kitchen (microwave)
-  name: butter noodles recipe
+  id: RecipeButterNoodles
+  name: ent-FoodNoodlesButter # SS220-localization-fix
   result: FoodNoodlesButter
   time: 10
   group: Pasta
@@ -770,8 +785,8 @@
     FoodButter: 1
 
 - type: microwaveMealRecipe
-  id: RecipeChowMein # SS220 Added to supa kitchen (microwave)
-  name: chow mein recipe
+  id: RecipeChowMein
+  name: ent-FoodNoodlesChowmein # SS220-localization-fix
   result: FoodNoodlesChowmein
   time: 10
   group: Pasta
@@ -784,8 +799,8 @@
     FoodCorn: 1
 
 - type: microwaveMealRecipe
-  id: RecipeOatmeal # SS220 Added to supa kitchen (microwave)
-  name: oatmeal recipe
+  id: RecipeOatmeal
+  name: ent-FoodOatmeal # SS220-localization-fix
   result: FoodOatmeal
   time: 15
   group: Savory
@@ -796,8 +811,8 @@
     FoodBowlBig: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBoiledRice # SS220 Added to supa kitchen (microwave)
-  name: boiled rice recipe
+  id: RecipeBoiledRice
+  name: ent-FoodRiceBoiled # SS220-localization-fix
   result: FoodRiceBoiled
   time: 15
   group: Savory
@@ -808,8 +823,8 @@
     FoodBowlBig: 1
 
 - type: microwaveMealRecipe
-  id: RecipeRicePudding # SS220 Added to supa kitchen (microwave)
-  name: rice pudding recipe
+  id: RecipeRicePudding
+  name: ent-FoodRicePudding # SS220-localization-fix
   result: FoodRicePudding
   time: 15
   group: Dessert
@@ -821,8 +836,8 @@
     FoodBowlBig: 1
 
 - type: microwaveMealRecipe
-  id: RecipeRicePork # SS220 Added to supa kitchen (microwave)
-  name: rice and pork recipe
+  id: RecipeRicePork
+  name: ent-FoodRicePork # SS220-localization-fix
   result: FoodRicePork
   time: 15
   group: Savory
@@ -831,8 +846,8 @@
     FoodMeatCutlet: 3
 
 - type: microwaveMealRecipe
-  id: RecipeRiceGumbo # SS220 Added to supa kitchen (microwave)
-  name: black-eyed gumbo recipe
+  id: RecipeRiceGumbo
+  name: ent-FoodRiceGumbo # SS220-localization-fix
   result: FoodRiceGumbo
   time: 15
   group: Savory
@@ -842,8 +857,8 @@
     FoodChiliPepper: 2
 
 - type: microwaveMealRecipe
-  id: RecipeEggRice # SS220 Added to supa kitchen (microwave)
-  name: egg-fried rice recipe
+  id: RecipeEggRice
+  name: ent-FoodRiceEgg # SS220-localization-fix
   result: FoodRiceEgg
   time: 15
   group: Savory
@@ -854,8 +869,8 @@
     FoodCarrot: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCopypasta # SS220 Added to supa kitchen (microwave)
-  name: copypasta recipe
+  id: RecipeCopypasta
+  name: ent-FoodNoodlesCopy # SS220-localization-fix
   result: FoodNoodlesCopy
   time: 10
   group: Pasta
@@ -865,8 +880,8 @@
 
 #Soups & Stew
 - type: microwaveMealRecipe
-  id: RecipeBisque # SS220 Added to supa kitchen (microwave)
-  name: bisque recipe
+  id: RecipeBisque
+  name: ent-FoodSoupBisque # SS220-localization-fix
   result: FoodSoupBisque
   time: 10
   group: Soup
@@ -879,8 +894,8 @@
     FoodMeatFish: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMeatballSoup # SS220 Added to supa kitchen (microwave)
-  name: meatball soup recipe
+  id: RecipeMeatballSoup
+  name: ent-FoodSoupMeatball # SS220-localization-fix
   result: FoodSoupMeatball
   time: 10
   group: Soup
@@ -893,8 +908,8 @@
     FoodPotato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeNettleSoup # SS220 Added to supa kitchen (microwave)
-  name: nettle soup recipe
+  id: RecipeNettleSoup
+  name: ent-FoodSoupNettle # SS220-localization-fix
   result: FoodSoupNettle
   time: 10
   group: Soup
@@ -907,8 +922,8 @@
     FoodPotato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeEyeballSoup # SS220 Added to supa kitchen (microwave)
-  name: eyeball soup recipe
+  id: RecipeEyeballSoup
+  name: ent-FoodSoupEyeball # SS220-localization-fix
   result: FoodSoupEyeball
   time: 10
   group: Soup
@@ -921,8 +936,8 @@
     FoodPotato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeAmanitaJelly # SS220 Added to supa kitchen (microwave)
-  name: amanita jelly recipe
+  id: RecipeAmanitaJelly
+  name: ent-FoodJellyAmanita # SS220-localization-fix
   result: FoodJellyAmanita
   time: 10
   group: Savory
@@ -933,8 +948,8 @@
     FoodFlyAmanita: 3
 
 - type: microwaveMealRecipe
-  id: RecipeOnionSoup # SS220 Added to supa kitchen (microwave)
-  name: onion soup recipe
+  id: RecipeOnionSoup
+  name: ent-FoodSoupOnion # SS220-localization-fix
   result: FoodSoupOnion
   time: 10
   group: Soup
@@ -946,8 +961,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMushroomSoup # SS220 Added to supa kitchen (microwave)
-  name: mushroom soup recipe
+  id: RecipeMushroomSoup
+  name: ent-FoodSoupMushroom # SS220-localization-fix
   result: FoodSoupMushroom
   time: 10
   group: Soup
@@ -959,8 +974,8 @@
     FoodMushroom: 2
 
 - type: microwaveMealRecipe
-  id: RecipeStewSoup # SS220 Added to supa kitchen (microwave)
-  name: stew recipe
+  id: RecipeStewSoup
+  name: ent-FoodSoupStew # SS220-localization-fix
   result: FoodSoupStew
   time: 10
   group: Soup
@@ -976,8 +991,8 @@
     FoodMushroom: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTomatoSoup # SS220 Added to supa kitchen (microwave)
-  name: tomato soup recipe
+  id: RecipeTomatoSoup
+  name: ent-FoodSoupTomato # SS220-localization-fix
   result: FoodSoupTomato
   time: 10
   group: Soup
@@ -988,8 +1003,8 @@
     FoodTomato: 2
 
 - type: microwaveMealRecipe
-  id: RecipeTomatoBloodSoup # SS220 Added to supa kitchen (microwave)
-  name: tomato blood soup recipe
+  id: RecipeTomatoBloodSoup
+  name: ent-FoodSoupTomatoBlood # SS220-localization-fix
   result: FoodSoupTomatoBlood
   time: 10
   group: Soup
@@ -1000,8 +1015,8 @@
     FoodBloodTomato: 2
 
 - type: microwaveMealRecipe
-  id: RecipeWingFangChuSoup # SS220 Added to supa kitchen (microwave)
-  name: wing fang chu recipe
+  id: RecipeWingFangChuSoup
+  name: ent-FoodSoupWingFangChu # SS220-localization-fix
   result: FoodSoupWingFangChu
   time: 10
   group: Soup
@@ -1012,8 +1027,8 @@
     FoodMeatXenoCutlet: 2
 
 - type: microwaveMealRecipe
-  id: RecipeWingFangChuSoupSpider # SS220 Added to supa kitchen (microwave)
-  name: wing fang chu recipe
+  id: RecipeWingFangChuSoupSpider
+  name: ent-FoodSoupWingFangChu # SS220-localization-fix
   result: FoodSoupWingFangChu
   time: 10
   group: Soup
@@ -1024,8 +1039,8 @@
     FoodMeatSpider: 2
 
 - type: microwaveMealRecipe
-  id: RecipeVegetableSoup # SS220 Added to supa kitchen (microwave)
-  name: vegetable soup recipe
+  id: RecipeVegetableSoup
+  name: ent-FoodSoupVegetable # SS220-localization-fix
   result: FoodSoupVegetable
   time: 10
   group: Soup
@@ -1039,8 +1054,8 @@
     FoodEggplant: 1
 
 - type: microwaveMealRecipe
-  id: RecipeClownTearsSoup # SS220 Added to supa kitchen (microwave)
-  name: clown tears soup recipe
+  id: RecipeClownTearsSoup
+  name: ent-FoodSoupClown # SS220-localization-fix
   result: FoodSoupClown
   time: 10
   group: Soup
@@ -1053,8 +1068,8 @@
     #idk probably replace shard with someting bananium when #14663 merged
 
 - type: microwaveMealRecipe
-  id: RecipeMonkeysDelightSoup # SS220 Added to supa kitchen (microwave)
-  name: monkeys delight recipe
+  id: RecipeMonkeysDelightSoup
+  name: ent-FoodSoupMonkey # SS220-localization-fix
   result: FoodSoupMonkey
   time: 10
   group: Soup
@@ -1068,8 +1083,8 @@
     MonkeyCube: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBungoSoup # SS220 Added to supa kitchen (microwave)
-  name: bungo soup recipe
+  id: RecipeBungoSoup
+  name: ent-FoodSoupBungo # SS220-localization-fix
   result: FoodSoupBungo
   time: 10
   group: Soup
@@ -1081,8 +1096,8 @@
     FoodChiliPepper: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBoiledSnail # SS220 Added to supa kitchen (microwave)
-  name: boiled snail recipe
+  id: RecipeBoiledSnail
+  name: ent-FoodMeatSnailCooked # SS220-localization-fix
   result: FoodMeatSnailCooked
   time: 5
   group: Savory
@@ -1092,8 +1107,8 @@
     FoodMeatSnail: 1
 
 - type: microwaveMealRecipe
-  id: RecipeEscargotSoup # SS220 Added to supa kitchen (microwave)
-  name: escargot recipe
+  id: RecipeEscargotSoup
+  name: ent-FoodSoupEscargot # SS220-localization-fix
   result: FoodSoupEscargot
   time: 10
   group: Soup
@@ -1108,8 +1123,8 @@
 #Pies
 
 - type: microwaveMealRecipe
-  id: RecipeAmanitaPie # SS220 Added to supa kitchen (oven)
-  name: amanita pie recipe
+  id: RecipeAmanitaPie
+  name: ent-FoodPieAmanita # SS220-localization-fix
   result: FoodPieAmanita
   time: 15
   group: Pie
@@ -1119,8 +1134,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeApplePie # SS220 Added to supa kitchen (oven)
-  name: apple pie recipe
+  id: RecipeApplePie
+  name: ent-FoodPieApple # SS220-localization-fix
   result: FoodPieApple
   time: 15
   group: Pie
@@ -1130,8 +1145,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBaklava # SS220 Added to supa kitchen (oven)
-  name: baklava recipe
+  id: RecipeBaklava
+  name: ent-FoodPieBaklava # SS220-localization-fix
   result: FoodPieBaklava
   time: 15
   group: BarsAndCookies
@@ -1141,8 +1156,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBananaCreamPie # SS220 Added to supa kitchen (oven)
-  name: banana cream pie recipe
+  id: RecipeBananaCreamPie
+  name: ent-FoodPieBananaCream # SS220-localization-fix
   result: FoodPieBananaCream
   time: 15
   group: Pie
@@ -1152,8 +1167,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBerryClafoutis # SS220 Added to supa kitchen (oven)
-  name: berry clafoutis recipe
+  id: RecipeBerryClafoutis
+  name: ent-FoodPieClafoutis # SS220-localization-fix
   result: FoodPieClafoutis
   time: 15
   group: Pie
@@ -1163,8 +1178,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCherryPie # SS220 Added to supa kitchen (oven)
-  name: cherry pie recipe
+  id: RecipeCherryPie
+  name: ent-FoodPieCherry # SS220-localization-fix
   result: FoodPieCherry
   time: 15
   group: Pie
@@ -1174,8 +1189,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFrostyPie # SS220 Added to supa kitchen (oven)
-  name: frosty pie recipe
+  id: RecipeFrostyPie
+  name: ent-FoodPieFrosty # SS220-localization-fix
   result: FoodPieFrosty
   time: 15
   group: Pie
@@ -1185,8 +1200,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMeatPie # SS220 Added to supa kitchen (oven)
-  name: meat pie recipe
+  id: RecipeMeatPie
+  name: ent-FoodPieMeat # SS220-localization-fix
   result: FoodPieMeat
   time: 15
   group: Pie
@@ -1196,8 +1211,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipePumpkinPie # SS220 Added to supa kitchen (oven)
-  name: pumpkin pie recipe
+  id: RecipePumpkinPie
+  name: ent-FoodPiePumpkin # SS220-localization-fix
   result: FoodPiePumpkin
   time: 15
   group: Pie
@@ -1217,8 +1232,8 @@
 #    FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeXenoPie # SS220 Added to supa kitchen (oven)
-  name: xeno pie recipe
+  id: RecipeXenoPie
+  name: ent-FoodPieXeno # SS220-localization-fix
   result: FoodPieXeno
   time: 15
   group: Pie
@@ -1230,8 +1245,8 @@
 #Tarts
 
 - type: microwaveMealRecipe
-  id: RecipeCocoTart # SS220 Added to supa kitchen (oven)
-  name: chocolate lava tart recipe
+  id: RecipeCocoTart
+  name: ent-FoodTartCoco # SS220-localization-fix
   result: FoodTartCoco
   time: 15
   group: Pie
@@ -1244,8 +1259,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeGappleTart # SS220 Added to supa kitchen (oven)
-  name: golden apple streusel tart recipe
+  id: RecipeGappleTart
+  name: ent-FoodTartGapple # SS220-localization-fix
   result: FoodTartGapple
   time: 15
   group: Pie
@@ -1259,8 +1274,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeGrapeTart # SS220 Added to supa kitchen (oven)
-  name: grape tart recipe
+  id: RecipeGrapeTart
+  name: ent-FoodTartGrape # SS220-localization-fix
   result: FoodTartGrape
   time: 15
   group: Pie
@@ -1273,8 +1288,8 @@
     FoodPlateTin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeMimeTart # SS220 Added to supa kitchen (oven)
-  name: mime tart recipe
+  id: RecipeMimeTart
+  name: ent-FoodTartMime # SS220-localization-fix
   result: FoodTartMime
   time: 15
   group: Pie
@@ -1289,8 +1304,8 @@
 #Other
 
 - type: microwaveMealRecipe
-  id: RecipeCubanCarp # SS220 Added to supa kitchen (microwave)
-  name: Cuban carp recipe
+  id: RecipeCubanCarp
+  name: ent-FoodMealCubancarp # SS220-localization-fix
   result: FoodMealCubancarp
   time: 15
   group: Savory
@@ -1301,8 +1316,8 @@
     FoodMeatFish: 2
 
 - type: microwaveMealRecipe
-  id: RecipeSashimi # SS220 Added to supa kitchen (microwave)
-  name: sashimi recipe
+  id: RecipeSashimi
+  name: ent-FoodMealSashimi # SS220-localization-fix
   result: FoodMealSashimi
   time: 15
   group: Savory
@@ -1312,8 +1327,8 @@
     FoodMeatFish: 2
 
 - type: microwaveMealRecipe
-  id: RecipeMisoColaSoup # SS220 Added to supa kitchen (microwave)
-  name: salty sweet misocola soup recipe
+  id: RecipeMisoColaSoup
+  name: ent-DisgustingSweptSoup # SS220-localization-fix
   result: DisgustingSweptSoup
   time: 15
   group: Savory
@@ -1323,8 +1338,8 @@
     FoodSoupMiso: 1
 
 - type: microwaveMealRecipe
-  id: RecipeLoadedBakedPotato # SS220 Added to supa kitchen (oven)
-  name: loaded baked potato recipe
+  id: RecipeLoadedBakedPotato
+  name: ent-FoodMealPotatoLoaded # SS220-localization-fix
   result: FoodMealPotatoLoaded
   time: 15
   group: Savory
@@ -1333,8 +1348,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFries # SS220 Added to supa kitchen (microwave)
-  name: space fries recipe
+  id: RecipeFries
+  name: ent-FoodMealFries # SS220-localization-fix
   result: FoodMealFries
   time: 15
   group: Savory
@@ -1344,8 +1359,8 @@
     FoodPotato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCheesyFries # SS220 Added to supa kitchen (microwave)
-  name: cheesy fries recipe
+  id: RecipeCheesyFries
+  name: ent-FoodMealFriesCheesy # SS220-localization-fix
   result: FoodMealFriesCheesy
   time: 15
   group: Savory
@@ -1356,8 +1371,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCarrotFries # SS220 Added to supa kitchen (microwave)
-  name: carrot fries recipe
+  id: RecipeCarrotFries
+  name: ent-FoodMealFriesCarrot # SS220-localization-fix
   result: FoodMealFriesCarrot
   time: 15
   group: Savory
@@ -1407,8 +1422,8 @@
 # SS220 end
 
 - type: microwaveMealRecipe
-  id: RecipePopcorn # SS220 Added to supa kitchen (microwave)
-  name: popcorn recipe
+  id: RecipePopcorn
+  name: ent-FoodSnackPopcorn # SS220-localization-fix
   result: FoodSnackPopcorn
   time: 20
   group: Savory
@@ -1416,8 +1431,8 @@
     FoodCorn: 1
 
 - type: microwaveMealRecipe
-  id: RecipePancake # SS220 Added to supa kitchen (oven)
-  name: pancake recipe
+  id: RecipePancake
+  name: ent-FoodBakedPancake # SS220-localization-fix
   result: FoodBakedPancake
   time: 5
   group: Breakfast
@@ -1427,8 +1442,8 @@
     Egg: 6
 
 - type: microwaveMealRecipe
-  id: RecipeBlueberryPancake # SS220 Added to supa kitchen (oven)
-  name: blueberry pancake recipe
+  id: RecipeBlueberryPancake
+  name: ent-FoodBakedPancakeBb # SS220-localization-fix
   result: FoodBakedPancakeBb
   time: 5
   group: Breakfast
@@ -1440,8 +1455,8 @@
     FoodBerries: 2
 
 - type: microwaveMealRecipe
-  id: RecipeWaffles # SS220 Added to supa kitchen (grill)
-  name: waffle recipe
+  id: RecipeWaffles
+  name: ent-FoodBakedWaffle # SS220-localization-fix
   result: FoodBakedWaffle
   time: 10
   group: Breakfast
@@ -1452,8 +1467,8 @@
     SodaWater: 5
 
 - type: microwaveMealRecipe
-  id: RecipeWaffleSoy # SS220 Added to supa kitchen (grill)
-  name: soy waffle recipe
+  id: RecipeWaffleSoy
+  name: ent-FoodBakedWaffleSoy # SS220-localization-fix
   result: FoodBakedWaffleSoy
   time: 10
   group: Breakfast
@@ -1464,8 +1479,8 @@
     SodaWater: 5
 
 - type: microwaveMealRecipe
-  id: RecipeCookie # SS220 Added to supa kitchen (oven)
-  name: cookie recipe
+  id: RecipeCookie
+  name: ent-FoodBakedCookie # SS220-localization-fix
   result: FoodBakedCookie
   time: 5
   group: BarsAndCookies
@@ -1477,8 +1492,8 @@
     FoodSnackChocolateBar: 1
 
 - type: microwaveMealRecipe
-  id: RecipeSugarCookie # SS220 Added to supa kitchen (oven)
-  name: sugar cookie recipe
+  id: RecipeSugarCookie
+  name: ent-FoodBakedCookieSugar # SS220-localization-fix
   result: FoodBakedCookieSugar
   time: 5
   group: BarsAndCookies
@@ -1489,8 +1504,8 @@
     FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeRaisinCookie # SS220 Added to supa kitchen (oven)
-  name: raisin cookie recipe
+  id: RecipeRaisinCookie
+  name: ent-FoodBakedCookieRaisin # SS220-localization-fix
   result: FoodBakedCookieRaisin
   time: 5
   group: BarsAndCookies
@@ -1501,8 +1516,8 @@
     FoodSnackRaisins: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCookieOatmeal # SS220 Added to supa kitchen (oven)
-  name: oatmeal cookie recipe
+  id: RecipeCookieOatmeal
+  name: ent-FoodBakedCookieOatmeal # SS220-localization-fix
   result: FoodBakedCookieOatmeal
   time: 5
   group: BarsAndCookies
@@ -1513,8 +1528,8 @@
     FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeChocolateChipPancake # SS220 Added to supa kitchen (oven)
-  name: chocolate chip pancake recipe
+  id: RecipeChocolateChipPancake
+  name: ent-FoodBakedPancakeCc # SS220-localization-fix
   result: FoodBakedPancakeCc
   time: 5
   group: BarsAndCookies
@@ -1526,8 +1541,8 @@
     FoodSnackChocolateBar: 1
 
 - type: microwaveMealRecipe
-  id: RecipeAppleCake # SS220 Added to supa kitchen (oven)
-  name: apple cake recipe
+  id: RecipeAppleCake
+  name: ent-FoodCakeApple # SS220-localization-fix
   result: FoodCakeApple
   time: 5
   group: Cake
@@ -1536,8 +1551,8 @@
     FoodApple: 3
 
 - type: microwaveMealRecipe
-  id: RecipeCarrotCake # SS220 Added to supa kitchen (oven)
-  name: carrot cake recipe
+  id: RecipeCarrotCake
+  name: ent-FoodCakeCarrot # SS220-localization-fix
   result: FoodCakeCarrot
   time: 5
   group: Cake
@@ -1546,8 +1561,8 @@
     FoodCarrot: 3
 
 - type: microwaveMealRecipe
-  id: RecipeLemonCake # SS220 Added to supa kitchen (oven)
-  name: lemon cake recipe
+  id: RecipeLemonCake
+  name: ent-FoodCakeLemon # SS220-localization-fix
   result: FoodCakeLemon
   time: 5
   group: Cake
@@ -1556,8 +1571,8 @@
     FoodLemon: 3
 
 - type: microwaveMealRecipe
-  id: RecipeLemoonCake # SS220 Added to supa kitchen (oven)
-  name: lemoon cake recipe
+  id: RecipeLemoonCake
+  name: ent-FoodCakeLemoon # SS220-localization-fix
   result: FoodCakeLemoon
   time: 5
   group: Cake
@@ -1567,8 +1582,8 @@
     FoodBerries: 1 #dark colouring
 
 - type: microwaveMealRecipe
-  id: RecipeOrangeCake # SS220 Added to supa kitchen (oven)
-  name: orange cake recipe
+  id: RecipeOrangeCake
+  name: ent-FoodCakeOrange # SS220-localization-fix
   result: FoodCakeOrange
   time: 5
   group: Cake
@@ -1577,8 +1592,8 @@
     FoodOrange: 3
 
 - type: microwaveMealRecipe
-  id: RecipeBlueberryCake # SS220 Added to supa kitchen (oven)
-  name: blueberry cake recipe
+  id: RecipeBlueberryCake
+  name: ent-FoodCakeBlueberry # SS220-localization-fix
   result: FoodCakeBlueberry
   time: 5
   group: Cake
@@ -1587,8 +1602,8 @@
     FoodBerries: 3
 
 - type: microwaveMealRecipe
-  id: RecipeLimeCake # SS220 Added to supa kitchen (oven)
-  name: lime cake recipe
+  id: RecipeLimeCake
+  name: ent-FoodCakeLime # SS220-localization-fix
   result: FoodCakeLime
   time: 5
   group: Cake
@@ -1597,8 +1612,8 @@
     FoodLime: 3
 
 - type: microwaveMealRecipe
-  id: RecipeCheeseCake # SS220 Added to supa kitchen (oven)
-  name: cheese cake recipe
+  id: RecipeCheeseCake
+  name: ent-FoodCakeCheese # SS220-localization-fix
   result: FoodCakeCheese
   time: 5
   group: Cake
@@ -1609,8 +1624,8 @@
     FoodCheeseSlice: 3
 
 - type: microwaveMealRecipe
-  id: RecipePumpkinCake # SS220 Added to supa kitchen (oven)
-  name: pumpkin cake recipe
+  id: RecipePumpkinCake
+  name: ent-FoodCakePumpkin # SS220-localization-fix
   result: FoodCakePumpkin
   time: 5
   group: Cake
@@ -1619,8 +1634,8 @@
     FoodPumpkin: 1
 
 - type: microwaveMealRecipe
-  id: RecipeClownCake # SS220 Added to supa kitchen (oven)
-  name: clown cake recipe
+  id: RecipeClownCake
+  name: ent-FoodCakeClown # SS220-localization-fix
   result: FoodCakeClown
   time: 5
   group: Cake
@@ -1629,8 +1644,8 @@
     FoodCakePlain: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCake # SS220 Added to supa kitchen (oven)
-  name: cake recipe
+  id: RecipeCake
+  name: ent-FoodCakePlain # SS220-localization-fix
   result: FoodCakePlain
   time: 15
   group: Cake
@@ -1638,8 +1653,8 @@
     FoodCakeBatter: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBirthdayCake # SS220 Added to supa kitchen (oven)
-  name: birthday cake recipe
+  id: RecipeBirthdayCake
+  name: ent-FoodCakeBirthday # SS220-localization-fix
   result: FoodCakeBirthday
   time: 5
   group: Cake
@@ -1649,8 +1664,8 @@
     FoodCakePlain: 1
 
 - type: microwaveMealRecipe
-  id: RecipeChocolateCake # SS220 Added to supa kitchen (oven)
-  name: chocolate cake recipe
+  id: RecipeChocolateCake
+  name: ent-FoodCakeChocolate # SS220-localization-fix
   result: FoodCakeChocolate
   time: 5
   group: Cake
@@ -1659,8 +1674,8 @@
     FoodSnackChocolateBar: 2
 
 - type: microwaveMealRecipe
-  id: RecipeBrainCake # SS220 Added to supa kitchen (oven)
-  name: brain cake recipe
+  id: RecipeBrainCake
+  name: ent-FoodCakeBrain # SS220-localization-fix
   result: FoodCakeBrain
   time: 15
   group: Cake
@@ -1669,8 +1684,8 @@
     OrganHumanBrain: 1
 
 - type: microwaveMealRecipe
-  id: RecipeSlimeCake # SS220 Added to supa kitchen (oven)
-  name: slime cake recipe
+  id: RecipeSlimeCake
+  name: ent-FoodCakeSlime # SS220-localization-fix
   result: FoodCakeSlime
   time: 5
   group: Cake
@@ -1680,8 +1695,8 @@
     FoodCakePlain: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCatCake # SS220 Added to supa kitchen (oven)
-  name: cat cake recipe
+  id: RecipeCatCake
+  name: ent-MobCatCake # SS220-localization-fix
   result: MobCatCake
   time: 15
   group: Cake
@@ -1694,8 +1709,20 @@
     OrganAnimalHeart: 1
 
 - type: microwaveMealRecipe
-  id: RecipeBreadDog # SS220 Added to supa kitchen (oven)
-  name: bread dog recipe
+  id: RecipeBerryDelight
+  name: ent-FoodCakeBerryDelight # SS220-localization-fix
+  result: FoodCakeBerryDelight
+  time: 5
+  group: Cake
+  solids:
+    FoodCakeBlueberry: 1
+    FoodBerries: 2
+  reagents:
+    Milk: 10
+
+- type: microwaveMealRecipe
+  id: RecipeBreadDog
+  name: ent-MobBreadDog # SS220-localization-fix
   result: MobBreadDog
   time: 15
   group: Breads
@@ -1707,8 +1734,8 @@
     FoodSpaceshroomCooked: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDumplings # SS220 Added to supa kitchen (oven)
-  name: dumplings recipe
+  id: RecipeDumplings
+  name: ent-FoodBakedDumplings # SS220-localization-fix
   result: FoodBakedDumplings
   time: 15
   group: Savory
@@ -1719,8 +1746,8 @@
     FoodDoughSlice: 3
 
 - type: microwaveMealRecipe
-  id: RecipeBrownies # SS220 Added to supa kitchen (oven)
-  name: brownie recipe
+  id: RecipeBrownies
+  name: ent-FoodBakedBrownieBatch # SS220-localization-fix
   result: FoodBakedBrownieBatch
   time: 25
   group: BarsAndCookies
@@ -1734,8 +1761,8 @@
 
 #Donks i guess
 - type: microwaveMealRecipe
-  id: RecipeWarmDonkpocket # SS220 Added to supa kitchen (microwave)
-  name: warm donk pocket recipe
+  id: RecipeWarmDonkpocket
+  name: ent-FoodDonkpocketWarm # SS220-localization-fix
   result: FoodDonkpocketWarm
   time: 5
   group: Savory
@@ -1743,8 +1770,8 @@
     FoodDonkpocket: 1
 
 - type: microwaveMealRecipe
-  id: RecipeWarmDankpocket # SS220 Added to supa kitchen (microwave)
-  name: warm dank pocket recipe
+  id: RecipeWarmDankpocket
+  name: ent-FoodDonkpocketDankWarm # SS220-localization-fix
   result: FoodDonkpocketDankWarm
   time: 5
   group: Savory
@@ -1752,8 +1779,8 @@
     FoodDonkpocketDank: 1
 
 - type: microwaveMealRecipe
-  id: RecipeWarmDonkpocketSpicy # SS220 Added to supa kitchen (microwave)
-  name: warm spicy donk-pocket recipe
+  id: RecipeWarmDonkpocketSpicy
+  name: ent-FoodDonkpocketSpicyWarm # SS220-localization-fix
   result: FoodDonkpocketSpicyWarm
   time: 5
   group: Savory
@@ -1761,8 +1788,8 @@
     FoodDonkpocketSpicy: 1
 
 - type: microwaveMealRecipe
-  id: RecipeWarmDonkpocketTeriyaki # SS220 Added to supa kitchen (microwave)
-  name: warm teriyaki-pocket recipe
+  id: RecipeWarmDonkpocketTeriyaki
+  name: ent-FoodDonkpocketTeriyakiWarm # SS220-localization-fix
   result: FoodDonkpocketTeriyakiWarm
   time: 5
   group: Savory
@@ -1770,8 +1797,8 @@
     FoodDonkpocketTeriyaki: 1
 
 - type: microwaveMealRecipe
-  id: RecipeWarmDonkpocketPizza # SS220 Added to supa kitchen (microwave)
-  name: warm pizza-pocket recipe
+  id: RecipeWarmDonkpocketPizza
+  name: ent-FoodDonkpocketPizzaWarm # SS220-localization-fix
   result: FoodDonkpocketPizzaWarm
   time: 5
   group: Savory
@@ -1779,8 +1806,8 @@
     FoodDonkpocketPizza: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketHonk # SS220 Added to supa kitchen (microwave)
-  name: warm honk-pocket recipe
+  id: RecipeDonkpocketHonk
+  name: ent-FoodDonkpocketHonkWarm # SS220-localization-fix
   result: FoodDonkpocketHonkWarm
   time: 5
   group: Savory
@@ -1788,8 +1815,8 @@
     FoodDonkpocketHonk: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketBerry # SS220 Added to supa kitchen (microwave)
-  name: warm berry-pocket recipe
+  id: RecipeDonkpocketBerry
+  name: ent-FoodDonkpocketBerryWarm # SS220-localization-fix
   result: FoodDonkpocketBerryWarm
   time: 5
   group: Savory
@@ -1797,8 +1824,8 @@
     FoodDonkpocketBerry: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketStonk # SS220 Added to supa kitchen (microwave)
-  name: warm stonk-pocket recipe
+  id: RecipeDonkpocketStonk
+  name: ent-FoodDonkpocketStonkWarm # SS220-localization-fix
   result: FoodDonkpocketStonkWarm
   time: 5
   group: Savory
@@ -1806,8 +1833,8 @@
     FoodDonkpocketStonk: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketCarp # SS220 Added to supa kitchen (microwave)
-  name: warm carp-pocket recipe
+  id: RecipeDonkpocketCarp
+  name: ent-FoodDonkpocketCarpWarm # SS220-localization-fix
   result: FoodDonkpocketCarpWarm
   time: 5
   group: Savory
@@ -1815,8 +1842,16 @@
     FoodDonkpocketCarp: 1
 
 - type: microwaveMealRecipe
-  id: RecipeHotChili # SS220 Added to supa kitchen (microwave)
-  name: hot chili recipe
+  id: RecipeDonkpocketMoth
+  name: ent-FoodDonkpocketMothWarm # SS220-localization-fix
+  result: FoodDonkpocketMothWarm
+  time: 5
+  solids:
+    FoodDonkpocketMoth: 1
+
+- type: microwaveMealRecipe
+  id: RecipeHotChili
+  name: ent-FoodSoupChiliHot # SS220-localization-fix
   result: FoodSoupChiliHot
   time: 20
   group: Soup
@@ -1828,8 +1863,8 @@
     FoodTomato: 1
 
 - type: microwaveMealRecipe
-  id: RecipeColdChili # SS220 Added to supa kitchen (microwave)
-  name: cold chili recipe
+  id: RecipeColdChili
+  name: ent-FoodSoupChiliCold # SS220-localization-fix
   result: FoodSoupChiliCold
   time: 5
   group: Soup
@@ -1839,8 +1874,8 @@
     FoodSoupChiliHot: 1
 
 - type: microwaveMealRecipe
-  id: RecipeClownTears # SS220 Added to supa kitchen (microwave)
-  name: clown's tears recipe
+  id: RecipeClownTears
+  name: ent-FoodSoupClown # SS220-localization-fix
   result: FoodSoupClown
   time: 15
   group: Soup
@@ -1851,8 +1886,8 @@
     BikeHorn: 1
 
 - type: microwaveMealRecipe
-  id: RecipeChiliClown # SS220 Added to supa kitchen (microwave)
-  name: chili con carnival recipe
+  id: RecipeChiliClown
+  name: ent-FoodSoupChiliClown # SS220-localization-fix
   result: FoodSoupChiliClown
   time: 30
   group: Soup
@@ -1865,8 +1900,8 @@
     ClothingShoesClown: 1
 
 - type: microwaveMealRecipe
-  id: RecipeQueso # SS220 Added to supa kitchen (microwave)
-  name: queso recipe
+  id: RecipeQueso
+  name: ent-FoodMealQueso # SS220-localization-fix
   result: FoodMealQueso
   time: 15
   group: Soup
@@ -1878,8 +1913,8 @@
     FoodCheeseSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeRibs # SS220 Added to supa kitchen (chopping board)
-  name: BBQ ribs recipe
+  id: RecipeRibs
+  name: ent-FoodMealRibs # SS220-localization-fix
   result: FoodMealRibs
   time: 15
   group: Savory
@@ -1890,8 +1925,8 @@
     FoodKebabSkewer: 1
 
 - type: microwaveMealRecipe
-  id: RecipeEnchiladas # SS220 Added to supa kitchen (chopping board)
-  name: enchiladas recipe
+  id: RecipeEnchiladas
+  name: ent-FoodMealEnchiladas # SS220-localization-fix
   result: FoodMealEnchiladas
   time: 20
   group: Savory
@@ -1902,8 +1937,8 @@
 
 # SALADS: These should be moved out of the microwave as soon as possible
 - type: microwaveMealRecipe
-  id: RecipeHerbSalad # SS220 Added to supa kitchen (microwave)
-  name: herb salad recipe
+  id: RecipeHerbSalad
+  name: ent-FoodSaladHerb # SS220-localization-fix
   result: FoodSaladHerb
   time: 5
   group: Salad
@@ -1913,8 +1948,8 @@
     FoodApple: 1
 
 - type: microwaveMealRecipe
-  id: RecipeValidSalad # SS220 Added to supa kitchen (microwave)
-  name: valid salad recipe
+  id: RecipeValidSalad
+  name: ent-FoodSaladValid # SS220-localization-fix
   result: FoodSaladValid
   time: 5
   group: Salad
@@ -1925,8 +1960,8 @@
     FoodMeatMeatball: 1
 
 - type: microwaveMealRecipe
-  id: RecipeColeslaw # SS220 Added to supa kitchen (microwave)
-  name: coleslaw recipe
+  id: RecipeColeslaw
+  name: ent-FoodSaladColeslaw # SS220-localization-fix
   result: FoodSaladColeslaw
   time: 5
   group: Salad
@@ -1938,8 +1973,8 @@
     FoodCabbage: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCaesarSalad # SS220 Added to supa kitchen (microwave)
-  name: caesar salad recipe
+  id: RecipeCaesarSalad
+  name: ent-FoodSaladCaesar # SS220-localization-fix
   result: FoodSaladCaesar
   time: 5
   group: Salad
@@ -1953,8 +1988,8 @@
     FoodCabbage: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCitrusSalad # SS220 Added to supa kitchen (microwave)
-  name: citrus salad recipe
+  id: RecipeCitrusSalad
+  name: ent-FoodSaladCitrus # SS220-localization-fix
   result: FoodSaladCitrus
   time: 5
   group: Salad
@@ -1965,8 +2000,8 @@
     FoodLime: 1
 
 - type: microwaveMealRecipe
-  id: RecipeKimchiSalad # SS220 Added to supa kitchen (microwave)
-  name: kimchi salad recipe
+  id: RecipeKimchiSalad
+  name: ent-FoodSaladKimchi # SS220-localization-fix
   result: FoodSaladKimchi
   time: 5
   group: Salad
@@ -1979,8 +2014,8 @@
     FoodGarlic: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFruitSalad # SS220 Added to supa kitchen (microwave)
-  name: fruit salad recipe
+  id: RecipeFruitSalad
+  name: ent-FoodSaladFruit # SS220-localization-fix
   result: FoodSaladFruit
   time: 5
   group: Salad
@@ -1992,8 +2027,8 @@
     FoodWatermelonSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeJungleSalad # SS220 Added to supa kitchen (microwave)
-  name: jungle salad recipe
+  id: RecipeJungleSalad
+  name: ent-FoodSaladJungle # SS220-localization-fix
   result: FoodSaladJungle
   time: 5
   group: Salad
@@ -2005,8 +2040,8 @@
     FoodWatermelonSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeWatermelonFruitBowlSalad # SS220 Added to supa kitchen (microwave)
-  name: watermelon fruit bowl recipe
+  id: RecipeWatermelonFruitBowlSalad
+  name: ent-FoodSaladWatermelonFruitBowl # SS220-localization-fix
   result: FoodSaladWatermelonFruitBowl
   time: 5
   group: Salad
@@ -2021,8 +2056,8 @@
 # Muffins
 
 - type: microwaveMealRecipe
-  id: RecipeMuffin # SS220 Added to supa kitchen (oven)
-  name: muffin recipe
+  id: RecipeMuffin
+  name: ent-FoodBakedMuffin # SS220-localization-fix
   result: FoodBakedMuffin
   time: 15
   group: Dessert
@@ -2033,8 +2068,8 @@
     Sugar: 10
 
 - type: microwaveMealRecipe
-  id: RecipeMuffinChocolate # SS220 Added to supa kitchen (oven)
-  name: chocolate muffin recipe
+  id: RecipeMuffinChocolate
+  name: ent-FoodBakedMuffinChocolate # SS220-localization-fix
   result: FoodBakedMuffinChocolate
   time: 15
   group: Dessert
@@ -2046,8 +2081,8 @@
     Sugar: 10
 
 - type: microwaveMealRecipe
-  id: RecipeMuffinBerry # SS220 Added to supa kitchen (oven)
-  name: berry muffin recipe
+  id: RecipeMuffinBerry
+  name: ent-FoodBakedMuffinBerry # SS220-localization-fix
   result: FoodBakedMuffinBerry
   time: 15
   group: Dessert
@@ -2059,8 +2094,8 @@
     Sugar: 10
 
 - type: microwaveMealRecipe
-  id: RecipeMuffinBanana # SS220 Added to supa kitchen (oven)
-  name: banana muffin recipe
+  id: RecipeMuffinBanana
+  name: ent-FoodBakedMuffinBanana # SS220-localization-fix
   result: FoodBakedMuffinBanana
   time: 15
   group: Dessert
@@ -2072,8 +2107,8 @@
     Sugar: 10
 
 - type: microwaveMealRecipe
-  id: RecipeMuffinCherry # SS220 Added to supa kitchen (oven)
-  name: cherry muffin recipe
+  id: RecipeMuffinCherry
+  name: ent-FoodBakedMuffinCherry # SS220-localization-fix
   result: FoodBakedMuffinCherry
   time: 15
   group: Dessert
@@ -2087,16 +2122,16 @@
 # NOT ACTUAL FOOD
 
 - type: microwaveMealRecipe
-  id: RecipeDriedTeaLeaves # SS220 Added to supa kitchen (microwave)
-  name: dried tea leaves recipe
+  id: RecipeDriedTeaLeaves
+  name: ent-LeavesTeaDried # SS220-localization-fix
   result: LeavesTeaDried
   time: 10
   solids:
     LeavesTea: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDriedTobacco # SS220 Added to supa kitchen (microwave)
-  name: dried tobacco leaves recipe
+  id: RecipeDriedTobacco
+  name: ent-LeavesTobaccoDried # SS220-localization-fix
   result: LeavesTobaccoDried
   time: 10
   group: Medicinal
@@ -2104,8 +2139,8 @@
     LeavesTobacco: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDriedCannabis # SS220 Added to supa kitchen (microwave)
-  name: dried cannabis leaves recipe
+  id: RecipeDriedCannabis
+  name: ent-LeavesCannabisDried # SS220-localization-fix
   result: LeavesCannabisDried
   time: 10
   group: Medicinal
@@ -2113,8 +2148,8 @@
     LeavesCannabis: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDriedCannabisRainbow # SS220 Added to supa kitchen (microwave)
-  name: dried rainbow cannabis leaves recipe
+  id: RecipeDriedCannabisRainbow
+  name: ent-LeavesCannabisRainbowDried # SS220-localization-fix
   result: LeavesCannabisRainbowDried
   time: 10
   group: Medicinal
@@ -2122,8 +2157,8 @@
     LeavesCannabisRainbow: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTrashBakedBananaPeel # SS220 Added to supa kitchen (microwave)
-  name: baked banana peel recipe
+  id: RecipeTrashBakedBananaPeel
+  name: ent-TrashBakedBananaPeel # SS220-localization-fix
   result: TrashBakedBananaPeel
   time: 5
   solids:
@@ -2131,8 +2166,8 @@
 
 # Suppermatter
 - type: microwaveMealRecipe
-  id: RecipeSuppermatter # SS220 Added to supa kitchen (oven)
-  name: suppermatter recipe
+  id: RecipeSuppermatter
+  name: ent-FoodCakeSuppermatter # SS220-localization-fix
   result: FoodCakeSuppermatter
   time: 30
   solids:
@@ -2143,8 +2178,8 @@
     Plasma: 10
 
 - type: microwaveMealRecipe
-  id: RecipeFoodBakedChevreChaud # SS220 Added to supa kitchen (chopping board)
-  name: chevre chaud recipe
+  id: RecipeFoodBakedChevreChaud
+  name: ent-FoodBakedChevreChaud # SS220-localization-fix
   result: FoodBakedChevreChaud
   time: 5
   group: Savory
@@ -2153,8 +2188,8 @@
     FoodBreadBaguetteSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeFoodBakedChevreChaudCotton # SS220 Added to supa kitchen (chopping board)
-  name: cotton chevre chaud recipe
+  id: RecipeFoodBakedChevreChaudCotton
+  name: ent-FoodBakedChevreChaudCotton # SS220-localization-fix
   result: FoodBakedChevreChaudCotton
   time: 5
   group: Moth
@@ -2163,8 +2198,8 @@
     FoodBreadBaguetteCottonSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCannabisButter # SS220 Added to supa kitchen (microwave)
-  name: cannabis butter recipe
+  id: RecipeCannabisButter
+  name: ent-FoodCannabisButter # SS220-localization-fix
   result: FoodCannabisButter
   time: 15
   solids:
@@ -2172,8 +2207,8 @@
     LeavesCannabis: 6
 
 - type: microwaveMealRecipe
-  id: RecipeCannabisBrownies # SS220 Added to supa kitchen (microwave)
-  name: cannabis brownie recipe
+  id: RecipeCannabisBrownies
+  name: ent-FoodBakedCannabisBrownieBatch # SS220-localization-fix
   result: FoodBakedCannabisBrownieBatch
   time: 25
   group: BarsAndCookies
@@ -2186,8 +2221,8 @@
     FoodSnackChocolateBar: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCornInButter # SS220 Added to supa kitchen (microwave)
-  name: corn in butter recipe
+  id: RecipeCornInButter
+  name: ent-FoodMealCornInButter # SS220-localization-fix
   result: FoodMealCornInButter
   time: 10
   group: Savory
@@ -2197,8 +2232,8 @@
     FoodButter: 1
 
 - type: microwaveMealRecipe
-  id: RecipePeaSoup # SS220 Added to supa kitchen (microwave)
-  name: pea soup recipe
+  id: RecipePeaSoup
+  name: ent-FoodSoupPea # SS220-localization-fix
   result: FoodSoupPea
   time: 10
   group: Soup
@@ -2209,8 +2244,8 @@
     Water: 10
 
 - type: microwaveMealRecipe
-  id: RecipeTacoShell # SS220 Added to supa kitchen (microwave)
-  name: taco shell recipe
+  id: RecipeTacoShell
+  name: ent-FoodTacoShell # SS220-localization-fix
   result: FoodTacoShell
   time: 5
   group: Breads
@@ -2218,8 +2253,8 @@
     FoodDoughTortillaFlat: 1 # one third of a standard bread dough recipe
 
 - type: microwaveMealRecipe
-  id: RecipeTacoBeef # SS220 Added to supa kitchen (microwave)
-  name: beef taco recipe
+  id: RecipeTacoBeef
+  name: ent-FoodTacoBeef # SS220-localization-fix
   result: FoodTacoBeef
   time: 10
   group: Savory
@@ -2229,8 +2264,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTacoChicken # SS220 Added to supa kitchen (microwave)
-  name: chicken taco recipe
+  id: RecipeTacoChicken
+  name: ent-FoodTacoChicken # SS220-localization-fix
   result: FoodTacoChicken
   time: 10
   group: Savory
@@ -2240,8 +2275,8 @@
     FoodCheeseSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTacoFish # SS220 Added to supa kitchen (microwave)
-  name: fish taco recipe
+  id: RecipeTacoFish
+  name: ent-FoodTacoFish # SS220-localization-fix
   result: FoodTacoFish
   time: 10
   group: Savory
@@ -2253,8 +2288,8 @@
     FoodCabbage: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTacoRat # SS220 Added to supa kitchen (microwave)
-  name: rat taco recipe
+  id: RecipeTacoRat
+  name: ent-FoodTacoRat # SS220-localization-fix
   result: FoodTacoRat
   time: 10
   group: Savory
@@ -2264,8 +2299,8 @@
     FoodMeatRat: 1
 
 - type: microwaveMealRecipe
-  id: RecipeTacoBeefSupreme # SS220 Added to supa kitchen (microwave)
-  name: beef taco supreme recipe
+  id: RecipeTacoBeefSupreme
+  name: ent-FoodTacoBeefSupreme # SS220-localization-fix
   result: FoodTacoBeefSupreme
   time: 10
   group: Savory
@@ -2278,8 +2313,8 @@
     FoodOnionSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeTacoChickenSupreme # SS220 Added to supa kitchen (microwave)
-  name: beef taco supreme recipe
+  id: RecipeTacoChickenSupreme
+  name: ent-FoodTacoChickenSupreme # SS220-localization-fix
   result: FoodTacoChickenSupreme
   time: 10
   group: Savory
@@ -2292,40 +2327,48 @@
     FoodOnionSlice: 2
 
 - type: microwaveMealRecipe
-  id: RecipeCroissant # SS220 Added to supa kitchen (oven)
-  name: croissant recipe
+  id: RecipeTacoDragon
+  name: ent-FoodTacoDragon # SS220-localization-fix
+  result: FoodTacoDragon
+  time: 10
+  group: Savory
+  solids:
+    FoodTacoShell: 1
+    FoodMeatDragonCutlet: 2
+    FoodChiliPepper: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCroissant
+  name: ent-FoodBakedCroissant # SS220-localization-fix
   result: FoodBakedCroissant
   time: 5
   group: Dessert
   solids:
     FoodCroissantRaw: 1
-    FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeCroissantCotton # SS220 Added to supa kitchen (oven)
-  name: cotton croissant recipe
+  id: RecipeCroissantCotton
+  name: ent-FoodBakedCroissantCotton # SS220-localization-fix
   result: FoodBakedCroissantCotton
   time: 5
   group: Moth
   solids:
     FoodCroissantRawCotton: 1
-    FoodButterSlice: 1
 
 - type: microwaveMealRecipe
-  id: RecipeThrowingCroissant # SS220 Added to supa kitchen (microwave)
-  name: throwing croissant recipe
+  id: RecipeThrowingCroissant
+  name: ent-WeaponCroissant # SS220-localization-fix
   result: WeaponCroissant
   secretRecipe: true
   time: 5
   group: Secret
   solids:
     FoodCroissantRaw: 1
-    FoodButterSlice: 1
     ShardGlass: 1
 
 - type: microwaveMealRecipe
-  id: RecipeInertAnomalyMeat # SS220 Added to supa kitchen (microwave)
-  name: inert meat anomaly recipe
+  id: RecipeInertAnomalyMeat
+  name: ent-FoodMeatAnomaly # SS220-localization-fix
   result: FoodMeatAnomaly
   time: 5
   group: Savory
@@ -2333,8 +2376,8 @@
     AnomalyCoreFleshInert: 1
 
 - type: microwaveMealRecipe
-  id: RecipeAnomalyMeat # SS220 Added to supa kitchen (microwave)
-  name: meat anomaly recipe
+  id: RecipeAnomalyMeat
+  name: ent-FoodMeatAnomaly # SS220-localization-fix
   result: FoodMeatAnomaly
   time: 5
   group: Savory
@@ -2342,8 +2385,8 @@
     AnomalyCoreFlesh: 1
 
 - type: microwaveMealRecipe
-  id: RecipeAnomalyMeatCooked # SS220 Added to supa kitchen (microwave)
-  name: cooked meat anomaly recipe
+  id: RecipeAnomalyMeatCooked
+  name: ent-FoodMeatAnomalyCooked # SS220-localization-fix
   result: FoodMeatAnomalyCooked
   time: 5
   group: Savory
@@ -2352,11 +2395,73 @@
 
 - type: microwaveMealRecipe
   id: RecipeGrilledCheeseSandwich
-  name: grilled cheese sandwich recipe
+  name: ent-FoodBakedGrilledCheeseSandwich # SS220-localization-fix
   result: FoodBakedGrilledCheeseSandwich
   time: 10
+  group: Savory
   solids:
     FoodBreadPlainSlice: 2
     FoodCheeseSlice: 1
     FoodButterSlice: 1
 
+- type: microwaveMealRecipe
+  id: RecipeGrilledCheeseSandwichCotton
+  name: ent-FoodBakedGrilledCheeseSandwichCotton # SS220-localization-fix
+  result: FoodBakedGrilledCheeseSandwichCotton
+  time: 10
+  group: Moth
+  solids:
+    FoodBreadCottonSlice: 2
+    FoodCheeseSlice: 1
+    FoodButterSlice: 1
+
+- type: microwaveMealRecipe
+  id: RecipeBreakfastAmerican
+  name: ent-FoodBreakfastAmerican # SS220-localization-fix
+  result: FoodBreakfastAmerican
+  time: 30
+  group: Savory
+  reagents:
+    Egg: 12
+  solids:
+    FoodMeatBacon: 2
+    FoodPotato: 1
+    FoodBakedPancake: 2
+
+- type: microwaveMealRecipe
+  id: RecipeBreakfastEnglish
+  name: ent-FoodBreakfastEnglish # SS220-localization-fix
+  result: FoodBreakfastEnglish
+  time: 30
+  group: Savory
+  reagents:
+    Egg: 12
+  solids:
+    FoodMeatBacon: 1
+    FoodMeat: 1
+    FoodTomato: 1
+    FoodSoybeans: 2 # replace these with green beans once those become a thing
+
+- type: microwaveMealRecipe
+  id: RecipeMoproach # TODO: Move this to be an actual surgery instead, once surgery gets implemented.
+  name: ent-MobMoproach # SS220-localization-fix
+  result: MobMoproach
+  time: 30
+  group: Other
+  reagents:
+    SpaceCleaner: 15
+  solids:
+    MobMothroach: 1
+    OrganAnimalHeart: 1
+    MoproachShoes: 1
+
+- type: microwaveMealRecipe
+  id: RecipeCottonCake
+  name: ent-FoodCakeCotton # SS220-localization-fix
+  result: FoodCakeCotton
+  time: 5
+  group: Moth
+  reagents:
+    Fiber: 10
+  solids:
+    FoodCakePlain: 1

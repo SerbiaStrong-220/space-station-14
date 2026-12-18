@@ -8,6 +8,7 @@ namespace Content.Client.SS220.SupaKitchen.Systems;
 public sealed partial class OvenSystem : SharedOvenSystem
 {
     [Dependency] private readonly AppearanceSystem _appearance = default!;
+    [Dependency] private readonly SpriteSystem _sprite = default!;
 
     public override void Initialize()
     {
@@ -24,13 +25,14 @@ public sealed partial class OvenSystem : SharedOvenSystem
         if (!_appearance.TryGetData<bool>(entity, OvenVisuals.Active, out var isActive))
             return;
 
-        if (args.Sprite.LayerExists(OvenVisuals.Active))
+        var sprite = (entity.Owner, args.Sprite);
+        if (_sprite.LayerExists(sprite, OvenVisuals.Active))
         {
             var state = isActive ? entity.Comp.ActiveState : entity.Comp.NonActiveState;
-            args.Sprite.LayerSetState(OvenVisuals.Active, state);
+            _sprite.LayerSetRsiState(sprite, OvenVisuals.Active, state);
         }
 
-        if (args.Sprite.LayerExists(OvenVisuals.ActiveUnshaded))
-            args.Sprite.LayerSetVisible(OvenVisuals.ActiveUnshaded, isActive);
+        if (_sprite.LayerExists(sprite, OvenVisuals.ActiveUnshaded))
+            _sprite.LayerSetVisible(sprite, OvenVisuals.ActiveUnshaded, isActive);
     }
 }

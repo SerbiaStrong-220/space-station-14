@@ -1,6 +1,8 @@
 # Generic borg
 - type: borgType
   id: generic
+  name: borg-type-prototype-scientist # SS220 generic borg rework
+  icon: JobIconBorgGeneric # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisGeneric
@@ -13,8 +15,11 @@
     - BorgModuleScience #until sciborgs are added
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleTool
-
+  - BorgModuleInflatable
+  - BorgModuleArtifact
+  - BorgModuleAnomaly
   radioChannels:
   - Science
 
@@ -33,6 +38,8 @@
 # Engineering borg
 - type: borgType
   id: engineering
+  name: borg-type-prototype-engineering # SS220 Borgs-Id-fix
+  icon: JobIconBorgEngineering # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisEngineer
@@ -45,6 +52,7 @@
     - BorgModuleEngineering
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleTool
   - BorgModuleConstruction
   - BorgModuleRCD
@@ -69,6 +77,8 @@
 # Salvage borg
 - type: borgType
   id: mining
+  name: borg-type-prototype-mining # SS220 Borgs-Id-fix
+  icon: JobIconBorgMining # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisMining
@@ -81,10 +91,11 @@
     - BorgModuleCargo
 
   defaultModules:
-  - BorgModuleMining
-  - BorgModuleGrapplingGun
-  - BorgModuleAppraisal
+  - BorgModulePrying
   - BorgModuleTool
+  - BorgModuleMining
+  - BorgModuleTraversal
+  - BorgModuleAppraisal
 
   radioChannels:
   - Supply
@@ -106,6 +117,8 @@
 # Janitor borg
 - type: borgType
   id: janitor
+  name: borg-type-prototype-janitor # SS220 Borgs-Id-fix
+  icon: JobIconBorgService # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisJanitor
@@ -118,8 +131,9 @@
     - BorgModuleJanitor
 
   defaultModules:
-  - BorgModuleLightReplacer
+  - BorgModulePrying
   - BorgModuleCleaning
+  - BorgModuleCustodial
 
   radioChannels:
   - Science
@@ -141,6 +155,8 @@
 # Medical borg
 - type: borgType
   id: medical
+  name: borg-type-prototype-medical # SS220 Borgs-Id-fix
+  icon: JobIconBorgMedical # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisMedical
@@ -153,7 +169,10 @@
     - BorgModuleMedical
 
   defaultModules:
-  - BorgModuleTreatment
+  - BorgModulePrying
+  - BorgModuleChemical
+  - BorgModuleTopicals
+  - BorgModuleRescue
 
   radioChannels:
   - Science
@@ -188,6 +207,8 @@
 # Service borg
 - type: borgType
   id: service
+  name: borg-type-prototype-service # SS220 Borgs-Id-fix
+  icon: JobIconBorgService # SS220 Silicon-Manifest
 
   # Description
   dummyPrototype: BorgChassisService
@@ -200,10 +221,12 @@
     - BorgModuleService
 
   defaultModules:
+  - BorgModulePrying
   - BorgModuleMusique
   - BorgModuleService
   - BorgModuleClowning
-
+  - BorgModuleGardening
+  - BorgModuleHarvesting
   radioChannels:
   - Science
   - Service

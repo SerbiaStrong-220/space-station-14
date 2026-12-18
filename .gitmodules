@@ -2,8 +2,7 @@
     path = RobustToolbox
     url = https://github.com/space-wizards/RobustToolbox.git
     branch = master
-[submodule "Secrets"]
-    path = Secrets
-    url = git@gitlab.com:Morbo/corvax-secrets.git
-    branch = master
-    update = none
+# SS220-docs-submodule
+[submodule "docs"]
+	path = docs
+	url = https://github.com/SerbiaStrong-220/docs.git

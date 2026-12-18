@@ -12,6 +12,7 @@
     sprite: Objects/Misc/eggspider.rsi
     state: icon
   - type: Transform
+    noRot: true
   - type: Clickable
   - type: InteractionOutline
   - type: PointLight
@@ -36,9 +37,9 @@
     damage:
       types:
         Blunt: 0.1
-        Heat: 0.1 
+        Heat: 0.1
   - type: Damageable
-    damageContainer: Biological        
+    damageContainer: Biological
   - type: Destructible
     thresholds:
     - trigger:
@@ -48,22 +49,21 @@
       - !type:PlaySoundBehavior
         sound:
           collection: desecration
-      - !type:SpillBehavior
-        solution: food
       - !type:SpawnEntitiesBehavior
         spawn:
           EggshellsSpider:
             min: 1
             max: 1
       - !type:DoActsBehavior
-        acts: [ "Destruction" ]     
+        acts: [ "Destruction" ]
   - type: SpiderEgg
   - type: StaticPrice
-    price: 500 
+    price: 500
+  - type: Examiner
 
 #Spiders
-- type: entity 
-  parent: BaseSpiderEgg
+- type: entity
+  parent: [ BaseSpiderEgg ]
   id: SpiderEggDrone
   categories: [ HideSpawnMenu ]
   name: spider hive egg
@@ -74,42 +74,82 @@
     spawnProtos:
       - id: MobSpiderDrone
         amount: 1
+  - type: GhostRole #Ghost role
+    makeSentient: true
+    allowSpeech: false
+    allowMovement: false
+    name: spider-royDrone-name
+    description: spider-royDrone-desc
+    job: SpiderQueenServant
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable #Ghost role
 
 - type: entity
-  parent: BaseSpiderEgg
-  id: SpiderEggHunter 
+  parent: [ BaseSpiderEgg ]
+  id: SpiderEggHunter
   categories: [ HideSpawnMenu ]
   name: the-egg-of-the-spider-guard
   description: Is it a gemstone? Is it an egg? It looks expensive.
   components:
   - type: SpiderEgg
-    incubationTime: 80 
+    incubationTime: 80
     spawnProtos:
       - id: MobSpiderHunter
         amount: 1
+  - type: GhostRole #Ghost role
+    makeSentient: true
+    allowSpeech: false
+    allowMovement: false
+    name: spider-royHunter-name
+    description: spider-royHunter-desc
+    job: SpiderQueenServant
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable #Ghost role
 
-- type: entity 
-  parent: BaseSpiderEgg
+- type: entity
+  parent: [ BaseSpiderEgg ]
   id: SpiderEggGhost
   categories: [ HideSpawnMenu ]
   name: spider hive egg
   description: Is this a gem? Is this an egg? It looks expensive.
   components:
   - type: SpiderEgg
-    incubationTime: 80 
+    incubationTime: 80
     spawnProtos:
-      - id: MobSpiderGhost  
-        amount: 1 
+      - id: MobSpiderGhost
+        amount: 1
+  - type: GhostRole #Ghost role
+    makeSentient: true
+    allowSpeech: false
+    allowMovement: false
+    name: spider-royGhost-name
+    description: spider-royGhost-desc
+    job: SpiderQueenServant
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable #Ghost role
 
-- type: entity 
-  parent: BaseSpiderEgg
+- type: entity
+  parent: [ BaseSpiderEgg ]
   id: SpiderEggShooter
   categories: [ HideSpawnMenu ]
   name: spider hive egg
   description: Is this a gem? Is this an egg? It looks expensive.
   components:
   - type: SpiderEgg
-    incubationTime: 80 
+    incubationTime: 80
     spawnProtos:
       - id: MobSpiderShooter
         amount: 1
+  - type: GhostRole #Ghost role
+    makeSentient: true
+    allowSpeech: false
+    allowMovement: false
+    name: spider-royShooter-name
+    description: spider-royShooter-desc
+    job: SpiderQueenServant
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable #Ghost role

@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.Paper;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
@@ -13,8 +14,10 @@ public abstract partial class SharedLanguageSystem
 
     private const string TagStartPattern = $@"\[{PaperLanguageTagName}[^\]]*]";
     private const string TagEndPattern = $@"\[\/{PaperLanguageTagName}\]";
-    private Regex _tagStartRegex = new Regex(TagStartPattern);
-    private Regex _tagEndRegex = new Regex(TagEndPattern);
+    private readonly Regex _tagStartRegex = new Regex(TagStartPattern);
+    private readonly Regex _tagEndRegex = new Regex(TagEndPattern);
+
+    private static readonly Dictionary<string, Regex> TagRegexCache = new();
 
     private Regex? _languageMarkupRegex;
 
@@ -51,8 +54,15 @@ public abstract partial class SharedLanguageSystem
     protected bool TryParseTagArg(string input, string key, [NotNullWhen(true)] out string? value)
     {
         value = null;
-        string pattern = $@"(?<={key}="")[^""]+(?="")|(?<={key}=)[^""|\s|\]]+";
-        var m = Regex.Match(input, pattern);
+
+        if (!TagRegexCache.TryGetValue(key, out var regex))
+        {
+            string pattern = $@"(?<={key}="")[^""]+(?="")|(?<={key}=)[^""|\s|\]]+";
+            regex = new Regex(pattern, RegexOptions.Compiled);
+            TagRegexCache[key] = regex;
+        }
+
+        var m = regex.Match(input);
         if (m.Success)
         {
             value = m.Value;

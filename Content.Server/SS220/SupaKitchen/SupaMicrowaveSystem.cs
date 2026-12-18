@@ -1,17 +1,17 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using Content.Server.Access.Systems;
 using Content.Server.Administration.Logs;
-using Content.Server.Body.Systems;
+using Content.Shared.Chat;
 using Content.Server.Construction.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Hands.Systems;
 using Content.Server.Kitchen.Components;
 using Content.Server.Lightning;
 using Content.Server.Power.Components;
-using Content.Server.Temperature.Components;
+using Content.Shared.Temperature.Components;
 using Content.Server.Temperature.Systems;
-using Content.Shared.Body.Components;
-using Content.Shared.Body.Part;
+using Content.Shared.Damage.Components;
+using Content.Shared.DeviceLinking;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Construction.EntitySystems;
@@ -25,6 +25,8 @@ using Content.Shared.Item;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Popups;
 using Content.Shared.Power;
+using Content.Shared.Power.EntitySystems;
+using Content.Shared.Kitchen;
 using Content.Shared.SS220.SupaKitchen;
 using Content.Shared.SS220.SupaKitchen.Systems;
 using Content.Shared.Tag;
@@ -46,7 +48,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly TagSystem _tag = default!;
-    [Dependency] private readonly BodySystem _bodySystem = default!;
+    [Dependency] private readonly SharedSuicideSystem _suicide = default!;
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly ContainerSystem _container = default!;
@@ -56,17 +58,23 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
     [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
     [Dependency] private readonly TemperatureSystem _temperature = default!;
     [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private readonly SharedPowerStateSystem _powerState = default!;
     [Dependency] private readonly ExplosionSystem _explosion = default!;
+    [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
     [Dependency] private readonly LightningSystem _lightning = default!;
 
-    [ValidatePrototypeId<EntityPrototype>]
-    private const string MalfunctionSpark = "Spark";
+    private static readonly EntProtoId MalfunctionSpark = "Spark";
+    private static readonly ProtoId<TagPrototype> MetalTag = "Metal";
+    private static readonly ProtoId<TagPrototype> PlasticTag = "Plastic";
+    private static readonly ProtoId<TagPrototype> MachineUnsafeTag = "MicrowaveMachineUnsafe";
+    private static readonly ProtoId<TagPrototype> SelfUnsafeTag = "MicrowaveSelfUnsafe";
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<SupaMicrowaveComponent, ComponentInit>(OnInit);
+        SubscribeLocalEvent<SupaMicrowaveComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<SupaMicrowaveComponent, InteractUsingEvent>(OnInteractUsing, after: [typeof(AnchorableSystem)]);
         SubscribeLocalEvent<SupaMicrowaveComponent, SolutionChangedEvent>(OnSolutionChange);
         SubscribeLocalEvent<SupaMicrowaveComponent, PowerChangedEvent>(OnPowerChanged);
@@ -80,13 +88,18 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
         SubscribeLocalEvent<SupaMicrowaveComponent, MicrowaveEjectSolidIndexedMessage>(OnEjectIndex);
         SubscribeLocalEvent<SupaMicrowaveComponent, MicrowaveSelectCookTimeMessage>(OnSelectTime);
 
-        SubscribeLocalEvent<SupaMicrowaveComponent, SuicideEvent>(OnSuicide);
+        SubscribeLocalEvent<SupaMicrowaveComponent, SuicideByEnvironmentEvent>(OnSuicideByEnvironment);
     }
 
     private void OnInit(Entity<SupaMicrowaveComponent> entity, ref ComponentInit ags)
     {
         entity.Comp.Storage = _container.EnsureContainer<Container>(entity, entity.Comp.StorageName);
         CheckPowered(entity);
+    }
+
+    private void OnMapInit(Entity<SupaMicrowaveComponent> entity, ref MapInitEvent args)
+    {
+        _deviceLink.EnsureSinkPorts(entity, entity.Comp.OnPort);
     }
 
     private void OnPowerChanged(Entity<SupaMicrowaveComponent> entity, ref PowerChangedEvent args)
@@ -175,7 +188,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
             return;
 
         Explode(entity);
-        args.Cancel();
+        args.Cancelled = true;
     }
 
     #region ui_messages
@@ -186,7 +199,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
 
         _sharedContainer.EmptyContainer(entity.Comp.Storage);
 
-        _audio.PlayPvs(entity.Comp.ClickSound, entity, AudioParams.Default.WithVolume(-2));
+        _audio.PlayPvs(entity.Comp.ClickSound, entity);
         UpdateUserInterfaceState(entity);
     }
 
@@ -208,49 +221,31 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
         if (args.NewCookTime % 5 != 0 || args.NewCookTime > entity.Comp.MaxCookingTimer)
             return;
 
-        entity.Comp.CurrentCookTimeButtonIndex = args.ButtonIndex;
+        entity.Comp.CurrentCookTimeButtonIndex = (int) (args.NewCookTime / 5);
         entity.Comp.CookingTimer = args.NewCookTime;
-        _audio.PlayPvs(entity.Comp.ClickSound, entity, AudioParams.Default.WithVolume(-2));
+        _audio.PlayPvs(entity.Comp.ClickSound, entity);
         UpdateUserInterfaceState(entity);
     }
     #endregion
 
-    private void OnSuicide(Entity<SupaMicrowaveComponent> entity, ref SuicideEvent args)
+    private void OnSuicideByEnvironment(Entity<SupaMicrowaveComponent> entity, ref SuicideByEnvironmentEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !TryComp<DamageableComponent>(args.Victim, out var damageable))
             return;
 
-        //args.SetHandled(SuicideKind.Heat);
-        args.Handled = true;
         var victim = args.Victim;
-        var headCount = 0;
-
-        if (TryComp<BodyComponent>(victim, out var body))
-        {
-            var headSlots = _bodySystem.GetBodyChildrenOfType(victim, BodyPartType.Head, body);
-
-            foreach (var part in headSlots)
-            {
-                _sharedContainer.Insert(part.Id, entity.Comp.Storage);
-                headCount++;
-            }
-        }
-
-        var othersMessage = headCount > 1
-            ? Loc.GetString("supa-microwave-component-suicide-multi-head-others-message", ("victim", victim))
-            : Loc.GetString("supa-microwave-component-suicide-others-message", ("victim", victim));
-
-        var selfMessage = headCount > 1
-            ? Loc.GetString("supa-microwave-component-suicide-multi-head-message")
-            : Loc.GetString("supa-microwave-component-suicide-message");
-
-        _popupSystem.PopupEntity(othersMessage, victim, Filter.PvsExcept(victim), true);
-        _popupSystem.PopupEntity(selfMessage, victim, victim);
-
-        _audio.PlayPvs(entity.Comp.ClickSound, entity, AudioParams.Default.WithVolume(-2));
+        _suicide.ApplyLethalDamage((victim, damageable), "Heat");
+        _popupSystem.PopupEntity(
+            Loc.GetString("supa-microwave-component-suicide-others-message", ("victim", victim)),
+            victim,
+            Filter.PvsExcept(victim),
+            true);
+        _popupSystem.PopupEntity(Loc.GetString("supa-microwave-component-suicide-message"), victim, victim);
+        _audio.PlayPvs(entity.Comp.ClickSound, entity);
         entity.Comp.CookingTimer = 10;
-
-        StartCooking(entity, args.Victim);
+        StartCooking(entity, victim);
+        UpdateUserInterfaceState(entity);
+        args.Handled = true;
     }
 
     public static bool HasContents(SupaMicrowaveComponent component)
@@ -261,6 +256,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
     public void SetMachineState(Entity<SupaMicrowaveComponent> entity, SupaMicrowaveState state)
     {
         entity.Comp.CurrentState = state;
+        _powerState.TrySetWorkingState(entity.Owner, state == SupaMicrowaveState.Cooking);
         UpdateAppearance(entity);
         UpdateUserInterfaceState(entity);
     }
@@ -291,16 +287,12 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
     public void UpdateUserInterfaceState(Entity<SupaMicrowaveComponent> entity)
     {
         var isBusy = entity.Comp.CurrentState != SupaMicrowaveState.Idle;
-        var timeEnd = entity.Comp.CookTimeRemaining > 0
-            ? _gameTiming.CurTime + TimeSpan.FromSeconds(entity.Comp.CookTimeRemaining)
-            : TimeSpan.Zero;
-
         _userInterface.SetUiState(entity.Owner, SupaMicrowaveUiKey.Key, new MicrowaveUpdateUserInterfaceState(
             GetNetEntityArray(entity.Comp.Storage.ContainedEntities.ToArray()),
             isBusy,
             entity.Comp.CurrentCookTimeButtonIndex,
             entity.Comp.CookingTimer,
-            timeEnd
+            entity.Comp.CookTimeEnd
         ));
     }
 
@@ -338,19 +330,19 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
             var ev = new BeingMicrowavedEvent(uid, whoStarted);
             RaiseLocalEvent(item, ev);
 
-            if (_tag.HasTag(item, "Metal"))
+            if (_tag.HasTag(item, MetalTag))
             {
                 EnsureMalfusion((uid, component));
             }
 
             // destroy microwave
-            if (_tag.HasTag(item, "MicrowaveMachineUnsafe"))
+            if (_tag.HasTag(item, MachineUnsafeTag))
             {
                 Break((uid, component));
                 return;
             }
 
-            if (_tag.HasTag(item, "MicrowaveSelfUnsafe") || _tag.HasTag(item, "Plastic"))
+            if (_tag.HasTag(item, SelfUnsafeTag) || _tag.HasTag(item, PlasticTag))
             {
                 var junk = Spawn(component.FailureResult, Transform(uid).Coordinates);
                 _sharedContainer.Insert(junk, component.Storage);
@@ -395,20 +387,20 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
             component, solidsDict, reagentDict, (uint)(component.CookingTimer * component.CookTimeMultiplier));
 
         _audio.PlayPvs(component.BeginCookingSound, uid);
-        component.CookTimeRemaining = component.CookingTimer;
+        component.CookTimeEnd = _gameTiming.CurTime + TimeSpan.FromSeconds(component.CookingTimer);
         component.CurrentlyCookingRecipe = portionedRecipe;
 
         SetMachineState((uid, component), SupaMicrowaveState.Cooking);
         UpdateAppearance((uid, component));
         UpdateUserInterfaceState((uid, component));
 
-        var audioStream = _audio.PlayPvs(component.LoopingSound, uid, AudioParams.Default.WithLoop(true).WithMaxDistance(5));
+        var audioStream = _audio.PlayPvs(component.LoopingSound, uid);
         component.PlayingStream = audioStream?.Entity;
     }
 
     public void StopCooking(Entity<SupaMicrowaveComponent> entity)
     {
-        entity.Comp.CookTimeRemaining = 0;
+        entity.Comp.CookTimeEnd = TimeSpan.Zero;
         entity.Comp.CurrentlyCookingRecipe = (null, 0);
 
         if (entity.Comp.CurrentState is SupaMicrowaveState.Cooking)
@@ -419,7 +411,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
 
         entity.Comp.MalfunctionTime = TimeSpan.Zero;
         UpdateUserInterfaceState(entity);
-        _audio.Stop(entity.Comp.PlayingStream);
+        entity.Comp.PlayingStream = _audio.Stop(entity.Comp.PlayingStream);
     }
 
     public override void Update(float frameTime)
@@ -432,12 +424,13 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
             if (component.CurrentState != SupaMicrowaveState.Cooking)
                 continue;
 
-            //check if there's still cook time left
-            component.CookTimeRemaining -= frameTime;
-            if (component.CookTimeRemaining > 0)
+            if (_gameTiming.CurTime < component.CookTimeEnd)
                 continue;
 
             RollMalfunction((uid, component));
+            if (component.CurrentState == SupaMicrowaveState.Broken)
+                continue;
+
             AddTemperature(component, component.CookingTimer);
 
             if (component.CurrentlyCookingRecipe.Item1 != null)
@@ -453,7 +446,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
             _sharedContainer.EmptyContainer(component.Storage);
 
             StopCooking((uid, component));
-            _audio.PlayPvs(component.FoodDoneSound, uid, AudioParams.Default.WithVolume(-1));
+            _audio.PlayPvs(component.FoodDoneSound, uid);
         }
     }
 
@@ -505,7 +498,7 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
         }
 
         if (_random.Prob(entity.Comp.LightningChance))
-            _lightning.ShootRandomLightnings(entity, 1.0f, 2, MalfunctionSpark, triggerLightningEvents: false);
+            _lightning.ShootRandomLightnings(entity, 1.0f, 2, MalfunctionSpark.Id, triggerLightningEvents: false);
     }
 
     /// <summary>
@@ -513,7 +506,9 @@ public sealed class SupaMicrowaveSystem : CookingInstrumentSystem
     /// </summary>
     public void Explode(Entity<SupaMicrowaveComponent> entity)
     {
+        StopCooking(entity);
         SetMachineState(entity, SupaMicrowaveState.Broken);
+        _sharedContainer.EmptyContainer(entity.Comp.Storage);
         _explosion.TriggerExplosive(entity);
         if (TryComp<MachineComponent>(entity, out var machine))
         {

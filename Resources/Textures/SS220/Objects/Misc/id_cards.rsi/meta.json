@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
-  "copyright": "Made by Kit0vras (Github) for SS220, idmagistrate state sprited by Estkemran (Github) for SS220",
+  "copyright": "Made by Kit0vras (Github) for SS220, idmagistrate, wizard & ninja state sprited by Estkemran (Github) for SS220, RedWing sprited by Kit0vras (Github) edited VitenkaGamer74 (Github) for SS220, ipc_master & inhands sprited by Theywod (Github) for SS220",
   "size": {
     "x": 32,
     "y": 32
@@ -164,6 +164,9 @@
       "name": "idwarden"
     },
     {
+      "name": "idwizard"
+    },
+    {
       "name": "idmusician"
     },
     {
@@ -189,6 +192,12 @@
     },
     {
       "name": "idadmin"
+    },
+    {
+      "name": "idninja"
+    },
+    {
+      "name": "ninja"
     },
     {
       "name": "orange"
@@ -295,8 +304,34 @@
       "name": "green-inhand-right",
       "directions": 4
     },
-	{
-	  "name": "idseniorservice"
-	}
+	  {
+	    "name": "idseniorservice"
+	  },
+	  {
+	    "name": "wizard"
+	  },
+    {
+      "name": "redwings"
+    },
+    {
+      "name": "idredwingsofficer"
+    },
+    {
+      "name": "idredwingsmedic"
+    },
+    {
+      "name": "idredwingspilot"
+    },
+    {
+      "name": "ipc_master"
+    },
+    {
+      "name": "ipc-master-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "ipc-master-inhand-right",
+      "directions": 4
+    }
   ]
 }

@@ -1,15 +1,17 @@
 using System.Linq;
 using Content.Server.Administration.Logs;
+using Content.Server.Chat.Systems;
 using Content.Server.Kitchen.Components;
 using Content.Server.Popups;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
+using Content.Shared.Chat;
 using Content.Shared.Database;
+using Content.Shared.Kitchen;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Server.Kitchen.EntitySystems;
 
 namespace Content.Server.Access.Systems;
 
@@ -19,7 +21,7 @@ public sealed class IdCardSystem : SharedIdCardSystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly MicrowaveSystem _microwave = default!;
+    [Dependency] private readonly ChatSystem _chat = default!;
 
     public override void Initialize()
     {
@@ -30,13 +32,9 @@ public sealed class IdCardSystem : SharedIdCardSystem
 
     private void OnMicrowaved(EntityUid uid, IdCardComponent component, BeingMicrowavedEvent args)
     {
-        // SS220 Change Id card explosion begin 
-        //if (!component.CanMicrowave || !TryComp<MicrowaveComponent>(args.Microwave, out var micro) || micro.Broken)
-        //    return;   
-
-        if (!component.CanMicrowave)
+        // SS220 Supa Kitchen supports both microwave components.
+        if (!component.CanMicrowave || TryComp<MicrowaveComponent>(args.Microwave, out var microwave) && microwave.Broken)
             return;
-        // SS220 Change Id card explosion end
 
         if (TryComp<AccessComponent>(uid, out var access))
         {
@@ -50,25 +48,18 @@ public sealed class IdCardSystem : SharedIdCardSystem
                 {
                     _popupSystem.PopupCoordinates(Loc.GetString("id-card-component-microwave-burnt", ("id", uid)),
                      transformComponent.Coordinates, PopupType.Medium);
-                    EntityManager.SpawnEntity("FoodBadRecipe",
+                    Spawn("FoodBadRecipe",
                         transformComponent.Coordinates);
                 }
                 _adminLogger.Add(LogType.Action, LogImpact.Medium,
                     $"{ToPrettyString(args.Microwave)} burnt {ToPrettyString(uid):entity}");
-                EntityManager.QueueDeleteEntity(uid);
+                QueueDel(uid);
                 return;
             }
 
-            //Explode if the microwave can't handle it
-            // SS220 Change Id card explosion begin 
-            //if (!micro.CanMicrowaveIdsSafely && _random.Prob(micro.IdCardExplosionChance)) //SS220 Microwave explosion tweak
-            //{
-            //    _microwave.Explode((args.Microwave, micro));
-            //    return;
-            //}
-
+            // SS220 Supa Kitchen begin
             var ev = new IdCardMicrowavedEvent();
-            RaiseLocalEvent(args.Microwave, ev);
+            RaiseLocalEvent(args.Microwave, ref ev);
             if (ev.Cancelled)
                 return;
             // SS220 Change Id card explosion end
@@ -105,6 +96,26 @@ public sealed class IdCardSystem : SharedIdCardSystem
 
         }
     }
+
+    public override void ExpireId(Entity<ExpireIdCardComponent> ent)
+    {
+        if (ent.Comp.Expired)
+            return;
+
+        base.ExpireId(ent);
+
+        if (ent.Comp.ExpireMessage != null)
+        {
+            _chat.TrySendInGameICMessage(
+                ent,
+                Loc.GetString(ent.Comp.ExpireMessage),
+                InGameICChatType.Speak,
+                ChatTransmitRange.Normal,
+                true);
+        }
+    }
 }
 
-public sealed class IdCardMicrowavedEvent : CancellableEntityEventArgs { } // SS220 Change Id card explosion
+// SS220 Supa Kitchen
+[ByRefEvent]
+public record struct IdCardMicrowavedEvent(bool Cancelled = false);

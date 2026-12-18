@@ -1,104 +1,174 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Shared.Hands;
+using Content.Shared.Ghost;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction.Components;
 using Content.Shared.Inventory;
-using Content.Shared.Inventory.Events;
-using Content.Shared.Mobs;
-using Content.Shared.Wieldable;
+using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
 namespace Content.Shared.SS220.StuckOnEquip;
 
 public sealed partial class SharedStuckOnEquipSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<StuckOnEquipComponent, GotEquippedEvent>(GotEquipped);
-        SubscribeLocalEvent<StuckOnEquipComponent, GotEquippedHandEvent>(GotPickuped);
-        SubscribeLocalEvent<MobStateChangedEvent>(OnDeath);
-        SubscribeLocalEvent<DropAllStuckOnEquipEvent>(OnRemoveAll);
+
+        SubscribeLocalEvent<StuckOnEquipComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<StuckOnEquipComponent, ContainerGettingRemovedAttemptEvent>(OnRemoveAttempt);
+        SubscribeLocalEvent<StuckOnEquipComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
+        SubscribeLocalEvent<StuckOnEquipComponent, EntGotRemovedFromContainerMessage>(OnRemoved);
     }
 
-    private void OnDeath(MobStateChangedEvent ev)
+    private void OnStartup(Entity<StuckOnEquipComponent> ent, ref ComponentStartup args)
     {
-        if (ev.NewMobState == MobState.Dead)
-            RemoveItems(ev.Target);
+        RefreshStuck(ent);
     }
 
-    private void OnRemoveAll(ref DropAllStuckOnEquipEvent ev)
+    private void OnInserted(Entity<StuckOnEquipComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
-        var removedItems = RemoveItems(ev.Target);
-        ev.DroppedItems.UnionWith(removedItems);
+        RefreshStuck(ent);
     }
 
-    private void GotPickuped(Entity<StuckOnEquipComponent> entity, ref GotEquippedHandEvent args)
+    private void OnRemoved(Entity<StuckOnEquipComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        if (_gameTiming.ApplyingState)
+        // Forced removals must clear the old lock too. Removal can also reparent into another container.
+        RefreshStuck(ent);
+    }
+
+    private void RefreshStuck(Entity<StuckOnEquipComponent> ent)
+    {
+        // Applying server container state must not overwrite the networked lock with a transient local state.
+        if (_timing.ApplyingState)
             return;
 
-        if (!entity.Comp.InHandItem)
-            return;
-
-        EnsureComp<UnremoveableComponent>(entity, out var comp);
-        comp.DeleteOnDrop = false;
+        SetStuck(ent, ShouldStick(ent));
     }
 
-    private void GotEquipped(Entity<StuckOnEquipComponent> entity, ref GotEquippedEvent args)
+    private bool ShouldStick(Entity<StuckOnEquipComponent> ent)
     {
-        if (_gameTiming.ApplyingState)
-            return;
+        if (!_containers.TryGetContainingContainer((ent.Owner, null, null), out var container))
+            return false;
 
-        if (args.SlotFlags == SlotFlags.POCKET)
-            return; // we don't want to make unremovable pocket item
+        if (_hands.IsHolding(container.Owner, ent, out _))
+            return ent.Comp.InHandItem;
 
-        EnsureComp<UnremoveableComponent>(entity, out var comp);
-        comp.DeleteOnDrop = false;
+        return _inventory.TryGetSlot(container.Owner, container.ID, out var slot)
+            && (slot.SlotFlags & SlotFlags.POCKET) == 0;
     }
 
-    private HashSet<EntityUid> RemoveItems(EntityUid target)
+    private void OnRemoveAttempt(Entity<StuckOnEquipComponent> ent, ref ContainerGettingRemovedAttemptEvent args)
     {
-        HashSet<EntityUid> removedItems = new();
-        if (!_inventory.TryGetSlots(target, out var slots))
-            return removedItems;
+        if (_timing.ApplyingState || !ent.Comp.IsStuck)
+            return;
 
-        // trying to unequip all item's with component
-        foreach (var item in _inventory.GetHandOrInventoryEntities(target))
+        // Aghost can manage its own equipment without changing whether the item is stuck.
+        if (IsAdminGhost(args.Container.Owner))
+            return;
+
+        args.Cancel();
+    }
+
+    private bool IsAdminGhost(EntityUid user)
+    {
+        return TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract;
+    }
+
+    private void SetStuck(Entity<StuckOnEquipComponent> ent, bool stuck)
+    {
+        if (ent.Comp.IsStuck == stuck)
+            return;
+
+        ent.Comp.IsStuck = stuck;
+        Dirty(ent);
+    }
+
+    public void UnstuckItem(Entity<StuckOnEquipComponent> ent)
+    {
+        SetStuck(ent, false);
+    }
+
+    /// <summary>
+    /// Releases the item's equipment lock and attempts insertion into the specified container.
+    /// Restores the previous lock if insertion fails.
+    /// </summary>
+    public bool TryUnstickAndInsertItem(Entity<StuckOnEquipComponent?> ent, BaseContainer container)
+    {
+        if (!Resolve(ent.Owner, ref ent.Comp, false))
+            return false;
+
+        var wasStuck = ent.Comp.IsStuck;
+        UnstuckItem((ent.Owner, ent.Comp));
+        if (_containers.Insert(ent.Owner, container))
+            return true;
+
+        SetStuck((ent.Owner, ent.Comp), wasStuck);
+        return false;
+    }
+
+    /// <summary>
+    /// Allows an acting admin ghost to remove a stuck item through the stripping UI.
+    /// Does not bypass other equipment restrictions or grant an exception to an admin's living body.
+    /// </summary>
+    public bool TryAdminGhostRemove(EntityUid user, Entity<StuckOnEquipComponent?> item)
+    {
+        if (!IsAdminGhost(user))
+            return false;
+
+        if (!Resolve(item.Owner, ref item.Comp, false))
+            return false;
+
+        if (!item.Comp.IsStuck)
+            return false;
+
+        return TryRemoveItem(item, user);
+    }
+
+    /// <summary>
+    /// Releases and removes an equipped item. Restores its lock if removal fails.
+    /// Callers must authorize the removal before calling this method.
+    /// </summary>
+    public bool TryRemoveItem(Entity<StuckOnEquipComponent?> ent, EntityUid user, bool force = false)
+    {
+        if (!Resolve(ent.Owner, ref ent.Comp, false))
+            return false;
+
+        if (!_containers.TryGetContainingContainer((ent.Owner, null, null), out var container))
+            return false;
+
+        var owner = container.Owner;
+        var inHand = _hands.IsHolding(owner, ent, out _);
+        if (!inHand && !_inventory.TryGetSlot(owner, container.ID, out _))
+            return false;
+
+        if (!force && !_inventory.CanAccess(user, owner, ent))
+            return false;
+
+        var wasStuck = ent.Comp.IsStuck;
+        UnstuckItem((ent.Owner, ent.Comp));
+
+        // Use the inventory API so dependent slots and attached hardsuit helmets are handled correctly.
+        var removed = (inHand, force) switch
         {
-            if (!TryComp<StuckOnEquipComponent>(item, out var stuckOnEquipComponent))
-                continue;
+            (false, _) => _inventory.TryUnequip(
+                user,
+                owner,
+                container.ID,
+                silent: true,
+                force: force,
+                triggerHandContact: true),
+            (true, true) => _containers.Remove(ent.Owner, container, force: true),
+            (true, false) => _hands.TryDrop(owner, ent.Owner, checkActionBlocker: false),
+        };
 
-            if (!stuckOnEquipComponent.ShouldDropOnDeath)
-                continue;
+        if (!removed)
+            SetStuck((ent.Owner, ent.Comp), wasStuck);
 
-            RemComp<UnremoveableComponent>(item);
-            _transform.DropNextTo(item, target);
-            removedItems.Add(item);
-        }
-
-        return removedItems;
-    }
-}
-
-/// <summary>
-///     Raised when we need to remove all StuckOnEquip objects
-/// </summary>
-[ByRefEvent, Serializable]
-public sealed class DropAllStuckOnEquipEvent : EntityEventArgs
-{
-    public readonly EntityUid Target;
-
-    public HashSet<EntityUid> DroppedItems = new();
-
-    public DropAllStuckOnEquipEvent(EntityUid target, HashSet<EntityUid>? droppedItems = null)
-    {
-        Target = target;
-        DroppedItems = droppedItems ?? new();
+        return removed;
     }
 }

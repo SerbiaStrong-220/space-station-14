@@ -1,4 +1,3 @@
-# VladIsLove for SS220
 - type: entity
   id: BorgModuleProtoKineticAccelerator
   parent: [ BaseBorgModuleCargo, BaseProviderBorgModule ]
@@ -9,12 +8,12 @@
     - state: cargo
     - state: icon-ProtoKinetic-gun
   - type: ItemBorgModule
-    items:
-    - WeaponProtoKineticAccelerator
-    - JetpackBorgModule
-    - HandheldGPSBasic
+    hands:
+    - item: WeaponProtoKineticAccelerator
+    - item: JetpackBorgModule
+    - item: HandHeldMassScannerBorg
+    - item: HandheldGPSBasic
 
-#Svarshik's cyborg fireaxes
 - type: entity
   id: BorgModuleFireAxe
   parent: [ BaseBorgModuleEngineering, BaseProviderBorgModule ]
@@ -27,8 +26,8 @@
         - state: icon-fireaxe
           sprite: SS220/Objects/Specific/Robotics/borgmodule.rsi
     - type: ItemBorgModule
-      items:
-        - BorgFireAxe
+      hands:
+      - item: BorgFireAxe
     - type: BorgModuleIcon
       icon: { sprite: SS220/Interface/Actions/actions_borg.rsi, state: fireaxe-module }
 
@@ -44,24 +43,19 @@
       - state: icon-fireaxe-flaming
         sprite: SS220/Objects/Specific/Robotics/borgmodule.rsi
     - type: ItemBorgModule
-      items:
-        - BorgFireAxeFlaming
+      hands:
+      - item: BorgFireAxeFlaming
     - type: BorgModuleIcon
       icon: { sprite: SS220/Interface/Actions/actions_borg.rsi, state: syndicate-fireaxe-module }
     - type: HiddenDescription
       entries:
-      - label: hidden-desc-flaming-axe-module-syndicate
-        whitelistMindRoles:
-        - TraitorRole
-        - NukeOperative
-      - label: hidden-desc-flaming-axe-module-research
-        jobRequired:
-          - ResearchAssistant
-          - ResearchDirector
-          - Scientist
-          - Borg
+        SyndicateAgentKnowledge: [ hidden-desc-flaming-axe-module-syndicate ]
+        ScienceKnowledge: [ hidden-desc-flaming-axe-module-research ]
+      nameEntries:
+      - [SyndicateAgentKnowledge, null]
+      - [ScienceKnowledge, null]
+      hiddenName: ent-BaseBorgModule
 
-#SS220 ClownMime borg start
 - type: entity
   id: BorgModuleMime
   parent: [ BaseBorgModuleService, BaseProviderBorgModule ]
@@ -76,11 +70,11 @@
     tags:
     - BorgModuleClown
   - type: ItemBorgModule
-    items:
-    - BluespaceCrayon
-    - Pen
-    - CrowbarBaguetteCyborg
-    - ToyFigurineMime
+    hands:
+    - item: BluespaceCrayon
+    - item: Pen
+    - item: CrowbarBaguetteCyborg
+    - item: ToyFigurineMime
   - type: BorgModuleIcon
     icon: { sprite: SS220/Interface/Actions/actions_borg.rsi, state: ClownMime-module }
 
@@ -98,12 +92,43 @@
     tags:
     - BorgModuleClown
   - type: ItemBorgModule
-    items:
-    - BananiumHorn
-    - ClownRecorder
-    - RubberChicken
-    - LauncherCreamPieCyborg
-    - ToyFigurineClown
+    hands:
+    - item: BananiumHorn
+    - item: ClownRecorder
+    - item: RubberChicken
+    - item: LauncherCreamPieCyborg
+    - item: ToyFigurineClown
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: clowning-module }
-#SS220 ClownMime borg end
+
+- type: entity
+  id: BorgModuleTanksPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: SS220/Placeholders/tanks.rsi
+    state: tanks
+
+- type: entity
+  id: BorgModuleSeedsPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: SS220/Placeholders/seeds.rsi
+    state: seed
+
+- type: entity
+  id: BorgModuleArtifactsPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: SS220/Placeholders/artifacts.rsi
+    state: artifacts
+
+- type: entity
+  id: BorgModuleMusiqueInstrumentsPlaceholder
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: SS220/Placeholders/instruments.rsi
+    state: instruments

@@ -14,8 +14,10 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Content.Shared.Projectiles;
 using System.Linq;
+using Content.Shared.Damage.Components;
 using Content.Shared.Database;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Weapons.Hitscan.Components;
 
 namespace Content.Shared.Weapons.Ranged.Systems;
 
@@ -42,7 +44,7 @@ public abstract partial class SharedGunSystem
 
     private void OnAltVerb(EntityUid uid, GunComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || component.SelectedMode == component.AvailableModes)
+        if (!args.CanAccess || !args.CanInteract || !args.CanComplexInteract || args.Hands == null || component.SelectedMode == component.AvailableModes)
             return;
 
         var nextMode = GetNextMode(component);
@@ -78,7 +80,7 @@ public abstract partial class SharedGunSystem
         if (component.SelectedMode == fire)
             return;
 
-        DebugTools.Assert((component.AvailableModes  & fire) != 0x0);
+        DebugTools.Assert((component.AvailableModes & fire) != 0x0);
         component.SelectedMode = fire;
 
         if (!Paused(uid))
@@ -176,13 +178,11 @@ public abstract partial class SharedGunSystem
                     NeedHand = true,
                     Broadcast = true
                 };
+                var locSelf = Loc.GetString("suicide-start-popup-self", ("weapon", MetaData(entity).EntityName));
+                var locOthers = Loc.GetString("suicide-start-popup-others", ("user", MetaData(user).EntityName), ("weapon", MetaData(entity).EntityName));
                 if (_doAfter.TryStartDoAfter(doAfter))
                 {
-                    PopupSystem.PopupPredicted(Loc.GetString("suicide-start-popup-self",
-                            ("weapon", MetaData(entity).EntityName)), user, user);
-                    PopupSystem.PopupEntity(Loc.GetString("suicide-start-popup-others",
-                            ("user", MetaData(user).EntityName),
-                            ("weapon", MetaData(entity).EntityName)), user, Filter.PvsExcept(user), true);
+                    PopupSystem.PopupPredicted(locSelf, locOthers, user, user);
                 }
             },
             Text = Loc.GetString("suicide-verb-name"),
@@ -196,20 +196,21 @@ public abstract partial class SharedGunSystem
         if (!_netManager.IsServer)
             return;
         var user = args.User;
+        var failMessage = Loc.GetString("suicide-failed-popup");
         if (args.Cancelled || args.Handled || args.Used == null)
         {
-            PopupSystem.PopupPredicted(Loc.GetString("suicide-failed-popup"), user, user);
+            PopupSystem.PopupPredicted(failMessage, user, null);
             return;
         }
         var weapon = args.Used.Value;
         if (!_hands.IsHolding(user, weapon, out _))
         {
-            PopupSystem.PopupPredicted(Loc.GetString("suicide-failed-popup"), user, user);
+            PopupSystem.PopupPredicted(failMessage, user, null);
             return;
         }
         if (!TryComp<GunComponent>(weapon, out var guncomp))
         {
-            PopupSystem.PopupPredicted(Loc.GetString("suicide-failed-popup"), user, user);
+            PopupSystem.PopupPredicted(failMessage, user, null);
             return;
         }
 
@@ -231,10 +232,13 @@ public abstract partial class SharedGunSystem
 
         switch (ammo.Shootable)
         {
-            case HitscanPrototype hitscan: // Для лазеров/хитсканов
-                if (hitscan.Damage?.DamageDict != null)
+            case HitscanAmmoComponent: // Для лазеров/хитсканов
+                if (TryComp<HitscanBasicDamageComponent>(ammo.Entity, out var hitscanBasicDamage))
                 {
-                    damageType = hitscan.Damage.DamageDict.Where(kv => kv.Value > 3).OrderByDescending(kv => kv.Value).FirstOrDefault().Key;
+                    damageType = hitscanBasicDamage.Damage.DamageDict.Where(kv => kv.Value > 3)
+                        .OrderByDescending(kv => kv.Value)
+                        .FirstOrDefault()
+                        .Key;
                 }
                 break;
             case CartridgeAmmoComponent cartridge: // Для патронов в магазине
@@ -252,18 +256,23 @@ public abstract partial class SharedGunSystem
                 break;
         }
 
-        Shoot(weapon, guncomp, ev.Ammo, coordsFrom, coordsTo, out _);
+        Shoot((weapon, guncomp), ev.Ammo, coordsFrom, coordsTo, out _);
         if (damageType != null)
         {
-            if (TryComp<MobThresholdsComponent>(user, out var thresholdsComp)
-                && TryComp<DamageableComponent>(user, out var damagebleComp))
-                damageVolume = ((int)thresholdsComp.Thresholds.Last().Key - (int)damagebleComp.TotalDamage);
-            damageSpec.DamageDict.Add(damageType, damageVolume);
+            // Проджектайлу пули нужно время, чтобы долететь до куклы, зарегать попадание и нанести урон.
+            // Без задержки проджектайл просто пролетит над трупом.
+            Timer.Spawn(200, () =>
+            {
+                if (TryComp<MobThresholdsComponent>(user, out var thresholdsComp)
+                    && TryComp<DamageableComponent>(user, out var damagebleComp))
+                    damageVolume = ((int)thresholdsComp.Thresholds.Last().Key - (int)Damageable.GetTotalDamage((user, damagebleComp)));
+                damageSpec.DamageDict.Add(damageType, damageVolume);
 
-            var weaponName = ToPrettyString(weapon);
-            var shooter = ToPrettyString(user);
-            Logs.Add(LogType.Damaged, $"{shooter: shooter} shot himself with {weaponName:weapon}, inflicted {damageSpec.DamageDict.FirstOrNull(): damage}");
-            Timer.Spawn(200, () => Damageable.TryChangeDamage(user, damageSpec, true));
+                var weaponName = ToPrettyString(weapon);
+                var shooter = ToPrettyString(user);
+                Logs.Add(LogType.Damaged, $"{shooter: shooter} shot himself with {weaponName:weapon}, inflicted {damageSpec.DamageDict.FirstOrNull(): damage}");
+                Damageable.TryChangeDamage(user, damageSpec, true);
+            });
         }
 
         args.Handled = true;

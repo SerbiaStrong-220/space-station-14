@@ -22,11 +22,15 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
 
     public Action<string>? OnDisablePressed;
     public Action<string>? OnDestroyPressed;
+    public Action<string, bool>? OnManifestPressed; // SS220 Silicon-Manifest
 
     private string? _selected;
     private Dictionary<string, CyborgControlData> _cyborgs = new();
 
     public EntityUid Entity;
+
+    private bool _allowBorgControl = true;
+    private bool _allowManifest; // SS220 Silicon-Manifest
 
     public RoboticsConsoleWindow()
     {
@@ -59,9 +63,18 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         {
             OnDestroyPressed?.Invoke(_selected!);
         };
+        // SS220 Silicon-Manifest begin
+        ManifestButton.OnPressed += _ =>
+        {
+            if (_selected is not {} selected || !_cyborgs.TryGetValue(selected, out var data))
+                return;
+
+            OnManifestPressed?.Invoke(selected, !data.InManifest);
+        };
+        // SS220 Silicon-Manifest end
 
         // cant put multiple styles in xaml for some reason
-        DestroyButton.StyleClasses.Add(StyleBase.ButtonCaution);
+        DestroyButton.StyleClasses.Add(StyleClass.Negative);
     }
 
     public void SetEntity(EntityUid uid)
@@ -72,6 +85,8 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
     public void UpdateState(RoboticsConsoleState state)
     {
         _cyborgs = state.Cyborgs;
+        _allowBorgControl = state.AllowBorgControl;
+        _allowManifest = state.AllowManifest; // SS220 Silicon-Manifest
 
         // clear invalid selection
         if (_selected is {} selected && !_cyborgs.ContainsKey(selected))
@@ -85,8 +100,12 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         PopulateData();
 
         var locked = _lock.IsLocked(Entity);
-        DangerZone.Visible = !locked;
-        LockedMessage.Visible = locked;
+        DangerZone.Visible = !locked && _allowBorgControl;
+        LockedMessage.Visible = locked && _allowBorgControl; // Only show if locked AND control is allowed
+        // SS220 Silicon-Manifest begin
+        ManifestButton.Visible = _allowManifest;
+        ManifestButton.Disabled = locked;
+        // SS220 Silicon-Manifest end
     }
 
     private void PopulateCyborgs()
@@ -116,15 +135,28 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
 
         var data = _cyborgs[selected];
         var model = data.ChassisName;
+        // SS220 Silicon-Manifest begin
+        ManifestButton.Text = Loc.GetString(data.InManifest
+            ? "robotics-console-manifest-remove"
+            : "robotics-console-manifest-add");
+        // SS220 Silicon-Manifest end
 
         BorgSprite.Texture = _sprite.Frame0(data.ChassisSprite!);
 
         var batteryColor = data.Charge switch {
-            < 0.2f => "red",
-            < 0.4f => "orange",
-            < 0.6f => "yellow",
-            < 0.8f => "green",
-            _ => "blue"
+            < 0.2f => "#FF6C7F", // red
+            < 0.4f => "#EF973C", // orange
+            < 0.6f => "#E8CB2D", // yellow
+            < 0.8f => "#30CC19", // green
+            _ => "#00D3B8" // cyan
+        };
+
+        var hpPercentColor = data.HpPercent switch {
+            < 0.2f => "#FF6C7F", // red
+            < 0.4f => "#EF973C", // orange
+            < 0.6f => "#E8CB2D", // yellow
+            < 0.8f => "#30CC19", // green
+            _ => "#00D3B8" // cyan
         };
 
         var text = new FormattedMessage();
@@ -132,12 +164,14 @@ public sealed partial class RoboticsConsoleWindow : FancyWindow
         text.AddMarkupOrThrow(Loc.GetString("robotics-console-designation"));
         text.AddText($" {data.Name}\n"); // prevent players trolling by naming borg [color=red]satan[/color]
         text.AddMarkupOrThrow($"{Loc.GetString("robotics-console-battery", ("charge", (int)(data.Charge * 100f)), ("color", batteryColor))}\n");
+        text.AddMarkupOrThrow($"{Loc.GetString("robotics-console-hp", ("hp", (int)(data.HpPercent * 100f)), ("color", hpPercentColor))}\n");
         text.AddMarkupOrThrow($"{Loc.GetString("robotics-console-brain", ("brain", data.HasBrain))}\n");
         text.AddMarkupOrThrow(Loc.GetString("robotics-console-modules", ("count", data.ModuleCount)));
         BorgInfo.SetMessage(text);
 
         // how the turntables
-        DisableButton.Disabled = !(data.HasBrain && data.CanDisable);
+        DisableButton.Disabled = !_allowBorgControl || !(data.HasBrain && data.CanDisable);
+        DestroyButton.Disabled = !_allowBorgControl;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)

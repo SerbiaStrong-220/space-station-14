@@ -33,6 +33,11 @@
     - type: Smes
     - type: Appearance
     - type: Battery
+      # Very important:
+      # Disable networking to prevent the battery getting continuously dirtied every tick as it interacts with the power network.
+      # This can not be done by changing the charge rate as the power supply ramps up over time.
+      # This disables prediction for this battery.
+      netsync: false
       startingCharge: 0
       maxCharge: 8000000
     - type: ExaminableBattery
@@ -64,8 +69,8 @@
       supplyRampTolerance: 5000
       supplyRampRate: 1000
     - type: PointLight
-      radius: 1.5
-      energy: 1.6
+      radius: 1.2
+      energy: 3.0
       color: "#c9c042"
       castShadows: false
     - type: WiresPanel
@@ -99,12 +104,31 @@
       - Power
     - type: NameIdentifier #SS220 PowerId
       group: PowerId
-    - type: ActivatableUI #SS220 smes-ui-fix
-      key: enum.SmesUiKey.Key
-    - type: UserInterface #SS220 smes-ui-fix
+    # Interface
+    - type: BatteryInterface
+      minChargeRate: 5000
+      maxChargeRate: 150000
+      minSupply: 5000
+      maxSupply: 150000
+    - type: UserInterface
       interfaces:
-        enum.SmesUiKey.Key:
-          type: SmesBoundUserInterface
+        enum.BatteryUiKey.Key:
+          type: BatteryBoundUserInterface
+    - type: ActivatableUI
+      key: enum.BatteryUiKey.Key
+    #SS220-TweakHitbox begin
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.45
+          density: 190
+          mask:
+          - MachineMask
+          layer:
+          - MachineLayer
+    #SS220-TweakHitbox end
 
 # SMES' in use
 
@@ -116,6 +140,7 @@
   - type: Battery
     maxCharge: 8000000
     startingCharge: 8000000
+  - type: StationAiWhitelist #SS220 AI power control
 
 - type: entity
   parent: SMESBasic

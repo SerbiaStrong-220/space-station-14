@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using System.Threading;
 using Content.Client.SS220.UserInterface.DiscordLink;
 using Content.Shared.SS220.Discord;
@@ -7,13 +8,12 @@ using Robust.Client.UserInterface;
 using Robust.Shared.Network;
 using Timer = Robust.Shared.Timing.Timer;
 
-
 namespace Content.Client.SS220.Discord;
 
-public sealed class DiscordLinkRequiredState : State
+public sealed partial class DiscordLinkRequiredState : State
 {
-    [Dependency] private readonly IUserInterfaceManager _userInterfaceManager = default!;
-    [Dependency] private readonly IClientNetManager _netManager = default!;
+    [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
+    [Dependency] private IClientNetManager _netManager = default!;
 
     private DiscordLinkRequiredGui? _linkGui;
     private readonly CancellationTokenSource _timerCancel = new();

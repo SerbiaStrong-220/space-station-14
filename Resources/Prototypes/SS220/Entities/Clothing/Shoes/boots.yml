@@ -3,7 +3,8 @@
 - type: entity
   parent: ClothingShoesBaseWinterBoots
   id: ClothingShoesBootsWinterSecMed
-  name: зимние ботинки бригмедика
+  name: brigmedic's winter boots
+  description: Sturdy, insulated boots designed for a medic working in the cold corridors of the brig.
   components:
   - type: Sprite
     sprite: SS220/Clothing/Shoes/Boots/winterbootssecmed.rsi
@@ -46,7 +47,6 @@
   id: ClothingShoesBootsBlueShieldJack
   name: blueshield jackboots
   description: Nanotrasen-issue Security combat boots for combat scenarios or combat situations. All combat, all the time.
-  suffix: Blue Shield
   components:
   - type: Sprite
     sprite: SS220/Clothing/Shoes/Boots/blueshield_jackboots.rsi
@@ -54,13 +54,14 @@
     sprite: SS220/Clothing/Shoes/Boots/blueshield_jackboots.rsi
 
 - type: entity
-  parent: ClothingShoesBootsBlueShieldJack
-  id: ClothingShoesBootsBlueShieldJackFilled
+  parent: [ ClothingShoesBaseWinterBoots, ClothingShoesMilitaryBase ]
+  id: ClothingShoesBootsWinterBS
+  name: blueshield winter boots
   components:
-  - type: ContainerFill
-    containers:
-     item:
-      - CombatKnife
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/winterbootsbs.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/winterbootsbs.rsi
 
 - type: entity
   parent: ClothingShoesBaseButcherable
@@ -88,6 +89,18 @@
   - type: Clothing
     sprite: SS220/Clothing/Shoes/Boots/janitor_jr.rsi
 
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingBootsJanitorJR
+  name: standard Work Boots Junk Recyclers
+  description: They were made at the request of workers, as the rubber soles made it difficult to walk.
+  suffix: JR, For playing time
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/janitorboots_jr.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/janitorboots_jr.rsi
+
 # Врач
 
 - type: entity
@@ -109,8 +122,6 @@
   name: Death Squad Magnetic Boots
   description: The most modern magnetic shoes in recognizable colors.
   components:
-  - type: InputMover
-    toParent: true
   - type: MovementSpeedModifier
     weightlessAcceleration: 1.2
     weightlessFriction: 0.5
@@ -181,3 +192,55 @@
       - state: equipped-FEET
         color: "#401e11"
       - state: soles-equipped-FEET
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesWandererBoots
+  name: wanderer boots
+  description: If you look back and see your future, then you did everything right...
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/wanderer_boots.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/wanderer_boots.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: ClothingShoesBootsLaceupSeniorService
+  name: green laceup shoes
+  description: For those who are truly ready for everything at once.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/senior_service_laceups.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/senior_service_laceups.rsi
+
+# Утилизатор
+
+- type: entity
+  parent: ClothingShoesBase
+  id: ClothingShoesBootsJRSalvage
+  name: jr work boots
+  description: Perhaps this is the only footwear that makes it comfortable to move around on the space soil.
+  suffix: For playing time
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/jr_salvage_boots.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/jr_salvage_boots.rsi
+
+- type: entity
+  parent: ClothingShoesBootsMagSyndie
+  id: ClothingShoesBootsMagRW
+  name: Red Wings Magnetic Boots
+  description: Magnetic boots of the Red Wings squad, equipped with a built-in jetpack.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Shoes/Boots/rw_magboots.rsi
+    state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Shoes/Boots/rw_magboots.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8

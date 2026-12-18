@@ -25,10 +25,9 @@ public abstract class SharedRingerSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _net = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly SharedPdaSystem _pda = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedRoleSystem _role = default!;
+    [Dependency] protected readonly SharedStoreSystem Store = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] protected readonly SharedUserInterfaceSystem UI = default!;
 
@@ -45,8 +44,8 @@ public abstract class SharedRingerSystem : EntitySystem
     /// <inheritdoc/>
     public override void Update(float frameTime)
     {
-        var ringerQuery = EntityQueryEnumerator<RingerComponent>();
-        while (ringerQuery.MoveNext(out var uid, out var ringer))
+        var ringerQuery = EntityQueryEnumerator<RingerComponent, TransformComponent>();
+        while (ringerQuery.MoveNext(out var uid, out var ringer, out var xform))
         {
             if (!ringer.Active || !ringer.NextNoteTime.HasValue)
                 continue;
@@ -63,10 +62,9 @@ public abstract class SharedRingerSystem : EntitySystem
             // and play it separately with PlayLocal, so that it's actually predicted
             if (_net.IsServer)
             {
-                var ringerXform = Transform(uid);
                 _audio.PlayEntity(
                     GetSound(ringer.Ringtone[ringer.NoteCount]),
-                    Filter.Empty().AddInRange(_xform.GetMapCoordinates(uid, ringerXform), ringer.Range),
+                    Filter.Empty().AddInRange(_xform.GetMapCoordinates(uid, xform), ringer.Range),
                     uid,
                     true,
                     AudioParams.Default.WithMaxDistance(ringer.Range).WithVolume(ringer.Volume)
@@ -148,12 +146,12 @@ public abstract class SharedRingerSystem : EntitySystem
     /// On the client side, it does nothing since the client cannot know the code in advance.
     /// On the server side, the code is verified.
     /// </summary>
-    /// <param name="uid">The entity with the RingerUplinkComponent.</param>
+    /// <param name="entity">The entity with the RingerUplinkComponent.</param>
     /// <param name="ringtone">The ringtone to check against the uplink code.</param>
     /// <param name="user">The entity attempting to toggle the uplink.</param>
     /// <returns>True if the uplink state was toggled, false otherwise.</returns>
     [PublicAPI]
-    public virtual bool TryToggleUplink(EntityUid uid, Note[] ringtone, EntityUid? user = null)
+    public virtual bool TryToggleUplink(Entity<RingerUplinkComponent?> entity, Note[] ringtone, EntityUid? user = null)
     {
         return false;
     }
@@ -180,7 +178,7 @@ public abstract class SharedRingerSystem : EntitySystem
             return;
 
         // Try to toggle the uplink first
-        if (TryToggleUplink(ent, args.Ringtone))
+        if (TryToggleUplink(ent.Owner, args.Ringtone))
             return; // Don't save the uplink code as the ringtone
 
         UpdateRingerRingtone(ent, args.Ringtone);
@@ -247,22 +245,15 @@ public abstract class SharedRingerSystem : EntitySystem
         ent.Comp.Unlocked = !ent.Comp.Unlocked;
 
         // Update PDA UI if needed
-        if (TryComp<PdaComponent>(ent, out var pda))
-            _pda.UpdatePdaUi(ent, pda);
+        _pda.UpdatePdaUi(ent.Owner);
 
         // Close store UI if we're locking
         if (!ent.Comp.Unlocked)
+        {
             UI.CloseUi(ent.Owner, StoreUiKey.Key);
+        }
 
         return true;
-    }
-
-    /// <summary>
-    /// Helper method to determine if the mind is an antagonist.
-    /// </summary>
-    protected bool IsAntagonist(EntityUid? user)
-    {
-        return user != null && _mind.TryGetMind(user.Value, out var mindId, out _) && _role.MindIsAntagonist(mindId);
     }
 
     /// <summary>

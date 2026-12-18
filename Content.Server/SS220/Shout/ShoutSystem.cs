@@ -4,9 +4,9 @@ using Content.Shared.ActionBlocker;
 using Robust.Shared.Audio.Systems;
 using Content.Server.Chat.Systems;
 using Content.Shared.SS220.Shout;
-using Content.Shared.Dataset;
 using Robust.Shared.Random;
 using Robust.Shared.Prototypes;
+using Content.Shared.Chat;
 
 namespace Content.Server.SS220.Shout;
 
@@ -15,13 +15,13 @@ namespace Content.Server.SS220.Shout;
 /// If there is no sound or phrase it won't do anything.
 /// </summary>
 
-public sealed class ShoutSystem : EntitySystem
+public sealed partial class ShoutSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -46,7 +46,7 @@ public sealed class ShoutSystem : EntitySystem
 
         if (args.ShoutPhrases != null)
         {
-            if (!_proto.TryIndex<LocalizedDatasetPrototype>(args.ShoutPhrases, out var placeholder))//i dont like nested ifs, but idk how to make it more pretty
+            if (!_proto.TryIndex(args.ShoutPhrases, out var placeholder))//i dont like nested ifs, but idk how to make it more pretty
                 return;
 
             var localizedPhrase = Loc.GetString(_random.Pick(placeholder.Values));

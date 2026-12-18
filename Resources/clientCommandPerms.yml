@@ -40,6 +40,7 @@
     - replay_load
     - saveconfig
     - chatwindow
+    - tts.clear_local_queues #SS220-fix-tts-queue-reset
 
 - Flags: DEBUG
   Commands:
@@ -73,12 +74,20 @@
     - fullstatereset
     - exec # macro moment #SS220 exec-command-perms-change
     - dumpentities
+    - showwallmounts
+    - showaccessreaders
+    - quickinspect
 
 - Flags: MAPPING
   Commands:
     - mapping
+    - mappingclientsidesetup
+    - showsubfloor
+    - showsubfloorforever
     - toggleautosave
     - toggledecals
+    - showwallmounts
+    - showaccessreaders
 
 - Flags: QUERY
   Commands:
@@ -89,3 +98,9 @@
 - Flags: ADMINCHAT
   Commands:
     - achatwindow
+
+# SS220 fix ent-command perms begin
+- Flags: VAREDIT
+  Commands:
+    - ent
+# SS220 fix ent-command perms end

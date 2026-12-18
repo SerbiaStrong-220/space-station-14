@@ -96,6 +96,14 @@ namespace Content.Shared.Verbs
 
         public static readonly VerbCategory PowerLevel = new("verb-categories-power-level", null);
 
+        public static readonly VerbCategory Adjust =
+            new("verb-categories-adjust", "/Textures/Interface/VerbIcons/screwdriver.png");
+
+        // ss220 add signature start
+        public static readonly VerbCategory PenWriteSize = new("verb-categories-pen-write-size", null);
+        public static readonly VerbCategory PenEraseSize = new("verb-categories-pen-erase-size", null);
+        // ss220 add signature end
+
         // SS220 Supa kitchen begin
         public static readonly VerbCategory AvalibleRecipes = new("verb-categories-avalible-recipes", null);
         // SS220 Supa kitchen end

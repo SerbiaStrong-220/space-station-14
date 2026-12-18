@@ -337,8 +337,7 @@
   time: 10
   solids:
     FoodBreadBun: 1
-    CapacitorStockPart: 2
-    # i would add steel to this recipe but the microwave explodes
+    MicroManipulatorStockPart: 2
 
 - type: cookingRecipe
   id: RecipeSoylentBurger
@@ -1328,7 +1327,6 @@
   time: 5
   solids:
     FoodCroissantRaw: 1
-    FoodButterSlice: 1
 
 - type: cookingRecipe
   id: RecipeCroissantCotton
@@ -1339,7 +1337,6 @@
   time: 5
   solids:
     FoodCroissantRawCotton: 1
-    FoodButterSlice: 1
 
 - type: cookingRecipe
   id: RecipeCheburek
@@ -1360,7 +1357,7 @@
   id: RecipeSuppermatter
   name: suppermatter recipe
   result: FoodCakeSuppermatter
-  recipeTags: [Suppermatter]
+  recipeTags: [Cake]
   instrumentType: oven
   time: 30
   solids:
@@ -1369,3 +1366,98 @@
     Sugar: 30
     Nitrogen: 10
     Plasma: 10
+
+- type: cookingRecipe
+  id: RecipeCottonBun
+  name: ent-FoodCottonBun # SS220-localization-fix
+  result: FoodCottonBun
+  recipeTags: [Bread]
+  instrumentType: oven
+  time: 5
+  solids:
+    FoodDoughCottonSlice: 1
+
+- type: cookingRecipe
+  id: RecipeBerryDelight
+  name: ent-FoodCakeBerryDelight # SS220-localization-fix
+  result: FoodCakeBerryDelight
+  recipeTags: [Cake]
+  instrumentType: oven
+  time: 5
+  solids:
+    FoodCakeBlueberry: 1
+    FoodBerries: 2
+  reagents:
+    Milk: 10
+
+- type: cookingRecipe
+  id: RecipeCottonCake
+  name: ent-FoodCakeCotton # SS220-localization-fix
+  result: FoodCakeCotton
+  recipeTags: [Cake]
+  instrumentType: oven
+  time: 5
+  reagents:
+    Fiber: 10
+  solids:
+    FoodCakePlain: 1
+
+- type: cookingRecipe
+  id: RecipeBnuuyBurger
+  name: ent-FoodBurgerBnuuy
+  result: FoodBurgerBnuuy
+  recipeTags: [Burger]
+  instrumentType: oven
+  time: 10
+  solids:
+    FoodBreadBun: 1
+    FoodMeatRabbitBnuuy: 1
+    ClothingHeadHatCapWardenAlt: 1
+
+- type: cookingRecipe
+  id: RecipeFoodMealPigblanket
+  name: ent-FoodMealPigblanket
+  result: FoodMealPigblanket
+  recipeTags: [Bread]
+  instrumentType: oven
+  time: 10
+  solids:
+    FoodMeatCutlet: 1
+    FoodDoughSlice: 1
+
+- type: cookingRecipe
+  id: RecipeFoodCakeSpaceman
+  name: ent-FoodCakeSpaceman
+  result: FoodCakeSpaceman
+  recipeTags: [Cake]
+  instrumentType: oven
+  time: 15
+  solids:
+    FoodCakePlain: 1
+    FoodSpacemansTrumpet: 4
+
+- type: cookingRecipe
+  id: RecipeFoodBreadVolcanic
+  name: ent-FoodBreadVolcanic
+  result: FoodBreadVolcanic
+  recipeTags: [Bread]
+  instrumentType: oven
+  time: 15
+  reagents:
+    Ale: 5
+  solids:
+    FoodDough: 1
+    Ash: 3
+
+- type: cookingRecipe
+  id: RecipeFoodBakedBunMeat
+  name: ent-FoodBakedBunMeat
+  result: FoodBakedBunMeat
+  recipeTags: [Bread]
+  instrumentType: oven
+  time: 5
+  reagents:
+    TableSalt: 1
+  solids:
+    FoodDoughSlice: 1
+    FoodMeatCutlet: 1

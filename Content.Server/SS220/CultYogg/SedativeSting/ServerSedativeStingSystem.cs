@@ -1,9 +1,8 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Server.Body.Components;
-using Content.Server.SS220.Autoinjector;
 using Content.Server.SS220.CultYogg.Pond;
 using Content.Shared.Administration.Logs;
+using Content.Shared.Body.Components;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -17,23 +16,26 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
+using Content.Shared.SS220.AutoInjector;
 using Content.Shared.SS220.CultYogg.SedativeSting;
 using Content.Shared.Timing;
 using Content.Shared.Weapons.Melee.Events;
 using Robust.Server.Audio;
+using Robust.Shared.Prototypes;
 using System.Linq;
 
 namespace Content.Server.SS220.CultYogg.SedativeSting;
 
-public sealed class ServerSedativeStingSystem : EntitySystem
+public sealed partial class ServerSedativeStingSystem : EntitySystem
 {
-    [Dependency] private readonly UseDelaySystem _useDelay = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainers = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly ReactiveSystem _reactiveSystem = default!;
-    [Dependency] private readonly AudioSystem _audio = default!;
-    [Dependency] private readonly InventorySystem _inventory = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutionContainers = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private ReactiveSystem _reactiveSystem = default!;
+    [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     public override void Initialize()
     {
@@ -104,11 +106,12 @@ public sealed class ServerSedativeStingSystem : EntitySystem
         {
             foreach (var slot in slots)
             {
-                if (_inventory.TryGetSlotEntity(target, slot.Name, out var item) && HasComp<NeedleProtectionComponent>(item))
-                {
-                    _popup.PopupEntity(Loc.GetString("loc-hypo-protection-popup"), entity, user);
-                    return false;
-                }
+                if (!_inventory.TryGetSlotEntity(target, slot.Name, out var item) ||
+                    !HasComp<NeedleProtectionComponent>(item))
+                    continue;
+
+                _popup.PopupEntity(Loc.GetString("loc-hypo-protection-popup"), entity, user);
+                return false;
             }
         }
 
@@ -159,7 +162,7 @@ public sealed class ServerSedativeStingSystem : EntitySystem
         var ev = new TransferDnaEvent { Donor = target, Recipient = uid };
         RaiseLocalEvent(target, ref ev);
 
-        _adminLogger.Add(LogType.ForceFeed, $"{EntityManager.ToPrettyString(user):user} injected {EntityManager.ToPrettyString(target):target} with a solution {SharedSolutionContainerSystem.ToPrettyString(removedSolution):removedSolution} using a {EntityManager.ToPrettyString(uid):using}");
+        _adminLogger.Add(LogType.ForceFeed, $"{ToPrettyString(user):user} injected {ToPrettyString(target):target} with a solution {SharedSolutionContainerSystem.ToPrettyString(removedSolution):removedSolution} using a {ToPrettyString(uid):using}");
 
         return true;
     }
@@ -185,22 +188,27 @@ public sealed class ServerSedativeStingSystem : EntitySystem
                     ("target", Identity.Entity(target, EntityManager))),
                 entity.Owner,
                 user);
+
             return false;
         }
 
         var removedSolution = _solutionContainers.Draw(target.Owner, targetSolution, realTransferAmount);
 
-        if (!_solutionContainers.TryAddSolution(soln.Value, removedSolution))
-        {
+        var reagentPrototypes = removedSolution.GetReagentPrototypes(_prototypeManager);
+
+        if (reagentPrototypes.Count == 0)
             return false;
-        }
+
+        if (!_solutionContainers.TryAddSolution(soln.Value, removedSolution))
+            return false;
 
         _popup.PopupEntity(Loc.GetString("injector-component-draw-better-success-message",
             ("amount", removedSolution.Volume),
-            ("reagent", removedSolution.Contents[0].Reagent),
+            ("reagent", reagentPrototypes.First().Key.LocalizedName),
             ("target", Identity.Entity(target, EntityManager))),
             entity.Owner,
             user);
+
         return true;
     }
 }

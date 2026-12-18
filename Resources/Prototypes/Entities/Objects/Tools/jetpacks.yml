@@ -25,52 +25,59 @@
   name: jetpack
   description: It's a jetpack. It can hold 5 L of gas.
   components:
-    - type: InputMover
-      toParent: true
-    - type: MovementSpeedModifier
-      weightlessAcceleration: 1
-      weightlessFriction: 0.3
-      weightlessModifier: 1.2
-    - type: CanMoveInAir
-    - type: Sprite
-      sprite: Objects/Tanks/Jetpacks/blue.rsi
-      state: icon
-    - type: Item
-      sprite: Objects/Tanks/Jetpacks/blue.rsi
-      size: Huge
-    - type: UserInterface
-      interfaces:
-        enum.SharedGasTankUiKey.Key:
-          type: GasTankBoundUserInterface
-    - type: Clothing
-      sprite: Objects/Tanks/Jetpacks/blue.rsi
-      quickEquip: false
-      slots:
-        - Back
-    - type: GasTank
-      outputPressure: 21.3
-      air:
-        volume: 5
-        temperature: 293.15
-    - type: Jetpack
-      moleUsage: 0.00085
-    - type: Appearance
-    - type: StaticPrice
-      price: 100
+  - type: Sprite
+    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    layers:
+    - state: icon
+      map: ["enum.JetpackVisuals.Layer"]
+  - type: Item
+    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    size: Huge
+  - type: UserInterface
+    interfaces:
+      enum.SharedGasTankUiKey.Key:
+        type: GasTankBoundUserInterface
+  - type: UseDelay
+    delays:
+      gasTank:
+        length: 1.0
+  - type: Clothing
+    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
+    quickEquip: false
+    slots:
+    - Back
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      volume: 5
+      temperature: 293.15
+  - type: Jetpack
+    moleUsage: 0.00085
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.JetpackVisuals.Enabled:
+        enum.JetpackVisuals.Layer:
+          True: {state: icon-on}
+          False: {state: icon}
+  - type: StaticPrice
+    price: 100
 
 - type: entity
+  parent: BaseAction
   id: ActionToggleJetpack
   name: Toggle jetpack
   description: Toggles the jetpack, giving you movement outside the station.
   components:
-  - type: InstantAction
+  - type: Action
     icon:
-      sprite: Objects/Tanks/Jetpacks/blue.rsi
+      sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
       state: icon
     iconOn:
-      sprite: Objects/Tanks/Jetpacks/blue.rsi
+      sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
       state: icon-on
     useDelay: 1.0
+  - type: InstantAction
     event: !type:ToggleJetpackEvent
 
 #Empty blue
@@ -81,9 +88,9 @@
   suffix: Empty
   components:
   - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/blue.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
   - type: Clothing
-    sprite: Objects/Tanks/Jetpacks/blue.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/blue.rsi #SS220 jet resprite
     slots:
       - Back
 
@@ -101,8 +108,8 @@
       volume: 5
       temperature: 293.15
       moles:
-        - 1.025689525 # oxygen
-        - 1.025689525 # nitrogen
+        Oxygen: 1.025689525 # oxygen
+        Nitrogen: 1.025689525 # nitrogen
 
 #Empty black
 - type: entity
@@ -112,13 +119,15 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: Objects/Tanks/Jetpacks/black.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
   - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/black.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
   - type: Clothing
-    sprite: Objects/Tanks/Jetpacks/black.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/black.rsi #SS220 jet resprite
     slots:
       - Back
+  - type: StaticPrice
+    price: 1000
 
 # Filled black
 - type: entity
@@ -134,8 +143,8 @@
       volume: 5
       temperature: 293.15
       moles:
-        - 1.025689525 # oxygen
-        - 1.025689525 # nitrogen
+        Oxygen: 1.025689525 # oxygen
+        Nitrogen: 1.025689525 # nitrogen
 
 #Empty captain
 - type: entity
@@ -145,14 +154,14 @@
   suffix: Empty
   components:
   - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/captain.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
   - type: Clothing
-    sprite: Objects/Tanks/Jetpacks/captain.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
     slots:
       - Back
       - SuitStorage
   - type: Item
-    sprite: Objects/Tanks/Jetpacks/captain.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/captain.rsi #SS220 jet resprite
     size: Normal
   #ss220 pinpointer ui add start
   - type: TrackedItem
@@ -177,8 +186,8 @@
       volume: 5
       temperature: 293.15
       moles:
-        - 1.025689525 # oxygen
-        - 1.025689525 # nitrogen
+        Oxygen: 1.025689525 # oxygen
+        Nitrogen: 1.025689525 # nitrogen
 
 #Empty mini
 - type: entity
@@ -190,11 +199,11 @@
   components:
     - type: Item
       size: Large #SS220 876
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
+      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
     - type: Sprite
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
+      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
     - type: Clothing
-      sprite: Objects/Tanks/Jetpacks/mini.rsi
+      sprite: SS220/Objects/Tanks/Jetpacks/mini.rsi #SS220 jet resprite
       slots:
         - Back
         - suitStorage
@@ -218,24 +227,23 @@
       volume: 1.5
       temperature: 293.15
       moles:
-        - 0.307706858 # oxygen
-        - 0.307706858 # nitrogen
+        Oxygen: 0.307706858 # oxygen
+        Nitrogen: 0.307706858 # nitrogen
 
 #Empty security
 - type: entity
   id: JetpackSecurity
-  parent: [BaseJetpack, BaseSecurityContraband]
-  name: security jetpack
+  parent: [JetpackMini, BaseSecurityContraband]
+  name: security mini jetpack
+  description: A compact jetpack utilized by station security when patrolling the station's exterior. Not intended for long range travel, it holds only 1.5 L of gas.
   suffix: Empty
   components:
   - type: Item
-    sprite: Objects/Tanks/Jetpacks/security.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
   - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/security.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
   - type: Clothing
-    sprite: Objects/Tanks/Jetpacks/security.rsi
-    slots:
-      - Back
+    sprite: SS220/Objects/Tanks/Jetpacks/security.rsi #SS220 jet resprite
 
 #Filled security
 - type: entity
@@ -247,12 +255,12 @@
   - type: GasTank
     outputPressure: 42.6
     air:
-      # 13 minutes thrust
-      volume: 5
+      # 4 minutes of thrust
+      volume: 1.5
       temperature: 293.15
       moles:
-        - 1.025689525 # oxygen
-        - 1.025689525 # nitrogen
+        Oxygen: 0.307706858 # oxygen
+        Nitrogen: 0.307706858 # nitrogen
 
 #Empty void
 - type: entity
@@ -262,11 +270,11 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: Objects/Tanks/Jetpacks/void.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
   - type: Sprite
-    sprite: Objects/Tanks/Jetpacks/void.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
   - type: Clothing
-    sprite: Objects/Tanks/Jetpacks/void.rsi
+    sprite: SS220/Objects/Tanks/Jetpacks/void.rsi #SS220 jet resprite
     slots:
       - Back
       - suitStorage
@@ -286,5 +294,24 @@
       volume: 5
       temperature: 293.15
       moles:
-        - 1.025689525 # oxygen
-        - 1.025689525 # nitrogen
+        Oxygen: 1.025689525 # oxygen
+        Nitrogen: 1.025689525 # nitrogen
+
+# Infinite jetpack
+- type: entity
+  parent: [ JetpackBlack, BaseXenoborgContraband ]
+  id: JetpackXenoborg
+  name: xenoborg jetpack
+  suffix: Infinite
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      volume: 5
+      temperature: 293.15
+  - type: Jetpack
+    moleUsage: 0
+  - type: MovementSpeedModifier
+    weightlessAcceleration: 1.3
+    weightlessFriction: 0.3
+    weightlessModifier: 1

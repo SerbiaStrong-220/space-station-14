@@ -4,8 +4,6 @@
   name: microwave
   description: It's magic.
   components:
-#  - type: Microwave #SS220 remove default microwave
-#    capacity: 10
   #SS220 supa kitchen begin
   - type: SupaMicrowave
     instrumentType: microwave
@@ -42,10 +40,6 @@
         enum.SupaMicrowaveVisualizerLayers.BaseUnlit:
           True: { visible: true }
           False: { visible: false }
-#SS220 remove default microwave begin
-#  - type: ActivatableUI
-#    key: enum.MicrowaveUiKey.Key
-#SS220 remove default microwave end
   - type: DeviceLinkSink
     ports:
     - On
@@ -54,12 +48,6 @@
     receiveFrequencyId: BasicDevice
   - type: WirelessNetworkConnection
     range: 200
-#SS220 remove default microwave begin
-#   - type: UserInterface
-#     interfaces:
-#       enum.MicrowaveUiKey.Key:
-#         type: MicrowaveBoundUserInterface
-#SS220 remove default microwave end
   - type: Physics
   - type: Fixtures
     fixtures:
@@ -76,6 +64,7 @@
     sprite: Structures/Machines/microwave.rsi
     drawdepth: SmallObjects
     snapCardinals: true
+    offset: "0.0,0.2"
     layers:
     - state: mw0
       map: ["enum.SupaMicrowaveVisualizerLayers.Base"]
@@ -91,6 +80,12 @@
       visible: false
   - type: Destructible
     thresholds:
+    - trigger: # Excess damage, don't spawn entities
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
     - trigger:
         !type:DamageTrigger
         damage: 100
@@ -105,38 +100,63 @@
     canCreateVacuum: false
     deleteAfterExplosion: false
   - type: ApcPowerReceiver
-    powerLoad: 400
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
   - type: Machine
     board: MicrowaveMachineCircuitboard
   - type: ContainerContainer
     containers:
-      # microwave_entity_container: !type:Container #SS220 supa kitchen
       supa_microwave_entity_container: !type:Container #SS220 supa kitchen
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: EmptyOnMachineDeconstruct
     containers:
-    - microwave_entity_container
+    - supa_microwave_entity_container # SS220 Supa Kitchen
   - type: GuideHelp
     guides:
     - Chef
     - FoodRecipes
+  - type: Item
+    sprite: Structures/Machines/microwave.rsi
+    size: Ginormous
+  - type: MultiHandedItem
+  - type: MeleeWeapon
+    attackRate: 0.5
+    soundHit:
+      collection: MetalBreak
+    damage:
+      types:
+        Blunt: 25
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOnHit
+    damage:
+      types:
+        Blunt: 10
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 50
+  - type: EmitSoundOnLand
+    sound:
+      collection: MetalBreak
+      params:
+        variation: 0.25
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: DamageExaminable
 
 - type: entity
   id: SyndicateMicrowave
-  parent: KitchenMicrowave
+  parent: [ KitchenMicrowave, BaseSyndicateContraband ]
   name: donk co. microwave
   description: So advanced, it can cook donk-pockets in a mere 2.5 seconds!
   components:
-  #SS220 remove default microwave begin
-  # - type: Microwave
-  #   cookTimeMultiplier: 0.5
-  #   baseHeatMultiplier: 200
-  #   capacity: 10
-  #   canMicrowaveIdsSafely: false
-  #   idCardExplosionChance: 0.1 #SS220 Microwave explosion tweak
-  #   explosionChance: 0.3
-  #SS220 remove default microwave end
   #SS220 supa kitchen begin
   - type: SupaMicrowave
     additionalRecipes:
@@ -149,9 +169,24 @@
     snapCardinals: true
   - type: Machine
     board: SyndicateMicrowaveMachineCircuitboard
-  #SS220 remove default microwave begin
-  # - type: FoodRecipeProvider
-  #   providedRecipes:
-  #   - RecipeBaguetteSword
-  #   - RecipeThrowingCroissant
-  #SS220 remove default microwave end
+  - type: Item
+    sprite: Structures/Machines/microwave_syndie.rsi
+    size: Ginormous
+  - type: MeleeWeapon
+    attackRate: 0.75
+    damage:
+      types:
+        Blunt: 30
+        Shock: 5
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Blunt: 15
+  - type: DamageOnHit
+    damage:
+      types:
+        Blunt: 5
+  - type: DamageOnLand
+    damage:
+      types:
+        Blunt: 25
