@@ -1,6 +1,5 @@
 using Content.Shared.Actions;
 using Robust.Shared.Map;
-using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using System.Numerics;
@@ -10,7 +9,6 @@ namespace Content.Shared.SS220.QuadHearing;
 public abstract partial class SharedQuadHearingSystem : EntitySystem
 {
     [Dependency] private IMapManager _mapMng = default!;
-    [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _map = default!;
 
@@ -21,7 +19,7 @@ public abstract partial class SharedQuadHearingSystem : EntitySystem
         SubscribeLocalEvent<QuadHearingComponent, ToggleQuadHearingEvent>(OnToggleAction);
     }
 
-    private void OnToggleAction(Entity<QuadHearingComponent> ent, ref ToggleQuadHearingEvent args)
+    protected virtual void OnToggleAction(Entity<QuadHearingComponent> ent, ref ToggleQuadHearingEvent args)
     {
         if (args.Handled)
             return;
@@ -33,50 +31,21 @@ public abstract partial class SharedQuadHearingSystem : EntitySystem
         args.Handled = true;
     }
 
-    /// <inheritdoc cref="RegisterTarget(ProtoId{QuadHearingTargetPrototype}, EntityCoordinates, float?, ICommonSession?)"/>
-    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityUid target, EntityUid? predictedUser)
+    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityUid target)
     {
-        RegisterTarget(protoId, new EntityCoordinates(target, Vector2.Zero), predictedUser);
+        RegisterTarget(protoId, new EntityCoordinates(target, Vector2.Zero));
     }
 
-    /// <inheritdoc cref="RegisterTarget(ProtoId{QuadHearingTargetPrototype}, EntityCoordinates, float?, ICommonSession?)"/>
-    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityUid target, ICommonSession? predictedSession = null)
+    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, MapCoordinates coords)
     {
-        RegisterTarget(protoId, new EntityCoordinates(target, Vector2.Zero), predictedSession);
+        if (_map.TryGetMap(coords.MapId, out var map))
+            RegisterTarget(protoId, new EntityCoordinates(map.Value, coords.Position));
     }
 
-    /// <inheritdoc cref="RegisterTarget(ProtoId{QuadHearingTargetPrototype}, EntityCoordinates, float?, ICommonSession?)"/>
-    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, MapCoordinates coords, EntityUid? predictedUser)
+    // Only the server determines which listeners receive a marker and its approximate position.
+    public virtual void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityCoordinates coords)
     {
-        if (!_map.TryGetMap(coords.MapId, out var map))
-            return;
-
-        RegisterTarget(protoId, new EntityCoordinates(map.Value, coords.Position), predictedUser);
     }
-
-    /// <inheritdoc cref="RegisterTarget(ProtoId{QuadHearingTargetPrototype}, EntityCoordinates, float?, ICommonSession?)"/>
-    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, MapCoordinates coords, ICommonSession? predictedSession = null)
-    {
-        if (!_map.TryGetMap(coords.MapId, out var map))
-            return;
-
-        RegisterTarget(protoId, new EntityCoordinates(map.Value, coords.Position), predictedSession);
-    }
-
-    /// <inheritdoc cref="RegisterTarget(ProtoId{QuadHearingTargetPrototype}, EntityCoordinates, float?, ICommonSession?)"/>
-    public void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityCoordinates coords, EntityUid? predictedUser)
-    {
-        ICommonSession? session = null;
-        if (predictedUser != null)
-            _player.TryGetSessionByEntity(predictedUser.Value, out session);
-
-        RegisterTarget(protoId, coords, session);
-    }
-
-    /// <summary>
-    /// Registers the coordinates of the overlay target.
-    /// </summary>
-    public abstract void RegisterTarget(ProtoId<QuadHearingTargetPrototype> protoId, EntityCoordinates coords, ICommonSession? predictedSession = null);
 
     protected EntityCoordinates ToMapOrGridCoordinates(EntityCoordinates coords)
     {
@@ -90,15 +59,16 @@ public abstract partial class SharedQuadHearingSystem : EntitySystem
         return coords;
     }
 
-    protected bool CanRegisterTarget(Entity<QuadHearingComponent> recipient, MapCoordinates targetMapCoords, float range)
+    protected bool CanRegisterTarget(Entity<QuadHearingComponent> recipient, MapCoordinates targetMapCoords, float range, out float distanceSquared)
     {
+        distanceSquared = 0f;
         var recipientMapCoords = _transform.GetMapCoordinates(recipient.Owner);
 
         if (recipientMapCoords.MapId != targetMapCoords.MapId)
             return false;
 
         var delta = recipientMapCoords.Position - targetMapCoords.Position;
-        var distanceSquared = delta.LengthSquared();
+        distanceSquared = delta.LengthSquared();
         if (distanceSquared < recipient.Comp.MinDistance * recipient.Comp.MinDistance || distanceSquared > range * range)
             return false;
 

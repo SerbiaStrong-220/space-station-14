@@ -96,6 +96,7 @@ public sealed partial class QuadHearingOverlay : Overlay
         if (!quadHearing.ShowEffect)
             return;
 
+        Span<Vector2> verts = stackalloc Vector2[4];
         var handle = args.WorldHandle;
         var zoom = args.Viewport.Eye?.Zoom ?? Vector2.One;
         var renderScale = args.Viewport.RenderScale;
@@ -164,7 +165,6 @@ public sealed partial class QuadHearingOverlay : Overlay
                     var localCircleBox = Box2.FromTwoPoints(new Vector2(dist - circleWaveRadius, -circleWaveRadius), new Vector2(dist + circleWaveRadius, circleWaveRadius));
                     var localCircleBounds = new Box2Rotated(localCircleBox, boundsAngle, localCircleBox.Center);
 
-                    var verts = new Vector2[4];
                     if (localCircleBounds.Contains(localPlayerPos))
                         verts[0] = localCircleBounds.BottomLeft;
                     else
@@ -185,8 +185,13 @@ public sealed partial class QuadHearingOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
+        ClearTargets();
+        _shader.Dispose();
         base.DisposeBehavior();
+    }
 
+    public void ClearTargets()
+    {
         foreach (var entry in _targetsEntries.Values)
             entry.Dispose();
 

@@ -217,7 +217,7 @@ public sealed partial class HumanoidProfileEditor
 
         UpdateGenderControls();
         _markingsModel.SetOrganSexes(newSex);
-        OnSkinColorOnValueChanged(); //SS220-sex-skin-coloration
+        OnSkinColorOnValueChanged(reloadPreview: false); //SS220-sex-skin-coloration
         ReloadPreview();
         UpdateTtsVoicesControls(); // SS220 Tts
     }
@@ -255,7 +255,7 @@ public sealed partial class HumanoidProfileEditor
         }
     }
 
-    private void OnSkinColorOnValueChanged()
+    private void OnSkinColorOnValueChanged(bool reloadPreview = true) //SS220-sex-skin-coloration
     {
         if (Profile is null) return;
 
@@ -297,6 +297,7 @@ public sealed partial class HumanoidProfileEditor
         }
 
         _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor; // SS220-fix-color-mis-showing
-        ReloadProfilePreview();
+        if (reloadPreview) //SS220-sex-skin-coloration
+            ReloadProfilePreview();
     }
 }

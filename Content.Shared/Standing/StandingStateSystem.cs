@@ -135,7 +135,7 @@ public sealed class StandingStateSystem : EntitySystem
             _audio.PlayPredicted(standingState.DownSound, uid, uid);
         }
 
-        _quadHearing.RegisterTarget(QuadHearingTargetProtoId, uid, uid); // SS220 Quad hearing
+        _quadHearing.RegisterTarget(QuadHearingTargetProtoId, uid); // SS220 Quad hearing
 
         return true;
     }

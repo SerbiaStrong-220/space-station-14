@@ -646,7 +646,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (data.Range <= modRange /* SS220 Hearing multiplier */ || data.Observer)
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, scrambledMessage /* SS220 languages */, wrappedMessage, source, false, session.Channel);
             //If listener is too far, they only hear fragments of the message
-            else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
+            else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange * multiplierEv.Multiplier)) // SS220 Hearing range multiplier
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedScrambledMessage /* SS220 languages */, wrappedobfuscatedMessage, source, false, session.Channel);
             //If listener is too far and has no line of sight, they can't identify the whisperer's identity
             else

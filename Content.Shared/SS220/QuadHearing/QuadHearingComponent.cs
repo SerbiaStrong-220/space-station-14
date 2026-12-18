@@ -3,7 +3,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.SS220.QuadHearing;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 [Access([typeof(SharedQuadHearingSystem)], Other = AccessPermissions.Read)]
 public sealed partial class QuadHearingComponent : Component
 {

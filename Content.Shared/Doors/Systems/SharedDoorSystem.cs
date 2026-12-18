@@ -385,7 +385,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
             else if (_net.IsServer)
                 Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
 
-            _quadHearing.RegisterTarget(QuadHearingTargetProtoId, uid, user); // SS220 Quad hearing
+            _quadHearing.RegisterTarget(QuadHearingTargetProtoId, uid); // SS220 Quad hearing
         }
         // SS220 Add door lubrication (end)
 
