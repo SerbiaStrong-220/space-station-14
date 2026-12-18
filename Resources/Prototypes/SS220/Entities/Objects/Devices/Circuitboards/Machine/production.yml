@@ -10,6 +10,7 @@
     stackRequirements:
       Manipulator: 2
       Glass: 2
+      ReinforcedPlasmaGlass: 4
       CableHV: 5
     tagRequirements:
       ProximitySensor:
