@@ -1,10 +1,10 @@
 // © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.
 
-using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.Input;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Wieldable.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Network;
@@ -25,49 +25,50 @@ public sealed partial class GunUseSystem : EntitySystem
         base.Initialize();
 
         CommandBinds.Builder
-            .Bind(KeyFunctions220.UseGunInHand, InputCmdHandler.FromDelegate(HandleUseGun, handle: false, outsidePrediction: false))
+            .Bind(KeyFunctions220.UseGunInHand, InputCmdHandler.FromDelegate(HandleUseGun, handle: false, outsidePrediction: true))
             .Register<GunUseSystem>();
     }
 
-    public void HandleUseGun(ICommonSession? session)
+    private void HandleUseGun(ICommonSession? session)
     {
-        if (_net.IsServer)
+        if (!_net.IsClient || _cfg.GetCVar(CCVars220.ControlIgnoreGunInteraction))
             return;
 
-        if (_cfg.GetCVar(CCVars220.ControlIgnoreGunInteraction))
+        if (session?.AttachedEntity is not { } user)
             return;
 
-        if (session?.AttachedEntity != null)
-            TryUseGunInHand(session.AttachedEntity.Value);
+        if (!_hands.TryGetActiveItem(user, out var gun))
+            return;
+
+        if (HasComp<GunComponent>(gun.Value))
+            RequestCycle(gun.Value);
     }
-    public bool TryUseGunInHand(EntityUid uid, bool altInteract = false, HandsComponent? handsComp = null, string? handName = null)
+
+    public bool TryReplaceUseInHand(EntityUid held)
+    {
+        if (!_net.IsClient || !_cfg.GetCVar(CCVars220.ControlIgnoreGunInteraction))
+            return false;
+
+        if (!HasComp<GunComponent>(held))
+            return false;
+
+        if (!HasComp<ChamberMagazineAmmoProviderComponent>(held) && !HasComp<RevolverAmmoProviderComponent>(held))
+            return false;
+
+        if (TryComp<WieldableComponent>(held, out var wieldable) && (!wieldable.Wielded || wieldable.UnwieldOnUse))
+            return false;
+
+        // Consume ordinary use to prevent the server from also activating the gun.
+        RequestCycle(held);
+        return true;
+    }
+
+    private void RequestCycle(EntityUid gun)
     {
         if (!_timing.IsFirstTimePredicted)
-            return false;
+            return;
 
-        if (!Resolve(uid, ref handsComp, false))
-            return false;
-
-        var hand = handName;
-
-        if (!_hands.TryGetHand(uid, hand, out _))
-            hand = handsComp.ActiveHandId;
-
-        if (!_hands.TryGetHeldItem((uid, handsComp), hand, out var held))
-            return false;
-
-        if (!HasComp<GunComponent>(held.Value))
-            return false;
-
-        if (!TryGetNetEntity(uid, out var netUser) ||
-            !TryGetNetEntity(held.Value, out var netGun) ||
-            netUser is not { Valid: true } netUserValid ||
-            netGun is not { Valid: true } netGunValid)
-            return false;
-
-        var ev = new GunCycleRequestEvent(netUserValid, netGunValid);
-        RaisePredictiveEvent(ev);
-
-        return true;
+        if (TryGetNetEntity(gun, out var netGun) && netGun is { Valid: true } validGun)
+            RaisePredictiveEvent(new GunCycleRequestEvent(validGun));
     }
 }

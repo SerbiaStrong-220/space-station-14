@@ -174,7 +174,7 @@ namespace Content.Client.Options.UI.Tabs
             //SS220 weapon overhaul begin
             AddToggleCvarCheckBox("ui-options-ignore-gun-interaction", CCVars220.ControlIgnoreGunInteraction);
             AddToggleCvarCheckBox("ui-options-vanilla-aim", CCVars220.ControlVanillaAim);
-            //SS220 weapon overhaul begin
+            //SS220 weapon overhaul end
 
             AddHeader("ui-options-header-movement");
             AddButton(EngineKeyFunctions.MoveUp);
@@ -199,8 +199,8 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(EngineKeyFunctions.UseSecondary);
             AddButton(ContentKeyFunctions.UseItemInHand);
             AddButton(ContentKeyFunctions.AltUseItemInHand);
-            AddButton(KeyFunctions220.UseGunInHand);//SS220 weapon overhaul
-            AddButton(KeyFunctions220.ToggleOffset);//SS220 weapon overhaul
+            AddButton(KeyFunctions220.UseGunInHand); //SS220 weapon overhaul
+            AddButton(KeyFunctions220.ToggleOffset); //SS220 weapon overhaul
             AddButton(KeyFunctions220.ToggleActiveBlocking);//SS220 shield rework
             AddButton(ContentKeyFunctions.ActivateItemInWorld);
             AddButton(ContentKeyFunctions.AltActivateItemInWorld);

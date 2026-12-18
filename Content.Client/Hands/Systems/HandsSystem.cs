@@ -134,6 +134,11 @@ namespace Content.Client.Hands.Systems
 
             if (handName == hands.ActiveHandId && activeEntity != null)
             {
+                //SS220 weapon overhaul begin
+                if (GunUse.TryReplaceUseInHand(activeEntity.Value))
+                    return;
+                //SS220 weapon overhaul end
+
                 // use item in hand
                 // it will always be attack_self() in my heart.
                 RaisePredictiveEvent(new RequestUseInHandEvent());

@@ -3,8 +3,6 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
-using Content.Shared.SS220.CCVars;
-using Content.Shared.SS220.Weapons.Ranged;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -31,8 +29,7 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, GetVerbsEvent<InteractionVerb>>(OnChamberInteractionVerb);
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, GetVerbsEvent<AlternativeVerb>>(OnMagazineVerb);
 
-        SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, ActivateInWorldEvent>(OnChamberActivate);
-        SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, UseInHandEvent>(OnChamberUse);
+        SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, ActivateInWorldEvent>(OnChamberActivate); //SS220 weapon overhaul
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, InteractUsingEvent>(OnInteractUsing); //SS220 weapon overhaul
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, AmmoFillDoAfterEvent>(OnChamberMagAmmoFillDoAfter); //SS220 weapon overhaul
 
@@ -50,42 +47,17 @@ public abstract partial class SharedGunSystem
         }
     }
 
+    //SS220 weapon overhaul begin
     /// <summary>
     /// Called when user "Activated In World" (E) with the gun as the target
     /// </summary>
     private void OnChamberActivate(EntityUid uid, ChamberMagazineAmmoProviderComponent component, ActivateInWorldEvent args)
     {
-        if (args.Handled || !args.Complex)
+        if (args.Handled || !args.Complex || args.FromUseInHand)
             return;
 
         args.Handled = true;
         ToggleBolt(uid, component, args.User);
-    }
-
-    //SS220 weapon overhaul begin
-    /// <summary>
-    /// Called when gun was "Activated In Hand" (Z)
-    /// </summary>
-    private void OnChamberUse(EntityUid uid, ChamberMagazineAmmoProviderComponent component, UseInHandEvent args)
-    {
-        if (args.Handled ||
-            !Timing.IsFirstTimePredicted ||
-            _netManager.IsServer)
-            return;
-
-        if (!_cfg.GetCVar(CCVars220.ControlIgnoreGunInteraction))
-            return;
-
-        args.Handled = true;
-
-        if (!TryGetNetEntity(args.User, out var netUser) ||
-            !TryGetNetEntity(uid, out var netGun) ||
-            netUser is not { Valid: true } netUserValid ||
-            netGun is not { Valid: true } netGunValid)
-            return;
-
-        var ev = new GunCycleRequestEvent(netUserValid, netGunValid);
-        RaisePredictiveEvent(ev);
     }
     //SS220 weapon overhaul end
 

@@ -8,48 +8,67 @@ namespace Content.Shared.Weapons.Ranged.Systems;
 public abstract partial class SharedGunSystem : EntitySystem
 {
     //SS220 weapon overhaul begin
-    private void OnGunUsed(GunCycleRequestEvent args)
+    private void OnGunUsed(GunCycleRequestEvent args, EntitySessionEventArgs session)
     {
-        if (args.Handled)
+        if (session.SenderSession.AttachedEntity is not { } user)
             return;
 
-        var localGun = GetEntity(args.Gun);
-
-        var localUser = GetEntity(args.User);
-
-        if (TryComp<ChamberMagazineAmmoProviderComponent>(localGun, out var chamberMagComp))
-        {
-            args.Handled = true;
-            if (chamberMagComp.CanRack)
-                UseChambered(localGun, chamberMagComp, localUser);
-            else
-                ToggleBolt(localGun, chamberMagComp, localUser);
-
+        if (!_hands.TryGetActiveItem(user, out var held))
             return;
-        }
 
-        if (TryComp<BallisticAmmoProviderComponent>(localGun, out var ballisticComp))
-        {
-            ManualCycle((localGun, ballisticComp), TransformSystem.GetMapCoordinates(localGun), localUser);
-            args.Handled = true;
-
+        var gun = held.Value;
+        if (!TryGetNetEntity(gun, out var netGun) || netGun is not { Valid: true })
             return;
-        }
 
-        if(TryComp<RevolverAmmoProviderComponent>(localGun, out var revolverComp))
+        if (netGun != args.Gun || !HasComp<GunComponent>(gun))
+            return;
+
+        if (!_actionBlockerSystem.CanInteract(user, gun))
+            return;
+
+        if (!_actionBlockerSystem.CanUseHeldEntity(user, gun))
+            return;
+
+        if (_useDelay.IsDelayed(gun))
+            return;
+
+        if (TryComp<ChamberMagazineAmmoProviderComponent>(gun, out var chamber))
         {
-            if (args.Handled)
+            if (!_actionBlockerSystem.CanComplexInteract(user))
                 return;
 
-            if (!_useDelay.TryResetDelay(localGun))
-                return;
-
-            args.Handled = true;
-
-            Cycle(revolverComp);
-            UpdateAmmoCount(localGun, prediction: false);
-            Dirty(localGun, revolverComp);
+            CycleChamber((gun, chamber), user);
+            _useDelay.TryResetDelay(gun);
+            return;
         }
+
+        if (TryComp<BallisticAmmoProviderComponent>(gun, out var ballistic))
+        {
+            ManualCycle((gun, ballistic), TransformSystem.GetMapCoordinates(gun), user);
+            _useDelay.TryResetDelay(gun);
+            return;
+        }
+
+        if (!TryComp<RevolverAmmoProviderComponent>(gun, out var revolver))
+            return;
+
+        if (!_useDelay.TryResetDelay(gun))
+            return;
+
+        Cycle(revolver);
+        UpdateAmmoCount(gun, prediction: false);
+        Dirty(gun, revolver);
+    }
+
+    /// <summary>
+    /// Racks the chamber or toggles the bolt, depending on the ammo provider.
+    /// </summary>
+    public void CycleChamber(Entity<ChamberMagazineAmmoProviderComponent> gun, EntityUid user)
+    {
+        if (gun.Comp.CanRack)
+            UseChambered(gun, gun.Comp, user);
+        else
+            ToggleBolt(gun, gun.Comp, user);
     }
     //SS220 weapon overhaul end
 }

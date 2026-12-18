@@ -1,13 +1,19 @@
 // © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.TXT
 
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
 using Content.Shared.SS220.Input;
 using Robust.Shared.Input.Binding;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 
 namespace Content.Shared.SS220.ToggleableEyeOffset;
 
 public sealed partial class ToggleableEyeOffsetSystem : EntitySystem
 {
+    [Dependency] private SharedContentEyeSystem _eye = default!;
+    [Dependency] private INetManager _net = default!;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -31,6 +37,14 @@ public sealed partial class ToggleableEyeOffsetSystem : EntitySystem
         offsetComp.Online = !offsetComp.Online;
 
         Dirty<ToggleableEyeOffsetComponent>((user, offsetComp));
-    }
 
+        if (!_net.IsServer)
+            return;
+
+        if (!TryComp<ContentEyeComponent>(user, out var contentEye))
+            return;
+
+        if (TryComp<EyeComponent>(user, out var eye))
+            _eye.UpdatePvsScale(user, contentEye, eye);
+    }
 }

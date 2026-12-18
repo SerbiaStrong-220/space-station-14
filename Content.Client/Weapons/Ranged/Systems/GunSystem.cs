@@ -7,7 +7,6 @@ using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Content.Shared.CombatMode;
 using Content.Shared.Damage;
-using Content.Shared.SS220.CCVars;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
@@ -21,7 +20,6 @@ using Robust.Client.Player;
 using Robust.Client.State;
 using Robust.Shared.Animations;
 using Robust.Shared.Audio;
-using Robust.Shared.Configuration;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -87,9 +85,6 @@ public sealed partial class GunSystem : SharedGunSystem
         set
         {
             if (_spreadOverlayIngame == value)
-                return;
-
-            if (_cfg.GetCVar(CCVars220.ControlVanillaAim))
                 return;
 
             _spreadOverlayIngame = value;
