@@ -1,6 +1,5 @@
 using Content.Shared.Interaction;
 using Content.Shared.Physics;
-using Content.Shared.Power.EntitySystems;
 using Content.Shared.PowerCell;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
@@ -21,10 +20,9 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedGunSystem _gun = default!;
-    [Dependency] private SharedPowerReceiverSystem _power = default!;
     [Dependency] private INetManager _net = default!;
 
     public const string SensorFixture = "airDefense";
@@ -62,7 +60,7 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
             if (_net.IsClient || args.OurFixtureId != SensorFixture)
                 return;
 
-            if (!Transform(ent).Anchored || !_power.IsPowered(ent.Owner))
+            if (!Transform(ent).Anchored)
                 return;
 
             ExecuteDefensiveFire(ent, target, range: 0f);
@@ -111,13 +109,13 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
         if (!_net.IsServer)
             return;
 
-        var shooterPos = _xform.GetWorldPosition(uid);
-        var targetPos = _xform.GetWorldPosition(target);
+        var shooterPos = _transform.GetWorldPosition(uid);
+        var targetPos = _transform.GetWorldPosition(target);
 
         var direction = targetPos - shooterPos;
         if (direction.LengthSquared() > 0.001f)
         {
-            _xform.SetWorldRotation(uid, direction.ToWorldAngle());
+            _transform.SetWorldRotation(uid, direction.ToWorldAngle());
         }
     }
 }

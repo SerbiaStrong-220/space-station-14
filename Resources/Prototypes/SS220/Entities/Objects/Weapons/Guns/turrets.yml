@@ -226,7 +226,7 @@
       cell_slot: !type:ContainerSlot
 
 - type: entity
-  parent: [BaseWeaponEnergyTurret, ConstructibleMachine]
+  parent: [BaseWeaponTurret, ConstructibleMachine]
   id: MeteorDefenseTurret
   name: meteor defense turret
   description: An automated laser turret that intercepts incoming meteors.
@@ -242,7 +242,6 @@
     verbText: air-defense-select-research-server
   - type: ActivatableUIRequiresAccess
   - type: ActivatableUIRequiresAnchor
-  - type: ActivatableUIRequiresPower
   - type: UserInterface
     interfaces:
       enum.ResearchClientUiKey.Key:
@@ -250,10 +249,15 @@
   - type: Anchorable
   - type: HTN
     enabled: false
+    rootTask:
+      task: EnergyTurretCompound
   - type: Appearance
   - type: WiresPanel
   - type: WiresVisuals
   - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/sentry_turret.rsi
+    drawdepth: FloorObjects
+    granularLayersRendering: true
     layers:
     - state: support
       color: "#B9CFCC"
@@ -303,13 +307,32 @@
     missProbabilityByTechnology:
       MeteorDefense: 0.1
   - type: Gun
+    projectileSpeed: 15
+    fireRate: 1.5
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
   - type: BatteryAmmoProvider
     proto: BasicHitscan
     fireCost: 100
-  - type: PowerConsumer
+  - type: Battery
+    netsync: false
+    maxCharge: 1000
+    startingCharge: 0
+  - type: BatteryCharger
     voltage: Medium
+    node: input
+  - type: PowerNetworkBattery
+    canDischarge: false
+    maxSupply: 0
+    maxChargeRate: 400
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+  - type: StaticPrice
+    price: 2099
 
 - type: entity
   save: false
