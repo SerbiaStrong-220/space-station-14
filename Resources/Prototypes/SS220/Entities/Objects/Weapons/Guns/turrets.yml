@@ -226,6 +226,92 @@
       cell_slot: !type:ContainerSlot
 
 - type: entity
+  parent: [BaseWeaponEnergyTurret, ConstructibleMachine]
+  id: MeteorDefenseTurret
+  name: meteor defense turret
+  description: An automated laser turret that intercepts incoming meteors.
+  components:
+  - type: Machine
+    board: MeteorDefenseTurretMachineCircuitboard
+  - type: ResearchClient
+  - type: AccessReader
+    access: [[Engineering], [Research]]
+  - type: ActivatableUI
+    key: enum.ResearchClientUiKey.Key
+    verbOnly: true
+    verbText: air-defense-select-research-server
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUIRequiresAnchor
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+  - type: Anchorable
+  - type: HTN
+    enabled: false
+  - type: Appearance
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Sprite
+    layers:
+    - state: support
+      color: "#B9CFCC"
+      renderingStrategy: NoRotation
+    - state: base
+      color: "#FFD197"
+    # ahahah should I leave it?
+    - sprite: Decals/markings.rsi
+      state: vent_small
+      color: "#A2B6AE"
+    - state: stun
+      color: "#99FF68"
+      shader: unshaded
+      map: ["laser"]
+    - state: panel
+      renderingStrategy: NoRotation
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        laser:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+      airDefense:
+        shape: !type:PhysShapeCircle
+          radius: 8
+        hard: false
+        mask:
+        - HighImpassable
+  - type: AirDefense
+    targetFixtureId: projectile
+    whitelist:
+      components:
+      - Meteor
+    defaultMissProbability: 0.4
+    missProbabilityByTechnology:
+      MeteorDefense: 0.1
+  - type: Gun
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+  - type: BatteryAmmoProvider
+    proto: BasicHitscan
+    fireCost: 100
+  - type: PowerConsumer
+    voltage: Medium
+
+- type: entity
   save: false
   id: PlantsShooterTurretBase
   abstract: true
@@ -315,7 +401,7 @@
     - Caustic
     - Asphyxiation
     - Radiation
-    - Cerebral 
+    - Cerebral
   - type: Barotrauma
     damage:
       types:

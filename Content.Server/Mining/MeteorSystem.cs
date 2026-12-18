@@ -5,6 +5,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.SS220.AirDefense;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Player;
 
@@ -27,6 +28,11 @@ public sealed class MeteorSystem : EntitySystem
     {
         if (TerminatingOrDeleted(args.OtherEntity) || TerminatingOrDeleted(uid))
             return;
+
+        //SS220-meteor-defense begin
+        if (args.OtherFixtureId == SharedAirDefenseSystem.SensorFixture)
+            return;
+        //SS220-meteor-defense end
 
         if (component.HitList.Contains(args.OtherEntity))
             return;
