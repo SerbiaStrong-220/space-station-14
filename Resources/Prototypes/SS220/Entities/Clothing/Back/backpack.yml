@@ -44,6 +44,7 @@
       storagebase: !type:Container
         ents: []
       toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing-replaced: !type:ContainerSlot {}
 
 - type: entity
   parent: ClothingBackpackBlueShield
