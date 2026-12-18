@@ -11,6 +11,7 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
+using Content.Shared.SS220.Clothing;
 using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
 using Content.Shared.Whitelist;
@@ -500,6 +501,15 @@ public abstract partial class InventorySystem
         {
             if (slotDef != slotDefinition && slotDef.DependsOn == slotDefinition.Name)
             {
+                //SS220-modsuit-part-1-replace begin
+                // RestoreReplacement already validated the pocket against the restored garment.
+                if (slotDef.SlotFlags == SlotFlags.SUITSTORAGE
+                    && slotContainer.ContainedEntity != null
+                    && TryComp<AttachedClothingComponent>(removedItem.Value, out var attached)
+                    && HasComp<ToggleableClothingReplacementComponent>(attached.AttachedUid))
+                    continue;
+                //SS220-modsuit-part-1-replace end
+
                 //this recursive call might be risky
                 TryUnequip(actor, target, slotDef.Name, out _, ref itemsDropped, true, true, predicted, inventory, reparent: reparent);
             }
