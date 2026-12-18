@@ -1,4 +1,3 @@
-using System.Numerics;
 using Content.Client.Hands.Systems;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Client.GameObjects;
@@ -7,6 +6,7 @@ using Robust.Client.Input;
 using Robust.Client.UserInterface;
 using Robust.Shared.Enums;
 using Robust.Shared.Utility;
+using System.Numerics;
 
 namespace Content.Client.CombatMode;
 
@@ -35,7 +35,7 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
     public float Scale = 0.6f;  // 1 is a little big
 
     public CombatModeIndicatorsOverlay(IInputManager input, IEntityManager entMan,
-            IEyeManager eye, CombatModeSystem combatSys, HandsSystem hands)
+            IEyeManager eye, CombatModeSystem combatSys, HandsSystem hands, bool vanillaAim) //SS220 weapon overhaul
     {
         _inputManager = input;
         _entMan = entMan;
@@ -44,12 +44,15 @@ public sealed class CombatModeIndicatorsOverlay : Overlay
         _hands = hands;
 
         var spriteSys = _entMan.EntitySysManager.GetEntitySystem<SpriteSystem>();
-        _gunSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/crosshair_pointers.rsi"),
-            "gun_sight"));
-        _gunBoltSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/crosshair_pointers.rsi"),
-            "gun_bolt_sight"));
-        _meleeSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Interface/Misc/crosshair_pointers.rsi"),
-             "melee_sight"));
+
+        //SS220 weapon overhaul begin
+        var path = new ResPath(vanillaAim
+            ? "/Textures/Interface/Misc/crosshair_pointers.rsi"
+            : "/Textures/SS220/Interface/Misc/crosshair_pointers.rsi");
+        _gunSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(path, "gun_sight"));
+        _gunBoltSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(path, "gun_bolt_sight"));
+        _meleeSight = spriteSys.Frame0(new SpriteSpecifier.Rsi(path, "melee_sight"));
+        //SS220 weapon overhaul end
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)

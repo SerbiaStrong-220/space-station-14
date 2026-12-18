@@ -2,10 +2,12 @@ using Content.Client.Hands.Systems;
 using Content.Client.Weapons.Ranged.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.CombatMode;
+using Content.Shared.SS220.CCVars;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
+using Robust.Shared.Player;
 
 namespace Content.Client.CombatMode;
 
@@ -16,7 +18,7 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
     [Dependency] private readonly IConfigurationManager _cfg = default!;
     [Dependency] private readonly IInputManager _inputManager = default!;
     [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private GunSystem _gunSystem = default!;//SS220 weapon overhaul
+    [Dependency] private GunSystem _gunSystem = default!; //SS220 weapon overhaul
 
     /// <summary>
     /// Raised whenever combat mode changes.
@@ -30,6 +32,11 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
         SubscribeLocalEvent<CombatModeComponent, AfterAutoHandleStateEvent>(OnHandleState);
 
         Subs.CVar(_cfg, CCVars.CombatModeIndicatorsPointShow, OnShowCombatIndicatorsChanged, true);
+        //SS220 weapon overhaul begin
+        Subs.CVar(_cfg, CCVars220.ControlVanillaAim, OnAimStyleChanged);
+        SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnLocalPlayerAttached);
+        SubscribeLocalEvent<LocalPlayerDetachedEvent>(OnLocalPlayerDetached);
+        //SS220 weapon overhaul end
     }
 
     private void OnHandleState(EntityUid uid, CombatModeComponent component, ref AfterAutoHandleStateEvent args)
@@ -40,6 +47,7 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
     public override void Shutdown()
     {
         _overlayManager.RemoveOverlay<CombatModeIndicatorsOverlay>();
+        _gunSystem.SpreadOverlayIngame = false; //SS220 weapon overhaul
 
         base.Shutdown();
     }
@@ -57,23 +65,46 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
     public override void SetInCombatMode(EntityUid entity, bool value, CombatModeComponent? component = null)
     {
         base.SetInCombatMode(entity, value, component);
-        _gunSystem.SpreadOverlayIngame = value;//SS220 aiming overlay
         UpdateHud(entity);
     }
 
     private void UpdateHud(EntityUid entity)
     {
-        if (entity != _playerManager.LocalEntity || !Timing.IsFirstTimePredicted)
-        {
+        //SS220 weapon overhaul begin
+        if (entity != _playerManager.LocalEntity)
             return;
-        }
 
         var inCombatMode = IsInCombatMode();
+        _gunSystem.SpreadOverlayIngame = inCombatMode && !_cfg.GetCVar(CCVars220.ControlVanillaAim);
+        if (!Timing.IsFirstTimePredicted)
+            return;
+        //SS220 weapon overhaul end
+
         LocalPlayerCombatModeUpdated?.Invoke(inCombatMode);
     }
 
+    //SS220 weapon overhaul begin
+    private void OnLocalPlayerAttached(LocalPlayerAttachedEvent args)
+    {
+        UpdateHud(args.Entity);
+    }
+
+    private void OnLocalPlayerDetached(LocalPlayerDetachedEvent args)
+    {
+        _gunSystem.SpreadOverlayIngame = false;
+    }
+
+    private void OnAimStyleChanged(bool vanillaAim)
+    {
+        _gunSystem.SpreadOverlayIngame = IsInCombatMode() && !vanillaAim;
+        OnShowCombatIndicatorsChanged(_cfg.GetCVar(CCVars.CombatModeIndicatorsPointShow));
+    }
+    //SS220 weapon overhaul end
+
     private void OnShowCombatIndicatorsChanged(bool isShow)
     {
+        _overlayManager.RemoveOverlay<CombatModeIndicatorsOverlay>(); //SS220 weapon overhaul
+
         if (isShow)
         {
             _overlayManager.AddOverlay(new CombatModeIndicatorsOverlay(
@@ -81,11 +112,10 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
                 EntityManager,
                 _eye,
                 this,
-                EntityManager.System<HandsSystem>()));
-        }
-        else
-        {
-            _overlayManager.RemoveOverlay<CombatModeIndicatorsOverlay>();
+                //SS220 weapon overhaul begin
+                EntityManager.System<HandsSystem>(),
+                vanillaAim: _cfg.GetCVar(CCVars220.ControlVanillaAim)));
+                //SS220 weapon overhaul end
         }
     }
 }

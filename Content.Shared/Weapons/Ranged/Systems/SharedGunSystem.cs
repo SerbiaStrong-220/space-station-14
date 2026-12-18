@@ -127,7 +127,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         SubscribeLocalEvent<SuicideDoAfterEvent>(OnDoSuicideComplete);
         // SS220-new-feature kus end
-        SubscribeLocalEvent<GunComponent, GunCycleRequestEvent>(OnGunUsed);//SS220 weapon overhaul
+        SubscribeAllEvent<GunCycleRequestEvent>(OnGunUsed); //SS220 weapon overhaul
     }
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)

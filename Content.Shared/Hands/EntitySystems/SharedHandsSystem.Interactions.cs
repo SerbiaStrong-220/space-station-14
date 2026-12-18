@@ -6,6 +6,7 @@ using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Localizations;
+using Content.Shared.SS220.Weapons.Ranged.Systems;
 using Robust.Shared.Input.Binding;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
@@ -15,6 +16,8 @@ namespace Content.Shared.Hands.EntitySystems;
 
 public abstract partial class SharedHandsSystem : EntitySystem
 {
+    [Dependency] protected GunUseSystem GunUse = default!; //SS220 weapon overhaul
+
     private void InitializeInteractions()
     {
         SubscribeAllEvent<RequestSetHandEvent>(HandleSetHand);
@@ -28,6 +31,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         SubscribeLocalEvent<HandsComponent, ExaminedEvent>(HandleExamined);
 
         CommandBinds.Builder
+            .Bind(ContentKeyFunctions.UseItemInHand, new PointerInputCmdHandler(TryReplaceUseItem, outsidePrediction: true)) //SS220 weapon overhaul
             .Bind(ContentKeyFunctions.UseItemInHand, InputCmdHandler.FromDelegate(HandleUseItem, handle: false, outsidePrediction: false))
             .Bind(ContentKeyFunctions.AltUseItemInHand, InputCmdHandler.FromDelegate(HandleAltUseInHand, handle: false, outsidePrediction: false))
             .Bind(ContentKeyFunctions.SwapHands, InputCmdHandler.FromDelegate(SwapHandsPressed, handle: false, outsidePrediction: false))
@@ -42,6 +46,15 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (session?.AttachedEntity != null)
             TryUseItemInHand(session.AttachedEntity.Value, true);
     }
+
+    //SS220 weapon overhaul begin
+    private bool TryReplaceUseItem(in PointerInputCmdHandler.PointerInputCmdArgs args)
+    {
+        return args.Session?.AttachedEntity is { } user
+            && TryGetActiveItem(user, out var held)
+            && GunUse.TryReplaceUseInHand(held.Value);
+    }
+    //SS220 weapon overhaul end
 
     private void HandleUseItem(ICommonSession? session)
     {
