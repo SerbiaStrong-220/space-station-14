@@ -11,6 +11,7 @@ namespace Content.Shared.Preferences
     public sealed class MsgUpdateCharacter : NetMessage
     {
         public override MsgGroups MsgGroup => MsgGroups.Command;
+        public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered; //SS220-character-preferences
 
         public int Slot;
         public HumanoidCharacterProfile Profile = default!;

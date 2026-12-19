@@ -12,6 +12,7 @@ using Content.Shared.Construction.Prototypes;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Players;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
@@ -33,7 +34,7 @@ namespace Content.Server.Preferences.Managers
     /// Sends <see cref="MsgPreferencesAndSettings"/> before the client joins the lobby.
     /// Receives <see cref="MsgSelectCharacter"/> and <see cref="MsgUpdateCharacter"/> at any time.
     /// </summary>
-    public sealed class ServerPreferencesManager : IServerPreferencesManager, IPostInjectInit
+    public sealed partial class ServerPreferencesManager : IServerPreferencesManager, IPostInjectInit //SS220-character-preferences
     {
         [Dependency] private readonly IServerNetManager _netManager = default!;
         [Dependency] private readonly IConfigurationManager _cfg = default!;
@@ -239,7 +240,7 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await _db.SaveSelectedCharacterIndexAsync(message.MsgChannel.UserId, message.SelectedCharacterIndex);
+                await QueueCharacterWrite(userId, () => _db.SaveSelectedCharacterIndexAsync(userId, index)); //SS220-character-preferences
             }
         }
 
@@ -279,8 +280,20 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
+            //SS220-character-preferences begin
             if (session != null && ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+            {
+                if (prefsData.UnverifiedProfiles is { } stored &&
+                    stored.TryGetValue(slot, out var saved) &&
+                    curPrefs.Characters.TryGetValue(slot, out var previous))
+                {
+                    profile = PreserveUnavailableSelections(saved, previous, profile);
+                    stored[slot] = profile;
+                }
+
+                await QueueCharacterWrite(userId, () => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            }
+            //SS220-character-preferences end
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)
@@ -335,19 +348,17 @@ namespace Content.Server.Preferences.Managers
 
             var arr = new Dictionary<int, HumanoidCharacterProfile>(curPrefs.Characters);
             arr.Remove(slot);
+            prefsData.UnverifiedProfiles?.Remove(slot); //SS220-character-preferences
 
             prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                if (nextSlot != null)
-                {
-                    await _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value);
-                }
-                else
-                {
-                    await _db.SaveCharacterSlotAsync(userId, null, slot);
-                }
+                //SS220-character-preferences begin
+                await QueueCharacterWrite(userId, () => nextSlot != null
+                    ? _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value)
+                    : _db.SaveCharacterSlotAsync(userId, null, slot));
+                //SS220-character-preferences end
             }
         }
 
@@ -424,6 +435,12 @@ namespace Content.Server.Preferences.Managers
             // And play time info is loaded concurrently from the DB with preferences.
             var prefsData = _cachedPlayerPrefs[session.UserId];
             DebugTools.Assert(prefsData.Prefs != null);
+
+            //SS220-character-preferences begin
+            if (session.ContentData()?.SponsorInfo == null && ShouldStorePrefs(session.Channel.AuthType))
+                prefsData.UnverifiedProfiles = prefsData.Prefs.Characters.ToDictionary(p => p.Key, p => CopyForStorage(p.Value));
+            //SS220-character-preferences end
+
             prefsData.Prefs = SanitizePreferences(session, prefsData.Prefs, _dependencies);
 
             prefsData.PrefsLoaded = true;
@@ -505,6 +522,11 @@ namespace Content.Server.Preferences.Managers
 
         private async Task<Preference> GetOrCreatePreferencesAsync(NetUserId userId, CancellationToken cancel)
         {
+            //SS220-character-preferences begin
+            if (_pendingCharacterWrites.TryGetValue(userId, out var pending))
+                await pending.WaitAsync(cancel);
+            //SS220-character-preferences end
+
             var prefs = await _db.GetPlayerPreferencesAsync(userId, cancel);
             if (prefs is null)
             {
@@ -548,6 +570,7 @@ namespace Content.Server.Preferences.Managers
         {
             public bool PrefsLoaded;
             public PlayerPreferences? Prefs;
+            public Dictionary<int, HumanoidCharacterProfile>? UnverifiedProfiles; //SS220-character-preferences
         }
 
         void IPostInjectInit.PostInject()
