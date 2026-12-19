@@ -20,7 +20,7 @@
   name: prisoner ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_prisoner.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_prisoner.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -28,7 +28,7 @@
   name: wired ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_emag.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_emag.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
@@ -36,7 +36,7 @@
   name: gold ID sticker
   components:
   - type: Sprite
-    sprite: SS220/Objects/Sponsor/Misc/IdStickers/card_appearance_gold.rsi
+    sprite: SS220/Objects/Sponsor/Misc/IdStickers/id_sticker_gold.rsi
 
 - type: entity
   parent: ShlepovendIdStickerBase
