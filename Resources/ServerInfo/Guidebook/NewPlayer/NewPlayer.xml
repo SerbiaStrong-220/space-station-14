@@ -1,42 +1,35 @@
 <Document>
 # Добро пожаловать в Space Station 14!
 
-Вы только что заступили на смену на борту космической станции Nanotrasen.
-Перед вами и вашими товарищами по экипажу стоит задача работать вместе, выживать и веселиться!
+<!-- SS220-guidebook-settings begin -->Вы заступили на смену на борту космической станции Nanotrasen. Вместе с экипажем вам предстоит выполнять свою работу и справляться с тем, что случится на станции.
 
-[bold]Соблюдайте все правила сервера.[/bold] Вы можете задавать вопросы или сообщать о нарушениях правил команде [color=#EB2D3A][bold]администраторов[/bold][/color], используя [bold]меню помощи администратора[/bold]. ([italic]доступно по нажатию [/italic][color=yellow][bold][keybind="OpenAHelp"/][/bold][/color])
+[bold]Соблюдайте правила сервера.[/bold] Чтобы задать вопрос администраторам или сообщить о нарушении, откройте меню помощи клавишей [color=yellow][bold][keybind="OpenAHelp"/][/bold][/color].
 
-Более подробные руководства по [italic]определённым должностям[/italic] и [italic]механикам[/italic] можно найти [textlink="здесь." link="SS14"/]
+Руководства по должностям и игровым механикам собраны в разделе [textlink="Станции и смены" link="SS14"/].
 
-Это руководство можно открыть в любой момент, используя [color=yellow][bold][keybind="OpenGuidebook"][/bold][/color].
+Чтобы снова открыть гайдбук, нажмите [color=yellow][bold][keybind="OpenGuidebook"/][/bold][/color].
 
-## Основные элементы управления
-Ниже перечислены элементы управления, которые понадобятся вам для обычной игры:
+## Клавиши и настройки перед первой сменой
+Активное блокирование включается сочетанием [color=yellow][bold][keybind="ToggleActiveBlocking"/][/bold][/color]. Затвору нужно назначить клавишу вручную. На странице [textlink="Управление" link="Controls"/] описаны эти действия и есть кнопка перехода к привязкам клавиш.
 
-- Бегайте, используя [color=yellow][bold][keybind="MoveUp"][keybind="MoveLeft"][keybind="MoveDown"][keybind="MoveRight"][/bold][/color]. Зажмите [color=yellow][bold][keybind="Walk"][/bold][/color] для ходьбы.
+В разделе [textlink="Настройки игры" link="SS220PlayerSettings"/] описано, как настроить озвучку, размер интерфейса и режим ходьбы.
 
-- Изучите окружающий мир с помощью [color=yellow][bold][keybind="ExamineEntity"][/bold][/color]
+## Основные действия
 
-- Взаимодействуйте с миром с помощью [color=yellow][bold][keybind="Use"][/bold][/color]
+- Двигайтесь клавишами [color=yellow][bold][keybind="MoveUp"/][keybind="MoveLeft"/][keybind="MoveDown"/][keybind="MoveRight"/][/bold][/color]. Удерживайте [color=yellow][bold][keybind="Walk"/][/bold][/color], чтобы идти шагом.
 
-- Наведите курсор на объект и нажмите [color=yellow][bold][keybind="UseSecondary"][/bold][/color], чтобы увидеть [italic]контекстное меню[/italic], которое содержит дополнительные взаимодействия
+- Осматривайте объекты клавишей [color=yellow][bold][keybind="ExamineEntity"/][/bold][/color].
 
-- Меняйте руки, используя [color=yellow][bold][keybind="SwapHands"][/bold][/color] и активируйте текущий удерживаемый предмет с помощью [color=yellow][bold][keybind="ActivateItemInHand"][/bold][/color]
+- Нажмите [color=yellow][bold][keybind="Use"/][/bold][/color], чтобы взаимодействовать с объектом под курсором, или [color=yellow][bold][keybind="UseSecondary"/][/bold][/color], чтобы открыть его контекстное меню.
 
-- Положите предмет кнопкой [color=yellow][bold][keybind="Drop"][/bold][/color] или бросьте его, используя [color=yellow][bold][keybind="ThrowItemInHand"][/bold][/color]
+- Меняйте активную руку клавишей [color=yellow][bold][keybind="SwapHands"/][/bold][/color]. Используйте предмет в активной руке клавишей [color=yellow][bold][keybind="ActivateItemInHand"/][/bold][/color].
 
-- Тяните и отпускайте предметы с помощью [color=yellow][bold][keybind="TryPullObject"][/bold][/color] и [color=yellow][bold][keybind="ReleasePulledObject"][/bold][/color]
+- Положите предмет на пол клавишей [color=yellow][bold][keybind="Drop"/][/bold][/color] или бросьте его клавишей [color=yellow][bold][keybind="ThrowItemInHand"/][/bold][/color].
 
-Более подробный список можно найти на странице [textlink="управление" link="Controls"].
+- Возьмите предмет на перетаскивание клавишей [color=yellow][bold][keybind="TryPullObject"/][/bold][/color] и отпустите его клавишей [color=yellow][bold][keybind="ReleasePulledObject"/][/bold][/color].
 
 ## Что такое SS14?
-Space Station 14 это многопользовательская игра о паранойе и хаосе на космической станции и ремейк культовой классической Space Station 13.
+Space Station 14 — многопользовательская ролевая игра о жизни на космической станции, созданная по мотивам Space Station 13. В каждой смене десятки игроков берут на себя разные должности, поддерживают работу станции и справляются с угрозами.
 
-Присоединяйтесь к десяткам других игроков на искусно спроектированной и смоделированной космической станции, погружаясь в ролевую игру и справляясь с угрозами на своем пути.
-
-SS14 - это [italic]игра с открытым исходным кодом[/italic], разработанная такими же людьми,[bold]как и вы![/bold].
-Она получает [color=lime]ежедневные обновления[/color] и временами может быть [color=#EB2D3A][bold]нестабильной.[/bold][/color].
-
-[italic]Если вы хотите сообщать об ошибках или помогать в разработке, присоединяйтесь к discord и узнайте, с чего начать.[/italic]
-
-</Document>
+Игра развивается как проект с открытым исходным кодом. В Discord сообщества можно сообщить об ошибке или узнать, как помочь разработке.
+<!-- SS220-guidebook-settings end --></Document>
