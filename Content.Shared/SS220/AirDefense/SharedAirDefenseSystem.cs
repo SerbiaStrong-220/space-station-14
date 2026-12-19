@@ -87,29 +87,28 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
         return true;
     }
 
-    private bool ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target, float range)
+    private void ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target, float range)
     {
         if (!TryComp<GunComponent>(ent, out var gun))
-            return false;
+            return;
+
+        if (!_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target))
+            return;
 
         var targetCoords = Transform(target).Coordinates;
         if (!_interaction.InRangeUnobstructed(ent, targetCoords, range, CollisionGroup.Opaque, uid => uid == target))
-            return false;
-
-        if (!_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target))
-            return false;
+            return;
 
         if (!_gun.AttemptShoot(ent, (ent.Owner, gun), targetCoords))
-            return false;
+            return;
 
         RotateToTarget(ent, target);
 
         if (_random.Prob(ent.Comp.CurrentMissProbability))
-            return false;
+            return;
 
         PredictedSpawnAtPosition(EffectEmpPulse, targetCoords);
         _destructible.DestroyEntity(target);
-        return true;
     }
 
     private void RotateToTarget(EntityUid uid, EntityUid target)
