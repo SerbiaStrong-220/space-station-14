@@ -46,6 +46,7 @@
   blacklist:
     components:
     - Ipc
+    - Nucleation #SS220-nucleation
   # SS220-IPC end
   components:
     - type: Unrevivable
@@ -92,6 +93,11 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - TraitStatusEffectPainNumbness
+  #SS220-nucleation-bgn
+  blacklist:
+    components:
+    - Nucleation
+  #SS220-nucleation-end
 
 - type: trait
   id: Hemophilia
@@ -102,6 +108,7 @@
   blacklist:
     components:
     - Ipc
+    - Nucleation #SS220-nucleation
   # SS220-IPC end
   specials:
   - !type:ApplyStatusEffectSpecial

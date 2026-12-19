@@ -47,8 +47,7 @@ public sealed partial class SuperMatterSystem
 
     private void OnHandInteract(Entity<SuperMatterComponent> entity, ref InteractHandEvent args)
     {
-        entity.Comp.Matter += MatterNondimensionalization;
-        ConsumeObject(args.User, entity, true);
+        ConsumeObject(args.User, entity, true, MatterNondimensionalization);
     }
 
     private void OnItemInteract(Entity<SuperMatterComponent> entity, ref InteractUsingEvent args)
@@ -60,7 +59,6 @@ public sealed partial class SuperMatterSystem
                 return;
         }
 
-        entity.Comp.Matter += MatterNondimensionalization / 8f;
         ConsumeObject(args.Used, entity);
     }
 
@@ -72,7 +70,7 @@ public sealed partial class SuperMatterSystem
             && MetaData(args.OtherEntity).EntityPrototype != null
             && MetaData(args.OtherEntity).EntityPrototype!.ID == entity.Comp.ConsumeResultEntityPrototype)
             return;
-        entity.Comp.Matter += MatterNondimensionalization / 8f;
+
         if (TryComp<ProjectileComponent>(args.OtherEntity, out var projectile))
         {
             entity.Comp.InternalEnergy += CHEMISTRY_POTENTIAL_BASE * MathF.Max(2f * (float)projectile.Damage.GetTotal(), 0f);

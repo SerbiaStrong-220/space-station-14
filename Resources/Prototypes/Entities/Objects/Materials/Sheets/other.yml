@@ -208,6 +208,27 @@
   name: uranium
   suffix: Full
   components:
+  #SS220-nucleation begin
+  # Refined uranium adds to the nutrition and healing shared with raw ore.
+  - type: TriggerOnIngested
+    keyOut: RefinedUranium
+  - type: EntityEffectOnTrigger
+    keysIn: [ RefinedUranium ]
+    targetUser: true
+    effects:
+    - !type:SatiateHunger
+      factor: 10
+      conditions:
+      - !type:ComponentCondition
+        components: [Nucleation]
+    - !type:EvenHealthChange
+      conditions:
+      - !type:ComponentCondition
+        components: [Nucleation]
+      damage:
+        Brute: -3
+        Burn: -3
+  #SS220-nucleation end
   - type: Material
   - type: Edible
     transferAmount: 10

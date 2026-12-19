@@ -16,6 +16,7 @@
     - !type:SpeciesRequirement #SS220-jobbans begin
       inverted: true
       species:
+      - Nucleation
       - Felinid #SS220-jobbans end
   startingGear: SeniorOfficerGear
   experienceDefinition: SecuritySeniorRoleExperience

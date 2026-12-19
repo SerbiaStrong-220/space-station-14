@@ -206,3 +206,12 @@
     Heat: 1.4
     Shock: 1.4
     Caustic: 1.4
+
+- type: damageModifierSet
+  id: Nucleation
+  coefficients:
+    Blunt: 2
+    Slash: 2
+    Piercing: 2
+    Heat: 0.5
+    Shock: 0.5

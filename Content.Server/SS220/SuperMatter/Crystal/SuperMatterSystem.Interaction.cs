@@ -13,7 +13,11 @@ public sealed partial class SuperMatterSystem
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    public void ConsumeObject(EntityUid targetUid, Entity<SuperMatterComponent> crystal, bool spawnEntity = false)
+    public void ConsumeObject(
+        EntityUid targetUid,
+        Entity<SuperMatterComponent> crystal,
+        bool spawnEntity = false,
+        float matter = MatterNondimensionalization / 8f)
     {
         if (HasComp<SuperMatterImmuneComponent>(targetUid))
             return;
@@ -29,6 +33,7 @@ public sealed partial class SuperMatterSystem
             return;
 
         var (crystalUid, smComp) = crystal;
+        smComp.Matter += matter;
 
         if (!smComp.Activated)
         {

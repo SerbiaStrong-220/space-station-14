@@ -19,6 +19,7 @@
   </Box>
   <Box>
     <GuideEntityEmbed Entity="AppearanceVulpkanin" Caption="Vulpkanin"/>
+    <GuideEntityEmbed Entity="AppearanceNucleation" Caption="Нуклеат"/> <!-- SS220-nucleation -->
   </Box>
 
 </Document>
