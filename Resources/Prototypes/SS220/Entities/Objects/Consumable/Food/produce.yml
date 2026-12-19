@@ -192,6 +192,9 @@
   components:
   - type: Sprite
     state: shawarmaGrill
+  - type: Construction
+    graph: Shawarma
+    node: shawarma
 
 - type: entity
   name: banana flapjack

@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Maps;
 using Content.Shared.SS220.Language;
+using Content.Shared.SS220.SupaKitchen;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
@@ -49,6 +50,7 @@ namespace Content.Shared.Entry
             InitTileDefinitions();
             Dependencies.Resolve<MarkingManager>().Initialize();
             Dependencies.Resolve<LanguageManager>().Initialize(); // SS220 languages
+            Dependencies.Resolve<SupaRecipeManager>().Initialize(); // SS220 Supa Kitchen
 
 #if DEBUG
             _configurationManager.OverrideDefault(CVars.NetFakeLagMin, 0.075f);
