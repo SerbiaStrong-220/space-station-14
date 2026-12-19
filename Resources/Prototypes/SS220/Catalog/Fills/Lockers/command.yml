@@ -15,12 +15,29 @@
         - id: ClothingHeadHelmetTactical
         - id: RubberStampBlueShield
         - id: JetpackMiniBlueFilled
-        - id: ExpensiveLighterShield
         - id: ClothingMaskGasBlueShield
-        - id: RubberStampBlueShield
-        - id: JetpackMiniBlueFilled
         - id: PinpointerCrew
         - id: BoxStationDeathRattleImplanter
+
+- type: entity
+  id: LockerBlueshieldFilledSetCase
+  suffix: Filled
+  parent: LockerBlueshield
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponDisabler
+        - id: MedkitAdvancedFilled
+        - id: ExpensiveLighterShield
+        - id: ClothingHeadHelmetTactical
+        - id: RubberStampBlueShield
+        - id: JetpackMiniBlueFilled
+        - id: ClothingMaskGasBlueShield
+        - id: PinpointerCrew
+        - id: BoxStationDeathRattleImplanter
+        - id: SetCaseBlueshieldPrimaryWeapon
 
 - type: entity
   parent: GunSafe
@@ -33,10 +50,7 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - id: WeaponEnergyGunRevolver
-        - id: WeaponBlasterKRS
-        - id: PowerCellBlaster
-          amount: 3
+        - id: SetCaseBlueshieldPrimaryWeapon
 
 - type: entity
   parent: GunSafe

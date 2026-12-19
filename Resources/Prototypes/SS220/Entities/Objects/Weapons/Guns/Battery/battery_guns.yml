@@ -105,7 +105,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: SS220/Shitspawn/FractWarEbent/Objects/Weapons/Guns/Battery/ert_blaster.rsi
+    sprite: SS220/Objects/Weapons/Guns/Battery/blaster.rsi
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -115,7 +115,7 @@
         map: ["enum.GunVisualLayers.MagUnshaded"]
         shader: unshaded
   - type: Clothing
-    sprite: SS220/Shitspawn/FractWarEbent/Objects/Weapons/Guns/Battery/ert_blaster.rsi
+    sprite: SS220/Objects/Weapons/Guns/Battery/blaster.rsi
     quickEquip: false
     slots:
       - Back
@@ -150,23 +150,23 @@
     unauthorizedUseEffects:
     - !type:Electrocute
   - type: Gun
-    selectedMode: Burst
+    selectedMode: SemiAuto
     availableModes:
-      - Burst
+      - SemiAuto
   - type: BatteryAmmoProvider
     proto: BulletBlasterBolt
-    fireCost: 62.5
+    fireCost: 33.33
   - type: BatteryWeaponFireModes
     fireModes:
       - proto: BulletBlasterBolt
         name: firemode-name-blaster
-        fireCost: 62.5
+        fireCost: 33.33
       - proto: BulletBlasterBoltPiercingWindow
         name: firemode-name-blaster-piercing-window
-        fireCost: 62.5
+        fireCost: 33.33
       - proto: BulletDisablerSmg
         name: firemode-name-disabler
-        fireCost: 40
+        fireCost: 20
   - type: ItemSlots
     slots:
       cell_slot:
