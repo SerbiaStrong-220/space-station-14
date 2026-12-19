@@ -4,6 +4,7 @@ using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Item;
+using Content.Shared.SS220.IdCardSticker;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Containers;
@@ -121,6 +122,9 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
 
         if (!PdaAndIdProtos.Contains(prototype))
             return;
+
+        if (_net.IsServer && target is { } card)
+            RemComp<AppliedIdCardStickerComponent>(card);
 
         ent.Comp.IdChosenProto = prototype;
         Dirty(ent);
