@@ -42,6 +42,9 @@ public sealed partial class AirDefenseComponent : Component
     [DataField]
     public EntityWhitelist Whitelist = new()
     {
-        Tags = ["AirDefenseTarget"]
+        Tags = new()
+        {
+            "AirDefenseTarget",
+        },
     };
 }

@@ -231,6 +231,35 @@
   name: meteor defense turret
   description: An automated laser turret that intercepts incoming meteors.
   components:
+  - type: Repairable
+    doAfterDelay: 10
+    allowSelfRepair: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Breakage" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
   - type: Machine
     board: MeteorDefenseTurretMachineCircuitboard
   - type: ResearchClient
@@ -313,10 +342,10 @@
       path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
   - type: BatteryAmmoProvider
     proto: BasicHitscan
-    fireCost: 100
+    fireCost: 600
   - type: Battery
     netsync: false
-    maxCharge: 1000
+    maxCharge: 6000
     startingCharge: 0
   - type: BatteryCharger
     voltage: Medium
@@ -324,7 +353,7 @@
   - type: PowerNetworkBattery
     canDischarge: false
     maxSupply: 0
-    maxChargeRate: 400
+    maxChargeRate: 300
   - type: NodeContainer
     examinable: true
     nodes:

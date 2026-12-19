@@ -106,7 +106,7 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
             return false;
 
         PredictedSpawnAtPosition(EffectEmpPulse, targetCoords);
-        _destructible.BreakEntity(target);
+        _destructible.DestroyEntity(target);
         return true;
     }
 
