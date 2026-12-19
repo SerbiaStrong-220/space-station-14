@@ -1,0 +1,98 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: SS220FreezeGun
+  suffix: Shitspawn
+  parent: BaseItem
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/FreezeGun/freeze_gun.rsi
+    layers:
+    - state: icon
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Weapons/gun_drop.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/SS220/Effects/Drop/laser.ogg
+      params:
+        volume: 2
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,1
+    storedOffset: 0,-5
+  - type: AmmoCounter
+  - type: Tag
+    tags:
+    - Sidearm
+  - type: Gun
+    fireRate: 1
+    projectileSpeed: 25
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+  - type: Battery
+    maxCharge: 1000
+    startingCharge: 1000
+  - type: BatteryAmmoProvider
+    proto: SS220FreezeGunProjectile
+    fireCost: 100
+  - type: GunKnowledgeRequirement
+    requiredKnowledges:
+    - ScienceKnowledge
+  - type: FreezeGun
+    freezeDurationSeconds: 5
+  - type: UserInterface
+    interfaces:
+      enum.FreezeGunUiKey.Key:
+        type: FreezeGunBoundUserInterface
+
+- type: entity
+  id: SS220FreezeGunProjectile
+  parent: BaseBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: FreezeGunProjectile
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    layers:
+    - state: ice
+      shader: unshaded
+  - type: Ammo
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.15,-0.3,0.15,0.3"
+        hard: false
+        mask:
+        - Opaque
+        - Impassable
+        - BulletImpassable
+  - type: Projectile
+    impactEffect: BulletImpactEffectDisabler
+    damage:
+      types:
+        Heat: 0
+    soundHit: null
+    forceSound: true
+  - type: TimedDespawn
+    lifetime: 1.0
+
+- type: entity
+  id: SS220FreezeGunIceVisual
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: FreezeGunIceVisual
+  - type: Sprite
+    drawdepth: Overlays
+    noRot: true
+    sprite: SS220/Effects/freeze_ice.rsi
+    state: ice
+  - type: Tag
+    tags:
+    - HideContextMenu
