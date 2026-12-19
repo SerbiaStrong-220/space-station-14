@@ -120,7 +120,7 @@ public sealed class AdminLogsEui : BaseEui
                 _logSendCancellation.Cancel();
                 _logSendCancellation.Dispose(); // SS220 check fix
                 _logSendCancellation = new CancellationTokenSource();
-                var filter = _filter = new LogFilter // SS220 check fix 
+                var filter = _filter = new LogFilter // SS220 check fix
                 {
                     CancellationToken = _logSendCancellation.Token,
                     Round = request.RoundId,
@@ -213,9 +213,9 @@ public sealed class AdminLogsEui : BaseEui
             if (logs != null)
                 _adminLogListPool.Return(logs);
         }
-        
     }
     // SS220 check fix end
+
     public override void Closed()
     {
         base.Closed();
@@ -229,7 +229,7 @@ public sealed class AdminLogsEui : BaseEui
 
     private async Task LoadFromDb(int roundId, LogFilter filter) // SS220 check fix
     {
-        // SS220 check fix begin 
+        // SS220 check fix begin
         if (!IsCurrentFilter(filter))
             return;
         // SS220 check fix end
@@ -241,7 +241,8 @@ public sealed class AdminLogsEui : BaseEui
         var count = _adminLogs.CountLogs(roundId);
         await Task.WhenAll(round, count);
 
-        // SS220 check fix. Neither old round metadata nor a closed window may update the active state.
+        // SS220 check fix begin
+        // Ignore metadata from a request superseded by a refresh or cancelled by closing the window.
         if (!IsCurrentFilter(filter))
             return;
         // SS220 check fix end
