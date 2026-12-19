@@ -76,6 +76,76 @@
                 "reveal": "silent"
             },
             "problemMatcher": "$msCompile"
+        },
+        //SS220-build-diagnostics begin
+        {
+            "label": "SS220: collect diagnostics",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "build",
+                "${input:ss220DiagnosticsProject}",
+                "--no-incremental",
+                "--tl:off",
+                "-p:GenerateFullPaths=true",
+                "-p:TreatWarningsAsErrors=false",
+                "-p:WarningsAsErrors=",
+                "-p:EnforceCodeStyleInBuild=true",
+                "-consoleloggerparameters:ForceNoAlign;NoSummary"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "DOTNET_CLI_UI_LANGUAGE": "en-US",
+                    "VSLANG": "1033"
+                }
+            },
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": {
+                "owner": "ss220-build",
+                "source": "SS220 build",
+                "applyTo": "allDocuments",
+                "fileLocation": "absolute",
+                "pattern": {
+                    "regexp": "^\\s*(?:\\d+>)?((?:[A-Za-z]:)?[\\\\/].*?[\\\\/]SS220[\\\\/].*?)\\((\\d+),(\\d+)(?:,\\d+,\\d+)?\\):\\s+(warning|error)\\s+(\\w+)\\s*:\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "code": 5,
+                    "message": 6
+                }
+            }
+        }
+        //SS220-build-diagnostics end
+    ],
+    //SS220-build-diagnostics begin
+    "inputs": [
+        {
+            "id": "ss220DiagnosticsProject",
+            "type": "pickString",
+            "description": "Проект для сбора диагностик SS220",
+            "options": [
+                {
+                    "label": "Клиент (и его зависимости)",
+                    "value": "Content.Client/Content.Client.csproj"
+                },
+                {
+                    "label": "Сервер (и его зависимости)",
+                    "value": "Content.Server/Content.Server.csproj"
+                },
+                {
+                    "label": "Всё решение (дольше)",
+                    "value": "SpaceStation14.slnx"
+                }
+            ],
+            "default": "Content.Client/Content.Client.csproj"
         }
     ]
+    //SS220-build-diagnostics end
 }

@@ -125,7 +125,7 @@ public sealed partial class RecordListEntry : PanelContainer
             if (record.LastCriminalRecord != null && record.LastCriminalRecord.RecordType != null)
             {
                 var statusType = _prototype.Index<CriminalStatusPrototype>(record.LastCriminalRecord.RecordType);
-                msg.AddMarkup($"[color={statusType.Color.ToHex()}][bold]{statusType.Name}[/bold][/color]: ");
+                msg.AddMarkupOrThrow($"[color={statusType.Color.ToHex()}][bold]{FormattedMessage.EscapeText(statusType.Name)}[/bold][/color]: ");
                 msg.AddText(record.LastCriminalRecord.Message);
                 CriminalStatusNote.Visible = true;
             }
@@ -160,9 +160,9 @@ public sealed partial class RecordListEntry : PanelContainer
         departments.Sort((a, b) => a.Sort.CompareTo(b.Sort));
 
         foreach (var department in from department in departments
-            from jobId in department.Roles
-            where jobId == jobPrototypeId
-            select department)
+                                   from jobId in department.Roles
+                                   where jobId == jobPrototypeId
+                                   select department)
         {
             // make brighter cuz pure red/blue are too dark to be readable
             var color = department.Color;
