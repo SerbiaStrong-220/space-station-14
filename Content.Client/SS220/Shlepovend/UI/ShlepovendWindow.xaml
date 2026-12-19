@@ -42,8 +42,7 @@
                                     <RichTextLabel Name="FullName" SetWidth="200"/>
                                     <RichTextLabel Name="Tier" SetWidth="200" Modulate="#F3CB74"/>
                                     <RichTextLabel Name="Description" SetWidth="200" Modulate="#E2DED6"/>
-                                    <RichTextLabel Name="JobRestriction" SetWidth="200" Modulate="#D8BBA0"
-                                                   Text="{Loc 'shlepovend-job-restricted'}"/>
+                                    <RichTextLabel Name="JobRestriction" SetWidth="200" Modulate="#D8BBA0"/>
                                 </BoxContainer>
                             </ScrollContainer>
                             <Button Name="Buy" Margin="6 0 6 6" SetHeight="32"/>

@@ -275,7 +275,15 @@ public sealed partial class ShlepovendWindow : FancyWindow
         var subscription = Loc.GetString("shlepovend-required-tier", ("tier", item.RewardGroup.Name));
         Tier.SetMarkup($"[bold]{FormattedMessage.EscapeText(subscription)}[/bold]");
         Description.SetMessage(item.Description);
-        JobRestriction.Visible = item.RewardGroup.RequiredJobs.ContainsKey(item.ItemPrototypeId);
+        if (item.RewardGroup.RequiredJobs.TryGetValue(item.ItemPrototypeId, out var jobs))
+        {
+            var names = jobs.Select(job => _prototype.Index(job).LocalizedName).Order();
+            JobRestriction.SetMessage(Loc.GetString("shlepovend-allowed-jobs", ("jobs", string.Join(", ", names))));
+            JobRestriction.Visible = true;
+        }
+        else
+            JobRestriction.Visible = false;
+
         DetailsScroll.VScroll = 0;
         UpdateBuyButton();
     }

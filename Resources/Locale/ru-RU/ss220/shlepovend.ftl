@@ -17,6 +17,7 @@ shlepovend-price = { $tokens } { $tokens ->
     }
 
 shlepovend-job-restricted = Этот предмет доступен только на определённых должностях.
+shlepovend-allowed-jobs = Доступно на должностях: { $jobs }
 
 shlepovend-search = Поиск
 shlepovend-no-results = Ничего не найдено. Измените категорию или условия поиска.
