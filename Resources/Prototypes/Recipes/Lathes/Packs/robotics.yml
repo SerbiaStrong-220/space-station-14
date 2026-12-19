@@ -44,6 +44,7 @@
   - BorgModuleAdvancedMining
   - BorgModuleFireAxe #SS220 Borg Modules
   - BorgModuleProtoKineticAccelerator #SS220 Borg Modules
+  - BorgModuleSurgery #SS220-surgery-update
 
 - type: latheRecipePack
   id: MechParts

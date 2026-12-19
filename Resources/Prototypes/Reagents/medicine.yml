@@ -32,6 +32,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      #SS220-surgery-update end
       - !type:HealthChange
         damage:
           types:
@@ -86,6 +90,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      #SS220-surgery-update end
       - !type:AdjustReagent
         reagent: Histamine
         amount: -3.0
@@ -112,6 +120,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      #SS220-surgery-update end
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrunk
         time: 18.0 #SS220 ethylredoxrazine buff
@@ -191,6 +203,29 @@
   metabolisms:
     Bloodstream:
       effects:
+        #SS220-surgery-update begin
+        # treats every damaged organ in cryo, a failed one needs surgery
+        - !type:ReducePathologyStacks
+          pathology: HeartDamage
+          conditions:
+          - !type:TemperatureCondition
+            max: 213.0
+        - !type:ReducePathologyStacks
+          pathology: LungDamage
+          conditions:
+          - !type:TemperatureCondition
+            max: 213.0
+        - !type:ReducePathologyStacks
+          pathology: LiverDamage
+          conditions:
+          - !type:TemperatureCondition
+            max: 213.0
+        - !type:ReducePathologyStacks
+          pathology: StomachDamage
+          conditions:
+          - !type:TemperatureCondition
+            max: 213.0
+        #SS220-surgery-update end
         - !type:EvenHealthChange
           conditions:
           - !type:TemperatureCondition
@@ -266,6 +301,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LungDamage
+      #SS220-surgery-update end
       - !type:HealthChange
         damage:
           types:
@@ -292,6 +331,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LungDamage
+      #SS220-surgery-update end
       - !type:HealthChange
         damage:
           types:
@@ -326,6 +369,12 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSurgicalAnalgesia
+        type: Add
+        time: 5
+      #SS220-surgery-update end
       - !type:AdjustReagent
         conditions:
         - !type:ReagentCondition
@@ -458,6 +507,12 @@
     Bloodstream:
       metabolismRate: 0.1 # Smaller doses stabilize critical people for longer. Gives it a specific usecase as to not be entirely outclassed by dex+
       effects:
+      #SS220-surgery-update begin
+      # treats a damaged heart slowly but for long, a failed one needs surgery
+      - !type:ReducePathologyStacks
+        pathology: HeartDamage
+        stacks: 0.02
+      #SS220-surgery-update end
       - !type:HealthChange
         conditions:
           # they gotta be in crit first
@@ -638,6 +693,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LungDamage
+      #SS220-surgery-update end
       - !type:EvenHealthChange
         damage:
           Brute: -1.75
@@ -744,6 +803,11 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      # treats a stomach burnt by acid, a failed one needs surgery
+      - !type:ReducePathologyStacks
+        pathology: StomachDamage
+      #SS220-surgery-update end
       - !type:HealthChange
         damage:
           types:
@@ -763,6 +827,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      #SS220-surgery-update end
       - !type:HealthChange
         damage:
           types:
@@ -881,6 +949,17 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      # treats every damaged organ, a failed one needs surgery
+      - !type:ReducePathologyStacks
+        pathology: HeartDamage
+      - !type:ReducePathologyStacks
+        pathology: LungDamage
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      - !type:ReducePathologyStacks
+        pathology: StomachDamage
+      #SS220-surgery-update end
       - !type:EvenHealthChange
         damage:
           Burn: -2
@@ -899,6 +978,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+      #SS220-surgery-update end
       - !type:EvenHealthChange
         conditions:
         - !type:ReagentCondition
@@ -957,6 +1040,10 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      - !type:ReducePathologyStacks
+        pathology: RetinaDamage
+      #SS220-surgery-update end
       - !type:EyeDamage
       - !type:ChemRemoveHallucinationsEffect #SS220
 
@@ -1344,6 +1431,14 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-surgery-update begin
+      # treats a damaged liver in cryo, a failed one needs surgery
+      - !type:ReducePathologyStacks
+        pathology: LiverDamage
+        conditions:
+        - !type:TemperatureCondition
+          max: 213.0
+      #SS220-surgery-update end
       - !type:EvenHealthChange
         conditions:
         - !type:TemperatureCondition

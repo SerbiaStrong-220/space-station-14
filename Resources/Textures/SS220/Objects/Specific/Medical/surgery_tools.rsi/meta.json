@@ -38,6 +38,18 @@
     },
     {
       "name": "direct-defibrillator"
+    },
+    {
+      "name": "bonesetter"
+    },
+    {
+      "name": "adv_retractor"
+    },
+    {
+      "name": "e_cautery"
+    },
+    {
+      "name": "shears"
     }
   ]
 }
