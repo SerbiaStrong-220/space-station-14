@@ -1,0 +1,106 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Наборы фраз металлодетектора. Ключи локализации нумеруются с единицы,
+# поэтому одиночные реплики тоже получают суффикс -1.
+
+- type: localizedDataset
+  id: MetalDetectorContraband
+  values:
+    prefix: metaldetector-contraband-
+    count: 4
+
+- type: localizedDataset
+  id: MetalDetectorSecret
+  values:
+    prefix: metaldetector-announce-goodboy-
+    count: 4
+
+- type: localizedDataset
+  id: MetalDetectorTaunt
+  values:
+    prefix: metaldetector-taunt-
+    count: 5
+
+- type: localizedDataset
+  id: MetalDetectorGreetingCaptain
+  values:
+    prefix: metaldetector-job-captain-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingHop
+  values:
+    prefix: metaldetector-job-hop-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingCe
+  values:
+    prefix: metaldetector-job-ce-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingCmo
+  values:
+    prefix: metaldetector-job-cmo-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingRd
+  values:
+    prefix: metaldetector-job-rd-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingHos
+  values:
+    prefix: metaldetector-job-hos-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingQm
+  values:
+    prefix: metaldetector-job-qm-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingClown
+  values:
+    prefix: metaldetector-clown-good-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingNtrep
+  values:
+    prefix: metaldetector-job-ntrep-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorGreetingCentcom
+  values:
+    prefix: metaldetector-job-centcom-
+    count: 5
+
+- type: localizedDataset
+  id: MetalDetectorContrabandCaptain
+  values:
+    prefix: metaldetector-contraband-captain-
+    count: 3
+
+- type: localizedDataset
+  id: MetalDetectorContrabandNtrep
+  values:
+    prefix: metaldetector-contraband-ntrep-
+    count: 3
+
+- type: localizedDataset
+  id: MetalDetectorContrabandClown
+  values:
+    prefix: metaldetector-clown-bad-
+    count: 1
+
+- type: localizedDataset
+  id: MetalDetectorContrabandCentcom
+  values:
+    prefix: metaldetector-contraband-centcom-
+    count: 5
