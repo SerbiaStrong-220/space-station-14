@@ -60,7 +60,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
             return;
         }
 
-        if (!_protoManager.Resolve(encryptionKey.DefaultFrequencyChannel, out var radioChannelPrototype))
+        if (!ProtoMan.Resolve(encryptionKey.DefaultFrequencyChannel, out var radioChannelPrototype))
             return;
 
         entity.Comp.LowerFrequencyBorder = radioChannelPrototype.MinFrequency;
@@ -82,7 +82,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
                 continue;
             }
 
-            if (!_protoManager.TryIndex(encryptionKey.DefaultFrequencyChannel, out var radioChannelPrototype))
+            if (!ProtoMan.TryIndex(encryptionKey.DefaultFrequencyChannel, out var radioChannelPrototype))
             {
                 Log.Error($"EncryptionKey {ToPrettyString(keyEntity)} must have DefaultRadioChannel and that channel must be marked with FrequencyRadio=true in its proto");
                 continue;

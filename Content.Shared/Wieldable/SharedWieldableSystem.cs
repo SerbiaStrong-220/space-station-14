@@ -41,6 +41,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private UseDelaySystem _delay = default!;
+    [Dependency] private PullingSystem _pull = default!; //ss220 weild fix
 
     public override void Initialize()
     {

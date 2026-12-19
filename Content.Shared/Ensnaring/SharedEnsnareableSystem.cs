@@ -63,7 +63,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess || args.Hands == null)
             return;
 
-        if (!ent.Comp.IsEnsnared)
+        if (!IsEnsnared(ent.Owner))
             return;
 
         var target = args.Target;
@@ -74,7 +74,10 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
             Text = Loc.GetString("ensnare-component-try-free-verb"),
             Act = () =>
             {
-                foreach (var entity in ent.Comp.Container.ContainedEntities)
+                if (ent.Comp.Container is not { } container)
+                    return;
+
+                foreach (var entity in container.ContainedEntities)
                 {
                     if (!TryComp<EnsnaringComponent>(entity, out var ensnaring))
                         continue;

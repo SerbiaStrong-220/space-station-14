@@ -67,7 +67,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
             //SS220 Add Multifaze gun begin
             var text = string.Empty;
 
-            if (_prototypeManager.TryIndex<EntityPrototype>(fireMode.Prototype, out var entProto))
+            if (ProtoMan.TryIndex<EntityPrototype>(fireMode.Prototype, out var entProto))
             {
                 text = fireMode.FireModeName ?? entProto.Name;
             }
@@ -131,7 +131,7 @@ public sealed partial class BatteryWeaponFireModesSystem : EntitySystem
         if (ProtoMan.TryIndex<EntityPrototype>(fireMode.Prototype, out var prototype))
         {
             if (TryComp<AppearanceComponent>(ent, out var appearance))
-                _appearanceSystem.SetData(ent, BatteryWeaponFireModeVisuals.State, entProto.ID, appearance);
+                _appearanceSystem.SetData(ent, BatteryWeaponFireModeVisuals.State, prototype.ID, appearance);
 
             if (user != null && fireMode.FireModeName != null)
                 _popupSystem.PopupClient(Loc.GetString("gun-set-fire-mode-popup", ("mode", Loc.GetString(fireMode.FireModeName))), ent, user.Value);
