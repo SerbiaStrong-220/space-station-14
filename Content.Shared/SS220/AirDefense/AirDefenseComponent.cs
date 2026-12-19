@@ -39,7 +39,7 @@ public sealed partial class AirDefenseComponent : Component
     public float CurrentMissProbability;
 
     /// <summary>
-    /// Whitelist for entity which collide  with `airDefence` fixture to be targeted
+    /// Whitelist for entity which collide  with `airDefense` fixture to be targeted
     /// </summary>
     [DataField]
     public EntityWhitelist Whitelist = new()
