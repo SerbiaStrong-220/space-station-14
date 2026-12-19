@@ -8,6 +8,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Silicons.Bots;
+using Content.Shared.SS220.Silicons.Bots; //SS220-medibot2.0
 using Content.Shared.Emag.Components;
 using Content.Shared.Stealth.Components;
 using Robust.Shared.Containers;
@@ -72,6 +73,16 @@ public sealed partial class PickNearbyInjectableOperator : HTNOperator
         if (!_entManager.TryGetComponent<MedibotComponent>(owner, out var medibot))
             return (false, null);
 
+        //SS220-medibot2.0 begin
+        MedibotModeComponent? modeComp = null;
+        if (_entManager.TryGetComponent<MedibotModeComponent>(owner, out modeComp))
+        {
+            var modeRadius = modeComp.Radii.GetValueOrDefault(modeComp.Mode, 0f);
+            if (modeRadius <= 0f)
+                return (false, null);
+        }
+        //SS220-medibot2.0 end
+
         var stealthQuery = _entManager.GetEntityQuery<StealthComponent>(); //ss220 medibot inject in stealth entity fix
 
         if (!blackboard.TryGetValue<IEnumerable<KeyValuePair<EntityUid, float>>>("TargetList", out var patients, _entManager))
@@ -96,6 +107,20 @@ public sealed partial class PickNearbyInjectableOperator : HTNOperator
                     continue;
                 }
                 //ss220 medibot inject in stealth entity fix end
+
+                //SS220-medibot2.0 begin
+                if (modeComp != null)
+                {
+                    var modeRadius = modeComp.Radii.GetValueOrDefault(modeComp.Mode, 0f);
+                    if (modeRadius <= 0f)
+                        continue;
+
+                    var ownerPos = _entManager.GetComponent<TransformComponent>(owner).WorldPosition;
+                    var targetPos = _entManager.GetComponent<TransformComponent>(entity).WorldPosition;
+                    if ((targetPos - ownerPos).Length() > modeRadius)
+                        continue;
+                }
+                //SS220-medibot2.0 end
 
                 // no treating dead bodies
                 if (!_medibot.TryGetTreatment(medibot, state.CurrentState, out var treatment))
