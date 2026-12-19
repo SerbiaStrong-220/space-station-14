@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Artwork by SS220 project contributors. DMI states converted to RSI. Sources: https://github.com/ss220club/BandaStation/blob/master/modular_bandastation/objects/icons/obj/effects/reagent_fillings.dmi; https://github.com/ss220club/BandaStation/blob/master/modular_bandastation/objects/icons/obj/items/reagent_containers.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "fill-1"
+    },
+    {
+      "name": "fill-2"
+    }
+  ]
+}

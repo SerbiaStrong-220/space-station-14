@@ -1,0 +1,82 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  abstract: true
+  parent: BoxBaseSmall
+  id: ShlepovendWalletBase
+  suffix: Sponsor, Floppa
+  name: wallet
+  description: A small wallet for cash, cards, and papers.
+  components:
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    whitelist:
+      components:
+      - Cash
+      - IdCard
+      tags:
+      - Paper
+
+- type: entity
+  parent: ShlepovendWalletBase
+  id: ShlepovendWallet
+  name: leather wallet
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet.rsi
+
+- type: entity
+  parent: ShlepovendWalletBase
+  id: ShlepovendWalletWYCI
+  name: W.Y.C.I. wallet
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_wyci.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_wyci.rsi
+  - type: Clothing
+    slots: [IDCARD]
+
+- type: entity
+  parent: ShlepovendWalletBase
+  id: ShlepovendWalletNTBanda
+  name: NT wallet
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_nt.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_nt.rsi
+  - type: Clothing
+    slots: [IDCARD]
+
+- type: entity
+  parent: ShlepovendWalletBase
+  id: ShlepovendWalletUSSPBanda
+  name: USSP wallet
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_usspbanda.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_usspbanda.rsi
+  - type: Clothing
+    slots: [IDCARD]
+
+- type: entity
+  parent: ShlepovendWalletBase
+  id: ShlepovendWalletUSSPBurgundy
+  name: burgundy USSP wallet
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_ussp.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_ussp.rsi
+  - type: Clothing
+    slots: [IDCARD]

@@ -8,8 +8,15 @@
     containers:
       entity_storage: !type:AllSelector
         children:
-        - !type:NestedSelector
-          tableId: AllSoapsTable
+        #SS220-janitorial-crate-arbitrage begin
+        - !type:GroupSelector
+          children:
+          - id: SoapNT
+            weight: 2
+          - id: Soap
+          - id: SoapHomemade
+          - id: SoapDeluxe
+        #SS220-janitorial-crate-arbitrage end
         - id: MopItem
         - id: MopBucketCubeWrapped
         - id: Bucket
