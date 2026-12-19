@@ -5,6 +5,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
 using Content.Shared.Players;
 using Content.Shared.Popups;
+using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.SS220.Shlepovend;
 using Robust.Server.Audio;
@@ -50,7 +51,14 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         return true;
     }
 
-    public void SendTokenCount(ICommonSession player)
+    private ProtoId<JobPrototype>? GetJob(EntityUid actor)
+    {
+        return _minds.TryGetMind(actor, out var mind, out _) && _jobs.MindTryGetJobId(mind, out var job)
+            ? job
+            : null;
+    }
+
+    private void SendState(ICommonSession player, ProtoId<JobPrototype>? job)
     {
         var contentPlayerData = player.ContentData();
         if (contentPlayerData == null)
@@ -64,7 +72,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
                 contentPlayerData.ShlepovendTokens = 0;
         }
 
-        RaiseNetworkEvent(new ShlepovendTokenAmountMsg() { Tokens = contentPlayerData.ShlepovendTokens.Value }, player);
+        RaiseNetworkEvent(new ShlepovendStateMsg { Tokens = contentPlayerData.ShlepovendTokens.Value, Job = job }, player);
     }
 
     // Reset token count on round restart
@@ -83,7 +91,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
     public void OnToggleInterface(Entity<ShlepovendComponent> entity, ref AfterActivatableUIOpenEvent args)
     {
         if (TryComp<ActorComponent>(args.User, out var actor) && actor.PlayerSession is { } session)
-            SendTokenCount(session);
+            SendState(session, GetJob(args.User));
     }
 
     public void OnPurchaseAttempt(Entity<ShlepovendComponent> entity, ref ShlepovendPurchaseMsg args)
@@ -126,12 +134,10 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         if (!gotRequiredRole)
             return;
 
-        if (groupProto.RequiredJobs.TryGetValue(args.ItemId, out var allowedJobs)
-            && (!_minds.TryGetMind(args.Actor, out var mind, out _)
-                || !_jobs.MindTryGetJobId(mind, out var job)
-                || job is not { } jobId
-                || !allowedJobs.Contains(jobId)))
+        var job = GetJob(args.Actor);
+        if (!IsJobAllowed(groupProto, args.ItemId, job))
         {
+            SendState(session, job);
             _popup.PopupEntity(Loc.GetString("shlepovend-job-restricted"), entity, args.Actor);
             return;
         }
@@ -145,7 +151,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         _hands.TryPickupAnyHand(args.Actor, item); //try put purchased item into hand
 
         contentData.ShlepovendTokens -= price;
-        SendTokenCount(session);
+        SendState(session, job);
         _audio.PlayPvs(entity.Comp.SoundVend, entity);
     }
 }

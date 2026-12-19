@@ -4,6 +4,7 @@ using System.Threading;
 using Content.Client.SS220.Discord;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
+using Content.Shared.Roles;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.Shlepovend;
@@ -33,7 +34,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private readonly CancellationTokenSource _timerCancelTokenSource = new();
     private string _boostyLink;
     private string _discordLink;
-    private int? _lastTokens = null;
+    private (int Tokens, ProtoId<JobPrototype>? Job)? _lastState;
     private SponsorTier[] _sponsorTiers = [];
 
     public ShlepovendWindow()
@@ -161,27 +162,35 @@ public sealed partial class ShlepovendWindow : FancyWindow
             tierText = Loc.GetString("shlepovend-subscription-level-unknown");
         SubscriptionLabel.Text = Loc.GetString("shlepovend-subscription-level", ("subscription", tierText));
 
-        if (_lastTokens == null || _lastTokens != tokens)
+        var state = (tokens, _shlepovendSys.Job);
+        if (_lastState != state)
         {
-            _lastTokens = tokens;
-            UpdateButtonAvailabiity();
+            _lastState = state;
+            UpdateButtonAvailability();
         }
     }
 
-    private void UpdateButtonAvailabiity()
+    private void UpdateButtonAvailability()
     {
         var notAvailableText = Loc.GetString("shlepovend-not-available");
         var notEnoughText = Loc.GetString("shlepovend-not-enough");
 
         foreach (var group in _groups)
         {
+            if (group.Group is not { } groupProto)
+                continue;
+
             foreach (var button in group.Buttons)
             {
-                var isEnough = button.Price <= _shlepovendSys.Tokens;
-                button.AvailableLabel.Visible = !(group.IsAvailable && isEnough);
-                button.Disabled = !group.IsAvailable || !isEnough;
+                if (button.ItemPrototypeId is not { } item)
+                    continue;
 
-                if (!group.IsAvailable)
+                var isEnough = button.Price <= _shlepovendSys.Tokens;
+                var jobAllowed = SharedShlepovendSystem.IsJobAllowed(groupProto, item, _shlepovendSys.Job);
+                button.Disabled = !group.IsAvailable || !jobAllowed || !isEnough;
+                button.AvailableLabel.Visible = button.Disabled;
+
+                if (!group.IsAvailable || !jobAllowed)
                     button.AvailableLabel.Text = notAvailableText;
                 else if (!isEnough)
                     button.AvailableLabel.Text = notEnoughText;
