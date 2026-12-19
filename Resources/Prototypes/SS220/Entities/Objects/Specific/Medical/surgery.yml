@@ -160,3 +160,28 @@
   - type: GuideHelp
     guides:
     - Surgery
+
+- type: entity
+  name: bone setter
+  id: BoneSetter
+  parent: Retractor
+  description: A surgical tool used for setting bones.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Medical/surgery_tools.rsi
+    state: bonesetter
+  - type: Item
+    heldPrefix: setter
+    storedRotation: 90
+  - type: Tag
+    tags:
+    - SurgeryTool
+  - type: SurgeryTool
+    failureDamage:
+      types:
+        Blunt: 8
+    toolType: Bonesetter
+    sound:
+      path: /Audio/SS220/Surgery/retractor.ogg
+      params:
+        variation: 0.125

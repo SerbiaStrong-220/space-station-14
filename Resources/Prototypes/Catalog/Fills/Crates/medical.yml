@@ -75,6 +75,7 @@
         - id: Drill
         - id: Saw
         - id: Hemostat
+        - id: BoneSetter #SS220-surgery-update
         - id: ClothingMaskSterile
 
 - type: entity

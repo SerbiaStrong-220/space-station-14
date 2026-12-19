@@ -9,7 +9,7 @@ using Content.Shared.SS220.Experience.Systems.Experience;
 using Content.Shared.SS220.Surgery.Graph;
 using Robust.Shared.Prototypes;
 
-namespace Content.Server.SS220.Surgery.Action;
+namespace Content.Server.SS220.Surgery.Actions;
 
 [DataDefinition]
 public sealed partial class ApplyDamageAction : ISurgeryGraphEdgeAction
@@ -35,8 +35,11 @@ public sealed partial class ApplyDamageAction : ISurgeryGraphEdgeAction
         if (DamageBonuses is not null && SkillTree is not null)
         {
             var experienceSystem = entityManager.System<ExperienceSystem>();
-            _ = experienceSystem.TryGetSkillTreeLevel(userUid, SkillTree, out var skillProto)
-                && DamageBonuses.TryGetValue(skillProto.Value, out modifier);
+            if (experienceSystem.TryGetSkillTreeLevel(userUid, SkillTree, out var skillProto) &&
+                DamageBonuses.TryGetValue(skillProto.Value, out var skillModifier))
+            {
+                modifier = skillModifier;
+            }
         }
 
         var damagableSystem = entityManager.System<DamageableSystem>();
