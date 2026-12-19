@@ -12,6 +12,8 @@ using Content.Shared.Power.EntitySystems;
 using Content.Shared.Prying.Components;
 using Content.Shared.Prying.Systems;
 using Content.Shared.SS220.Doors;
+using Content.Shared.SS220.CCVars;
+using Robust.Shared.Configuration;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Tools.Systems;
@@ -49,6 +51,8 @@ public abstract partial class SharedDoorSystem : EntitySystem
     [Dependency] protected readonly SharedPopupSystem Popup = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _powerReceiver = default!;
+
+    [Dependency] private IConfigurationManager _acousticConfiguration = default!; //SS220-acoustic-speech
 
     public static readonly ProtoId<TagPrototype> DoorBumpTag = "DoorBumpOpener";
 
@@ -377,15 +381,25 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!TryUseLubricant(uid))
         {
             if (predicted)
-                Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
+                Audio.PlayPredicted(door.OpenSound, uid, user, GetDoorSoundParams()); //SS220-acoustic-speech
             else if (_net.IsServer)
-                Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
+                Audio.PlayPvs(door.OpenSound, uid, GetDoorSoundParams()); //SS220-acoustic-speech
         }
         // SS220 Add door lubrication (end)
 
         if (lastState == DoorState.Emagging && TryComp<DoorBoltComponent>(uid, out var doorBoltComponent))
             SetBoltsDown((uid, doorBoltComponent), true, user, true);
     }
+
+    //SS220-acoustic-speech begin
+    private AudioParams GetDoorSoundParams()
+    {
+        var multiplier = MathF.Max(1f, _acousticConfiguration.GetCVar(CCVars220.AcousticRangeMultiplier));
+        return AudioParams.Default.WithVolume(-5)
+            .WithMaxDistance(AudioParams.Default.MaxDistance * multiplier)
+            .WithRolloffFactor(AudioParams.Default.RolloffFactor / multiplier);
+    }
+    //SS220-acoustic-speech end
 
     /// <summary>
     /// Called when the door is partially opened. The door becomes transparent and stops colliding with entities.
@@ -475,9 +489,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!TryUseLubricant(uid))
         {
             if (predicted)
-                Audio.PlayPredicted(door.CloseSound, uid, user, AudioParams.Default.WithVolume(-5));
+                Audio.PlayPredicted(door.CloseSound, uid, user, GetDoorSoundParams()); //SS220-acoustic-speech
             else if (_net.IsServer)
-                Audio.PlayPvs(door.CloseSound, uid, AudioParams.Default.WithVolume(-5));
+                Audio.PlayPvs(door.CloseSound, uid, GetDoorSoundParams()); //SS220-acoustic-speech
         }
         // SS220 Add door lubrication (end)
 

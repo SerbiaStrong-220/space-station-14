@@ -400,9 +400,9 @@ public abstract partial class SharedMoverController : VirtualController
 
                 if (!mover.Sprinting)
                 {
-                    const float softFootstepVolumeReduction = 8f;
+                    const float softFootstepVolumeReduction = 4f; //SS220-acoustic-speech
                     const float defaultMaxDistance = 15f;
-                    const float softFootstepDistanceMultiplier = 0.4f;
+                    const float softFootstepDistanceMultiplier = 0.8f; //SS220-acoustic-speech
 
                     soundModifier -= softFootstepVolumeReduction;
 
