@@ -8,4 +8,17 @@ namespace Content.Shared.SS220.Discord;
 public sealed class DiscordSponsorInfo
 {
     public SponsorTier[] Tiers { get; set; } = Array.Empty<SponsorTier>();
+
+    public static string? GetTierColor(SponsorTier tier)
+    {
+        return tier switch
+        {
+            SponsorTier.Shlopa => "#1f8b4c",
+            SponsorTier.BigShlopa => "#d877cf",
+            SponsorTier.HugeShlopa => "#ad1457",
+            SponsorTier.GoldenShlopa => "#ffd700",
+            SponsorTier.CriticalMassShlopa => "#74e7cd",
+            _ => null,
+        };
+    }
 }

@@ -35,11 +35,8 @@ public sealed class ShlepovendBoundUserInterface : BoundUserInterface
         _window?.Dispose();
     }
 
-    private void OnPurchase((ProtoId<ShlepaRewardGroupPrototype>, EntProtoId)? args)
+    private void OnPurchase(ProtoId<ShlepaRewardGroupPrototype> group, EntProtoId item)
     {
-        if (!args.HasValue)
-            return;
-
-        SendMessage(new ShlepovendPurchaseMsg() { GroupId = args.Value.Item1, ItemId = args.Value.Item2 });
+        SendMessage(new ShlepovendPurchaseMsg { GroupId = group, ItemId = item });
     }
 }

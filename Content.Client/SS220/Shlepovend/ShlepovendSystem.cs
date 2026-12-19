@@ -1,20 +1,30 @@
+using Content.Shared.Roles;
 using Content.Shared.SS220.Shlepovend;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.SS220.Shlepovend;
 
 public sealed class ShlepovendSystem : SharedShlepovendSystem
 {
-    public int Tokens { get; private set; } = 0;
+    public int Tokens { get; private set; }
+    public ProtoId<JobPrototype>? Job { get; private set; }
+    public event Action<bool>? StateChanged;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeNetworkEvent<ShlepovendTokenAmountMsg>(OnTokenAmountMsg);
+        SubscribeNetworkEvent<ShlepovendStateMsg>(OnState);
     }
 
-    private void OnTokenAmountMsg(ShlepovendTokenAmountMsg args)
+    private void OnState(ShlepovendStateMsg args)
     {
+        var jobChanged = Job != args.Job;
+        if (Tokens == args.Tokens && !jobChanged)
+            return;
+
         Tokens = args.Tokens;
+        Job = args.Job;
+        StateChanged?.Invoke(jobChanged);
     }
 }
