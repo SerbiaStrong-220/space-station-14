@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading;
 using Content.Server.Screens.Components;
 using Content.Server.Shuttles.Components;
@@ -144,6 +145,11 @@ public sealed partial class EmergencyShuttleSystem
 
     private void UpdateEmergencyConsole(float frameTime)
     {
+        //SS220-emergency-shuttle-departure-control begin
+        if (IsEmergencyDeparturePaused)
+            return;
+        //SS220-emergency-shuttle-departure-control end
+
         // Add some buffer time so eshuttle always first.
         var minTime = -(TransitTime - (_shuttle.DefaultStartupTime + _shuttle.DefaultTravelTime + 1f));
 
@@ -304,6 +310,13 @@ public sealed partial class EmergencyShuttleSystem
     private void OnEmergencyAuthorize(EntityUid uid, EmergencyShuttleConsoleComponent component, EmergencyShuttleAuthorizeMessage args)
     {
         var player = args.Actor;
+        //SS220-emergency-shuttle-departure-control begin
+        if (IsEmergencyDeparturePaused)
+        {
+            Popup.PopupCursor(Loc.GetString("emergency-shuttle-console-paused"), player, PopupType.Medium);
+            return;
+        }
+        //SS220-emergency-shuttle-departure-control end
 
         if (!_idSystem.TryFindIdCard(player, out var idCard) || !_reader.IsAllowed(idCard, uid))
         {
@@ -337,6 +350,7 @@ public sealed partial class EmergencyShuttleSystem
         // Realistically most of this shit needs moving to a station component so each station has their own emergency shuttle
         // and timer and all that jazz so I don't really care about debugging if it works on cleanup vs start.
         _announced = false;
+        _departureHolds.Clear(); //SS220-emergency-shuttle-departure-control
         ShuttlesLeft = false;
         _launchedShuttles = false;
         _consoleAccumulator = float.MinValue;
@@ -371,7 +385,11 @@ public sealed partial class EmergencyShuttleSystem
                 EmergencyConsoleUiKey.Key,
                 new EmergencyConsoleBoundUserInterfaceState()
                 {
-                    EarlyLaunchTime = EarlyLaunchAuthorized ? _timing.CurTime + TimeSpan.FromSeconds(_consoleAccumulator) : null,
+                    //SS220-emergency-shuttle-departure-control begin
+                    EarlyLaunchTime = EarlyLaunchAuthorized && !IsEmergencyDeparturePaused
+                        ? _timing.CurTime + TimeSpan.FromSeconds(_consoleAccumulator)
+                        : null,
+                    //SS220-emergency-shuttle-departure-control end
                     Authorizations = auths,
                     AuthorizationsRequired = component.AuthorizationsRequired,
                 }
@@ -380,11 +398,14 @@ public sealed partial class EmergencyShuttleSystem
 
     private bool CheckForLaunch(EmergencyShuttleConsoleComponent component)
     {
-        if (component.AuthorizedEntities.Count < component.AuthorizationsRequired || EarlyLaunchAuthorized)
+        //SS220-emergency-shuttle-departure-control begin
+        if (IsEmergencyDeparturePaused ||
+            component.AuthorizedEntities.Count < component.AuthorizationsRequired ||
+            EarlyLaunchAuthorized)
             return false;
 
-        EarlyLaunch();
-        return true;
+        return EarlyLaunch();
+        //SS220-emergency-shuttle-departure-control end
     }
 
     /// <summary>
@@ -392,13 +413,26 @@ public sealed partial class EmergencyShuttleSystem
     /// </summary>
     public bool EarlyLaunch()
     {
-        if (EarlyLaunchAuthorized || !EmergencyShuttleArrived || _consoleAccumulator <= _authorizeTime) return false;
+        //SS220-emergency-shuttle-departure-control begin
+        // Normal console authorizations remain blocked during a pause; forced early launches bypass it.
+        if (EarlyLaunchAuthorized || !EmergencyShuttleArrived ||
+            _consoleAccumulator <= _authorizeTime)
+            return false;
+
+        // Forced early launch may override the admin hold, but not game-owned holds.
+        // Game-owned holds stay active until their source releases them.
+        if (_departureHolds.Any(sourceId => sourceId != AdminDepartureHoldSource))
+            return false;
+
+        //SS220-emergency-shuttle-departure-control end
 
         // SS220 MalfAI
         var attempt = new EmergencyShuttleEarlyLaunchAttemptEvent(false);
         RaiseLocalEvent(ref attempt);
         if (attempt.Cancelled)
             return false;
+        
+        _departureHolds.Remove(AdminDepartureHoldSource); //SS220-emergency-shuttle-departure-control
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle launch authorized");
         _consoleAccumulator = _authorizeTime;
@@ -406,23 +440,7 @@ public sealed partial class EmergencyShuttleSystem
         RaiseLocalEvent(new EmergencyShuttleAuthorizedEvent());
         AnnounceLaunch();
         UpdateAllEmergencyConsoles();
-
-        var time = TimeSpan.FromSeconds(_authorizeTime);
-        var shuttle = GetShuttle();
-        if (shuttle != null && TryComp<DeviceNetworkComponent>(shuttle, out var net))
-        {
-            var payload = new NetworkPayload
-            {
-                [ShuttleTimerMasks.ShuttleMap] = shuttle,
-                [ShuttleTimerMasks.SourceMap] = _roundEnd.GetStation(),
-                [ShuttleTimerMasks.DestMap] = _roundEnd.GetCentcomm(),
-                [ShuttleTimerMasks.ShuttleTime] = time,
-                [ShuttleTimerMasks.SourceTime] = time,
-                [ShuttleTimerMasks.DestTime] = time + TimeSpan.FromSeconds(TransitTime),
-                [ShuttleTimerMasks.Docked] = true
-            };
-            _deviceNetworkSystem.QueuePacket(shuttle.Value, null, payload, net.TransmitFrequency);
-        }
+        UpdateEmergencyDepartureTimers(); //SS220-emergency-shuttle-departure-control
 
         return true;
     }
