@@ -5,6 +5,7 @@
   text: "/ServerInfo/Guidebook/NewPlayer/NewPlayer.xml"
   children:
   - Controls
+  - SS220PlayerSettings #SS220-guidebook-settings
   - CharacterCreation
 
 - type: guideEntry
