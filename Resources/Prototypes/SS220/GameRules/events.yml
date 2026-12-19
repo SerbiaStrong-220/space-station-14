@@ -132,3 +132,20 @@
     minimumPlayers: 20
     maxOccurrences: 1
     occursDuringRoundEnd: false
+  
+- type: entity
+  parent: BaseGameRule
+  id: ShuttleRedwings
+  components:
+  - type: StationEvent
+    weight: 5
+    startAnnouncement: station-event-unknown-shuttle-incoming
+    startAudio:
+      path: /Audio/Announcements/attention.ogg
+    earliestStart: 20
+    minimumPlayers: 20
+    maxOccurrences: 1
+    duration: 1
+  - type: RuleGrids
+  - type: LoadMapRule
+    gridPath: /Maps/SS220/Shuttles/redwings.yml

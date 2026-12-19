@@ -1,0 +1,7 @@
+﻿- type: soundCollection
+  id: ClothPickup
+  files:
+  - /Audio/SS220/Items/Cloth/cloth_pickup2.ogg
+  - /Audio/SS220/Items/Cloth/cloth_pickup3.ogg
+  - /Audio/SS220/Items/Cloth/cloth_pickup4.ogg
+  - /Audio/SS220/Items/Cloth/cloth_pickup5.ogg
