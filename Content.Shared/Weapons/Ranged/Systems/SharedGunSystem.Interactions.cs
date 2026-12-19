@@ -242,7 +242,7 @@ public abstract partial class SharedGunSystem
                 }
                 break;
             case CartridgeAmmoComponent cartridge: // Для патронов в магазине
-                if (ProtoManager.TryIndex<EntityPrototype>(cartridge.Prototype.Id, out var prototype)
+                if (ProtoMan.TryIndex<EntityPrototype>(cartridge.Prototype.Id, out var prototype)
                     && prototype.TryGetComponent<ProjectileComponent>(out var projectile, EntityManager.ComponentFactory))
                 {
                     damageType = projectile.Damage?.DamageDict?.Where(kv => kv.Value > 3).OrderByDescending(kv => kv.Value).FirstOrDefault().Key;

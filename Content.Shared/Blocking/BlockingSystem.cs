@@ -26,6 +26,7 @@ using Content.Shared.Throwing;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using Content.Shared.Actions.Components;
+using Robust.Shared.Physics;
 
 namespace Content.Shared.Blocking;
 

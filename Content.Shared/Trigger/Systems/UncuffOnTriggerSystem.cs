@@ -1,8 +1,6 @@
-using System.Linq;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Ensnaring;
-using Content.Shared.Ensnaring.Components;
 using Content.Shared.Trigger.Components.Effects;
 
 namespace Content.Shared.Trigger.Systems;
@@ -21,18 +19,8 @@ public sealed partial class UncuffOnTriggerSystem : XOnTriggerSystem<UncuffOnTri
         }
 
         // SS220-make-freedom-remove-bola-begin
-        if (TryComp<EnsnareableComponent>(target, out var ensnareableComponent))
-        {
-            var list = ensnareableComponent.Container.ContainedEntities.ToList();
-            foreach (var containedEntity in list)
-            {
-                if (!TryComp<EnsnaringComponent>(containedEntity, out var ensnaringComponent))
-                    continue;
-
-                _ensnareable.ForceFree(containedEntity, ensnaringComponent);
-                args.Handled = true;
-            }
-        }
+        if (_ensnareable.ForceFreeAll(target).Count > 0)
+            args.Handled = true;
         // SS220-make-freedom-remove-bola-end
     }
 }

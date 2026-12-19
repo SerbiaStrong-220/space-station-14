@@ -41,7 +41,7 @@ public sealed partial class HumanoidProfileSystem : EntitySystem
 
         // SS220-TTS-begin
         var ttsComp = EnsureComp<TTSComponent>(ent);
-        ttsComp.VoicePrototypeId = profile.Voice;
+        ttsComp.VoicePrototypeId = profile.VoiceTTS;
         // SS220-TTS-end
     }
 
