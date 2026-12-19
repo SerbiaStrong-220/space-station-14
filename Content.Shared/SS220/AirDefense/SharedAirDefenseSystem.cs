@@ -1,3 +1,4 @@
+using Content.Shared.Destructible;
 using Content.Shared.Interaction;
 using Content.Shared.Physics;
 using Content.Shared.PowerCell;
@@ -20,6 +21,7 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedGunSystem _gun = default!;
@@ -52,7 +54,7 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
             return;
 
         var target = args.OtherEntity;
-        if (!HasComp<ProjectileComponent>(target) || !_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target))
+        if (!HasComp<ProjectileComponent>(target))
             return;
 
         if (args.OtherFixtureId == SharedProjectileSystem.ProjectileFixture)
@@ -83,25 +85,29 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
         return true;
     }
 
-    private void ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target, float range)
+    private bool ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target, float range)
     {
         if (!TryComp<GunComponent>(ent, out var gun))
-            return;
+            return false;
 
         var targetCoords = Transform(target).Coordinates;
         if (!_interaction.InRangeUnobstructed(ent, targetCoords, range, CollisionGroup.Opaque, uid => uid == target))
-            return;
+            return false;
+
+        if (!_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target))
+            return false;
 
         if (!_gun.AttemptShoot(ent, (ent.Owner, gun), targetCoords))
-            return;
+            return false;
 
         RotateToTarget(ent, target);
 
         if (_random.Prob(ent.Comp.CurrentMissProbability))
-            return;
+            return false;
 
         PredictedSpawnAtPosition(EffectEmpPulse, targetCoords);
-        PredictedDel(target);
+        _destructible.BreakEntity(target);
+        return true;
     }
 
     private void RotateToTarget(EntityUid uid, EntityUid target)

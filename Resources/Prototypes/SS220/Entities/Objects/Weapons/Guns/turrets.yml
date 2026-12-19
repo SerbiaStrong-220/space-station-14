@@ -294,7 +294,7 @@
         - MachineLayer
       airDefense:
         shape: !type:PhysShapeCircle
-          radius: 8
+          radius: 28
         hard: false
         mask:
         - HighImpassable
