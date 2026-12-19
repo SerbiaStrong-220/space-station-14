@@ -1,0 +1,50 @@
+- type: entity
+  name: syringe saw
+  parent: BaseItem
+  id: SyringeSaw
+  description: Modified saw with an integrated injection system. Allows substances to be administered directly into the wound at the moment of impact. Ideal for rapid delivery of poisons directly into the enemy’s bloodstream.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Melee/Sword/jian.rsi 
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: SS220/Objects/Weapons/Melee/Sword/jian.rsi
+  - type: MeleeWeapon
+    attackRate: 1.0
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Slash: 17
+    soundHit: !type:SoundPathSpecifier
+      path: /Audio/SS220/Weapons/Melee/syrengesaw.ogg
+  - type: SolutionContainerManager
+    solutions:
+      melee:
+        maxVol: 10             
+  - type: RefillableSolution
+    solution: melee
+  - type: InjectableSolution
+    solution: melee
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 2.5        
+  - type: ThrowingAngle
+    angle: -135 
+  - type: SolutionTransfer
+    transferAmount: 2.5
+    maxTransferAmount: 2.5
+  - type: SolutionItemStatus
+    solution: melee   
+  - type: EmbeddableProjectile
+    removalTime: 2    
+    sound:
+      path: /Audio/SS220/Weapons/Melee/syrengesaw.ogg  
+    angle: 0
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 8
+  - type: SolutionInjectOnEmbed
+    transferAmount: 2.5      
+    solution: melee
