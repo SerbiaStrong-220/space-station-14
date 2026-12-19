@@ -48,7 +48,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     private ShlepovendItemButton? _selected;
     private (TimeSpan Time, Vector2 Position)? _lastClick;
     private SlotFlags _category = SlotFlags.All;
-    private ShlepaRewardGroupPrototype? _selectedTier;
+    private ProtoId<ShlepaRewardGroupPrototype>? _selectedTier;
 
     public ShlepovendWindow()
     {
@@ -142,6 +142,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private void AddTierButton(string caption, ShlepaRewardGroupPrototype? tier)
     {
+        ProtoId<ShlepaRewardGroupPrototype>? tierId = tier?.ID;
         var button = new ShlepovendGroup(caption)
         {
             Group = _tiers,
@@ -149,7 +150,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         };
         button.OnPressed += _ =>
         {
-            _selectedTier = tier;
+            _selectedTier = tierId;
             FilterCatalog();
         };
         TierButtons.AddChild(button);
@@ -222,7 +223,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
                 && (_selectedTier == null || item.RewardGroup == _selectedTier)
                 && (!AvailableOnly.Pressed || CanBuy(item))
                 && (query.Length == 0 || item.ItemName.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || item.RewardGroup.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+                    || _prototype.Index(item.RewardGroup).Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
             if (!item.Visible)
                 continue;
 
@@ -235,6 +236,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         if (resetScroll)
             Catalog.VScroll = 0;
 
+        Catalog.InvalidateArrange();
         SelectItem(_selected is { Visible: true } ? _selected : first);
     }
 
@@ -272,10 +274,11 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
         item.Pressed = true;
         FullName.SetMarkup($"[bold]{FormattedMessage.EscapeText(item.ItemName)}[/bold]");
-        var subscription = Loc.GetString("shlepovend-required-tier", ("tier", item.RewardGroup.Name));
+        var group = _prototype.Index(item.RewardGroup);
+        var subscription = Loc.GetString("shlepovend-required-tier", ("tier", group.Name));
         Tier.SetMarkup($"[bold]{FormattedMessage.EscapeText(subscription)}[/bold]");
         Description.SetMessage(item.Description);
-        if (item.RewardGroup.RequiredJobs.TryGetValue(item.ItemPrototypeId, out var jobs))
+        if (group.RequiredJobs.TryGetValue(item.ItemPrototypeId, out var jobs))
         {
             var names = jobs.Select(job => _prototype.Index(job).LocalizedName).Order();
             JobRestriction.SetMessage(Loc.GetString("shlepovend-allowed-jobs", ("jobs", string.Join(", ", names))));
@@ -310,7 +313,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     {
         _lastClick = null;
         if (_selected is { } item && CanBuy(item))
-            OnPurchase?.Invoke(item.RewardGroup.ID, item.ItemPrototypeId);
+            OnPurchase?.Invoke(item.RewardGroup, item.ItemPrototypeId);
     }
 
     private void UpdateState(bool jobChanged)
@@ -318,7 +321,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         foreach (ShlepovendItemButton item in Catalog.Items.Children)
         {
             if (jobChanged)
-                item.UpdateAccess(_shlepovendSys.Job);
+                item.UpdateAccess(_prototype.Index(item.RewardGroup), _shlepovendSys.Job);
 
             item.SetAvailable(CanBuy(item));
         }

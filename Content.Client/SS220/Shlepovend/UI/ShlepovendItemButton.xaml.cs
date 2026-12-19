@@ -33,7 +33,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
     private readonly bool _hasTier;
 
     public EntProtoId ItemPrototypeId { get; }
-    public ShlepaRewardGroupPrototype RewardGroup { get; }
+    public ProtoId<ShlepaRewardGroupPrototype> RewardGroup { get; }
     public bool HasAccess { get; private set; }
     public SlotFlags Slots { get; }
     public string ItemName { get; }
@@ -46,7 +46,7 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         IoCManager.InjectDependencies(this);
         StyleBoxOverride = _style;
 
-        RewardGroup = group;
+        RewardGroup = group.ID;
         ItemPrototypeId = prototype.ID;
         Price = group.Rewards[ItemPrototypeId];
         _hasTier = hasTier;
@@ -61,9 +61,9 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         ToolTip = ItemName + Environment.NewLine + group.Name + Environment.NewLine + PriceLabel.Text;
     }
 
-    public void UpdateAccess(ProtoId<JobPrototype>? job)
+    public void UpdateAccess(ShlepaRewardGroupPrototype group, ProtoId<JobPrototype>? job)
     {
-        HasAccess = _hasTier && SharedShlepovendSystem.IsJobAllowed(RewardGroup, ItemPrototypeId, job);
+        HasAccess = _hasTier && SharedShlepovendSystem.IsJobAllowed(group, ItemPrototypeId, job);
     }
 
     public void SetAvailable(bool available)
