@@ -692,7 +692,8 @@ namespace Content.Server.Administration.Systems
             {
                 foreach (var eui in list)
                 {
-                    if (eui.Target == entity.Owner)
+                    // SS220 paint-all-red: worn items are parented to the wearer, their splatters are listed in the wearer's editor
+                    if (eui.Target == entity.Owner || Transform(entity.Owner).ParentUid == eui.Target)
                         eui.StateDirty();
                 }
             }

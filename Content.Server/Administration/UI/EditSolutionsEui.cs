@@ -1,6 +1,7 @@
 using Content.Server.Administration.Systems;
 using Content.Server.Chemistry.Containers.EntitySystems;
 using Content.Server.EUI;
+using Content.Server.SS220.LiquidSplatters; // SS220 paint-all-red
 using Content.Shared.Administration;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Eui;
@@ -57,6 +58,8 @@ namespace Content.Server.Administration.UI
             }
             else
                 netSolutions = null;
+
+            _entityManager.System<LiquidSplattersSystem>().AddWornSplatterSolutions(Target, ref netSolutions); // SS220 paint-all-red
 
             return new EditSolutionsEuiState(_entityManager.GetNetEntity(Target), netSolutions, _gameTiming.CurTick);
         }

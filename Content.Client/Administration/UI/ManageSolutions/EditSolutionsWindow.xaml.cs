@@ -224,16 +224,23 @@ namespace Content.Client.Administration.UI.ManageSolutions
             if (MathF.Abs(delta) < 0.01)
                 return;
 
-            var command = $"addreagent {_target} {_selectedSolution} {prototype} {delta}";
+            // SS220 paint-all-red begin
+            if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
+                return;
+
+            var command = $"addreagent {owner} {solutionName} {prototype} {delta}";
+            // SS220 paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
         private void SetCapacity(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            if (_solutions == null || _selectedSolution == null)
+            // SS220 paint-all-red begin
+            if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
-            var command = $"setsolutioncapacity {_target} {_selectedSolution} {args.Value}";
+            var command = $"setsolutioncapacity {owner} {solutionName} {args.Value}";
+            // SS220 paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -243,10 +250,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// <param name="args">An argument struct containing the value to set the temperature to.</param>
         private void SetTemperature(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            if (_solutions == null || _selectedSolution == null)
+            // SS220 paint-all-red begin
+            if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
-            var command = $"setsolutiontemperature {_target} {_selectedSolution} {args.Value}";
+            var command = $"setsolutiontemperature {owner} {solutionName} {args.Value}";
+            // SS220 paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -256,10 +265,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// <param name="args">An argument struct containing the value to set the thermal energy to.</param>
         private void SetThermalEnergy(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            if (_solutions == null || _selectedSolution == null)
+            // SS220 paint-all-red begin
+            if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
-            var command = $"setsolutionthermalenergy {_target} {_selectedSolution} {args.Value}";
+            var command = $"setsolutionthermalenergy {owner} {solutionName} {args.Value}";
+            // SS220 paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -268,13 +279,15 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// </summary>
         private void OpenAddReagentWindow(BaseButton.ButtonEventArgs obj)
         {
-            if (string.IsNullOrEmpty(_selectedSolution))
+            // SS220 paint-all-red begin
+            if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
             _addReagentWindow?.Close();
             _addReagentWindow?.Dispose();
 
-            _addReagentWindow = new AddReagentWindow(_target, _selectedSolution);
+            _addReagentWindow = new AddReagentWindow(owner, solutionName);
+            // SS220 paint-all-red end
             _addReagentWindow.OpenCentered();
         }
 
@@ -311,7 +324,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         {
             SolutionOption.SelectId(args.Id);
             _selectedSolution = (string?) SolutionOption.SelectedMetadata;
-            _addReagentWindow?.UpdateSolution(_selectedSolution);
+            // SS220 paint-all-red begin
+            if (TryGetSelectedSolutionTarget(out var owner, out var solutionName))
+                _addReagentWindow?.UpdateTarget(owner, solutionName);
+            else
+                _addReagentWindow?.UpdateSolution(null);
+            // SS220 paint-all-red end
             UpdateReagents();
         }
 

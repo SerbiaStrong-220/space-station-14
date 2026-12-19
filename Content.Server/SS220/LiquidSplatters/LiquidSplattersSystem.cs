@@ -209,6 +209,21 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
         return actuallyRemoved;
     }
 
+    public void AddWornSplatterSolutions(EntityUid wearer, ref List<(string Name, NetEntity Solution)>? solutions)
+    {
+        var enumerator = _inventorySystem.GetSlotEnumerator(wearer);
+        while (enumerator.NextItem(out var item, out var slot))
+        {
+            if (!TryComp<LiquidSplattersComponent>(item, out var comp)
+                || !_solution.TryGetSolution(item, comp.ContainerName, out var solution, out _)
+                || !TryGetNetEntity(solution.Value.Owner, out var netSolution))
+                continue;
+
+            solutions ??= new();
+            solutions.Add(($"{comp.ContainerName} ({slot.Name})", netSolution.Value));
+        }
+    }
+
     public FixedPoint2 CleanSplattersOnTile(TileRef tile, ReagentPrototype reagent, FixedPoint2 reactVolume)
     {
         var settings = _proto.Index(DefaultSettings);
