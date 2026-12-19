@@ -1,0 +1,15 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: technology
+  id: MeteorDefense
+  name: research-technology-meteor-defense
+  icon:
+    sprite: Objects/Weapons/Guns/Turrets/sentry_turret.rsi
+    state: base
+  discipline: Industrial
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - MeteorDefenseTurretMachineCircuitboard
+  genericUnlocks:
+  - unlockDescription: research-technology-meteor-defense-accuracy
