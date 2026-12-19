@@ -218,6 +218,12 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/street_fighter_jacket.rsi
   - type: ToggleableClothing
     clothingPrototype: ShlepovendStreetFighterJacketHood
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+      storagebase: !type:Container
+        ents: []
+      item_radio: !type:ContainerSlot {}
   - type: Tag
     tags: []
 
