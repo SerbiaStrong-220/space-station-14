@@ -170,10 +170,12 @@ public sealed class AdminLogsEui : BaseEui
     {
         if (!IsCurrentFilter(filter))
             return;
+        // SS220 check fix end
 
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 
+        // SS220 check fix begin
         List<SharedAdminLog>? logs = null;
         try
         {
@@ -213,8 +215,8 @@ public sealed class AdminLogsEui : BaseEui
             if (logs != null)
                 _adminLogListPool.Return(logs);
         }
+        // SS220 check fix end
     }
-    // SS220 check fix end
 
     public override void Closed()
     {
