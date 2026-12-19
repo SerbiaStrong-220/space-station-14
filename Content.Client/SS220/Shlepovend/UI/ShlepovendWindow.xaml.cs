@@ -275,8 +275,12 @@ public sealed partial class ShlepovendWindow : FancyWindow
         item.Pressed = true;
         FullName.SetMarkup($"[bold]{FormattedMessage.EscapeText(item.ItemName)}[/bold]");
         var group = _prototype.Index(item.RewardGroup);
-        var subscription = Loc.GetString("shlepovend-required-tier", ("tier", group.Name));
-        Tier.SetMarkup($"[bold]{FormattedMessage.EscapeText(subscription)}[/bold]");
+        var tierName = FormattedMessage.EscapeText(group.Name);
+        if (group.RequiredRole is { } role && DiscordSponsorInfo.GetTierColor(role) is { } color)
+            tierName = $"[color={color}]{tierName}[/color]";
+
+        var subscription = Loc.GetString("shlepovend-required-tier", ("tier", tierName));
+        Tier.SetMarkup($"[bold][color=#F3CB74]{subscription}[/color][/bold]");
         Description.SetMessage(item.Description);
         if (group.RequiredJobs.TryGetValue(item.ItemPrototypeId, out var jobs))
         {
