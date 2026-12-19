@@ -1,0 +1,33 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: FlippoLighter
+  id: ExpensiveLighterSponsor
+  suffix: Sponsor, Floppa
+  name: luxury lighter
+  description: A luxury lighter for the elite and their equally luxurious cigars.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Tools/floppa-zippo.rsi
+    layers:
+    - state: zippo_shlepa_icon_base
+      map: ["base"]
+    - state: zippo_shlepa_open
+      map: ["open"]
+      visible: false
+    - state: top
+      map: ["top"]
+      visible: false
+    - state: lighter_flame
+      map: ["flame"]
+      visible: false
+      shader: unshaded
+  - type: Item
+    size: Tiny
+    sprite: SS220/Objects/Sponsor/Tools/floppa-zippo.rsi
+    heldPrefix: zippo
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 2
+    color: Gold

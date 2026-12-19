@@ -40,7 +40,7 @@ public sealed partial class ShlepovendGroup : BoxContainer
             foreach (var (itemId, price) in _group.Rewards)
             {
                 var button = Buttons[buttonIdx];
-                button.SetItem(itemId);
+                button.SetItem(itemId, _group.RequiredJobs.ContainsKey(itemId));
                 button.Price = price;
                 button.Visible = true;
                 button.GroupProtoId = _group.ID;

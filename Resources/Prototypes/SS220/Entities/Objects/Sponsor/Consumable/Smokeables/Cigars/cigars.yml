@@ -1,0 +1,33 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: FloppaCigar
+  suffix: Sponsor, Floppa
+  parent: Cigar
+  name: luxury cigar
+  description: An Eden cigar reserved for the elite.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Cigars/cigar-floppa.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Cigars/cigar-floppa.rsi
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Cigars/cigar-floppa.rsi
+
+- type: entity
+  id: FloppaCigarCase
+  suffix: Sponsor, Floppa
+  parent: [ CigarCase ]
+  name: luxury cigar case
+  description: A case of luxury Eden cigars straight from Mars!
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Cigars/floppa-case.rsi
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Consumable/Smokeables/Cigars/floppa-case.rsi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: FloppaCigar
+          amount: 8

@@ -99,13 +99,15 @@
 - type: entity
   parent: [ ClothingSponsor1984, ClothingOuterCoatHoSTrench ]
   id: ClothingSponsor1984HoS
-  suffix: Floppa, HoS
+  suffix: Sponsor, Floppa, HoS
   components:
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
         ents: []
       item_radio: !type:ContainerSlot
+  - type: Tag
+    tags: []
 
 # CyberPunk
 - type: entity
@@ -134,9 +136,9 @@
 - type: entity
   parent: [ ClothingOuterArmorBasic ]
   id: ClothingSponsorCyberVestSecurity
+  suffix: Sponsor, Floppa
   name: cyber security vest
   description: Glowing elements don't give you any tactical advantage... but oh, the style!
-  suffix: Шлёпа
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cybersecarmor.rsi
@@ -151,6 +153,8 @@
       - state: equipped-OUTERCLOTHING
       - state: equipped-OUTERCLOTHING-unshaded
         shader: unshaded
+  - type: Tag
+    tags: []
 
 - type: entity
   parent: ClothingSponsorSamuraiJacket
@@ -184,3 +188,201 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: ShlepovendFurCoat
+  suffix: Sponsor, Floppa
+  name: fur coat
+  description: A heavy coat with a thick fur collar.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/fur_coat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/fur_coat.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendStreetFighterJacket
+  suffix: Sponsor, Floppa
+  name: street fighter jacket
+  description: A red jacket with a hood and sleeves cut short.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/street_fighter_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/street_fighter_jacket.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ShlepovendStreetFighterJacketHood
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatGentle
+  id: ShlepovendUrbanRoninJacket
+  suffix: Sponsor, Floppa
+  name: urban ronin jacket
+  description: A high-collared jacket with broad shoulders.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/urban_ronin_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/urban_ronin_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterHoodieBlack
+  id: ShlepovendDuelistJacket
+  suffix: Sponsor, Floppa
+  name: duelist jacket
+  description: A short jacket with a close fit.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/duelist_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/duelist_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingSponsorCyberJacketRnD
+  id: ShlepovendCyberDuelistJacket
+  name: cyber duelist jacket
+  description: A short jacket with luminous inserts.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/cyber_duelist_jacket.rsi
+    layers:
+    - state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/cyber_duelist_jacket.rsi
+    clothingVisuals: {}
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendDriver
+  suffix: Sponsor, Floppa
+  name: driver jacket
+  description: A driver's jacket with a front zipper.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/driver.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-open
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/driver.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-unzip-verb
+    foldVerbText: fold-zip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: open
+    foldedHeldPrefix: open
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendSilverTouringJacket
+  suffix: Sponsor, Floppa
+  name: silver touring jacket
+  description: A silver jacket from the touring band's wardrobe.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/silver_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/silver_touring_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBlackTouringJacketBanda
+  suffix: Sponsor, Floppa
+  name: black touring jacket
+  description: A black touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/black_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/black_touring_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendOliveTouringJacketBanda
+  suffix: Sponsor, Floppa
+  name: olive touring jacket
+  description: An olive touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/olive_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/olive_touring_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatBomber
+  id: ShlepovendBrownTouringJacketBanda
+  suffix: Sponsor, Floppa
+  name: brown touring jacket
+  description: A brown touring jacket with a band patch.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/brown_touring_jacket.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/brown_touring_jacket.rsi
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterCoatTrench
+  id: ShlepovendEiJacketBanda
+  suffix: Sponsor, Floppa
+  name: black-and-gold leather jacket
+  description: A leather Etamin jacket with a front zipper.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
+    layers:
+    - state: icon
+      map: [unfoldedLayer]
+    - state: icon-open
+      map: [foldedLayer]
+      visible: false
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
+  - type: Appearance
+  - type: Foldable
+    canFoldInsideContainer: true
+    unfoldVerbText: fold-unzip-verb
+    foldVerbText: fold-zip-verb
+  - type: FoldableClothing
+    foldedEquippedPrefix: open
+    foldedHeldPrefix: open
+  - type: Tag
+    tags: []
+
+- type: entity
+  parent: ClothingOuterBase
+  id: ShlepovendEiCoatBanda
+  suffix: Sponsor, Floppa
+  name: gold-trimmed officer's cloak
+  description: A black Etamin officer's coat with gold detailing.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/ei_coat_banda.rsi
+  - type: Tag
+    tags: []

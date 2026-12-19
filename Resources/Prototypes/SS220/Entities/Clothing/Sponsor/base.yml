@@ -2,7 +2,7 @@
   abstract: true
   parent: BaseItem
   id: ClothingSponsor
-  suffix: Шлёпа
+  suffix: Sponsor, Floppa
   components:
   - type: Item
     size: Normal
@@ -68,17 +68,12 @@
     - state: icon
     - state: icon-unshaded
       shader: unshaded
-    state: icon
   - type: Clothing
-    slots: [eyes]
     clothingVisuals:
       eyes:
       - state: equipped-EYES
       - state: equipped-EYES-unshaded
         shader: unshaded
-  - type: Item
-    size: Small
-    storedRotation: -90
 
 - type: entity
   abstract: true
@@ -128,6 +123,9 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 30
+  - type: Tag
+    tags:
+    - ClothMade
 
 - type: entity
   abstract: true
@@ -172,9 +170,6 @@
   - type: WirelessNetworkConnection
     range: 1200
   - type: StationLimitedNetwork
-  - type: Tag #SS220-pr: FIX CLOTHING TAGS
-    tags: #SS220-pr: FIX CLOTHING TAGS
-      - ClothMade #SS220-pr: FIX CLOTHING TAGS
 
 - type: entity
   abstract: true
@@ -182,7 +177,6 @@
   id: ClothingSponsorUniformSkirtBase
   components:
   - type: Clothing
-    slots: [innerclothing]
     femaleMask: UniformTop
 
 - type: entity
@@ -239,7 +233,7 @@
   abstract: true
   parent: ClothingSponsorNeckOtherShoulderBase
   id: ClothingSponsorNeckOtherShoulderedBase
-  suffix: Отзеркаленный, Шлёпа
+  suffix: Sponsor, Floppa, Mirrored
   components:
   - type: Foldable
     folded: true

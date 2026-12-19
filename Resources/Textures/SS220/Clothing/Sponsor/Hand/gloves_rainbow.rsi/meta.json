@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Artwork distributed with SS220 and credited in the source files and their history. DMI states converted to RSI. Sources: https://github.com/ss220club/BandaStation/blob/master/icons/mob/clothing/hands.dmi; https://github.com/ss220club/BandaStation/blob/master/icons/mob/inhands/clothing/gloves_lefthand.dmi; https://github.com/ss220club/BandaStation/blob/master/icons/mob/inhands/clothing/gloves_righthand.dmi; https://github.com/ss220club/BandaStation/blob/master/icons/obj/clothing/gloves.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-HAND",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

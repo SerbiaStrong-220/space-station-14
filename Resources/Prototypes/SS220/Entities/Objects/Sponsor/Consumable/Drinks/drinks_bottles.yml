@@ -1,0 +1,17 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: DrinkChampagneBottleFull
+  id: DrinkChampagneSponsorBottleFull
+  suffix: Sponsor, Floppa
+  name: bottle of luxury champagne
+  description: Luxury champagne made by Tajara for the most important people.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        reagents:
+        - ReagentId: ChampagneSponsor
+          Quantity: 100
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/champagnebottle_floppa.rsi

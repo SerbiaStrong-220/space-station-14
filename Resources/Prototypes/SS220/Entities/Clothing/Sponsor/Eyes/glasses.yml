@@ -47,4 +47,19 @@
 - type: entity
   parent: [ ClothingSponsorGlassesJujutsuShlepa, ClothingEyesGlassesSunglasses ]
   id: ClothingSponsorGlassesJujutsuShlepaSunglasses
-  suffix: Floppa, Sunglasses
+  suffix: Sponsor, Floppa, Sunglasses
+  components:
+  - type: Tag
+    tags:
+    - Sunglasses
+    - PetWearable
+    - HamsterWearable
+
+- type: entity
+  parent: ClothingSponsorEyesBase
+  id: ShlepovendCinemaGlasses
+  name: stereoscopic cinema glasses
+  description: Red and blue lenses for stereoscopic films.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Eyes/Glasses/cinema_glasses.rsi
