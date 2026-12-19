@@ -247,8 +247,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalBreak
-      - !type:DoActsBehavior
-        acts: [ "Breakage" ]
     - trigger:
         !type:DamageTrigger
         damage: 600
