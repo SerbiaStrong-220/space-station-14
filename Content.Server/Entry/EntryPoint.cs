@@ -244,11 +244,15 @@ namespace Content.Server.Entry
         protected override void Dispose(bool disposing)
         {
             var dest = _cfg.GetCVar(CCVars.DestinationFile);
-            if (!string.IsNullOrEmpty(dest))
+            //SS220-character-preferences begin
+            // Init skips these managers only when generating data.
+            if (string.IsNullOrEmpty(dest))
             {
+                _preferences.Shutdown();
                 _playTimeTracking.Shutdown();
                 _dbManager.Shutdown();
             }
+            //SS220-character-preferences end
 
             _serverApi.Shutdown();
 

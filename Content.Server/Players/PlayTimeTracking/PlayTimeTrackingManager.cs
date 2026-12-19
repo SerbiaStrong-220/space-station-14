@@ -324,7 +324,7 @@ public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjec
         data.Initialized = true;
 
         QueueRefreshTrackers(session);
-        QueueSendTimers(session);
+        SendPlayTimes(session); //SS220-character-preferences: send before FinishLoad publishes time-gated loadouts.
     }
 
     public void ClientDisconnected(ICommonSession session)
