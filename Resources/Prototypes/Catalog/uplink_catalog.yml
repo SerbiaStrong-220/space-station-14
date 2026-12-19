@@ -2579,7 +2579,7 @@
   discountDownTo:
     Telecrystal: 50 #SS220-uplink-200tc
   cost:
-    Telecrystal: 100 #SS220-uplink-200tc
+    Telecrystal: 85 #SS220-uplink-200tc
   categories:
   - UplinkWearables
   conditions:
@@ -2597,35 +2597,34 @@
 #ss220 dynamic-price bgn
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 120
+      Telecrystal: 110
     MediumDynamic:
-      Telecrystal: 100
+      Telecrystal: 85
     HardDynamic:
-      Telecrystal: 80
+      Telecrystal: 70
 #ss220 dynamic-price end
 
 - type: listing
   id: UplinkClothingOuterArmorRaid
   name: uplink-syndie-raid-name
   description: uplink-syndie-raid-desc
-  # icon: { sprite: /Textures/Clothing/OuterClothing/Armor/syndie-raid.rsi, state: icon } #ss220 raid suit resprite
   icon: { sprite: /Textures/SS220/Clothing/OuterClothing/Armor/syndie-raid.rsi, state: icon } #ss220 raid suit resprite
   productEntity: ClothingBackpackSyndicateRaidBundle
 #ss220-uplink-discounts bgn
   discountCategory: veryRareDiscounts
   discountDownTo:
-    Telecrystal: 61
+    Telecrystal: 51
 #ss220-uplink-discounts end
   cost:
-    Telecrystal: 70 #SS220-uplink-200tc
+    Telecrystal: 80 #SS220-uplink-200tc
 #SS220-uplink-200tc begin
   dynamicsPrices:
     LightDynamic:
       Telecrystal: 100
     MediumDynamic:
-      Telecrystal: 70
+      Telecrystal: 80
     HardDynamic:
-      Telecrystal: 58
+      Telecrystal: 68
 #SS220-uplink-200tc end
   categories:
   - UplinkWearables
@@ -2657,15 +2656,15 @@
   icon: { sprite: /Textures/Structures/Storage/Crates/syndicate.rsi, state: icon }
   productEntity: CrateCybersunJuggernautBundle
   cost:
-    Telecrystal: 120 #SS220-uplink-200tc
+    Telecrystal: 140 #SS220-uplink-200tc
 #SS220-uplink-200tc begin
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 150
+      Telecrystal: 170
     MediumDynamic:
-      Telecrystal: 120
+      Telecrystal: 140
     HardDynamic:
-      Telecrystal: 100
+      Telecrystal: 120
 #SS220-uplink-200tc end
   categories:
   - UplinkWearables

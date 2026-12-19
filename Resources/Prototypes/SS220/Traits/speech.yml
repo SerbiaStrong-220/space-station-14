@@ -24,3 +24,12 @@
   cost: 1
   components:
   - type: ItalianAccent
+
+- type: trait
+  id: NewyearAccent
+  name: trait-newyear-name
+  description: trait-newyear-desc
+  category: SpeechTraits
+  cost: 2
+  components:
+  - type: NewyearAccent
