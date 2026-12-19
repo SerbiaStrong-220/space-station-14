@@ -101,6 +101,7 @@ public sealed partial class TtsSystem : SharedTtsSystem
         InitializeNTTS();
         InitializeDerp();
         InitializeSilero();
+        InitializeBlastHearingLoss();
     }
 
     private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
@@ -244,9 +245,14 @@ public sealed partial class TtsSystem : SharedTtsSystem
         }
     }
 
-    private void SendTtsMessage(MsgPlayTts message, ICommonSession receiver)
+    private Task<int> SendTtsMessage(MsgPlayTts message, IEnumerable<ICommonSession> receivers,
+        Func<ICommonSession, bool> canReceive)
     {
-        _netManager.ServerSendMessage(message, receiver.Channel);
+        var messages = new List<(MsgPlayTts Message, ICommonSession Receiver)>();
+        foreach (var receiver in receivers)
+            messages.Add((message, receiver));
+
+        return SendBlastAwareTtsMessages(messages, canReceive);
     }
 
     private bool IsValidReceiver(ICommonSession receiver)

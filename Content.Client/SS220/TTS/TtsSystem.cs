@@ -1,6 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using System.IO;
-using System.Linq;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Prototypes;
@@ -48,6 +47,7 @@ public sealed partial class TtsSystem : SharedTtsSystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeBlastHearingLoss();
 
         // remove if Robust PR for clientCVar subs merged
         _cfg.OnValueChanged(CCVars220.RecieveTts, x => RaiseNetworkEvent(new ReceiveTtsCVarChanged(x)), true);
@@ -68,11 +68,23 @@ public sealed partial class TtsSystem : SharedTtsSystem
     // Process sound queues on frame update
     public override void FrameUpdate(float frameTime)
     {
+        if (HasBlastHearingLoss())
+        {
+            ClearAllQueuesAndStreams();
+            return;
+        }
+
+        if (_playingStreams.Count == 0 && _playQueues.Count == 0)
+            return;
+
         _queuesToRemoveBuffer.Clear();
         _playingStreamsToRemoveBuffer.Clear();
 
-        foreach (var (key, stream) in _playingStreams.Where(p => !HasComp<AudioComponent>(p.Value)))
-            _playingStreamsToRemoveBuffer.Add(key);
+        foreach (var (key, stream) in _playingStreams)
+        {
+            if (!HasComp<AudioComponent>(stream))
+                _playingStreamsToRemoveBuffer.Add(key);
+        }
 
         foreach (var (key, queue) in _playQueues)
         {
@@ -172,7 +184,16 @@ public sealed partial class TtsSystem : SharedTtsSystem
     public void ClearAllQueuesAndStreams()
     {
         foreach (var stream in _playingStreams.Values)
+        {
+            if (TryComp(stream, out AudioComponent? audio))
+            {
+                audio.Gain = 0f;
+                audio.Started = true;
+                _audio.SetState(stream, AudioState.Stopped, force: true, component: audio);
+            }
+
             _audio.Stop(stream);
+        }
 
         _playingStreams.Clear();
         _playQueues.Clear();
@@ -187,6 +208,9 @@ public sealed partial class TtsSystem : SharedTtsSystem
 
     private void QueuePlayTts(ITtsData ttsData, TtsMetadata meta, AudioParams? audioParams = null)
     {
+        if (HasBlastHearingLoss())
+            return;
+
         audioParams ??= AudioParams.Default;
         switch (ttsData)
         {
@@ -209,6 +233,9 @@ public sealed partial class TtsSystem : SharedTtsSystem
 
     private bool TryQueueRequest(PlayRequest request)
     {
+        if (HasBlastHearingLoss())
+            return false;
+
         var cacheKey = GenerateCacheKey(request.Meta);
 
         if (!_playQueues.TryGetValue(cacheKey, out var queue))
