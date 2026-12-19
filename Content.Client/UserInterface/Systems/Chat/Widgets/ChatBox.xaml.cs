@@ -9,6 +9,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Audio;
+using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -26,6 +27,12 @@ public partial class ChatBox : UIWidget
 
     private readonly ISawmill _sawmill;
     private readonly ChatUIController _controller;
+
+    //SS220-chat-message-stacking begin
+    private readonly record struct StackedMessage(ChatChannel Channel, NetEntity Sender, int? SenderKey, string Text, int Count, int ContentIndex);
+    private readonly List<StackedMessage> _recentStacked = new();
+    private const int MaxRecentStacked = 5;
+    //SS220-chat-message-stacking end
 
     public bool Main { get; set; }
 
@@ -75,6 +82,47 @@ public partial class ChatBox : UIWidget
 
         var color = msg.MessageColorOverride ?? msg.Channel.TextColor();
 
+        //SS220-chat-message-stacking begin
+        if (msg.SenderEntity == NetEntity.Invalid && msg.SenderKey == null)
+        {
+            AddLine(msg.WrappedMessage, color);
+            return;
+        }
+
+        var contentIndex = Contents.EntryCount;
+        var newStacked = new StackedMessage(msg.Channel, msg.SenderEntity, msg.SenderKey, msg.Message, 1, contentIndex);
+
+        var lastIndex = -1;
+        for (var i = _recentStacked.Count - 1; i >= 0; i--)
+        {
+            if (_recentStacked[i].Channel == newStacked.Channel &&
+                _recentStacked[i].Sender == newStacked.Sender &&
+                _recentStacked[i].SenderKey == newStacked.SenderKey &&
+                _recentStacked[i].Text == newStacked.Text)
+            {
+                lastIndex = i;
+                break;
+            }
+        }
+
+        if (lastIndex >= 0)
+        {
+            var updated = _recentStacked[lastIndex] with { Count = _recentStacked[lastIndex].Count + 1 };
+
+            SetStackedLine(msg.WrappedMessage, color, updated.Count, updated.ContentIndex);
+
+            _recentStacked[lastIndex] = updated;
+            return;
+        }
+
+        _recentStacked.Add(newStacked);
+
+        if (_recentStacked.Count > MaxRecentStacked)
+        {
+            _recentStacked.RemoveAt(0);
+        }
+        //SS220-chat-message-stacking end
+
         AddLine(msg.WrappedMessage, color);
     }
 
@@ -92,6 +140,9 @@ public partial class ChatBox : UIWidget
     public void Repopulate()
     {
         Contents.Clear();
+        //SS220-chat-message-stacking begin
+        ResetStacking();
+        //SS220-chat-message-stacking end
 
         foreach (var message in _controller.History)
         {
@@ -102,6 +153,9 @@ public partial class ChatBox : UIWidget
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
         Contents.Clear();
+        //SS220-chat-message-stacking begin
+        ResetStacking();
+        //SS220-chat-message-stacking end
 
         foreach (var message in _controller.History)
         {
@@ -229,4 +283,21 @@ public partial class ChatBox : UIWidget
         ChatInput.Input.OnTextChanged -= OnTextChanged;
         ChatInput.ChannelSelector.OnChannelSelect -= OnChannelSelect;
     }
+
+    //SS220-chat-message-stacking begin
+    private void SetStackedLine(string wrappedMessage, Color color, int count, int contentIndex)
+    {
+        var formatted = new FormattedMessage(3);
+        formatted.PushColor(color);
+        formatted.AddMarkupOrThrow(wrappedMessage);
+        formatted.Pop();
+        formatted.AddMarkupOrThrow($"[color=#FF0000] {Loc.GetString("chat-message-stack-count", ("count", count))}[/color]");
+        Contents.SetMessage(contentIndex, formatted, tagsAllowed: null);
+    }
+
+    private void ResetStacking()
+    {
+        _recentStacked.Clear();
+    }
+    //SS220-chat-message-stacking end
 }
