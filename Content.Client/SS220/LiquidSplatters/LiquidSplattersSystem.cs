@@ -14,6 +14,8 @@ namespace Content.Client.SS220.LiquidSplatters;
 public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
 {
     private static readonly ProtoId<ShaderPrototype> Shader = "LiquidSplatters";
+    private static readonly ProtoId<ShaderPrototype> DisplacedShader = "LiquidSplattersDisplaced";
+    private static readonly ProtoId<ShaderPrototype> DisplacedDraw = "DisplacedDraw";
 
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
@@ -102,15 +104,20 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
             _shaders[ent] = shader;
         }
 
-        shader.SetParameter("intensity", ent.Comp.Intensity);
-        shader.SetParameter("color", ToShaderColor(ent.Comp.Color));
-        shader.SetParameter("color_darkness", ent.Comp.ColorDarkness);
+        SetSplatterParameters(shader, ent.Comp);
 
         if (sprite != null)
             ApplyLayerShaders(sprite, shader);
 
         if (_equippedLayers.TryGetValue(ent, out var equippedLayers))
-            ApplyEquipmentLayerShaders(equippedLayers, shader);
+            ApplyEquipmentLayerShaders(equippedLayers, shader, ent.Comp);
+    }
+
+    private static void SetSplatterParameters(ShaderInstance shader, LiquidSplattersComponent comp)
+    {
+        shader.SetParameter("intensity", comp.Intensity);
+        shader.SetParameter("color", ToShaderColor(comp.Color));
+        shader.SetParameter("color_darkness", comp.ColorDarkness);
     }
 
     private static void ClearLayerShaders(SpriteComponent sprite)
@@ -129,21 +136,56 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
         if (!sprite.AllLayers.Any())
             return;
 
+        if (sprite[0] is not SpriteComponent.Layer layer || HasForeignShader(layer))
+            return;
+
         sprite.LayerSetShader(0, shader, Shader.Id);
     }
 
-    private void ApplyEquipmentLayerShaders(EquippedLayers equipped, ShaderInstance shader)
+    private void ApplyEquipmentLayerShaders(EquippedLayers equipped, ShaderInstance shader, LiquidSplattersComponent comp)
     {
         if (!TryComp(equipped.Wearer, out SpriteComponent? sprite))
             return;
 
         foreach (var key in equipped.LayerKeys)
         {
-            if (!_sprite.LayerMapTryGet((equipped.Wearer, sprite), key, out var layer, false))
+            if (!_sprite.LayerMapTryGet((equipped.Wearer, sprite), key, out var layerIndex, false))
                 continue;
 
-            sprite.LayerSetShader(layer, shader, Shader.Id);
+            if (sprite[layerIndex] is not SpriteComponent.Layer layer)
+                continue;
+
+            if (layer.ShaderPrototype == DisplacedDraw || layer.ShaderPrototype == DisplacedShader)
+            {
+                ApplyDisplacedLayerShader(sprite, layerIndex, layer, comp);
+                continue;
+            }
+
+            if (HasForeignShader(layer))
+                continue;
+
+            sprite.LayerSetShader(layerIndex, shader, Shader.Id);
         }
+    }
+
+    private void ApplyDisplacedLayerShader(SpriteComponent sprite, int layerIndex, SpriteComponent.Layer layer, LiquidSplattersComponent comp)
+    {
+        if (layer.ShaderPrototype != DisplacedShader || layer.Shader is not { Mutable: true } displaced)
+        {
+            displaced = _proto.Index(DisplacedShader).InstanceUnique();
+            sprite.LayerSetShader(layerIndex, displaced, DisplacedShader.Id);
+        }
+
+        SetSplatterParameters(displaced, comp);
+    }
+
+    // Layer already has another shader (e.g. unshaded glowing parts): don't override it
+    private static bool HasForeignShader(SpriteComponent.Layer layer)
+    {
+        if (layer.ShaderPrototype == Shader)
+            return false;
+
+        return layer.ShaderPrototype != null || layer.Shader != null;
     }
 
     private void ClearEquipmentLayerShaders(EquippedLayers equipped)
@@ -156,10 +198,13 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
             if (!_sprite.LayerMapTryGet((equipped.Wearer, sprite), key, out var layerIndex, false))
                 continue;
 
-            if (sprite[layerIndex] is not SpriteComponent.Layer layer || layer.ShaderPrototype != Shader.Id)
+            if (sprite[layerIndex] is not SpriteComponent.Layer layer)
                 continue;
 
-            sprite.LayerSetShader(layerIndex, null, null);
+            if (layer.ShaderPrototype == Shader)
+                sprite.LayerSetShader(layerIndex, null, null);
+            else if (layer.ShaderPrototype == DisplacedShader)
+                sprite.LayerSetShader(layerIndex, DisplacedDraw.Id);
         }
     }
 

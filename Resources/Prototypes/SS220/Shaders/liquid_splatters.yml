@@ -4,3 +4,11 @@
   id: LiquidSplatters
   kind: source
   path: "/Textures/SS220/Shaders/liquid_splatters.swsl"
+
+# Replaces DisplacedDraw on displaced clothing layers (female humans, vox), params mirror DisplacedDraw
+- type: shader
+  id: LiquidSplattersDisplaced
+  kind: source
+  path: "/Textures/SS220/Shaders/liquid_splatters_displaced.swsl"
+  params:
+    displacementSize: 127
