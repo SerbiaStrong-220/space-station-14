@@ -7,13 +7,13 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 50h
+      time: 10h
     - !type:RoleTimeRequirement
       role: JobSecurityPilot
-      time: 10h
+      time: 2.5h
     - !type:RoleTimeRequirement
       role: JobBlueShield
-      time: 10h
+      time: 2.5h
   canBeAntag: false
   icon: JobIconRedWingsPilot
   setPreference: false

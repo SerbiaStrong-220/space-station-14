@@ -7,7 +7,7 @@
   playTimeTracker: AntagDarkReaper
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 20h
+    time: 5h
 
 - type: job
   id: Revenant
@@ -18,4 +18,4 @@
   playTimeTracker: AntagRevenant
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 20h
+    time: 5h

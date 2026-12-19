@@ -4,24 +4,22 @@
   description: job-description-captain
   playTimeTracker: JobCaptain
   requirements:
-    #SS220 requirement begin
-    # off
-    # - !type:DepartmentTimeRequirement
-    #   department: Engineering
-    #   time: 14400 # 4 hours
-    # - !type:DepartmentTimeRequirement
-    #   department: Medical
-    #   time: 14400 # 4 hours
-    # - !type:DepartmentTimeRequirement
-    #   department: Science
-    #   time: 14400 # 4 hours
-    # - !type:DepartmentTimeRequirement
-    #   department: Security
-    #   time: 14400 # 4 hours
-    # off
+    - !type:DepartmentTimeRequirement
+      department: Engineering
+      time: 4h
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 4h
+    - !type:DepartmentTimeRequirement
+      department: Science
+      time: 4h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 4h
     - !type:DepartmentTimeRequirement
       department: Command
-      time: 80h # SS220-RoleTime 2
+      time: 4h
+    #SS220 requirement begin
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC

@@ -6,4 +6,4 @@
   playTimeTracker: JobPeacefulPet
   requirements:
   - !type:OverallPlaytimeRequirement
-    time: 20h
+    time: 5h

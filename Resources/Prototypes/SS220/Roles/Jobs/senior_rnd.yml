@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Science
-      time: 216000 #60 hrs
+      time: 10h
   startingGear: SeniorResearcherGear
   experienceDefinition: SeniorResearcherRoleExperience
   icon: "JobIconSeniorResearcher"

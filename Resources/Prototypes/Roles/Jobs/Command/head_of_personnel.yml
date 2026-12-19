@@ -4,29 +4,22 @@
   description: job-description-hop
   playTimeTracker: JobHeadOfPersonnel
   requirements:
-    #SS220 requirements begin
-    # off
-    # - !type:DepartmentTimeRequirement
-    #   department: Engineering
-    #   time: 9000 # 2.5 hours
-    # - !type:DepartmentTimeRequirement
-    #   department: Medical
-    #   time: 9000 # 2.5 hours
-    # - !type:DepartmentTimeRequirement
-    #   department: Science
-    #   time: 9000 # 2.5 hrs
-    # - !type:DepartmentTimeRequirement
-    #   department: Security
-    #   time: 9000 # 2.5 hrs
-    # - !type:DepartmentTimeRequirement
-    #   department: Command
-    #   time: 9000 # 2.5 hours
-    # off
-    - !type:OverallPlaytimeRequirement
-      time: 50h # SS220-RoleTime
     - !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 20h # SS220-RoleTime 2
+      department: Engineering
+      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Science
+      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Command
+      time: 2.5h
+    #SS220 requirements begin
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC

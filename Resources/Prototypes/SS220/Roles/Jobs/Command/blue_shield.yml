@@ -6,18 +6,18 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 72000
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 72000
+      time: 5h
     - !type:OverallPlaytimeRequirement
-      time: 180000
+      time: 10h
     - !type:SpeciesRequirement
       inverted: true
       species:
       - Felinid
   startingGear: BlueShieldGear
-  experienceDefinition: BlueShieldRoleExperience # SS220-experience
+  experienceDefinition: BlueShieldRoleExperience
   icon: "JobIconBlueShield"
   supervisors: job-supervisors-centcom
   canBeAntag: false

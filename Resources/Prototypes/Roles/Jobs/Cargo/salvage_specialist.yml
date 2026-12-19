@@ -6,9 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Cargo
-      time: 10h # SS220-RoleTime
-    - !type:OverallPlaytimeRequirement
-      time: 20h # SS220-RoleTime 2
+      time: 2.5h
   icon: "JobIconShaftMiner"
   startingGear: SalvageSpecialistGear
   experienceDefinition: SalvageSpecialistRoleExperience # SS220-experience

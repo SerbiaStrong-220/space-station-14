@@ -1,36 +1,39 @@
-# SS220-own-psychologist
-# - type: job
-#   id: Psychologist
-#   name: job-name-psychologist
-#   description: job-description-psychologist
-#   playTimeTracker: JobPsychologist
-#   startingGear: PsychologistGear
-#   icon: "JobIconPsychologist"
-#   supervisors: job-supervisors-cmo
-#   access:
-#   - Medical
-#   - Maintenance
-#   extendedAccess:
-#   - Chemistry
+- type: job
+  id: Psychologist
+  name: job-name-psychologist
+  description: job-description-psychologist
+  playTimeTracker: JobPsychologist
+  startingGear: PsychologistGear
+  experienceDefinition: PsychologistRoleExperience # SS220-experience
+  icon: "JobIconPsychologist"
+  supervisors: job-supervisors-cmo
+  access:
+  - Medical
+  - Maintenance
+  - Psychologist #SS220 New_accesses_and_some_tweaks
+  extendedAccess:
+  - Chemistry
 
-# - type: startingGear
-#   id: PsychologistGear
-#   equipment:
-#     shoes: ClothingShoesLeather
-#     id: PsychologistPDA
-#     ears: ClothingHeadsetMedical
-#   storage:
-#     back:
-#     - RubberStampPsychologist
+- type: startingGear
+  id: PsychologistGear
+  equipment:
+    shoes: ClothingShoesLeather
+    id: PsychologistPDA
+    ears: ClothingHeadsetMedical
+  storage:
+    back:
+#    - BoxSurvivalMedical #SS220-delete-dupe-box
+    - PillCanisterPsycho #SS220-Pills-Psychologist
+    - RubberStampPsychologist
 
-# - type: chameleonOutfit
-#   id: PsychologistChameleonOutfit
-#   job: Psychologist
-#   equipment:
-#     head: ClothingHeadHatBeretMedic
-#     eyes: ClothingEyesHudMedical
-#     mask: ClothingMaskSterile
-#     outerClothing: ClothingOuterCoatLab
-#     neck: ClothingNeckStethoscope
-#     belt: ClothingBeltMedical
-#     gloves: ClothingHandsGlovesLatex
+- type: chameleonOutfit
+  id: PsychologistChameleonOutfit
+  job: Psychologist
+  equipment:
+    head: ClothingHeadHatBeretMedic
+    eyes: ClothingEyesHudMedical
+    mask: ClothingMaskSterile
+    outerClothing: ClothingOuterCoatLab
+    neck: ClothingNeckStethoscope
+    belt: ClothingBeltMedical
+    gloves: ClothingHandsGlovesLatex

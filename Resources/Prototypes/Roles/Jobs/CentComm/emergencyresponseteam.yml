@@ -24,10 +24,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Command
-      time: 10h
+      time: 2.5h
   #SS220 ghostrole-times-end
 
 - type: startingGear
@@ -142,7 +142,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
   #SS220 ghostrole-times-end
 
 - type: startingGear
@@ -228,10 +228,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Engineering
-      time: 10h
+      time: 2.5h
   #SS220 ghostrole-times end
 
 - type: startingGear
@@ -337,7 +337,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
   #SS220 ghostrole-times end
 
 - type: startingGear
@@ -537,10 +537,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 10h
+      time: 2.5h
   #SS220 ghostrole-times end
 
 - type: startingGear
@@ -652,7 +652,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 20h
+      time: 5h
   #SS220 ghostrole-times end
 
 - type: startingGear

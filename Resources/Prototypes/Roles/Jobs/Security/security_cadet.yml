@@ -5,13 +5,11 @@
   playTimeTracker: JobSecurityCadet
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 10h # SS220-RoleTime 2
-    # SS220-RoleTime begin
-    # - !type:DepartmentTimeRequirement
-    #   department: Security
-    #   time: 10h
-    #   inverted: true # stop playing intern if you're good at security!
-    # SS220-RoleTime end
+      time: 10h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 10h
+      inverted: true # stop playing intern if you're good at security!
     #SS220-jobbans begin
     - !type:SpeciesRequirement
       inverted: true

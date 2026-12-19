@@ -4,14 +4,10 @@
   description: job-description-intern
   playTimeTracker: JobMedicalIntern
   requirements:
-    # SS220-RoleTime begin
-    - !type:OverallPlaytimeRequirement
-      time: 1h
-    # - !type:DepartmentTimeRequirement
-    #   department: Medical
-    #   time: 10h
-    #   inverted: true # stop playing intern if you're good at med!
-    # SS220-RoleTime end
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 10h
+      inverted: true # stop playing intern if you're good at med!
   startingGear: MedicalInternGear
   experienceDefinition: MedicalInternRoleExperience # SS220-experience
   icon: "JobIconMedicalIntern"
