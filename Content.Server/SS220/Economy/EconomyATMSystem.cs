@@ -1,5 +1,6 @@
 ﻿// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Server.Power.EntitySystems;
 using Content.Server.Stack;
 using Content.Shared.Emag.Components;
 using Content.Shared.Interaction;
@@ -91,7 +92,9 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
             return;
         }
 
-        if (!HasComp<CashComponent>(args.Used) || !TryComp<StackComponent>(args.Used, out var stack))
+        if (!HasComp<CashComponent>(args.Used)
+            || !TryComp<StackComponent>(args.Used, out var stack)
+            || !this.IsPowered(ent.Owner, EntityManager))
             return;
 
         if (!TryGetBankCard(ent, out var bankCard)

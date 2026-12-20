@@ -14,7 +14,6 @@
   - type: Sprite
     sprite: Objects/Economy/cash.rsi
     state: cash_1000000
-  - type: EconomyCashWithdrawalOnSpawn
 
 - type: entity
   parent: BaseItem

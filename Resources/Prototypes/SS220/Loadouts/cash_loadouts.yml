@@ -1,9 +1,7 @@
 # Loadouts
 - type: loadout
   id: SpaceCashWithdrawalOnSpawn
-  storage:
-    back:
-    - SpaceCashWithdrawalOnSpawn
+  dummyEntity: SpaceCashWithdrawalOnSpawn
 
 # Loadouts group
 - type: loadoutGroup
