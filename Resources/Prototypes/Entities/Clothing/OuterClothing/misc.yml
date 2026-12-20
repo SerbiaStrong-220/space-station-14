@@ -224,7 +224,7 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    #SS220-wizard-clothing-resprite begin
+  #SS220-wizard-clothing-resprite begin
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodWizardViolet
@@ -242,7 +242,7 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    #SS220-wizard-clothing-resprite begin
+  #SS220-wizard-clothing-resprite begin
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodWizardBlue
@@ -261,7 +261,7 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    #SS220-wizard-clothing-resprite begin
+  #SS220-wizard-clothing-resprite begin
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHatHoodWizardRed
