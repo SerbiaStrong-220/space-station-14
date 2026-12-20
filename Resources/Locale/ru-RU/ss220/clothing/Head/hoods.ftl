@@ -21,3 +21,17 @@ ent-ClothingHeadHatHoodHeartFinaly = сердечный капюшон
     .desc = Капюшон.
 ent-ClothingHeadHatHoodSchema = капюшон великой схимы
     .desc = { ent-ClothingOuterSchema.desc }
+
+# Волшебник
+ent-ClothingHeadHatHoodWizardBlue = капюшон робы волшебника
+    .desc = Капюшон робы волшебника
+ent-ClothingHeadHatHoodWizardViolet = фиолетовый капюшон робы волшебника
+    .desc = { ent-ClothingHeadHatHoodWizardBlue.desc }
+ent-ClothingHeadHatHoodWizardRed = красный капюшон робы волшебника
+    .desc = Капюшон робы волшебника
+ent-ClothingHeadHatHoodWizardWhite = белый капюшон робы волшебника
+    .desc = { ent-ClothingHeadHatHoodWizardBlue.desc }
+ent-ClothingHeadHatHoodWizardBlack = чёрный капюшон робы волшебника
+    .desc = Капюшон робы волшебника
+ent-ClothingHeadHatHoodWizardGreen = зелёный капюшон робы волшебника
+    .desc = { ent-ClothingHeadHatHoodWizardBlue.desc }

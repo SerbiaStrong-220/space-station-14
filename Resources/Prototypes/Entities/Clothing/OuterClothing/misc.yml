@@ -222,9 +222,11 @@
   description: A bizarre gem-encrusted violet robe that radiates magical energies.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/violetwizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/violetwizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi #SS220-wizard-clothing-resprite
+  - type: ToggleableClothing #SS220-wizard-clothing-resprite
+    clothingPrototype: ClothingHeadHatHoodWizardViolet #SS220-wizard-clothing-resprite
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -236,9 +238,11 @@
   description: A bizarre gem-encrusted blue robe that radiates magical energies.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/wizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/wizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi #SS220-wizard-clothing-resprite
+  - type: ToggleableClothing #SS220-wizard-clothing-resprite
+    clothingPrototype: ClothingHeadHatHoodWizardBlue #SS220-wizard-clothing-resprite
   - type: Tag
     tags:
     - CorgiWearable
@@ -251,9 +255,11 @@
   description: Strange-looking, red, hat-wear that most certainly belongs to a real magic user.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/redwizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/redwizard.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi #SS220-wizard-clothing-resprite
+  - type: ToggleableClothing #SS220-wizard-clothing-resprite
+    clothingPrototype: ClothingHeadHatHoodWizardRed #SS220-wizard-clothing-resprite
   - type: Tag
     tags:
     - WhitelistChameleon
