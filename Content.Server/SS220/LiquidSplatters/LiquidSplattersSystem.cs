@@ -224,6 +224,14 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
         }
     }
 
+    public bool IsWornSplatterSolution(EntityUid item, string solutionId, EntityUid wearer)
+    {
+        return TryComp<LiquidSplattersComponent>(item, out var comp)
+            && solutionId == comp.ContainerName
+            && Transform(item).ParentUid == wearer
+            && _inventorySystem.TryGetContainingSlot(item, out _);
+    }
+
     public FixedPoint2 CleanSplattersOnTile(TileRef tile, ReagentPrototype reagent, FixedPoint2 reactVolume)
     {
         var settings = _proto.Index(DefaultSettings);
