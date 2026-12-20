@@ -33,8 +33,8 @@ public sealed partial class EconomyBankingCartridgeSystem : EntitySystem
 
     private void OnBalanceChanged(ref EconomyBalanceChangedEvent args)
     {
-        var query = EntityQueryEnumerator<PdaComponent, CartridgeLoaderComponent>();
-        while (query.MoveNext(out var uid, out var pda, out var loader))
+        var query = EntityQueryEnumerator<ActiveUserInterfaceComponent, PdaComponent, CartridgeLoaderComponent>();
+        while (query.MoveNext(out var uid, out _, out var pda, out var loader))
         {
             if (HasComp<EconomyBankingCartridgeComponent>(loader.ActiveProgram)
                 && TryComp<EconomyBankCardComponent>(pda.ContainedId, out var card)

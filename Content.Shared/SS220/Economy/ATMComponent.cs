@@ -24,6 +24,9 @@ public sealed partial class EconomyATMComponent : Component
     public string PinInput = string.Empty;
 
     [ViewVariables]
+    public EntityUid? PinInputActor;
+
+    [ViewVariables]
     public bool UnemployedAlert = false;
 
     [DataField]

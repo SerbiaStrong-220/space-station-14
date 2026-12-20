@@ -5,11 +5,8 @@ using Content.Shared.SS220.Economy;
 namespace Content.Server.SS220.Economy;
 
 [RegisterComponent]
-public sealed partial class EconomyDeCentralBankComponent : Component
+public sealed partial class EconomyBankAccountsComponent : Component
 {
     [ViewVariables]
-    public bool IsCentralNode = false;
-
-    [ViewVariables]
-    public readonly List<BankAccount> Accounts = [];
+    public readonly Dictionary<int, BankAccount> Accounts = [];
 }

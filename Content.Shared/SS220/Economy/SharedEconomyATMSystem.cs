@@ -33,23 +33,35 @@ public abstract partial class SharedEconomyATMSystem : EntitySystem
         SubscribeLocalEvent<EconomyATMComponent, EconomyATMResetEvent>(OnATMReset);
 
         SubscribeLocalEvent<EconomyATMComponent, GotEmaggedEvent>(OnEmag);
+        SubscribeLocalEvent<EconomyATMComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<EconomyATMComponent, BoundUIClosedEvent>(OnUiClosed);
+    }
+
+    private void OnUiOpened(Entity<EconomyATMComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        UpdateUiState(ent);
     }
 
     private void OnUiClosed(Entity<EconomyATMComponent> ent, ref BoundUIClosedEvent args)
     {
-        ent.Comp.PinInput = string.Empty;
+        if (ent.Comp.PinInputActor != args.Actor)
+            return;
+
+        ResetPinInput(ent);
         UpdateUiState(ent);
     }
 
     private void OnKeypadButtonPressed(Entity<EconomyATMComponent> ent, ref EconomyATMKeypadMessage args)
     {
-        if (args.Value is < 0 or > 9 || ent.Comp.PinInput.Length >= SharedEconomyBankCardSystem.PinCodeLength)
+        if (args.Value is < 0 or > 9
+            || ent.Comp.CardState != CardStateEnum.Valid
+            || ent.Comp.PinInput.Length >= SharedEconomyBankCardSystem.PinCodeLength
+            || (ent.Comp.PinInputActor is { } actor && actor != args.Actor))
+        {
             return;
+        }
 
-        if (ent.Comp.CardState != CardStateEnum.Valid)
-            return;
-
+        ent.Comp.PinInputActor = args.Actor;
         ent.Comp.PinInput += args.Value.ToString();
 
         UpdateUiState(ent);
@@ -57,9 +69,17 @@ public abstract partial class SharedEconomyATMSystem : EntitySystem
 
     private void OnClearButtonPressed(Entity<EconomyATMComponent> ent, ref EconomyATMKeypadClearMessage args)
     {
-        ent.Comp.PinInput = string.Empty;
+        if (ent.Comp.PinInputActor != args.Actor)
+            return;
 
+        ResetPinInput(ent);
         UpdateUiState(ent);
+    }
+
+    protected static void ResetPinInput(Entity<EconomyATMComponent> ent)
+    {
+        ent.Comp.PinInputActor = null;
+        ent.Comp.PinInput = string.Empty;
     }
 
     protected abstract void OnEnterButtonPressed(Entity<EconomyATMComponent> ent, ref EconomyATMKeypadEnterMessage args);
@@ -99,7 +119,7 @@ public abstract partial class SharedEconomyATMSystem : EntitySystem
         ent.Comp.CardState = CardStateEnum.Absent;
         ent.Comp.InfoMessage = Loc.GetString("economy-atm-ui-insert-card");
         ent.Comp.BankAccount = new();
-        ent.Comp.PinInput = string.Empty;
+        ResetPinInput(ent);
         ent.Comp.UnemployedAlert = false;
     }
 

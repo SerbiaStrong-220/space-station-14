@@ -41,6 +41,7 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
             return;
 
         if (ent.Comp.OwnerBankAccountId == default
+            || (ent.Comp.Payer is { } payer && payer != args.Actor)
             || bankCard.AccountId == default
             || ent.Comp.OwnerBankAccountId == bankCard.AccountId
             || ent.Comp.Amount <= 0)

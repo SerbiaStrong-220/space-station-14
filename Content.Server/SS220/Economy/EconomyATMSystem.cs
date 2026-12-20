@@ -43,8 +43,8 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
 
     private void OnBalanceChanged(ref EconomyBalanceChangedEvent args)
     {
-        var query = EntityQueryEnumerator<EconomyATMComponent>();
-        while (query.MoveNext(out var uid, out var atm))
+        var query = EntityQueryEnumerator<ActiveUserInterfaceComponent, EconomyATMComponent>();
+        while (query.MoveNext(out var uid, out _, out var atm))
         {
             if (atm.BankAccount.AccountId == args.AccountId)
                 UpdateUiState((uid, atm));
@@ -95,18 +95,17 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
             return;
 
         if (!TryGetBankCard(ent, out var bankCard)
-            || !_bankCardSystem.TryDeposit(bankCard.Comp.AccountId, stack.Count))
+            || !_bankCardSystem.TryDepositCash(bankCard.Comp.AccountId, (args.Used, stack)))
         {
             PopupSystem.PopupEntity(Loc.GetString("economy-atm-insert-cash-error-popup"), args.Target, args.User, PopupType.Medium);
             _audioSystem.PlayPvs(ent.Comp.SoundDeny, ent.Owner);
             return;
         }
 
+        args.Handled = true;
         _audioSystem.PlayPvs(ent.Comp.SoundInsertCurrency, ent.Owner);
         ent.Comp.InfoMessage = Loc.GetString("economy-atm-ui-select-withdraw-amount");
         UpdateUiState(ent);
-        QueueDel(args.Used);
-        args.Handled = true;
     }
 
     private void OnCardInserted(Entity<EconomyATMComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -126,7 +125,7 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
 
     private void SyncATMWithBankCard(Entity<EconomyATMComponent> entATM, Entity<EconomyBankCardComponent> entBankCard)
     {
-        entATM.Comp.PinInput = string.Empty;
+        ResetPinInput(entATM);
         entATM.Comp.UnemployedAlert = false;
         entATM.Comp.BankAccount = new();
 
@@ -154,6 +153,7 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
     protected override void OnEnterButtonPressed(Entity<EconomyATMComponent> ent, ref EconomyATMKeypadEnterMessage args)
     {
         if (!TryGetBankCard(ent, out var bankCard)
+            || ent.Comp.PinInputActor != args.Actor
             || ent.Comp.PinInput.Length != SharedEconomyBankCardSystem.PinCodeLength
             || args.Amount <= 0)
         {
@@ -167,12 +167,12 @@ public sealed partial class ATMSystem : SharedEconomyATMSystem
         {
             PopupSystem.PopupEntity(Loc.GetString("economy-atm-wrong-pin"), ent.Owner);
             _audioSystem.PlayPvs(ent.Comp.SoundDeny, ent.Owner);
-            ent.Comp.PinInput = string.Empty;
+            ResetPinInput(ent);
             UpdateUiState(ent);
             return;
         }
 
-        ent.Comp.PinInput = string.Empty;
+        ResetPinInput(ent);
         if (!_bankCardSystem.TryWithdrawCash(account.AccountId, args.Amount, isATMEmagged, out var cash))
         {
             ent.Comp.InfoMessage = Loc.GetString("economy-atm-withdraw-failed");

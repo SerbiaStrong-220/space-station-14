@@ -69,12 +69,7 @@ public sealed partial class EconomyChangeBankBalanceCommand : IConsoleCommand
         {
             var bankCardSystem = _entityManager.System<EconomyBankCardSystem>();
 
-            var bankAccounts = bankCardSystem.GetBankAccounts();
-
-            string[] options = [""];
-
-            if (bankAccounts is not null)
-                options = [.. bankAccounts.Select(c => c.AccountId.ToString()).OrderBy(c => c)];
+            var options = bankCardSystem.GetBankAccountIds().Order().Select(id => id.ToString()).ToArray();
 
             return CompletionResult.FromHintOptions(options, "AccountId");
         }
