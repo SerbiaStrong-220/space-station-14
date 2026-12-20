@@ -458,11 +458,11 @@
   categories: [ UplinkWearables ]
   dynamicsPrices:
     LightDynamic:
-      Telecrystal: 7
+      Telecrystal: 70
     MediumDynamic:
-      Telecrystal: 5
+      Telecrystal: 50
     HardDynamic:
-      Telecrystal: 3
+      Telecrystal: 30
 
 - type: listing
   id: ClothingSilentShoes
