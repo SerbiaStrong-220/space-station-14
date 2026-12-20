@@ -370,9 +370,7 @@ public abstract class SharedSuitSensorSystem : EntitySystem
         // try to get mobs id from ID slot
         var userName = Loc.GetString("suit-sensor-component-unknown-name");
         var userJob = Loc.GetString("suit-sensor-component-unknown-job");
-        //SS220-suit-sensor-job-filter begin
-        ProtoId<JobPrototype>? userJobPrototypeId = null;
-        //SS220-suit-sensor-job-filter end
+        ProtoId<JobPrototype>? userJobPrototypeId = null; //SS220-suit-sensor-job-filter
         var userJobIcon = "JobIconNoId";
         var userJobDepartments = new List<string>();
 
@@ -382,9 +380,7 @@ public abstract class SharedSuitSensorSystem : EntitySystem
                 userName = card.Comp.FullName;
             if (card.Comp.LocalizedJobTitle != null)
                 userJob = card.Comp.LocalizedJobTitle;
-            //SS220-suit-sensor-job-filter begin
-            userJobPrototypeId = card.Comp.JobPrototype;
-            //SS220-suit-sensor-job-filter end
+            userJobPrototypeId = card.Comp.JobPrototype; //SS220-suit-sensor-job-filter
             userJobIcon = card.Comp.JobIcon;
 
             foreach (var department in card.Comp.JobDepartments)
@@ -464,9 +460,7 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             [DeviceNetworkConstants.Command] = DeviceNetworkConstants.CmdUpdatedState,
             [SuitSensorConstants.NET_NAME] = status.Name,
             [SuitSensorConstants.NET_JOB] = status.Job,
-            //SS220-suit-sensor-job-filter begin
-            [SuitSensorConstants.NET_IS_AGENT_ID_CARD] = status.IsAgentIdCard,
-            //SS220-suit-sensor-job-filter end
+            [SuitSensorConstants.NET_IS_AGENT_ID_CARD] = status.IsAgentIdCard, //SS220-suit-sensor-job-filter
             [SuitSensorConstants.NET_JOB_ICON] = status.JobIcon,
             [SuitSensorConstants.NET_JOB_DEPARTMENTS] = status.JobDepartments,
             [SuitSensorConstants.NET_IS_ALIVE] = status.IsAlive,
@@ -533,13 +527,13 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             jobDepartments,
             jobPrototypeId,
             isAgentIdCard)
+        //SS220-suit-sensor-job-filter end
         {
             IsAlive = isAlive.Value,
             TotalDamage = totalDamage,
             TotalDamageThreshold = totalDamageThreshold,
             Coordinates = coords,
         };
-        //SS220-suit-sensor-job-filter end
         return status;
     }
 }

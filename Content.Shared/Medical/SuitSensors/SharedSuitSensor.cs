@@ -9,6 +9,7 @@ namespace Content.Shared.Medical.SuitSensor;
 [Serializable, NetSerializable]
 public sealed class SuitSensorStatus
 {
+    //SS220-suit-sensor-job-filter begin
     public SuitSensorStatus(
         NetEntity ownerUid,
         NetEntity suitSensorUid,
@@ -17,7 +18,8 @@ public sealed class SuitSensorStatus
         string jobIcon,
         List<string> jobDepartments,
         ProtoId<JobPrototype>? jobPrototypeId,
-        bool isAgentIdCard = false) //SS220-suit-sensor-job-filter
+        bool isAgentIdCard = false)
+    //SS220-suit-sensor-job-filter end
     {
         OwnerUid = ownerUid;
         SuitSensorUid = suitSensorUid;
@@ -53,7 +55,7 @@ public sealed class SuitSensorStatus
     public bool IsAlive;
     public int? TotalDamage;
     public int? TotalDamageThreshold;
-    public float? DamagePercentage => TotalDamageThreshold == null || TotalDamage == null ? null : TotalDamage / (float)TotalDamageThreshold;
+    public float? DamagePercentage => TotalDamageThreshold == null || TotalDamage == null ? null : TotalDamage / (float) TotalDamageThreshold;
     public NetCoordinates? Coordinates;
 }
 
