@@ -68,12 +68,12 @@ public sealed class SuitSensorSystem : SharedSuitSensorSystem
 
     //SS220-suit-sensor-job-filter begin
     /// <summary>
-    ///     Checks if the user of the sensor is wearing an Agent ID card.
+    ///     Checks whether the ID card found for the sensor user is an Agent ID card.
     ///     Returns true if the ID card entity has an AgentIDCardComponent.
     /// </summary>
     private bool CheckAgentIdCard(EntityUid? userUid)
     {
-        if (userUid == null || !userUid.HasValue)
+        if (userUid == null)
             return false;
 
         // Find the ID card (hands, entity, or inventory "id" slot)
@@ -81,7 +81,7 @@ public sealed class SuitSensorSystem : SharedSuitSensorSystem
             return false;
 
         // Check if the card entity has AgentIDCardComponent
-        return TryComp<AgentIDCardComponent>(card.Owner, out _);
+        return HasComp<AgentIDCardComponent>(card.Owner);
     }
     //SS220-suit-sensor-job-filter end
 }

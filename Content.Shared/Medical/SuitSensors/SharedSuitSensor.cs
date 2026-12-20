@@ -1,5 +1,7 @@
 using Content.Shared.DoAfter;
+using Content.Shared.Roles;
 using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Medical.SuitSensor;
@@ -7,7 +9,15 @@ namespace Content.Shared.Medical.SuitSensor;
 [Serializable, NetSerializable]
 public sealed class SuitSensorStatus
 {
-    public SuitSensorStatus(NetEntity ownerUid, NetEntity suitSensorUid, string name, string job, string jobIcon, List<string> jobDepartments, string jobPrototypeId, bool isAgentIdCard = false) //SS220-suit-sensor-job-filter
+    public SuitSensorStatus(
+        NetEntity ownerUid,
+        NetEntity suitSensorUid,
+        string name,
+        string job,
+        string jobIcon,
+        List<string> jobDepartments,
+        ProtoId<JobPrototype>? jobPrototypeId,
+        bool isAgentIdCard = false) //SS220-suit-sensor-job-filter
     {
         OwnerUid = ownerUid;
         SuitSensorUid = suitSensorUid;
@@ -29,12 +39,12 @@ public sealed class SuitSensorStatus
     //SS220-suit-sensor-job-filter begin
     /// <summary>
     ///     The unlocalized job prototype ID of the person wearing the sensor. Used for server-side filtration.
-    ///     Empty string when the ID card has no JobPrototype (e.g. no ID card at all).
-    ///     Must NOT be null: NetworkPayload.TryGetValue&lt;string&gt; fails on null values and drops the whole packet.
+    ///     Null when the ID card has no JobPrototype (e.g. no ID card at all).
+    ///     Missing packet values are treated as no assigned job.
     /// </summary>
-    public string JobPrototypeId;
+    public ProtoId<JobPrototype>? JobPrototypeId;
     /// <summary>
-    ///     True if the ID card worn by the person is an Agent ID card. Used to filter out disguised agents.
+    ///     True if the reported ID card is an Agent ID card. Used only for server-side filtering.
     /// </summary>
     public bool IsAgentIdCard;
     //SS220-suit-sensor-job-filter end

@@ -16,6 +16,7 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
+using Content.Shared.Roles;
 using Content.Shared.Station;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
@@ -369,7 +370,9 @@ public abstract class SharedSuitSensorSystem : EntitySystem
         // try to get mobs id from ID slot
         var userName = Loc.GetString("suit-sensor-component-unknown-name");
         var userJob = Loc.GetString("suit-sensor-component-unknown-job");
-        var userJobPrototypeId = string.Empty; //SS220-suit-sensor-job-filter
+        //SS220-suit-sensor-job-filter begin
+        ProtoId<JobPrototype>? userJobPrototypeId = null;
+        //SS220-suit-sensor-job-filter end
         var userJobIcon = "JobIconNoId";
         var userJobDepartments = new List<string>();
 
@@ -380,8 +383,7 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             if (card.Comp.LocalizedJobTitle != null)
                 userJob = card.Comp.LocalizedJobTitle;
             //SS220-suit-sensor-job-filter begin
-            if (card.Comp.JobPrototype != null)
-                userJobPrototypeId = card.Comp.JobPrototype;
+            userJobPrototypeId = card.Comp.JobPrototype;
             //SS220-suit-sensor-job-filter end
             userJobIcon = card.Comp.JobIcon;
 
@@ -403,7 +405,16 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             totalDamageThreshold = critThreshold.Value.Int();
 
         // finally, form suit sensor status
-        var status = new SuitSensorStatus(GetNetEntity(sensor.User.Value), GetNetEntity(ent.Owner), userName, userJob, userJobIcon, userJobDepartments, userJobPrototypeId); //SS220-suit-sensor-job-filter
+        //SS220-suit-sensor-job-filter begin
+        var status = new SuitSensorStatus(
+            GetNetEntity(sensor.User.Value),
+            GetNetEntity(ent.Owner),
+            userName,
+            userJob,
+            userJobIcon,
+            userJobDepartments,
+            userJobPrototypeId);
+        //SS220-suit-sensor-job-filter end
         switch (sensor.Mode)
         {
             case SuitSensorMode.SensorBinary:
@@ -454,7 +465,6 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             [SuitSensorConstants.NET_NAME] = status.Name,
             [SuitSensorConstants.NET_JOB] = status.Job,
             //SS220-suit-sensor-job-filter begin
-            [SuitSensorConstants.NET_JOB_PROTOTYPE_ID] = status.JobPrototypeId,
             [SuitSensorConstants.NET_IS_AGENT_ID_CARD] = status.IsAgentIdCard,
             //SS220-suit-sensor-job-filter end
             [SuitSensorConstants.NET_JOB_ICON] = status.JobIcon,
@@ -463,6 +473,11 @@ public abstract class SharedSuitSensorSystem : EntitySystem
             [SuitSensorConstants.NET_SUIT_SENSOR_UID] = status.SuitSensorUid,
             [SuitSensorConstants.NET_OWNER_UID] = status.OwnerUid,
         };
+
+        //SS220-suit-sensor-job-filter begin
+        if (status.JobPrototypeId != null)
+            payload.Add(SuitSensorConstants.NET_JOB_PROTOTYPE_ID, status.JobPrototypeId.Value);
+        //SS220-suit-sensor-job-filter end
 
         if (status.TotalDamage != null)
             payload.Add(SuitSensorConstants.NET_TOTAL_DAMAGE, status.TotalDamage);
@@ -491,9 +506,11 @@ public abstract class SharedSuitSensorSystem : EntitySystem
         //SS220-suit-sensor-job-filter begin
         // Optional fields: packets without them (e.g. from modified sensors) must not drop
         // the whole status — default safely instead of returning null.
-        payload.TryGetValue(SuitSensorConstants.NET_JOB_PROTOTYPE_ID, out string? jobPrototypeId);
-        jobPrototypeId ??= string.Empty;
-        payload.TryGetValue(SuitSensorConstants.NET_IS_AGENT_ID_CARD, out bool isAgentIdCard);
+        if (!payload.TryGetValue(SuitSensorConstants.NET_JOB_PROTOTYPE_ID, out ProtoId<JobPrototype>? jobPrototypeId))
+            jobPrototypeId = null;
+
+        if (!payload.TryGetValue(SuitSensorConstants.NET_IS_AGENT_ID_CARD, out bool isAgentIdCard))
+            isAgentIdCard = false;
         //SS220-suit-sensor-job-filter end
         if (!payload.TryGetValue(SuitSensorConstants.NET_JOB_ICON, out string? jobIcon)) return null;
         if (!payload.TryGetValue(SuitSensorConstants.NET_JOB_DEPARTMENTS, out List<string>? jobDepartments)) return null;
@@ -506,13 +523,23 @@ public abstract class SharedSuitSensorSystem : EntitySystem
         payload.TryGetValue(SuitSensorConstants.NET_TOTAL_DAMAGE_THRESHOLD, out int? totalDamageThreshold);
         payload.TryGetValue(SuitSensorConstants.NET_COORDINATES, out NetCoordinates? coords);
 
-        var status = new SuitSensorStatus(ownerUid, suitSensorUid, name, job, jobIcon, jobDepartments, jobPrototypeId, isAgentIdCard) //SS220-suit-sensor-job-filter
+        //SS220-suit-sensor-job-filter begin
+        var status = new SuitSensorStatus(
+            ownerUid,
+            suitSensorUid,
+            name,
+            job,
+            jobIcon,
+            jobDepartments,
+            jobPrototypeId,
+            isAgentIdCard)
         {
             IsAlive = isAlive.Value,
             TotalDamage = totalDamage,
             TotalDamageThreshold = totalDamageThreshold,
             Coordinates = coords,
         };
+        //SS220-suit-sensor-job-filter end
         return status;
     }
 }

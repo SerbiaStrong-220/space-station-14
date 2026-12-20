@@ -6,16 +6,16 @@ using Content.Shared.Medical.SuitSensor;
 using Content.Shared.Mind;
 using Content.Shared.Roles.Jobs;
 using Content.Shared.SS220.Medical;
+using Content.Shared.StatusIcon;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Medical;
 
 public sealed class BlueShieldMonitorSystem : EntitySystem
 {
-    private const string UnknownNameLocKey = "suit-sensor-component-unknown-name";
-    private const string UnknownJobLocKey = "suit-sensor-component-unknown-job";
-    private const string NoIdJobIcon = "JobIconNoId";
+    private static readonly ProtoId<JobIconPrototype> NoIdJobIcon = "JobIconNoId";
 
     [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private EntityWhitelistSystem _whitelists = default!;
@@ -26,62 +26,56 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
     ///     Prepares suit sensor statuses for a crew monitoring console.
     ///     Blue Shield monitors receive a filtered list: high clearance personnel,
     ///     agents disguised as heads (chameleon) and unidentified crew without ID cards.
-    ///     Regular consoles receive the full list with the SS220-only fields stripped,
+    ///     All consoles receive copies with server-only filtering fields stripped,
     ///     so modified clients cannot use them to reveal disguised agents.
     /// </summary>
-    public Dictionary<string, SuitSensorStatus> ProcessSensorStatus(EntityUid uid, Dictionary<string, SuitSensorStatus> sensors)
+    public Dictionary<string, SuitSensorStatus> ProcessSensorStatus(
+        EntityUid uid,
+        Dictionary<string, SuitSensorStatus> sensors)
     {
-        if (TryComp<BlueShieldMonitorComponent>(uid, out var blueShieldMonitor))
-        {
-            return FilterBlueShieldSensors(uid, sensors);
-        }
+        if (TryComp<BlueShieldMonitorComponent>(uid, out var monitor))
+            sensors = FilterBlueShieldSensors(monitor, sensors);
 
         return StripSensitiveSensorData(sensors);
     }
 
     private Dictionary<string, SuitSensorStatus> FilterBlueShieldSensors(
-        EntityUid monitorUid,
+        BlueShieldMonitorComponent comp,
         Dictionary<string, SuitSensorStatus> sensors)
     {
-        if (!TryComp<BlueShieldMonitorComponent>(monitorUid, out var comp))
-            return new Dictionary<string, SuitSensorStatus>();
-
         var filtered = new Dictionary<string, SuitSensorStatus>();
 
         foreach (var (address, sensor) in sensors)
         {
-            // 1. Genuine high-ranking personnel.
-            // Two independent sources are accepted:
-            //   - the job role on the person's mind, assigned by the server and impossible to forge;
-            //   - the JobPrototype of their ID card, but only when that card is not an agent ID card.
-            // Agent ID cards let their owner freely rewrite the card's job title, color and prototype,
-            // so their card data is never trusted here. Disguised agents are caught by rule 2 instead.
-            if (IsHighClearanceMind(sensor.OwnerUid, comp) || IsTrustedHighClearanceCard(sensor, comp))
+            if (ShouldShowIdentity(sensor, comp))
             {
                 filtered.Add(address, sensor);
                 continue;
             }
 
-            // 2. Agent disguised as a head (chameleon)
-            if (sensor.IsAgentIdCard && comp.HighClearanceIcons.Contains(sensor.JobIcon))
-            {
-                filtered.Add(address, sensor);
+            if (!IsUnidentified(comp, sensor))
                 continue;
-            }
 
-            // 3. Unidentified person: tracked by an implant and carrying no ID card right now.
-            if (IsUnidentified(comp, sensor))
-                filtered.Add(address, MaskIdentity(sensor));
+            filtered.Add(address, MaskIdentity(sensor));
         }
 
         return filtered;
     }
 
-    /// <summary>
-    ///     Returns true if the person behind the sensor status has a high clearance job
-    ///     according to their mind. People without a mind (NPCs, dummies) never pass,
-    ///     so they can only be caught by the icon-based rule instead.
-    /// </summary>
+    private bool ShouldShowIdentity(SuitSensorStatus sensor, BlueShieldMonitorComponent comp)
+    {
+        if (IsHighClearanceMind(sensor.OwnerUid, comp))
+            return true;
+
+        if (IsTrustedHighClearanceCard(sensor, comp))
+            return true;
+
+        if (!sensor.IsAgentIdCard)
+            return false;
+
+        return comp.HighClearanceIcons.Contains(new ProtoId<JobIconPrototype>(sensor.JobIcon));
+    }
+
     private bool IsHighClearanceMind(NetEntity ownerUid, BlueShieldMonitorComponent comp)
     {
         if (!TryGetEntity(ownerUid, out var owner))
@@ -90,10 +84,13 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
         if (!_minds.TryGetMind(owner.Value, out var mindId, out _))
             return false;
 
-        if (!_jobs.MindTryGetJobId(mindId, out var jobId) || jobId is null)
+        if (!_jobs.MindTryGetJobId(mindId, out var jobId))
             return false;
 
-        return comp.HighClearanceProtos.Contains(jobId.Value.Id.ToLowerInvariant());
+        if (jobId == null)
+            return false;
+
+        return comp.HighClearanceProtos.Contains(jobId.Value);
     }
 
     /// <summary>
@@ -107,7 +104,10 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
         if (sensor.IsAgentIdCard)
             return false;
 
-        return comp.HighClearanceProtos.Contains(sensor.JobPrototypeId.ToLowerInvariant().Trim());
+        if (sensor.JobPrototypeId == null)
+            return false;
+
+        return comp.HighClearanceProtos.Contains(sensor.JobPrototypeId.Value);
     }
 
     /// <summary>
@@ -116,22 +116,12 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
     /// </summary>
     private SuitSensorStatus MaskIdentity(SuitSensorStatus sensor)
     {
-        return new SuitSensorStatus(
-            sensor.OwnerUid,
-            sensor.SuitSensorUid,
-            Loc.GetString(UnknownNameLocKey),
-            Loc.GetString(UnknownJobLocKey),
-            NoIdJobIcon,
-            new List<string>(),
-            string.Empty,
-            isAgentIdCard: false)
-        {
-            Timestamp = sensor.Timestamp,
-            IsAlive = sensor.IsAlive,
-            TotalDamage = sensor.TotalDamage,
-            TotalDamageThreshold = sensor.TotalDamageThreshold,
-            Coordinates = sensor.Coordinates,
-        };
+        var masked = CopyPublicStatus(sensor);
+        masked.Name = Loc.GetString("suit-sensor-component-unknown-name");
+        masked.Job = Loc.GetString("suit-sensor-component-unknown-job");
+        masked.JobIcon = NoIdJobIcon;
+        masked.JobDepartments = [];
+        return masked;
     }
 
     /// <summary>
@@ -170,30 +160,34 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
         return implant.ImplantedEntity.Value == owner;
     }
 
-    private static Dictionary<string, SuitSensorStatus> StripSensitiveSensorData(Dictionary<string, SuitSensorStatus> sensors)
+    private static Dictionary<string, SuitSensorStatus> StripSensitiveSensorData(
+        Dictionary<string, SuitSensorStatus> sensors)
     {
         var stripped = new Dictionary<string, SuitSensorStatus>(sensors.Count);
 
         foreach (var (address, sensor) in sensors)
-        {
-            stripped[address] = new SuitSensorStatus(
-                sensor.OwnerUid,
-                sensor.SuitSensorUid,
-                sensor.Name,
-                sensor.Job,
-                sensor.JobIcon,
-                sensor.JobDepartments,
-                string.Empty,
-                isAgentIdCard: false)
-            {
-                Timestamp = sensor.Timestamp,
-                IsAlive = sensor.IsAlive,
-                TotalDamage = sensor.TotalDamage,
-                TotalDamageThreshold = sensor.TotalDamageThreshold,
-                Coordinates = sensor.Coordinates,
-            };
-        }
+            stripped[address] = CopyPublicStatus(sensor);
 
         return stripped;
+    }
+
+    private static SuitSensorStatus CopyPublicStatus(SuitSensorStatus sensor)
+    {
+        return new SuitSensorStatus(
+            sensor.OwnerUid,
+            sensor.SuitSensorUid,
+            sensor.Name,
+            sensor.Job,
+            sensor.JobIcon,
+            sensor.JobDepartments,
+            jobPrototypeId: null,
+            isAgentIdCard: false)
+        {
+            Timestamp = sensor.Timestamp,
+            IsAlive = sensor.IsAlive,
+            TotalDamage = sensor.TotalDamage,
+            TotalDamageThreshold = sensor.TotalDamageThreshold,
+            Coordinates = sensor.Coordinates,
+        };
     }
 }

@@ -1,7 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Roles;
+using Content.Shared.StatusIcon;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.SS220.Medical;
 
@@ -18,25 +21,25 @@ public sealed partial class BlueShieldMonitorComponent : Component
     ///     trusted; disguised agents are detected via <see cref="HighClearanceIcons"/> instead.
     /// </remarks>
     [DataField]
-    public HashSet<string> HighClearanceProtos = new()
-    {
-        "captain",
-        "headofpersonnel",
-        "chiefengineer",
-        "chiefmedicalofficer",
-        "headofsecurity",
-        "quartermaster",
-        "researchdirector",
-        "blueshield",
-        "nanotrasenrepresentative",
-    };
+    public HashSet<ProtoId<JobPrototype>> HighClearanceProtos =
+    [
+        "Captain",
+        "HeadOfPersonnel",
+        "ChiefEngineer",
+        "ChiefMedicalOfficer",
+        "HeadOfSecurity",
+        "Quartermaster",
+        "ResearchDirector",
+        "BlueShield",
+        "NanoTrasenRepresentative",
+    ];
 
     /// <summary>
     ///     Job icon prototype IDs for high clearance roles. Used to detect agents using chameleon to disguise as heads.
     /// </summary>
     [DataField]
-    public HashSet<string> HighClearanceIcons = new()
-    {
+    public HashSet<ProtoId<JobIconPrototype>> HighClearanceIcons =
+    [
         "JobIconCaptain",
         "JobIconHeadOfPersonnel",
         "JobIconChiefMedicalOfficer",
@@ -46,7 +49,7 @@ public sealed partial class BlueShieldMonitorComponent : Component
         "JobIconBlueShield",
         "JobIconNanotrasen",
         "JobIconChiefEngineer",
-    };
+    ];
 
     /// <summary>
     ///     Components that mark a suit sensor as a subdermal tracking implant.
@@ -55,6 +58,6 @@ public sealed partial class BlueShieldMonitorComponent : Component
     [DataField]
     public EntityWhitelist TrackingImplantWhitelist = new()
     {
-        Components = new[] { "SubdermalImplant" },
+        Components = ["SubdermalImplant"],
     };
 }
