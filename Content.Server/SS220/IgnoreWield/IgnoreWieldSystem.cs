@@ -76,7 +76,6 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
     private void RefreshIgnoreWield(EntityUid target)
     {
         var slots = _inventory.GetSlotEnumerator(target);
-        var aggregate = false;
         var anySource = false;
 
         while (slots.NextItem(out var worn))
@@ -94,7 +93,6 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
                 continue;
 
             anySource = true;
-            aggregate |= otherWieldComp.IgnoreWeaponStats;
         }
 
         if (!anySource)
@@ -103,11 +101,6 @@ public sealed partial class IgnoreWieldSystem : EntitySystem
             return;
         }
 
-        var comp = EnsureComp<IgnoreWieldComponent>(target);
-        if (comp.IgnoreWeaponStats == aggregate)
-            return;
-
-        comp.IgnoreWeaponStats = aggregate;
-        RefreshWieldModifiers(target);
+        EnsureComp<IgnoreWieldComponent>(target);
     }
 }

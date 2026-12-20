@@ -4,12 +4,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.SS220.IgnoreWield;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class IgnoreWieldComponent : Component
 {
-    /// <summary>
-    ///     Whether the weapon's wield-related stats should be ignored.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public bool IgnoreWeaponStats = false;
 }
