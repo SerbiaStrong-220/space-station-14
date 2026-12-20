@@ -33,10 +33,18 @@ public sealed partial class LiquidSplattersSettingsPrototype : IPrototype
     public Dictionary<string, float> ClothingSlotChances = new();
 
     /// <summary>
-    ///     Reagents that clean splatters on touch, and how many splatter units one unit of the reagent removes.
+    ///     Reagents that wash splatters off, and how many splatter units one unit of the reagent removes.
+    ///     Only what was used is spent: removing X units of splatters takes X / effectiveness of the reagent.
     /// </summary>
     [DataField]
     public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> CleaningReagentsEffectiveness = new();
+
+    /// <summary>
+    ///     Cleaning reagents that only rinse: what they wash off goes into their liquid (a puddle gets the blood
+    ///     and its DNA). Other cleaning reagents destroy what they wash off.
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<ReagentPrototype>> RinsingReagents = new();
 
     /// <summary>
     ///     Minimum physical melee damage required for a hit to cause splatters.
@@ -49,4 +57,42 @@ public sealed partial class LiquidSplattersSettingsPrototype : IPrototype
     /// </summary>
     [DataField]
     public float AbsorbentSecondsPerUnit = 0.4f;
+
+    /// <summary>
+    ///     Share of a puddle's volume taken by one step into it.
+    /// </summary>
+    [DataField]
+    public float PuddleStepFraction = 0.02f;
+
+    /// <summary>
+    ///     Upper limit of liquid taken from a puddle by one step, in units.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 PuddleStepMaxAmount = 0.5f;
+
+    /// <summary>
+    ///     Lower limit of liquid taken from a puddle by one step, in units.
+    ///     Without it the fraction of a small puddle rounds down to nothing and the puddle can never be walked dry.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 PuddleStepMinAmount = 0.1f;
+
+    /// <summary>
+    ///     Multiplier of the taken amount when the mob is lying (crawling or dragged).
+    /// </summary>
+    [DataField]
+    public float PuddleCrawlMultiplier = 3f;
+
+    /// <summary>
+    ///     Slots touching the floor when walking through a puddle; their worn items share the taken liquid.
+    ///     With none of them worn, the liquid touches the body.
+    /// </summary>
+    [DataField]
+    public List<string> PuddleWalkSlots = new();
+
+    /// <summary>
+    ///     Slots touching the floor when lying in a puddle; their worn items share the taken liquid.
+    /// </summary>
+    [DataField]
+    public List<string> PuddleCrawlSlots = new();
 }

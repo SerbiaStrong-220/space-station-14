@@ -4,6 +4,18 @@
   damageSolutionScale: 0.3
   minSplatterDamage: 1
   absorbentSecondsPerUnit: 0.4
+  puddleStepFraction: 0.02
+  puddleStepMaxAmount: 1.5
+  puddleStepMinAmount: 0.25
+  puddleCrawlMultiplier: 2
+  puddleWalkSlots:
+  - shoes
+  puddleCrawlSlots:
+  - outerClothing
+  - jumpsuit
+  - mask
+  - head
+  - belt
   clothingSlotChances:
     outerClothing: 0.5
     jumpsuit: 0.7
@@ -17,3 +29,5 @@
     SpaceCleaner: 1
     SoapReagent: 0.5
     Water: 0.25
+  rinsingReagents:
+  - Water
