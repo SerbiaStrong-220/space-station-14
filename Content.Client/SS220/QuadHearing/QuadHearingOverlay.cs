@@ -25,6 +25,7 @@ public sealed partial class QuadHearingOverlay : Overlay
 
     private readonly Dictionary<ProtoId<QuadHearingTargetPrototype>, TargetsEntry> _targetsEntries = [];
     private readonly List<ProtoId<QuadHearingTargetPrototype>> _idQueueRem = [];
+    private readonly Vector2[] _vertices = new Vector2[4];
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
@@ -96,7 +97,6 @@ public sealed partial class QuadHearingOverlay : Overlay
         if (!quadHearing.ShowEffect)
             return;
 
-        Span<Vector2> verts = stackalloc Vector2[4];
         var handle = args.WorldHandle;
         var zoom = args.Viewport.Eye?.Zoom ?? Vector2.One;
         var renderScale = args.Viewport.RenderScale;
@@ -166,16 +166,16 @@ public sealed partial class QuadHearingOverlay : Overlay
                     var localCircleBounds = new Box2Rotated(localCircleBox, boundsAngle, localCircleBox.Center);
 
                     if (localCircleBounds.Contains(localPlayerPos))
-                        verts[0] = localCircleBounds.BottomLeft;
+                        _vertices[0] = localCircleBounds.BottomLeft;
                     else
-                        verts[0] = localPlayerPos;
+                        _vertices[0] = localPlayerPos;
 
-                    verts[1] = localCircleBounds.TopLeft;
-                    verts[2] = localCircleBounds.BottomRight;
-                    verts[3] = localCircleBounds.TopRight;
+                    _vertices[1] = localCircleBounds.TopLeft;
+                    _vertices[2] = localCircleBounds.BottomRight;
+                    _vertices[3] = localCircleBounds.TopRight;
 
                     handle.SetTransform(playerPos, dir.ToAngle());
-                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, verts, color);
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, _vertices, color);
                 }
             }
         }
