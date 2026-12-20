@@ -209,7 +209,7 @@
 
 - type: entity
   abstract: true
-  parent: [ ClothingOuterBase, AllowSuitStorageClothingGasTanks, BaseMagicalContraband ]
+  parent: [ ClothingOuterBaseToggleable, AllowSuitStorageClothingGasTanks, BaseMagicalContraband ] #SS220-wizard-clothing-container-fix
   id: ClothingOuterWizardBase
   components:
   - type: WizardClothes
