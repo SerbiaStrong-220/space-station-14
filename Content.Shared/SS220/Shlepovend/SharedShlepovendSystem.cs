@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.Roles;
 using Content.Shared.SS220.Discord;
 using Robust.Shared.Prototypes;
@@ -43,6 +45,10 @@ public abstract partial class SharedShlepovendSystem : EntitySystem
         return null;
     }
 
+    /// <summary>
+    /// Checks whether any of the player's sponsor tiers satisfies the group's role requirement.
+    /// Groups without a required role are inaccessible.
+    /// </summary>
     public static bool HasRequiredTier(ShlepaRewardGroupPrototype group, SponsorTier[] tiers)
     {
         if (group.RequiredRole is not { } role)
@@ -57,6 +63,9 @@ public abstract partial class SharedShlepovendSystem : EntitySystem
         return false;
     }
 
+    /// <summary>
+    /// Checks whether the player's job meets the reward's job restriction, if one is configured.
+    /// </summary>
     public static bool IsJobAllowed(ShlepaRewardGroupPrototype group, EntProtoId item, ProtoId<JobPrototype>? job)
     {
         return !group.RequiredJobs.TryGetValue(item, out var jobs)

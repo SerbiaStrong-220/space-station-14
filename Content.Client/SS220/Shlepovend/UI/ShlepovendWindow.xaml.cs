@@ -167,35 +167,33 @@ public sealed partial class ShlepovendWindow : FancyWindow
         }
 
         AddCategory(SlotFlags.All, "shlepovend-category-all", "briefcase");
-        AddCategory(SlotFlags.HEAD, "shlepovend-category-head", "hat-cowboy");
-        AddCategory(SlotFlags.MASK, "shlepovend-category-mask", "mask");
-        AddCategory(SlotFlags.EYES, "shlepovend-category-eyes", "glasses");
-        AddCategory(SlotFlags.OUTERCLOTHING, "shlepovend-category-outer", "vest");
-        AddCategory(SlotFlags.INNERCLOTHING, "shlepovend-category-uniform", "shirt");
-        AddCategory(SlotFlags.NECK, "shlepovend-category-neck", "user-tie");
-        AddCategory(SlotFlags.GLOVES, "shlepovend-category-hands", "hands");
-        AddCategory(SlotFlags.FEET, "shlepovend-category-feet", "shoe-prints");
-        AddCategory(SlotFlags.NONE, "shlepovend-category-other", "question");
+        AddCategory(SlotFlags.HEAD, "shlepovend-category-head", "hat-cowboy", slots);
+        AddCategory(SlotFlags.MASK, "shlepovend-category-mask", "mask", slots);
+        AddCategory(SlotFlags.EYES, "shlepovend-category-eyes", "glasses", slots);
+        AddCategory(SlotFlags.OUTERCLOTHING, "shlepovend-category-outer", "vest", slots);
+        AddCategory(SlotFlags.INNERCLOTHING, "shlepovend-category-uniform", "shirt", slots);
+        AddCategory(SlotFlags.NECK, "shlepovend-category-neck", "user-tie", slots);
+        AddCategory(SlotFlags.GLOVES, "shlepovend-category-hands", "hands", slots);
+        AddCategory(SlotFlags.FEET, "shlepovend-category-feet", "shoe-prints", slots);
+        if (hasOther)
+            AddCategory(SlotFlags.NONE, "shlepovend-category-other", "question");
+    }
 
-        void AddCategory(SlotFlags category, LocId caption, string icon)
+    private void AddCategory(SlotFlags category, LocId caption, string icon, SlotFlags availableSlots = SlotFlags.All)
+    {
+        if (category is not (SlotFlags.All or SlotFlags.NONE) && (availableSlots & category) == 0)
+            return;
+
+        var tab = new ShlepovendGroup(Loc.GetString(caption), icon)
         {
-            if (category == SlotFlags.NONE && !hasOther)
-                return;
-
-            if (category is not (SlotFlags.All or SlotFlags.NONE) && (slots & category) == 0)
-                return;
-
-            var tab = new ShlepovendGroup(Loc.GetString(caption), icon)
-            {
-                Group = _categories,
-            };
-            tab.OnPressed += _ =>
-            {
-                _category = category;
-                FilterCatalog();
-            };
-            Categories.AddChild(tab);
-        }
+            Group = _categories,
+        };
+        tab.OnPressed += _ =>
+        {
+            _category = category;
+            FilterCatalog();
+        };
+        Categories.AddChild(tab);
     }
 
     private static bool MatchesCategory(ShlepovendItemButton item, SlotFlags category)
@@ -242,7 +240,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private void OnItemPressed(BaseButton.ButtonEventArgs args)
     {
-        var item = (ShlepovendItemButton) args.Button;
+        var item = (ShlepovendItemButton)args.Button;
         var now = _timing.RealTime;
         var position = args.Event.PointerLocation.Position;
         if (item == _selected && _lastClick is { } last
