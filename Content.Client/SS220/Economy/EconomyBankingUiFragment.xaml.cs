@@ -23,6 +23,7 @@ public sealed partial class EconomyBankingUiFragment : BoxContainer
         CardAbsentLabel.Visible = false;
         CardInvalidLabel.Visible = false;
         CardValidBox.Visible = false;
+        HistoryRows.RemoveAllChildren();
 
         switch (state.CardState)
         {
@@ -42,6 +43,11 @@ public sealed partial class EconomyBankingUiFragment : BoxContainer
                     ? string.Empty
                     : Loc.GetString("banking-program-ui-account-name-text", ("name", state.OwnerName));
                 AccountBalanceLabel.Text = Loc.GetString("banking-program-ui-account-balance-text", ("balance", state.Balance));
+                EmptyHistory.Visible = state.Transactions.Length == 0;
+                HistoryScroll.Visible = !EmptyHistory.Visible;
+                foreach (var transaction in state.Transactions)
+                    HistoryRows.AddChild(new EconomyBankTransactionRow(transaction));
+
                 break;
         }
     }

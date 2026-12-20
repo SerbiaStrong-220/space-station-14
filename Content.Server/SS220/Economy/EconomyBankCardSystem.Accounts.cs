@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Diagnostics.CodeAnalysis;
+using Content.Server.GameTicking;
 using Content.Shared.SS220.Economy;
 using Content.Shared.Stacks;
 
@@ -8,6 +9,10 @@ namespace Content.Server.SS220.Economy;
 
 public sealed partial class EconomyBankCardSystem
 {
+    [Dependency] private GameTicker _gameTicker = default!;
+
+    private const int TransactionHistoryLimit = 20;
+
     /// <summary>
     /// Withdraw specified amount from accountId.
     /// </summary>
@@ -30,6 +35,7 @@ public sealed partial class EconomyBankCardSystem
             amountToWithdraw = balance;
 
         account.Balance -= amountToWithdraw;
+        RecordTransaction(account, EconomyBankTransactionKind.CashWithdrawal, -amountToWithdraw);
         NotifyBalanceChanged(accountId);
 
         withdrawnAmount = amountToWithdraw;
@@ -52,6 +58,7 @@ public sealed partial class EconomyBankCardSystem
 
         account.Balance -= debit;
         cash = debit - fee;
+        RecordTransaction(account, EconomyBankTransactionKind.CashWithdrawal, -debit);
         NotifyBalanceChanged(accountId);
         return true;
     }
@@ -68,6 +75,7 @@ public sealed partial class EconomyBankCardSystem
 
         account.Balance += amount;
         _stackSystem.SetCount((cash.Owner, cash.Comp), 0);
+        RecordTransaction(account, EconomyBankTransactionKind.CashDeposit, amount);
         NotifyBalanceChanged(accountId);
         return true;
     }
@@ -88,6 +96,8 @@ public sealed partial class EconomyBankCardSystem
 
         payer.Balance -= amount;
         owner.Balance += amount;
+        RecordTransaction(payer, EconomyBankTransactionKind.CardPayment, -amount, owner);
+        RecordTransaction(owner, EconomyBankTransactionKind.CardPayment, amount, payer);
         NotifyBalanceChanged(payerId);
         NotifyBalanceChanged(ownerId);
         return true;
@@ -122,6 +132,9 @@ public sealed partial class EconomyBankCardSystem
         var accountPin = _random.Next((int)Math.Pow(10, PinCodeLength - 1), (int)Math.Pow(10, PinCodeLength));
         account = new BankAccount(accountId, accountPin, startingBalance);
         bankAccounts.Add(accountId, account);
+        if (startingBalance > 0)
+            RecordTransaction(account, EconomyBankTransactionKind.OpeningBalance, startingBalance);
+
         return true;
     }
 
@@ -136,10 +149,27 @@ public sealed partial class EconomyBankCardSystem
         if (amount < 0 || !TryGetAccount(accountId, out var account))
             return false;
 
+        var change = amount - account.Balance;
+        if (change == 0)
+            return true;
+
         account.Balance = amount;
+        RecordTransaction(account, EconomyBankTransactionKind.BalanceAdjustment, change);
         NotifyBalanceChanged(accountId);
 
         return true;
+    }
+
+    private void RecordTransaction(BankAccount account, EconomyBankTransactionKind kind, int amount, BankAccount? counterparty = null)
+    {
+        if (account.Transactions.Count >= TransactionHistoryLimit)
+            account.Transactions.Dequeue();
+
+        var other = counterparty?.AccountOwnerName ?? string.Empty;
+        if (other.Length == 0 && counterparty != null)
+            other = counterparty.AccountId.ToString();
+
+        account.Transactions.Enqueue(new EconomyBankTransaction(kind, amount, _gameTicker.RoundDuration(), other));
     }
 
     private void NotifyBalanceChanged(int accountId)

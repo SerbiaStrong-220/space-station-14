@@ -11,9 +11,10 @@ public sealed class EconomyEFTPOSUiState : BoundUserInterfaceState
     public int Amount;
     public int OwnerBankAccountId;
     public string OwnerName = string.Empty;
-    public int PayerBankAccountId;
+    public NetEntity? Payer;
     public int PayerPinInputLength;
     public bool PrintReceipt;
+    public bool PaymentCompleted;
 }
 
 [Serializable, NetSerializable]
@@ -36,6 +37,12 @@ public sealed class EconomyEFTPOSKeypadEnterMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class EconomyEFTPOSLockMessage(int amount) : BoundUserInterfaceMessage
+{
+    public int Amount = amount;
+}
+
+[Serializable, NetSerializable]
+public sealed class EconomyEFTPOSSetAmountMessage(int amount) : BoundUserInterfaceMessage
 {
     public int Amount = amount;
 }

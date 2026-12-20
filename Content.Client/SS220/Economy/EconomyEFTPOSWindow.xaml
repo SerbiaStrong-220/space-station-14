@@ -2,7 +2,7 @@
                       Title="{Loc 'economy-eftpos-ui-title'}"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Resizable="False"
-                      SetSize="380 420" >
+                      SetSize="400 440" >
     <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="15 5 15 0" >
         <TabContainer Name="TabContainer" VerticalExpand="True" >
             <!-- Payment tab -->
@@ -16,6 +16,8 @@
                 <Label Name="AmountToPay"
                        HorizontalAlignment="Center"
                        StyleClasses= "LabelBig" />
+                <Label Name="PaymentRecipient" HorizontalAlignment="Center" ClipText="True" />
+                <Label Name="PaymentStatus" HorizontalAlignment="Center" />
                 <BoxContainer Name="PaymentControls"
                               Orientation="Vertical"
                               HorizontalAlignment="Center"
@@ -27,8 +29,8 @@
                             SetSize="200 50"
                             HorizontalAlignment="Center"
                             Margin="0 0 0 14"
-                            Text="{Loc 'economy-eftpos-ui-payment-await-text'}" />
-                    <BoxContainer Orientation="Vertical"
+                            Text="{Loc 'economy-eftpos-ui-payment-use-held'}" />
+                    <BoxContainer Name="PinControls" Orientation="Vertical"
                                   HorizontalAlignment="Center" >
                         <BoxContainer Orientation="Horizontal"
                                     Margin="0 0 0 6"
@@ -44,6 +46,10 @@
                                     HorizontalAlignment="Center" >
                         <!-- Keypad is filled by code -->
                         </GridContainer>
+                        <BoxContainer SeparationOverride="6" HorizontalAlignment="Center" Margin="0 6 0 0">
+                            <Button Name="CancelPaymentButton" Text="{Loc 'economy-eftpos-ui-payment-cancel'}" />
+                            <Button Name="ConfirmPaymentButton" Text="{Loc 'economy-eftpos-ui-payment-confirm'}" />
+                        </BoxContainer>
                     </BoxContainer>
                     <BoxContainer Orientation="Horizontal"
                                 Margin="0 12"
@@ -72,6 +78,8 @@
                           MinWidth="60"
                           Access="Public"
                           Margin="0 6 0 6"/>
+                <Button Name="SetAmountButton" HorizontalAlignment="Right"
+                        Text="{Loc 'economy-eftpos-ui-set-amount'}" />
                 <Button Name="CardLockButton"
                         Access="Public"
                         SetSize="160 30"

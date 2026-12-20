@@ -43,4 +43,5 @@ public sealed class BankAccount(int accountId = default, int accountPin = defaul
     public readonly int AccountPin = accountPin;
     public int Balance = balance;
     public string AccountOwnerName = string.Empty;
+    public readonly Queue<EconomyBankTransaction> Transactions = new();
 }

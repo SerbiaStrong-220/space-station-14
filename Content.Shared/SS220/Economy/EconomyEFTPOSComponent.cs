@@ -29,6 +29,9 @@ public sealed partial class EconomyEFTPOSComponent : Component
     [ViewVariables]
     public bool PrintReceipt = false;
 
+    [ViewVariables]
+    public bool PaymentCompleted;
+
     [DataField]
     public SoundSpecifier SoundApply = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
 

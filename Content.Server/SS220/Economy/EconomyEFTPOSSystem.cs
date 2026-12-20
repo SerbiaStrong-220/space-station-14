@@ -31,19 +31,29 @@ public sealed partial class EconomyEFTPOSSystem : SharedEconomyEFTPOSSystem
             return;
         }
 
-        if (_bankCardSystem.TryGetAccount(ent.Comp.PayerBankAccountId, out var payerBankAccount)
-            && ent.Comp.PayerPinInput == payerBankAccount.AccountPin.ToString()
-            && _bankCardSystem.TryTransfer(ent.Comp.PayerBankAccountId, ent.Comp.OwnerBankAccountId, ent.Comp.Amount))
+        var error = "economy-eftpos-transaction-error";
+        if (_bankCardSystem.TryGetAccount(ent.Comp.PayerBankAccountId, out var payerBankAccount))
+        {
+            if (ent.Comp.PayerPinInput != payerBankAccount.AccountPin.ToString())
+                error = "economy-atm-wrong-pin";
+            else if (payerBankAccount.Balance < ent.Comp.Amount)
+                error = "economy-eftpos-payment-insufficient-funds";
+            else if (_bankCardSystem.TryTransfer(ent.Comp.PayerBankAccountId, ent.Comp.OwnerBankAccountId, ent.Comp.Amount))
+                error = null;
+        }
+
+        if (error == null)
         {
             _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-transaction-success"), ent);
             _audioSystem.PlayPvs(ent.Comp.SoundApply, ent);
 
             PrintReceipt(ent, args.Actor);
             ResetPayment(ent);
+            ent.Comp.PaymentCompleted = true;
         }
         else
         {
-            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-transaction-error"), ent);
+            _popupSystem.PopupEntity(Loc.GetString(error), ent, args.Actor);
             _audioSystem.PlayPvs(ent.Comp.SoundDeny, ent);
         }
 

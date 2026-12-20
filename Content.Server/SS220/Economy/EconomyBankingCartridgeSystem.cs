@@ -84,6 +84,8 @@ public sealed partial class EconomyBankingCartridgeSystem : EntitySystem
                 state.AccountId = economyBankCardComponent.AccountId;
                 state.OwnerName = account.AccountOwnerName;
                 state.Balance = account.Balance;
+                state.Transactions = account.Transactions.ToArray();
+                Array.Reverse(state.Transactions);
             }
         }
 

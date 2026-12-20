@@ -1,9 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Access.Systems;
 using Content.Shared.DoAfter;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.PDA;
 using Content.Shared.Popups;
 using Content.Shared.Tools.Components;
 using Content.Shared.Tools.Systems;
@@ -14,7 +15,7 @@ namespace Content.Shared.SS220.Economy;
 
 public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
 {
-    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private SharedToolSystem _tool = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
@@ -28,36 +29,78 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
         SubscribeLocalEvent<EconomyEFTPOSComponent, EconomyEFTPOSKeypadClearMessage>(OnClearButtonPressed);
         SubscribeLocalEvent<EconomyEFTPOSComponent, EconomyEFTPOSKeypadEnterMessage>(OnEnterButtonPressed);
         SubscribeLocalEvent<EconomyEFTPOSComponent, EconomyEFTPOSLockMessage>(OnCardLockButtonPressed);
+        SubscribeLocalEvent<EconomyEFTPOSComponent, EconomyEFTPOSSetAmountMessage>(OnSetAmount);
 
         SubscribeLocalEvent<EconomyEFTPOSComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<EconomyEFTPOSComponent, EconomyEFTPOSResetEvent>(OnEFTPOSReset);
+        SubscribeLocalEvent<EconomyEFTPOSComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<EconomyEFTPOSComponent, BoundUIClosedEvent>(OnUiClosed);
     }
 
     private void OnPaymentButtonPressed(Entity<EconomyEFTPOSComponent> ent, ref EconomyEFTPOSPaymentMessage args)
     {
-        var itemInHands = _handsSystem.GetActiveItem(args.Actor);
-        if (!itemInHands.HasValue || !TryComp<EconomyBankCardComponent>(itemInHands, out var bankCard))
+        if (_net.IsClient)
             return;
 
-        if (ent.Comp.OwnerBankAccountId == default
-            || (ent.Comp.Payer is { } payer && payer != args.Actor)
-            || bankCard.AccountId == default
-            || ent.Comp.OwnerBankAccountId == bankCard.AccountId
-            || ent.Comp.Amount <= 0)
+        TryStartPayment(ent, args.Actor, GetActorAccountId(args.Actor));
+    }
+
+    private int GetActorAccountId(EntityUid actor)
+    {
+        return _idCards.TryFindIdCard(actor, out var card) ? GetCardAccountId(card.Owner) : 0;
+    }
+
+    private int GetCardAccountId(EntityUid item)
+    {
+        return _idCards.TryGetIdCard(item, out var card) && TryComp<EconomyBankCardComponent>(card, out var bankCard)
+            ? bankCard.AccountId
+            : 0;
+    }
+
+    private void TryStartPayment(Entity<EconomyEFTPOSComponent> ent, EntityUid payer, int accountId)
+    {
+        if (ent.Comp.Payer is { } currentPayer && currentPayer != payer)
         {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-payment-busy"), ent, payer);
             return;
         }
 
-        ResetPayment(ent);
-        ent.Comp.Payer = args.Actor;
-        ent.Comp.PayerBankAccountId = bankCard.AccountId;
+        if (ent.Comp.OwnerBankAccountId == 0 || ent.Comp.Amount <= 0)
+        {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-payment-no-price"), ent, payer);
+            return;
+        }
 
+        if (accountId == 0)
+        {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-payment-invalid-card"), ent, payer);
+            return;
+        }
+
+        if (ent.Comp.OwnerBankAccountId == accountId)
+        {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-payment-same-account"), ent, payer);
+            return;
+        }
+
+        if (!_ui.TryOpenUi(ent.Owner, EconomyEFTPOSKey.Key, payer))
+            return;
+
+        if (ent.Comp.Payer == payer && ent.Comp.PayerBankAccountId == accountId)
+            return;
+
+        ResetPayment(ent);
+        ent.Comp.Payer = payer;
+        ent.Comp.PayerBankAccountId = accountId;
+        ent.Comp.PaymentCompleted = false;
         UpdateUiState(ent);
     }
 
     private void OnPrintReceiptButtonPressed(Entity<EconomyEFTPOSComponent> ent, ref EconomyEFTPOSPrintReceiptMessage args)
     {
+        if (ent.Comp.Payer is { } payer && payer != args.Actor)
+            return;
+
         ent.Comp.PrintReceipt = !ent.Comp.PrintReceipt;
         UpdateUiState(ent);
     }
@@ -87,6 +130,11 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
         UpdateUiState(ent);
     }
 
+    private void OnUiOpened(Entity<EconomyEFTPOSComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        UpdateUiState(ent);
+    }
+
     private void OnUiClosed(Entity<EconomyEFTPOSComponent> ent, ref BoundUIClosedEvent args)
     {
         if (ent.Comp.Payer != args.Actor)
@@ -107,21 +155,22 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
 
     private void OnCardLockButtonPressed(Entity<EconomyEFTPOSComponent> ent, ref EconomyEFTPOSLockMessage args)
     {
-        var itemInHands = _handsSystem.GetActiveItem(args.Actor);
-        if (!itemInHands.HasValue
-            || !TryComp<EconomyBankCardComponent>(itemInHands, out var bankCard)
-            || bankCard.AccountId == default
-            || args.Amount < 0)
+        if (_net.IsClient || ent.Comp.Payer != null || args.Amount < 0)
+            return;
+
+        var accountId = GetActorAccountId(args.Actor);
+        if (accountId == 0)
         {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-payment-invalid-card"), ent, args.Actor);
             return;
         }
 
         if (ent.Comp.OwnerBankAccountId == default)
         {
-            ent.Comp.OwnerBankAccountId = bankCard.AccountId;
+            ent.Comp.OwnerBankAccountId = accountId;
             ent.Comp.Amount = args.Amount;
         }
-        else if (ent.Comp.OwnerBankAccountId == bankCard.AccountId)
+        else if (ent.Comp.OwnerBankAccountId == accountId)
         {
             ent.Comp.OwnerBankAccountId = default;
             ent.Comp.Amount = 0;
@@ -129,7 +178,23 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
         else
             return;
 
-        ResetPayment(ent);
+        ent.Comp.PaymentCompleted = false;
+        UpdateUiState(ent);
+    }
+
+    private void OnSetAmount(Entity<EconomyEFTPOSComponent> ent, ref EconomyEFTPOSSetAmountMessage args)
+    {
+        if (_net.IsClient || args.Amount <= 0 || ent.Comp.Payer != null)
+            return;
+
+        if (ent.Comp.OwnerBankAccountId == 0 || ent.Comp.OwnerBankAccountId != GetActorAccountId(args.Actor))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("economy-eftpos-price-owner-card"), ent, args.Actor);
+            return;
+        }
+
+        ent.Comp.Amount = args.Amount;
+        ent.Comp.PaymentCompleted = false;
         UpdateUiState(ent);
     }
 
@@ -142,7 +207,14 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
         {
             args.Handled = true;
             _tool.UseTool(args.Used, args.User, ent, ent.Comp.EFTPOSResetDelay, ent.Comp.EFTPOSResetMethod, new EconomyEFTPOSResetEvent(), toolComponent: tool);
+            return;
         }
+
+        if (_net.IsClient || !HasComp<EconomyBankCardComponent>(args.Used) && !HasComp<PdaComponent>(args.Used))
+            return;
+
+        args.Handled = true;
+        TryStartPayment(ent, args.User, GetCardAccountId(args.Used));
     }
 
     private void OnEFTPOSReset(Entity<EconomyEFTPOSComponent> ent, ref EconomyEFTPOSResetEvent args)
@@ -155,6 +227,7 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
 
         ResetPayment(ent);
         ent.Comp.PrintReceipt = false;
+        ent.Comp.PaymentCompleted = false;
 
         UpdateUiState(ent);
 
@@ -175,9 +248,10 @@ public abstract partial class SharedEconomyEFTPOSSystem : EntitySystem
             Amount = ent.Comp.Amount,
             OwnerBankAccountId = ent.Comp.OwnerBankAccountId,
             OwnerName = GetOwner(ent.Comp.OwnerBankAccountId),
-            PayerBankAccountId = ent.Comp.PayerBankAccountId,
+            Payer = GetNetEntity(ent.Comp.Payer),
             PayerPinInputLength = ent.Comp.PayerPinInput.Length,
-            PrintReceipt = ent.Comp.PrintReceipt
+            PrintReceipt = ent.Comp.PrintReceipt,
+            PaymentCompleted = ent.Comp.PaymentCompleted
         };
 
         _ui.SetUiState(ent.Owner, EconomyEFTPOSKey.Key, state);

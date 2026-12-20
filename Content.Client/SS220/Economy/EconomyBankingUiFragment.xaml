@@ -13,9 +13,14 @@
     <Label Name="CardInvalidLabel"
         Text="{Loc 'banking-program-ui-card-invalid'}"
         Visible="False" />
-    <BoxContainer Name="CardValidBox" Orientation="Vertical" Visible="False">
+    <BoxContainer Name="CardValidBox" Orientation="Vertical" VerticalExpand="True" Visible="False">
         <Label Name="AccountIdLabel" />
         <Label Name="AccountOwnerNameLabel" />
         <Label Name="AccountBalanceLabel" />
+        <Label Text="{Loc 'banking-program-ui-history'}" Margin="0 10 0 3" />
+        <Label Name="EmptyHistory" Text="{Loc 'banking-program-ui-history-empty'}" />
+        <ScrollContainer Name="HistoryScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="HistoryRows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
+        </ScrollContainer>
     </BoxContainer>
 </ui:EconomyBankingUiFragment>

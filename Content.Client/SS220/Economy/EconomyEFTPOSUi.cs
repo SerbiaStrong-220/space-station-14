@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.SS220.Economy;
+using Robust.Client.Player;
 
 namespace Content.Client.SS220.Economy;
 
@@ -37,6 +38,7 @@ public sealed class EconomyEFTPOSUi(EntityUid owner, Enum uiKey) : BoundUserInte
         {
             SendMessage(new EconomyEFTPOSLockMessage(i));
         };
+        _window.OnSetAmount += amount => SendMessage(new EconomyEFTPOSSetAmountMessage(amount));
 
         if (State != null)
         {
@@ -49,7 +51,12 @@ public sealed class EconomyEFTPOSUi(EntityUid owner, Enum uiKey) : BoundUserInte
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
-        _window.UpdateState(state);
+        if (state is not EconomyEFTPOSUiState payment)
+            return;
+
+        var localPlayer = IoCManager.Resolve<IPlayerManager>().LocalEntity;
+        var isPayer = localPlayer != null && payment.Payer == EntMan.GetNetEntity(localPlayer);
+        _window.UpdateState(payment, isPayer);
     }
 
     protected override void Dispose(bool disposing)

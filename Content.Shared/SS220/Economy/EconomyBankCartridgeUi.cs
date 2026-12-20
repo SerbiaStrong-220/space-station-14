@@ -11,6 +11,24 @@ public sealed class EconomyBankingCartridgeUiState : BoundUserInterfaceState
     public int AccountId;
     public string OwnerName = string.Empty;
     public int Balance;
+    public EconomyBankTransaction[] Transactions = [];
+}
+
+[Serializable, NetSerializable]
+public readonly record struct EconomyBankTransaction(
+    EconomyBankTransactionKind Kind,
+    int Amount,
+    TimeSpan RoundTime,
+    string Counterparty = "");
+
+[Serializable, NetSerializable]
+public enum EconomyBankTransactionKind : byte
+{
+    OpeningBalance,
+    CashDeposit,
+    CashWithdrawal,
+    CardPayment,
+    BalanceAdjustment
 }
 
 [Serializable, NetSerializable]
