@@ -8,6 +8,7 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Database;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.SS220.Shower;
 using Content.Shared.Temperature.Components;
@@ -31,6 +32,7 @@ public sealed partial class ShowerSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ReactiveSystem _reactive = default!;
@@ -165,7 +167,20 @@ public sealed partial class ShowerSystem : EntitySystem
                 continue;
 
             _reactive.DoEntityReaction(target, spray, ReactionMethod.Touch);
+            SprayWornItems(target, spray);
             ExchangeHeat(target, temperature, ent.Comp.HeatTransfer);
+        }
+    }
+
+    private void SprayWornItems(EntityUid wearer, Solution spray)
+    {
+        if (!TryComp<InventoryComponent>(wearer, out var inventory))
+            return;
+
+        var enumerator = _inventory.GetSlotEnumerator((wearer, inventory));
+        while (enumerator.NextItem(out var item))
+        {
+            _reactive.DoEntityReaction(item, spray, ReactionMethod.Touch);
         }
     }
 
