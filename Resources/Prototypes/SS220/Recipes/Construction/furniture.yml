@@ -309,7 +309,6 @@
   conditions:
   - !type:TileNotBlocked
 
-
 - type: construction
   id: Shower
   graph: Shower

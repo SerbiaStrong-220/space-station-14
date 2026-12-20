@@ -443,10 +443,13 @@
         damage:
           types:
             Heat: 3
-  tileReactions: # SS220 paint-all-red. Overrides BaseDrink list, so parent reactions are repeated
+  #SS220-paint-all-red begin
+  # Overrides the BaseDrink list, so the parent reactions are repeated
+  tileReactions:
   - !type:ExtinguishTileReaction { }
   - !type:SpillIfPuddlePresentTileReaction { }
-  - !type:CleanSplattersTileReaction { } # SS220 paint-all-red
+  - !type:CleanSplattersTileReaction { }
+  #SS220-paint-all-red end
 
 - type: reagent
   id: Ice

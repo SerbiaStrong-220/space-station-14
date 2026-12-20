@@ -1,4 +1,5 @@
-﻿using Content.Shared.Chemistry.Components;
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
@@ -10,7 +11,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.SS220.LiquidSplatters;
 
-public abstract class SharedLiquidSplattersSystem : EntitySystem
+public abstract partial class SharedLiquidSplattersSystem : EntitySystem
 {
     [Dependency] protected SharedSolutionContainerSystem _solution = default!;
     [Dependency] protected IPrototypeManager _proto = default!;
@@ -96,8 +97,8 @@ public abstract class SharedLiquidSplattersSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        if(!_solution.TryGetSolution(ent.Owner, ent.Comp.ContainerName, out _, out var solution) ||
-           solution.Volume <= 0)
+        if (!_solution.TryGetSolution(ent.Owner, ent.Comp.ContainerName, out _, out var solution)
+            || solution.Volume <= 0)
             return;
 
         if (solution.GetPrimaryReagentId() is not { } primaryId
@@ -119,7 +120,7 @@ public abstract class SharedLiquidSplattersSystem : EntitySystem
         if (comp.MaxVolume <= 0)
             return "heavy";
 
-        var fill = solution.Volume.Float() / comp.MaxVolume;
+        var fill = solution.Volume.Float() / comp.MaxVolume.Float();
         return fill switch
         {
             < 0.33f => "light",

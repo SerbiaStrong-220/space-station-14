@@ -1,3 +1,4 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using System.Linq;
 using System.Numerics;
 using Content.Client.Inventory;
@@ -14,16 +15,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.SS220.LiquidSplatters;
 
-public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
+public sealed partial class LiquidSplattersSystem : SharedLiquidSplattersSystem
 {
     private static readonly ProtoId<ShaderPrototype> Shader = "LiquidSplatters";
     private static readonly ProtoId<ShaderPrototype> DisplacedShader = "LiquidSplattersDisplaced";
     private static readonly ProtoId<ShaderPrototype> DisplacedDraw = "DisplacedDraw";
 
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedContainerSystem _container = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedItemSystem _item = default!;
 
     private readonly Dictionary<EntityUid, ShaderInstance> _shaders = new();
     private readonly Dictionary<EntityUid, EquippedLayers> _equippedLayers = new();
@@ -43,14 +44,14 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
 
     private void OnAfterAutoHandleState(Entity<LiquidSplattersComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        SetShader(ent, ent.Comp.Enabled);
+        SetShader(ent, ent.Comp.Intensity > 0);
     }
 
     private void OnStartup(Entity<LiquidSplattersComponent> ent, ref ComponentStartup args)
     {
         TryRestoreEquippedLayers(ent);
         RefreshHeldVisuals(ent);
-        SetShader(ent, ent.Comp.Enabled);
+        SetShader(ent, ent.Comp.Intensity > 0);
     }
 
     private void OnShutdown(Entity<LiquidSplattersComponent> ent, ref ComponentShutdown args)
@@ -73,7 +74,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
             return;
         }
 
-        SetShader(ent, ent.Comp.Enabled);
+        SetShader(ent, ent.Comp.Intensity > 0);
     }
 
     private void RefreshHeldVisuals(EntityUid item)
@@ -91,7 +92,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
     private void OnEquipmentVisualsUpdated(Entity<LiquidSplattersComponent> ent, ref EquipmentVisualsUpdatedEvent args)
     {
         _equippedLayers[ent] = new EquippedLayers(args.Equipee, new HashSet<string>(args.RevealedLayers));
-        SetShader(ent, ent.Comp.Enabled);
+        SetShader(ent, ent.Comp.Intensity > 0);
     }
 
     private void OnGotUnequipped(Entity<LiquidSplattersComponent> ent, ref GotUnequippedEvent args)

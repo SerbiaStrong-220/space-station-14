@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using Content.Server.Fluids.EntitySystems;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reaction;
@@ -7,11 +8,17 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
 using Content.Shared.SS220.LiquidSplatters;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.LiquidSplatters;
 
 public sealed partial class LiquidSplattersSystem
 {
+    [Dependency] private PuddleSystem _puddle = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
     private void InitializeWashing()
     {
         SubscribeLocalEvent<LiquidSplattersComponent, ReactionEntityEvent>(OnReaction);
@@ -59,14 +66,17 @@ public sealed partial class LiquidSplattersSystem
             return FixedPoint2.Zero;
 
         var cleaner = new Solution(reagent.ID, reactVolume);
+        var rinsed = new Solution();
         foreach (var uid in _lookup.GetLocalEntitiesIntersecting(tile))
         {
             if (cleaner.Volume <= 0)
                 break;
 
-            WashSplatters(uid, cleaner, null);
+            WashSplatters(uid, cleaner, rinsed);
         }
 
+        // Runs inside a tile reaction, so the rinsed liquid is spilled without tile reactions of its own
+        _puddle.TrySpillAt(tile, rinsed, out _, sound: false, tileReact: false);
         return reactVolume - cleaner.Volume;
     }
 
@@ -77,7 +87,10 @@ public sealed partial class LiquidSplattersSystem
 
         var cleaner = new Solution();
         cleaner.AddReagent(args.ReagentQuantity);
-        WashSplatters(ent.Owner, cleaner, null);
+
+        var rinsed = new Solution();
+        WashSplatters(ent.Owner, cleaner, rinsed);
+        SpillRinsed(ent.Owner, rinsed);
     }
 
     private void OnWearerReaction(Entity<InventoryComponent> ent, ref ReactionEntityEvent args)
@@ -97,6 +110,7 @@ public sealed partial class LiquidSplattersSystem
             return;
 
         var share = args.ReagentQuantity.Quantity / (float) stained;
+        var rinsed = new Solution();
         enumerator = _inventorySystem.GetSlotEnumerator((ent.Owner, ent.Comp));
         while (enumerator.NextItem(out var item))
         {
@@ -105,11 +119,26 @@ public sealed partial class LiquidSplattersSystem
 
             var cleaner = new Solution();
             cleaner.AddReagent(new ReagentQuantity(args.ReagentQuantity.Reagent, share));
-            WashSplatters(item, cleaner, null);
+            WashSplatters(item, cleaner, rinsed);
         }
+
+        SpillRinsed(ent.Owner, rinsed);
     }
 
-    private bool IsCleaningReagent(string reagentId)
+    private void SpillRinsed(EntityUid source, Solution rinsed)
+    {
+        if (rinsed.Volume <= 0)
+            return;
+
+        var coordinates = Transform(source).Coordinates;
+        if (_transform.GetGrid(coordinates) is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp))
+            return;
+
+        // The washing reaction may itself come from a spill, so no tile reactions here
+        _puddle.TrySpillAt(_map.GetTileRef(grid, gridComp, coordinates), rinsed, out _, sound: false, tileReact: false);
+    }
+
+    private bool IsCleaningReagent(ProtoId<ReagentPrototype> reagentId)
     {
         return _proto.Index(DefaultSettings).CleaningReagentsEffectiveness.TryGetValue(reagentId, out var effectiveness)
             && effectiveness > 0;

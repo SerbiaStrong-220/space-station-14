@@ -1,4 +1,5 @@
-﻿using Content.Shared.Chemistry.Reagent;
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 
@@ -40,8 +41,9 @@ public sealed partial class LiquidSplattersSettingsPrototype : IPrototype
     public Dictionary<ProtoId<ReagentPrototype>, FixedPoint2> CleaningReagentsEffectiveness = new();
 
     /// <summary>
-    ///     Cleaning reagents that only rinse: what they wash off goes into their liquid (a puddle gets the blood
-    ///     and its DNA). Other cleaning reagents destroy what they wash off.
+    ///     Cleaning reagents that only rinse: what they wash off is kept with its DNA. Stepping into a puddle
+    ///     returns it to that puddle, any other washing spills it on the floor under the washed entity.
+    ///     Other cleaning reagents destroy what they wash off.
     /// </summary>
     [DataField]
     public HashSet<ProtoId<ReagentPrototype>> RinsingReagents = new();

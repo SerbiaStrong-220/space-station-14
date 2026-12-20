@@ -1,3 +1,4 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 uniform highp float intensity;
 uniform highp vec3 color;
 uniform lowp float color_darkness;

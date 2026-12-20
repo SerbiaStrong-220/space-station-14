@@ -683,7 +683,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         // Leave some DNA from the injectee on it
         _forensics.TransferDna(injector, target);
-        RaiseNeedleDnaEvent(injector, target); //SS220 paint-all-red
+        RaiseNeedleDnaEvent(injector, target); //SS220-paint-all-red
         // Reset the delay, if present.
 
         _useDelay.TryResetDelay(injector);
@@ -718,7 +718,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         // Leave some DNA from the drawee on it
         _forensics.TransferDna(injector, target);
-        RaiseNeedleDnaEvent(injector, target); //SS220 paint-all-red
+        RaiseNeedleDnaEvent(injector, target); //SS220-paint-all-red
 
         // Automatically set the syringe to inject after completely filling it.
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution)

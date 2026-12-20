@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.SS220.LiquidSplatters;
@@ -5,9 +7,9 @@ namespace Content.Shared.SS220.LiquidSplatters;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class LiquidSplattersComponent : Component
 {
-    [DataField, AutoNetworkedField]
-    public bool Enabled = false;
-
+    /// <summary>
+    ///     Share of <see cref="MaxVolume"/> filled with splatters, 0-1. Zero means the item is clean.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public float Intensity = .0f;
 
@@ -17,9 +19,9 @@ public sealed partial class LiquidSplattersComponent : Component
     [DataField, AutoNetworkedField]
     public float ColorDarkness = .3f;
 
-    [DataField, AutoNetworkedField]
-    public String ContainerName = "splatters";
+    [DataField]
+    public string ContainerName = "splatters";
 
-    [DataField, AutoNetworkedField]
-    public int MaxVolume = 20;
+    [DataField]
+    public FixedPoint2 MaxVolume = 20;
 }

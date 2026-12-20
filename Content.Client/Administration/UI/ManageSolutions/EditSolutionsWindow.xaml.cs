@@ -224,23 +224,23 @@ namespace Content.Client.Administration.UI.ManageSolutions
             if (MathF.Abs(delta) < 0.01)
                 return;
 
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
             var command = $"addreagent {owner} {solutionName} {prototype} {delta}";
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
         private void SetCapacity(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
             var command = $"setsolutioncapacity {owner} {solutionName} {args.Value}";
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -250,12 +250,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// <param name="args">An argument struct containing the value to set the temperature to.</param>
         private void SetTemperature(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
             var command = $"setsolutiontemperature {owner} {solutionName} {args.Value}";
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -265,12 +265,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// <param name="args">An argument struct containing the value to set the thermal energy to.</param>
         private void SetThermalEnergy(FloatSpinBox.FloatSpinBoxEventArgs args)
         {
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
             var command = $"setsolutionthermalenergy {owner} {solutionName} {args.Value}";
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             _consoleHost.ExecuteCommand(command);
         }
 
@@ -279,7 +279,7 @@ namespace Content.Client.Administration.UI.ManageSolutions
         /// </summary>
         private void OpenAddReagentWindow(BaseButton.ButtonEventArgs obj)
         {
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (!TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 return;
 
@@ -287,7 +287,7 @@ namespace Content.Client.Administration.UI.ManageSolutions
             _addReagentWindow?.Dispose();
 
             _addReagentWindow = new AddReagentWindow(owner, solutionName);
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             _addReagentWindow.OpenCentered();
         }
 
@@ -324,12 +324,12 @@ namespace Content.Client.Administration.UI.ManageSolutions
         {
             SolutionOption.SelectId(args.Id);
             _selectedSolution = (string?) SolutionOption.SelectedMetadata;
-            // SS220 paint-all-red begin
+            //SS220-paint-all-red begin
             if (TryGetSelectedSolutionTarget(out var owner, out var solutionName))
                 _addReagentWindow?.UpdateTarget(owner, solutionName);
             else
                 _addReagentWindow?.UpdateSolution(null);
-            // SS220 paint-all-red end
+            //SS220-paint-all-red end
             UpdateReagents();
         }
 

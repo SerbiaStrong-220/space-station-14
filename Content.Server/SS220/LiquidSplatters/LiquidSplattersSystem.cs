@@ -1,3 +1,4 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
@@ -75,10 +76,7 @@ public sealed partial class LiquidSplattersSystem : SharedLiquidSplattersSystem
                 continue;
 
             if (args.User != attackingWeapon)
-            {
-                Log.Debug("Adding splatter to {0}, amount: {1}", attackingWeapon, solutionAmountOnWeapon);
                 AddSplatter(attackingWeapon, ScaledCopy(sample, solutionAmountOnWeapon));
-            }
 
             foreach (var (slot, chance) in settings.ClothingSlotChances)
             {
@@ -91,7 +89,6 @@ public sealed partial class LiquidSplattersSystem : SharedLiquidSplattersSystem
                 if (!_random.Prob(chance))
                     continue;
 
-                Log.Debug("Adding splatter to {0} on {1}, amount: {2}", item.Value, slot, solutionAmountOnClothing);
                 AddSplatter(item.Value, ScaledCopy(sample, solutionAmountOnClothing));
             }
         }
@@ -116,18 +113,15 @@ public sealed partial class LiquidSplattersSystem : SharedLiquidSplattersSystem
         if (!_solution.ResolveSolution(target, comp.ContainerName, ref sol))
             return FixedPoint2.Zero;
 
-        Log.Debug("Addding {0} units to solution with volume {1}, new volume {2}",
-            sample.Volume, sol.Value.Comp.Solution.Volume, sol.Value.Comp.Solution.Volume + sample.Volume);
         return _solution.AddSolution(sol.Value, sample);
     }
 
     private void UpdateVisuals(Entity<LiquidSplattersComponent> ent, Solution solution)
     {
         var fill = ent.Comp.MaxVolume > 0
-            ? Math.Clamp(solution.Volume.Float() / ent.Comp.MaxVolume, 0f, 1f)
+            ? Math.Clamp(solution.Volume.Float() / ent.Comp.MaxVolume.Float(), 0f, 1f)
             : 0f;
 
-        ent.Comp.Enabled = fill > 0;
         ent.Comp.Intensity = fill;
 
         if (fill > 0)

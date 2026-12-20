@@ -23,20 +23,20 @@ namespace Content.Server.SS220.Shower;
 ///     so it washes splatters off, puts fires out, hurts slime people with water, and so on;
 ///     it also warms or cools bodies toward the temperature set with a screwdriver.
 /// </summary>
-public sealed class ShowerSystem : EntitySystem
+public sealed partial class ShowerSystem : EntitySystem
 {
-    [Dependency] private readonly IAdminLogManager _adminLog = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAmbientSoundSystem _ambientSound = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly EntityLookupSystem _lookup = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly ReactiveSystem _reactive = default!;
-    [Dependency] private readonly SharedSolutionContainerSystem _solution = default!;
-    [Dependency] private readonly TemperatureSystem _temperature = default!;
-    [Dependency] private readonly SharedToolSystem _tool = default!;
+    [Dependency] private IAdminLogManager _adminLog = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambientSound = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private ReactiveSystem _reactive = default!;
+    [Dependency] private SharedSolutionContainerSystem _solution = default!;
+    [Dependency] private TemperatureSystem _temperature = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
 
     // Reused lookup buffer, cleared before each spray
     private readonly HashSet<EntityUid> _targets = new();
@@ -63,7 +63,7 @@ public sealed class ShowerSystem : EntitySystem
             if (shower.NextSpray > now)
                 continue;
 
-            shower.NextSpray = now + shower.SprayInterval;
+            shower.NextSpray += shower.SprayInterval;
             Spray((uid, shower), xform);
         }
     }

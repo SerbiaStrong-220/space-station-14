@@ -1,7 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
-using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
@@ -14,12 +12,10 @@ using Robust.Shared.Physics.Events;
 
 namespace Content.Server.SS220.LiquidSplatters;
 
-
 public sealed partial class LiquidSplattersSystem
 {
-    [Dependency] private readonly ReactiveSystem _reactive = default!;
-    [Dependency] private readonly SharedGravitySystem _gravity = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private void InitializePuddles()
     {
@@ -56,16 +52,10 @@ public sealed partial class LiquidSplattersSystem
 
         var slots = lying ? settings.PuddleCrawlSlots : settings.PuddleWalkSlots;
         var wornCount = CountWornItems(walker, slots);
-        if (wornCount == 0)
-        {
-            // Bare feet or bare body. Non-reactive mobs (borgs) would just eat the liquid, so they are skipped
-            if (!HasComp<ReactiveComponent>(walker))
-                return;
 
-            var touched = _solution.SplitSolution(puddle.Comp.Solution.Value, amount);
-            _reactive.DoEntityReaction(walker, touched, ReactionMethod.Touch);
+        // Bare feet or bare body take nothing from the puddle
+        if (wornCount == 0)
             return;
-        }
 
         // Every worn item of the list touches the floor, they share the taken amount
         var share = amount / wornCount;
