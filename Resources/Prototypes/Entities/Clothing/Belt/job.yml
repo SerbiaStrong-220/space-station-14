@@ -99,6 +99,14 @@
     microFiberMaterial: micro-fibers-textile
     microFiberColor: micro-fibers-brown
   #SS220 Micro_fibers end
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Toolbelt/toolbelt_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Toolbelt/toolbelt_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: BaseClothingBeltEngineering
@@ -442,7 +450,7 @@
   - type: Clothing
     sprite: Clothing/Belt/security.rsi
   - type: ExplosionResistance
-    damageCoefficient: 0.9
+    damageCoefficient: 0.1 #SS220-balance-update
   - type: Storage
     whitelist:
       tags:
