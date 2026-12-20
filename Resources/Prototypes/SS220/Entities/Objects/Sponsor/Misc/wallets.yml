@@ -41,6 +41,7 @@
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_wyci.rsi
   - type: Clothing
     slots: [IDCARD]
+  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -54,6 +55,7 @@
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_nt.rsi
   - type: Clothing
     slots: [IDCARD]
+  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -67,6 +69,7 @@
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_usspbanda.rsi
   - type: Clothing
     slots: [IDCARD]
+  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -80,3 +83,4 @@
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_ussp.rsi
   - type: Clothing
     slots: [IDCARD]
+  - type: WalletId
