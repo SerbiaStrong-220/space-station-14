@@ -14,7 +14,7 @@
   - type: PowerMalfunction
     repairDelay: 20
     requiredCables: [Cable, CableMV, CableHV]
-  - type: WiresPanel
+  - type: WiresPanel # Physical repair access only; no wire UI is needed.
   #SS220-malf-ai-fixes end
   # Core power behavior
   - type: Battery

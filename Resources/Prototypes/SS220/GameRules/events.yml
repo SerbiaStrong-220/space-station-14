@@ -132,7 +132,7 @@
     minimumPlayers: 20
     maxOccurrences: 1
     occursDuringRoundEnd: false
-  
+
 - type: entity
   parent: BaseGameRule
   id: ShuttleRedwings

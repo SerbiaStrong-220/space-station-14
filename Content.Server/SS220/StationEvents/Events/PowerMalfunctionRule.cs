@@ -57,8 +57,10 @@ public sealed partial class PowerMalfunctionRule : StationEventSystem<PowerMalfu
 
             if (monitor.Group == PowerMonitoringConsoleGroup.APC)
             {
-                var disablePower = !HasComp<HighPriorityAPCComponent>(device) &&
-                    RobustRandom.Prob(args.ApcFailureChance);
+                if (HasComp<HighPriorityAPCComponent>(device))
+                    continue;
+
+                var disablePower = RobustRandom.Prob(args.ApcFailureChance);
                 _malfunction.TrySetFault((device, malfunction), disablePower);
             }
             else if (monitor.Group == PowerMonitoringConsoleGroup.Substation && !malfunction.PowerDisabled &&

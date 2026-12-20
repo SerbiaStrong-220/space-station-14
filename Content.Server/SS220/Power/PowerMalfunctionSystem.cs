@@ -21,6 +21,10 @@ using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.Power;
 
+/// <summary>
+/// Repairs controller faults and Malf AI captures through direct tool and cable interactions behind a physical panel.
+/// No wires UI is required for repairs.
+/// </summary>
 public sealed partial class PowerMalfunctionSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
@@ -47,6 +51,11 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
     /// <summary>
     /// Applies a persistent controller fault, optionally disconnecting the device from its power networks.
     /// </summary>
+    /// <remarks>
+    /// Faults do not time out automatically. High-priority APCs reject all controller faults,
+    /// including indicator-only faults.
+    /// </remarks>
+    /// <returns>Whether a new fault was applied or an existing indicator-only fault was escalated to disable power.</returns>
     public bool TrySetFault(Entity<PowerMalfunctionComponent?> ent, bool disablePower)
     {
         if (!Resolve(ent.Owner, ref ent.Comp, logMissing: false))
@@ -54,7 +63,7 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
 
         if (TerminatingOrDeleted(ent) ||
             !TryComp<PowerNetworkBatteryComponent>(ent, out var battery) ||
-            (disablePower && HasComp<HighPriorityAPCComponent>(ent)) ||
+            HasComp<HighPriorityAPCComponent>(ent) ||
             (ent.Comp.Faulty && (!disablePower || ent.Comp.PowerDisabled)))
             return false;
 

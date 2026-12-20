@@ -6,7 +6,8 @@ public sealed partial class SolarFlareRuleComponent
 {
     /// <summary>
     /// Chance for each unprotected APC to lose power transmission when a solar flare starts.
-    /// All station APCs receive the blue controller fault indicator regardless of this roll.
+    /// All unprotected station APCs receive the blue controller fault indicator regardless of this roll.
+    /// Event-protected APCs receive neither controller faults nor the fault indicator.
     /// </summary>
     [DataField]
     public float ApcFailureChance = 0.1f;
