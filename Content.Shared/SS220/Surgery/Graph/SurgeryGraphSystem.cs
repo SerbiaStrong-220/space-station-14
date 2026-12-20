@@ -45,6 +45,11 @@ public sealed partial class SurgeryGraphSystem : EntitySystem
         return Get(node, (x) => x.NodeText.Popup);
     }
 
+    public int? WoundStage(SurgeryGraphNode node)
+    {
+        return Get(node, (x) => x.WoundStage);
+    }
+
     public LocId? Popup(SurgeryGraphEdge edge)
     {
         return Get(edge, (x) => x.Popup);

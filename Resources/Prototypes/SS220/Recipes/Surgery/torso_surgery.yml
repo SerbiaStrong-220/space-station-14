@@ -226,6 +226,7 @@
       edgeTooltip: to-seal-torso-incision
 
   - node: torso-abdomen-opened
+    woundStage: 2
     nodeText:
       examineDescription: torso-abdomen-opened-examine
       popup: torso-abdomen-opened-popup
@@ -764,6 +765,7 @@
 
   - node: open-heart-incision
     baseNode: incision
+    woundStage: 2
     edges:
     # handheld defibrillator usage
     - to: open-heart-incision

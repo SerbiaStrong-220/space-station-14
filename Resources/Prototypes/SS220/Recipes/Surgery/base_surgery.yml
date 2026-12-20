@@ -6,6 +6,7 @@
   id: incision
   node:
     node: abstract
+    woundStage: 0
     nodeText:
       examineDescription: incision-examine-description
       popup: incision-popup
@@ -14,6 +15,7 @@
   id: retract-skin
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: retract-skin-examine-description
       popup: retract-skin-popup
@@ -22,6 +24,7 @@
   id: saw-bone
   node:
     node: abstract
+    woundStage: 2
     nodeText:
       examineDescription: saw-bone-examine-description
       popup: saw-bone-popup
@@ -30,6 +33,7 @@
   id: saw-bone-gelled
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: saw-bone-gelled-examine-description
       popup: saw-bone-gelled-popup
@@ -38,6 +42,7 @@
   id: saw-bone-gelled-fixed
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: saw-bone-gelled-fixed-description
       popup: saw-bone-gelled-fixed-popup
@@ -46,6 +51,7 @@
   id: clamp-bleeders
   node:
     node: abstract
+    woundStage: 0
     nodeText:
       examineDescription: clamp-bleeders-examine-description
       popup: clamp-bleeders-popup
@@ -62,6 +68,7 @@
   id: compound-fracture-reset
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: compound-fracture-reset-examine-description
       popup: compound-fracture-reset-popup
@@ -70,6 +77,7 @@
   id: arterial-puncture-clamped
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: arterial-puncture-clamped-examine-description
       popup: arterial-puncture-clamped-popup
@@ -78,6 +86,7 @@
   id: burn-necrosis-excised
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: burn-necrosis-excised-examine-description
       popup: burn-necrosis-excised-popup
@@ -86,6 +95,7 @@
   id: cranial-fissure-prepped
   node:
     node: abstract
+    woundStage: 1
     nodeText:
       examineDescription: cranial-fissure-prepped-examine-description
       popup: cranial-fissure-prepped-popup
@@ -102,6 +112,7 @@
   id: limb-attached
   node:
     node: abstract
+    woundStage: 0
     nodeText:
       examineDescription: limb-attached-examine-description
       popup: limb-attached-popup

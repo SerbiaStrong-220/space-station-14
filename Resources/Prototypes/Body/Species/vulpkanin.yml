@@ -147,6 +147,8 @@
   name: Urist McArfArf
   components:
   #SS220-surgery-update begin
+  - type: SurgeryWoundVisuals
+    sprite: SS220/Mobs/Effects/surgery_wounds_vulpkanin.rsi
   - type: OrganWornSlots
     masks:
       HandLeft:

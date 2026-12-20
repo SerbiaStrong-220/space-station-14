@@ -81,6 +81,8 @@
   - BaseSpeciesMobOrganic
   id: MobTajaran
   components:
+  - type: SurgeryWoundVisuals
+    sprite: SS220/Mobs/Effects/surgery_wounds.rsi
   - type: Damageable
     damageModifierSet: Tajaran
   - type: TajaranAccent

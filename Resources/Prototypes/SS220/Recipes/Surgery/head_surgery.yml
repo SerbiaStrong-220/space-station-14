@@ -462,6 +462,7 @@
 
   - node: saw-skull-bone
     baseNode: saw-bone
+    woundStage: 1 # the sawn skull cap is still in place
     nodeText:
       examineDescription: saw-skull-bone-examine
       popup: saw-skull-bone-popup
@@ -525,6 +526,9 @@
 
   - node: brain-exposed
     baseNode: retract-skin
+    woundStage: 2
+    missingOrganWoundStages:
+      Brain: 3
     edges:
     # fix mind slave disfunction
     - to: brain-exposed
