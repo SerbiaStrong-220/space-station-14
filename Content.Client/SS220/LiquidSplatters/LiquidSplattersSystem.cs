@@ -2,6 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.Inventory;
 using Content.Shared.Clothing;
+using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Item;
 using Content.Shared.Inventory.Events;
 using Content.Shared.SS220.LiquidSplatters;
 using Robust.Client.GameObjects;
@@ -19,9 +22,12 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
 
     [Dependency] private readonly SpriteSystem _sprite = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
+    [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedItemSystem _item = default!;
 
     private readonly Dictionary<EntityUid, ShaderInstance> _shaders = new();
     private readonly Dictionary<EntityUid, EquippedLayers> _equippedLayers = new();
+    private readonly Dictionary<EntityUid, EquippedLayers> _heldLayers = new();
 
     public override void Initialize()
     {
@@ -32,6 +38,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
         SubscribeLocalEvent<LiquidSplattersComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         SubscribeLocalEvent<LiquidSplattersComponent, EquipmentVisualsUpdatedEvent>(OnEquipmentVisualsUpdated);
         SubscribeLocalEvent<LiquidSplattersComponent, GotUnequippedEvent>(OnGotUnequipped);
+        SubscribeLocalEvent<LiquidSplattersComponent, HeldVisualsUpdatedEvent>(OnHeldVisualsUpdated);
     }
 
     private void OnAfterAutoHandleState(Entity<LiquidSplattersComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -42,6 +49,7 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
     private void OnStartup(Entity<LiquidSplattersComponent> ent, ref ComponentStartup args)
     {
         TryRestoreEquippedLayers(ent);
+        RefreshHeldVisuals(ent);
         SetShader(ent, ent.Comp.Enabled);
     }
 
@@ -49,6 +57,35 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
     {
         SetShader(ent, false);
         _equippedLayers.Remove(ent);
+        _heldLayers.Remove(ent);
+    }
+
+    private void OnHeldVisualsUpdated(Entity<LiquidSplattersComponent> ent, ref HeldVisualsUpdatedEvent args)
+    {
+        if (args.RevealedLayers.Count > 0)
+        {
+            _heldLayers[ent] = new EquippedLayers(args.User, new HashSet<string>(args.RevealedLayers));
+        }
+
+        else if (!IsHeld(ent))
+        {
+            _heldLayers.Remove(ent);
+            return;
+        }
+
+        SetShader(ent, ent.Comp.Enabled);
+    }
+
+    private void RefreshHeldVisuals(EntityUid item)
+    {
+        if (IsHeld(item))
+            _item.VisualsChanged(item);
+    }
+
+    private bool IsHeld(EntityUid item)
+    {
+        return _container.TryGetContainingContainer(item, out var container)
+            && _hands.IsHolding(container.Owner, item);
     }
 
     private void OnEquipmentVisualsUpdated(Entity<LiquidSplattersComponent> ent, ref EquipmentVisualsUpdatedEvent args)
@@ -94,6 +131,9 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
             if (_equippedLayers.TryGetValue(ent, out var equipped))
                 ClearEquipmentLayerShaders(equipped);
 
+            if (_heldLayers.TryGetValue(ent, out var held))
+                ClearEquipmentLayerShaders(held);
+
             _shaders.Remove(ent);
             return;
         }
@@ -111,6 +151,9 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
 
         if (_equippedLayers.TryGetValue(ent, out var equippedLayers))
             ApplyEquipmentLayerShaders(equippedLayers, shader, ent.Comp);
+
+        if (_heldLayers.TryGetValue(ent, out var heldLayers))
+            ApplyEquipmentLayerShaders(heldLayers, shader, ent.Comp);
     }
 
     private static void SetSplatterParameters(ShaderInstance shader, LiquidSplattersComponent comp)

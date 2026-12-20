@@ -12,6 +12,7 @@
     mask: 0.9
     shoes: 0.2
     neck: 0.5
+    belt: 0.3
   cleaningReagentsEffectiveness:
     SpaceCleaner: 1
     SoapReagent: 0.5
