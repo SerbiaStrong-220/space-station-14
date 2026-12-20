@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components;
@@ -180,6 +181,17 @@ public sealed class LiquidSplattersSystem : SharedLiquidSplattersSystem
 
         amount = args.ReagentQuantity.Quantity * effectiveness;
         return amount > 0;
+    }
+
+    /// <summary>
+    ///     Gets the non-empty splatter solution of <paramref name="target"/>. Forensics reads blood DNA from it.
+    /// </summary>
+    public bool TryGetSplatterSolution(EntityUid target, [NotNullWhen(true)] out Solution? solution)
+    {
+        solution = null;
+        return TryComp<LiquidSplattersComponent>(target, out var comp)
+            && _solution.TryGetSolution(target, comp.ContainerName, out _, out solution)
+            && solution.Volume > 0;
     }
 
     public void ClearSplatters(EntityUid target)

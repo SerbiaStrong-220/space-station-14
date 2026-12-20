@@ -25,6 +25,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Utility;
 using Robust.Shared.Containers;
 using Content.Server.SS220.Forensics.Components;
+using Content.Server.SS220.LiquidSplatters; //SS220 paint-all-red
 using Content.Shared.Cloning.Events;
 using Content.Shared.Hands.Components;
 
@@ -37,6 +38,7 @@ namespace Content.Server.Forensics
         [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
         [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private readonly LiquidSplattersSystem _liquidSplatters = default!; //SS220 paint-all-red
 
         public override void Initialize()
         {
@@ -47,7 +49,8 @@ namespace Content.Server.Forensics
 
             SubscribeLocalEvent<DnaComponent, CloningEvent>(OnDNACloning); //ss220 add cloning entity copy DNA from source
             SubscribeLocalEvent<ForensicsComponent, GibbedBeforeDeletionEvent>(OnBeingGibbed);
-            SubscribeLocalEvent<ForensicsComponent, MeleeHitEvent>(OnMeleeHit);
+            //SS220 paint-all-red: victim DNA on a weapon now comes only from the blood in its splatters, see LiquidSplattersSystem
+            //SubscribeLocalEvent<ForensicsComponent, MeleeHitEvent>(OnMeleeHit);
             SubscribeLocalEvent<ForensicsComponent, GotRehydratedEvent>(OnRehydrated);
             SubscribeLocalEvent<CleansForensicsComponent, AfterInteractEvent>(OnAfterInteract, after: new[] { typeof(AbsorbentSystem) });
             SubscribeLocalEvent<ForensicsComponent, CleanForensicsDoAfterEvent>(OnCleanForensicsDoAfter);
@@ -126,19 +129,21 @@ namespace Content.Server.Forensics
             }
         }
 
-        private void OnMeleeHit(EntityUid uid, ForensicsComponent component, MeleeHitEvent args)
-        {
-            if ((args.BaseDamage.DamageDict.TryGetValue("Blunt", out var bluntDamage) && bluntDamage.Value > 0) ||
-                (args.BaseDamage.DamageDict.TryGetValue("Slash", out var slashDamage) && slashDamage.Value > 0) ||
-                (args.BaseDamage.DamageDict.TryGetValue("Piercing", out var pierceDamage) && pierceDamage.Value > 0))
-            {
-                foreach (EntityUid hitEntity in args.HitEntities)
-                {
-                    if (TryComp<DnaComponent>(hitEntity, out var hitEntityComp) && hitEntityComp.DNA != null)
-                        component.DNAs.Add(hitEntityComp.DNA);
-                }
-            }
-        }
+        // SS220 paint-all-red begin
+        // private void OnMeleeHit(EntityUid uid, ForensicsComponent component, MeleeHitEvent args)
+        // {
+        //     if ((args.BaseDamage.DamageDict.TryGetValue("Blunt", out var bluntDamage) && bluntDamage.Value > 0) ||
+        //         (args.BaseDamage.DamageDict.TryGetValue("Slash", out var slashDamage) && slashDamage.Value > 0) ||
+        //         (args.BaseDamage.DamageDict.TryGetValue("Piercing", out var pierceDamage) && pierceDamage.Value > 0))
+        //     {
+        //         foreach (EntityUid hitEntity in args.HitEntities)
+        //         {
+        //             if (TryComp<DnaComponent>(hitEntity, out var hitEntityComp) && hitEntityComp.DNA != null)
+        //                 component.DNAs.Add(hitEntityComp.DNA);
+        //         }
+        //     }
+        // }
+        // SS220 paint-all-red end
 
         private void OnRehydrated(Entity<ForensicsComponent> ent, ref GotRehydratedEvent args)
         {
@@ -246,16 +251,25 @@ namespace Content.Server.Forensics
         /// <returns>True if the target can be cleaned and has some sort of DNA or fingerprints / fibers and false otherwise.</returns>
         public bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target)
         {
+            //SS220 paint-all-red begin
+            var hasSplatters = _liquidSplatters.TryGetSplatterSolution(target, out _);
+
             if (!TryComp<ForensicsComponent>(target, out var forensicsComp))
             {
-                _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", Identity.Entity(target, EntityManager))), user, user, PopupType.MediumCaution);
-                return false;
+                if (!hasSplatters)
+                {
+                    _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", Identity.Entity(target, EntityManager))), user, user, PopupType.MediumCaution);
+                    return false;
+                }
+
+                forensicsComp = EnsureComp<ForensicsComponent>(target);
             }
+            //SS220 paint-all-red end
 
             var totalPrintsAndFibers = forensicsComp.Fingerprints.Count + forensicsComp.Fibers.Count + forensicsComp.MicroFibers.Count;//SS220 Micro_fibers
             var hasRemovableDNA = forensicsComp.DNAs.Count > 0 && forensicsComp.CanDnaBeCleaned;
 
-            if (hasRemovableDNA || totalPrintsAndFibers > 0)
+            if (hasRemovableDNA || totalPrintsAndFibers > 0 || hasSplatters) //SS220 paint-all-red
             {
                 var cleanDelay = cleanForensicsEntity.Comp.CleanDelay;
                 var doAfterArgs = new DoAfterArgs(EntityManager, user, cleanDelay, new CleanForensicsDoAfterEvent(), cleanForensicsEntity, target: target, used: cleanForensicsEntity)
@@ -285,6 +299,8 @@ namespace Content.Server.Forensics
         {
             if (args.Handled || args.Cancelled || args.Args.Target == null)
                 return;
+
+            _liquidSplatters.ClearSplatters(args.Args.Target.Value); //SS220 paint-all-red
 
             if (!TryComp<ForensicsComponent>(args.Target, out var targetComp))
                 return;

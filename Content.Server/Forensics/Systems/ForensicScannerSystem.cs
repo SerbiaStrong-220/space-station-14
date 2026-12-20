@@ -16,6 +16,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Content.Server.Chemistry.Containers.EntitySystems;
+using Content.Server.SS220.LiquidSplatters; //SS220 paint-all-red
 using Robust.Shared.Prototypes;
 // todo: remove this stinky LINQy
 
@@ -33,6 +34,7 @@ namespace Content.Server.Forensics
         [Dependency] private readonly MetaDataSystem _metaData = default!;
         [Dependency] private readonly ForensicsSystem _forensicsSystem = default!;
         [Dependency] private readonly TagSystem _tag = default!;
+        [Dependency] private readonly LiquidSplattersSystem _liquidSplatters = default!; //SS220 paint-all-red
 
         private static readonly ProtoId<TagPrototype> DNASolutionScannableTag = "DNASolutionScannable";
 
@@ -99,6 +101,12 @@ namespace Content.Server.Forensics
                 {
                     scanner.SolutionDNAs = new();
                 }
+
+                //SS220 paint-all-red begin
+                // Blood DNA on weapons and clothing: only from the splatters solution, not from every solution of the item
+                if (_liquidSplatters.TryGetSplatterSolution(args.Args.Target.Value, out var splatters))
+                    scanner.SolutionDNAs.AddRange(_forensicsSystem.GetSolutionsDNA(splatters).Except(scanner.SolutionDNAs).ToList());
+                //SS220 paint-all-red end
 
                 scanner.LastScannedName = MetaData(args.Args.Target.Value).EntityName;
             }
