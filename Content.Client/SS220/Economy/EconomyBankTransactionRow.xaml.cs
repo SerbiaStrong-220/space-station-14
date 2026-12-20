@@ -15,8 +15,14 @@ public sealed partial class EconomyBankTransactionRow : BoxContainer
         RobustXamlLoader.Load(this);
     }
 
-    public EconomyBankTransactionRow(EconomyBankTransaction transaction) : this()
+    private EconomyBankTransaction? _transaction;
+
+    public void SetTransaction(EconomyBankTransaction transaction)
     {
+        if (_transaction == transaction)
+            return;
+
+        _transaction = transaction;
         TransactionDescription.Text = transaction.Kind switch
         {
             EconomyBankTransactionKind.OpeningBalance => Loc.GetString("banking-program-history-opening-balance"),

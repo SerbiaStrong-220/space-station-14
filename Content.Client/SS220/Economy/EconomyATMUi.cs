@@ -15,18 +15,7 @@ public sealed class EconomyATMUi(EntityUid owner, Enum uiKey) : BoundUserInterfa
         base.Open();
         _window.OnClose += Close;
 
-        _window.OnKeypadButtonPressed += i =>
-        {
-            SendMessage(new EconomyATMKeypadMessage(i));
-        };
-        _window.OnClearButtonPressed += () =>
-        {
-            SendMessage(new EconomyATMKeypadClearMessage());
-        };
-        _window.OnEnterButtonPressed += i =>
-        {
-            SendMessage(new EconomyATMKeypadEnterMessage(i));
-        };
+        _window.OnWithdraw += SendMessage;
         _window.OnLinkButtonPressed += () =>
         {
             SendMessage(new EconomyATMBankAccountLinkMessage());
@@ -52,7 +41,9 @@ public sealed class EconomyATMUi(EntityUid owner, Enum uiKey) : BoundUserInterfa
 
     protected override void Dispose(bool disposing)
     {
-        _window.Close();
+        if (disposing)
+            _window.Close();
+
         base.Dispose(disposing);
     }
 }

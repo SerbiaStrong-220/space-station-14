@@ -14,10 +14,14 @@
         Text="{Loc 'banking-program-ui-card-invalid'}"
         Visible="False" />
     <BoxContainer Name="CardValidBox" Orientation="Vertical" VerticalExpand="True" Visible="False">
-        <Label Name="AccountIdLabel" />
+        <BoxContainer SeparationOverride="6">
+            <Label Name="AccountIdLabel" HorizontalExpand="True" />
+            <Button Name="CopyAccount" Text="{Loc 'banking-program-copy'}" />
+        </BoxContainer>
         <Label Name="AccountOwnerNameLabel" />
         <Label Name="AccountBalanceLabel" />
         <Label Text="{Loc 'banking-program-ui-history'}" Margin="0 10 0 3" />
+        <OptionButton Name="Filter" Margin="0 0 0 6" />
         <Label Name="EmptyHistory" Text="{Loc 'banking-program-ui-history-empty'}" />
         <ScrollContainer Name="HistoryScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
             <BoxContainer Name="HistoryRows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />

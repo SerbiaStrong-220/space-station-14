@@ -178,11 +178,6 @@ public sealed partial class EconomyBankCardSystem
         RaiseLocalEvent(ref ev);
     }
 
-    public static int GetEmaggedTax(int input)
-    {
-        return FlatEmaggedTax + (int)((long)input * PercentEmaggedTax / 100);
-    }
-
     public IEnumerable<int> GetBankAccountIds()
     {
         return FindBankAccounts() is { } bank ? bank.Accounts.Keys : [];

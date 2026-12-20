@@ -21,10 +21,7 @@ public sealed partial class EconomyATMComponent : Component
     public BankAccount BankAccount = new();
 
     [ViewVariables]
-    public string PinInput = string.Empty;
-
-    [ViewVariables]
-    public EntityUid? PinInputActor;
+    public uint Attempt;
 
     [ViewVariables]
     public bool UnemployedAlert = false;

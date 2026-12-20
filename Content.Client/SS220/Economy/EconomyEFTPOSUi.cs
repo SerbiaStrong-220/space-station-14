@@ -1,12 +1,14 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Client.Hands.Systems;
 using Content.Shared.SS220.Economy;
-using Robust.Client.Player;
 
 namespace Content.Client.SS220.Economy;
 
 public sealed class EconomyEFTPOSUi(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
+    [Dependency] private readonly HandsSystem _hands = default!;
+
     private readonly EconomyEFTPOSWindow _window = new();
 
     protected override void Open()
@@ -14,31 +16,11 @@ public sealed class EconomyEFTPOSUi(EntityUid owner, Enum uiKey) : BoundUserInte
         base.Open();
         _window.OnClose += Close;
 
-        _window.OnPaymentButtonPressed += () =>
-        {
-            SendMessage(new EconomyEFTPOSPaymentMessage());
-        };
-        _window.OnPrintReceiptButtonPressed += () =>
-        {
-            SendMessage(new EconomyEFTPOSPrintReceiptMessage());
-        };
-        _window.OnKeypadButtonPressed += i =>
-        {
-            SendMessage(new EconomyEFTPOSKeypadMessage(i));
-        };
-        _window.OnClearButtonPressed += () =>
-        {
-            SendMessage(new EconomyEFTPOSKeypadClearMessage());
-        };
-        _window.OnEnterButtonPressed += () =>
-        {
-            SendMessage(new EconomyEFTPOSKeypadEnterMessage());
-        };
-        _window.OnCardLockButtonPressed += i =>
-        {
-            SendMessage(new EconomyEFTPOSLockMessage(i));
-        };
-        _window.OnSetAmount += amount => SendMessage(new EconomyEFTPOSSetAmountMessage(amount));
+        _window.Send += SendMessage;
+        _window.SettingsOpened += RefreshSettings;
+        _hands.OnPlayerSetActiveHand += OnHandChanged;
+        _hands.OnPlayerItemAdded += OnHeldItemChanged;
+        _hands.OnPlayerItemRemoved += OnHeldItemChanged;
 
         if (State != null)
         {
@@ -54,14 +36,33 @@ public sealed class EconomyEFTPOSUi(EntityUid owner, Enum uiKey) : BoundUserInte
         if (state is not EconomyEFTPOSUiState payment)
             return;
 
-        var localPlayer = IoCManager.Resolve<IPlayerManager>().LocalEntity;
+        var localPlayer = PlayerManager.LocalEntity;
         var isPayer = localPlayer != null && payment.Payer == EntMan.GetNetEntity(localPlayer);
         _window.UpdateState(payment, isPayer);
+        RefreshSettings();
+    }
+
+    private void OnHandChanged(string? hand) => RefreshSettings();
+
+    private void OnHeldItemChanged(string hand, EntityUid item) => RefreshSettings();
+
+    private void RefreshSettings()
+    {
+        var actor = PlayerManager.LocalEntity;
+        var account = actor is { } uid ? EntMan.System<EconomyEFTPOSSystem>().GetActorAccountId(uid) : 0;
+        _window.UpdateSettings(account);
     }
 
     protected override void Dispose(bool disposing)
     {
-        _window.Close();
+        if (disposing)
+        {
+            _hands.OnPlayerSetActiveHand -= OnHandChanged;
+            _hands.OnPlayerItemAdded -= OnHeldItemChanged;
+            _hands.OnPlayerItemRemoved -= OnHeldItemChanged;
+            _window.Close();
+        }
+
         base.Dispose(disposing);
     }
 }

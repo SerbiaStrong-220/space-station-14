@@ -10,6 +10,14 @@ public abstract class SharedEconomyBankCardSystem : EntitySystem
     public static readonly SpriteSpecifier VerbIcon = new SpriteSpecifier.Texture(new("/Textures/SS220/Interface/VerbIcons/brain.png"));
     public const int PinCodeLength = 4;
 
+    public const int FlatEmaggedTax = 5;
+    public const int PercentEmaggedTax = 1;
+
+    public static int GetEmaggedTax(int input)
+    {
+        return FlatEmaggedTax + (int)((long)input * PercentEmaggedTax / 100);
+    }
+
     public override void Initialize()
     {
         SubscribeLocalEvent<EconomyBankCardComponent, GetVerbsEvent<Verb>>(OnVerb);

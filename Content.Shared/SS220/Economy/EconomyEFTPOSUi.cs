@@ -12,32 +12,37 @@ public sealed class EconomyEFTPOSUiState : BoundUserInterfaceState
     public int OwnerBankAccountId;
     public string OwnerName = string.Empty;
     public NetEntity? Payer;
-    public int PayerPinInputLength;
+    public uint Attempt;
     public bool PrintReceipt;
-    public bool PaymentCompleted;
+    public uint? CompletedAttempt;
 }
 
 [Serializable, NetSerializable]
 public sealed class EconomyEFTPOSPaymentMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
-public sealed class EconomyEFTPOSPrintReceiptMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class EconomyEFTPOSKeypadMessage(int value) : BoundUserInterfaceMessage
+public sealed class EconomyEFTPOSPrintReceiptMessage(bool enabled) : BoundUserInterfaceMessage
 {
-    public int Value = value;
+    public bool Enabled = enabled;
 }
 
 [Serializable, NetSerializable]
-public sealed class EconomyEFTPOSKeypadClearMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class EconomyEFTPOSKeypadEnterMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class EconomyEFTPOSLockMessage(int amount) : BoundUserInterfaceMessage
+public sealed class EconomyEFTPOSCancelMessage(uint attempt) : BoundUserInterfaceMessage
 {
+    public uint Attempt = attempt;
+}
+
+[Serializable, NetSerializable]
+public sealed class EconomyEFTPOSKeypadEnterMessage(int pin, uint attempt) : BoundUserInterfaceMessage
+{
+    public int Pin = pin;
+    public uint Attempt = attempt;
+}
+
+[Serializable, NetSerializable]
+public sealed class EconomyEFTPOSLockMessage(bool locked, int amount) : BoundUserInterfaceMessage
+{
+    public bool Locked = locked;
     public int Amount = amount;
 }
 

@@ -40,9 +40,6 @@ public sealed partial class EconomyBankCardSystem : SharedEconomyBankCardSystem
     private const string Pocket1Slot = "pocket1";
     private const string Pocket2Slot = "pocket2";
 
-    public const int FlatEmaggedTax = 5;
-    public const int PercentEmaggedTax = 1;
-
     public override void Initialize()
     {
         base.Initialize();

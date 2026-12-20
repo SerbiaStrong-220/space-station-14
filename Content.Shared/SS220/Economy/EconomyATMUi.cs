@@ -12,23 +12,16 @@ public sealed class EconomyATMUiState : BoundUserInterfaceState
     public int AccountId;
     public string AccountOwnerName = string.Empty;
     public int Balance;
-    public int PinInputLength;
+    public uint Attempt;
     public bool Emagged = false;
     public bool UnemployedAlert = false;
 }
 
 [Serializable, NetSerializable]
-public sealed class EconomyATMKeypadMessage(int value) : BoundUserInterfaceMessage
+public sealed class EconomyATMKeypadEnterMessage(int amount, int pin, uint attempt) : BoundUserInterfaceMessage
 {
-    public int Value = value;
-}
-
-[Serializable, NetSerializable]
-public sealed class EconomyATMKeypadClearMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class EconomyATMKeypadEnterMessage(int amount) : BoundUserInterfaceMessage
-{
+    public int Pin = pin;
+    public uint Attempt = attempt;
     public int Amount = amount;
 }
 

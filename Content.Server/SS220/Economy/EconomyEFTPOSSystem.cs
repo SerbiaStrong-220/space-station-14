@@ -25,7 +25,7 @@ public sealed partial class EconomyEFTPOSSystem : SharedEconomyEFTPOSSystem
             || ent.Comp.Payer != args.Actor
             || ent.Comp.PayerBankAccountId == default
             || ent.Comp.OwnerBankAccountId == ent.Comp.PayerBankAccountId
-            || ent.Comp.PayerPinInput.Length != SharedEconomyBankCardSystem.PinCodeLength
+            || ent.Comp.Attempt != args.Attempt
             || ent.Comp.Amount <= 0)
         {
             return;
@@ -34,7 +34,7 @@ public sealed partial class EconomyEFTPOSSystem : SharedEconomyEFTPOSSystem
         var error = "economy-eftpos-transaction-error";
         if (_bankCardSystem.TryGetAccount(ent.Comp.PayerBankAccountId, out var payerBankAccount))
         {
-            if (ent.Comp.PayerPinInput != payerBankAccount.AccountPin.ToString())
+            if (args.Pin != payerBankAccount.AccountPin)
                 error = "economy-atm-wrong-pin";
             else if (payerBankAccount.Balance < ent.Comp.Amount)
                 error = "economy-eftpos-payment-insufficient-funds";
@@ -49,15 +49,15 @@ public sealed partial class EconomyEFTPOSSystem : SharedEconomyEFTPOSSystem
 
             PrintReceipt(ent, args.Actor);
             ResetPayment(ent);
-            ent.Comp.PaymentCompleted = true;
+            ent.Comp.CompletedAttempt = args.Attempt;
         }
         else
         {
+            ent.Comp.Attempt++;
             _popupSystem.PopupEntity(Loc.GetString(error), ent, args.Actor);
             _audioSystem.PlayPvs(ent.Comp.SoundDeny, ent);
         }
 
-        ent.Comp.PayerPinInput = string.Empty;
         UpdateUiState(ent);
     }
 

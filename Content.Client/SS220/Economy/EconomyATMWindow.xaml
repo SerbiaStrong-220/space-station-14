@@ -1,8 +1,8 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:ui="clr-namespace:Content.Client.SS220.Economy"
                       Title="{Loc 'economy-atm-ui-title'}"
-                      SetSize="400 420"
+                      SetSize="400 560"
                       Resizable="False" >
     <BoxContainer Orientation="Vertical"
                   VerticalExpand="True"
@@ -18,9 +18,7 @@
                     <Label Name="AccountOwnerNameLabel" />
                     <Label Name="BalanceLabel" />
                 </BoxContainer>
-                <controls:HighDivider Name="Divider" Visible="False" Margin="0 10 0 10" />
                 <Label Name="StatusLabel" HorizontalAlignment="Center"/>
-                <SliderIntInput Name="WithdrawSlider" Margin="0 6 0 6" />
             </BoxContainer>
             <BoxContainer Name="InvalidCardOptionsBox"
                           Orientation="Vertical"
@@ -39,25 +37,21 @@
                         Text="{Loc 'economy-bank-ui-create-account'}"
                         Visible="False" />
             </BoxContainer>
-            <BoxContainer Name="PinInputBox"
-                          Orientation="Vertical"
-                          VerticalExpand="True"
-                          VerticalAlignment="Center"
-                          HorizontalAlignment="Center" >
-                <BoxContainer Orientation="Horizontal"
-                              Margin="0 0 0 6"
-                              HorizontalAlignment="Left" >
-                    <Label Name="PayerPinInputLabel"
-                           Text="{Loc 'economy-atm-ui-pin-code-label'}"
-                           Margin="0 0 4 0" />
-                    <Label Name="PinInputText"
-                           Text="____" />
+            <BoxContainer Name="Withdrawal" Orientation="Vertical" Visible="False" SeparationOverride="6">
+                <controls:HighDivider Margin="0 6" />
+                <BoxContainer SeparationOverride="6">
+                    <Slider Name="WithdrawSlider" HorizontalExpand="True" Rounded="True" />
+                    <SpinBox Name="Amount" MinWidth="90" />
                 </BoxContainer>
-                <GridContainer Columns="3"
-                               Name="KeypadGrid"
-                               HorizontalAlignment="Center" >
-                <!-- Keypad is filled by code -->
-                </GridContainer>
+                <BoxContainer SeparationOverride="4">
+                    <Button Name="Quarter" Text="25%" HorizontalExpand="True" />
+                    <Button Name="Half" Text="50%" HorizontalExpand="True" />
+                    <Button Name="ThreeQuarters" Text="75%" HorizontalExpand="True" />
+                    <Button Name="All" Text="{Loc 'economy-atm-all'}" HorizontalExpand="True" />
+                </BoxContainer>
+                <Label Name="Remaining" HorizontalAlignment="Center" />
+                <ui:EconomyKeypad Name="Keypad" />
+                <Button Name="Withdraw" SetSize="252 36" Text="{Loc 'economy-atm-ui-withdraw-text'}" HorizontalAlignment="Center" />
             </BoxContainer>
         </BoxContainer>
         <BoxContainer Orientation="Vertical" >

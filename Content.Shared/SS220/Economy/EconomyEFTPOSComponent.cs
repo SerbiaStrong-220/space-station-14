@@ -24,13 +24,13 @@ public sealed partial class EconomyEFTPOSComponent : Component
     public EntityUid? Payer;
 
     [ViewVariables]
-    public string PayerPinInput = string.Empty;
+    public uint Attempt;
 
     [ViewVariables]
     public bool PrintReceipt = false;
 
     [ViewVariables]
-    public bool PaymentCompleted;
+    public uint? CompletedAttempt;
 
     [DataField]
     public SoundSpecifier SoundApply = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");

@@ -90,7 +90,7 @@ economy-atm-ui-window-flavor-emagged-left = Перевод средств Син
 economy-atm-ui-window-flavor-right = v3.4.8
 
 economy-eftpos-ui-payment-tap = Приложите ID-карту или КПК с картой
-economy-eftpos-ui-payment-use-held = Оплатить своей ID-картой
+economy-eftpos-ui-payment-use-held = Оплатить картой
 economy-eftpos-ui-payment-recipient = Получатель: { $name }
 economy-eftpos-ui-payment-cancel = Отменить
 economy-eftpos-ui-payment-confirm = Оплатить
@@ -112,3 +112,18 @@ banking-program-history-payment-received = Платёж от { $name }
 banking-program-history-balance-adjustment = Корректировка баланса
 banking-program-history-amount-credit = +{ $amount }$
 banking-program-history-amount-debit = { $amount }$
+
+economy-pin-clear = Сброс
+economy-pin-backspace = Удалить последнюю цифру
+economy-processing = Обработка операции…
+economy-atm-all = Всё
+economy-atm-remaining = Остаток после снятия: { $amount }$
+economy-atm-empty = На счёте нет средств
+economy-eftpos-invalid-price = Введите целое число больше нуля
+economy-eftpos-unsaved = Цена ещё не выставлена
+economy-eftpos-published = Выставлено к оплате: { $amount }$
+economy-eftpos-paid = Оплачено: { $amount }$
+banking-program-copy = Копировать
+banking-program-all = Все операции
+banking-program-income = Поступления
+banking-program-expenses = Списания
