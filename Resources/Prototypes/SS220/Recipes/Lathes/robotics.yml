@@ -1,4 +1,59 @@
 - type: latheRecipe
+  parent: CyborgEndoskeleton
+  id: IpcEndoskeleton
+  result: IpcEndoskeleton
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcTorso
+  result: OrganIpcTorso
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHead
+  result: OrganIpcHead
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcArmLeft
+  result: OrganIpcArmLeft
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcArmRight
+  result: OrganIpcArmRight
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcLegLeft
+  result: OrganIpcLegLeft
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcLegRight
+  result: OrganIpcLegRight
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHandLeft
+  result: OrganIpcHandLeft
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHandRight
+  result: OrganIpcHandRight
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcFootLeft
+  result: OrganIpcFootLeft
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcFootRight
+  result: OrganIpcFootRight
+
+- type: latheRecipe
   id: BorgModuleProtoKineticAccelerator
   result: BorgModuleProtoKineticAccelerator
   categories: [ Robotics ]

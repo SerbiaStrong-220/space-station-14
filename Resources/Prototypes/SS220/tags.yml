@@ -413,3 +413,33 @@
 #Cult equipment: items with this tag forcibly removed from cultist on deconversion
 - type: Tag
   id: YoggEquipment
+
+- type: Tag
+  id: IpcTorso
+
+- type: Tag
+  id: IpcHead
+
+- type: Tag
+  id: IpcArmLeft
+
+- type: Tag
+  id: IpcArmRight
+
+- type: Tag
+  id: IpcLegLeft
+
+- type: Tag
+  id: IpcLegRight
+
+- type: Tag
+  id: IpcHandLeft
+
+- type: Tag
+  id: IpcHandRight
+
+- type: Tag
+  id: IpcFootLeft
+
+- type: Tag
+  id: IpcFootRight

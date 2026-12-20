@@ -1,6 +1,22 @@
 species-name-ipc = КПБ
 
 ent-MobIpc = Урист МакКПБ
+ent-MobIpcConstructed = { ent-MobIpc }
+ent-IpcEndoskeleton = эндоскелет КПБ
+    .desc = Каркас для сборки тела КПБ.
+ipc-construction-guide = Прикрепите к эндоскелету голову, торс, обе руки, обе кисти, обе ноги и обе стопы КПБ.
+ent-OrganIpcTorso = торс КПБ
+ent-OrganIpcHead = голова КПБ
+ent-OrganIpcArmLeft = левая рука КПБ
+ent-OrganIpcArmRight = правая рука КПБ
+ent-OrganIpcHandLeft = левая кисть КПБ
+ent-OrganIpcHandRight = правая кисть КПБ
+ent-OrganIpcLegLeft = левая нога КПБ
+ent-OrganIpcLegRight = правая нога КПБ
+ent-OrganIpcFootLeft = левая стопа КПБ
+ent-OrganIpcFootRight = правая стопа КПБ
+construction-graph-component-ipc-headset = любую гарнитуру
+construction-graph-ipc-camera = нагрудную камеру СБ
 ent-ActionDrainBattery = Опустошить заряд
     .desc = Опустошает энергию из источника питания, чтобы зарядить себя.
 
@@ -21,20 +37,6 @@ ipc-master-card = Мастер-карта КПБ
 
 ent-OrganIpcBrain = мозг КПБ
     .desc = Источник невероятного, бесконечного интеллекта.
-ent-OrganIpcEyes = глаза КПБ
-    .desc = КПБ смотрит за тобой.
-ent-OrganIpcEars = уши КПБ
-    .desc = Это что, микрофон?
-ent-TorsoIpc = туловище КПБ
-ent-HeadIpc = голова КПБ
-ent-LeftArmIpc = левая рука КПБ
-ent-RightArmIpc = правая рука КПБ
-ent-LeftHandIpc = левая кисть КПБ
-ent-RightHandIpc = правая кисть КПБ
-ent-LeftLegIpc = левая нога КПБ
-ent-RightLegIpc = правая нога КПБ
-ent-LeftFootIpc = левая ступня КПБ
-ent-RightFootIpc = правая ступня КПБ
 
 ent-ActionIpcToggleLight = {ent-ActionToggleLighting}
     .desc = {ent-ActionToggleLighting.desc}

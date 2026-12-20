@@ -1,0 +1,63 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: CyborgEndoskeleton
+  id: IpcEndoskeleton
+  name: IPC endoskeleton
+  description: A frame for assembling an IPC body.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Robotics/ipc_endoskeleton.rsi
+    state: endo
+    enableOverrideDir: true
+    overrideDir: South
+  - type: PartAssembly
+    parts:
+      ipc:
+      - IpcTorso
+      - IpcHead
+      - IpcArmLeft
+      - IpcArmRight
+      - IpcHandLeft
+      - IpcHandRight
+      - IpcLegLeft
+      - IpcLegRight
+      - IpcFootLeft
+      - IpcFootRight
+  - type: ItemMapper
+    sprite: SS220/Mobs/Species/Ipc/parts.rsi
+    mapLayers:
+      torso:
+        whitelist:
+          tags: [ IpcTorso ]
+      head:
+        whitelist:
+          tags: [ IpcHead ]
+      l_arm:
+        whitelist:
+          tags: [ IpcArmLeft ]
+      l_hand:
+        whitelist:
+          tags: [ IpcHandLeft ]
+      r_arm:
+        whitelist:
+          tags: [ IpcArmRight ]
+      r_hand:
+        whitelist:
+          tags: [ IpcHandRight ]
+      l_leg:
+        whitelist:
+          tags: [ IpcLegLeft ]
+      l_foot:
+        whitelist:
+          tags: [ IpcFootLeft ]
+      r_leg:
+        whitelist:
+          tags: [ IpcLegRight ]
+      r_foot:
+        whitelist:
+          tags: [ IpcFootRight ]
+  - type: Construction
+    graph: Ipc
+    node: start
+    defaultTarget: complete

@@ -65,11 +65,7 @@
       FootLeft: OrganIpcFootLeft
       FootRight: OrganIpcFootRight
       Brain: OrganIpcBrain
-      Eyes: OrganIpcEyes
-      Ears: OrganIpcEars
-      Tongue: OrganIpcTongue
-      Stomach: OrganIpcStomach
-      Muscle: OrganIpcMuscle 
+      #Eyes: OrganIpcEyes
   - type: HumanoidProfile
     species: Ipc
   - type: Inventory
@@ -384,6 +380,18 @@
     targetUser: true
 
 - type: entity
+  parent: MobIpc
+  id: MobIpcConstructed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Construction
+    graph: Ipc
+    node: empty
+    defaultTarget: complete
+  - type: InitialBody
+    organs: {}
+
+- type: entity
   parent: OrganBase
   id: OrganIpc
   abstract: true
@@ -405,12 +413,9 @@
     sprite: SS220/Mobs/Species/Ipc/organs.rsi
 
 - type: entity
-  parent: OrganIpc
-  id: OrganIpcExternal
+  id: OrganIpcVisual
   abstract: true
   components:
-  - type: Sprite
-    sprite: SS220/Mobs/Species/Ipc/parts.rsi
   - type: VisualOrgan
     data:
       sprite: SS220/Mobs/Species/Ipc/parts.rsi
@@ -419,13 +424,26 @@
       group: Ipc
 
 - type: entity
+  parent: [ OrganIpc, OrganIpcVisual ]
+  id: OrganIpcExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: SS220/Mobs/Species/Ipc/parts.rsi
+
+- type: entity
   parent: [ OrganBaseTorso, OrganIpcExternal ]
   id: OrganIpcTorso
+  components:
+  - type: Tag
+    tags: [ IpcTorso ]
 
 - type: entity
   parent: [ OrganBaseHead, OrganIpcExternal ]
   id: OrganIpcHead
   components:
+  - type: Tag
+    tags: [ IpcHead ]
   - type: VisualOrganMarkings
     hideableLayers:
     - enum.HumanoidVisualLayers.Snout
@@ -435,34 +453,58 @@
 - type: entity
   parent: [ OrganBaseArmLeft, OrganIpcExternal ]
   id: OrganIpcArmLeft
+  components:
+  - type: Tag
+    tags: [ IpcArmLeft ]
 
 - type: entity
   parent: [ OrganBaseArmRight, OrganIpcExternal ]
   id: OrganIpcArmRight
+  components:
+  - type: Tag
+    tags: [ IpcArmRight ]
 
 - type: entity
   parent: [ OrganBaseHandLeft, OrganIpcExternal ]
   id: OrganIpcHandLeft
+  components:
+  - type: Tag
+    tags: [ IpcHandLeft ]
 
 - type: entity
   parent: [ OrganBaseHandRight, OrganIpcExternal ]
   id: OrganIpcHandRight
+  components:
+  - type: Tag
+    tags: [ IpcHandRight ]
 
 - type: entity
   parent: [ OrganBaseLegLeft, OrganIpcExternal ]
   id: OrganIpcLegLeft
+  components:
+  - type: Tag
+    tags: [ IpcLegLeft ]
 
 - type: entity
   parent: [ OrganBaseLegRight, OrganIpcExternal ]
   id: OrganIpcLegRight
+  components:
+  - type: Tag
+    tags: [ IpcLegRight ]
 
 - type: entity
   parent: [ OrganBaseFootLeft, OrganIpcExternal ]
   id: OrganIpcFootLeft
+  components:
+  - type: Tag
+    tags: [ IpcFootLeft ]
 
 - type: entity
   parent: [ OrganBaseFootRight, OrganIpcExternal ]
   id: OrganIpcFootRight
+  components:
+  - type: Tag
+    tags: [ IpcFootRight ]
 
 - type: entity
   parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganIpcInternal ]
@@ -473,42 +515,6 @@
     state: brain
   - type: BorgBrain
 
-- type: entity
-  parent: [ OrganBaseEyes, OrganIpcInternal, OrganIpcExternal ]
-  id: OrganIpcEyes
-  components:
-  - type: VisualOrgan
-    data:
-      sprite: Mobs/Customization/eyes.rsi
-      state: no_eyes
-  - type: Item
-    heldPrefix: eyeballs
-
-- type: entity
-  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganIpcInternal ]
-  id: OrganIpcEars
-  components:
-  - type: Sprite
-    sprite: SS220/Mobs/Species/Ipc/organs.rsi
-    state: ears
-  - type: Item
-    heldPrefix: ears
-
-- type: entity
-  parent: [ OrganBaseTongue, OrganIpcInternal ]
-  id: OrganIpcTongue
-
-- type: entity
-  parent: [ OrganBaseStomach, OrganIpcInternal ]
-  id: OrganIpcStomach
-
-- type: entity
-  parent: [ OrganBase, OrganIpcInternal ]
-  id: OrganIpcMuscle
-  components:
-    - type: GibbableOrgan
-    - type: Sprite
-      sprite: SS220/Mobs/Species/Ipc/organs.rsi
-      state: muscle
-    - type: Organ
-      category: Muscle
+#- type: entity
+#  parent: [ OrganIpcVisual, OrganBaseEyes, OrganIpcInternal ]
+#  id: OrganIpcEyes
