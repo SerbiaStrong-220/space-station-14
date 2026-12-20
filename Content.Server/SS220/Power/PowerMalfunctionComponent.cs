@@ -24,10 +24,10 @@ public sealed partial class PowerMalfunctionComponent : Component
     public TimeSpan RepairDelay = TimeSpan.FromSeconds(10);
 
     [DataField]
-    public HashSet<ProtoId<StackPrototype>> RequiredCables = new();
+    public HashSet<ProtoId<StackPrototype>> RequiredCables = [];
 
     [DataField]
-    public HashSet<ProtoId<StackPrototype>> InsertedCables = new();
+    public HashSet<ProtoId<StackPrototype>> InsertedCables = [];
 
     /// <summary>
     /// Invalidates an in-progress repair if a new fault or hack occurs.

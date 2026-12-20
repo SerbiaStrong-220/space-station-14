@@ -43,7 +43,7 @@ public sealed partial class PowerMalfunctionRule : StationEventSystem<PowerMalfu
         }
 
         if (apcs.Count > 0)
-            _malfunction.TrySetFault(RobustRandom.Pick(apcs), true);
+            _malfunction.TrySetFault(RobustRandom.Pick(apcs).AsNullable(), true);
     }
 
     private void OnSolarFlarePowerSurge(ref SolarFlarePowerSurgeEvent args)
@@ -69,7 +69,7 @@ public sealed partial class PowerMalfunctionRule : StationEventSystem<PowerMalfu
         }
 
         if (substations.Count > 0)
-            _malfunction.TrySetFault(RobustRandom.Pick(substations), true);
+            _malfunction.TrySetFault(RobustRandom.Pick(substations).AsNullable(), true);
     }
 
     private bool IsEventTarget(EntityUid uid, TransformComponent transform, EntityUid? chosenStation = null)

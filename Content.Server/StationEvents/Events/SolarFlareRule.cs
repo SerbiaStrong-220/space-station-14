@@ -30,10 +30,10 @@ public sealed class SolarFlareRule : StationEventSystem<SolarFlareRuleComponent>
     {
         base.Started(uid, comp, gameRule, args);
 
-        // SS220 randomlawset fix begin
+        //SS220-malf-ai-fixes begin
         var powerSurge = new SolarFlarePowerSurgeEvent(comp.ApcFailureChance);
         RaiseLocalEvent(ref powerSurge);
-        // SS220 randomlawset fix end
+        //SS220-malf-ai-fixes end
 
         for (var i = 0; i < comp.ExtraCount; i++)
         {

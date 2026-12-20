@@ -47,8 +47,11 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
     /// <summary>
     /// Applies a persistent controller fault, optionally disconnecting the device from its power networks.
     /// </summary>
-    public bool TrySetFault(Entity<PowerMalfunctionComponent> ent, bool disablePower)
+    public bool TrySetFault(Entity<PowerMalfunctionComponent?> ent, bool disablePower)
     {
+        if (!Resolve(ent.Owner, ref ent.Comp, logMissing: false))
+            return false;
+
         if (TerminatingOrDeleted(ent) ||
             !TryComp<PowerNetworkBatteryComponent>(ent, out var battery) ||
             (disablePower && HasComp<HighPriorityAPCComponent>(ent)) ||
@@ -68,7 +71,7 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
         }
 
         DebugTools.Assert(!ent.Comp.PowerDisabled || !battery.Enabled);
-        UpdateControllerIndicator(ent);
+        UpdateControllerIndicator((ent.Owner, ent.Comp));
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(ent):target} suffered a power controller fault (power disabled: {disablePower}).");
         return true;
@@ -134,7 +137,7 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
             return;
         }
 
-        _tools.UseTool(args.Used, args.User, ent, (float) ent.Comp.RepairDelay.TotalSeconds,
+        _tools.UseTool(args.Used, args.User, ent, (float)ent.Comp.RepairDelay.TotalSeconds,
             RepairQuality, new PowerMalfunctionRepairDoAfterEvent(ent.Comp.Revision));
     }
 
@@ -152,7 +155,7 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
 
         ent.Comp.InsertedCables.Add(type);
         _popup.PopupEntity(Loc.GetString("power-malfunction-cable-inserted",
-            ("cable", Loc.GetString(_prototypes.Index(type).Name))), ent, user);
+            ("cable", Loc.GetString(_prototypes.Index(type).Name, ("amount", 1))), ("amount", 1)), ent, user);
         _adminLog.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(user):user} inserted one {type} into {ToPrettyString(ent):target} for repairs.");
     }
@@ -168,7 +171,7 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
         foreach (var type in ent.Comp.RequiredCables)
         {
             if (!ent.Comp.InsertedCables.Contains(type))
-                names.Add(Loc.GetString(_prototypes.Index(type).Name));
+                names.Add(Loc.GetString(_prototypes.Index(type).Name, ("amount", 1)));
         }
 
         return string.Join(", ", names);
@@ -176,11 +179,16 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
 
     private void OnRepairFinished(Entity<PowerMalfunctionComponent> ent, ref PowerMalfunctionRepairDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || TerminatingOrDeleted(ent) ||
-            args.Revision != ent.Comp.Revision || !NeedsRepair(ent) || !HasOpenPanel(ent) ||
-            !HasRequiredCables(ent) || args.Used is not { } tool || TerminatingOrDeleted(tool) ||
-            !_tools.HasQuality(tool, RepairQuality) ||
-            !TryComp<PowerNetworkBatteryComponent>(ent, out var battery))
+        if (args.Cancelled || args.Handled || TerminatingOrDeleted(ent) || args.Revision != ent.Comp.Revision)
+            return;
+
+        if (!NeedsRepair(ent) || !HasOpenPanel(ent) || !HasRequiredCables(ent))
+            return;
+
+        if (args.Used is not { } tool || TerminatingOrDeleted(tool) || !_tools.HasQuality(tool, RepairQuality))
+            return;
+
+        if (!TryComp<PowerNetworkBatteryComponent>(ent, out var battery))
             return;
 
         if (ent.Comp.PowerDisabled)

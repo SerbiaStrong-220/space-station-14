@@ -16,5 +16,8 @@ public sealed partial class PowerMalfunctionRepairDoAfterEvent : DoAfterEvent
         Revision = revision;
     }
 
-    public override DoAfterEvent Clone() => this;
+    public override DoAfterEvent Clone()
+    {
+        return this;
+    }
 }

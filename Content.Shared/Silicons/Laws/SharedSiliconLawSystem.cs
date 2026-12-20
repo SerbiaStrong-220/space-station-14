@@ -43,7 +43,7 @@ public abstract partial class SharedSiliconLawSystem : EntitySystem
         }
 
         if (component.RequireOpenPanel &&
-            !HasComp<MalfAiActorComponent>(args.UserUid) && // SS220 randomlawset fix
+            !HasComp<MalfAiActorComponent>(args.UserUid) && //SS220-malf-ai-fixes
             TryComp<WiresPanelComponent>(uid, out var panel) &&
             !panel.Open)
         {

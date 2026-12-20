@@ -3,7 +3,7 @@
   abstract: true
   id: CoreSubstation
   components:
-  # SS220 randomlawset fix begin
+  #SS220-malf-ai-fixes begin
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -15,7 +15,7 @@
     repairDelay: 20
     requiredCables: [Cable, CableMV, CableHV]
   - type: WiresPanel
-  # SS220 randomlawset fix end
+  #SS220-malf-ai-fixes end
   # Core power behavior
   - type: Battery
     # Very important:
@@ -98,7 +98,7 @@
     layers:
     - state: substation
     - state: screen
-      map: [controller] # SS220 randomlawset fix
+      map: [controller] #SS220-malf-ai-fixes
       shader: unshaded
     - state: full
       shader: unshaded
@@ -203,7 +203,7 @@
     layers:
     - state: substation_wall
     - state: screen_wall
-      map: [controller] # SS220 randomlawset fix
+      map: [controller] #SS220-malf-ai-fixes
       shader: unshaded
   - type: Battery
     maxCharge: 2000000

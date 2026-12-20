@@ -9,7 +9,7 @@
   components:
   - type: StationAiWhitelist
   - type: MalfAiHackable # SS220 MalfAI
-  - type: PowerMalfunction # SS220 randomlawset fix
+  - type: PowerMalfunction #SS220-malf-ai-fixes
   - type: AmbientOnPowered
   - type: AmbientSound
     volume: -9

@@ -3,7 +3,7 @@
 power-malfunction-open-panel = Сначала откройте техническую панель отвёрткой.
 power-malfunction-missing-cables = Для ремонта требуется по одной единице: { $cables }.
 power-malfunction-cable-already-inserted = Этот вид кабеля уже установлен.
-power-malfunction-cable-inserted = Установлен кабель: { $cable }.
+power-malfunction-cable-inserted = Установлен кабель: { $amount } { $cable }.
 power-malfunction-repaired = Контроллер питания восстановлен.
 power-malfunction-examine-disabled = [color=red]Контроллер неисправен. Передача питания отключена.[/color]
 power-malfunction-examine-fault = [color=yellow]Контроллер сообщает о сбое.[/color]
