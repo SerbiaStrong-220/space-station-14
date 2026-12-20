@@ -1,0 +1,4 @@
+- files: ["shower_start.ogg", "shower_mid1.ogg", "shower_end.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from BandaStation (tgstation)"
+  source: "https://github.com/ss220club/BandaStation/tree/15ada653a923178c06aaddbb96d47e7cc8905ca7/sound/machines/shower"

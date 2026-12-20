@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from BandaStation (tgstation) at https://github.com/ss220club/BandaStation/blob/15ada653a923178c06aaddbb96d47e7cc8905ca7/icons/obj/watercloset.dmi, centered on a 64x64 canvas for SS220, shower and shower_frame shifted half a tile toward the wall",
+    "size": {
+        "x": 64,
+        "y": 64
+    },
+    "states": [
+        {
+            "name": "shower",
+            "directions": 4
+        },
+        {
+            "name": "shower_frame",
+            "directions": 4
+        },
+        {
+            "name": "water",
+            "directions": 4,
+            "delays": [
+                [0.1, 0.1, 0.1, 0.1],
+                [0.1, 0.1, 0.1, 0.1],
+                [0.1, 0.1, 0.1, 0.1],
+                [0.1, 0.1, 0.1, 0.1]
+            ]
+        }
+    ]
+}
