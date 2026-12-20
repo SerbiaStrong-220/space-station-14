@@ -224,9 +224,11 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi #SS220-wizard-clothing-resprite
-  - type: ToggleableClothing #SS220-wizard-clothing-resprite
-    clothingPrototype: ClothingHeadHatHoodWizardViolet #SS220-wizard-clothing-resprite
+    #SS220-wizard-clothing-resprite begin
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_violet.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodWizardViolet
+  #SS220-wizard-clothing-resprite end
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -240,9 +242,11 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi #SS220-wizard-clothing-resprite
-  - type: ToggleableClothing #SS220-wizard-clothing-resprite
-    clothingPrototype: ClothingHeadHatHoodWizardBlue #SS220-wizard-clothing-resprite
+    #SS220-wizard-clothing-resprite begin
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_blue.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodWizardBlue
+  #SS220-wizard-clothing-resprite end
   - type: Tag
     tags:
     - CorgiWearable
@@ -257,9 +261,11 @@
   - type: Sprite
     sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi #SS220-wizard-clothing-resprite
-  - type: ToggleableClothing #SS220-wizard-clothing-resprite
-    clothingPrototype: ClothingHeadHatHoodWizardRed #SS220-wizard-clothing-resprite
+    #SS220-wizard-clothing-resprite begin
+    sprite: SS220/Clothing/OuterClothing/Misc/wizard_red.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodWizardRed
+  #SS220-wizard-clothing-resprite end
   - type: Tag
     tags:
     - WhitelistChameleon
