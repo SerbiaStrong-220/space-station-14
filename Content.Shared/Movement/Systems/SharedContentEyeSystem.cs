@@ -127,7 +127,7 @@ public abstract class SharedContentEyeSystem : EntitySystem
 
     public void ResetZoom(EntityUid uid, ContentEyeComponent? component = null)
     {
-        _eye.SetPvsScale(uid, 1);
+        UpdatePvsScale(uid, component); //SS220 weapon overhaul
         SetZoom(uid, DefaultZoom, eye: component);
     }
 

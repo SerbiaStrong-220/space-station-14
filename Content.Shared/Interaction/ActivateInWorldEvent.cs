@@ -28,6 +28,13 @@ public sealed class ActivateInWorldEvent : HandledEntityEventArgs, ITargetedInte
     /// </summary>
     public bool WasLogged { get; set; }
 
+    //SS220 weapon overhaul begin
+    /// <summary>
+    /// Whether this activation was a fallback after using the item in hand.
+    /// </summary>
+    public bool FromUseInHand { get; init; }
+    //SS220 weapon overhaul end
+
     public ActivateInWorldEvent(EntityUid user, EntityUid target, bool complex)
     {
         User = user;

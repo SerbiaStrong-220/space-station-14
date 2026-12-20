@@ -1220,7 +1220,10 @@ namespace Content.Shared.Interaction
             bool checkUseDelay = true,
             bool checkAccess = true,
             bool? complexInteractions = null,
-            bool checkDeletion = true)
+            //SS220 weapon overhaul begin
+            bool checkDeletion = true,
+            bool fromUseInHand = false)
+            //SS220 weapon overhaul end
         {
             if (checkDeletion && (IsDeleted(user) || IsDeleted(used)))
                 return false;
@@ -1250,7 +1253,12 @@ namespace Content.Shared.Interaction
                 return false;
 
             complexInteractions ??= _actionBlockerSystem.CanComplexInteract(user);
-            var activateMsg = new ActivateInWorldEvent(user, used, complexInteractions.Value);
+            //SS220 weapon overhaul begin
+            var activateMsg = new ActivateInWorldEvent(user, used, complexInteractions.Value)
+            {
+                FromUseInHand = fromUseInHand,
+            };
+            //SS220 weapon overhaul end
             RaiseLocalEvent(used, activateMsg, true);
             if (activateMsg.Handled)
             {
@@ -1318,7 +1326,7 @@ namespace Content.Shared.Interaction
 
             DebugTools.Assert(!IsDeleted(user) && !IsDeleted(used));
             // else, default to activating the item
-            return InteractionActivate(user, used, false, false, false, checkDeletion: false);
+            return InteractionActivate(user, used, false, false, false, checkDeletion: false, fromUseInHand: true); //SS220 weapon overhaul
         }
 
         /// <summary>
