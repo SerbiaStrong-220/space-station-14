@@ -17,8 +17,7 @@ public sealed partial class BlueShieldMonitorComponent : Component
     /// <remarks>
     ///     Matched against two sources: the job role on the person's mind (server-assigned, unforgeable)
     ///     and the JobPrototype of their ID card, but only when the card is not an agent ID card.
-    ///     Agent ID cards let their owner rewrite card job data at will, so their card data is never
-    ///     trusted; disguised agents are detected via <see cref="HighClearanceIcons"/> instead.
+    ///     For agent ID cards, the monitor checks the displayed icon against <see cref="HighClearanceIcons"/>.
     /// </remarks>
     [DataField]
     public HashSet<ProtoId<JobPrototype>> HighClearanceProtos =
@@ -35,21 +34,9 @@ public sealed partial class BlueShieldMonitorComponent : Component
     ];
 
     /// <summary>
-    ///     Job icon prototype IDs for high clearance roles. Used to detect agents using chameleon to disguise as heads.
+    ///     Icons from <see cref="HighClearanceProtos"/> cached on the server to identify disguised agents.
     /// </summary>
-    [DataField]
-    public HashSet<ProtoId<JobIconPrototype>> HighClearanceIcons =
-    [
-        "JobIconCaptain",
-        "JobIconHeadOfPersonnel",
-        "JobIconChiefMedicalOfficer",
-        "JobIconHeadOfSecurity",
-        "JobIconQuarterMaster",
-        "JobIconResearchDirector",
-        "JobIconBlueShield",
-        "JobIconNanotrasen",
-        "JobIconChiefEngineer",
-    ];
+    public HashSet<ProtoId<JobIconPrototype>> HighClearanceIcons = [];
 
     /// <summary>
     ///     Components that mark a suit sensor as a subdermal tracking implant.

@@ -21,6 +21,23 @@ public sealed class BlueShieldMonitorSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelists = default!;
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<BlueShieldMonitorComponent, ComponentInit>(OnInit);
+    }
+
+    private void OnInit(Entity<BlueShieldMonitorComponent> ent, ref ComponentInit args)
+    {
+        foreach (var jobId in ent.Comp.HighClearanceProtos)
+        {
+            if (!_prototypeManager.Resolve(jobId, out var job))
+                continue;
+
+            ent.Comp.HighClearanceIcons.Add(job.Icon);
+        }
+    }
 
     /// <summary>
     ///     Prepares suit sensor statuses for a crew monitoring console.
