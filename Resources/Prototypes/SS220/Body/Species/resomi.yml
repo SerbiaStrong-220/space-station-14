@@ -317,7 +317,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: Mobs/Species/Human/organs.rsi
+    sprite: SS220/Mobs/Species/Resomi/organs.rsi
 
 - type: entity
   parent: OrganResomi
@@ -395,13 +395,15 @@
   id: OrganResomiFootRight
 
 - type: entity
-  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganResomiInternal ]
+  parent: [ OrganBaseBrain, OrganResomiInternal ]
   id: OrganResomiBrain
 
 - type: entity
   parent: [ OrganBaseEyes, OrganResomiInternal, OrganResomiExternal ]
   id: OrganResomiEyes
   components:
+  - type: Item
+    heldPrefix: eyeballs
   - type: VisualOrgan
     data:
       sprite: SS220/Mobs/Customization/Resomi/eyes.rsi
@@ -412,15 +414,15 @@
     temporaryBlindnessDuration: 3s
 
 - type: entity
-  parent: [ OrganBaseTongue, OrganResomiInternal ]
+  parent: [ OrganBaseTongue, OrganSpriteHumanInternal, OrganResomi ]
   id: OrganResomiTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganResomiInternal ]
+  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganResomi ]
   id: OrganResomiAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganResomiInternal ]
+  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganResomi ]
   id: OrganResomiEars
   components:
   - type: ChatHearingRangeMultiplier
@@ -434,6 +436,9 @@
 - type: entity
   parent: [ OrganBaseHeart, OrganResomiInternal, OrganResomiMetabolizer ]
   id: OrganResomiHeart
+  components:
+  - type: Item
+    heldPrefix: heart
 
 - type: entity
   parent: [ OrganBaseStomach, OrganResomiInternal, OrganResomiMetabolizer ]
@@ -458,9 +463,9 @@
     updateInterval: 0.75
 
 - type: entity
-  parent: [ OrganBaseLiver, OrganSpriteHumanInternal, OrganResomiInternal, OrganResomiMetabolizer ]
+  parent: [ OrganBaseLiver, OrganResomiInternal, OrganResomiMetabolizer ]
   id: OrganResomiLiver
 
 - type: entity
-  parent: [ OrganBaseKidneys, OrganSpriteHumanInternal, OrganResomiInternal, OrganResomiMetabolizer ]
+  parent: [ OrganBaseKidneys, OrganResomiInternal, OrganResomiMetabolizer ]
   id: OrganResomiKidneys
