@@ -59,6 +59,12 @@ public sealed partial class LiquidSplattersSettingsPrototype : IPrototype
     public float AbsorbentSecondsPerUnit = 0.4f;
 
     /// <summary>
+    ///     Blood left on a needle (implanter, syringe, hypospray, medipen) by each use on someone.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 NeedleBloodAmount = 0.5f;
+
+    /// <summary>
     ///     Share of a puddle's volume taken by one step into it.
     /// </summary>
     [DataField]

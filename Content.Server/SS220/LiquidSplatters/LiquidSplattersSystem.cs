@@ -6,6 +6,8 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
+using Content.Shared.Forensics;
+using Content.Shared.Implants.Components;
 using Content.Shared.Inventory;
 using Content.Shared.SS220.LiquidSplatters;
 using Content.Shared.Weapons.Melee;
@@ -28,10 +30,25 @@ public sealed partial class LiquidSplattersSystem : SharedLiquidSplattersSystem
         base.Initialize();
 
         SubscribeLocalEvent<MeleeWeaponComponent, MeleeHitEvent>(OnMeleeHit);
+        SubscribeLocalEvent<BloodstreamComponent, TransferDnaEvent>(OnTransferDna);
         SubscribeLocalEvent<LiquidSplattersComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
 
         InitializePuddles();
         InitializeWashing();
+    }
+
+    // Implanters and injectors (syringes, hyposprays, medipens) raise it on the patient after a use:
+    // the needle went under the skin, so it comes out with a little blood
+    private void OnTransferDna(Entity<BloodstreamComponent> ent, ref TransferDnaEvent args)
+    {
+        if (!HasComp<ImplanterComponent>(args.Recipient) && !HasComp<InjectorComponent>(args.Recipient))
+            return;
+
+        if (GetBloodSample(ent) is not { } sample)
+            return;
+
+        var settings = _proto.Index(DefaultSettings);
+        AddSplatter(args.Recipient, ScaledCopy(sample, settings.NeedleBloodAmount));
     }
 
     private void OnMeleeHit(Entity<MeleeWeaponComponent> ent, ref MeleeHitEvent args)

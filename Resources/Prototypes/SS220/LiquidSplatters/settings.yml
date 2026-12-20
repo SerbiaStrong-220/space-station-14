@@ -4,6 +4,7 @@
   damageSolutionScale: 0.3
   minSplatterDamage: 1
   absorbentSecondsPerUnit: 0.4
+  needleBloodAmount: 0.5
   puddleStepFraction: 0.02
   puddleStepMaxAmount: 1.5
   puddleStepMinAmount: 0.25
