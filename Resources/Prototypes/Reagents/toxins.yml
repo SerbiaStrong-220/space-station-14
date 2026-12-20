@@ -424,7 +424,7 @@
       - !type:HealthChange
         conditions:
         - !type:MetabolizerTypeCondition
-          type: [Animal, Arachnid, Tajaran ] # Applying damage to the mobs with lower metabolism capabilities #SS220-fauna-diet-fix
+          type: [Animal, Arachnid] # Applying damage to the mobs with lower metabolism capabilities #SS220-fauna-diet-fix
         damage:
           types:
             Poison: 0.4
@@ -432,7 +432,7 @@
         probability: 0.04 #Scaled for time, not metabolismrate.
         conditions:
           - !type:MetabolizerTypeCondition
-            type: [Animal, Arachnid, Tajaran ] #SS220-fauna-diet-fix
+            type: [Animal, Arachnid] #SS220-fauna-diet-fix
 
 - type: reagent
   id: Amatoxin
