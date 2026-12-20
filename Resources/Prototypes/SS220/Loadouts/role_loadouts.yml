@@ -265,4 +265,9 @@
   - Trinkets
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - EconomyLoadout #SS220 Economy
+
+- type: roleLoadout
+  id: RoleSurvivalCentcom
+  groups:
+  - SurvivalCentcom
 #! Эксклюзивы карт (Конец)

@@ -605,7 +605,6 @@
     - MedTekCartridge
   - type: Tag
     tags:
-    - WhitelistPdaIdPainter
     - DoorBumpOpener
     - WhitelistChameleon
     - WhitelistChameleonPDA
@@ -648,10 +647,8 @@
     - NewsReaderCartridge
     - AstroNavCartridge
     - MessengerCartridgeClient
-  #ss220 add pdaidpainter start
   - type: Tag
     tags:
-    - WhitelistPdaIdPainter
     - DoorBumpOpener
     - WhitelistChameleon
     - WhitelistChameleonPDA
@@ -664,6 +661,11 @@
   components:
   - type: Pda
     id: RedWingsOfficerIDCard
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - WhitelistChameleon
+    - WhitelistChameleonPDA
 
 - type: entity
   parent: JanitorPDA
@@ -727,3 +729,18 @@
   - type: Icon
     state: pda-salvage-JR
 
+
+- type: entity
+  parent: MedicalPDA
+  id: AdminMedicalPDA
+  suffix: Admin
+  description: A medical PDA for admins. It has no messenger.
+  components:
+  - type: CartridgeLoader
+    uiKey: enum.PdaUiKey.Key
+    preinstalled:
+    - CrewManifestCartridge
+    - NotekeeperCartridge
+    - NanoTaskCartridge
+    - NewsReaderCartridge
+    - MedTekCartridge

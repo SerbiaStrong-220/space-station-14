@@ -130,6 +130,14 @@
     proto: robot
   - type: Speech
     speechVerb: Robotic
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: GenericDevicePickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: GenericDeviceDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: BasePDA
@@ -1684,7 +1692,6 @@
       - NewsReaderCartridge
       - LogProbeCartridge
       - WantedListCartridge
-      - MessengerCartridgeClient # SS220 Messenger
       - EconomyBankingCartridge # SS220 Economy
       - MedTekCartridge
       - AstroNavCartridge

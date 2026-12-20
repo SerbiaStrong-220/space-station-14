@@ -1,0 +1,7 @@
+﻿- type: soundCollection
+  id: ClothDrop
+  files:
+  - /Audio/SS220/Items/Cloth/cloth_drop2.ogg
+  - /Audio/SS220/Items/Cloth/cloth_drop3.ogg
+  - /Audio/SS220/Items/Cloth/cloth_drop4.ogg
+  - /Audio/SS220/Items/Cloth/cloth_drop5.ogg

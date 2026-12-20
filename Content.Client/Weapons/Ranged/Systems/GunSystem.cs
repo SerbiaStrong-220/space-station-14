@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Client.Animations;
 using Content.Client.Gameplay;
 using Content.Client.Items;
+using Content.Client.SS220.Weapons;
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
@@ -40,7 +41,7 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private readonly IOverlayManager _overlayManager = default!;
     [Dependency] private readonly IPlayerManager _player = default!;
     [Dependency] private readonly IStateManager _state = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
+    // [Dependency] private readonly IConfigurationManager _cfg = default!; //SS220-balance-update
     [Dependency] private readonly SharedCameraRecoilSystem _recoil = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
     [Dependency] private readonly SharedTransformSystem _xform = default!;
@@ -77,6 +78,38 @@ public sealed partial class GunSystem : SharedGunSystem
     }
 
     private bool _spreadOverlay;
+
+    //SS220 aiming overlay begin
+    public bool SpreadOverlayIngame
+    {
+        get => _spreadOverlayIngame;
+        set
+        {
+            if (_spreadOverlayIngame == value)
+                return;
+
+            _spreadOverlayIngame = value;
+
+            if (_spreadOverlayIngame)
+            {
+                _overlayManager.AddOverlay(new GunTargetingOverlay(
+                    EntityManager,
+                    _eyeManager,
+                    Timing,
+                    _inputManager,
+                    _player,
+                    this,
+                    TransformSystem));
+            }
+            else
+            {
+                _overlayManager.RemoveOverlay<GunTargetingOverlay>();
+            }
+        }
+    }
+
+    private bool _spreadOverlayIngame;
+    //SS220 aiming overlay end
 
     public override void Initialize()
     {
@@ -212,7 +245,7 @@ public sealed partial class GunSystem : SharedGunSystem
             Target = target,
             Coordinates = GetNetCoordinates(coordinates),
             Gun = GetNetEntity(gun),
-            Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged),
+            // Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged), //SS220-balance-update
         });
     }
 
