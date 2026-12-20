@@ -9,8 +9,20 @@
   - type: Sprite
     layers:
     - state: healing
+    - state: healing-unshaded #SS220-wizard-staves-resprite
+      shader: unshaded #SS220-wizard-staves-resprite
   - type: Item
-    heldPrefix: healing
+    #SS220-wizard-staves-resprite begin
+    inhandVisuals:
+      left:
+      - state: healing-inhand-left
+      - state: healing-inhand-left-unshaded
+        shader: unshaded
+      right:
+      - state: healing-inhand-right
+      - state: healing-inhand-right-unshaded
+        shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/Magic/staff_healing.ogg
