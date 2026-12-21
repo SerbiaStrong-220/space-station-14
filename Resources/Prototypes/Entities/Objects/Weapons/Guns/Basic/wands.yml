@@ -6,10 +6,10 @@
   - type: Sprite
     layers:
     - state: poly
-    - state: poly-effect #SS220-wizard-staves-resprite
-      map: ["effect"]
-      shader: unshaded #SS220-wizard-staves-resprite
     #SS220-wizard-staves-resprite begin
+    - state: poly-effect
+      map: ["effect"]
+      shader: unshaded
   - type: Item
     inhandVisuals:
       left:
@@ -61,10 +61,10 @@
     sprite: SS220/Objects/Weapons/Magic/staff.rsi #SS220-wizard-staves-resprite
     layers:
     - state: fire
-    - state: fire-unshaded #SS220-wizard-staves-resprite
-      map: ["effect"]
-      shader: unshaded #SS220-wizard-staves-resprite
     #SS220-wizard-staves-resprite begin
+    - state: fire-unshaded
+      map: ["effect"]
+      shader: unshaded
   - type: Item
     sprite: SS220/Objects/Weapons/Magic/staff_x64.rsi
     inhandVisuals:
@@ -134,10 +134,10 @@
   - type: Sprite
     layers:
     - state: death
-    - state: death-unshaded #SS220-wizard-staves-resprite
-      map: ["effect"]
-      shader: unshaded #SS220-wizard-staves-resprite
     #SS220-wizard-staves-resprite begin
+    - state: death-unshaded
+      map: ["effect"]
+      shader: unshaded
   - type: Item
     inhandVisuals:
       left:

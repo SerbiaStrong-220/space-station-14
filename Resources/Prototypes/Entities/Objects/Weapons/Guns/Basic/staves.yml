@@ -9,8 +9,10 @@
   - type: Sprite
     layers:
     - state: healing
-    - state: healing-unshaded #SS220-wizard-staves-resprite
-      shader: unshaded #SS220-wizard-staves-resprite
+    #SS220-wizard-staves-resprite begin
+    - state: healing-unshaded
+      shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: Item
     #SS220-wizard-staves-resprite begin
     inhandVisuals:

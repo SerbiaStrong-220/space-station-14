@@ -51,9 +51,10 @@
     sprite: SS220/Objects/Weapons/Magic/staff.rsi #SS220-wizard-staves-resprite
     layers:
     - state: animation
-    - state: animation-unshaded #SS220-wizard-staves-resprite
-      shader: unshaded #SS220-wizard-staves-resprite
-      map: ["effect"]
+    #SS220-wizard-staves-resprite begin
+    - state: animation-unshaded
+      shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: ActionOnInteract
     requiresCharge: true
     actions:
