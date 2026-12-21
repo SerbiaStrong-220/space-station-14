@@ -8,6 +8,10 @@ namespace Content.Shared.SS220.Power;
 [Serializable, NetSerializable]
 public sealed partial class PowerMalfunctionRepairDoAfterEvent : DoAfterEvent
 {
+    /// <summary>
+    /// Controller revision when the repair started.
+    /// Prevents the repair from clearing a newer fault or Malf AI capture.
+    /// </summary>
     [DataField]
     public int Revision;
 
