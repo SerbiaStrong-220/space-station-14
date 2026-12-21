@@ -1,8 +1,10 @@
 using System.Numerics;
+using Content.Shared.Foldable;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
+using Robust.Shared.Containers;
 using Robust.Shared.Random;
 
 namespace Content.Shared.Placeable;
@@ -12,6 +14,8 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
+    [Dependency] private readonly SharedContainerSystem _containerSystem = default!; //SS220-folding-table-place
+    [Dependency] private readonly FoldableSystem _foldableSystem = default!; //SS220-folding-table-place
 
     public override void Initialize()
     {
@@ -63,6 +67,11 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
         if (!surface.IsPlaceable)
             return;
 
+        //SS220-folding-table-place begin
+        if (!CanPlaceOnSurface(uid))
+            return;
+        //SS220-folding-table-place end
+
         // 99% of the time they want to dump the stuff inside on the table, they can manually place with q if they really need to.
         // Just causes prediction CBT otherwise.
         if (HasComp<DumpableComponent>(args.Used))
@@ -97,6 +106,11 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
 
     private void OnGetDumpableVerb(Entity<PlaceableSurfaceComponent> ent, ref GetDumpableVerbEvent args)
     {
+        //SS220-folding-table-place begin
+        if (!CanPlaceOnSurface(ent))
+            return;
+        //SS220-folding-table-place end
+
         args.Verb = Loc.GetString("dump-placeable-verb-name", ("surface", ent));
     }
 
@@ -104,6 +118,11 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
     {
         if (args.Handled)
             return;
+
+        //SS220-folding-table-place begin
+        if (!CanPlaceOnSurface(ent))
+            return;
+        //SS220-folding-table-place end
 
         args.Handled = true;
         args.PlaySound = true;
@@ -115,4 +134,21 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
             _transformSystem.SetWorldPositionRotation(entity, targetPos + _random.NextVector2Box() / 4, targetRot);
         }
     }
+
+    //SS220-folding-table-place begin
+    /// <summary>
+    /// Surfaces inside containers or folded foldables must not accept items:
+    /// placement uses the surface coordinates, which would parent items to the carrier.
+    /// </summary>
+    private bool CanPlaceOnSurface(EntityUid uid)
+    {
+        if (_containerSystem.IsEntityInContainer(uid))
+            return false;
+
+        if (_foldableSystem.IsFolded(uid))
+            return false;
+
+        return true;
+    }
+    //SS220-folding-table-place end
 }
