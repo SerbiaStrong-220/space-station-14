@@ -116,11 +116,12 @@ public sealed partial class PlaceableSurfaceSystem : EntitySystem //SS220-foldin
             return;
 
         //SS220-folding-table-place begin
+        args.Handled = true;
+
         if (!CanPlaceOnSurface(ent))
             return;
         //SS220-folding-table-place end
 
-        args.Handled = true;
         args.PlaySound = true;
 
         var (targetPos, targetRot) = _transformSystem.GetWorldPositionRotation(ent);

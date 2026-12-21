@@ -19,7 +19,7 @@ public sealed partial class PlaceableSurfaceSystem
         if (_containerSystem.IsEntityInContainer(uid))
             return false;
 
-        if (_foldableSystem.IsFolded(uid))
+        if (HasComp<FoldableComponent>(uid) && _foldableSystem.IsFolded(uid))
             return false;
 
         return true;
