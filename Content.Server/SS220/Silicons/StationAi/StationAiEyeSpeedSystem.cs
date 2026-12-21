@@ -19,7 +19,7 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<StationAiEyeSpeedComponent, GetVerbsEvent<InnateVerb>>(OnGetVerbs);
-        SubscribeLocalEvent<StationAiEyeSpeedComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
+        SubscribeLocalEvent<StationAiEyeSpeedComponent, BoundUserInterfaceMessageAttempt>(OnUiOpenAttempt);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, StationAiEyeAttachedEvent>(OnEyeAttached);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, StationAiEyeDetachedEvent>(OnEyeDetached);
 
@@ -42,9 +42,9 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
         });
     }
 
-    private void OnUiMessageAttempt(Entity<StationAiEyeSpeedComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    private void OnUiOpenAttempt(Entity<StationAiEyeSpeedComponent> ent, ref BoundUserInterfaceMessageAttempt args)
     {
-        if (args.UiKey.Equals(StationAiEyeSpeedUiKey.Key) &&
+        if (args.UiKey is StationAiEyeSpeedUiKey.Key && args.Message is OpenBoundInterfaceMessage &&
             (args.Actor != ent.Owner || !TryGetEyeMovement(ent, out _)))
         {
             args.Cancel();
@@ -59,24 +59,21 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
 
     private void OnSetSpeed(Entity<StationAiEyeSpeedComponent> ent, ref StationAiSetEyeSpeedMessage args)
     {
-        if (args.Actor != ent.Owner ||
-            args.Speed is not (>= StationAiEyeSpeedComponent.MinSpeed and <= StationAiEyeSpeedComponent.MaxSpeed) ||
+        if (args.Actor != ent.Owner || !SharedStationAiSystem.IsValidEyeSpeed(args.Speed) ||
             !TryGetEyeMovement(ent, out var eye))
-        {
             return;
-        }
 
         var speed = MathF.Round(args.Speed, StationAiEyeSpeedComponent.SpeedDecimals);
         ent.Comp.Speed = speed;
-        ApplySpeed(eye, speed);
-        UpdateUi(ent, eye);
+        if (TryApplySpeed(eye, speed))
+            UpdateUi(ent, eye);
     }
 
     private void UpdateUi(EntityUid ai, Entity<MovementSpeedModifierComponent> eye)
     {
         float? standardSpeed = null;
         if (Prototype(eye.Owner)?.TryGetComponent<MovementSpeedModifierComponent>(out var prototypeMovement, EntityManager.ComponentFactory) == true &&
-            prototypeMovement.BaseSprintSpeed is >= StationAiEyeSpeedComponent.MinSpeed and <= StationAiEyeSpeedComponent.MaxSpeed)
+            SharedStationAiSystem.IsValidEyeSpeed(prototypeMovement.BaseSprintSpeed))
         {
             standardSpeed = prototypeMovement.BaseSprintSpeed;
         }
@@ -87,7 +84,7 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
     private void OnEyeAttached(Entity<StationAiEyeSpeedComponent> ent, ref StationAiEyeAttachedEvent args)
     {
         if (ent.Comp.Speed is { } speed && TryGetEyeMovement(ent, out var eye))
-            ApplySpeed(eye, speed);
+            TryApplySpeed(eye, speed);
     }
 
     private void OnEyeDetached(Entity<StationAiEyeSpeedComponent> ent, ref StationAiEyeDetachedEvent args)
@@ -109,9 +106,13 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
         return true;
     }
 
-    private void ApplySpeed(Entity<MovementSpeedModifierComponent> eye, float speed)
+    private bool TryApplySpeed(Entity<MovementSpeedModifierComponent> eye, float speed)
     {
+        if (eye.Comp.BaseSprintSpeed == speed)
+            return false;
+
         var walkSpeed = eye.Comp.BaseWalkSpeed / eye.Comp.BaseSprintSpeed * speed;
         _movementSpeed.ChangeBaseSpeed(eye, walkSpeed, speed, eye.Comp.Acceleration, eye.Comp);
+        return true;
     }
 }

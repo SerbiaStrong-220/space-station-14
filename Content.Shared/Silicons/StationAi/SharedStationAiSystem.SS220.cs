@@ -10,12 +10,12 @@ public abstract partial class SharedStationAiSystem
 {
     private void OnEyeSpeedUiAttempt(Entity<StationAiHeldComponent> ent, ref IntrinsicUIOpenAttemptEvent args)
     {
-        if (args.Key is StationAiEyeSpeedUiKey.Key &&
-            (!_blocker.CanComplexInteract(ent) || !TryGetRemoteEye(ent, out _)))
-        {
+        if (args.Key is StationAiEyeSpeedUiKey.Key && (!ValidateAi((ent.Owner, ent.Comp)) || !TryGetRemoteEye(ent, out _)))
             args.Cancel();
-        }
     }
+
+    public static bool IsValidEyeSpeed(float speed) =>
+        speed is >= StationAiEyeSpeedComponent.MinSpeed and <= StationAiEyeSpeedComponent.MaxSpeed;
 
     public bool TryGetRemoteEye(EntityUid ai, [NotNullWhen(true)] out EntityUid? eye)
     {
