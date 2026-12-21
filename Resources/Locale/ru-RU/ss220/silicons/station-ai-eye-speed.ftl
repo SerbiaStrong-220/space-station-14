@@ -1,4 +1,5 @@
-# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+ent-ActionAiChangeEyeSpeed = Настроить скорость ока ИИ
+    .desc = Открывает окно настройки скорости полёта ока ИИ.
 
 station-ai-eye-speed-title = Скорость полёта ОКО
 station-ai-eye-speed-value = Обычная скорость, м/с

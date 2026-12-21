@@ -82,6 +82,10 @@
       #SS220 Station Ai Actions end
   - type: IntrinsicUI
     uis:
+      #SS220-station-ai-eye-speed begin
+      enum.StationAiEyeSpeedUiKey.Key:
+        toggleAction: ActionAiChangeEyeSpeed
+      #SS220-station-ai-eye-speed end
     #SS220 Station Ai Actions start
       enum.RadarConsoleUiKey.Key:
         toggleAction: ActionAiShowRadar
