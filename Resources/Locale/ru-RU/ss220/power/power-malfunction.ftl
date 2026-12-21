@@ -7,11 +7,11 @@ power-malfunction-cable-inserted = Установлен кабель: { $amount 
 power-malfunction-repaired = Контроллер питания восстановлен.
 power-malfunction-examine-disabled = [color=red]Контроллер неисправен. Передача питания отключена.[/color]
 power-malfunction-examine-fault = [color=yellow]Контроллер сообщает о сбое.[/color]
-power-malfunction-examine-repair = Откройте техническую панель отвёрткой и восстановите контроллер мультитулом.
+power-malfunction-examine-repair = Восстановите контроллер мультитулом.
 
-power-repair-panel-examine-open = [color=lightgray]Ремонтная панель[/color] [color=red]открыта[/color].
-power-repair-panel-examine-closed = [color=lightgray]Ремонтная панель[/color] [color=darkgreen]закрыта[/color].
-power-repair-panel-construction-open = Ремонтная панель должна быть открыта.
+power-repair-panel-examine-open = { wires-panel-component-on-examine-open }
+power-repair-panel-examine-closed = { wires-panel-component-on-examine-closed }
+power-repair-panel-construction-open = { construction-step-condition-wire-panel-open }
 
 ent-ApcMalfunction = Сбой ЛКП
     .desc = { "" }
