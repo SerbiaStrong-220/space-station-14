@@ -88,7 +88,7 @@
       edges:
       - to: parts
         conditions:
-        - !type:WirePanel {}
+        - !type:PowerRepairPanel {} #SS220-malf-ai-fixes
         - !type:ContainerNotEmpty
           container: board
         completed:
