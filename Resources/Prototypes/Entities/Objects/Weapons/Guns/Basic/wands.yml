@@ -6,9 +6,9 @@
   - type: Sprite
     layers:
     - state: poly
-    #SS220-wizard-staves-resprite begin
     - state: poly-effect
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
       shader: unshaded
   - type: Item
     inhandVisuals:
