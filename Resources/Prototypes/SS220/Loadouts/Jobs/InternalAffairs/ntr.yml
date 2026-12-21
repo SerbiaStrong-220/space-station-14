@@ -5,7 +5,7 @@
     requirement:
       !type:RoleTimeRequirement
       role: JobNanoTrasenRepresentative
-      time: 108000 # 30 hrs
+      time: 30h
   sponsorTierLoadoutEffects:
   - !type:GroupLoadoutEffect
     proto: SeniorDevTeamTier

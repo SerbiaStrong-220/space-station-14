@@ -114,7 +114,7 @@
 
 # Юридический
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBaseSS220]
+  parent: ClothingUniformFoldableBaseSS220
   id: ClothingUniformJumpsuitNTR
   name: uniform NanoTrasen Representative
   description: A well-ironed dress shirt and matching set of black pants.
