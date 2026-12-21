@@ -14,7 +14,7 @@
   - type: PowerMalfunction
     repairDelay: 20
     requiredCables: [Cable, CableMV, CableHV]
-  - type: WiresPanel # Physical repair access only; no wire UI is needed.
+  - type: PowerRepairPanel
   #SS220-malf-ai-fixes end
   # Core power behavior
   - type: Battery
@@ -148,7 +148,7 @@
     maxIntensity: 100
     intensitySlope: 2
     totalIntensity: 200
-  - type: WiresPanel
+  # - type: WiresPanel #SS220-malf-ai-fixes
   - type: Machine
     board: SubstationMachineCircuitboard
   - type: AmbientSound

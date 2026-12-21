@@ -9,5 +9,9 @@ power-malfunction-examine-disabled = [color=red]Контроллер неисп�
 power-malfunction-examine-fault = [color=yellow]Контроллер сообщает о сбое.[/color]
 power-malfunction-examine-repair = Откройте техническую панель отвёрткой и восстановите контроллер мультитулом.
 
+power-repair-panel-examine-open = [color=lightgray]Ремонтная панель[/color] [color=red]открыта[/color].
+power-repair-panel-examine-closed = [color=lightgray]Ремонтная панель[/color] [color=darkgreen]закрыта[/color].
+power-repair-panel-construction-open = Ремонтная панель должна быть открыта.
+
 ent-ApcMalfunction = Сбой ЛКП
     .desc = { "" }

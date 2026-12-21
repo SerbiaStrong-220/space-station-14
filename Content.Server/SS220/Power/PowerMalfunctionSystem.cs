@@ -113,7 +113,10 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
 
     private bool HasOpenPanel(EntityUid uid)
     {
-        return TryComp<WiresPanelComponent>(uid, out var panel) && panel.Open;
+        if (TryComp<PowerRepairPanelComponent>(uid, out var repairPanel))
+            return repairPanel.Open;
+
+        return TryComp<WiresPanelComponent>(uid, out var wiresPanel) && wiresPanel.Open;
     }
 
     private void OnInteractUsing(Entity<PowerMalfunctionComponent> ent, ref InteractUsingEvent args)
