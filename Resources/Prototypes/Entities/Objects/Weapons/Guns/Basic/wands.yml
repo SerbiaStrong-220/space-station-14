@@ -61,9 +61,9 @@
     sprite: SS220/Objects/Weapons/Magic/staff.rsi #SS220-wizard-staves-resprite
     layers:
     - state: fire
-    #SS220-wizard-staves-resprite begin
-    - state: fire-unshaded
+    - state: fire-unshaded #SS220-wizard-staves-resprite
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
       shader: unshaded
   - type: Item
     sprite: SS220/Objects/Weapons/Magic/staff_x64.rsi
@@ -134,9 +134,9 @@
   - type: Sprite
     layers:
     - state: death
-    #SS220-wizard-staves-resprite begin
-    - state: death-unshaded
+    - state: death-unshaded #SS220-wizard-staves-resprite
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
       shader: unshaded
   - type: Item
     inhandVisuals:
