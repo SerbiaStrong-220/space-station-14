@@ -1,14 +1,11 @@
 - type: entity
   abstract: true
-  parent: BaseItem
+  parent: [SponsorItemBase, BaseItem]
   id: ClothingSponsor
-  suffix: Sponsor, Floppa
   components:
   - type: Item
     size: Normal
   - type: Sprite
-  - type: StaticPrice
-    price: 15
 
 - type: entity
   abstract: true
@@ -155,8 +152,6 @@
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
-  - type: StaticPrice
-    price: 80
 
 - type: entity
   abstract: true

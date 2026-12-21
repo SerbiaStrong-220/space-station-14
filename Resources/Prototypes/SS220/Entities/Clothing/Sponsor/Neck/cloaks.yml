@@ -185,9 +185,8 @@
       toggleable-clothing: !type:ContainerSlot {}
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [SponsorItemBase, ClothingNeckBase]
   id: ShlepovendFurCape
-  suffix: Sponsor, Floppa
   name: fur cape
   description: A shoulder cape trimmed with thick fur.
   components:
@@ -199,9 +198,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [SponsorItemBase, ClothingNeckBase]
   id: ShlepovendEiCloakHoodless
-  suffix: Sponsor, Floppa
   name: black-and-gold cape
   description: A black shoulder cape with gold edging.
   components:
@@ -213,9 +211,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [SponsorItemBase, ClothingNeckBase]
   id: ShlepovendFancyCloak
-  suffix: Sponsor, Floppa
   name: fancy cloak
   description: A dress cloak with decorative trim.
   components:
@@ -227,9 +224,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingNeckCloakVoid
+  parent: [SponsorItemBase, ClothingNeckCloakVoid]
   id: ShlepovendEiCloakBanda
-  suffix: Sponsor, Floppa
   name: gold-trimmed cloak
   description: A black Etamin cloak with gold trim and a detachable hood.
   components:

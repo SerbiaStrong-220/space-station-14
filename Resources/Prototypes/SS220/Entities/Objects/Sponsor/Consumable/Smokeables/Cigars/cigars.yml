@@ -2,8 +2,7 @@
 
 - type: entity
   id: FloppaCigar
-  suffix: Sponsor, Floppa
-  parent: Cigar
+  parent: [SponsorItemBase, Cigar]
   name: luxury cigar
   description: An Eden cigar reserved for the elite.
   components:
@@ -16,8 +15,7 @@
 
 - type: entity
   id: FloppaCigarCase
-  suffix: Sponsor, Floppa
-  parent: [ CigarCase ]
+  parent: [SponsorItemBase, CigarCase]
   name: luxury cigar case
   description: A case of luxury Eden cigars straight from Mars!
   components:

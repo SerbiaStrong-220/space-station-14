@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BaseCigarette # SS220 Cigarettes questions
+  parent: [SponsorItemBase, BaseCigarette]
   id: SponsorCig
-  suffix: Sponsor, Floppa
   name: black cigarette
   description: It looks expensive.
   components:
@@ -29,9 +28,8 @@
             Quantity: 140
 
 - type: entity
-  parent: CigPackBase
+  parent: [SponsorItemBase, CigPackBase]
   id: SponsorCigPack
-  suffix: Sponsor, Floppa
   name: pack of Shlep'a cigarettes
   description: A slow and expensive death.
   components:
@@ -109,8 +107,7 @@
 
 - type: entity
   id: SponsorCigCarton
-  suffix: Sponsor, Floppa
-  parent: [ BoxCardboard, BaseBagOpenClose ]
+  parent: [SponsorItemBase, BoxCardboard, BaseBagOpenClose]
   name: carton of Shlep'a cigarettes
   description: A foil-coated box containing five packs and a lighter.
   components:

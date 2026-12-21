@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: FlippoLighter
+  parent: [SponsorItemBase, FlippoLighter]
   id: ExpensiveLighterSponsor
-  suffix: Sponsor, Floppa
   name: luxury lighter
   description: A luxury lighter for the elite and their equally luxurious cigars.
   components:

@@ -39,9 +39,8 @@
     sprite: SS220/Clothing/Sponsor/Neck/Misc/nanamitie.rsi
 
 - type: entity
-  parent: ClothingNeckScarfStripedBlack
+  parent: [SponsorItemBase, ClothingNeckScarfStripedBlack]
   id: ShlepovendPunkCollar
-  suffix: Sponsor, Floppa
   name: punk collar
   description: A leather collar studded with metal spikes.
   components:

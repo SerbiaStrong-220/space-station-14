@@ -70,9 +70,8 @@
   - type: IdentityBlocker
 
 - type: entity
-  parent: ClothingMaskMime
+  parent: [SponsorItemBase, ClothingMaskMime]
   id: ShlepovendConspiratorMask
-  suffix: Sponsor, Floppa
   name: conspirator's stage mask
   description: A costume mask with a painted smile and a pointed beard.
   components:
@@ -86,9 +85,8 @@
     - HamsterWearable
 
 - type: entity
-  parent: ClothingMaskBase
+  parent: [SponsorItemBase, ClothingMaskBase]
   id: ShlepovendRedGas
-  suffix: Sponsor, Floppa
   name: red respirator
   description: A red breathing mask with a connector for an air supply.
   components:
@@ -102,9 +100,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingMaskNeckGaiter
+  parent: [SponsorItemBase, ClothingMaskNeckGaiter]
   id: ShlepovendBreathingScarfBanda
-  suffix: Sponsor, Floppa
   name: breathing scarf
   description: A scarf with a built-in breathing mask.
   components:
@@ -119,9 +116,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingMaskJackal
+  parent: [SponsorItemBase, ClothingMaskJackal]
   id: ShlepovendLongSnoutedMask
-  suffix: Sponsor, Floppa
   name: long-snouted animal mask
   description: A costume mask shaped like a horse's head.
   components:
@@ -133,9 +129,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingMaskBreath
+  parent: [SponsorItemBase, ClothingMaskBreath]
   id: ShlepovendEiMaskBanda
-  suffix: Sponsor, Floppa
   name: black-and-gold respirator
   description: An Etamin respirator with gold accents.
   components:

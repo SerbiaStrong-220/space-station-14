@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BaseItem
+  parent: [SponsorItemBase, BaseItem]
   id: SponsorBoxBase
-  suffix: Sponsor, Floppa
   name: gift box
   abstract: true
   description: Is it empty?
@@ -15,9 +14,8 @@
     state: icon
 
 - type: entity
-  parent: BaseItem
+  parent: [SponsorItemBase, BaseItem]
   id: SponsorBoxStorageBase
-  suffix: Sponsor, Floppa
   name: advanced gift box
   abstract: true
   description: Is it empty?

@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: FoodSnackBase
+  parent: [SponsorItemBase, FoodSnackBase]
   id: SponsorFoodCandy
-  suffix: Sponsor, Floppa
   name: candy
   description: Isn't it supposed to be black?
   components:
@@ -21,9 +20,8 @@
           Quantity: 1
 
 - type: entity
-  parent: BaseItem
+  parent: [SponsorItemBase, BaseItem]
   id: SponsorFoodPackage
-  suffix: Sponsor, Floppa
   name: wrapped candy
   description: What's inside?
   components:

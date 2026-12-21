@@ -20,9 +20,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingHandsGlovesLeather
+  parent: [SponsorItemBase, ClothingHandsGlovesLeather]
   id: ShlepovendFurGloves
-  suffix: Sponsor, Floppa
   name: fur gloves
   description: Soft fur lines these gloves from cuff to fingertip.
   components:
@@ -36,9 +35,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingHandsGlovesFingerless
+  parent: [SponsorItemBase, ClothingHandsGlovesFingerless]
   id: ShlepovendBikerGloves
-  suffix: Sponsor, Floppa
   name: biker gloves
   description: Fingerless gloves with reinforced knuckles.
   components:
@@ -52,9 +50,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingHandsGlovesColorBlack
+  parent: [SponsorItemBase, ClothingHandsGlovesColorBlack]
   id: ShlepovendEiGloves
-  suffix: Sponsor, Floppa
   name: black-and-gold gloves
   description: Black gloves with gold accents.
   components:
@@ -70,9 +67,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingHandsGlovesColorPurple
+  parent: [SponsorItemBase, ClothingHandsGlovesColorPurple]
   id: ShlepovendGlovesRainbow
-  suffix: Sponsor, Floppa
   name: carnival gloves
   description: Gloves striped in the colors of the rainbow.
   components:

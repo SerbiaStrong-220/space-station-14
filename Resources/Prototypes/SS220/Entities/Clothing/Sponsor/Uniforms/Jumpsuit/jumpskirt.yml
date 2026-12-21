@@ -36,9 +36,8 @@
     sprite: SS220/Clothing/Sponsor/Uniform/Jumpskirt/student_suit_black.rsi
 
 - type: entity
-  parent: ClothingUniformJumpskirtTurtleColorBlack
+  parent: [SponsorItemBase, ClothingUniformJumpskirtTurtleColorBlack]
   id: ShlepovendEiSkirt
-  suffix: Sponsor, Floppa
   name: black-and-gold blouse and skirt
   description: A blouse and skirt in Etamin's black-and-gold colors.
   components:
@@ -57,9 +56,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingUniformJumpskirtBlackElegantDress
+  parent: [SponsorItemBase, ClothingUniformJumpskirtBlackElegantDress]
   id: ShlepovendEiSkirtAltBanda
-  suffix: Sponsor, Floppa
   name: black-and-gold circle skirt
   description: A flared Etamin skirt with gold trim.
   components:

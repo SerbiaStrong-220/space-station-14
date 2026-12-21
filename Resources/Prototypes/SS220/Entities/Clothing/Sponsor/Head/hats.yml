@@ -215,9 +215,8 @@
     sprite:  SS220/Clothing/Sponsor/Head/Hats/moryachok.rsi
 
 - type: entity
-  parent: ClothingHeadHatSombrero
+  parent: [SponsorItemBase, ClothingHeadHatSombrero]
   id: ShlepovendBlackSombrero
-  suffix: Sponsor, Floppa
   name: black sombrero
   description: A black sombrero with a broad brim.
   components:
@@ -227,9 +226,8 @@
     sprite: SS220/Clothing/Sponsor/Head/Hats/black_sombrero.rsi
 
 - type: entity
-  parent: ClothingHeadHatTophat
+  parent: [SponsorItemBase, ClothingHeadHatTophat]
   id: ShlepovendGoldTopHat
-  suffix: Sponsor, Floppa
   name: dark dress top hat
   description: A black top hat edged with gold trim.
   components:
@@ -246,9 +244,8 @@
     - HamsterWearable
 
 - type: entity
-  parent: ClothingHeadHatRedTophat
+  parent: [SponsorItemBase, ClothingHeadHatRedTophat]
   id: ShlepovendRedTopHat
-  suffix: Sponsor, Floppa
   name: red dress top hat
   description: A red top hat edged with gold trim.
   components:
@@ -262,9 +259,8 @@
     - HamsterWearable
 
 - type: entity
-  parent: ClothingHeadHatWhiteTophat
+  parent: [SponsorItemBase, ClothingHeadHatWhiteTophat]
   id: ShlepovendBlueTopHat
-  suffix: Sponsor, Floppa
   name: blue dress top hat
   description: A blue top hat edged with gold trim.
   components:
@@ -278,9 +274,8 @@
     - HamsterWearable
 
 - type: entity
-  parent: ClothingHeadHatStrawHat
+  parent: [SponsorItemBase, ClothingHeadHatStrawHat]
   id: ShlepovendMushroomHat
-  suffix: Sponsor, Floppa
   name: mushroom hat
   description: A costume hat shaped like a mushroom cap.
   components:
@@ -290,9 +285,8 @@
     sprite: SS220/Clothing/Sponsor/Head/Hats/mushroom_hat.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [SponsorItemBase, ClothingHeadBase]
   id: ShlepovendFurHat
-  suffix: Sponsor, Floppa
   name: fur hat
   description: A warm cap lined with thick fur.
   components:
@@ -303,9 +297,8 @@
     - ClothMade
 
 - type: entity
-  parent: ClothingHeadHatCatEars
+  parent: ClothingSponsorHeadBase
   id: ShlepovendMouseEars
-  suffix: Sponsor, Floppa
   name: mouse ears
   description: A headband with a pair of round mouse ears.
   components:
@@ -324,9 +317,10 @@
     sprite: SS220/Clothing/Sponsor/Head/Hats/rat_masquerade_mask.rsi
 
 - type: entity
-  parent: ClothingHeadHatCatEars
+  parent: ClothingSponsorHeadBase
   id: ShlepovendCatEars
-  suffix: Sponsor, Floppa
+  name: cat ears
+  description: "NYAH!"
   components:
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/Head/Hats/cat_ears.rsi

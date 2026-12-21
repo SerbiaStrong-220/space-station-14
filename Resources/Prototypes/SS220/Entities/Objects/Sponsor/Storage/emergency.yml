@@ -1,7 +1,7 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BoxSurvival
+  parent: [SponsorItemBase, BoxSurvival]
   id: BoxSurvivalSponsor
   suffix: Sponsor, Floppa, Default
   name: Elite survival box
@@ -15,7 +15,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalNitrogen
+  parent: [SponsorItemBase, BoxSurvivalNitrogen]
   name: Elite survival box
   description: Box with an elite survival kit.
   id: BoxSurvivalNitrogenSponsor
@@ -29,7 +29,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalEngineering
+  parent: [SponsorItemBase, BoxSurvivalEngineering]
   id: BoxSurvivalEngineeringSponsor
   suffix: Sponsor, Floppa, Extended
   name: Advanced elite survival box
@@ -43,7 +43,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalEngineeringNitrogen
+  parent: [SponsorItemBase, BoxSurvivalEngineeringNitrogen]
   id: BoxSurvivalEngineeringNitrogenSponsor
   suffix: Sponsor, Floppa, Extended N2
   name: Advanced elite survival box
@@ -57,7 +57,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalSecurity
+  parent: [SponsorItemBase, BoxSurvivalSecurity]
   id: BoxSurvivalSecuritySponsor
   suffix: Sponsor, Floppa, Sec
   name: Elite survival box
@@ -71,7 +71,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalSecurityNitrogen
+  parent: [SponsorItemBase, BoxSurvivalSecurityNitrogen]
   id: BoxSurvivalSecurityNitrogenSponsor
   suffix: Sponsor, Floppa, Sec N2
   name: Elite survival box
@@ -85,7 +85,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalBrigmedic
+  parent: [SponsorItemBase, BoxSurvivalBrigmedic]
   id: BoxSurvivalBrigmedicSponsor
   suffix: Sponsor, Floppa, Med-Sec
   name: Elite survival box
@@ -99,7 +99,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalBrigmedicNitrogen
+  parent: [SponsorItemBase, BoxSurvivalBrigmedicNitrogen]
   id: BoxSurvivalBrigmedicNitrogenSponsor
   suffix: Sponsor, Floppa, Med-Sec N2
   name: Elite survival box
@@ -113,7 +113,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalMedical
+  parent: [SponsorItemBase, BoxSurvivalMedical]
   id: BoxSurvivalMedicalSponsor
   suffix: Sponsor, Floppa, Medical
   name: Elite survival box
@@ -127,7 +127,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxSurvivalMedicalNitrogen
+  parent: [SponsorItemBase, BoxSurvivalMedicalNitrogen]
   id: BoxSurvivalMedicalNitrogenSponsor
   suffix: Sponsor, Floppa, Medical N2
   name: Elite survival box
@@ -141,7 +141,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxHug
+  parent: [SponsorItemBase, BoxHug]
   id: BoxHugSponsor
   suffix: Sponsor, Floppa, Clown
   name: Elite survival box
@@ -155,7 +155,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxHugNitrogen
+  parent: [SponsorItemBase, BoxHugNitrogen]
   id: BoxHugNitrogenSponsor
   suffix: Sponsor, Floppa, Clown N2
   name: Elite survival box
@@ -169,7 +169,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxMime
+  parent: [SponsorItemBase, BoxMime]
   id: BoxMimeSponsor
   suffix: Sponsor, Floppa, Mime
   name: Elite survival box
@@ -183,7 +183,7 @@
     sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
 
 - type: entity
-  parent: BoxMimeNitrogen
+  parent: [SponsorItemBase, BoxMimeNitrogen]
   id: BoxMimeNitrogenSponsor
   suffix: Sponsor, Floppa, Mime N2
   name: Elite survival box

@@ -2,8 +2,7 @@
 
 - type: entity
   id: SmokingPipeSponsor
-  suffix: Sponsor, Floppa
-  parent: SmokingPipe
+  parent: [SponsorItemBase, SmokingPipe]
   name: luxury smoking pipe
   description: Just like grandpa used to smoke.
   components:
@@ -17,7 +16,7 @@
 - type: entity
   id: SmokingPipeFilledTobaccoSponsor
   suffix: Sponsor, Floppa, Tobacco
-  parent: SmokingPipeFilledTobacco
+  parent: [SponsorItemBase, SmokingPipeFilledTobacco]
   name: luxury smoking pipe
   description: Just like grandpa used to smoke.
   components:

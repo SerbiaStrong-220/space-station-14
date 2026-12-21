@@ -2,9 +2,8 @@
 
 - type: entity
   abstract: true
-  parent: BoxBaseSmall
+  parent: [SponsorItemBase, BoxBaseSmall]
   id: ShlepovendWalletBase
-  suffix: Sponsor, Floppa
   name: wallet
   description: A small wallet for cash, cards, and papers.
   components:

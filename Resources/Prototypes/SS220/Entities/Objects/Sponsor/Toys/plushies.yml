@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BasePlushie
+  parent: [SponsorItemBase, BasePlushie]
   id: SponsorElWycc
-  suffix: Sponsor, Floppa
   name: Maxon
   description: SCREAM! SCREAM LIKE A LITTLE BITCH!
   components:
@@ -50,13 +49,10 @@
   - type: PhysicalComposition
     materialComposition:
       Cloth: 100
-  - type: StaticPrice
-    price: 5
 
 - type: entity
-  parent: BaseKnife
+  parent: [SponsorItemBase, BaseKnife]
   id: SponsorElWyccAxe
-  suffix: Sponsor, Floppa
   name: miniature axe
   description: A miniature axe for a miniature toy.
   components:
@@ -76,9 +72,8 @@
     - WyccoAxe
 
 - type: entity
-  parent: BasePlushie
+  parent: [SponsorItemBase, BasePlushie]
   id: SmokingFish
-  suffix: Sponsor, Floppa
   name: smoking fish
   description: Even fish smoke!
   components:
@@ -107,9 +102,8 @@
       collection: SponsorSmokingFish
 
 - type: entity
-  parent: BasePlushie
+  parent: [SponsorItemBase, BasePlushie]
   id: PlushFloppa
-  suffix: Sponsor, Floppa
   name: Floppa plushie
   description: An adorable soft toy resembling a big Floppa.
   components:

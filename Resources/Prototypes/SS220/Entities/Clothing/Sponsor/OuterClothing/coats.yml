@@ -190,9 +190,8 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
 
 - type: entity
-  parent: ClothingOuterWinterCoat
+  parent: [SponsorItemBase, ClothingOuterWinterCoat]
   id: ShlepovendFurCoat
-  suffix: Sponsor, Floppa
   name: fur coat
   description: A heavy coat with a thick fur collar.
   components:
@@ -206,9 +205,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendStreetFighterJacket
-  suffix: Sponsor, Floppa
   name: street fighter jacket
   description: A red jacket with a hood and sleeves cut short.
   components:
@@ -228,9 +226,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatGentle
+  parent: [SponsorItemBase, ClothingOuterCoatGentle]
   id: ShlepovendUrbanRoninJacket
-  suffix: Sponsor, Floppa
   name: urban ronin jacket
   description: A high-collared jacket with broad shoulders.
   components:
@@ -242,9 +239,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterHoodieBlack
+  parent: [SponsorItemBase, ClothingOuterHoodieBlack]
   id: ShlepovendDuelistJacket
-  suffix: Sponsor, Floppa
   name: duelist jacket
   description: A short jacket with a close fit.
   components:
@@ -270,9 +266,8 @@
     clothingVisuals: {}
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendDriver
-  suffix: Sponsor, Floppa
   name: driver jacket
   description: A driver's jacket with a front zipper.
   components:
@@ -298,9 +293,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendSilverTouringJacket
-  suffix: Sponsor, Floppa
   name: silver touring jacket
   description: A silver jacket from the touring band's wardrobe.
   components:
@@ -312,9 +306,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendBlackTouringJacketBanda
-  suffix: Sponsor, Floppa
   name: black touring jacket
   description: A black touring jacket with a band patch.
   components:
@@ -326,9 +319,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendOliveTouringJacketBanda
-  suffix: Sponsor, Floppa
   name: olive touring jacket
   description: An olive touring jacket with a band patch.
   components:
@@ -340,9 +332,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatBomber
+  parent: [SponsorItemBase, ClothingOuterCoatBomber]
   id: ShlepovendBrownTouringJacketBanda
-  suffix: Sponsor, Floppa
   name: brown touring jacket
   description: A brown touring jacket with a band patch.
   components:
@@ -354,12 +345,13 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterCoatTrench
+  parent: [SponsorItemBase, ClothingOuterCoatTrench]
   id: ShlepovendEiJacketBanda
-  suffix: Sponsor, Floppa
   name: black-and-gold leather jacket
   description: A leather Etamin jacket with a front zipper.
   components:
+  - type: Armor
+    priceMultiplier: 0
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
     layers:
@@ -382,9 +374,8 @@
     tags: []
 
 - type: entity
-  parent: ClothingOuterBase
+  parent: [SponsorItemBase, ClothingOuterBase]
   id: ShlepovendEiCoatBanda
-  suffix: Sponsor, Floppa
   name: gold-trimmed officer's cloak
   description: A black Etamin officer's coat with gold detailing.
   components:

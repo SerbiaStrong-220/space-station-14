@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BoxBaseSmall
+  parent: [SponsorItemBase, BoxBaseSmall]
   id: ShlepovendRingBoxSilver
-  suffix: Sponsor, Floppa
   name: silver ring box
   description: A small presentation box for one ring.
   components:
@@ -13,7 +12,7 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:EntSelector
-        id: SilverRing
+        id: SilverRingSponsor
   - type: Item
     sprite: SS220/Objects/Sponsor/Storage/RingBoxes/ring_box_silver.rsi
 
@@ -25,7 +24,7 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:EntSelector
-        id: GoldRing
+        id: GoldRingSponsor
 
 - type: entity
   parent: ShlepovendRingBoxSilver
@@ -35,4 +34,19 @@
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:EntSelector
-        id: GoldRingDiamond
+        id: GoldRingDiamondSponsor
+
+- type: entity
+  parent: [SponsorItemBase, SilverRing]
+  id: SilverRingSponsor
+  localizationId: ent-SilverRing
+
+- type: entity
+  parent: [SponsorItemBase, GoldRing]
+  id: GoldRingSponsor
+  localizationId: ent-GoldRing
+
+- type: entity
+  parent: [SponsorItemBase, GoldRingDiamond]
+  id: GoldRingDiamondSponsor
+  localizationId: ent-GoldRingDiamond

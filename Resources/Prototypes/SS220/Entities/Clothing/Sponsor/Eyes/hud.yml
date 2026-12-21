@@ -123,9 +123,8 @@
         shader: unshaded
 
 - type: entity
-  parent: ClothingEyesEyepatchHudSecurity
+  parent: [SponsorItemBase, ClothingEyesEyepatchHudSecurity]
   id: ShlepovendSecurityEyepatch
-  suffix: Sponsor, Floppa
   name: patrol HUD eyepatch
   components:
   - type: Sprite

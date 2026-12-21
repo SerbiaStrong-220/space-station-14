@@ -1,9 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  parent: BaseHookah
+  parent: [SponsorItemBase, BaseHookah]
   id: HookahElectric
-  suffix: Sponsor, Floppa
   name: electric hookah
   description: A modern hookah with an electric heater. It uses tobacco and a battery.
   components:
@@ -69,9 +68,8 @@
 
 
 - type: entity
-  parent: BaseHookahHose
+  parent: [SponsorItemBase, BaseHookahHose]
   id: HookahElectricHose
-  suffix: Sponsor, Floppa
   name: electric hookah hose
   description: A flexible hose connecting you to the electric hookah.
   components:

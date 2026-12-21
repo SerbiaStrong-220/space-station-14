@@ -77,9 +77,8 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/moryachok_flops.rsi
 
 - type: entity
-  parent: ClothingShoesBootsWinter
+  parent: [SponsorItemBase, ClothingShoesBootsWinter]
   id: ShlepovendFurBoots
-  suffix: Sponsor, Floppa
   name: fur boots
   description: Tall boots with a thick fur lining.
   components:
@@ -93,9 +92,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingShoesBootsCowboyFancy
+  parent: [SponsorItemBase, ClothingShoesBootsCowboyFancy]
   id: ShlepovendNobleBoot
-  suffix: Sponsor, Floppa
   name: noble's boots
   description: Tall dress boots with elaborate stitching.
   components:
@@ -109,9 +107,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingShoesBootsJack
+  parent: [SponsorItemBase, ClothingShoesBootsJack]
   id: ShlepovendVeteranBoots
-  suffix: Sponsor, Floppa
   name: veteran jackboots
   components:
   - type: Sprite
@@ -124,9 +121,8 @@
     - Recyclable
 
 - type: entity
-  parent: ClothingShoesBootsLaceup
+  parent: [SponsorItemBase, ClothingShoesBootsLaceup]
   id: ShlepovendEiShoes
-  suffix: Sponsor, Floppa
   name: black-and-gold boots
   description: Black lace-up boots with gold details.
   components:
