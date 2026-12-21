@@ -1,21 +1,17 @@
 using System.Numerics;
-using Content.Shared.Foldable;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
-using Robust.Shared.Containers;
 using Robust.Shared.Random;
 
 namespace Content.Shared.Placeable;
 
-public sealed class PlaceableSurfaceSystem : EntitySystem
+public sealed partial class PlaceableSurfaceSystem : EntitySystem //SS220-folding-table-place
 {
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private SharedContainerSystem _containerSystem = default!; //SS220-folding-table-place
-    [Dependency] private FoldableSystem _foldableSystem = default!; //SS220-folding-table-place
 
     public override void Initialize()
     {
@@ -134,21 +130,4 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
             _transformSystem.SetWorldPositionRotation(entity, targetPos + _random.NextVector2Box() / 4, targetRot);
         }
     }
-
-    //SS220-folding-table-place begin
-    /// <summary>
-    /// Surfaces inside containers or folded foldables must not accept items:
-    /// placement uses the surface coordinates, which would parent items to the carrier.
-    /// </summary>
-    private bool CanPlaceOnSurface(EntityUid uid)
-    {
-        if (_containerSystem.IsEntityInContainer(uid))
-            return false;
-
-        if (_foldableSystem.IsFolded(uid))
-            return false;
-
-        return true;
-    }
-    //SS220-folding-table-place end
 }
