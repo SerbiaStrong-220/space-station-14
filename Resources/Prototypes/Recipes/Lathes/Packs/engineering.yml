@@ -73,6 +73,7 @@
   id: AtmosTools
   recipes:
   - HolofanProjector
+  - ExtendedPlasmaTank # SS220-extended-plasma-tank
 
 - type: latheRecipePack
   id: EngineeringWeapons
