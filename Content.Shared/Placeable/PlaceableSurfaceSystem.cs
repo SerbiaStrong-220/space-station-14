@@ -14,8 +14,8 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
     [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
-    [Dependency] private readonly SharedContainerSystem _containerSystem = default!; //SS220-folding-table-place
-    [Dependency] private readonly FoldableSystem _foldableSystem = default!; //SS220-folding-table-place
+    [Dependency] private SharedContainerSystem _containerSystem = default!; //SS220-folding-table-place
+    [Dependency] private FoldableSystem _foldableSystem = default!; //SS220-folding-table-place
 
     public override void Initialize()
     {
