@@ -227,8 +227,19 @@ public sealed partial class PowerMalfunctionSystem : EntitySystem
         args.PushMarkup(Loc.GetString(ent.Comp.PowerDisabled
             ? "power-malfunction-examine-disabled"
             : "power-malfunction-examine-fault"));
-        args.PushMarkup(Loc.GetString("power-malfunction-examine-repair"));
-        if (HasOpenPanel(ent) && !HasRequiredCables(ent))
+
+        if (!HasOpenPanel(ent))
+        {
+            args.PushText(Loc.GetString("power-malfunction-open-panel"));
+            return;
+        }
+
+        if (!HasRequiredCables(ent))
+        {
             args.PushText(Loc.GetString("power-malfunction-missing-cables", ("cables", MissingCableNames(ent))));
+            return;
+        }
+
+        args.PushText(Loc.GetString("power-malfunction-examine-repair"));
     }
 }
