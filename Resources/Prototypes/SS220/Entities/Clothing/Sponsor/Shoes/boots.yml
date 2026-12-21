@@ -77,7 +77,7 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/moryachok_flops.rsi
 
 - type: entity
-  parent: [SponsorItemBase, ClothingShoesBootsWinter]
+  parent: ClothingSponsorShoesBase
   id: ShlepovendFurBoots
   name: fur boots
   description: Tall boots with a thick fur lining.
@@ -92,7 +92,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingShoesBootsCowboyFancy]
+  parent: ClothingSponsorShoesBase
   id: ShlepovendNobleBoot
   name: noble's boots
   description: Tall dress boots with elaborate stitching.
@@ -107,7 +107,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingShoesBootsJack]
+  parent: ClothingSponsorShoesBase
   id: ShlepovendVeteranBoots
   name: veteran jackboots
   components:

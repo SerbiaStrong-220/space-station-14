@@ -75,6 +75,19 @@
 - type: entity
   abstract: true
   parent: ClothingSponsor
+  id: ClothingSponsorHandsBase
+  components:
+  - type: Clothing
+    slots: [gloves]
+  - type: Item
+    size: Small
+    storedRotation: -90
+  - type: Sprite
+    state: icon
+
+- type: entity
+  abstract: true
+  parent: ClothingSponsor
   id: ClothingSponsorShoesBase
   components:
   - type: Clothing

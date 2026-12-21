@@ -20,7 +20,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHandsGlovesLeather]
+  parent: ClothingSponsorHandsBase
   id: ShlepovendFurGloves
   name: fur gloves
   description: Soft fur lines these gloves from cuff to fingertip.
@@ -35,7 +35,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHandsGlovesFingerless]
+  parent: ClothingSponsorHandsBase
   id: ShlepovendBikerGloves
   name: biker gloves
   description: Fingerless gloves with reinforced knuckles.
@@ -50,7 +50,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHandsGlovesColorBlack]
+  parent: ClothingSponsorHandsBase
   id: ShlepovendEiGloves
   name: black-and-gold gloves
   description: Black gloves with gold accents.
@@ -67,7 +67,7 @@
     - Recyclable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHandsGlovesColorPurple]
+  parent: ClothingSponsorHandsBase
   id: ShlepovendGlovesRainbow
   name: carnival gloves
   description: Gloves striped in the colors of the rainbow.

@@ -215,7 +215,7 @@
     sprite:  SS220/Clothing/Sponsor/Head/Hats/moryachok.rsi
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHeadHatSombrero]
+  parent: ClothingSponsorHeadBase
   id: ShlepovendBlackSombrero
   name: black sombrero
   description: A black sombrero with a broad brim.
@@ -274,7 +274,7 @@
     - HamsterWearable
 
 - type: entity
-  parent: [SponsorItemBase, ClothingHeadHatStrawHat]
+  parent: ClothingSponsorHeadBase
   id: ShlepovendMushroomHat
   name: mushroom hat
   description: A costume hat shaped like a mushroom cap.

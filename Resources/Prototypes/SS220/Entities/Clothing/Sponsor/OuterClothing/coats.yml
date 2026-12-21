@@ -190,7 +190,7 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
 
 - type: entity
-  parent: [SponsorItemBase, ClothingOuterWinterCoat]
+  parent: ClothingSponsorOuterStorageBase
   id: ShlepovendFurCoat
   name: fur coat
   description: A heavy coat with a thick fur collar.
@@ -252,7 +252,7 @@
     tags: []
 
 - type: entity
-  parent: ClothingSponsorCyberJacketRnD
+  parent: ClothingSponsorOuterStorageBase
   id: ShlepovendCyberDuelistJacket
   name: cyber duelist jacket
   description: A short jacket with luminous inserts.
@@ -345,13 +345,11 @@
     tags: []
 
 - type: entity
-  parent: [SponsorItemBase, ClothingOuterCoatTrench]
+  parent: ClothingSponsorOuterStorageBase
   id: ShlepovendEiJacketBanda
   name: black-and-gold leather jacket
   description: A leather Etamin jacket with a front zipper.
   components:
-  - type: Armor
-    priceMultiplier: 0
   - type: Sprite
     sprite: SS220/Clothing/Sponsor/OuterClothing/ei_jacket_banda.rsi
     layers:
