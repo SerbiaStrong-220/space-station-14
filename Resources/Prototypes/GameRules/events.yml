@@ -21,6 +21,8 @@
     - id: RandomSentience
     - id: SlimesSpawnHorde
     - id: SolarFlare
+    - id: StationLockdown #SS220-malf-ai-fixes
+    - id: ApcMalfunction #SS220-malf-ai-fixes
     - id: SnakeSpawnHorde
     - id: SpiderClownSpawnHorde
     - id: SpiderSpawnHorde
@@ -30,6 +32,7 @@
     #SS220-vespia-spawn-horde end
     - id: VentClog
     - id: RandomMindShieldCombustion #SS220 CombustedMindShieldEvent #3500
+    - id: ShuttleRedwings #SS220 Redwings
 
 - type: entityTable
   id: BasicAntagEventsTable
@@ -481,6 +484,7 @@
     duration: 120
     maxDuration: 240
   - type: SolarFlareRule
+    apcFailureChance: 0.1 #SS220-malf-ai-fixes
     onlyJamHeadsets: true
     affectedChannels:
     - Common
