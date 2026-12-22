@@ -249,7 +249,7 @@ public sealed partial class ToggleableClothingSystem : EntitySystem //SS220-mods
         else if (_inventorySystem.TryGetSlotEntity(parent, component.Slot, out var existing))
         {
             //SS220-modsuit-part-1-replace begin
-            if (user == parent && HandleReplacement(target, component, parent, existing.Value))
+            if (user == parent && HandleReplacement((target, component), parent, existing.Value))
                 return;
             //SS220-modsuit-part-1-replace end
 
