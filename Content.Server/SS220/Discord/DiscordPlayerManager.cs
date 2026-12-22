@@ -137,7 +137,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         if (e.NewStatus == SessionStatus.InGame)
         {
-            await UpdateUserDiscordRolesStatus(e);
+            await UpdateUserDiscordRolesStatus(e.Session);
         }
 
         if (e.NewStatus == SessionStatus.Disconnected)
@@ -146,26 +146,17 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         }
     }
 
-    private async Task UpdateUserDiscordRolesStatus(SessionStatusEventArgs e)
+    private async Task UpdateUserDiscordRolesStatus(ICommonSession session)
     {
-        await UpdateSponsorInfo(e.Session.UserId);
-        _cachedSponsorInfo.TryGetValue(e.Session.UserId, out var info);
+        var info = await GetSponsorInfo(session.UserId);
+        if (!session.Channel.IsConnected || session.Status != SessionStatus.InGame)
+            return;
 
-        if (info is not null)
-        {
-            _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus
-            {
-                Info = info
-            },
-            e.Session.Channel);
-
-            // Cache info in content data
-            var contentPlayerData = e.Session.ContentData();
-            if (contentPlayerData == null)
-                return;
-
+        _cachedSponsorInfo[session.UserId] = info;
+        if (session.ContentData() is { } contentPlayerData)
             contentPlayerData.SponsorInfo = info;
-        }
+
+        _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
     }
 
     private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)

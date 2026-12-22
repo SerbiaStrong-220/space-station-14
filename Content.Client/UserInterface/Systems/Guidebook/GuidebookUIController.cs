@@ -32,6 +32,8 @@ public sealed class GuidebookUIController : UIController, IOnStateEntered<LobbyS
     private MenuButton? GuidebookButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.GuidebookButton;
     private ProtoId<GuideEntryPrototype>? _lastEntry;
 
+    public bool IsOpen => _guideWindow is { IsOpen: true }; //SS220-sponsor-window
+
     public void OnStateEntered(LobbyState state)
     {
         HandleStateEntered(state);

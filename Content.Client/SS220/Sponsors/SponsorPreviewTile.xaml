@@ -1,0 +1,11 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<PanelContainer xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                SetWidth="160" MouseFilter="Pass">
+    <PanelContainer.PanelOverride>
+        <g:StyleBoxFlat BackgroundColor="#343438"/>
+    </PanelContainer.PanelOverride>
+    <BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="3">
+        <EntityPrototypeView Name="Icon" SetSize="120 120" Scale="3.25 3.25" HorizontalAlignment="Center"/>
+        <RichTextLabel Name="Caption" MaxWidth="152" RectClipContent="True" HorizontalAlignment="Center"/>
+    </BoxContainer>
+</PanelContainer>
