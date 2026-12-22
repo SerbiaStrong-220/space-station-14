@@ -13,6 +13,10 @@ using Robust.Shared.Random;
 
 namespace Content.Server.SS220.StationRandomSpawn.Systems;
 
+/// <summary>
+/// Places requested entity prototypes on clear floor tiles belonging to a specified event-eligible station.
+/// The caller owns scheduling and prototype selection; this system owns station membership and placement checks.
+/// </summary>
 public sealed partial class StationRandomSpawnSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
@@ -20,9 +24,18 @@ public sealed partial class StationRandomSpawnSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
 
     /// <summary>
-    /// Spawns on a random clear floor tile belonging to an event-eligible station.
-    /// Raises StationRandomSpawnAttemptEvent on each candidate; returns false if none is allowed.
+    /// Samples the station's non-space floor tiles without replacement, uniformly across its grids.
+    /// Rejects tiles blocked by walls, machines or interaction obstacles, then raises
+    /// <see cref="StationRandomSpawnAttemptEvent"/> on the station before spawning at the tile center.
     /// </summary>
+    /// <param name="station">Station with StationData and StationEventEligible; resolves StationData if omitted.</param>
+    /// <param name="prototype">Registered prototype to spawn. It must be suitable for placement at a tile center.</param>
+    /// <param name="spawned">Created entity on success; null when no placement is possible.</param>
+    /// <returns>False for a missing/ineligible station or if every candidate is blocked or vetoed.</returns>
+    /// <remarks>
+    /// Never falls back to another station or arbitrary map coordinates. A veto rejects only that candidate.
+    /// Clearance is checked for the tile, not for arbitrary large prototype-specific physics footprints.
+    /// </remarks>
     public bool TrySpawnOnStation(Entity<StationDataComponent?> station, EntProtoId prototype,
         [NotNullWhen(true)] out EntityUid? spawned)
     {

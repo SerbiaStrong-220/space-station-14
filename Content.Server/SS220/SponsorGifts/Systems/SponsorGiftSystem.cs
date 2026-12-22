@@ -26,8 +26,17 @@ using Robust.Shared.Timing;
 
 namespace Content.Server.SS220.SponsorGifts.Systems;
 
+/// <summary>
+/// Schedules station gifts and selects their contents from paid loadouts and shlepovend groups.
+/// Placement and extract-only storage lifetimes are delegated to their respective reusable systems.
+/// </summary>
+/// <remarks>
+/// This is an independent periodic scheduler, not a random station GameRule. Its global switch is
+/// sponsor_gifts.enabled; disabling it does not delete or disable gifts already present in the world.
+/// </remarks>
 public sealed partial class SponsorGiftSystem : EntitySystem
 {
+    /// <summary>Relative per-item weight for each step above the cheapest paid subscription tier.</summary>
     private const float TierWeightMultiplier = 0.25f;
 
     [Dependency] private IConfigurationManager _config = default!;
@@ -37,6 +46,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private StationRandomSpawnSystem _spawn = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -47,6 +57,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
             before: new[] { typeof(SingleUseStorageSystem) });
     }
 
+    /// <summary>
+    /// Re-enabling starts a fresh interval for every station; disabling only gates future spawning.
+    /// Missed batches are not accumulated and existing gifts are unaffected.
+    /// </summary>
     private void OnEnabledChanged(bool enabled)
     {
         if (!enabled)
@@ -56,6 +70,9 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         ResetSchedules();
     }
 
+    /// <summary>
+    /// Attaches the default periodic schedule only to stations explicitly eligible for station events.
+    /// </summary>
     private void OnStationInit(ref StationPostInitEvent args)
     {
         if (HasComp<StationEventEligibleComponent>(args.Station))
@@ -65,11 +82,13 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         }
     }
 
+    /// <summary>Starts station schedules relative to this round rather than preserving lobby-time deadlines.</summary>
     private void OnRoundStarting(RoundStartingEvent args)
     {
         ResetSchedules();
     }
 
+    /// <summary>Schedules each station's next batch relative to current game time using its own interval.</summary>
     private void ResetSchedules()
     {
         var query = EntityQueryEnumerator<StationGiftScheduleComponent>();
@@ -77,6 +96,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
             schedule.NextSpawn = _timing.CurTime + schedule.Interval;
     }
 
+    /// <summary>
+    /// Runs due batches only during a round while the CVar is enabled. A failed placement ends that batch;
+    /// the next deadline still advances, avoiding a retry storm when a station has no usable floor tiles.
+    /// </summary>
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -102,6 +125,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Chooses exactly one reward before SingleUseStorage handles MapInit. Already filled containers are
+    /// left intact, and manually spawned gifts still receive rewards when periodic spawning is disabled.
+    /// </summary>
     private void OnGiftInit(Entity<SponsorGiftComponent> ent, ref MapInitEvent args)
     {
         if (!TryComp<SingleUseStorageComponent>(ent, out var storage) || storage.Filled)
@@ -123,6 +150,8 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     /// also have fewer lottery tickets in total. Nested loadout effect groups are supported.
     /// Items accessible at several paid tiers belong to the cheapest one. Staff-only rewards are excluded.
     /// </summary>
+    /// <param name="weights">Fresh relative per-item weights, not normalized probabilities; empty on failure.</param>
+    /// <returns>True if at least one non-abstract item can be selected.</returns>
     public bool TryGetRewardWeights(out Dictionary<EntProtoId, float> weights)
     {
         var tiers = new Dictionary<EntProtoId, SponsorTier>();
@@ -157,6 +186,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         return weights.Count > 0;
     }
 
+    /// <summary>
+    /// Resolves the cheapest paid requirement through nested effect groups, including sponsor overrides.
+    /// The visited set prevents cyclic groups from recursing indefinitely; staff-only requirements do not add a tier.
+    /// </summary>
     private void CollectTier(List<LoadoutEffect> effects, HashSet<ProtoId<LoadoutEffectGroupPrototype>> visited,
         ref SponsorTier? tier)
     {
@@ -178,6 +211,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         }
     }
 
+    /// <summary>Collects equipment, hand items and stored items from inline or referenced starting gear.</summary>
     private void AddGear(IEquipmentLoadout gear, SponsorTier tier, Dictionary<EntProtoId, SponsorTier> tiers)
     {
         foreach (var item in gear.Equipment.Values)
@@ -191,6 +225,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Adds only concrete item prototypes, deduplicating repeated entries and keeping their cheapest paid tier.
+    /// This prevents duplicate loadouts from increasing a reward's number of lottery tickets.
+    /// </summary>
     private void AddItem(EntProtoId item, SponsorTier tier, Dictionary<EntProtoId, SponsorTier> tiers)
     {
         if (!_prototype.TryIndex(item, out var prototype) || prototype.Abstract || !prototype.HasComponent<ItemComponent>())

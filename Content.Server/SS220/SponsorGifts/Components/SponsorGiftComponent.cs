@@ -2,6 +2,10 @@
 
 namespace Content.Server.SS220.SponsorGifts.Components;
 
+/// <summary>
+/// Selects one paid sponsor reward before the entity's SingleUseStorage initial fill.
+/// Contains no storage logic; an entity without SingleUseStorage is ignored by the reward provider.
+/// </summary>
 [RegisterComponent]
 public sealed partial class SponsorGiftComponent : Component
 {

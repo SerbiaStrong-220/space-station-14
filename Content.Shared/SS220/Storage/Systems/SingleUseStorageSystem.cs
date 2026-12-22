@@ -10,6 +10,14 @@ using Robust.Shared.Network;
 
 namespace Content.Shared.SS220.Storage.Systems;
 
+/// <summary>
+/// Adds a fill-once, extract-only lifetime to ordinary storage. Initial item shapes define the grid;
+/// extracting the last item seals the empty container and switches its appearance to the used state.
+/// </summary>
+/// <remarks>
+/// Without <see cref="StorageComponent"/> the modifier is inert: it neither creates storage nor fills it.
+/// Appearance and a storage UI are optional. Initial filling and lifetime transitions are server-authoritative.
+/// </remarks>
 public sealed partial class SingleUseStorageSystem : EntitySystem
 {
     [Dependency] private SharedStorageSystem _storage = default!;
@@ -18,6 +26,7 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private INetManager _net = default!;
 
+    /// <inheritdoc/>
     public override void Initialize()
     {
         base.Initialize();
@@ -29,9 +38,13 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
         SubscribeLocalEvent<SingleUseStorageComponent, StorageInteractAttemptEvent>(OnInteract);
     }
 
+    /// <summary>
+    /// Starts automatic filling only when the entity also supplies ordinary storage. Failed configured fills
+    /// remain errors; an isolated modifier has no target container and is a valid no-op.
+    /// </summary>
     private void OnMapInit(Entity<SingleUseStorageComponent> ent, ref MapInitEvent args)
     {
-        if (!_net.IsServer || ent.Comp.Filled)
+        if (!_net.IsServer || ent.Comp.Filled || !HasComp<StorageComponent>(ent))
             return;
 
         if (!TryInitializeContents(ent))
@@ -39,9 +52,20 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
     }
 
     /// <summary>
-    /// Fills empty storage once, deriving its exact grid from the spawned items' shapes.
-    /// Normal container checks apply; failed filling removes newly spawned contents.
+    /// Performs the initial fill using the configured prototypes, preserving each item's complete shape
+    /// and allocating no extra grid cells. Initial items are inserted separately, without merging stacks.
     /// </summary>
+    /// <param name="ent">An initialized storage entity whose single-use fill has not succeeded yet.</param>
+    /// <returns>
+    /// False on a client, for missing or occupied storage, an already filled/used entity,
+    /// invalid item contents, or rejected insertion. True only after the entire initial fill succeeds.
+    /// </returns>
+    /// <remarks>
+    /// Standard storage/container insertion checks, including <see cref="StorageInsertAttemptEvent"/>, still apply.
+    /// On failure newly spawned items are deleted and the original grid is restored; a corrected fill can be retried.
+    /// A successful empty fill immediately raises <see cref="SingleUseStorageUseAttemptEvent"/>.
+    /// Do not combine this initializer with another component that independently fills the same container.
+    /// </remarks>
     public bool TryInitializeContents(Entity<SingleUseStorageComponent> ent)
     {
         if (!_net.IsServer || ent.Comp.Filled || ent.Comp.Used ||
@@ -116,6 +140,10 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    /// Guards raw container insertion into storagebase, allowing only the item currently authorized by the
+    /// initial-fill routine. Auxiliary containers on the same entity remain independent.
+    /// </summary>
     private void OnInsertAttempt(Entity<SingleUseStorageComponent> ent, ref ContainerIsInsertingAttemptEvent args)
     {
         if (args.Container.ID == StorageComponent.ContainerId &&
@@ -123,18 +151,29 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
             args.Cancel();
     }
 
+    /// <summary>
+    /// Guards higher-level storage checks and insertion, including merges into existing stacks that need not
+    /// raise a new container insertion event. The same initial-item authorization applies to both paths.
+    /// </summary>
     private void OnStorageInsertAttempt(Entity<SingleUseStorageComponent> ent, ref StorageInsertAttemptEvent args)
     {
         if (ent.Comp.Filled || ent.Comp.InitializingItem != args.Item)
             args.Cancelled = true;
     }
 
+    /// <summary>
+    /// Prevents opening used storage even though its Storage component remains attached for normal entity lifecycle.
+    /// </summary>
     private void OnInteract(Entity<SingleUseStorageComponent> ent, ref StorageInteractAttemptEvent args)
     {
         if (ent.Comp.Used)
             args.Cancelled = true;
     }
 
+    /// <summary>
+    /// Finalizes only the last removal from the primary storage container, after its item bookkeeping is updated.
+    /// Other containers and removal during entity destruction do not consume the single-use lifetime.
+    /// </summary>
     private void OnRemoved(Entity<SingleUseStorageComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (_net.IsServer && ent.Comp.Filled && !ent.Comp.Used &&
@@ -143,6 +182,10 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
             TryUse(ent, storage);
     }
 
+    /// <summary>
+    /// Raises the completion veto before clearing the grid, closing the UI and publishing the used appearance.
+    /// A veto preserves the unconsumed state but never re-enables insertion into an already filled container.
+    /// </summary>
     private void TryUse(Entity<SingleUseStorageComponent> ent, StorageComponent storage)
     {
         var attempt = new SingleUseStorageUseAttemptEvent();
