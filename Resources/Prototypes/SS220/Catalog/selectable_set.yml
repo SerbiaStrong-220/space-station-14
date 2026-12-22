@@ -40,16 +40,6 @@
   - MagazineRifle
 
 - type: selectableSet
-  id: BlueshieldCombatStaffSet
-  name: selectable-set-blueshield-combat-staff-name
-  description: selectable-set-blueshield-combat-staff-description
-  sprite:
-    sprite: SS220/Objects/Weapons/Melee/blueshield_staff.rsi
-    state: icon
-  content:
-  - BlueshieldCombatStaff
-
-- type: selectableSet
   id: WeaponRevolverUnikaSet
   name: selectable-set-weapon-revolver-unika-name
   description: selectable-set-weapon-revolver-unika-description

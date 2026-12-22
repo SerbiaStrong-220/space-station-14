@@ -20,6 +20,9 @@
       map: [ light ]
       shader: unshaded
   - type: Lock
+  - type: LockedStorage
+  - type: AccessReader
+    access: [["Blueshield"]]
   - type: LockVisuals
   - type: GenericVisualizer
     visuals:

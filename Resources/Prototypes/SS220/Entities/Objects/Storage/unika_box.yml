@@ -15,24 +15,23 @@
   - type: AccessReader
     access: [["HeadOfSecurity"]]
   - type: Lock
+  - type: LockedStorage
+  - type: LockVisuals
+    stateLocked: lock-closed
+    stateUnlocked: lock-open
   - type: Sprite
     sprite: SS220/Objects/Storage/hosgun_box.rsi
     layers:
     - state: icon
-      map: ["enum.StorageVisualLayers.Base"]
+    - state: lock-closed
+      map: ["enum.LockVisualLayers.Lock"]
+      shader: unshaded
     - state: open
       map: ["openLayer"]
       visible: false
     - state: open-lock-overlay
       map: ["openIndicator"]
       visible: false
-      shader: unshaded
-    - state: lock-open
-      map: ["unlockIndicator"]
-      shader: unshaded
-      visible: false
-    - state: lock-closed
-      map: ["enum.LockVisualLayers.Lock"]
       shader: unshaded
   - type: GenericVisualizer
     visuals:
@@ -43,12 +42,6 @@
         openIndicator:
           Open: { visible: true }
           Closed: { visible: false }
-        enum.LockVisualLayers.Lock:
-          Open: { visible: false }
-          Closed: { visible: true }
-  - type: LockVisuals
-    stateLocked: lock-closed
-    stateUnlocked: lock-open
   - type: Appearance
   - type: EngraveNameOnOpen
     autoEngraveLocKey: mateba-name-engraving
@@ -77,4 +70,5 @@
     sprite: SS220/Objects/Storage/hosgun_box.rsi
     layers:
     - state: icon
-    - state: lock-open
+    - state: lock-closed
+      shader: unshaded

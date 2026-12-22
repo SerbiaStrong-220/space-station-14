@@ -24,9 +24,6 @@ selectable-set-weapon-drozd-description = Пистолет-пулемёт Дро
 selectable-set-weapon-commando-name = Набор Коммандо
 selectable-set-weapon-commando-description = Модифицированный Лектер и три магазина к нему.
 
-selectable-set-blueshield-combat-staff-name = Набор электропосоха
-selectable-set-blueshield-combat-staff-description = Боевой электропосох «Синего Щита». Включается, только если держать его двумя руками, и сам подзаряжается.
-
 selectable-set-weapon-revolver-unika-name = Набор Уника
 selectable-set-weapon-revolver-unika-description = Сувенирный магнум «Уника» и два спидлоадера.
 

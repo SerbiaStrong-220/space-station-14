@@ -1,7 +1,7 @@
 ent-WeaponRevolverMatebaSouvenir = уника
     .desc = Сувенирная версия авторевольвера Матеба с золотым покрытием. Из-за других материалов обладает конструктивно уменьшенной скорострельностью. Использует патроны калибра .45 магнум.
 ent-LockedProtectedRevolverCase = защищённый кейс для револьвера
-    .desc = Ударопрочный кейс с замком для хранения револьвера. Является аксессуаром к сувенирному револьверу.
+    .desc = Ударопрочный кейс с замком для хранения револьвера.
 ent-LockedSecureRevolverSetSelectorCase = { ent-LockedProtectedRevolverCase }
     .desc = { ent-LockedProtectedRevolverCase.desc }
     .suffix = Выбор набора

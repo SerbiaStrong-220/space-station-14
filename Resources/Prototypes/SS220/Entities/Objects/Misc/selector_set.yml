@@ -27,7 +27,8 @@
     sprite: SS220/Objects/Storage/Briefcases/weapon_case_large.rsi
     layers:
     - state: icon
-    - state: unlocked
+    - state: locked
+      shader: unshaded
   - type: Item
     size: Ginormous
 
@@ -48,4 +49,3 @@
     - WeaponBlasterKRSSet
     - WeaponDrozdSet
     - WeaponRifleCommandoSet
-    - BlueshieldCombatStaffSet
