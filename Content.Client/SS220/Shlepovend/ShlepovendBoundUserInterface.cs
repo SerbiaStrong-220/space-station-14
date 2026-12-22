@@ -29,10 +29,13 @@ public sealed class ShlepovendBoundUserInterface : BoundUserInterface
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (!disposing)
+        if (!disposing || _window == null)
             return;
 
-        _window?.Dispose();
+        _window.OnClose -= Close;
+        _window.OnPurchase -= OnPurchase;
+        _window.Close();
+        _window = null;
     }
 
     private void OnPurchase(ProtoId<ShlepaRewardGroupPrototype> group, EntProtoId item)

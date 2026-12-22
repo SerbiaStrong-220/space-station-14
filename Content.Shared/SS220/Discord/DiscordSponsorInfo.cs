@@ -4,11 +4,20 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.Discord;
 
+/// <summary>
+/// Sponsorship information received from the Discord integration and synchronized with the client.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed class DiscordSponsorInfo
 {
+    /// <summary>
+    /// The sponsor tiers granted to the player. A player can hold multiple tiers.
+    /// </summary>
     public SponsorTier[] Tiers { get; set; } = Array.Empty<SponsorTier>();
 
+    /// <summary>
+    /// Gets the display color for the given sponsor tier as a CSS hex string, or null if the tier has no assigned color.
+    /// </summary>
     public static string? GetTierColor(SponsorTier tier)
     {
         return tier switch

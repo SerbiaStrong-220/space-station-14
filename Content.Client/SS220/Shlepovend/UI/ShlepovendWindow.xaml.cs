@@ -84,6 +84,11 @@ public sealed partial class ShlepovendWindow : FancyWindow
         var discordLink = _conf.GetCVar(CCVars.InfoLinksDiscord);
         DiscordButton.Visible = !string.IsNullOrEmpty(discordLink);
         DiscordButton.OnPressed += _ => _uri.OpenUri(discordLink);
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
 
         UpdateState(jobChanged: true);
         FilterCatalog();
@@ -342,11 +347,11 @@ public sealed partial class ShlepovendWindow : FancyWindow
         UpdateBuyButton();
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        if (disposing)
-            _shlepovendSys.StateChanged -= UpdateState;
+        base.ExitedTree();
 
-        base.Dispose(disposing);
+        _shlepovendSys.StateChanged -= UpdateState;
+        SelectItem(null);
     }
 }

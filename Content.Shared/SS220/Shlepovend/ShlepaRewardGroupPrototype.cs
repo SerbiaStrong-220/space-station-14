@@ -26,7 +26,7 @@ public sealed partial class ShlepaRewardGroupPrototype : IPrototype
     /// Lists the allowed jobs for each restricted reward. Rewards without an entry are available to any job.
     /// </summary>
     [DataField]
-    public Dictionary<EntProtoId, HashSet<ProtoId<JobPrototype>>> RequiredJobs = new();
+    public Dictionary<EntProtoId, HashSet<ProtoId<JobPrototype>>> RequiredJobs = [];
 
     [ViewVariables(VVAccess.ReadOnly), DataField]
     public SponsorTier? RequiredRole = null;

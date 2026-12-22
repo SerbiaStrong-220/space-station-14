@@ -3,7 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  HorizontalExpand="True" ModulateSelfOverride="#FFFFFF">
     <BoxContainer Orientation="Vertical" SeparationOverride="1" Margin="2 4 2 2">
-        <TextureRect Name="Icon" SetSize="18 18" HorizontalAlignment="Center" Modulate="#D6D1C8"/>
+        <TextureRect Name="Icon" SetSize="18 18" Margin="0 4 0 0" HorizontalAlignment="Center" Modulate="#D6D1C8"/>
         <Label Name="Caption" Align="Center" StyleClasses="LabelSmall"/>
     </BoxContainer>
 </ContainerButton>

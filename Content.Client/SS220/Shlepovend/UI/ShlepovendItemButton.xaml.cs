@@ -127,14 +127,15 @@ public sealed partial class ShlepovendItemButton : ContainerButton
         _style.BorderColor = Pressed ? SelectedBorder : NormalBorder;
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        if (disposing && _item is { } item)
-        {
-            ItemView.SetEntity(null);
-            _entMan.QueueDeleteEntity(item);
-        }
+        base.ExitedTree();
 
-        base.Dispose(disposing);
+        if (_item is not { } item)
+            return;
+
+        ItemView.SetEntity(null);
+        _item = null;
+        _entMan.QueueDeleteEntity(item);
     }
 }
