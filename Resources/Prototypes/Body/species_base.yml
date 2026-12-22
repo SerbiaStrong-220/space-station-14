@@ -195,6 +195,7 @@
   id: BaseSpeciesMobOrganic
   save: false
   components:
+  - type: Mood #SS220-mood
   - type: Hunger
   - type: Thirst
   - type: Barotrauma

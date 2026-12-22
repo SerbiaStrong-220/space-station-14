@@ -1,3 +1,4 @@
+using Content.Shared.SS220.Mood.Events;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -37,7 +38,7 @@ using Robust.Shared.Timing;
 namespace Content.Server.Lathe
 {
     [UsedImplicitly]
-    public sealed class LatheSystem : SharedLatheSystem
+    public sealed partial class LatheSystem : SharedLatheSystem //SS220-mood
     {
         [Dependency] private readonly IGameTiming _timing = default!;
         [Dependency] private readonly IPrototypeManager _proto = default!;
@@ -170,7 +171,7 @@ namespace Content.Server.Lathe
             return ev.Recipes.ToList();
         }
 
-        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null)
+        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null, EntityUid? user = null) //SS220-mood
         {
             if (!Resolve(uid, ref component))
                 return false;
@@ -182,13 +183,28 @@ namespace Content.Server.Lathe
             if (!CanProduce(uid, recipe, quantity, component))
                 return false;
 
-            foreach (var (mat, amount) in GetAdjustedAmount(component, recipe))
+            //SS220-mood begin
+            var attempt = new MoodLatheQueueEvent(uid);
+            if (user is { } actor)
+                RaiseLocalEvent(actor, ref attempt);
+            if (attempt.Cancelled)
+                return false;
+
+            var batch = new LatheRecipeBatch(recipe.ID, 0, quantity)
+            {
+                MoodInitiator = user,
+                MoodSavingChance = recipe.ApplyMaterialDiscount ? attempt.SavingChance : 0f,
+                MoodSavingFraction = attempt.SavingFraction,
+                MoodPaidMaterials = GetAdjustedAmount(component, recipe).ToDictionary(p => p.mat, p => p.amount),
+            };
+            foreach (var (mat, amount) in batch.MoodPaidMaterials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, -amount * quantity);
 
-            if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID)
+            if (component.Queue.Last is { } node && CanMergeMoodBatches(node.Value, batch))
                 node.ValueRef.ItemsRequested += quantity;
             else
-                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity));
+                component.Queue.AddLast(batch);
+            //SS220-mood end
 
             return true;
         }
@@ -209,6 +225,7 @@ namespace Content.Server.Lathe
             var time = _reagentSpeed.ApplySpeed(uid, recipe.CompleteTime) * component.TimeMultiplier;
 
             var lathe = EnsureComp<LatheProducingComponent>(uid);
+            lathe.MoodBatch = batch; //SS220-mood
             lathe.StartTime = _timing.CurTime;
             lathe.ProductionLength = time;
             component.CurrentRecipe = recipe;
@@ -262,6 +279,15 @@ namespace Content.Server.Lathe
                 }
             }
 
+            //SS220-mood begin
+            if (comp.CurrentRecipe != null && prodComp.MoodBatch is { MoodPaidMaterials: { } paid } completed)
+            {
+                var completedEvent = new MoodLatheCompletedEvent(completed.MoodInitiator, paid,
+                    completed.MoodSavingChance, completed.MoodSavingFraction);
+                RaiseLocalEvent(uid, ref completedEvent);
+            }
+            prodComp.MoodBatch = null;
+            //SS220-mood end
             comp.CurrentRecipe = null;
             prodComp.StartTime = _timing.CurTime;
 
@@ -448,8 +474,14 @@ namespace Content.Server.Lathe
         {
             _proto.Resolve(lathe.CurrentRecipe, out var recipe);
 
-            foreach (var (mat, amount) in GetAdjustedAmount(lathe, recipe!))
+            //SS220-mood begin
+            var materials = TryComp<LatheProducingComponent>(uid, out var producing) &&
+                producing.MoodBatch?.MoodPaidMaterials is { } paid
+                ? paid.Select(p => (p.Key, p.Value))
+                : GetAdjustedAmount(lathe, recipe!);
+            foreach (var (mat, amount) in materials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, amount);
+            //SS220-mood end
         }
 
         /// <summary>
@@ -462,8 +494,13 @@ namespace Content.Server.Lathe
 
             _proto.Resolve(batch.Recipe, out var recipe);
 
-            foreach (var (mat, amount) in GetAdjustedAmount(lathe, recipe!))
+            //SS220-mood begin
+            var materials = batch.MoodPaidMaterials is { } paid
+                ? paid.Select(p => (p.Key, p.Value))
+                : GetAdjustedAmount(lathe, recipe!);
+            foreach (var (mat, amount) in materials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, amount * delta);
+            //SS220-mood end
         }
 
         public void AbortProduction(EntityUid uid, LatheComponent? component = null)
@@ -473,21 +510,7 @@ namespace Content.Server.Lathe
 
             if (component.CurrentRecipe != null)
             {
-                if (component.Queue.Count > 0)
-                {
-                    // Batch abandoned while printing last item, need to create a one-item batch
-                    var batch = component.Queue.First();
-                    if (batch.Recipe != component.CurrentRecipe)
-                    {
-                        var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
-                        component.Queue.AddFirst(newBatch);
-                    }
-                    else if (batch.ItemsPrinted > 0)
-                    {
-                        batch.ItemsPrinted--;
-                    }
-                }
-
+                //SS220-mood: The in-flight item is refunded, not also requeued with a free reservation.
                 RefundCurrentRecipe(uid, component);
                 component.CurrentRecipe = null;
             }
@@ -502,7 +525,7 @@ namespace Content.Server.Lathe
         {
             if (_proto.TryIndex(args.ID, out LatheRecipePrototype? recipe))
             {
-                if (TryAddToQueue(uid, recipe, args.Quantity, component))
+                if (TryAddToQueue(uid, recipe, args.Quantity, component, args.Actor)) //SS220-mood
                 {
                     _adminLogger.Add(LogType.Action,
                         LogImpact.Low,

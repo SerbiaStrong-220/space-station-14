@@ -97,6 +97,7 @@
   name: autolathe
   description: It produces basic items using metal and glass. Has the ability to process blueprints to print new recipes.
   components:
+  - type: MoodLatheBonus #SS220-mood
   - type: Sprite
     sprite: Structures/Machines/autolathe.rsi
     snapCardinals: true
@@ -184,6 +185,7 @@
   name: protolathe
   description: Converts raw materials into advanced items.
   components:
+  - type: MoodLatheBonus #SS220-mood
   - type: Sprite
     sprite: Structures/Machines/protolathe.rsi
     snapCardinals: true
