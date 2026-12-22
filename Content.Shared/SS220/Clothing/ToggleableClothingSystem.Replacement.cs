@@ -120,7 +120,10 @@ public sealed partial class ToggleableClothingSystem
             && protection.Slots.HasFlag(SlotFlags.OUTERCLOTHING);
     }
 
-    private bool TryRetract(ToggleableClothingComponent toggleable, EntityUid user, EntityUid wearer,
+    private bool TryRetract(
+        ToggleableClothingComponent toggleable,
+        EntityUid user,
+        EntityUid wearer,
         bool triggerHandContact = false)
     {
         // Never force-remove another item if the attached piece is already gone.
