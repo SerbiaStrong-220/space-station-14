@@ -168,7 +168,9 @@ public sealed partial class ToggleableClothingSystem
 
     private void PickupOrNotify(EntityUid wearer, EntityUid item)
     {
-        if (!_hands.TryPickupAnyHand(wearer, item))
-            _popupSystem.PopupClient(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), wearer, wearer);
+        if (_hands.TryPickupAnyHand(wearer, item))
+            return;
+
+        if (_netMan.IsServer)
+            _popupSystem.PopupEntity(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), wearer, wearer);
     }
-}
