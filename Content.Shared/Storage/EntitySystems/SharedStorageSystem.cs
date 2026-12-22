@@ -47,7 +47,7 @@ using Robust.Shared.Map.Enumerators;
 
 namespace Content.Shared.Storage.EntitySystems;
 
-public abstract class SharedStorageSystem : EntitySystem
+public abstract partial class SharedStorageSystem : EntitySystem // SS220-single-use-storage
 {
     [Dependency] private   readonly IConfigurationManager _cfg = default!;
     [Dependency] private   readonly IPrototypeManager _prototype = default!;
@@ -1054,6 +1054,14 @@ public abstract class SharedStorageSystem : EntitySystem
             return false;
         }
 
+        // SS220-single-use-storage begin
+        if (!TryInsertAttempt(uid, insertEnt))
+        {
+            reason = null;
+            return false;
+        }
+        // SS220-single-use-storage end
+
         if (Transform(insertEnt).Anchored)
         {
             reason = "comp-storage-anchored-failure";
@@ -1189,6 +1197,11 @@ public abstract class SharedStorageSystem : EntitySystem
 
         if (!Resolve(uid, ref storageComp))
             return false;
+
+        // SS220-single-use-storage begin
+        if (!TryInsertAttempt(uid, insertEnt))
+            return false;
+        // SS220-single-use-storage end
 
         /*
          * 1. If the inserted thing is stackable then try to stack it to existing stacks
@@ -1607,11 +1620,15 @@ public abstract class SharedStorageSystem : EntitySystem
         if (!Resolve(itemEnt, ref itemEnt.Comp) || !Resolve(storageEnt, ref storageEnt.Comp))
             return false;
 
+        // SS220-single-use-storage begin
+        // A shape's origin may be outside its occupied cells. Validate its actual bounds, not its origin.
         var gridBounds = storageEnt.Comp.Grid.GetBoundingBox();
-        if (!gridBounds.Contains(position))
-            return false;
-
         var itemShape = ItemSystem.GetAdjustedItemShape(itemEnt, rotation, position);
+        var itemBounds = itemShape.GetBoundingBox();
+        if (!gridBounds.Contains(itemBounds.Left, itemBounds.Bottom) ||
+            !gridBounds.Contains(itemBounds.Right, itemBounds.Top))
+            return false;
+        // SS220-single-use-storage end
         // Ignore the item's existing location for fitting purposes.
         _ignored.Clear();
 
