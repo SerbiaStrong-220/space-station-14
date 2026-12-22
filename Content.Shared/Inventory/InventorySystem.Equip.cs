@@ -502,11 +502,13 @@ public abstract partial class InventorySystem
             if (slotDef != slotDefinition && slotDef.DependsOn == slotDefinition.Name)
             {
                 //SS220-modsuit-part-1-replace begin
-                // RestoreReplacement already validated the pocket against the restored garment.
+                // A compatible garment may already have been restored during GotUnequippedEvent.
                 if (slotDef.SlotFlags == SlotFlags.SUITSTORAGE
-                    && slotContainer.ContainedEntity != null
+                    && slotContainer.ContainedEntity is { } restored
                     && TryComp<AttachedClothingComponent>(removedItem.Value, out var attached)
-                    && HasComp<ToggleableClothingReplacementComponent>(attached.AttachedUid))
+                    && HasComp<ToggleableClothingReplacementComponent>(attached.AttachedUid)
+                    && TryGetSlotEntity(target, slotDef.Name, out var stored, inventory)
+                    && CanUseSuitStorage(restored, stored.Value))
                     continue;
                 //SS220-modsuit-part-1-replace end
 
@@ -540,6 +542,14 @@ public abstract partial class InventorySystem
 
         return true;
     }
+
+    //SS220-modsuit-part-1-replace begin
+    internal bool CanUseSuitStorage(EntityUid outerClothing, EntityUid item)
+    {
+        return TryComp<AllowSuitStorageComponent>(outerClothing, out var storage)
+            && !_whitelistSystem.IsWhitelistFailOrNull(storage.Whitelist, item);
+    }
+    //SS220-modsuit-part-1-replace end
 
     public bool CanUnequip(EntityUid uid, string slot, [NotNullWhen(false)] out string? reason,
         ContainerSlot? containerSlot = null, SlotDefinition? slotDefinition = null,

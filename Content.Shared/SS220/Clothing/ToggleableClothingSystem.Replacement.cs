@@ -1,16 +1,13 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Shared.Armor;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Clothing.Components;
-using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.SS220.Clothing;
 using Content.Shared.Tag;
-using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
@@ -19,7 +16,6 @@ namespace Content.Shared.Clothing.EntitySystems;
 public sealed partial class ToggleableClothingSystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -65,10 +61,11 @@ public sealed partial class ToggleableClothingSystem
         EntityUid wearer,
         EntityUid original)
     {
+        var toggleable = carrier.Comp;
         if (!TryComp<ToggleableClothingReplacementComponent>(carrier, out var replacement)
             || replacement.Storage.ContainedEntity != null
             || toggleable.ClothingUid is not { } attached
-            || !_inventorySystem.InSlotWithFlags(carrier, toggleable.RequiredFlags)
+            || !_inventorySystem.InSlotWithFlags(carrier.Owner, toggleable.RequiredFlags)
             || !_inventorySystem.TryGetSlotContainer(wearer, toggleable.Slot, out var container, out var slot)
             || slot.SlotFlags is not (SlotFlags.OUTERCLOTHING or SlotFlags.HEAD))
             return false;
@@ -112,12 +109,8 @@ public sealed partial class ToggleableClothingSystem
         if (slot == SlotFlags.HEAD)
             return HasComp<BreathToolComponent>(item);
 
-        if (TryComp<ToggleableClothingComponent>(item, out var suit) && HasComp<BreathToolComponent>(suit.ClothingUid))
-            return true;
-
-        // The untagged NTSRA voidsuit has no attached helmet but protects hands via the outer slot.
-        return TryComp<DamageOnInteractProtectionComponent>(item, out var protection)
-            && protection.Slots.HasFlag(SlotFlags.OUTERCLOTHING);
+        return TryComp<ToggleableClothingComponent>(item, out var suit)
+            && HasComp<BreathToolComponent>(suit.ClothingUid);
     }
 
     private bool TryRetract(
@@ -164,8 +157,7 @@ public sealed partial class ToggleableClothingSystem
             return;
 
         if (_inventorySystem.TryGetSlotEntity(wearer, "outerClothing", out var suit)
-            && TryComp<AllowSuitStorageComponent>(suit, out var storage)
-            && !_whitelist.IsWhitelistFailOrNull(storage.Whitelist, item.Value))
+            && _inventorySystem.CanUseSuitStorage(suit.Value, item.Value))
             return;
 
         if (_inventorySystem.TryUnequip(wearer, slot, out var removed, force: true))
@@ -180,3 +172,4 @@ public sealed partial class ToggleableClothingSystem
         if (_netMan.IsServer)
             _popupSystem.PopupEntity(Loc.GetString("inventory-component-dropped-from-unequip", ("items", 1)), wearer, wearer);
     }
+}

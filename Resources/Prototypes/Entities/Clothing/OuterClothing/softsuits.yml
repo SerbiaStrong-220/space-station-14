@@ -122,6 +122,11 @@
     walkModifier: 0.85
     sprintModifier: 0.85
   - type: HeldSpeedModifier
+  #SS220-modsuit-part-1-replace begin
+  - type: Tag
+    tags:
+    - PressureProtectionSuit
+  #SS220-modsuit-part-1-replace end
 
 #Paramedic Voidsuit
 - type: entity
