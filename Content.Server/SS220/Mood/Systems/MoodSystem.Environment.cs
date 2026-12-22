@@ -7,6 +7,7 @@ using Content.Shared.Fluids.Components;
 using Content.Shared.SS220.Mood.Components;
 using Content.Shared.SS220.Mood.Events;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Mood.Systems;
@@ -59,8 +60,17 @@ public sealed partial class MoodSystem
 
     private void MarkEnvironmentAround(EntityUid source)
     {
-        var transform = Transform(source);
-        foreach (var observer in _lookup.GetEntitiesInRange<MoodComponent>(transform.Coordinates, EnvironmentRange))
+        MarkEnvironmentAt(Transform(source).Coordinates);
+    }
+
+    private void MarkEnvironmentAt(EntityCoordinates coordinates)
+    {
+        // Detaching children during map deletion raises MoveEvent after the map's broadphase is removed.
+        if (!TryComp(coordinates.EntityId, out TransformComponent? transform) ||
+            transform.MapUid is not { } map || TerminatingOrDeleted(map))
+            return;
+
+        foreach (var observer in _lookup.GetEntitiesInRange<MoodComponent>(coordinates, EnvironmentRange))
             observer.Comp.EnvironmentDirty = true;
     }
 
@@ -78,8 +88,7 @@ public sealed partial class MoodSystem
     private void MarkMovedEnvironment(EntityUid source, ref MoveEvent args)
     {
         MarkEnvironmentAround(source);
-        foreach (var observer in _lookup.GetEntitiesInRange<MoodComponent>(args.OldPosition, EnvironmentRange))
-            observer.Comp.EnvironmentDirty = true;
+        MarkEnvironmentAt(args.OldPosition);
     }
 
     private void OnPuddleMoved(Entity<PuddleComponent> ent, ref MoveEvent args) => MarkMovedEnvironment(ent, ref args);
