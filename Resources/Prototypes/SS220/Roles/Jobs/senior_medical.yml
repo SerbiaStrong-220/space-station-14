@@ -6,13 +6,13 @@
   requirements:
     - !type:RoleTimeRequirement
       role: JobChemist
-      time: 2.5h
+      time: 43200 #12 hrs
     - !type:RoleTimeRequirement
       role: JobMedicalDoctor
-      time: 5h
+      time: 43200 #12 hrs
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 10h
+      time: 216000 # 60 hrs
   startingGear: SeniorPhysicianGear
   experienceDefinition: SeniorPhysicianRoleExperience
   icon: "JobIconSeniorPhysician"

@@ -4,30 +4,32 @@
   description: job-description-captain
   playTimeTracker: JobCaptain
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Engineering
-      time: 4h
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 4h
-    - !type:DepartmentTimeRequirement
-      department: Science
-      time: 4h
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 4h
-    - !type:DepartmentTimeRequirement
-      department: Command
-      time: 4h
-    #SS220 requirement begin
-    - !type:AgeRequirement
-      requiredAge: 20
-      ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC
-    - !type:SpeciesRequirement #SS220-jobbans begin
-      inverted: true
-      species:
-      - Felinid #SS220-jobbans end
-    #SS220 requirement end
+  #SS220-revert-job-playtime begin
+  - !type:DepartmentTimeRequirement
+    department: Engineering
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Medical
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Science
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 10h
+  - !type:DepartmentTimeRequirement
+    department: Command
+    time: 20h
+  #SS220-revert-job-playtime end
+  #SS220 requirement begin
+  - !type:AgeRequirement
+    requiredAge: 20
+    ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC
+  - !type:SpeciesRequirement #SS220-jobbans begin
+    inverted: true
+    species:
+    - Felinid #SS220-jobbans end
+  #SS220 requirement end
   weight: 20
   startingGear: CaptainGear
   experienceDefinition: CaptainRoleExperience # SS220-experience

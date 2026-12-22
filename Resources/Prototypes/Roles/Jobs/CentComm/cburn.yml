@@ -23,8 +23,8 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 5h
-  # SS220-playtime-restrictions-end
+      time: 20h
+  # SS220-playtime-restrictions-begin
 
 - type: startingGear
   id: CBURNGear

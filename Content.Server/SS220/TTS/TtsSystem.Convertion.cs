@@ -1,3 +1,4 @@
+using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Prototypes;
 using Content.Shared.SS220.TTS.Systems;
 using Robust.Shared.Configuration;
@@ -13,10 +14,28 @@ public partial class TtsSystem
 
     public async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, TtsKind kind)
     {
-        if (!TryGetAvailableVoice(DefaultVoicePreferences, out var voice))
-            return null;
+        var result = await ConvertTextToSpeech(text, DefaultVoicePreferences, kind);
+        return result.Audio;
+    }
 
-        return await ConvertTextToSpeech(text, voice.Provider, voice.Speaker, kind);
+    /// <summary>
+    /// Tries enabled providers in preference order, using each provider's selected voice.
+    /// A failed conversion does not change the saved preferences or affect subsequent requests.
+    /// </summary>
+    public async Task<(TtsResponse.Reference? Audio, TtsProvider? Provider)> ConvertTextToSpeech(
+        string text, IReadOnlyTtsVoicePreferences preferences, TtsKind kind)
+    {
+        foreach (var (provider, voiceId) in preferences)
+        {
+            if (!IsProviderEnabled(provider) || !_prototypeManager.TryIndex(voiceId, out var voice))
+                continue;
+
+            var response = await ConvertTextToSpeech(text, voice, kind);
+            if (response != null)
+                return (response, provider);
+        }
+
+        return (null, null);
     }
 
     public async Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, TtsVoicePrototype voice, TtsKind kind)
@@ -35,10 +54,10 @@ public partial class TtsSystem
         try
         {
             var textSanitized = Sanitize(text);
-            if (textSanitized == "")
+            if (textSanitized.Length == 0 || textSanitized.Length > handler.MaxMessageChars)
                 return null;
 
-            if (char.IsLetter(textSanitized[^1]))
+            if (char.IsLetter(textSanitized[^1]) && textSanitized.Length < handler.MaxMessageChars)
                 textSanitized += ".";
 
             return await handler.ConvertTextToSpeech(handler.PrepareText(textSanitized, kind), speaker, kind);
@@ -119,6 +138,8 @@ public partial class TtsSystem
         /// Converts the sanitized text into the format expected by the provider API. Plain text by default.
         /// </summary>
         public virtual string PrepareText(string sanitizedText, TtsKind kind) => sanitizedText;
+
+        public virtual int MaxMessageChars => int.MaxValue;
 
         public abstract Task<TtsResponse.Reference?> ConvertTextToSpeech(string text, string speaker, TtsKind kind);
 

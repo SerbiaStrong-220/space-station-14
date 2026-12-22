@@ -6,13 +6,13 @@
   requirements:
     - !type:RoleTimeRequirement
       role: JobWarden
-      time: 3h
+      time: 43200 #12 hrs
     - !type:RoleTimeRequirement
       role: JobSecurityOfficer
-      time: 5h
+      time: 72000 #20 hrs
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 10h
+      time: 216000 # 60 hrs
     - !type:SpeciesRequirement #SS220-jobbans begin
       inverted: true
       species:

@@ -8,10 +8,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 5h
+      time: 20h
     - !type:DepartmentTimeRequirement
       department: Command
-      time: 2.5h
+      time: 10h
 
 - type: job
   id: DeathSquadHealer
@@ -23,10 +23,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 4h
+      time: 15h
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 2.5h
+      time: 10h
 
 - type: job
   id: DeathSquadOperative
@@ -38,4 +38,4 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 4h
+      time: 15h

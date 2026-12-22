@@ -6,19 +6,19 @@
   requirements:
     - !type:RoleTimeRequirement
       role: JobJanitor
-      time: 0.5h
+      time: 18000 # SS220-RoleTime 2
     - !type:RoleTimeRequirement
       role: JobChef
-      time: 0.5h
+      time: 18000 # SS220-RoleTime 2
     - !type:RoleTimeRequirement
       role: JobBotanist
-      time: 0.5h
+      time: 18000 # SS220-RoleTime 2
     - !type:RoleTimeRequirement
       role: JobBartender
-      time: 0.5h
+      time: 18000 # SS220-RoleTime 2
     - !type:DepartmentTimeRequirement
       department: Civilian
-      time: 10h
+      time: 216000 # 60 ч
   startingGear: SeniorAssistantGear
   experienceDefinition: SeniorServiceRoleExperience
   icon: "JobIconSeniorService"

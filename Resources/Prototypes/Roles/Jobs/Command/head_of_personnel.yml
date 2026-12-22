@@ -4,30 +4,35 @@
   description: job-description-hop
   playTimeTracker: JobHeadOfPersonnel
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Engineering
-      time: 2.5h
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 2.5h
-    - !type:DepartmentTimeRequirement
-      department: Science
-      time: 2.5h
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 2.5h
-    - !type:DepartmentTimeRequirement
-      department: Command
-      time: 2.5h
-    #SS220 requirements begin
-    - !type:AgeRequirement
-      requiredAge: 20
-      ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC
-    - !type:SpeciesRequirement #SS220-jobbans begin
-      inverted: true
-      species:
-      - Felinid #SS220-jobbans end
-    #SS220 requirements end
+  #SS220-revert-job-playtime begin
+  - !type:DepartmentTimeRequirement
+    department: Engineering
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Medical
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Science
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Security
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Command
+    time: 5h
+  - !type:DepartmentTimeRequirement
+    department: Civilian
+    time: 20h
+  #SS220-revert-job-playtime end
+  #SS220 requirements begin
+  - !type:AgeRequirement
+    requiredAge: 20
+    ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC
+  - !type:SpeciesRequirement #SS220-jobbans begin
+    inverted: true
+    species:
+    - Felinid #SS220-jobbans end
+  #SS220 requirements end
   weight: 20
   startingGear: HoPGear
   experienceDefinition: HeadOfPersonnelRoleExperience

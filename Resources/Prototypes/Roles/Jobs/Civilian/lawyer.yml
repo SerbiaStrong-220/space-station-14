@@ -4,15 +4,16 @@
   description: job-description-lawyer
   playTimeTracker: JobLawyer
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 2.5h
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 10h # SS220-RoleTime 2
   startingGear: LawyerGear
   experienceDefinition: LawyerRoleExperience # SS220-experience
   setPreference: true # SS220 return-of-the-lawyer
   icon: "JobIconLawyer"
   supervisors: job-supervisors-magistrate #SS220-Law Department
   access:
-  - Service
+  # - Service #SS220-law-access-fix
   - Lawyer
   - Brig
   - Maintenance

@@ -33,11 +33,6 @@
   copyright: "Created by Rivgane for SS220"
   source: "https://github.com/SerbiaStrong-220"
 
-- files: ["you_see_her.ogg"]
-  license: "CC-BY-3.0"
-  copyright: "Created by Quantum_ for SS220"
-  source: "https://github.com/SerbiaStrong-220"
-
 - files: ["sakura.ogg"]
   license: "CC-BY-3.0"
   copyright: "Created by Quantum_ for SS220"
@@ -52,3 +47,18 @@
   license: "Custom"
   copyright: "The Settler by Chris Remo is used with special permission from the author, under the condition that the project remains non-commercial and open source. The author also requested that a link to his bandcamp be included: https://chrisremo.bandcamp.com/"
   source: "https://chrisremo.bandcamp.com/track/the-settler"
+
+- files: ["double-u.ogg"]
+  license: "Custom"
+  copyright: "Double U by QAntum. Track-specific license not documented."
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/813"
+
+- files: ["neon.ogg"]
+  license: "Custom"
+  copyright: "Neon by QAntum. Track-specific license not documented."
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/813"
+
+- files: ["running-in-short.ogg"]
+  license: "Custom"
+  copyright: "Running in short by QAntum feat Z.W.E.I.. Track-specific license not documented."
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/813"

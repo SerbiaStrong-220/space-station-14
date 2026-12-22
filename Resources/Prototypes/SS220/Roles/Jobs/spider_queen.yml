@@ -8,9 +8,9 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 1h
+      time: 5h
     - !type:OverallPlaytimeRequirement
-      time: 10h
+      time: 30h
 
 - type: job
   id: SpiderQueenServant

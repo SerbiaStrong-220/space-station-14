@@ -7,13 +7,13 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 10h
+      time: 50h
     - !type:RoleTimeRequirement
       role: JobParamedic
-      time: 2.5h
+      time: 10h
     - !type:RoleTimeRequirement
       role: JobBlueShield
-      time: 2.5h
+      time: 10h
   canBeAntag: false
   icon: JobIconRedWingsOfficer
   setPreference: false
