@@ -60,7 +60,10 @@ public sealed partial class ToggleableClothingSystem
             OnReplacementShutdown((ent.Owner, replacement), ref args);
     }
 
-    private bool HandleReplacement(EntityUid carrier, ToggleableClothingComponent toggleable, EntityUid wearer, EntityUid original)
+    private bool HandleReplacement(
+        Entity<ToggleableClothingComponent> carrier,
+        EntityUid wearer,
+        EntityUid original)
     {
         if (!TryComp<ToggleableClothingReplacementComponent>(carrier, out var replacement)
             || replacement.Storage.ContainedEntity != null
