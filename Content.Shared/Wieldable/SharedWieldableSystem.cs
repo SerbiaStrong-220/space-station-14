@@ -14,6 +14,7 @@ using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
+using Content.Shared.SS220.IgnoreWield;
 using Content.Shared.SS220.StuckOnEquip;
 using Content.Shared.Timing;
 using Content.Shared.Verbs;
@@ -27,7 +28,6 @@ using Content.Shared.Wieldable.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Collections;
 using Robust.Shared.Timing;
-using Content.Shared.SS220.IgnoreWield;
 
 namespace Content.Shared.Wieldable;
 

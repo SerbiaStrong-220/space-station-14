@@ -454,7 +454,7 @@
   description: uplink-holocigar-desc
   productEntity: Holocigar
   cost:
-    Telecrystal: 5
+    Telecrystal: 50
   categories: [ UplinkWearables ]
   dynamicsPrices:
     LightDynamic:
