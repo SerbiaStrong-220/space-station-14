@@ -303,7 +303,7 @@ public sealed class TextScreenSystem : VisualizerSystem<TextScreenVisualsCompone
             if (timer.PausedRemaining != null)
                 continue;
             //SS220-emergency-shuttle-departure-control end
-            
+
             if (timer.Target < _gameTiming.CurTime)
             {
                 OnTimerFinish(uid, screen);
