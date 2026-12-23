@@ -65,6 +65,7 @@
     - type: LegSweepMartialArtEffect
     - type: BonusDamageMartialArtEffect
   #SS220-blueshield-cqc end
+  economySalaryPrototype: SeniorStaff # SS220 Economy
 
 - type: startingGear
   id: BlueShieldGear

@@ -1,0 +1,99 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:ui="clr-namespace:Content.Client.SS220.Economy"
+                      Title="{Loc 'economy-eftpos-ui-title'}"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Resizable="False"
+                      SetSize="400 510" >
+    <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" Margin="15 5 15 0" >
+        <TabContainer Name="TabContainer" VerticalExpand="True" >
+            <!-- Payment tab -->
+            <BoxContainer Name="{Loc 'economy-eftpos-ui-payment-tab'}"
+                          Orientation="Vertical"
+                          Margin="6 6 6 0"
+                          HorizontalAlignment="Center" >
+                <Label Name="AmountToPayLabel"
+                       Text="{Loc 'economy-eftpos-ui-amount-default'}"
+                       HorizontalAlignment="Center" />
+                <Label Name="AmountToPay"
+                       HorizontalAlignment="Center"
+                       StyleClasses= "LabelBig" />
+                <Label Name="PaymentRecipient" HorizontalAlignment="Center" ClipText="True" />
+                <Label Name="PaymentStatus" HorizontalAlignment="Center" />
+                <BoxContainer Name="PaymentControls"
+                              Orientation="Vertical"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Bottom"
+                              VerticalExpand="True"
+                              Visible="False" >
+                    <Button Name="PaymentButton"
+                            Access="Public"
+                            MinWidth="220" MinHeight="44"
+                            HorizontalAlignment="Center"
+                            Margin="0 0 0 14"
+                            Text="{Loc 'economy-eftpos-ui-payment-use-held'}" />
+                    <BoxContainer Name="PinControls" Orientation="Vertical"
+                                  HorizontalAlignment="Center" >
+                        <ui:EconomyKeypad Name="Keypad" />
+                        <BoxContainer SeparationOverride="6" HorizontalAlignment="Center" Margin="0 6 0 0">
+                            <Button Name="CancelPaymentButton" SetSize="123 36" Text="{Loc 'economy-eftpos-ui-payment-cancel'}" />
+                            <Button Name="ConfirmPaymentButton" SetSize="123 36" Text="{Loc 'economy-eftpos-ui-payment-confirm'}" />
+                        </BoxContainer>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal"
+                                Margin="0 12"
+                                VerticalAlignment="Bottom"
+                                HorizontalAlignment="Center" >
+                        <Label Name="ReceiptPrintLabel"
+                            Text="{Loc 'economy-eftpos-ui-receipt-print-label'}"
+                            Margin="0 0 6 0" />
+                        <Button Name="PrintReceiptButton"
+                                Access="Public"
+                                SetSize="50 30"
+                                HorizontalAlignment="Right"
+                                Text="{Loc 'economy-eftpos-ui-receipt-print-no'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+            <!-- Settings tab -->
+            <BoxContainer Name="{Loc 'economy-eftpos-ui-settings-tab'}"
+                          Orientation="Vertical"
+                          Margin="6 6 6 6" >
+                <Label Name="PublishedPrice" Margin="0 0 0 6" />
+                <Label Name="AmountLabel"
+                       Text="{Loc 'economy-eftpos-ui-amount-label'}"
+                       Margin="0 0 4 0" />
+                <LineEdit Name="AmountLineEdit"
+                          PlaceHolder="0"
+                          MinWidth="60"
+                          Access="Public"
+                          Margin="0 6 0 6"/>
+                <Label Name="PriceHint" Margin="0 0 0 6" />
+                <BoxContainer SeparationOverride="6">
+                    <Button Name="SetAmountButton" HorizontalExpand="True" MinHeight="36"
+                            Text="{Loc 'economy-eftpos-ui-set-amount'}" />
+                    <Button Name="CardLockButton" HorizontalExpand="True" MinHeight="36"
+                            ToolTip="{Loc 'economy-eftpos-ui-card-lock-desc'}"
+                            Text="{Loc 'economy-eftpos-ui-card-lock-text'}" />
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal"
+                              Margin="0 6 0 0">
+                    <Label Name="AccountIdLabel"
+                           Text="{Loc 'economy-eftpos-ui-account-id-label'}"
+                           Margin="0 0 4 0" />
+                    <Label Name="AccountIdText"
+                           Text="{Loc 'economy-eftpos-ui-account-id-empty'}" />
+                </BoxContainer>
+                <Label Name="AccountNameLabel" />
+            </BoxContainer>
+        </TabContainer>
+        <BoxContainer Orientation="Vertical">
+            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
+                <Label Text="{Loc 'economy-eftpos-ui-window-flavor-left'}" StyleClasses="WindowFooterText" />
+                <Label Text="{Loc 'economy-eftpos-ui-window-flavor-right'}" StyleClasses="WindowFooterText"
+                       HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
+                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
+                       VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

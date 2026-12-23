@@ -1,0 +1,10 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<economy:EconomyBankTransactionRow xmlns="https://spacestation14.io"
+                                   xmlns:economy="clr-namespace:Content.Client.SS220.Economy"
+                                   Orientation="Vertical" HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+        <Label Name="TransactionDescription" HorizontalExpand="True" ClipText="True" />
+        <Label Name="TransactionAmount" />
+    </BoxContainer>
+    <Label Name="TransactionTime" />
+</economy:EconomyBankTransactionRow>

@@ -1,0 +1,68 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:ui="clr-namespace:Content.Client.SS220.Economy"
+                      Title="{Loc 'economy-atm-ui-title'}"
+                      SetSize="400 560"
+                      Resizable="False" >
+    <BoxContainer Orientation="Vertical"
+                  VerticalExpand="True"
+                  HorizontalExpand="True"
+                  VerticalAlignment="Stretch" >
+        <BoxContainer Orientation="Vertical"
+                      VerticalAlignment="Stretch"
+                      VerticalExpand="True"
+                      Margin="10 10 10 10" >
+            <BoxContainer Orientation="Vertical" >
+                <BoxContainer Name="AccountDataBox" Orientation="Vertical" >
+                    <Label Name="AccountIdLabel" />
+                    <Label Name="AccountOwnerNameLabel" />
+                    <Label Name="BalanceLabel" />
+                </BoxContainer>
+                <Label Name="StatusLabel" HorizontalAlignment="Center"/>
+            </BoxContainer>
+            <BoxContainer Name="InvalidCardOptionsBox"
+                          Orientation="Vertical"
+                          Visible="False"
+                          Margin="0 6" >
+                <Button Name="LinkButton"
+                        Access="Public"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 0"
+                        Text="{Loc 'economy-bank-ui-link-account'}"
+                        Visible="True" />
+                <Button Name="CreateButton"
+                        Access="Public"
+                        HorizontalAlignment="Center"
+                        Margin="0 0 0 0"
+                        Text="{Loc 'economy-bank-ui-create-account'}"
+                        Visible="False" />
+            </BoxContainer>
+            <BoxContainer Name="Withdrawal" Orientation="Vertical" Visible="False" SeparationOverride="6">
+                <controls:HighDivider Margin="0 6" />
+                <BoxContainer SeparationOverride="6">
+                    <Slider Name="WithdrawSlider" HorizontalExpand="True" Rounded="True" />
+                    <SpinBox Name="Amount" MinWidth="90" />
+                </BoxContainer>
+                <BoxContainer SeparationOverride="4">
+                    <Button Name="Quarter" Text="25%" HorizontalExpand="True" />
+                    <Button Name="Half" Text="50%" HorizontalExpand="True" />
+                    <Button Name="ThreeQuarters" Text="75%" HorizontalExpand="True" />
+                    <Button Name="All" Text="{Loc 'economy-atm-all'}" HorizontalExpand="True" />
+                </BoxContainer>
+                <Label Name="Remaining" HorizontalAlignment="Center" />
+                <ui:EconomyKeypad Name="Keypad" />
+                <Button Name="Withdraw" SetSize="252 36" Text="{Loc 'economy-atm-ui-withdraw-text'}" HorizontalAlignment="Center" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" >
+            <PanelContainer StyleClasses="LowDivider" />
+            <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom" >
+                <Label Text="{Loc 'economy-atm-ui-window-flavor-left'}" StyleClasses="WindowFooterText" Name="FlavorLeft" />
+                <Label Text="{Loc 'economy-atm-ui-window-flavor-right'}" StyleClasses="WindowFooterText"
+                       HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
+                <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
+                       VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19" Name="NTLogo" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

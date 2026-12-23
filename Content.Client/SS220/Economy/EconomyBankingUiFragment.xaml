@@ -1,0 +1,30 @@
+<ui:EconomyBankingUiFragment xmlns="https://spacestation14.io"
+                             xmlns:ui="clr-namespace:Content.Client.SS220.Economy"
+                             Orientation="Vertical"
+                             HorizontalExpand="True"
+                             VerticalExpand="True"
+                             Margin="8 8 8 8">
+    <Label Name="CardDefaultLabel"
+        Text="{Loc 'banking-program-ui-card-default'}"
+        Visible="True" />
+    <Label Name="CardAbsentLabel"
+        Text="{Loc 'banking-program-ui-card-absent'}"
+        Visible="False" />
+    <Label Name="CardInvalidLabel"
+        Text="{Loc 'banking-program-ui-card-invalid'}"
+        Visible="False" />
+    <BoxContainer Name="CardValidBox" Orientation="Vertical" VerticalExpand="True" Visible="False">
+        <BoxContainer SeparationOverride="6">
+            <Label Name="AccountIdLabel" HorizontalExpand="True" />
+            <Button Name="CopyAccount" Text="{Loc 'banking-program-copy'}" />
+        </BoxContainer>
+        <Label Name="AccountOwnerNameLabel" />
+        <Label Name="AccountBalanceLabel" />
+        <Label Text="{Loc 'banking-program-ui-history'}" Margin="0 10 0 3" />
+        <OptionButton Name="Filter" Margin="0 0 0 6" />
+        <Label Name="EmptyHistory" Text="{Loc 'banking-program-ui-history-empty'}" />
+        <ScrollContainer Name="HistoryScroll" VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="HistoryRows" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
+        </ScrollContainer>
+    </BoxContainer>
+</ui:EconomyBankingUiFragment>

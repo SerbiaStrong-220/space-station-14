@@ -1,0 +1,23 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<ui:EconomyKeypad xmlns="https://spacestation14.io"
+                   xmlns:ui="clr-namespace:Content.Client.SS220.Economy"
+                   Orientation="Vertical" HorizontalAlignment="Center">
+    <BoxContainer HorizontalAlignment="Center" Margin="0 0 0 4">
+        <Label Text="{Loc 'economy-atm-ui-pin-code-label'}" Margin="0 0 6 0" />
+        <Label Name="Mask" />
+    </BoxContainer>
+    <GridContainer Columns="3" Name="Keys" HSeparationOverride="6" VSeparationOverride="6" HorizontalAlignment="Center">
+        <Button SetSize="80 34" Name="Digit1" Text="1" />
+        <Button SetSize="80 34" Name="Digit2" Text="2" />
+        <Button SetSize="80 34" Name="Digit3" Text="3" />
+        <Button SetSize="80 34" Name="Digit4" Text="4" />
+        <Button SetSize="80 34" Name="Digit5" Text="5" />
+        <Button SetSize="80 34" Name="Digit6" Text="6" />
+        <Button SetSize="80 34" Name="Digit7" Text="7" />
+        <Button SetSize="80 34" Name="Digit8" Text="8" />
+        <Button SetSize="80 34" Name="Digit9" Text="9" />
+        <Button SetSize="80 34" Name="Clear" Text="{Loc 'economy-pin-clear'}" />
+        <Button SetSize="80 34" Name="Digit0" Text="0" />
+        <Button SetSize="80 34" Name="DeleteDigit" Text="⌫" ToolTip="{Loc 'economy-pin-backspace'}" />
+    </GridContainer>
+</ui:EconomyKeypad>
