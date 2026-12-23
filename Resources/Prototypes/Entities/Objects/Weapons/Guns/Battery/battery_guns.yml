@@ -262,7 +262,7 @@
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Battery/makeshift.rsi #SS220 resprite
   - type: BatteryAmmoProvider
-    proto: RedLaser
+    proto: RedMediumLaser #SS220-balance-update
     fireCost: 62.5
   - type: Battery
     maxCharge: 500
@@ -368,6 +368,7 @@
     tags:
     - Sidearm
     - LaserWeapon
+  - type: DnaLockable #SS220-dna-lock
 
 - type: entity
   name: pulse carbine
@@ -406,6 +407,7 @@
   - type: Battery
     maxCharge: 5000
     startingCharge: 5000
+  - type: DnaLockable #SS220-dna-lock
 
 - type: entity
   name: pulse rifle
@@ -442,6 +444,7 @@
   - type: Battery
     maxCharge: 40000
     startingCharge: 40000
+  - type: DnaLockable #SS220-dna-lock
 
 - type: entity
   name: laser cannon
@@ -765,9 +768,7 @@
   - type: Item
     size: Normal
     shape:
-# SS220-sec-gear-size-fix-start
-    - 0,0,2,1
-# SS220-sec-gear-size-fix-end
+    - 0,0,1,1
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/advancedlasergun.rsi
     layers:
@@ -795,9 +796,7 @@
     price: 63
   - type: Tag
     tags:
-# SS220-sec-gear-size-fix-start
-    - SecBeltEquip
-# SS220-sec-gear-size-fix-end
+    - Sidearm
     - LaserWeapon
 
 - type: entity
@@ -987,6 +986,10 @@
   - type: Battery
     maxCharge: 1200 # SS220-shotgun-battery
     startingCharge: 1200 # SS220-shotgun-battery
+  #SS220-dna-lock begin
+  - type: DnaLockable
+    job: Warden
+  #SS220-dna-lock end
 
 - type: entity
   name: energy magnum
@@ -1036,6 +1039,7 @@
   - type: BatterySelfRecharger
     autoRechargeRate: 48
     autoRechargePauseTime: 10
+  - type: DnaLockable #SS220-dna-lock
 
 - type: entity
   name: temperature gun
