@@ -27,5 +27,10 @@ public enum TextScreenVisuals : byte
     ///     Change text color on the entire screen
     ///     Expects a <see cref="Color"/>.
     /// </summary>
-    Color
+    Color,
+
+    //SS220-emergency-shuttle-departure-control begin
+    /// <summary>Fixed time remaining while paused.</summary>
+    PausedRemaining,
+    //SS220-emergency-shuttle-departure-control end
 }
