@@ -206,16 +206,6 @@ public abstract partial class SharedStationAiSystem : EntitySystem
     private void OnAiInRange(Entity<StationAiOverlayComponent> ent, ref InRangeOverrideEvent args)
     {
         args.Handled = true;
-
-        //SS220-station-ai-eye-speed begin
-        // The AI can open its eye's context menu outside camera coverage.
-        if (TryGetRemoteEye(args.User, out var eye) && eye == args.Target)
-        {
-            args.InRange = true;
-            return;
-        }
-        //SS220-station-ai-eye-speed end
-
         var targetXform = Transform(args.Target);
 
         // No cross-grid

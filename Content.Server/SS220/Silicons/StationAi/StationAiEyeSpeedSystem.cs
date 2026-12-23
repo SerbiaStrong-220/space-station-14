@@ -4,7 +4,6 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.SS220.Silicons.StationAi;
-using Content.Shared.Verbs;
 
 namespace Content.Server.SS220.Silicons.StationAi;
 
@@ -18,7 +17,6 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<StationAiEyeSpeedComponent, GetVerbsEvent<InnateVerb>>(OnGetVerbs);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, BoundUserInterfaceMessageAttempt>(OnUiOpenAttempt);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, StationAiEyeAttachedEvent>(OnEyeAttached);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, StationAiEyeDetachedEvent>(OnEyeDetached);
@@ -27,18 +25,6 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
         {
             subs.Event<BoundUIOpenedEvent>(OnUiOpened);
             subs.Event<StationAiSetEyeSpeedMessage>(OnSetSpeed);
-        });
-    }
-
-    private void OnGetVerbs(Entity<StationAiEyeSpeedComponent> ent, ref GetVerbsEvent<InnateVerb> args)
-    {
-        if (!args.CanComplexInteract || !TryGetEyeMovement(ent, out var eye) || args.Target != eye.Owner)
-            return;
-
-        args.Verbs.Add(new InnateVerb
-        {
-            Text = Loc.GetString("station-ai-eye-speed-title"),
-            Act = () => _ui.TryOpenUi(ent.Owner, StationAiEyeSpeedUiKey.Key, ent.Owner),
         });
     }
 
