@@ -15,6 +15,7 @@
       enum.SetSelectorUIKey.Key:
         type: SetSelectorBoundUserInterface
 
+- type: entity
   abstract: true
   parent: SetSelectorBase
   id: SetSelectorBriefcaseBase
