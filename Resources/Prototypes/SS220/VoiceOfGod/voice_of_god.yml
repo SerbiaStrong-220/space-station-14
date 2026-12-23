@@ -1,0 +1,74 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseItem
+  id: VoiceOfGodBook
+  name: Voice of God
+  description: A book that teaches its reader to command others with their voice. It vanishes after being read.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Misc/voice_of_god.rsi
+    state: book
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - Spellbook
+  - type: Spellbook
+    learnTime: 3
+    learnPermanently: true
+    spellActions:
+      ActionVoiceOfGod: null
+  - type: VoiceOfGodGrant
+
+- type: entity
+  parent: BaseAction
+  id: ActionVoiceOfGod
+  name: Voice of God
+  description: Speak a command to nearby humanoids. Once spoken, even a failed command requires three minutes to recharge.
+  components:
+  - type: Action
+    checkCanInteract: false
+    itemIconStyle: BigAction
+    icon:
+      sprite: SS220/Objects/Misc/voice_of_god.rsi
+      state: book
+  - type: InstantAction
+    event: !type:VoiceOfGodActionEvent
+  - type: VoiceOfGodAction
+    # Use lowercase phrases with е instead of ё.
+    commands:
+      на пол: Fall
+      лежать: Fall
+      упали: Fall
+      упал: Fall
+      на колени: Fall
+      мордой в пол: Fall
+      молчать: Silence
+      замолчи: Silence
+      заткнулись: Silence
+      тишина: Silence
+      усни: Sleep
+      спать: Sleep
+      заснули: Sleep
+      гори: Burn
+      сгори: Burn
+      прочь: Repulse
+      отвали: Repulse
+      вон: Repulse
+      умри: Die
+      сдохни: Die
+      боль: Die
+      блюй: Vomit
+      увы: Vomit
+      стошни: Vomit
+      скажи мое имя: SayName
+      как меня зовут: SayName
+      исцелись: Heal
+
+  - type: UserInterface
+    interfaces:
+      enum.VoiceOfGodUiKey.Key:
+        type: VoiceOfGodBoundUserInterface
+        interactionRange: 0
+        requireInputValidation: false
