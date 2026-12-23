@@ -152,7 +152,7 @@
   - type: Gun
     selectedMode: SemiAuto
     availableModes:
-      - SemiAuto
+    - SemiAuto
   - type: BatteryAmmoProvider
     proto: BulletBlasterBolt
     fireCost: 33.33
