@@ -16,7 +16,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Access.Systems;
 
-public abstract partial class SharedIdCardSystem : EntitySystem //SS220-wallet-id
+public abstract partial class SharedIdCardSystem : EntitySystem //SS220-floppa-ss13-items
 {
     [Dependency] private readonly IConfigurationManager _cfgManager = default!;
     [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
@@ -35,7 +35,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem //SS220-wallet-i
     public override void Initialize()
     {
         base.Initialize();
-        InitializeWalletId(); //SS220-wallet-id
+        InitializeWalletId(); //SS220-floppa-ss13-items
 
         SubscribeLocalEvent<IdCardComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<IdCardComponent, AfterAutoHandleStateEvent>(OnHandleState);
@@ -51,10 +51,10 @@ public abstract partial class SharedIdCardSystem : EntitySystem //SS220-wallet-i
         // When a player gets renamed their id card is renamed as well to match.
         // Unfortunately since TryFindIdCard will succeed if the entity is also a card this means that the card will
         // keep renaming itself unless we return early.
-        //SS220-wallet-id begin
+        //SS220-floppa-ss13-items begin
         // Renaming a card holder should also leave the contained card's name alone.
         if (HasComp<IdCardComponent>(ev.Uid) || HasComp<PdaComponent>(ev.Uid) || HasComp<WalletIdComponent>(ev.Uid))
-        //SS220-wallet-id end
+        //SS220-floppa-ss13-items end
             return;
 
         if (TryFindIdCard(ev.Uid, out var idCard))
@@ -135,7 +135,7 @@ public abstract partial class SharedIdCardSystem : EntitySystem //SS220-wallet-i
             return true;
         }
 
-        return TryGetWalletId(uid, out idCard); //SS220-wallet-id
+        return TryGetWalletId(uid, out idCard); //SS220-floppa-ss13-items
     }
 
     /// <summary>
