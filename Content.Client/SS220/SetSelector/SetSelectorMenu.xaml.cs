@@ -19,9 +19,9 @@ public sealed partial class SetSelectorMenu : FancyWindow
     [Dependency] private IPrototypeManager _proto = default!;
 
     private readonly SpriteSystem _sprite;
-    private readonly List<SelectableSet> _setControls = new();
-    private readonly List<ProtoId<SelectableSetPrototype>> _selectedSets = new();
-    private List<ProtoId<SelectableSetPrototype>> _setIds = new();
+    private readonly List<SelectableSet> _setControls = [];
+    private readonly List<ProtoId<SelectableSetPrototype>> _selectedSets = [];
+    private List<ProtoId<SelectableSetPrototype>> _setIds = [];
     private int _maxSelected;
 
     public event Action<ProtoId<SelectableSetPrototype>[]>? OnApprove;

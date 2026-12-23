@@ -14,7 +14,7 @@ public sealed partial class SetSelectorComponent : Component
     /// List of sets available for selection
     /// </summary>
     [DataField, AutoNetworkedField]
-    public List<ProtoId<SelectableSetPrototype>> PossibleSets = new();
+    public List<ProtoId<SelectableSetPrototype>> PossibleSets = [];
 
     [DataField]
     public SoundCollectionSpecifier ApproveSound = new("storageRustle");
