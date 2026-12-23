@@ -126,7 +126,9 @@ public sealed partial class MalfAiStationModulesSystem : EntitySystem
             return;
         }
 
-        if (!apc.MainBreakerEnabled || _battery.GetCharge(target) <= 0f)
+        if (!apc.MainBreakerEnabled ||
+            !TryComp<PowerNetworkBatteryComponent>(target, out var networkBattery) || !networkBattery.Enabled ||
+            _battery.GetCharge(target) <= 0f)
         {
             _popup.PopupEntity(Loc.GetString(HackNoPower), performer, performer);
             return;

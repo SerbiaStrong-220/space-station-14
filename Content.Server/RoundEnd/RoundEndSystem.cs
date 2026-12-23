@@ -267,7 +267,7 @@ namespace Content.Server.RoundEnd
             if (!forceRecall && (CantRecall || _cooldownTokenSource != null || _blockedCallRecall)) // SS220-MIT-evac-vote
                 return;
 
-            if (_countdownTokenSource == null)
+            if (_countdownTokenSource == null || _shuttle.EmergencyShuttleArrived) //SS220-emergency-shuttle-departure-control
                 return;
 
             _countdownTokenSource.Cancel();

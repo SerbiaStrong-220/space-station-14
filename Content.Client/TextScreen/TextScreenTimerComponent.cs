@@ -10,5 +10,6 @@ public sealed partial class TextScreenTimerComponent : Component
 {
     [DataField("targetTime", customTypeSerializer: typeof(TimeOffsetSerializer))]
     public TimeSpan Target = TimeSpan.Zero;
+    public TimeSpan? PausedRemaining; //SS220-emergency-shuttle-departure-control
     public Dictionary<string, string?> LayerStatesToDraw = new();
 }
