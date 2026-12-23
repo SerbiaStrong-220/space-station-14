@@ -33,21 +33,7 @@ public sealed partial class MoodSystem
             CableCuttingFinishedEvent or WeldFinishedEvent))
             return;
 
-        args.Cancelled = TryRefuseWork(ent);
-    }
-
-    /// <summary>
-    /// Starts the cooldown only after an actual refusal, not after every attempt.
-    /// </summary>
-    private bool TryRefuseWork(Entity<MoodComponent> ent)
-    {
-        if (!ent.Comp.Active || ent.Comp.MentalState != SanityLevel.Insane ||
-            _timing.CurTime < ent.Comp.NextRefusal || !_random.Prob(ent.Comp.RefusalChance))
-            return false;
-
-        ent.Comp.NextRefusal = _timing.CurTime + ent.Comp.RefusalCooldown;
-        _popup.PopupEntity(Loc.GetString("mood-too-tired"), ent, ent);
-        return true;
+        args.Cancelled = IsWorkBlocked(ent);
     }
 
     private void OnLatheQueue(Entity<MoodComponent> ent, ref MoodLatheQueueEvent args)
@@ -55,7 +41,7 @@ public sealed partial class MoodSystem
         if (args.Cancelled || !ent.Comp.Active || !HasComp<MoodLatheBonusComponent>(args.Lathe))
             return;
 
-        if (TryRefuseWork(ent))
+        if (IsWorkBlocked(ent))
         {
             args.Cancelled = true;
             return;

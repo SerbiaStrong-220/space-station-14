@@ -1,8 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Shared.Atmos.Rotting;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared.Fluids.Components;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -49,16 +47,7 @@ public sealed partial class MoodComponent : Component
     public TimeSpan NextUpdate;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan NextRefusal;
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextInspection;
-
-    [DataField]
-    public TimeSpan RefusalCooldown = TimeSpan.FromSeconds(10);
-
-    [DataField]
-    public float RefusalChance = 0.03f;
 
     [DataField]
     public float MaterialSavingChance = 0.01f;
@@ -120,9 +109,4 @@ public sealed partial class MoodComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextEnvironmentUpdate;
 
-    [ViewVariables]
-    public HashSet<Entity<PuddleComponent>> NearbyPuddles = new();
-
-    [ViewVariables]
-    public HashSet<Entity<RottingComponent>> NearbyRotting = new();
 }

@@ -53,12 +53,18 @@ public sealed partial class MoodSystem : EntitySystem
         SubscribeLocalEvent<MoodComponent, IngestingEvent>(OnIngesting);
         SubscribeLocalEvent<MoodComponent, MoodAlertEvent>(OnAlert);
         SubscribeLocalEvent<InteractionPopupComponent, InteractionSuccessEvent>(OnSocialInteraction);
+        InitializeEpisodes();
         InitializeWork();
         InitializeEnvironment();
     }
 
     private void OnStartup(Entity<MoodComponent> ent, ref ComponentStartup args)
     {
+        EnsureComp<MoodVisualMemoryComponent>(ent);
+        ent.Comp.NextEnvironmentUpdate = _timing.CurTime + EnvironmentInterval;
+        var episode = EnsureComp<MoodEpisodeComponent>(ent);
+        episode.NextUpdate = _timing.CurTime + EpisodeUpdateInterval;
+        episode.NextCheck = _timing.CurTime + episode.CheckInterval;
         if (TryComp<HungerComponent>(ent, out var hunger))
             UpdateHunger(ent, hunger.CurrentThreshold);
         if (TryComp<DamageableComponent>(ent, out var damage))
@@ -116,6 +122,13 @@ public sealed partial class MoodSystem : EntitySystem
         ent.Comp.Active = args.NewMobState != MobState.Dead;
         ent.Comp.NextUpdate = _timing.CurTime + ent.Comp.UpdateInterval;
         ent.Comp.EnvironmentDirty = true;
+        ent.Comp.NextEnvironmentUpdate = _timing.CurTime + EnvironmentInterval;
+        if (TryComp<MoodEpisodeComponent>(ent, out var episode))
+        {
+            episode.NextUpdate = _timing.CurTime + EpisodeUpdateInterval;
+            episode.NextCheck = _timing.CurTime + episode.CheckInterval;
+            episode.RecoveryProgress = TimeSpan.Zero;
+        }
         if (ent.Comp.Active)
         {
             if (TryComp<HungerComponent>(ent, out var hunger))

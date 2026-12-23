@@ -9,5 +9,7 @@ public sealed partial class LatheProducingComponent
     /// <summary>
     /// Keeps the in-flight reservation alive after the last item removes its batch from the queue.
     /// </summary>
-    public LatheRecipeBatch? MoodBatch;
+    public LatheRecipeBatch? CurrentBatch;
+
+    public bool ProductionPaused;
 }

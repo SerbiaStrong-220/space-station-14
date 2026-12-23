@@ -1,0 +1,14 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'lathe-order-confirm-title'}"
+                      Resizable="False">
+    <BoxContainer Orientation="Vertical" SetWidth="420" Margin="12" SeparationOverride="12">
+        <RichTextLabel Name="Question"/>
+        <RichTextLabel Name="Materials"/>
+        <RichTextLabel Text="{Loc 'lathe-order-confirm-warning'}"/>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Button Name="Cancel" Text="{Loc 'lathe-order-confirm-back'}" HorizontalExpand="True"/>
+            <Button Name="Confirm" Text="{Loc 'lathe-order-confirm-create'}" HorizontalExpand="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

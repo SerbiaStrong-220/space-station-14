@@ -6,8 +6,11 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.Lathe.Components;
 using Content.Server.Lathe;
 using Content.Server.Materials;
+using Content.Server.Fluids.EntitySystems;
 using Content.Server.SS220.Mood.Systems;
 using Content.Shared.Alert;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Lathe;
 using Content.Shared.Materials;
@@ -15,6 +18,8 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Nutrition;
+using Content.Shared.Power;
+using Content.Shared.SS220.Lathe.Components;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.SS220.ChangeSpeedDoAfters.Events;
 using Content.Shared.SS220.Mood.Components;
@@ -25,6 +30,8 @@ using Content.Shared.Tools.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -45,6 +52,21 @@ public sealed class MoodSystemTest : GameTest
   - type: Alerts
   - type: DoAfter
   - type: MovementSpeedModifier
+
+- type: entity
+  id: MoodCoreMedicalDummy
+  parent: MoodCoreDummy
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      medicine:
+        maxVol: 100
+  - type: Metabolizer
+    stages: [Bloodstream]
+    solutions:
+      Bloodstream:
+        solutionName: medicine
+        solutionOnBody: false
 
 - type: entity
   id: MoodCoreHungerDummy
@@ -274,7 +296,7 @@ public sealed class MoodSystemTest : GameTest
             SEntMan.EventBus.RaiseLocalEvent(actor, beforeDoAfter);
             Assert.That(beforeDoAfter.Args.DelayModifier, Is.EqualTo(1.25f));
 
-            state.RefusalChance = 1f;
+            SComp<MoodEpisodeComponent>(actor).Stage = MoodEpisodeStage.Depressive;
             var work = new DoAfterArgs(SEntMan, actor, 1f, new SimpleToolDoAfterEvent(), null) { Broadcast = true };
             Assert.That(SEntMan.System<SharedDoAfterSystem>().TryStartDoAfter(work), Is.False);
             Assert.That(SComp<DoAfterComponent>(actor).DoAfters, Is.Empty);
@@ -297,10 +319,160 @@ public sealed class MoodSystemTest : GameTest
     }
 
     [Test]
+    public async Task VisibleSceneMemoryAndAdaptation()
+    {
+        var testMap = await Pair.CreateTestMap();
+        var maps = SEntMan.System<SharedMapSystem>();
+        var fluids = SEntMan.System<PuddleSystem>();
+        var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+        var timing = Server.ResolveDependency<IGameTiming>();
+        var grid = testMap.Tile.GridUid;
+        var origin = testMap.Tile.GridIndices;
+        EntityUid actor = default;
+        EntityUid puddle = default;
+        float afterFirstSight = 0f;
+        float afterNewBlood = 0f;
+
+        await Server.WaitAssertion(() =>
+        {
+            var gridComponent = SComp<MapGridComponent>(grid);
+            for (var x = 0; x < 4; x++)
+            {
+                for (var y = 0; y < 4; y++)
+                    maps.SetTile((grid, gridComponent), origin + new Vector2i(x, y), new Tile(1));
+            }
+            actor = SSpawnAtPosition("MoodCoreDummy", maps.GridTileToLocal(grid, gridComponent, origin));
+            SComp<MoodComponent>(actor).NextUpdate = timing.CurTime + TimeSpan.FromDays(1);
+            var memory = SComp<MoodVisualMemoryComponent>(actor);
+            memory.PartialHabituation = TimeSpan.FromSeconds(2);
+            memory.FullHabituation = TimeSpan.FromSeconds(4);
+            Assert.That(fluids.TrySpillAt(maps.GridTileToLocal(grid, gridComponent, origin + new Vector2i(1, 0)),
+                new Solution("Blood", 20), out puddle), Is.True);
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            afterFirstSight = SComp<MoodComponent>(actor).Sanity;
+            Assert.That(afterFirstSight, Is.EqualTo(96f).Within(0.01f));
+            Assert.That(SComp<MoodComponent>(actor).Score, Is.EqualTo(-6f).Within(0.01f));
+            Assert.That(solutions.TryGetSolution(puddle, "puddle", out var source, out _), Is.True);
+            var split = solutions.SplitSolution(source.Value, 10);
+            Assert.That(fluids.TrySpillAt(maps.GridTileToLocal(grid, SComp<MapGridComponent>(grid),
+                origin + new Vector2i(1, 1)), split, out _), Is.True);
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodComponent>(actor).Sanity, Is.EqualTo(afterFirstSight).Within(0.01f),
+                "Splitting already seen blood into a neighboring tile must not cause another shock.");
+            Assert.That(fluids.TrySpillAt(maps.GridTileToLocal(grid, SComp<MapGridComponent>(grid),
+                origin + new Vector2i(2, 1)), new Solution("Blood", 20), out _), Is.True);
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            afterNewBlood = SComp<MoodComponent>(actor).Sanity;
+            Assert.That(afterNewBlood, Is.LessThan(afterFirstSight), "New visible blood can still cause additional shock.");
+        });
+        await Pair.RunSeconds(3.1f);
+        await Server.WaitAssertion(() =>
+        {
+            var state = SComp<MoodComponent>(actor);
+            Assert.That(state.Sanity, Is.EqualTo(afterNewBlood).Within(0.01f));
+            Assert.That(Math.Abs(state.Score), Is.LessThan(3f), "Continuous observation weakens the mood penalty.");
+            SEntMan.System<SharedTransformSystem>().SetCoordinates(actor,
+                maps.GridTileToLocal(grid, SComp<MapGridComponent>(grid), origin + new Vector2i(30, 30)));
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodVisualMemoryComponent>(actor).HasVisibleScene, Is.False);
+            SEntMan.System<SharedTransformSystem>().SetCoordinates(actor,
+                maps.GridTileToLocal(grid, SComp<MapGridComponent>(grid), origin));
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodComponent>(actor).Sanity, Is.EqualTo(afterNewBlood).Within(0.01f),
+                "Returning to the same remembered scene does not replay its shock.");
+        });
+    }
+
+    [Test]
+    public async Task EpisodeProgressionAndMetabolicTreatment()
+    {
+        var actor = await Spawn("MoodCoreMedicalDummy");
+        var mood = SEntMan.System<SharedMoodSystem>();
+        var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+        var timing = Server.ResolveDependency<IGameTiming>();
+
+        await Server.WaitAssertion(() =>
+        {
+            var state = SComp<MoodComponent>(actor);
+            mood.TryAdjustSanity(actor, -state.Sanity);
+            // Isolate episode transitions from passive mood drift; treatment still uses real metabolism and game time.
+            state.NextUpdate = timing.CurTime + TimeSpan.FromDays(1);
+            var episode = SComp<MoodEpisodeComponent>(actor);
+            episode.MaximumChance = 1f;
+            episode.InitialDeepeningChance = 1f;
+            episode.MaximumDeepeningChance = 1f;
+            episode.CheckInterval = TimeSpan.FromSeconds(1);
+            episode.DeepeningDelay = TimeSpan.FromSeconds(1);
+            episode.RequiredTreatment = TimeSpan.FromSeconds(4);
+            episode.RecoveryDuration = TimeSpan.FromSeconds(2);
+            episode.NextCheck = timing.CurTime;
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodEpisodeComponent>(actor).Stage, Is.EqualTo(MoodEpisodeStage.Depressive));
+        });
+        await Pair.RunSeconds(1.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodEpisodeComponent>(actor).Stage, Is.EqualTo(MoodEpisodeStage.Deep));
+            mood.TryAdjustSanity(actor, 80f);
+        });
+        await Pair.RunSeconds(3.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodEpisodeComponent>(actor).Stage, Is.EqualTo(MoodEpisodeStage.Deep),
+                "Restoring sanity alone does not clear a deep episode.");
+            Assert.That(solutions.TryGetSolution(actor, "medicine", out var medicine, out _), Is.True);
+            Assert.That(solutions.TryAddReagent(medicine.Value, "Psicodine", 0.25), Is.True);
+        });
+        await Pair.RunSeconds(2.1f);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SComp<MoodEpisodeComponent>(actor).TreatmentProgress, Is.EqualTo(TimeSpan.Zero),
+                "A trace dose below the therapeutic condition must not count as treatment.");
+            Assert.That(solutions.TryGetSolution(actor, "medicine", out var medicine, out _), Is.True);
+            Assert.That(solutions.TryAddReagent(medicine.Value, "Psicodine", 10), Is.True);
+        });
+        await Pair.RunSeconds(2.1f);
+        await Server.WaitAssertion(() =>
+        {
+            var episode = SComp<MoodEpisodeComponent>(actor);
+            Assert.That(episode.Stage, Is.EqualTo(MoodEpisodeStage.Deep), "A dose does not immediately cure an episode.");
+            Assert.That(episode.TreatmentProgress, Is.GreaterThan(TimeSpan.Zero));
+            Assert.That(episode.TreatmentProgress.TotalSeconds, Is.LessThanOrEqualTo(2.2));
+        });
+        await Pair.RunSeconds(6.1f);
+        await Server.WaitAssertion(() =>
+        {
+            var episode = SComp<MoodEpisodeComponent>(actor);
+            Assert.That(episode.Stage, Is.EqualTo(MoodEpisodeStage.None));
+            Assert.That(episode.TreatmentProgress, Is.EqualTo(TimeSpan.Zero), "Treatment credit belongs to the ended episode.");
+            Assert.That(SComp<MoodComponent>(actor).Sanity, Is.LessThanOrEqualTo(episode.TreatmentSanityCap));
+        });
+    }
+
+    [Test]
     public async Task LatheReservationsCancellationAndPerItemSaving()
     {
         var actor = await Spawn("MoodCoreDummy");
         var lathe = await Spawn("MoodCoreLathe");
+        var operatorWithoutMood = await Spawn(null);
         var mood = SEntMan.System<SharedMoodSystem>();
         var lathes = SEntMan.System<LatheSystem>();
         var materials = SEntMan.System<MaterialStorageSystem>();
@@ -337,6 +509,52 @@ public sealed class MoodSystemTest : GameTest
             Assert.That(lathes.TryStartProducing(lathe), Is.True);
             lathes.FinishProducing(lathe);
             Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(8050), "Anonymous orders have no mood bonus.");
+            var machine = SComp<LatheComponent>(lathe);
+            SEntMan.EnsureComponent<LatheOrderConfirmationComponent>(lathe);
+            SEntMan.RemoveComponent<MoodLatheBonusComponent>(lathe);
+            Assert.That(SEntMan.HasComponent<MoodComponent>(operatorWithoutMood), Is.False);
+            Assert.That(lathes.TryPrepareOrder((lathe, machine), operatorWithoutMood, recipe.ID, 2, out var firstOffer), Is.True);
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(8050), "An offer is not a paid order.");
+            Assert.That(lathes.TryPrepareOrder((lathe, machine), operatorWithoutMood, recipe.ID, 2, out var offer), Is.True);
+            Assert.That(lathes.TryConfirmOrder((lathe, machine), operatorWithoutMood, firstOffer.Token), Is.False,
+                "A replacement offer invalidates the previous confirmation.");
+            Assert.That(lathes.TryConfirmOrder((lathe, machine), actor, offer.Token), Is.False,
+                "A different operator cannot confirm someone else's order.");
+            Assert.That(lathes.TryConfirmOrder((lathe, machine), operatorWithoutMood, offer.Token), Is.True,
+                "Confirmation must work without mood on either the machine or the operator.");
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(6050));
+            Assert.That(lathes.TryConfirmOrder((lathe, machine), operatorWithoutMood, offer.Token), Is.False);
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(6050), "Replays must not charge twice.");
+            cancel = new LatheDeleteRequestMessage(0) { Actor = operatorWithoutMood };
+            lathes.OnLatheDeleteRequestMessage(lathe, machine, ref cancel);
+            var abort = new LatheAbortFabricationMessage { Actor = operatorWithoutMood };
+            lathes.OnLatheAbortFabricationMessage(lathe, machine, ref abort);
+            Assert.That(machine.CurrentRecipe, Is.Not.Null);
+            Assert.That(machine.Queue, Has.Count.EqualTo(1));
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(6050));
+
+            var reservation = SComp<LatheProducingComponent>(lathe).CurrentBatch;
+            var lostPower = new PowerChangedEvent(false, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(lathe, ref lostPower);
+            Assert.That(SComp<LatheProducingComponent>(lathe).ProductionPaused, Is.True);
+            lathes.FinishProducing(lathe);
+            Assert.That(SComp<LatheProducingComponent>(lathe).CurrentBatch, Is.SameAs(reservation));
+            Assert.That(machine.Queue, Has.Count.EqualTo(1));
+            var restoredPower = new PowerChangedEvent(true, 0f);
+            SEntMan.EventBus.RaiseLocalEvent(lathe, ref restoredPower);
+            Assert.That(SComp<LatheProducingComponent>(lathe).ProductionPaused, Is.False);
+            lathes.FinishProducing(lathe);
+            lathes.FinishProducing(lathe);
+            Assert.That(machine.CurrentRecipe, Is.Null);
+            Assert.That(machine.Queue, Is.Empty);
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(6050));
+
+            Assert.That(lathes.TryPrepareOrder((lathe, machine), operatorWithoutMood, recipe.ID, 1, out offer), Is.True);
+            machine.MaterialUseMultiplier *= 0.5f;
+            Assert.That(lathes.TryConfirmOrder((lathe, machine), operatorWithoutMood, offer.Token), Is.False);
+            Assert.That(materials.GetMaterialAmount(lathe, "Steel"), Is.EqualTo(6050), "A changed price requires a new offer.");
+            machine.MaterialUseMultiplier *= 2f;
+
             // Clean up products created by the real fabrication system, not GameTest spawn helpers.
             var products = SEntMan.AllEntityQueryEnumerator<MetaDataComponent>();
             while (products.MoveNext(out var uid, out var meta))

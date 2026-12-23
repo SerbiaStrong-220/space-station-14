@@ -72,6 +72,8 @@ public sealed partial class MoodSystem
         AppendReportLine(report, "mood-report-mood", Loc.GetString($"mood-feeling-{ent.Comp.Mood}"),
             ent.Comp.Mood < MoodLevel.Indifferent ? Color.OrangeRed :
             ent.Comp.Mood == MoodLevel.Indifferent ? Color.Gray : Color.LightGreen);
+        if (TryComp<MoodEpisodeComponent>(ent, out var episode) && episode.Stage != MoodEpisodeStage.None)
+            AppendReportLine(report, "mood-report-episode", Loc.GetString($"mood-episode-feeling-{episode.Stage}"), Color.OrangeRed);
         report.AddText("\n");
         report.PushColor(Color.LightBlue);
         report.AddText(Loc.GetString("mood-report-modifiers"));

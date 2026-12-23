@@ -306,6 +306,10 @@ public sealed partial class LatheMenu : FancyWindow
                 child.SetIndex(idx);
                 child.SetDisplayControl(GetRecipeDisplayControl(recipe));
             }
+            //SS220-lathe begin
+            if (QueueList.GetChild(idx) is QueuedRecipeControl queued)
+                queued.SetCanCancelOrder(_canCancelOrders);
+            //SS220-lathe end
             idx++;
         }
 

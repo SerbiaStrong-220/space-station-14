@@ -181,6 +181,21 @@ public sealed partial class SharedMoodSystem : EntitySystem
         UpdateState(ent);
     }
 
+    /// <summary>
+    /// Updates a variable-strength cause without creating another status effect or changing its lifetime.
+    /// </summary>
+    public bool TrySetMoodletChange(Entity<MoodComponent?> ent, string category, float change)
+    {
+        if (_net.IsClient || !float.IsFinite(change) || !Resolve(ent.Owner, ref ent.Comp, false) ||
+            !ent.Comp.Active || !ent.Comp.Moodlets.TryGetValue(category, out var effect) ||
+            !TryComp<MoodletComponent>(effect, out var moodlet) || TerminatingOrDeleted(effect))
+            return false;
+
+        moodlet.Change = change;
+        Recalculate((ent.Owner, ent.Comp));
+        return true;
+    }
+
     private void UpdateState(Entity<MoodComponent> ent)
     {
         var previous = ent.Comp.MentalState;

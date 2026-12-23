@@ -133,3 +133,13 @@
     category: smell
     change: -4
     description: mood-moodlet-BadSmell
+
+- type: entity
+  id: MoodletVisualHorror
+  parent: BaseMoodlet
+  components:
+  - type: Moodlet
+    category: visual-horror
+    change: -2
+    duration: 120
+    description: mood-moodlet-VisualHorror
