@@ -4,7 +4,7 @@ using Content.Shared.SS220.Silicons.StationAi;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
-namespace Content.Client.SS220.Silicons.StationAi;
+namespace Content.Client.SS220.Silicons.StationAi.UI;
 
 [UsedImplicitly]
 public sealed class StationAiEyeSpeedBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
@@ -17,7 +17,12 @@ public sealed class StationAiEyeSpeedBoundUserInterface(EntityUid owner, Enum ui
         base.Open();
 
         _window = this.CreateWindow<StationAiEyeSpeedWindow>();
-        _window.OnApply += speed => SendMessage(new StationAiSetEyeSpeedMessage(speed, ++_lastRequestId));
+        _window.OnApply += SendSpeed;
+    }
+
+    private void SendSpeed(float speed)
+    {
+        SendMessage(new StationAiSetEyeSpeedMessage(speed, ++_lastRequestId));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
