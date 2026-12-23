@@ -36,7 +36,7 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
         RobustXamlLoader.Load(this);
 
         var style = new StationAiEyeSpeedStyle();
-        Stylesheet = style.Create(_stylesheetManager.SheetSpace, _resourceCache);
+        Stylesheet = style.Create(_stylesheetManager.SheetSystem, _resourceCache);
         Eye.SetFromSpriteSpecifier(style.Eye);
         Scanlines.DisplayRect.Stretch = TextureRect.StretchMode.Scale;
         Scanlines.SetFromSpriteSpecifier(style.Scanlines);
@@ -78,8 +78,8 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
         CloseButton.OnPressed += _ => Close();
         SetStepButtonDisabled(DecreaseButton, true);
         SetStepButtonDisabled(IncreaseButton, true);
-        DecreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value - StationAiEyeSpeedComponent.SpeedStep);
-        IncreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value + StationAiEyeSpeedComponent.SpeedStep);
+        DecreaseButton.OnPressed += _ => StepSpeed(-1);
+        IncreaseButton.OnPressed += _ => StepSpeed(1);
         MinimumButton.OnPressed += _ => ApplySpeed(SpeedSlider.MinValue);
         StandardButton.OnPressed += _ =>
         {
@@ -110,6 +110,11 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
             SpeedSlider.SetValueWithoutEvent(state.Speed);
 
         UpdateDisplay(!SpeedInput.HasKeyboardFocus());
+    }
+
+    private void StepSpeed(int direction)
+    {
+        ApplySpeed(SpeedSlider.Value + direction * StationAiEyeSpeedComponent.SpeedStep);
     }
 
     private void ApplySpeed(float speed)
@@ -155,7 +160,7 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
         base.MouseWheel(args);
 
         if (SpeedInput.HasKeyboardFocus() && SpeedInput.GlobalRect.Contains(args.GlobalPosition))
-            ApplySpeed(SpeedSlider.Value + Math.Sign(args.Delta.Y) * StationAiEyeSpeedComponent.SpeedStep);
+            StepSpeed(Math.Sign(args.Delta.Y));
     }
 
     private sealed class TickFill(Texture texture, StationAiEyeSpeedWindow panel) : StyleBox

@@ -54,8 +54,12 @@ public sealed class StationAiEyeSpeedStyle : QuickStyle
         var grip = StrechedStyleBoxTexture(gripTexture);
         grip.SetContentMarginOverride(StyleBox.Margin.Horizontal, gripTexture.Width / 2f);
 
+        // The panel sprite already contains the slider track and outline.
+        var emptyTrack = new StyleBoxEmpty();
         Builder
             .Element<Slider>()
+            .Prop(Slider.StylePropertyBackground, emptyTrack)
+            .Prop(Slider.StylePropertyForeground, emptyTrack)
             .Prop(Slider.StylePropertyGrabber, grip);
 
         AddButtonStyle("EyeSpeedClose", "close");
@@ -77,6 +81,7 @@ public sealed class StationAiEyeSpeedStyle : QuickStyle
 
         Builder
             .Element<Button>()
+            .Class(Button.StyleClassButton)
             .Pseudo(Button.StylePseudoClassDisabled)
             .Child<Label>()
             .Prop(Label.StylePropertyFontColor, Color.FromHex("#71858D"));
