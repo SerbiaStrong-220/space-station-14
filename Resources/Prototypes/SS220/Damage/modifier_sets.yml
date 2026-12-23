@@ -210,8 +210,8 @@
 - type: damageModifierSet
   id: Nucleation
   coefficients:
-    Blunt: 2
-    Slash: 2
-    Piercing: 2
-    Heat: 0.5
-    Shock: 0.5
+    Blunt: 1.3
+    Slash: 1.3
+    Piercing: 1.3
+    Heat: 0.7
+    Shock: 0.7
