@@ -431,7 +431,7 @@ public sealed partial class EmergencyShuttleSystem
         RaiseLocalEvent(ref attempt);
         if (attempt.Cancelled)
             return false;
-        
+
         _departureHolds.Remove(AdminDepartureHoldSource); //SS220-emergency-shuttle-departure-control
 
         _logger.Add(LogType.EmergencyShuttle, LogImpact.High, $"Emergency shuttle launch authorized");
