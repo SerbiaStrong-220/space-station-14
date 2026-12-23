@@ -18,13 +18,11 @@
       enum.SetSelectorUIKey.Key:
         type: SetSelectorBoundUserInterface
 
-- type: entity
-  id: SetSelectorBriefcaseBase
-  parent: SetSelectorBase
   abstract: true
+  parent: SetSelectorBase
+  id: SetSelectorBriefcaseBase
   components:
   - type: Sprite
-    sprite: SS220/Objects/Storage/Briefcases/weapon_case_large.rsi
     layers:
     - state: icon
     - state: locked
