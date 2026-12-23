@@ -19,7 +19,7 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
 {
     [Dependency] private IResourceCache _resources = default!;
 
-    private const float Step = 0.1f;
+    private static readonly string SpeedFormat = $"F{StationAiEyeSpeedComponent.SpeedDecimals}";
 
     private StationAiEyeSpeedState? _state;
     private float? _pendingSpeed;
@@ -55,8 +55,8 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
             SpeedInput.ReleaseKeyboardFocus();
         };
         SpeedInput.OnFocusExit += _ => UpdateDisplay();
-        DecreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value - Step);
-        IncreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value + Step);
+        DecreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value - StationAiEyeSpeedComponent.SpeedStep);
+        IncreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value + StationAiEyeSpeedComponent.SpeedStep);
         MinimumButton.OnPressed += _ => ApplySpeed(SpeedSlider.MinValue);
         StandardButton.OnPressed += _ =>
         {
@@ -99,7 +99,7 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
     private void UpdateDisplay()
     {
         var speed = SpeedSlider.Value;
-        SpeedInput.Text = speed.ToString("F1", CultureInfo.InvariantCulture);
+        SpeedInput.Text = speed.ToString(SpeedFormat, CultureInfo.InvariantCulture);
         MinimumButton.Pressed = speed == SpeedSlider.MinValue;
         StandardButton.Pressed = speed == _state?.StandardSpeed;
         MaximumButton.Pressed = speed == SpeedSlider.MaxValue;
@@ -114,6 +114,6 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
         base.MouseWheel(args);
 
         if (SpeedInput.HasKeyboardFocus() && SpeedInput.GlobalRect.Contains(args.GlobalPosition))
-            ApplySpeed(SpeedSlider.Value + Math.Sign(args.Delta.Y) * Step);
+            ApplySpeed(SpeedSlider.Value + Math.Sign(args.Delta.Y) * StationAiEyeSpeedComponent.SpeedStep);
     }
 }

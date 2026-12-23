@@ -8,6 +8,11 @@ namespace Content.Shared.Silicons.StationAi;
 
 public abstract partial class SharedStationAiSystem
 {
+    private void InitializeEyeSpeed()
+    {
+        SubscribeLocalEvent<StationAiHeldComponent, IntrinsicUIOpenAttemptEvent>(OnEyeSpeedUiAttempt);
+    }
+
     private void OnEyeSpeedUiAttempt(Entity<StationAiHeldComponent> ent, ref IntrinsicUIOpenAttemptEvent args)
     {
         if (args.Key is StationAiEyeSpeedUiKey.Key && (!ValidateAi((ent.Owner, ent.Comp)) || !TryGetRemoteEye(ent, out _)))
