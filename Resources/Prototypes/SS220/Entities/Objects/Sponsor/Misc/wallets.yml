@@ -16,6 +16,11 @@
       - IdCard
       tags:
       - Paper
+  - type: Sprite
+    state: icon
+  - type: Clothing
+    slots: [IDCARD]
+  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -24,7 +29,6 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet.rsi
-    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet.rsi
 
@@ -35,12 +39,8 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_wyci.rsi
-    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_wyci.rsi
-  - type: Clothing
-    slots: [IDCARD]
-  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -49,12 +49,8 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_nt.rsi
-    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_nt.rsi
-  - type: Clothing
-    slots: [IDCARD]
-  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -63,12 +59,8 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_usspbanda.rsi
-    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_usspbanda.rsi
-  - type: Clothing
-    slots: [IDCARD]
-  - type: WalletId
 
 - type: entity
   parent: ShlepovendWalletBase
@@ -77,9 +69,5 @@
   components:
   - type: Sprite
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_ussp.rsi
-    state: icon
   - type: Item
     sprite: SS220/Objects/Sponsor/Misc/Wallets/wallet_ussp.rsi
-  - type: Clothing
-    slots: [IDCARD]
-  - type: WalletId

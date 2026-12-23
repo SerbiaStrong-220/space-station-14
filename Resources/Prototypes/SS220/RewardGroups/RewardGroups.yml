@@ -121,7 +121,7 @@
     ShlepovendEtaminFormal: 1
     ShlepovendEiCombatBanda: 1
   requiredJobs:
-    ShlepovendSecurityEyepatch: [HeadOfSecurity, Warden, Detective, SecurityOfficer, SeniorOfficer]
+    ShlepovendSecurityEyepatch: [HeadOfSecurity, Warden, Detective, SecurityOfficer, SeniorOfficer, SecurityPilot, SecurityCadet]
 
 - type: ShlepaRewardGroup
   id: GoldenShlopa
