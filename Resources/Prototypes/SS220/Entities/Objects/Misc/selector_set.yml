@@ -1,13 +1,10 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
-  id: SetSelectorBase
-  parent: BaseItem
   abstract: true
+  parent: BaseItem
+  id: SetSelectorBase
   components:
-  - type: Sprite
-    sprite: Objects/Tools/Toolboxes/toolbox_thief.rsi
-    state: icon
   - type: SetSelector
   - type: ActivatableUI
     key: enum.SetSelectorUIKey.Key
