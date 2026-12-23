@@ -46,9 +46,13 @@
       path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/activate_fail.ogg
       params:
         variation: 0.025
-  - type: ItemTogglePrefix
-    prefixOn: on
-    prefixOff: off
+  - type: ToggleableVisuals
+    spriteLayer: null
+    inhandVisuals:
+      left:
+      - state: on-inhand-left
+      right:
+      - state: on-inhand-right
   - type: ItemToggleActiveSound
     activeSound:
       path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/hum.ogg
