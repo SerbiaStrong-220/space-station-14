@@ -11,8 +11,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: P3
@@ -25,8 +25,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hraz
@@ -39,8 +39,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tereshkova
@@ -53,8 +53,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Babazina
@@ -67,8 +67,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Rita
@@ -80,8 +80,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Harbor
@@ -94,8 +94,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sage
@@ -108,8 +108,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Brimstone
@@ -122,8 +122,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Sova
@@ -136,8 +136,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Byasha
@@ -150,8 +150,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Anton
@@ -164,8 +164,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Karina
@@ -178,8 +178,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Semen
@@ -192,8 +192,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Coach
@@ -206,8 +206,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Patrick
@@ -220,8 +220,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Spongebob
@@ -234,8 +234,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: LydiaTb
@@ -248,8 +248,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Plankton
@@ -262,8 +262,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Rochelle
@@ -276,8 +276,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Grandmother
@@ -290,8 +290,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kate
@@ -304,8 +304,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Polina
@@ -318,8 +318,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ellis
@@ -332,8 +332,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dad
@@ -346,8 +346,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Romka
@@ -360,8 +360,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Squidward
@@ -374,8 +374,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Nick
@@ -388,8 +388,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Gale
@@ -682,8 +682,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Legolas
@@ -706,8 +706,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Fiona
@@ -730,8 +730,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FairyGodmother
@@ -844,8 +844,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: TonyStark
@@ -968,8 +968,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: HgPlayerMale
@@ -1032,8 +1032,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: HgAbrahamRonen
@@ -1206,8 +1206,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: StrongholdHalif
@@ -1510,8 +1510,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Marine2Titus
@@ -1631,8 +1631,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Petr
@@ -1672,8 +1672,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Announcer
@@ -1696,8 +1696,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Earth
@@ -1710,8 +1710,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Wraith
@@ -1724,8 +1724,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Meepo
@@ -1734,8 +1734,8 @@
   speaker: meepo
   provider: Silero
   categories: [ Dota2 ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lina
@@ -1758,8 +1758,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Gyro
@@ -1772,8 +1772,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Treant
@@ -1786,8 +1786,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Lancer
@@ -1800,8 +1800,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Clockwerk
@@ -1814,8 +1814,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Batrider
@@ -1828,8 +1828,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kotl
@@ -1842,8 +1842,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kunkka
@@ -1866,8 +1866,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Juggernaut
@@ -1880,8 +1880,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Luna
@@ -1904,8 +1904,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sniper
@@ -1918,8 +1918,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Skywrath
@@ -1932,8 +1932,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Bounty
@@ -1942,8 +1942,8 @@
   speaker: bounty
   provider: Silero
   categories: [ Dota2 ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Huskar
@@ -1956,8 +1956,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Windranger
@@ -1980,8 +1980,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Templar
@@ -2004,8 +2004,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Shaker
@@ -2018,8 +2018,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mortred
@@ -2052,8 +2052,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tide
@@ -2066,8 +2066,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Riki
@@ -2080,8 +2080,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Antimage
@@ -2090,8 +2090,8 @@
   speaker: antimage
   provider: Silero
   categories: [ Dota2 ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Witchdoctor
@@ -2104,8 +2104,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Doom
@@ -2118,8 +2118,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Wywern
@@ -2132,8 +2132,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Invoker
@@ -2146,8 +2146,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Silencer
@@ -2160,8 +2160,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lycan
@@ -2174,8 +2174,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Mirana
@@ -2188,8 +2188,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Dazzle
@@ -2202,8 +2202,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cm
@@ -2216,8 +2216,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Baratrum
@@ -2230,8 +2230,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Abaddon
@@ -2244,8 +2244,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: DSven
@@ -2258,8 +2258,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Monkey
@@ -2272,8 +2272,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ember
@@ -2286,8 +2286,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Zeus
@@ -2300,8 +2300,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Dragonknight
@@ -2324,8 +2324,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Guru
@@ -2338,8 +2338,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: AllElder
@@ -2352,8 +2352,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nsheriff
@@ -2366,8 +2366,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Orcc
@@ -2380,8 +2380,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Clerk
@@ -2394,8 +2394,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Witch
@@ -2408,8 +2408,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Deva
@@ -2422,8 +2422,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Goblin
@@ -2436,8 +2436,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kapitan
@@ -2450,8 +2450,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Karh
@@ -2464,8 +2464,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Sheriff
@@ -2478,8 +2478,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Trapper
@@ -2492,8 +2492,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Glav
@@ -2506,8 +2506,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mthief
@@ -2520,8 +2520,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Vor
@@ -2534,8 +2534,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Junboy
@@ -2548,8 +2548,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Shopper
@@ -2562,8 +2562,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Iz
@@ -2576,8 +2576,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Nekro
@@ -2590,8 +2590,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hwleader
@@ -2604,8 +2604,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hero
@@ -2618,8 +2618,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Smith
@@ -2632,8 +2632,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Magess
@@ -2642,8 +2642,8 @@
   speaker: magess
   provider: Silero
   categories: [ EVILISLANDS ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nalo
@@ -2656,8 +2656,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ycf
@@ -2670,8 +2670,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Oldnekro
@@ -2684,8 +2684,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Zak
@@ -2698,8 +2698,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Aradesh
@@ -2722,8 +2722,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Elder
@@ -2766,8 +2766,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dick
@@ -2780,8 +2780,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Officer
@@ -2804,8 +2804,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Gizmo
@@ -2818,8 +2818,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hakunin
@@ -2832,8 +2832,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Harold
@@ -2846,8 +2846,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Harry
@@ -2860,8 +2860,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Jain
@@ -2884,8 +2884,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Killian
@@ -2918,8 +2918,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Loxley
@@ -2932,8 +2932,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Lynette
@@ -2956,8 +2956,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Master
@@ -2970,8 +2970,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Morpheus
@@ -2984,8 +2984,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Myron
@@ -2994,8 +2994,8 @@
   speaker: myron
   provider: Silero
   categories: [ Fallout2 ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nicole
@@ -3018,8 +3018,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Rhombus
@@ -3042,8 +3042,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sulik
@@ -3056,8 +3056,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tandi
@@ -3070,8 +3070,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Vree
@@ -3114,8 +3114,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kleiner
@@ -3138,8 +3138,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: GmanE2
@@ -3152,8 +3152,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Gman
@@ -3166,8 +3166,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Vort
@@ -3190,8 +3190,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Breen
@@ -3204,8 +3204,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: SiriusBlack
@@ -3228,8 +3228,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: SeverusSnapeFilm
@@ -3292,8 +3292,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: MinervaMcGonagall
@@ -3346,8 +3346,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dagg
@@ -3360,8 +3360,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Brukan
@@ -3374,8 +3374,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bolan
@@ -3388,8 +3388,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Goya
@@ -3402,8 +3402,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Stargazer
@@ -3416,8 +3416,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Eudora
@@ -3430,8 +3430,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Mozaki
@@ -3440,8 +3440,8 @@
   speaker: mozaki
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Katrana
@@ -3454,8 +3454,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: ValeeraHs
@@ -3468,8 +3468,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Malacrass
@@ -3482,8 +3482,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Elise
@@ -3496,8 +3496,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Flark
@@ -3506,8 +3506,8 @@
   speaker: flark
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Rhogi
@@ -3520,8 +3520,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Gallywix
@@ -3534,8 +3534,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Talanji
@@ -3548,8 +3548,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: DrSezavo
@@ -3562,8 +3562,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Tierra
@@ -3576,8 +3576,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Zenda
@@ -3590,8 +3590,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Baechao
@@ -3604,8 +3604,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lilian
@@ -3618,8 +3618,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Aranna
@@ -3632,8 +3632,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Oshi
@@ -3646,8 +3646,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Norroa
@@ -3660,8 +3660,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Turalyon
@@ -3674,8 +3674,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Aki
@@ -3688,8 +3688,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Lunara
@@ -3702,8 +3702,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bob
@@ -3716,8 +3716,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Illucia
@@ -3730,8 +3730,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: YrelHs
@@ -3744,8 +3744,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Fireheart
@@ -3758,8 +3758,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Lanathel
@@ -3772,8 +3772,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: TyrandeHs
@@ -3786,8 +3786,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Draemus
@@ -3800,8 +3800,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Rasil
@@ -3814,8 +3814,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kalec
@@ -3828,8 +3828,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Karastamper
@@ -3842,8 +3842,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: George
@@ -3856,8 +3856,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Pollark
@@ -3870,8 +3870,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Stelina
@@ -3884,8 +3884,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Kasa
@@ -3894,8 +3894,8 @@
   speaker: kasa
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Whirt
@@ -3908,8 +3908,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Anarii
@@ -3922,8 +3922,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ilza
@@ -3936,8 +3936,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Avozu
@@ -3946,8 +3946,8 @@
   speaker: avozu
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Jeklik
@@ -3960,8 +3960,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Zibb
@@ -3974,8 +3974,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Thrud
@@ -3988,8 +3988,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Isiset
@@ -4002,8 +4002,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Akazamzarak
@@ -4012,8 +4012,8 @@
   speaker: akazamzarak
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Arha
@@ -4022,8 +4022,8 @@
   speaker: arha
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Aidar
@@ -4072,8 +4072,8 @@
   speaker: linzi
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Cache
@@ -4082,8 +4082,8 @@
   speaker: cache
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cravitz
@@ -4092,8 +4092,8 @@
   speaker: cravitz
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: LadyVashj
@@ -4102,8 +4102,8 @@
   speaker: lady_vashj
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dendrologist
@@ -4112,8 +4112,8 @@
   speaker: dendrologist
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Jythiros
@@ -4122,8 +4122,8 @@
   speaker: jythiros
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Draan
@@ -4132,8 +4132,8 @@
   speaker: draan
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Rikkar
@@ -4142,8 +4142,8 @@
   speaker: rikkar
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Splintergraft
@@ -4152,8 +4152,8 @@
   speaker: splintergraft
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Malchezaar
@@ -4162,8 +4162,8 @@
   speaker: malchezaar
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Taskmaster
@@ -4172,8 +4172,8 @@
   speaker: taskmaster
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Oxana
@@ -4182,8 +4182,8 @@
   speaker: oxana
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Inara
@@ -4192,8 +4192,8 @@
   speaker: inara
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ivan
@@ -4202,8 +4202,8 @@
   speaker: ivan
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kazamon
@@ -4212,8 +4212,8 @@
   speaker: kazamon
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Albin
@@ -4222,8 +4222,8 @@
   speaker: albin
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ammunae
@@ -4232,8 +4232,8 @@
   speaker: ammunae
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Illidara
@@ -4242,8 +4242,8 @@
   speaker: illidara
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Nici
@@ -4252,8 +4252,8 @@
   speaker: nici
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Sinclari
@@ -4266,8 +4266,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kazakus
@@ -4280,8 +4280,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: OlToomba
@@ -4294,8 +4294,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Moroes
@@ -4308,8 +4308,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MaievHs
@@ -4322,8 +4322,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Zentimo
@@ -4336,8 +4336,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Rastakhan
@@ -4350,8 +4350,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Innkeeper
@@ -4364,8 +4364,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Togwaggle
@@ -4378,8 +4378,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Biggs
@@ -4392,8 +4392,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Brann
@@ -4406,8 +4406,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: TekahnBoss
@@ -4420,8 +4420,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Siamat
@@ -4434,8 +4434,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Omnotron
@@ -4448,8 +4448,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Putricide
@@ -4462,8 +4462,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Khadgar
@@ -4476,8 +4476,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Zoie
@@ -4490,8 +4490,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Azalina
@@ -4504,8 +4504,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Chu
@@ -4518,8 +4518,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Tekahn
@@ -4532,8 +4532,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sthara
@@ -4546,8 +4546,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Dovo
@@ -4560,8 +4560,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Shaw
@@ -4574,8 +4574,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Greymane
@@ -4588,8 +4588,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Willow
@@ -4602,8 +4602,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Haro
@@ -4616,8 +4616,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hagatha
@@ -4626,8 +4626,8 @@
   speaker: hagatha
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Reno
@@ -4640,8 +4640,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ozara
@@ -4654,8 +4654,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Loti
@@ -4668,8 +4668,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tarkus
@@ -4682,8 +4682,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Voone
@@ -4696,8 +4696,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tala
@@ -4706,8 +4706,8 @@
   speaker: tala
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Edra
@@ -4720,8 +4720,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Myra
@@ -4734,8 +4734,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Smiggs
@@ -4748,8 +4748,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Timothy
@@ -4762,8 +4762,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Wendy
@@ -4776,8 +4776,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hannigan
@@ -4790,8 +4790,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vargoth
@@ -4804,8 +4804,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Jolene
@@ -4818,8 +4818,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Kyriss
@@ -4828,8 +4828,8 @@
   speaker: kyriss
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Saurfang
@@ -4842,8 +4842,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kizi
@@ -4856,8 +4856,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Slate
@@ -4870,8 +4870,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Hesutu
@@ -4884,8 +4884,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hancho
@@ -4898,8 +4898,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Gnomenapper
@@ -4912,8 +4912,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Valdera
@@ -4922,8 +4922,8 @@
   speaker: valdera
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Disidra
@@ -4936,8 +4936,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Omu
@@ -4950,8 +4950,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Floop
@@ -4964,8 +4964,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Belloc
@@ -4978,8 +4978,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Xurios
@@ -4992,8 +4992,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Wagtoggle
@@ -5006,8 +5006,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Belnaara
@@ -5016,8 +5016,8 @@
   speaker: belnaara
   provider: Silero
   categories: [ HEARTHSTONE ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lilayell
@@ -5030,8 +5030,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Candlebeard
@@ -5044,8 +5044,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Awilo
@@ -5058,8 +5058,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Marei
@@ -5072,8 +5072,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Applebough
@@ -5086,8 +5086,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lazul
@@ -5100,8 +5100,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Arwyn
@@ -5114,8 +5114,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Glowtron
@@ -5128,8 +5128,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Cardish
@@ -5142,8 +5142,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Robold
@@ -5156,8 +5156,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Malfurion
@@ -5170,8 +5170,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Deathwhisper
@@ -5184,8 +5184,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Thunderking
@@ -5198,8 +5198,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: DrBoom
@@ -5212,8 +5212,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Hooktusk
@@ -5226,8 +5226,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Mira
@@ -5236,8 +5236,8 @@
   speaker: mira
   provider: Silero
   categories: [ HEROESOFTHESTORM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Valeera
@@ -5250,8 +5250,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Rehgar
@@ -5264,8 +5264,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Yrel
@@ -5278,8 +5278,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Volskaya
@@ -5292,8 +5292,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Necromancer
@@ -5306,8 +5306,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Zuljin
@@ -5320,8 +5320,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Samuro
@@ -5334,8 +5334,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tyrael
@@ -5348,8 +5348,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Athena
@@ -5362,8 +5362,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Default
@@ -5376,8 +5376,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Chromie
@@ -5390,8 +5390,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Orphea
@@ -5404,8 +5404,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Adjutant
@@ -5418,8 +5418,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vanndara
@@ -5432,8 +5432,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mechatassadar
@@ -5446,8 +5446,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Blackheart
@@ -5460,8 +5460,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Olaf
@@ -5474,8 +5474,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Alarak
@@ -5488,8 +5488,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Dva
@@ -5502,8 +5502,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Toy18
@@ -5512,8 +5512,8 @@
   speaker: toy18
   provider: Silero
   categories: [ HEROESOFTHESTORM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: WitchdoctorH
@@ -5526,8 +5526,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lucio
@@ -5540,8 +5540,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Angel
@@ -5554,8 +5554,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Abathur
@@ -5568,8 +5568,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Erik
@@ -5582,8 +5582,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Varian
@@ -5596,8 +5596,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Anduin
@@ -5610,8 +5610,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Deckard
@@ -5624,8 +5624,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MalfurionH
@@ -5638,8 +5638,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Demonhunter
@@ -5652,8 +5652,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Demon
@@ -5666,8 +5666,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: KerriganH
@@ -5680,8 +5680,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: CriticalMassShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: CriticalMassShlopa
 
 - type: ttsVoice
   id: Ladyofthorns
@@ -5694,8 +5694,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Barbarian
@@ -5708,8 +5708,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Crusader
@@ -5722,8 +5722,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Whitemane
@@ -5736,8 +5736,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Nexushunter
@@ -5750,8 +5750,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: GreymaneH
@@ -5764,8 +5764,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Gardensdayannouncer
@@ -5778,8 +5778,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Drekthar
@@ -5792,8 +5792,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Amazon
@@ -5896,8 +5896,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Stitches
@@ -5916,8 +5916,8 @@
   speaker: wizard
   provider: Silero
   categories: [ HEROESOFTHESTORM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Zagara
@@ -5940,8 +5940,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Yuumi
@@ -5950,8 +5950,8 @@
   speaker: yuumi
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Pantheon
@@ -5964,8 +5964,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Darius
@@ -5978,8 +5978,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Trundle
@@ -5992,8 +5992,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Garen
@@ -6006,8 +6006,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kled
@@ -6020,8 +6020,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ekko
@@ -6034,8 +6034,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Volibear
@@ -6048,8 +6048,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Samira
@@ -6062,8 +6062,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Swain
@@ -6076,8 +6076,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Udyr
@@ -6090,8 +6090,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: DrMundo
@@ -6104,8 +6104,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Graves
@@ -6118,8 +6118,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Rakan
@@ -6132,8 +6132,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: RenataGlasc
@@ -6146,8 +6146,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Gangplank
@@ -6160,8 +6160,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Riven
@@ -6174,8 +6174,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Katarina
@@ -6188,8 +6188,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ahri
@@ -6202,8 +6202,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ornn
@@ -6216,8 +6216,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Braum
@@ -6230,8 +6230,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Fizz
@@ -6240,8 +6240,8 @@
   speaker: fizz
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Draven
@@ -6254,8 +6254,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Qiyana
@@ -6268,8 +6268,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ksante
@@ -6282,8 +6282,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Talon
@@ -6296,8 +6296,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Shyvana
@@ -6310,8 +6310,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Janna
@@ -6324,8 +6324,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Cassiopeia
@@ -6338,8 +6338,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Taliyah
@@ -6352,8 +6352,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Neeko
@@ -6366,8 +6366,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Taric
@@ -6380,8 +6380,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Akshan
@@ -6394,8 +6394,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tristana
@@ -6408,8 +6408,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sylas
@@ -6422,8 +6422,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sejuani
@@ -6436,8 +6436,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Anivia
@@ -6450,8 +6450,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vayne
@@ -6464,8 +6464,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Karma
@@ -6478,8 +6478,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nilah
@@ -6492,8 +6492,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: OlafLol
@@ -6506,8 +6506,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Quinn
@@ -6520,8 +6520,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Lissandra
@@ -6534,8 +6534,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hecarim
@@ -6548,8 +6548,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vi
@@ -6562,8 +6562,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Zyra
@@ -6576,8 +6576,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Zac
@@ -6590,8 +6590,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Senna
@@ -6600,8 +6600,8 @@
   speaker: senna
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nunu
@@ -6610,8 +6610,8 @@
   speaker: nunu
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Ryze
@@ -6620,8 +6620,8 @@
   speaker: ryze
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Yone
@@ -6630,8 +6630,8 @@
   speaker: yone
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Sett
@@ -6640,8 +6640,8 @@
   speaker: sett
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Camille
@@ -6650,8 +6650,8 @@
   speaker: camille
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: LeeSin
@@ -6660,8 +6660,8 @@
   speaker: lee_sin
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kayle
@@ -6670,8 +6670,8 @@
   speaker: kayle
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Azir
@@ -6680,8 +6680,8 @@
   speaker: azir
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Tryndamere
@@ -6690,8 +6690,8 @@
   speaker: tryndamere
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nami
@@ -6700,8 +6700,8 @@
   speaker: nami
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Zeri
@@ -6714,8 +6714,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Ziggs
@@ -6758,8 +6758,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: TahmKench
@@ -6797,8 +6797,8 @@
   speaker: meiow
   provider: Silero
   categories: [ LOL ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Lillia
@@ -6811,8 +6811,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Lucian
@@ -6875,8 +6875,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Diana
@@ -6899,8 +6899,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Merc2
@@ -6913,8 +6913,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Forest1
@@ -6927,8 +6927,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bandit3
@@ -6941,8 +6941,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Forest2
@@ -6955,8 +6955,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Merc1
@@ -6969,8 +6969,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bandit2
@@ -6983,8 +6983,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Forest3
@@ -6997,8 +6997,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tribal3
@@ -7011,8 +7011,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Slave2
@@ -7025,8 +7025,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Miller
@@ -7039,8 +7039,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Krest
@@ -7053,8 +7053,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tribal1
@@ -7063,8 +7063,8 @@
   speaker: tribal1
   provider: Silero
   categories: [ METRO ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bridger2
@@ -7077,8 +7077,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Bridger3
@@ -7091,8 +7091,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Cannibal3
@@ -7105,8 +7105,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Bridger1
@@ -7119,8 +7119,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cannibal2
@@ -7133,8 +7133,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Slave1
@@ -7147,8 +7147,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Slave3
@@ -7161,8 +7161,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Merc3
@@ -7171,8 +7171,8 @@
   speaker: merc3
   provider: Silero
   categories: [ METRO ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Tribal2
@@ -7181,8 +7181,8 @@
   speaker: tribal2
   provider: Silero
   categories: [ METRO ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cannibal1
@@ -7205,8 +7205,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kiriko
@@ -7219,8 +7219,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Hanzo
@@ -7233,8 +7233,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Roadhog
@@ -7247,8 +7247,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sigma
@@ -7261,8 +7261,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Soldier76
@@ -7275,8 +7275,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Junkrat
@@ -7289,8 +7289,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Tracer
@@ -7303,8 +7303,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Genji
@@ -7317,8 +7317,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Echo
@@ -7331,8 +7331,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Sojourn
@@ -7345,8 +7345,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Winston
@@ -7359,8 +7359,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Reaper
@@ -7373,8 +7373,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: TrainingRobot
@@ -7383,8 +7383,8 @@
   speaker: training_robot
   provider: Silero
   categories: [ Overwatch ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Moira
@@ -7397,8 +7397,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Ashe
@@ -7411,8 +7411,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Brigitte
@@ -7425,8 +7425,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mercy
@@ -7439,8 +7439,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: LucioOv
@@ -7453,8 +7453,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: DvaOv
@@ -7467,8 +7467,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Symmetra
@@ -7481,8 +7481,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Zarya
@@ -7495,8 +7495,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cassidy
@@ -7509,8 +7509,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Baptiste
@@ -7523,8 +7523,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: JunkerQueen
@@ -7537,8 +7537,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Doomfist
@@ -7551,8 +7551,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Pharah
@@ -7565,8 +7565,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sombra
@@ -7579,8 +7579,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ana
@@ -7593,8 +7593,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Widowmaker
@@ -7607,8 +7607,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: WreckingBall
@@ -7626,8 +7626,8 @@
   speaker: tank
   provider: Silero
   categories: [ Overwatch ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Torbjorn
@@ -7670,8 +7670,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Dictor
@@ -7684,8 +7684,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Glados
@@ -7726,8 +7726,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Esbern
@@ -7740,8 +7740,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MArgo
@@ -7754,8 +7754,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MKhajiit
@@ -7768,8 +7768,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MCoward
@@ -7782,8 +7782,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Farkas
@@ -7796,8 +7796,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MDrunk
@@ -7810,8 +7810,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FKhajiit
@@ -7824,8 +7824,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MCitizen
@@ -7838,8 +7838,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MOrc
@@ -7852,8 +7852,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Odahviing
@@ -7866,8 +7866,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kodlak
@@ -7880,8 +7880,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: MChild
@@ -7894,8 +7894,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Emperor
@@ -7908,8 +7908,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: CriticalMassShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: CriticalMassShlopa
 
 - type: ttsVoice
   id: Hagraven
@@ -7918,8 +7918,8 @@
   speaker: hagraven
   provider: Silero
   categories: [ SKYRIM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nazir
@@ -7932,8 +7932,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Dremora
@@ -7946,8 +7946,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Alduin
@@ -7960,8 +7960,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Malkoran
@@ -7974,8 +7974,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Barbas
@@ -7988,8 +7988,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hermaeus
@@ -8002,8 +8002,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Hakon
@@ -8016,8 +8016,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FShrill
@@ -8030,8 +8030,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MHaughty
@@ -8044,8 +8044,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MSoldier
@@ -8058,8 +8058,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sven
@@ -8072,8 +8072,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FSultry
@@ -8086,8 +8086,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Eorlund
@@ -8100,8 +8100,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: MCommander
@@ -8114,8 +8114,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FNord
@@ -8128,8 +8128,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Lydia
@@ -8142,8 +8142,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Motierre
@@ -8156,8 +8156,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: FHaughty
@@ -8170,8 +8170,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tullius
@@ -8184,8 +8184,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Festus
@@ -8198,8 +8198,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MNord
@@ -8212,8 +8212,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Olava
@@ -8226,8 +8226,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FCommander
@@ -8240,8 +8240,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hadvar
@@ -8254,8 +8254,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: FArgo
@@ -8268,8 +8268,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Arngeir
@@ -8282,8 +8282,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Nazeem
@@ -8296,8 +8296,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Falion
@@ -8310,8 +8310,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: FCoward
@@ -8324,8 +8324,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MGuard
@@ -8338,8 +8338,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MCommoner
@@ -8352,8 +8352,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Elisif
@@ -8366,8 +8366,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Paarthurnax
@@ -8380,8 +8380,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Grelka
@@ -8394,8 +8394,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: FCommoner
@@ -8408,8 +8408,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ebony
@@ -8422,8 +8422,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Ulfric
@@ -8436,8 +8436,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: CriticalMassShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: CriticalMassShlopa
 
 - type: ttsVoice
   id: Farengar
@@ -8450,8 +8450,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Astrid
@@ -8464,8 +8464,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Brynjolf
@@ -8478,8 +8478,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Maven
@@ -8492,8 +8492,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: FChild
@@ -8506,8 +8506,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FOrc
@@ -8520,8 +8520,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Delphine
@@ -8534,8 +8534,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: FDarkelf
@@ -8548,8 +8548,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Grelod
@@ -8562,8 +8562,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tolfdir
@@ -8576,8 +8576,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: MBandit
@@ -8590,8 +8590,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: MForsworn
@@ -8604,8 +8604,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Karliah
@@ -8618,8 +8618,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Felldir
@@ -8632,8 +8632,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ancano
@@ -8646,8 +8646,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Mercer
@@ -8660,8 +8660,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vex
@@ -8674,8 +8674,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mirabelle
@@ -8688,8 +8688,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Aventus
@@ -8698,8 +8698,8 @@
   speaker: aventus
   provider: Silero
   categories: [ SKYRIM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: HugeShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Tsun
@@ -8712,8 +8712,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Elenwen
@@ -8726,8 +8726,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Gormlaith
@@ -8740,8 +8740,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dragon
@@ -8754,8 +8754,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Delvin
@@ -8764,8 +8764,8 @@
   speaker: delvin
   provider: Silero
   categories: [ SKYRIM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cicero
@@ -8774,8 +8774,8 @@
   speaker: cicero
   provider: Silero
   categories: [ SKYRIM ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: Shlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Mephala
@@ -8808,8 +8808,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Sidorovich
@@ -8822,8 +8822,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Barman
@@ -8836,8 +8836,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Dolg1
@@ -8850,8 +8850,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Monolith2
@@ -8864,8 +8864,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Legends
@@ -8878,8 +8878,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Monolith1
@@ -8892,8 +8892,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dolg2
@@ -8906,8 +8906,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Stories
@@ -8920,8 +8920,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Freedom
@@ -8934,8 +8934,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: StalkerMetroBandit02
@@ -9038,8 +9038,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Kerrigan
@@ -9062,8 +9062,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Tosh
@@ -9076,8 +9076,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Stetmann
@@ -9110,8 +9110,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hill
@@ -9124,8 +9124,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Valerian
@@ -9148,8 +9148,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Engineer
@@ -9182,8 +9182,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Scout
@@ -9206,8 +9206,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Soldier
@@ -9220,8 +9220,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Spy
@@ -9244,8 +9244,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Kelthuzad
@@ -9258,8 +9258,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Anubarak
@@ -9272,8 +9272,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Thrall
@@ -9286,8 +9286,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Grunt
@@ -9300,8 +9300,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Cairne
@@ -9314,8 +9314,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Rexxar
@@ -9328,8 +9328,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Uther
@@ -9342,8 +9342,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Jaina
@@ -9376,8 +9376,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Maiev
@@ -9430,8 +9430,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ladyvashj
@@ -9474,8 +9474,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Xenia
@@ -9498,8 +9498,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Peon
@@ -9512,8 +9512,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Chen
@@ -9526,8 +9526,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: DreadBm
@@ -9540,8 +9540,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sylvanas
@@ -9564,8 +9564,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Acolyte
@@ -9578,8 +9578,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Muradin
@@ -9612,8 +9612,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Sorceress
@@ -9636,8 +9636,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Archmage
@@ -9650,8 +9650,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Admiral
@@ -9664,8 +9664,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Alchemist
@@ -9678,8 +9678,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Archimonde
@@ -9692,8 +9692,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Breaker
@@ -9716,8 +9716,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dryad
@@ -9726,8 +9726,8 @@
   speaker: dryad
   provider: Silero
   categories: [ Warcraft3 ]
-  requirement: !type:TtsSponsorRequirement
-    sponsorTier: BigShlopa
+  # requirement: !type:TtsSponsorRequirement
+    # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: ElfEng
@@ -9740,8 +9740,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Footman
@@ -9754,8 +9754,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Grom
@@ -9768,8 +9768,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hh
@@ -9782,8 +9782,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Huntress
@@ -9806,8 +9806,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: NagaM
@@ -9820,8 +9820,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: NagaRg
@@ -9834,8 +9834,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: PeasantW
@@ -9858,8 +9858,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Satyr
@@ -9872,8 +9872,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: SylvanasW
@@ -9896,8 +9896,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Gryphon
@@ -9910,8 +9910,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: WarcraftGarrosh
@@ -9954,8 +9954,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Shani
@@ -9968,8 +9968,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Lugos
@@ -9982,8 +9982,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Ewald
@@ -9996,8 +9996,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Mirror
@@ -10010,8 +10010,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Noble
@@ -10024,8 +10024,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Avallach
@@ -10038,8 +10038,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Cerys
@@ -10052,8 +10052,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Philippa
@@ -10066,8 +10066,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Annah
@@ -10080,8 +10080,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Cirilla
@@ -10094,8 +10094,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Syanna
@@ -10108,8 +10108,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Regis
@@ -10122,8 +10122,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Guillaume
@@ -10136,8 +10136,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Vivienne
@@ -10150,8 +10150,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Papillon
@@ -10164,8 +10164,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Vesemir
@@ -10178,8 +10178,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Crach
@@ -10192,8 +10192,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Geralt
@@ -10206,8 +10206,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Yennefer
@@ -10220,8 +10220,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Udalryk
@@ -10234,8 +10234,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Dandelion
@@ -10248,8 +10248,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: HugeShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: HugeShlopa
 
 - type: ttsVoice
   id: Palmerin
@@ -10262,8 +10262,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Olgierd
@@ -10276,8 +10276,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Triss
@@ -10290,8 +10290,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Female ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Hjalmar
@@ -10304,8 +10304,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: Shlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: Shlopa
 
 - type: ttsVoice
   id: Eskel
@@ -10318,8 +10318,8 @@
     requirements:
     - !type:TtsSexRequirement
       sexes: [ Male ]
-    - !type:TtsSponsorRequirement
-      sponsorTier: BigShlopa
+    # - !type:TtsSponsorRequirement
+      # sponsorTier: BigShlopa
 
 - type: ttsVoice
   id: Sabellian

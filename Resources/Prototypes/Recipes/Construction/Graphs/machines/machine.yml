@@ -105,6 +105,7 @@
           conditions:
             - !type:EntityAnchored
             - !type:WirePanel
+            - !type:PowerRepairPanel #SS220-malf-ai-fixes
           steps:
             - tool: Prying
               doAfter: 2
