@@ -11,21 +11,26 @@ public enum StationAiEyeSpeedUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class StationAiEyeSpeedState(float speed, float? standardSpeed) : BoundUserInterfaceState
+public sealed class StationAiEyeSpeedState(float speed, float? standardSpeed, uint requestId) : BoundUserInterfaceState
 {
     public float Speed { get; } = speed;
     public float? StandardSpeed { get; } = standardSpeed;
+    public uint RequestId { get; } = requestId;
 
     public override bool Equals(object? obj)
     {
-        return obj is StationAiEyeSpeedState other && Speed.Equals(other.Speed) && StandardSpeed == other.StandardSpeed;
+        return obj is StationAiEyeSpeedState other &&
+            RequestId == other.RequestId &&
+            Speed.Equals(other.Speed) &&
+            StandardSpeed == other.StandardSpeed;
     }
 
-    public override int GetHashCode() => HashCode.Combine(Speed, StandardSpeed);
+    public override int GetHashCode() => HashCode.Combine(Speed, StandardSpeed, RequestId);
 }
 
 [Serializable, NetSerializable]
-public sealed class StationAiSetEyeSpeedMessage(float speed) : BoundUserInterfaceMessage
+public sealed class StationAiSetEyeSpeedMessage(float speed, uint requestId) : BoundUserInterfaceMessage
 {
     public float Speed { get; } = speed;
+    public uint RequestId { get; } = requestId;
 }

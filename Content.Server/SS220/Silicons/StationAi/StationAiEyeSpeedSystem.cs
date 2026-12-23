@@ -51,11 +51,11 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
 
         var speed = MathF.Round(args.Speed, StationAiEyeSpeedComponent.SpeedDecimals);
         ent.Comp.Speed = speed;
-        if (TryApplySpeed(eye, speed))
-            UpdateUi(ent, eye);
+        ApplySpeed(eye, speed);
+        UpdateUi(ent, eye, args.RequestId);
     }
 
-    private void UpdateUi(EntityUid ai, Entity<MovementSpeedModifierComponent> eye)
+    private void UpdateUi(EntityUid ai, Entity<MovementSpeedModifierComponent> eye, uint requestId = 0)
     {
         float? standardSpeed = null;
         if (Prototype(eye.Owner)?.TryGetComponent<MovementSpeedModifierComponent>(out var prototypeMovement, EntityManager.ComponentFactory) == true &&
@@ -64,13 +64,14 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
             standardSpeed = prototypeMovement.BaseSprintSpeed;
         }
 
-        _ui.SetUiState(ai, StationAiEyeSpeedUiKey.Key, new StationAiEyeSpeedState(eye.Comp.BaseSprintSpeed, standardSpeed));
+        var state = new StationAiEyeSpeedState(eye.Comp.BaseSprintSpeed, standardSpeed, requestId);
+        _ui.SetUiState(ai, StationAiEyeSpeedUiKey.Key, state);
     }
 
     private void OnEyeAttached(Entity<StationAiEyeSpeedComponent> ent, ref StationAiEyeAttachedEvent args)
     {
         if (ent.Comp.Speed is { } speed && TryGetEyeMovement(ent, out var eye))
-            TryApplySpeed(eye, speed);
+            ApplySpeed(eye, speed);
     }
 
     private void OnEyeDetached(Entity<StationAiEyeSpeedComponent> ent, ref StationAiEyeDetachedEvent args)
@@ -92,13 +93,12 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
         return true;
     }
 
-    private bool TryApplySpeed(Entity<MovementSpeedModifierComponent> eye, float speed)
+    private void ApplySpeed(Entity<MovementSpeedModifierComponent> eye, float speed)
     {
         if (eye.Comp.BaseSprintSpeed == speed)
-            return false;
+            return;
 
         var walkSpeed = eye.Comp.BaseWalkSpeed / eye.Comp.BaseSprintSpeed * speed;
         _movementSpeed.ChangeBaseSpeed(eye, walkSpeed, speed, eye.Comp.Acceleration, eye.Comp);
-        return true;
     }
 }

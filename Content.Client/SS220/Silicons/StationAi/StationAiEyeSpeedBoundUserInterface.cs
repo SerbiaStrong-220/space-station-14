@@ -10,20 +10,27 @@ namespace Content.Client.SS220.Silicons.StationAi;
 public sealed class StationAiEyeSpeedBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     private StationAiEyeSpeedWindow? _window;
+    private uint _lastRequestId;
 
     protected override void Open()
     {
         base.Open();
 
         _window = this.CreateWindow<StationAiEyeSpeedWindow>();
-        _window.OnApply += speed => SendMessage(new StationAiSetEyeSpeedMessage(speed));
+        _window.OnApply += speed => SendMessage(new StationAiSetEyeSpeedMessage(speed, ++_lastRequestId));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is StationAiEyeSpeedState speedState)
-            _window?.SetState(speedState);
+        if (state is not StationAiEyeSpeedState speedState)
+            return;
+
+        // The same speed can be selected more than once before the first reply arrives.
+        if (_lastRequestId != 0 && speedState.RequestId != _lastRequestId)
+            return;
+
+        _window?.SetState(speedState);
     }
 }

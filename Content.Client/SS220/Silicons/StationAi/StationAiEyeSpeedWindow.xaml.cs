@@ -21,8 +21,9 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
 
     private static readonly string SpeedFormat = $"F{StationAiEyeSpeedComponent.SpeedDecimals}";
 
-    private StationAiEyeSpeedState? _state;
-    private float? _pendingSpeed;
+    private float? _selectedSpeed;
+    private float? _standardSpeed;
+    private string _speedText = string.Empty;
 
     public event Action<float>? OnApply;
 
@@ -54,13 +55,13 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
 
             SpeedInput.ReleaseKeyboardFocus();
         };
-        SpeedInput.OnFocusExit += _ => UpdateDisplay();
+        SpeedInput.OnFocusExit += _ => SpeedInput.Text = _speedText;
         DecreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value - StationAiEyeSpeedComponent.SpeedStep);
         IncreaseButton.OnPressed += _ => ApplySpeed(SpeedSlider.Value + StationAiEyeSpeedComponent.SpeedStep);
         MinimumButton.OnPressed += _ => ApplySpeed(SpeedSlider.MinValue);
         StandardButton.OnPressed += _ =>
         {
-            if (_state?.StandardSpeed is { } speed)
+            if (_standardSpeed is { } speed)
                 ApplySpeed(speed);
         };
         MaximumButton.OnPressed += _ => ApplySpeed(SpeedSlider.MaxValue);
@@ -68,40 +69,46 @@ public sealed partial class StationAiEyeSpeedWindow : BaseWindow
 
     public void SetState(StationAiEyeSpeedState state)
     {
-        _state = state;
-        SpeedSlider.Disabled = false;
-        SpeedInput.CanKeyboardFocus = true;
-        MinimumButton.Disabled = false;
-        StandardButton.Disabled = state.StandardSpeed == null;
-        MaximumButton.Disabled = false;
+        if (_selectedSpeed == state.Speed && _standardSpeed == state.StandardSpeed)
+            return;
 
-        // An earlier reply may arrive while a newer selection is in flight.
-        if (_pendingSpeed == state.Speed)
-            _pendingSpeed = null;
+        if (_selectedSpeed == null)
+        {
+            SpeedSlider.Disabled = false;
+            SpeedInput.CanKeyboardFocus = true;
+            MinimumButton.Disabled = false;
+            MaximumButton.Disabled = false;
+        }
 
-        if (_pendingSpeed == null && !SpeedSlider.Grabbed)
+        _selectedSpeed = state.Speed;
+        _standardSpeed = state.StandardSpeed;
+        StandardButton.Disabled = _standardSpeed == null;
+
+        if (!SpeedSlider.Grabbed)
             SpeedSlider.SetValueWithoutEvent(state.Speed);
 
-        if (!SpeedInput.HasKeyboardFocus())
-            UpdateDisplay();
+        UpdateDisplay(!SpeedInput.HasKeyboardFocus());
     }
 
     private void ApplySpeed(float speed)
     {
         SpeedSlider.Value = speed;
-        if ((_pendingSpeed ?? _state?.Speed) == SpeedSlider.Value)
+        if (_selectedSpeed == SpeedSlider.Value)
             return;
 
-        _pendingSpeed = SpeedSlider.Value;
+        _selectedSpeed = SpeedSlider.Value;
         OnApply?.Invoke(SpeedSlider.Value);
     }
 
-    private void UpdateDisplay()
+    private void UpdateDisplay(bool updateInput = true)
     {
         var speed = SpeedSlider.Value;
-        SpeedInput.Text = speed.ToString(SpeedFormat, CultureInfo.InvariantCulture);
+        _speedText = speed.ToString(SpeedFormat, CultureInfo.InvariantCulture);
+        if (updateInput)
+            SpeedInput.Text = _speedText;
+
         MinimumButton.Pressed = speed == SpeedSlider.MinValue;
-        StandardButton.Pressed = speed == _state?.StandardSpeed;
+        StandardButton.Pressed = speed == _standardSpeed;
         MaximumButton.Pressed = speed == SpeedSlider.MaxValue;
         DecreaseButton.Disabled = MinimumButton.Pressed;
         IncreaseButton.Disabled = MaximumButton.Pressed;
