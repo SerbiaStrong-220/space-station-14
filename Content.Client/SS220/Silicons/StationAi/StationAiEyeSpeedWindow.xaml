@@ -1,18 +1,36 @@
 <!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
-<ui:FancyWindow xmlns="https://spacestation14.io"
-                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
-                Title="{Loc 'station-ai-eye-speed-title'}" MinWidth="360">
-    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
-        <Label Text="{Loc 'station-ai-eye-speed-value'}" />
-        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
-            <Slider Name="SpeedSlider" VerticalAlignment="Center" HorizontalExpand="True" />
-            <FloatSpinBox Name="SpeedInput" MinWidth="94" />
+<ai:StationAiEyeSpeedWindow xmlns="https://spacestation14.io"
+                            xmlns:ai="clr-namespace:Content.Client.SS220.Silicons.StationAi"
+                            xmlns:ui220="clr-namespace:Content.Client.SS220.UserInterface"
+                            MouseFilter="Stop" Resizable="False" SetSize="400 214">
+    <Control>
+        <PanelContainer StyleClasses="EyeSpeedPanel" />
+        <AnimatedTextureRect Name="Eye" SetSize="40 24" Margin="31 60 0 0"
+                             HorizontalAlignment="Left" VerticalAlignment="Top" MouseFilter="Ignore" />
+        <AnimatedTextureRect Name="Scanlines" SetSize="364 56" Margin="18 49 0 0"
+                             HorizontalAlignment="Left" VerticalAlignment="Top" MouseFilter="Ignore" />
+        <Label Text="{Loc 'station-ai-eye-speed-title'}" FontColorOverride="#C0E6D0"
+               Margin="36 0 0 0" SetHeight="32" VAlign="Center" VerticalAlignment="Top" />
+        <ui220:SpriteButton Name="CloseButton" StyleClasses="EyeSpeedClose"
+                            Margin="0 1 4 0" HorizontalAlignment="Right" VerticalAlignment="Top" />
+        <BoxContainer Orientation="Horizontal" Margin="0 46 34 0" SetHeight="62" SeparationOverride="8"
+                      HorizontalAlignment="Right" VerticalAlignment="Top">
+            <LineEdit Name="SpeedInput" SetWidth="74" CanKeyboardFocus="False" SelectAllOnFocus="True"
+                      ToolTip="{Loc 'station-ai-eye-speed-input-hint'}" VerticalAlignment="Center" />
+            <Label Text="{Loc 'station-ai-eye-speed-unit'}" FontColorOverride="#82CD93" Margin="0 14 0 0" />
         </BoxContainer>
-        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-            <Button Name="MinimumButton" Text="{Loc 'station-ai-eye-speed-minimum'}" HorizontalExpand="True" Disabled="True" />
-            <Button Name="StandardButton" Text="{Loc 'station-ai-eye-speed-standard'}" HorizontalExpand="True" Disabled="True" />
-            <Button Name="MaximumButton" Text="{Loc 'station-ai-eye-speed-maximum'}" HorizontalExpand="True" Disabled="True" />
+        <BoxContainer Orientation="Horizontal" Margin="16 122 16 0" SeparationOverride="10" VerticalAlignment="Top">
+            <ui220:SpriteButton Name="DecreaseButton" StyleClasses="EyeSpeedDecrease" Disabled="True" />
+            <Slider Name="SpeedSlider" HorizontalExpand="True" Disabled="True" />
+            <ui220:SpriteButton Name="IncreaseButton" StyleClasses="EyeSpeedIncrease" Disabled="True" />
         </BoxContainer>
-        <Button Name="ApplyButton" Text="{Loc 'station-ai-eye-speed-apply'}" HorizontalAlignment="Right" Disabled="True" />
-    </BoxContainer>
-</ui:FancyWindow>
+        <BoxContainer Orientation="Horizontal" Margin="16 167 16 0" SeparationOverride="7" VerticalAlignment="Top">
+            <Button Name="MinimumButton" SetSize="118 32" Disabled="True" TextAlign="Center"
+                    Text="{Loc 'station-ai-eye-speed-minimum'}" />
+            <Button Name="StandardButton" SetSize="118 32" Disabled="True" TextAlign="Center"
+                    Text="{Loc 'station-ai-eye-speed-standard'}" />
+            <Button Name="MaximumButton" SetSize="118 32" Disabled="True" TextAlign="Center"
+                    Text="{Loc 'station-ai-eye-speed-maximum'}" />
+        </BoxContainer>
+    </Control>
+</ai:StationAiEyeSpeedWindow>
