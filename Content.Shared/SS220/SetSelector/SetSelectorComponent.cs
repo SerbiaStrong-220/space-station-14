@@ -16,6 +16,9 @@ public sealed partial class SetSelectorComponent : Component
     [DataField, AutoNetworkedField]
     public List<ProtoId<SelectableSetPrototype>> PossibleSets = [];
 
+    /// <summary>
+    /// Sound played when the user successfully confirms their selection.
+    /// </summary>
     [DataField]
     public SoundCollectionSpecifier ApproveSound = new("storageRustle");
 
