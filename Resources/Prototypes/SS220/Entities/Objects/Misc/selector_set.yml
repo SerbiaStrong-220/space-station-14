@@ -31,8 +31,8 @@
     size: Ginormous
 
 - type: entity
-  id: SetCaseBlueshieldPrimaryWeapon
   parent: SetSelectorBriefcaseBase
+  id: SetCaseBlueshieldPrimaryWeapon
   name: blueshield weapon case
   suffix: Set selector
   components:
