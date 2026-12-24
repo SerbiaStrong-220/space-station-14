@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 54000
+      time: 4h
     - !type:SpeciesRequirement
       inverted: true
       species:
