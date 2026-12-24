@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -15,6 +16,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
+using Serilog.Events;
 
 namespace Content.IntegrationTests.Tests.SS220.Storage;
 
@@ -152,7 +154,7 @@ public sealed class SingleUseStorageSystemTest : GameTest
                 Assert.That(items.Select(x => SEntMan.GetComponent<MetaDataComponent>(x).EntityPrototype!.ID),
                     Is.EquivalentTo(single.Contents.Select(x => x.Id)), prototype.ID);
                 AssertExactGrid(box, storage);
-                Assert.That(SEntMan.System<SingleUseStorageSystem>().TryInitializeContents((box, single)), Is.False);
+                RaiseMapInit(box);
                 Assert.That(storage.Container.ContainedEntities, Is.EquivalentTo(items));
 
                 var probe = SEntMan.SpawnEntity("TestSingleUseSquareItem220", map.GridCoords);
@@ -182,7 +184,7 @@ public sealed class SingleUseStorageSystemTest : GameTest
                 Assert.That(storage.StoredItems, Is.Empty, prototype.ID);
                 AssertCannotInsert(box, storage, probe);
                 AssertInteraction(box, true);
-                Assert.That(SEntMan.System<SingleUseStorageSystem>().TryInitializeContents((box, single)), Is.False);
+                RaiseMapInit(box);
                 if (SEntMan.HasComponent<AppearanceComponent>(box))
                 {
                     Assert.That(SEntMan.System<SharedAppearanceSystem>().TryGetData<bool>(box,
@@ -212,7 +214,7 @@ public sealed class SingleUseStorageSystemTest : GameTest
             var initialGrid = storage.Grid.ToArray();
             var initialEntities = SEntMan.GetEntities().ToHashSet();
             single.Contents = new List<EntProtoId> { "TestSingleUseTinyItem220", rejectedPrototype };
-            Assert.That(SEntMan.System<SingleUseStorageSystem>().TryInitializeContents((box, single)), Is.False);
+            RaiseMapInit(box, expectFailure: true);
             Assert.That(single.Filled, Is.False);
             Assert.That(single.Used, Is.False);
             Assert.That(single.InitializingItem, Is.Null);
@@ -223,7 +225,8 @@ public sealed class SingleUseStorageSystemTest : GameTest
 
             // Rollback must leave the storage usable for a corrected initial configuration.
             single.Contents = new List<EntProtoId> { "TestSingleUseTinyItem220" };
-            Assert.That(SEntMan.System<SingleUseStorageSystem>().TryInitializeContents((box, single)), Is.True);
+            RaiseMapInit(box);
+            Assert.That(single.Filled, Is.True);
             AssertExactGrid(box, storage);
             Assert.That(storage.Container.ContainedEntities, Has.Count.EqualTo(1));
         });
@@ -241,7 +244,8 @@ public sealed class SingleUseStorageSystemTest : GameTest
             var square = SEntMan.SpawnEntity("TestSingleUseSquareItem220", map.GridCoords);
             Assert.That(single.Filled, Is.False);
             AssertCannotInsert(box, storage, square);
-            Assert.That(SEntMan.System<SingleUseStorageSystem>().TryInitializeContents((box, single)), Is.True);
+            RaiseMapInit(box);
+            Assert.That(single.Filled, Is.True);
 
             var first = storage.Container.ContainedEntities[0];
             Assert.That(SEntMan.System<SharedContainerSystem>().Remove(first, storage.Container), Is.True);
@@ -276,6 +280,44 @@ public sealed class SingleUseStorageSystemTest : GameTest
             Assert.That(other.ContainedEntities, Does.Contain(item));
             Assert.That(containers.Remove(item, other), Is.True);
         });
+    }
+
+    /// <summary>
+    /// Exercises the same event entry point as map initialization without exposing the private fill routine.
+    /// Failure cases expect exactly the fill error; rollback and grid-clear errors must still fail the test.
+    /// </summary>
+    private void RaiseMapInit(EntityUid box, bool expectFailure = false)
+    {
+        if (!expectFailure)
+        {
+            var init = new MapInitEvent();
+            SEntMan.EventBus.RaiseLocalEvent(box, init);
+            return;
+        }
+
+        var failures = 0;
+        Func<string, LogEvent, bool> expectedLog = (sawmill, message) =>
+        {
+            if (sawmill != "system.single_use_storage" || message.Exception != null ||
+                !message.RenderMessage().StartsWith("Could not initialize single-use storage ", StringComparison.Ordinal))
+                return false;
+
+            failures++;
+            return true;
+        };
+
+        Pair.ServerLogHandler.JudgeLog += expectedLog;
+        try
+        {
+            var init = new MapInitEvent();
+            SEntMan.EventBus.RaiseLocalEvent(box, init);
+        }
+        finally
+        {
+            Pair.ServerLogHandler.JudgeLog -= expectedLog;
+        }
+
+        Assert.That(failures, Is.EqualTo(1), "An invalid initial fill must report exactly one initialization error.");
     }
 
     private void AssertCannotInsert(EntityUid box, StorageComponent storage, EntityUid item)

@@ -51,7 +51,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     {
         base.Initialize();
         Subs.CVar(_config, CCVars220.SponsorGiftsEnabled, OnEnabledChanged);
-        SubscribeLocalEvent<StationPostInitEvent>(OnStationInit);
+        SubscribeLocalEvent<StationEventEligibleComponent, StationPostInitEvent>(OnStationInit);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
         SubscribeLocalEvent<SponsorGiftComponent, MapInitEvent>(OnGiftInit,
             before: new[] { typeof(SingleUseStorageSystem) });
@@ -73,13 +73,10 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     /// <summary>
     /// Attaches the default periodic schedule only to stations explicitly eligible for station events.
     /// </summary>
-    private void OnStationInit(ref StationPostInitEvent args)
+    private void OnStationInit(Entity<StationEventEligibleComponent> ent, ref StationPostInitEvent args)
     {
-        if (HasComp<StationEventEligibleComponent>(args.Station))
-        {
-            var schedule = EnsureComp<StationGiftScheduleComponent>(args.Station);
-            schedule.NextSpawn = _timing.CurTime + schedule.Interval;
-        }
+        var schedule = EnsureComp<StationGiftScheduleComponent>(ent);
+        schedule.NextSpawn = _timing.CurTime + schedule.Interval;
     }
 
     /// <summary>Starts station schedules relative to this round rather than preserving lobby-time deadlines.</summary>
@@ -152,7 +149,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     /// </summary>
     /// <param name="weights">Fresh relative per-item weights, not normalized probabilities; empty on failure.</param>
     /// <returns>True if at least one non-abstract item can be selected.</returns>
-    public bool TryGetRewardWeights(out Dictionary<EntProtoId, float> weights)
+    private bool TryGetRewardWeights(out Dictionary<EntProtoId, float> weights)
     {
         var tiers = new Dictionary<EntProtoId, SponsorTier>();
         foreach (var loadout in _prototype.EnumeratePrototypes<LoadoutPrototype>())

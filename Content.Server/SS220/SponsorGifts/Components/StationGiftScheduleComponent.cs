@@ -2,6 +2,7 @@
 
 using Content.Server.SS220.SponsorGifts.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.SS220.SponsorGifts.Components;
 
@@ -9,7 +10,7 @@ namespace Content.Server.SS220.SponsorGifts.Components;
 /// Per-station periodic spawn settings consumed by <see cref="SponsorGiftSystem"/> during an active round.
 /// The system attaches this component to event-eligible stations and respects sponsor_gifts.enabled.
 /// </summary>
-[RegisterComponent]
+[RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class StationGiftScheduleComponent : Component
 {
     /// <summary>
@@ -36,7 +37,9 @@ public sealed partial class StationGiftScheduleComponent : Component
     /// <summary>
     /// Absolute game-time deadline for the next batch, not a countdown. Reset on station/round initialization
     /// and when periodic gifts are re-enabled; normal successful scheduling advances it by Interval.
+    /// Serialized relative to game time and shifted on unpause so paused time does not consume the interval.
     /// </summary>
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [AutoPausedField]
     public TimeSpan NextSpawn;
 }

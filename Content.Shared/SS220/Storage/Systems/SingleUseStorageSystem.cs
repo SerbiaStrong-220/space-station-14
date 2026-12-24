@@ -66,10 +66,15 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
     /// A successful empty fill immediately raises <see cref="SingleUseStorageUseAttemptEvent"/>.
     /// Do not combine this initializer with another component that independently fills the same container.
     /// </remarks>
-    public bool TryInitializeContents(Entity<SingleUseStorageComponent> ent)
+    private bool TryInitializeContents(Entity<SingleUseStorageComponent> ent)
     {
-        if (!_net.IsServer || ent.Comp.Filled || ent.Comp.Used ||
-            !TryComp<StorageComponent>(ent, out var storage) || storage.Container.ContainedEntities.Count != 0)
+        if (!_net.IsServer || ent.Comp.Filled || ent.Comp.Used)
+            return false;
+
+        if (!TryComp<StorageComponent>(ent, out var storage))
+            return false;
+
+        if (storage.Container.ContainedEntities.Count != 0)
             return false;
 
         var items = new List<Entity<ItemComponent>>();
@@ -126,7 +131,9 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
             foreach (var item in spawned)
                 Del(item);
 
-            _storage.TrySetGrid((ent, storage), oldGrid);
+            if (!_storage.TrySetGrid((ent, storage), oldGrid))
+                Log.Error($"Could not restore the original grid of single-use storage {ToPrettyString(ent)}.");
+
             return false;
         }
 
@@ -176,10 +183,19 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
     /// </summary>
     private void OnRemoved(Entity<SingleUseStorageComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (_net.IsServer && ent.Comp.Filled && !ent.Comp.Used &&
-            args.Container.ID == StorageComponent.ContainerId && TryComp<StorageComponent>(ent, out var storage) &&
-            storage.Container.ContainedEntities.Count == 0 && !TerminatingOrDeleted(ent))
-            TryUse(ent, storage);
+        if (!_net.IsServer || !ent.Comp.Filled || ent.Comp.Used || TerminatingOrDeleted(ent))
+            return;
+
+        if (args.Container.ID != StorageComponent.ContainerId)
+            return;
+
+        if (!TryComp<StorageComponent>(ent, out var storage))
+            return;
+
+        if (storage.Container.ContainedEntities.Count != 0)
+            return;
+
+        TryUse(ent, storage);
     }
 
     /// <summary>
@@ -193,10 +209,14 @@ public sealed partial class SingleUseStorageSystem : EntitySystem
         if (attempt.Cancelled)
             return;
 
+        if (!_storage.TrySetGrid((ent, storage), []))
+        {
+            Log.Error($"Could not clear the grid of single-use storage {ToPrettyString(ent)}.");
+            return;
+        }
+
         ent.Comp.Used = true;
-        _storage.TrySetGrid((ent, storage), new List<Box2i>());
         Dirty(ent);
-        Dirty(ent.Owner, storage);
         _appearance.SetData(ent, SingleUseStorageVisuals.Used, true);
         _ui.CloseUi(ent.Owner, StorageComponent.StorageUiKey.Key);
     }

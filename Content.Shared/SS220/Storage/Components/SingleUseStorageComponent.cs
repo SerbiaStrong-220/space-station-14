@@ -24,7 +24,7 @@ public sealed partial class SingleUseStorageComponent : Component
     /// Configure before filling, and do not also use another storage-filling component on the same entity.
     /// </summary>
     [DataField]
-    public List<EntProtoId> Contents = new();
+    public List<EntProtoId> Contents = [];
 
     /// <summary>
     /// Whether the complete initial fill succeeded. Permanently blocks further insertion and initialization,

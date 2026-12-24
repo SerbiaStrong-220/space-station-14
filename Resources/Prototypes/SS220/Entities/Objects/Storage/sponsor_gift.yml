@@ -18,8 +18,6 @@
   parent: BaseSingleUseStorage
   components:
   - type: SponsorGift
-  - type: Item
-    size: Ginormous
   - type: Sprite
     sprite: SS220/Objects/Storage/sponsor_gift.rsi
     layers:
