@@ -137,7 +137,7 @@ public abstract class SharedWieldableSystem : EntitySystem
         var user = _transform.GetParentUid(bonus); // ss220-holocigar
 
         if (TryComp(bonus, out WieldableComponent? wield) &&
-            wield.Wielded || HasComp<IgnoreWieldComponent>(user)) // ss220-holocigar
+            (wield.Wielded || HasComp<IgnoreWieldComponent>(user))) // ss220-holocigar
         {
             args.MinAngle += bonus.Comp.MinAngle;
             args.MaxAngle += bonus.Comp.MaxAngle;
