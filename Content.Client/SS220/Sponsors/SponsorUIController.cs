@@ -12,7 +12,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client.SS220.Sponsors;
 
-public sealed partial class SponsorUIController : UIController
+public sealed partial class SponsorUIController : UIController, IOnStateExited<LobbyState>
 {
     [Dependency] private IBaseClient _client = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
@@ -35,6 +35,12 @@ public sealed partial class SponsorUIController : UIController
         _autoOpenPending = string.IsNullOrEmpty(_configuration.GetCVar(CCVars220.SponsorWindowLastShown));
     }
 
+    /// <inheritdoc />
+    public void OnStateExited(LobbyState state)
+    {
+        _window?.Close();
+    }
+
     public override void FrameUpdate(FrameEventArgs args)
     {
         if (!_autoOpenPending || _stateManager.CurrentState is not LobbyState ||
@@ -46,14 +52,15 @@ public sealed partial class SponsorUIController : UIController
 
     public void OpenWindow()
     {
-        if (_window is { IsOpen: true })
+        if (_window == null || _window.Disposed)
+            _window = UIManager.CreateWindow<SponsorWindow>();
+
+        if (_window.IsOpen)
         {
             _window.MoveToFront();
             return;
         }
 
-        _window = UIManager.CreateWindow<SponsorWindow>();
-        _window.OnClose += () => _window = null;
         _window.OpenCentered();
 
         _autoOpenPending = false;
@@ -68,5 +75,6 @@ public sealed partial class SponsorUIController : UIController
     {
         _autoOpenPending = false;
         _window?.Close();
+        _window = null;
     }
 }

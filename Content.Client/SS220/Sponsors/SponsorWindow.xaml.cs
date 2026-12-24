@@ -59,17 +59,23 @@ public sealed partial class SponsorWindow : FancyWindow
         Boosty.OnPressed += _ => _uri.OpenUri(boosty);
         Discord.Visible = !string.IsNullOrWhiteSpace(discord);
         Discord.OnPressed += _ => _uri.OpenUri(discord);
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
 
         Refresh();
         _discord.SponsorStatusChanged += UpdateCurrentTier;
         _prototypes.PrototypesReloaded += OnPrototypesReloaded;
-        OnClose += Unsubscribe;
     }
 
-    private void Unsubscribe()
+    protected override void ExitedTree()
     {
         _discord.SponsorStatusChanged -= UpdateCurrentTier;
         _prototypes.PrototypesReloaded -= OnPrototypesReloaded;
+
+        base.ExitedTree();
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
