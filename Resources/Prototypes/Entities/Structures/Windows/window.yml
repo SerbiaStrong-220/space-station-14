@@ -244,6 +244,11 @@
     state: frosted_window
   - type: StaticPrice
     price: 35
+#S220-WindowFrostedDirectional begin
+  - type: Construction
+    graph: WindowDirectional
+    node: windowFrostedDirectional
+#S220-WindowFrostedDirectional end
 
 - type: entity
   parent: Window

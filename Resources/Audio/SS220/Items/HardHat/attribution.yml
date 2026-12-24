@@ -1,0 +1,14 @@
+- files:
+  - hard_hat_drop1.ogg
+  - hard_hat_drop2.ogg
+  - hard_hat_drop3.ogg
+  - hard_hat_drop4.ogg
+  - hard_hat_drop5.ogg
+  - hard_hat_pickup1.ogg
+  - hard_hat_pickup2.ogg
+  - hard_hat_pickup3.ogg
+  - hard_hat_pickup4.ogg
+  - hard_hat_pickup5.ogg
+  license: "CC-BY-SA"
+  copyright: "made by grungussuss"
+  source: "https://github.com/ss220club/BandaStation/commit/cfb57feeaac35b8bc01247bf2509f54ac80d8279"

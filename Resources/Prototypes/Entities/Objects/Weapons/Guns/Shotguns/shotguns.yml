@@ -246,8 +246,29 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
   - type: Gun # Corvax-Guns
+    fireRate: 1.8 #SS220 Shotgun balance
     soundGunshot:
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_metal.ogg
+  #SS220 Shotgun balance bgn
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: InternalMagazineShotgunEnforcer
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags:
+            - ShellShotgun
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  #SS220 Shotgun balance end
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
 
 - type: entity
@@ -260,7 +281,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: InternalMagazineShotgunLessLethal
+        startingItem: InternalMagazineShotgunEnforcerLessLethal #SS220 Shotgun balance
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
@@ -300,7 +321,7 @@
   - type: Appearance
   #SS220 weapon overhaul end
   - type: Gun
-    fireRate: 1
+    fireRate: 1.2 #SS220 Shotgun balance
     soundGunshot: # Corvax-Guns
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_alt.ogg
   - type: GunSpreadModifier
