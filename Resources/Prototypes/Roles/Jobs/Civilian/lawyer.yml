@@ -21,8 +21,10 @@
 - type: startingGear
   id: LawyerGear
   equipment:
-    shoes: ClothingShoesBootsLaceup
-    id: LawyerPDA
+# SS220 AL loadouts START
+#    shoes: ClothingShoesBootsLaceup
+#    id: LawyerPDA
+# SS220 AL loadouts END
 #    ears: ClothingHeadsetLaw #SS220-Law Department
   inhand:
     - BriefcaseBrownFilled

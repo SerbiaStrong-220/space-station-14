@@ -1,3 +1,17 @@
+- type: loadoutEffectGroup
+  id: LawyerAL
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 30h
+  sponsorTierLoadoutEffects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorDevTeamTier
+  - !type:GroupLoadoutEffect
+    proto: AdministratorSponsorTier
+
 - type: loadout
   id: CloakJujutsuShlepa
   effects:
@@ -5,3 +19,102 @@
     proto: BigShlopaSponsorTier
   equipment:
     neck: ClothingSponsorTieJujutsuShlepa
+
+# Jumpsuit
+- type: loadout
+  id: LawyerALJumpskirt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtLawyerALTurtleneck
+
+- type: loadout
+  id: LawyerALJumpsuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerALTurtleneck
+
+# Shoes
+- type: loadout
+  id: LawyerALShoes
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    shoes: ClothingShoesBootsLaceupLawyerAL
+
+- type: loadout
+  id: LawyerShoes
+  equipment:
+    shoes: ClothingShoesBootsLaceup
+
+# OutherClothing
+- type: loadout
+  id: LawyerALCoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    outerclothing: ClothingOuterCoatLawyerALCoat
+
+# Neck
+- type: loadout
+  id: LawyerALScarf
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    neck: ClothingNeckScarfLawyerAL
+
+- type: loadout
+  id: ALPin
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    neck: ClothingNeckAvensisPin
+
+# Head
+- type: loadout
+  id: LawyerALHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    head: ClothingHeadHatLawyerALHat
+
+# PDA 
+- type: loadout
+  id: LawyerALPDA
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  equipment:
+    id: LawyerALPDA
+
+- type: loadout
+  id: LawyerPDA
+  equipment:
+    id: LawyerPDA
+
+# Trinkets
+- type: loadout
+  id: ALFolder
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  storage:
+    back: 
+    - BoxFolderAL
+
+- type: loadout
+  id: ALFolderAlt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LawyerAL
+  storage:
+    back: 
+    - BoxFolderALALt

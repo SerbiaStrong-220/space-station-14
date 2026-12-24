@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
-    "copyright": "Sprited by Estkemran (Github) and Lanc for SS220",
+    "copyright": "Sprited by Estkemran (Github) and Lanc for SS220, AL made by TTTomaTTT for SS220",
     "size": {
         "x": 32,
         "y": 32
@@ -15,6 +15,9 @@
         },
         {
             "name": "stamp-blue-shield"
+        },
+        {
+            "name": "stamp-avensis-legal"
         }
     ]
 }

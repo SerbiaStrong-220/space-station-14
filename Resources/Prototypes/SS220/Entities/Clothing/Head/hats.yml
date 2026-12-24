@@ -150,6 +150,19 @@
     - HamsterWearable
     - WhitelistChameleon
 
+  # Юрист
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatLawyerALHat
+  name: lawyer AL hat
+  description: A one-of-a-kind hat. And what makes it so unique? You decided to wear it tilted to the side. Only the team at Avensis Legal would come up with something like that.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/lawyer_al_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/lawyer_al_hat.rsi
+
 # CentCom
 
   # Берет
@@ -963,6 +976,18 @@
     sprite: SS220/Clothing/Head/Hats/ntr_tophat.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/ntr_tophat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatALRepresentativeBeret
+  name: AL representative beret
+  description: Show everyone your legal knowledge and experience with court cases! Consider this a gift from Avensis Legal.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
 
 - type: entity
   parent: ClothingHeadHatWizardBase

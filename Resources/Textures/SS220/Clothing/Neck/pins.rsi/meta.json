@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
-  "copyright": "Made by Gabka for SS220",
+  "copyright": "Made by Gabka for SS220, AL and Avenir made by TTTomaTTT for SS220",
   "size": {
     "x": 32,
     "y": 32
@@ -201,6 +201,20 @@
     },
     {
       "name": "vulpear-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "avensis-icon"
+    },
+    {
+      "name": "avensis-equipped-NECK",
+      "directions": 4
+    },
+    {
+      "name": "avenir-icon"
+    },
+    {
+      "name": "avenir-equipped-NECK",
       "directions": 4
     }
   ]

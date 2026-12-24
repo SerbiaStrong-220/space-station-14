@@ -196,3 +196,15 @@
       enum.ChameleonStampUiKey.Key:
         type: ChameleonStampBoundUserInterface
 
+- type: entity
+  parent: RubberStampBase
+  id: RubberStampAL
+  name: AL rubber stamp
+  components:
+  - type: Stamp
+    stampedName: stamp-component-stamped-name-al
+    stampedColor: "#eebe35"
+    stampState: "stamp-avensis-legal"
+  - type: Sprite
+    sprite: SS220/Objects/Misc/stamps.rsi
+    state: stamp-magistrate

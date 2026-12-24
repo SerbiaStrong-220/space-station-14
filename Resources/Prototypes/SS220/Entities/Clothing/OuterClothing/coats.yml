@@ -338,6 +338,18 @@
   - type: Clothing
     sprite: SS220/Clothing/OuterClothing/Coats/ntr_coat.rsi
 
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterCoatALRepresentativeCoat
+  name: AL representative coat
+  description: It's the only coat of its kind at the station, and it's yours—because you deserve it. There isn't another one like it. All thanks to Avensis Legal.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/OuterClothing/Coats/alr_coat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/OuterClothing/Coats/alr_coat.rsi
+
 #Уборщик JR
 - type: entity
   parent: ClothingOuterStorageBase
@@ -363,3 +375,15 @@
   - type: Clothing
     sprite: SS220/Clothing/OuterClothing/Coats/jr_salvage_trench.rsi
 
+# Юрист
+- type: entity
+  parent: ClothingOuterStorageFoldableBase
+  id: ClothingOuterCoatLawyerALCoat
+  name: lawyer AL coat
+  description: It's the only coat of its kind at the station, and it's yours—because you deserve it. There isn't another one like it. All thanks to Avensis Legal.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/OuterClothing/Coats/lawyer_al_coat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/OuterClothing/Coats/lawyer_al_coat.rsi

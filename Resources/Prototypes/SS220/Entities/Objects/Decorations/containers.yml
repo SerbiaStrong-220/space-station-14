@@ -1,0 +1,16 @@
+- type: entity
+  id: ShippingContainerAL
+  parent: BaseShippingContainer
+  name: Avensis Legal shipping container
+  description: What's inside, then? Paper? Ink? Or perhaps corporate secrets?
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/containers.rsi
+    state: avensislegal
+
+- type: entity
+  id: ShippingContainerALAlt
+  parent: ShippingContainerAL
+  components:
+  - type: Sprite
+    state: avensislegal_alt

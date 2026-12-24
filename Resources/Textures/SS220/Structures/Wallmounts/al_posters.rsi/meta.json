@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "made by TTTomaTTT for SS220",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "avensis_contraband1"
+    },
+    {
+      "name": "avensis_contraband2"
+    },
+    {
+      "name": "avensis_contraband3"
+    },
+    {
+      "name": "avensis_contraband4"
+    },
+    {
+      "name": "avensis_legal1"
+    },
+    {
+      "name": "avensis_legal2"
+    },
+    {
+      "name": "avensis_legal3"
+    },
+    {
+      "name": "avensis_legal4"
+    }
+  ]
+}

@@ -83,6 +83,8 @@
   - NanoTrasenRepresentativeCap
   - NanoTrasenRepresentativeTophat
   - NanoTrasenOfficerBeret
+  - AvensisLegalRepresentativeBeret
+  - LawyerALHat
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeEyes
@@ -101,12 +103,16 @@
   minLimit: 0
   loadouts:
   - NanoTrasenRepresentativeShoulderMantle
+  - AvensisLegalRepresentativeScarf
+  - ALPin
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
   name: loadout-group-ntr-jumpsuit
   loadouts:
   - JumpsuitNTR
+  - LawyerALJumpskirt
+  - LawyerALJumpsuit
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeBackpacks
@@ -131,6 +137,8 @@
   - NanoTrasenRepresentativeTrench
   - NanoTrasenRepresentativeFormalCoat
   - NanoTrasenRepresentativeFormalDress
+  - AvensisLegalRepresentativeCoat
+  - LawyerALCoat
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeHeadset
@@ -146,6 +154,24 @@
   - GlovesWhite
   - GlovesGray
   - GlovesBlack
+
+- type: loadoutGroup
+  id: NanoTrasenRepresentativeShoes
+  name: loadout-group-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerShoes
+  - LawyerALShoes
+
+- type: loadoutGroup
+  id: NanoTrasenRepresentativePDA
+  name: loadout-group-pda
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - NanoTrasenRepresentativePDA
+  - AvensisLegalRepresentativePDA
 
   # Магистрат
 - type: loadoutGroup
@@ -263,6 +289,7 @@
   minLimit: 0
   loadouts:
   - OuterClothingJujutsuShlepa
+  - LawyerALCoat
 
 - type: loadoutGroup
   id: LawyerHead
@@ -271,6 +298,7 @@
   loadouts:
   - BeretIAA
   - DevilHorns
+  - LawyerALHat
 
 - type: loadoutGroup
   id: LawyerHeadset
@@ -287,6 +315,33 @@
   - CommonSatchel
   - CommonDuffel
   - IAABackpackLeather
+
+- type: loadoutGroup
+  id: LawyerShoes
+  name: loadout-group-lawyer-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerShoes
+  - LawyerALShoes
+
+- type: loadoutGroup
+  id: LawyerPDA
+  name: loadout-group-lawyer-pda
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerPDA
+  - LawyerALPDA
+
+- type: loadoutGroup
+  id: LawyerJobTrinkets
+  name: loadout-group-jobtrinkets
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - ALFolder
+  - ALFolderAlt
   # Адвокат (Конец)
 
   # Офицер "Синий Щит" (Начало)

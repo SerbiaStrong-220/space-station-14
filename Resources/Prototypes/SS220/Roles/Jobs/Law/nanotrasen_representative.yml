@@ -58,8 +58,10 @@
 - type: startingGear
   id: NanoTrasenRepresentativeGear
   equipment:
-    shoes: ClothingShoesBootsLaceup
-    id: NanoTrasenRepresentativePDA
+# SS220 AL loadouts START
+#    shoes: ClothingShoesBootsLaceup
+#    id: NanoTrasenRepresentativePDA
+# SS220 AL loadouts END
   inhand:
     - BriefcaseMagistrateFilled
   storage:

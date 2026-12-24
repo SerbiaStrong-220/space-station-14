@@ -156,8 +156,12 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Gloves #SS220-IAA-Loadouts
+# SS220 AL START
+  - LawyerShoes
+  - LawyerPDA
+# SS220 AL END
   - Trinkets
-  #- LawyerJobTrinkets
+  - LawyerJobTrinkets #SS220 AL
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal

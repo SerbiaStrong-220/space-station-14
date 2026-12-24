@@ -58,3 +58,80 @@
       sprite: SS220/Structures/Wallmounts/jr_posters.rsi
       state: jrposter_legal4
 
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalYourLegalAlly
+  name: "Avensis Legal - your legal ally"
+  description: "Do you have significant funds that you would like to protect from the tax authorities? AL can help you legalize income of any size. This offer does not constitute a public offer; all rights reserved."
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_legal1
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalDoubleAgents
+  name: "Avensis Legal - double agents"
+  description: "AL is Gorlex LLC's best friend! Over the past year, she has legitimized at least two hundred and forty shipments of illegal implants into TSF territory by exploiting legal loopholes. Think twice before doing business with AL! Today you're their client—tomorrow, you're the scapegoat!"
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_contraband1
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalFirstClassSilk
+  name: "Avensis Legal - first-class silk"
+  description: "Do you have a strong grasp of the law and know how to leverage not only your own rights but also those of others? We invite you to join the team at Avensis Legal! We are expanding our roster of top-tier legal professionals. Become one of them, and as a gift from the company, receive a premium suit crafted from the finest fabrics in the industry! This offer does not constitute a public offer; all rights reserved."
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_legal2
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalRareSuits
+  name: "Avensis Legal - rare suits"
+  description: "What lies beneath a lawyer's stiff suit? Perhaps a wild personal life? Who knows..."
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_contraband2
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalDisgraceOfTheSector
+  name: "Avensis Legal - disgrace of the sector"
+  description: "Even every Unath knows by now that AL uses disappearing ink and forged seals. It's no coincidence that they have such a high success rate in court! It's unclear how they manage to keep this under wraps at an official level, but one day you might find yourself opposing them—and you won't stand a chance!"
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_contraband3
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalShellCompany
+  name: "Avensis Legal is a shell company!"
+  description: "Not a single court case has been won by AL without the use of corruption! These aren't lawyers-they're criminals!"
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_contraband4
+
+- type: entity
+  parent: PosterBase
+  id: PosterALAvensisLegalPromotionalPoster
+  name: "Avensis Legal - promotional poster"
+  description: "A typical advertising poster encouraging people to use the services of lawyers from Avensis Legal."
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_legal3
+
+- type: entity
+  parent: PosterALAvensisLegalPromotionalPoster
+  id: PosterALAvensisLegalPromotionalPosterAlt
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/al_posters.rsi
+      state: avensis_legal4
