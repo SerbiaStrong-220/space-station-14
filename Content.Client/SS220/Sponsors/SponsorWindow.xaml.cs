@@ -5,11 +5,9 @@ using Content.Client.SS220.Discord;
 using Content.Client.SS220.Shlepovend;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
-using Content.Shared.CCVar;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Preferences.Loadouts.Effects;
 using Content.Shared.Roles;
-using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.Loadouts;
 using Content.Shared.SS220.Shlepovend;
@@ -50,15 +48,7 @@ public sealed partial class SponsorWindow : FancyWindow
                 .Prop(Label.StylePropertyFont, _resources.NotoStack(size: 11)),
         ]);
 
-        var boosty = _config.GetCVar(CCVars220.InfoLinksBoosty);
-        if (string.IsNullOrWhiteSpace(boosty))
-            boosty = "https://boosty.to/ss220.club";
-
-        var discord = _config.GetCVar(CCVars.InfoLinksDiscord);
-        Boosty.ToolTip = boosty;
-        Boosty.OnPressed += _ => _uri.OpenUri(boosty);
-        Discord.Visible = !string.IsNullOrWhiteSpace(discord);
-        Discord.OnPressed += _ => _uri.OpenUri(discord);
+        SponsorLinks.Configure(_config, _uri, Discord, Boosty);
     }
 
     protected override void EnteredTree()

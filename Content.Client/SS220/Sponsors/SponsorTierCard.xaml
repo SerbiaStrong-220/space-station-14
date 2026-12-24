@@ -1,5 +1,7 @@
 <!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
-<PanelContainer xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
+<PanelContainer xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:sponsors="clr-namespace:Content.Client.SS220.Sponsors">
     <PanelContainer.PanelOverride>
         <g:StyleBoxFlat BackgroundColor="#28282C"/>
     </PanelContainer.PanelOverride>
@@ -7,19 +9,19 @@
         <PanelContainer Name="Stripe" SetWidth="4"/>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 8 10 8" SeparationOverride="8">
             <BoxContainer SeparationOverride="8">
-                <Label Name="Numeral" SetWidth="26" Align="Center" StyleClasses="LabelKeyText" FontColorOverride="#F3CB74"/>
+                <Label Name="Numeral" SetWidth="26" Align="Center" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Accent}"/>
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="2">
-                    <Label Name="Tier" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0"/>
+                    <Label Name="Tier" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Heading}"/>
                     <Label Name="Tokens" StyleClasses="LabelSmall"/>
                 </BoxContainer>
             </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="10">
                 <BoxContainer Name="RewardSection" Orientation="Vertical" Visible="False" SeparationOverride="4">
-                    <Label Text="{Loc 'ss220-sponsor-reward-gallery'}" FontColorOverride="#F3CB74"/>
+                    <Label Text="{Loc 'ss220-sponsor-reward-gallery'}" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Accent}"/>
                     <GridContainer Name="RewardGallery" Columns="6" HSeparationOverride="4" VSeparationOverride="4"/>
                 </BoxContainer>
                 <BoxContainer Name="LoadoutSection" Orientation="Vertical" Visible="False" SeparationOverride="4">
-                    <Label Text="{Loc 'ss220-sponsor-loadout-gallery'}" FontColorOverride="#F3CB74"/>
+                    <Label Text="{Loc 'ss220-sponsor-loadout-gallery'}" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Accent}"/>
                     <GridContainer Name="LoadoutGallery" Columns="6" HSeparationOverride="4" VSeparationOverride="4"/>
                 </BoxContainer>
             </BoxContainer>

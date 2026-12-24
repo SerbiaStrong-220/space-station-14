@@ -1,26 +1,28 @@
 <!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
 <c:FancyWindow xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:c="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sponsors="clr-namespace:Content.Client.SS220.Sponsors"
     Title="{Loc 'ss220-sponsor-title'}" SetSize="1060 585" MinSize="560 400" Resizable="True">
     <PanelContainer>
         <PanelContainer.PanelOverride>
-            <g:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+            <g:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.WindowBackground}"/>
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="10">
             <PanelContainer>
                 <PanelContainer.PanelOverride>
-                    <g:StyleBoxFlat BackgroundColor="#29292D" BorderColor="#887B66" BorderThickness="0 0 0 2"/>
+                    <g:StyleBoxFlat BackgroundColor="#29292D" BorderColor="{x:Static sponsors:SponsorUiStyle.MutedAccent}" BorderThickness="0 0 0 2"/>
                 </PanelContainer.PanelOverride>
-                <Label Name="Current" Margin="10 8" StyleClasses="LabelKeyText" FontColorOverride="#F3CB74"/>
+                <Label Name="Current" Margin="10 8" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Accent}"/>
             </PanelContainer>
-            <ScrollContainer VerticalExpand="True" HScrollEnabled="True">
+            <sponsors:SponsorPreviewScroll VerticalExpand="True" HScrollEnabled="True">
                 <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="0 0 8 4">
                     <RichTextLabel Text="{Loc 'ss220-sponsor-benefits'}" Margin="6 0"/>
                     <RichTextLabel Text="{Loc 'ss220-sponsor-tokens-info'}" Margin="6 0"/>
                     <RichTextLabel Text="{Loc 'ss220-sponsor-priority'}" Margin="6 0"/>
                     <BoxContainer Name="Tiers" Orientation="Vertical" SeparationOverride="6"/>
                 </BoxContainer>
-            </ScrollContainer>
+            </sponsors:SponsorPreviewScroll>
             <BoxContainer HorizontalAlignment="Right" SeparationOverride="6">
                 <Button Name="Discord" SetWidth="174" SetHeight="32" Text="{Loc 'shlepovend-go-to-discord'}"/>
                 <Button Name="Boosty" SetWidth="174" SetHeight="32" Text="{Loc 'shlepovend-go-to-boosty'}"/>

@@ -2,24 +2,25 @@
 <ContainerButton xmlns="https://spacestation14.io"
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                 xmlns:sponsors="clr-namespace:Content.Client.SS220.Sponsors"
                  SetSize="102 118" Margin="0 0 5 5" RectClipContent="True" ModulateSelfOverride="#FFFFFF">
     <BoxContainer Orientation="Vertical" SeparationOverride="0">
         <BoxContainer Margin="5 0" SetHeight="22" SeparationOverride="3">
-            <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="#F3CB74"/>
+            <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Accent}"/>
             <Label Name="PriceLabel" HorizontalExpand="True" Align="Right" VerticalAlignment="Center"
                    StyleClasses="LabelSubText" FontColorOverride="#F0E9DB"/>
         </BoxContainer>
-        <SpriteView Name="ItemView" Scale="2 2" VerticalExpand="True" HorizontalAlignment="Center"/>
+        <sponsors:SponsorEntityPreview Name="ItemView" Scale="2 2" VerticalExpand="True" HorizontalAlignment="Center"/>
         <PanelContainer SetHeight="22">
             <PanelContainer.PanelOverride>
-                <graphics:StyleBoxFlat BackgroundColor="#29292B"/>
+                <graphics:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.CardCaption}"/>
             </PanelContainer.PanelOverride>
             <Label Name="NameLabel" Margin="4 0" Align="Center" ClipText="True" StyleClasses="LabelSmall"/>
         </PanelContainer>
     </BoxContainer>
     <PanelContainer Name="Dimmer" MouseFilter="Ignore" Visible="False">
         <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BackgroundColor="#00000066"/>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.CardDimmer}"/>
         </PanelContainer.PanelOverride>
     </PanelContainer>
 </ContainerButton>

@@ -9,19 +9,19 @@ public sealed class SponsorButton : Button
     public SponsorButton()
     {
         Text = Loc.GetString("ss220-sponsor-title");
-        Label.FontColorOverride = Color.FromHex("#1B1B1E");
+        Label.FontColorOverride = SponsorUiStyle.WindowBackground;
         OnPressed += _ => UserInterfaceManager.GetUIController<SponsorUIController>().OpenWindow();
     }
 
     protected override void DrawModeChanged()
     {
         base.DrawModeChanged();
-        ModulateSelfOverride = Color.FromHex(DrawMode switch
+        ModulateSelfOverride = DrawMode switch
         {
-            DrawModeEnum.Hover => "#E9DAC0",
-            DrawModeEnum.Pressed => "#D8B875",
-            DrawModeEnum.Disabled => "#887B66",
-            _ => "#F3CB74",
-        });
+            DrawModeEnum.Hover => SponsorUiStyle.Heading,
+            DrawModeEnum.Pressed => SponsorUiStyle.SelectedBorder,
+            DrawModeEnum.Disabled => SponsorUiStyle.MutedAccent,
+            _ => SponsorUiStyle.Accent,
+        };
     }
 }

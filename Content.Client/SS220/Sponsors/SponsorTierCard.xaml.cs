@@ -18,15 +18,9 @@ public sealed partial class SponsorTierCard : PanelContainer
         RobustXamlLoader.Load(this);
         Stripe.PanelOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex(tier switch
-            {
-                SponsorTier.Shlopa => "#1F8B4C",
-                SponsorTier.BigShlopa => "#D877CF",
-                SponsorTier.HugeShlopa => "#AD1457",
-                SponsorTier.GoldenShlopa => "#FFD700",
-                SponsorTier.CriticalMassShlopa => "#74E7CD",
-                _ => "#887B66",
-            }),
+            BackgroundColor = DiscordSponsorInfo.GetTierColor(tier) is { } color
+                ? Color.FromHex(color)
+                : SponsorUiStyle.MutedAccent,
         };
         Tier.Text = group.Name;
         Numeral.Text = DiscordPlayerInfoManager.GetTierNumeral(tier);
