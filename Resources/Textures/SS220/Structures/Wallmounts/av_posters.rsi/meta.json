@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "license": "Custom",
+  "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
   "copyright": [
-      "avenir_contraband, avenir_legal posters made by NightmareStalker for SS220 (license: EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt)"
+      "Made by NightmareStalker (Github) for SS220"
   ],
   "size": {
     "x": 32,
