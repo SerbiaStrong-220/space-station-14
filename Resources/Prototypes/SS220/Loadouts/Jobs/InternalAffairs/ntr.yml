@@ -64,7 +64,7 @@
   - !type:GroupLoadoutEffect
     proto: AvensisLegalRepresentative
   equipment:
-    neck: ClothingHeadHatALRepresentativeBeret
+    head: ClothingHeadHatALRepresentativeBeret
 
 # Jumpsuit
 - type: loadout

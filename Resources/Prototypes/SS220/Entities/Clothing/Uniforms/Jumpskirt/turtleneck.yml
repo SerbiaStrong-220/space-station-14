@@ -79,7 +79,7 @@
     sprite: SS220/Clothing/Uniforms/Jumpskirt/hop_turtle.rsi
 
 - type: entity
-  parent: [ClothingUniformBase, ClothingUniformFoldableBaseSS220]
+  parent: ClothingUniformBase
   id: ClothingUniformJumpskirtLawyerALTurtleneck
   name: lawyer AL turtleneck
   description: A skirt suit, custom-made specifically for the lawyers at Avensis Legal.

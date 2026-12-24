@@ -161,7 +161,8 @@
   - LawyerPDA
 # SS220 AL END
   - Trinkets
-  - LawyerJobTrinkets #SS220 AL
+  #- LawyerJobTrinkets
+  - LawyerJobTrinketsAL #SS220 AL
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal

@@ -58,7 +58,7 @@
   - !type:GroupLoadoutEffect
     proto: LawyerAL
   equipment:
-    outerclothing: ClothingOuterCoatLawyerALCoat
+    outerClothing: ClothingOuterCoatLawyerALCoat
 
 # Neck
 - type: loadout
@@ -117,4 +117,4 @@
     proto: LawyerAL
   storage:
     back: 
-    - BoxFolderALALt
+    - BoxFolderALAlt

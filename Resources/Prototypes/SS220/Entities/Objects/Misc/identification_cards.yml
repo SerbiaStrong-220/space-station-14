@@ -354,7 +354,7 @@
     - Ipc
 
 - type: entity
-  parent: NanoTrasenRepresentativeIDCard
+  parent: LawyerIDCard
   id: LawyerALIDCard
   name: lawyer AL ID card
   components:
@@ -369,7 +369,7 @@
     - state: idlawyer
 
 - type: entity
-  parent: LawyerIDCard
+  parent: NanoTrasenRepresentativeIDCard
   id: ALRepresentativeIDCard
   name: AL representative ID card
   components:

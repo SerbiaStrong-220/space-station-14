@@ -54,3 +54,9 @@ ent-ClothingNeckSlimePin = значок слаймолюд
     .desc = Как их можно не любить? Они такие веселые и дружелюбные.
 ent-ClothingNeckVulpearPin = значок вульпа
     .desc = Мы не знаем, что это такое.
+
+ent-ClothingNeckAvenirPin = значок станции Avenir
+    .desc = Специальный шеврон, выпущенный в честь возвращения станции Avenir в строй после ремонта.
+ent-ClothingNeckAvensisPin = нагрудный значок AL
+    .desc = нагрудный значок, показывающий вашу принадлежность к Avensis Legal.
+    .suffix = AL, За время в игре

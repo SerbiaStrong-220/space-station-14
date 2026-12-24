@@ -204,7 +204,7 @@
   - type: Stamp
     stampedName: stamp-component-stamped-name-al
     stampedColor: "#eebe35"
-    stampState: "stamp-avensis-legal"
+    stampState: "paper_stamp-magistrate"
   - type: Sprite
     sprite: SS220/Objects/Misc/stamps.rsi
-    state: stamp-magistrate
+    state: stamp-avensis-legal

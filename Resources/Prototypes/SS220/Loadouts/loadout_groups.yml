@@ -157,7 +157,7 @@
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeShoes
-  name: loadout-group-shoes
+  name: loadout-group-ntr-shoes
   minLimit: 1
   maxLimit: 1
   loadouts:
@@ -166,7 +166,7 @@
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativePDA
-  name: loadout-group-pda
+  name: loadout-group-ntr-pda
   minLimit: 1
   maxLimit: 1
   loadouts:
@@ -335,10 +335,8 @@
   - LawyerALPDA
 
 - type: loadoutGroup
-  id: LawyerJobTrinkets
-  name: loadout-group-jobtrinkets
-  minLimit: 0
-  maxLimit: 1
+  id: LawyerJobTrinketsAL
+  name: loadout-group-lawyer-jobtrinkets
   loadouts:
   - ALFolder
   - ALFolderAlt
