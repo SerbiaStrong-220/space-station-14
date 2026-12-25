@@ -5,4 +5,5 @@ namespace Content.Shared.SS220.Weapons.FreezeGun;
 [RegisterComponent]
 public sealed partial class FreezeGunProjectileComponent : Component
 {
+    public TimeSpan FreezeDuration;
 }

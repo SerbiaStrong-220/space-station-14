@@ -1,9 +1,9 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: entity
+  parent: BaseItem
   id: SS220FreezeGun
   suffix: Shitspawn
-  parent: BaseItem
   components:
   - type: Sprite
     sprite: SS220/Objects/Weapons/Guns/FreezeGun/freeze_gun.rsi
@@ -51,8 +51,8 @@
         type: FreezeGunBoundUserInterface
 
 - type: entity
-  id: SS220FreezeGunProjectile
   parent: BaseBullet
+  id: SS220FreezeGunProjectile
   categories: [ HideSpawnMenu ]
   components:
   - type: FreezeGunProjectile

@@ -2,7 +2,6 @@
 
 using Content.Server.Administration.Logs;
 using Content.Shared.ActionBlocker;
-using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mobs.Components;
@@ -10,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.SS220.Weapons.FreezeGun;
 using Content.Shared.SS220.Weapons.GunKnowledgeRequirement;
+using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -19,7 +19,6 @@ public sealed partial class FreezeGunSystem : EntitySystem
 {
     [Dependency] private IAdminLogManager _adminLog = default!;
     [Dependency] private SharedGunKnowledgeRequirementSystem _knowledge = default!;
-    [Dependency] private AdminFrozenSystem _adminFrozen = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -34,38 +33,41 @@ public sealed partial class FreezeGunSystem : EntitySystem
         base.Initialize();
         InitializeUi();
 
+        SubscribeLocalEvent<FreezeGunComponent, AmmoShotEvent>(OnShot);
         SubscribeLocalEvent<FreezeGunProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
-        SubscribeLocalEvent<FreezeGunFrozenComponent, ComponentShutdown>(OnFrozenShutdown);
+        SubscribeLocalEvent<FreezeGunFrozenComponent, ComponentRemove>(OnFrozenRemove);
+    }
+
+    private void OnShot(Entity<FreezeGunComponent> gun, ref AmmoShotEvent args)
+    {
+        var duration = TimeSpan.FromSeconds(Math.Clamp(gun.Comp.FreezeDurationSeconds,
+            FreezeGunComponent.MinDurationSeconds, FreezeGunComponent.MaxDurationSeconds));
+
+        foreach (var projectile in args.FiredProjectiles)
+        {
+            if (TryComp<FreezeGunProjectileComponent>(projectile, out var freeze))
+                freeze.FreezeDuration = duration;
+        }
     }
 
     private void OnProjectileHit(Entity<FreezeGunProjectileComponent> projectile, ref ProjectileHitEvent args)
     {
-        // MobState covers organic mobs and most synthetic mobs; entities without it are skipped.
-        if (!HasComp<MobStateComponent>(args.Target) || TerminatingOrDeleted(args.Target))
+        var duration = projectile.Comp.FreezeDuration;
+        if (duration <= TimeSpan.Zero || TerminatingOrDeleted(args.Target) || !HasComp<MobStateComponent>(args.Target))
             return;
 
-        if (!TryComp<ProjectileComponent>(projectile, out var projectileComp)
-            || projectileComp.Weapon is not { } weapon
-            || !TryComp<FreezeGunComponent>(weapon, out var gun))
-        {
-            return;
-        }
-
-        var durationSeconds = Math.Clamp(gun.FreezeDurationSeconds,
-            FreezeGunComponent.MinDurationSeconds, FreezeGunComponent.MaxDurationSeconds);
         var frozen = EnsureComp<FreezeGunFrozenComponent>(args.Target);
-        frozen.EndTime = _timing.CurTime + TimeSpan.FromSeconds(durationSeconds);
-        _adminFrozen.FreezeAndMute(args.Target);
+        frozen.EndTime = _timing.CurTime + duration;
 
-        if (args.Shooter is { } shooter)
+        if (args.Shooter is { } shooter && !TerminatingOrDeleted(shooter))
         {
             _adminLog.Add(LogType.Stamina, LogImpact.Medium,
-                $"{shooter:user} froze {args.Target:target} with {weapon:weapon} for {durationSeconds} seconds");
+                $"{shooter:user} froze {args.Target:target} with {projectile.Owner:projectile} for {duration.TotalSeconds} seconds");
         }
         else
         {
             _adminLog.Add(LogType.Stamina, LogImpact.Medium,
-                $"{args.Target:target} was frozen with {weapon:weapon} for {durationSeconds} seconds");
+                $"{args.Target:target} was frozen by {projectile.Owner:projectile} for {duration.TotalSeconds} seconds");
         }
 
         if (frozen.IceVisual is { } ice && !TerminatingOrDeleted(ice))
@@ -83,15 +85,14 @@ public sealed partial class FreezeGunSystem : EntitySystem
         var query = EntityQueryEnumerator<FreezeGunFrozenComponent>();
         while (query.MoveNext(out var uid, out var frozen))
         {
-            if (frozen.EndTime > _timing.CurTime && HasComp<AdminFrozenComponent>(uid))
+            if (frozen.EndTime > _timing.CurTime)
                 continue;
 
-            RemComp<AdminFrozenComponent>(uid);
             RemComp<FreezeGunFrozenComponent>(uid);
         }
     }
 
-    private void OnFrozenShutdown(Entity<FreezeGunFrozenComponent> entity, ref ComponentShutdown args)
+    private void OnFrozenRemove(Entity<FreezeGunFrozenComponent> entity, ref ComponentRemove args)
     {
         if (entity.Comp.IceVisual is { } visual && !TerminatingOrDeleted(visual))
             QueueDel(visual);
