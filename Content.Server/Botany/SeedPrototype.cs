@@ -10,8 +10,16 @@ using Robust.Shared.Utility;
 namespace Content.Server.Botany;
 
 [Prototype]
-public sealed partial class SeedPrototype : SeedData, IPrototype
+public sealed partial class SeedPrototype : SeedData, IPrototype, IInheritingPrototype //SS220-bluespace-tomato
 {
+    //SS220-bluespace-tomato begin
+    [ParentDataField(typeof(Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array.AbstractPrototypeIdArraySerializer<SeedPrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [AbstractDataField]
+    public bool Abstract { get; private set; }
+    //SS220-bluespace-tomato end
+
     [IdDataField] public string ID { get; private set; } = default!;
 }
 

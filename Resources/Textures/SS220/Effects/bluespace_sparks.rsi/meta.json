@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from tgstation (https://github.com/tgstation/tgstation) via BandaStation. Source: https://github.com/ss220club/BandaStation/blob/c918273778e91deb1fb3fa1ecaf158f2e295158b/icons/effects/effects.dmi, state sparks. Recolored with the bluespace tomato palette and animated as a radial burst for SS220.",
+  "size": { "x": 160, "y": 160 },
+  "states": [
+    {
+      "name": "sparks",
+      "delays": [[0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05]]
+    }
+  ]
+}

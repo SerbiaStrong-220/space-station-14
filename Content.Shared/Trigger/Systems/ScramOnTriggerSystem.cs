@@ -28,6 +28,34 @@ public sealed class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTriggerCompon
 
     protected override void OnTrigger(Entity<ScramOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
+        ReleaseTarget(target); //SS220-bluespace-tomato
+        _audio.PlayPredicted(ent.Comp.TeleportSound, ent, args.User);
+
+        // Can't predict picking random grids and the target location might be out of PVS range.
+        if (_net.IsClient)
+            return;
+
+        var targetCoords = SelectRandomTileInRange(target, ent.Comp.TeleportRadius);
+
+        if (targetCoords != null)
+        {
+            _transform.SetCoordinates(target, targetCoords.Value);
+            args.Handled = true;
+        }
+    }
+    //SS220-bluespace-tomato begin
+    public bool TryScram(EntityUid target, Vector2 radius)
+    {
+        if (_net.IsClient || SelectRandomTileInRange(target, radius) is not { } destination)
+            return false;
+
+        ReleaseTarget(target);
+        _transform.SetCoordinates(target, destination);
+        return true;
+    }
+
+    private void ReleaseTarget(EntityUid target)
+    {
         // SS220-grabs-begin
         if (TryComp<GrabbableComponent>(target, out var grabbableComponent))
             _grabSystem.BreakGrab((target, grabbableComponent));
@@ -47,21 +75,9 @@ public sealed class ScramOnTriggerSystem : XOnTriggerSystem<ScramOnTriggerCompon
         if (TryComp<BuckleComponent>(target, out var buckle) && buckle.Buckled)
             _buckle.Unbuckle((target, buckle), target);
         //SS220 buckled scram fix end
-
-        _audio.PlayPredicted(ent.Comp.TeleportSound, ent, args.User);
-
-        // Can't predict picking random grids and the target location might be out of PVS range.
-        if (_net.IsClient)
-            return;
-
-        var targetCoords = SelectRandomTileInRange(target, ent.Comp.TeleportRadius);
-
-        if (targetCoords != null)
-        {
-            _transform.SetCoordinates(target, targetCoords.Value);
-            args.Handled = true;
-        }
     }
+    //SS220-bluespace-tomato end
+
     /// <summary>
     /// Method to find a random empty tile within a certain radius. Will not select off-grid tiles. Returns
     /// null if no tile is found within a certain number of tries.
