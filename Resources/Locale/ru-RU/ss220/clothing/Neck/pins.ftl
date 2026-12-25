@@ -58,5 +58,5 @@ ent-ClothingNeckVulpearPin = значок вульпа
 ent-ClothingNeckAvenirPin = значок станции Avenir
     .desc = Специальный шеврон, выпущенный в честь возвращения станции Avenir в строй после ремонта.
 ent-ClothingNeckAvensisPin = нагрудный значок AL
-    .desc = нагрудный значок, показывающий вашу принадлежность к Avensis Legal.
+    .desc = Нагрудный значок, показывающий вашу принадлежность к Avensis Legal.
     .suffix = AL, За время в игре

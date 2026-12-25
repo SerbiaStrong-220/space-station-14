@@ -495,10 +495,10 @@
   - LawyerJumpskirtGood
   - JumpsuitTrustedLawyer #SS220 ntr add - transfer iaa cloths
   - JumpsuitJujutsuShlepa #SS220-Two Floppa Iteration
-# SS220 AL START
+#SS220-avensis-legal begin
   - LawyerALJumpskirt
   - LawyerALJumpsuit
-# SS220 AL END
+#SS220-avensis-legal end
 
 - type: loadoutGroup
   id: LawyerNeck
@@ -507,10 +507,10 @@
   loadouts:
   - LawyerNeck
   - CloakJujutsuShlepa #SS220-Two Floppa Iteration
-# SS220 AL START
+#SS220-avensis-legal begin
   - LawyerALScarf
   - ALPin
-# SS220 AL END
+#SS220-avensis-legal end
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets

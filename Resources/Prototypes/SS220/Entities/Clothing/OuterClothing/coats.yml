@@ -380,7 +380,7 @@
   parent: ClothingOuterStorageFoldableBase
   id: ClothingOuterCoatLawyerALCoat
   name: lawyer AL coat
-  description: It's the only coat of its kind at the station, and it's yours—because you deserve it. There isn't another one like it. All thanks to Avensis Legal.
+  description: A top-tier jacket for top-tier lawyers at Avensis Legal.
   suffix: For playtime
   components:
   - type: Sprite

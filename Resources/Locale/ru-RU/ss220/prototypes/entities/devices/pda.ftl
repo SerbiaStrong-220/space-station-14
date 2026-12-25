@@ -25,4 +25,4 @@ ent-ALRepresentativePDA = КПК представителя AL
     .suffix = AL, За время в игре
 ent-LawyerALPDA = КПК юриста AL
     .desc = Особая серия КПК для особых юристов Avensis Legal.
-    .suffix =  AL, За время в игре
+    .suffix = AL, За время в игре
