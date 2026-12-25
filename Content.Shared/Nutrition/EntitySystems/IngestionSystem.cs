@@ -423,8 +423,10 @@ public sealed partial class IngestionSystem : EntitySystem
     {
         var forceFeed = user != target;
 
-        var eating = CreateEatingDoAfterEvent(ref food); //SS220-food-plate
-        var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, eating, target, food) //SS220-food-plate
+        //SS220-food-plate begin
+        var eating = CreateEatingDoAfterEvent(ref food);
+        var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, eating, target, food)
+        //SS220-food-plate end
         {
             BreakOnHandChange = false,
             BreakOnMove = forceFeed,

@@ -15,7 +15,7 @@ public sealed partial class IngestionSystem
 {
     [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!; // SS220-Ingestion-popup-fix
+    [Dependency] private readonly INetManager _net = default!; //SS220-food-plate
 
     [Dependency] private readonly EntityQuery<UtensilComponent> _utensilsQuery = default!;
 
@@ -51,10 +51,10 @@ public sealed partial class IngestionSystem
         //Prevents food usage with a wrong utensil
         if (ev.Types != UtensilType.None && (ev.Types & utensil.Comp.Types) == 0)
         {
-            // SS220-Ingestion-popup-fix begin
+            //SS220-food-plate begin
             if (_net.IsServer)
                 _popup.PopupEntity(Loc.GetString("ingestion-try-use-wrong-utensil", ("verb", GetEdibleVerb(target)), ("food", target), ("utensil", utensil.Owner)), user, user);
-            // SS220-Ingestion-popup-fix end
+            //SS220-food-plate end
             return true;
         }
 
