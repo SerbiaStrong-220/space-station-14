@@ -5,6 +5,7 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Tools.EntitySystems;
 using Robust.Shared.Audio;
+using Robust.Shared.Network;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -14,6 +15,7 @@ public sealed partial class IngestionSystem
 {
     [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _net = default!; // SS220-Ingestion-popup-fix
 
     [Dependency] private readonly EntityQuery<UtensilComponent> _utensilsQuery = default!;
 
@@ -49,7 +51,10 @@ public sealed partial class IngestionSystem
         //Prevents food usage with a wrong utensil
         if (ev.Types != UtensilType.None && (ev.Types & utensil.Comp.Types) == 0)
         {
-            _popup.PopupClient(Loc.GetString("ingestion-try-use-wrong-utensil", ("verb", GetEdibleVerb(target)), ("food", target), ("utensil", utensil.Owner)), user, user);
+            // SS220-Ingestion-popup-fix begin
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("ingestion-try-use-wrong-utensil", ("verb", GetEdibleVerb(target)), ("food", target), ("utensil", utensil.Owner)), user, user);
+            // SS220-Ingestion-popup-fix end
             return true;
         }
 
