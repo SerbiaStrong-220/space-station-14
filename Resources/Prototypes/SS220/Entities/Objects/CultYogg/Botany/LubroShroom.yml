@@ -92,6 +92,8 @@
   id: FoodLubroShroomDead
   description: Now it's dead and useless.
   components:
+  - type: Plateable
+    enabled: false
   - type: Edible
   - type: FlavorProfile
     flavors:

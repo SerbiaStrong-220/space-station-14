@@ -305,6 +305,7 @@ public sealed partial class IngestionSystem : EntitySystem
             return;
 
         var food = args.Target.Value;
+        if (!TryResolvePlateFood(ref food, args.PlatedFood)) return; //SS220-food-plate
 
         var blockerEv = new IngestibleEvent();
         RaiseLocalEvent(food, ref blockerEv);
@@ -422,7 +423,8 @@ public sealed partial class IngestionSystem : EntitySystem
     {
         var forceFeed = user != target;
 
-        var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, new EatingDoAfterEvent(), target, food)
+        var eating = CreateEatingDoAfterEvent(ref food); //SS220-food-plate
+        var doAfterArgs = new DoAfterArgs(EntityManager, user, delay, eating, target, food) //SS220-food-plate
         {
             BreakOnHandChange = false,
             BreakOnMove = forceFeed,

@@ -5,6 +5,10 @@
   parent: FoodInjectableBase
   id: FoodBowlBase
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     shape:
     - 0,0,1,0
@@ -564,6 +568,10 @@
   name: amanita jelly
   description: It's evil, don't touch it!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     size: Normal
     storedOffset: 0,-3

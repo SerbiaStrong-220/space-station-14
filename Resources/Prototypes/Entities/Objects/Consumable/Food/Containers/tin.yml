@@ -9,6 +9,10 @@
   name: tin
   description: A tin of something, sealed tight.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: SolutionContainerManager
     solutions:
       food:

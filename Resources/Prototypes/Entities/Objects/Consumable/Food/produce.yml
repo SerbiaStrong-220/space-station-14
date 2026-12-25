@@ -34,6 +34,10 @@
   id: FoodProduceBase
   abstract: true
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: SolutionContainerManager
   - type: Sprite
     state: produce
@@ -336,6 +340,10 @@
   id: FoodBanana
   description: Rich in potassium.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - banana
@@ -381,6 +389,10 @@
   id: FoodMimana
   description: Mime's favorite.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - banana
@@ -680,6 +692,10 @@
   id: FoodLemon
   description: When life gives you lemons, be grateful they aren't limes.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - sour
@@ -718,6 +734,10 @@
   id: FoodLemoon
   description: People says Moon is made out of cheese, but Moon is actually made out of milk and laurel!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - lemoon
@@ -812,6 +832,10 @@
   id: FoodExtradimensionalOrange
   description: You can hardly wrap your head around this thing.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - truenature
@@ -855,6 +879,10 @@
   id: FoodPineapple
   description: Mmm, tropical.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - pineapple
@@ -1119,6 +1147,10 @@
   id: FoodApple
   description: It's a little piece of Eden.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - apple
@@ -1156,6 +1188,10 @@
   id: FoodGoldenApple
   description: It should be shaped like a cube, shouldn't it?
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - apple
@@ -2156,6 +2192,10 @@
   id: FoodWatermelon
   description: Round green object that you can slice and eat.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Item
     size: Small
     heldPrefix: produce
@@ -2265,6 +2305,10 @@
   id: FoodHolymelon
   description: The water within this melon has been blessed by some deity that's particularly fond of watermelon.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Item
     size: Small
     heldPrefix: produce
@@ -2369,6 +2413,10 @@
   id: FoodGrape
   description: The food of emperors, Space France inhabitants (usually as wine) and soccer moms. One day it could be used in wine production for the bartender if he ever runs out.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - grape
@@ -2402,6 +2450,10 @@
   id: FoodBerries
   description: A handful of various types of berries.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - berry
@@ -2439,6 +2491,10 @@
   id: FoodBungo
   description: The humble bungo fruit.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - bungo
@@ -2480,6 +2536,10 @@
   parent: FoodInjectableBase
   id: FoodBungoPit
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/bungo.rsi
     state: pit
@@ -2744,6 +2804,10 @@
   id: FoodCherry
   description: Juicy red cherry with a pit inside.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - cherry
@@ -2785,6 +2849,10 @@
   parent: FoodInjectableBase
   id: TrashCherryPit
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cherry.rsi
     state: pit
@@ -2816,6 +2884,10 @@
   parent: FoodProduceBase
   id: FoodAnomalyBerry
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - strange

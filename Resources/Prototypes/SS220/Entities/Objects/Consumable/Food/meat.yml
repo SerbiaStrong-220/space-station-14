@@ -5,6 +5,8 @@
   id: FoodCutletBase
   abstract: true
   components:
+  - type: Plateable
+    enabled: false
   - type: InternalTemperature
     thickness: 0.06
 
@@ -42,6 +44,8 @@
   id: FoodMeatRabbitRotten
   name: rotten rabbit meat
   components:
+  - type: Plateable
+    enabled: false
   - type: Tag
     tags:
     - Raw

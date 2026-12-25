@@ -324,6 +324,10 @@
   id: FoodBakingBase
   description: Used in various recipes.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     sprite: Objects/Consumable/Food/ingredients.rsi
   - type: SolutionContainerManager
@@ -743,6 +747,10 @@
   name: butter slice
   description: A pat of delicious, golden, fatty goodness.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Item
     size: Tiny
   - type: Sprite
@@ -802,6 +810,10 @@
   name: cheese wedge
   description: A wedge of delicious Cheddar. The cheese wheel it was cut from can't have gone far.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - cheesy
@@ -865,6 +877,10 @@
   name: chèvre disk
   description: A small disk of creamy Chèvre. An ideal adornment for French side dishes.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Item
     size: Tiny
   - type: FlavorProfile
@@ -918,6 +934,10 @@
   name: tofu slice
   description: A slice of tofu. Ingredient of various vegetarian dishes.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Item
     size: Tiny
   - type: FlavorProfile

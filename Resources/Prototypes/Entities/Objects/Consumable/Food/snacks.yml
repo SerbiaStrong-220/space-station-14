@@ -6,6 +6,10 @@
   id: FoodSnackBase
   abstract: true
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Tag
     tags:
       - FoodSnack
@@ -153,6 +157,10 @@
   name: chocolate bar
   description: Tastes like cardboard.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - chocolate
@@ -201,6 +209,10 @@
   name: energy bar
   description: An energy bar with a lot of punch.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - nutty
@@ -440,6 +452,10 @@
   name: fortune cookie
   description: A boring cardboard tasting snack with a fortune inside. Surprise! You're boring too.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - fortunecookie
@@ -516,6 +532,10 @@
   name: nutribrick
   description: A carefully synthesized brick designed to contain the highest ratio of nutriment to volume. Tastes like shit.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - nutribrick
@@ -593,6 +613,10 @@
   suffix: MRE
   description: A precisely mixed brownie, made to withstand blunt trauma and harsh conditions. Tastes like shit.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - mrebrownie

@@ -6,6 +6,10 @@
   description: An egg!
   abstract: true
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Tag
     tags:
       - Egg
@@ -129,6 +133,10 @@
   name: boiled egg
   description: A delicious hardboiled egg.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: Sprite
     layers:
     - state: icon

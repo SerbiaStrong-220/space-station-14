@@ -41,8 +41,8 @@ public sealed partial class IngestionSystem
         RaiseLocalEvent(target, ref ev);
 
         // SS220-Ingestion-popup-fix begin
-        // Target doesn't require to use Utensil here, get out
-        if (ev.RequiredTypes == UtensilType.None)
+        // Target doesn't accept utensils here, get out
+        if (ev.Types == UtensilType.None)
             return false;
         // SS220-Ingestion-popup-fix end
 
@@ -53,7 +53,7 @@ public sealed partial class IngestionSystem
             return true;
         }
 
-        if (!_interactionSystem.InRangeUnobstructed(user, target, popup: true))
+        if (!_interactionSystem.InRangeUnobstructed(user, TryGetFoodPlate(target, out var plate) ? plate : target, popup: true)) //SS220-food-plate
             return true;
 
         return TryIngest(user, user, target);
