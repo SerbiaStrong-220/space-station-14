@@ -40,6 +40,14 @@
   - type: GuideHelp
     guides:
     - Radio
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: HeadsetPickup
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Headset/headset_drop1.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: ClothingHeadset
