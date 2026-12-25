@@ -337,6 +337,7 @@
 - type: loadoutGroup
   id: LawyerJobTrinketsAL
   name: loadout-group-lawyer-jobtrinkets
+  minLimit: 0
   loadouts:
   - ALFolder
   - ALFolderAlt

@@ -367,6 +367,8 @@
     layers:
     - state: avensislegal
     - state: idlawyer
+  - type: Item
+    heldPrefix: avensislegal
 
 - type: entity
   parent: NanoTrasenRepresentativeIDCard
@@ -382,3 +384,5 @@
     layers:
     - state: avensislegal_alt
     - state: idmagistrate
+  - type: Item
+    heldPrefix: avensislegal-alt
