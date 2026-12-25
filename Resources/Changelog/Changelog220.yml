@@ -1,14 +1,4 @@
 ﻿Entries:
-- author: Svarshik
-  changes:
-  - message: "\u0418\u0441\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u044B \u0432\u0438\
-      \u0437\u0443\u0430\u043B\u044B \u043A\u043E\u0440\u043E\u0431\u043E\u043A \u0438\
-      \ \u043E\u0431\u043E\u0439\u043C \u0441 \u043F\u0430\u0442\u0440\u043E\u043D\
-      \u0430\u043C\u0438"
-    type: Fix
-  id: 1397
-  time: '2026-02-21T08:42:09.0000000+00:00'
-  url: https://github.com/SerbiaStrong-220/space-station-14/pull/3925
 - author: BIG_Zi_348
   changes:
   - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0434\u0435\u0439\
@@ -9634,3 +9624,13 @@
   id: 1896
   time: '2026-12-25T13:42:35.0000000+00:00'
   url: https://github.com/SerbiaStrong-220/space-station-14/pull/4969
+- author: NightmareStalker
+  changes:
+  - message: "\u0414\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043E \u0434\u0432\u0430\
+      \ \u043D\u043E\u0432\u044B\u0445 \u043F\u043B\u0430\u043A\u0430\u0442\u0430\
+      \ - \u043B\u0435\u0433\u0430\u043B\u044C\u043D\u044B\u0439 \u0438 \u043D\u0435\
+      \u043B\u0435\u0433\u0430\u043B\u044C\u043D\u044B\u0439."
+    type: Add
+  id: 1897
+  time: '2026-12-25T17:09:32.0000000+00:00'
+  url: https://github.com/SerbiaStrong-220/space-station-14/pull/4967
