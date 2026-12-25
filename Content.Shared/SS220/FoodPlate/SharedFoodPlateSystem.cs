@@ -145,20 +145,20 @@ public sealed partial class SharedFoodPlateSystem : EntitySystem
         if (!args.CanAccess || !args.CanInteract || ent.Comp.Contents.ContainedEntities.Count == 0)
             return;
 
-        AddEatVerb(ent, ref args);
-        AddEjectVerbs(ent, ref args);
+        var eatPriority = AddEatVerb(ent, ref args);
+        AddEjectVerbs(ent, ref args, Math.Max(1, (eatPriority ?? 0) + 1));
     }
 
-    private void AddEatVerb(Entity<FoodPlateComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    private int? AddEatVerb(Entity<FoodPlateComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         var foods = ent.Comp.Contents.ContainedEntities;
         var user = args.User;
         var food = foods[^1];
         if (food == user || _ingestion.GetEdibleType(food) is not { } edibleType)
-            return;
+            return null;
 
         if (!_ingestion.TryGetIngestionVerb(user, food, edibleType, out var verb))
-            return;
+            return null;
 
         var act = verb.Act;
         verb.Act = () =>
@@ -168,17 +168,19 @@ public sealed partial class SharedFoodPlateSystem : EntitySystem
         };
 
         args.Verbs.Add(verb);
+        return verb.Priority;
     }
 
-    private void AddEjectVerbs(Entity<FoodPlateComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    private void AddEjectVerbs(Entity<FoodPlateComponent> ent, ref GetVerbsEvent<AlternativeVerb> args, int basePriority)
     {
         if (args.Hands == null)
             return;
 
         var foods = ent.Comp.Contents.ContainedEntities;
         var user = args.User;
-        foreach (var food in foods)
+        for (var i = 0; i < foods.Count; i++)
         {
+            var food = foods[i];
             if (!_actionBlocker.CanPickup(user, food))
                 continue;
 
@@ -187,6 +189,7 @@ public sealed partial class SharedFoodPlateSystem : EntitySystem
                 Category = VerbCategory.Eject,
                 IconEntity = GetNetEntity(food),
                 Text = Identity.Name(food, EntityManager),
+                Priority = basePriority + i,
                 Act = () =>
                 {
                     if (!ent.Comp.Contents.Contains(food) || !_interaction.InRangeAndAccessible(user, ent.Owner))
