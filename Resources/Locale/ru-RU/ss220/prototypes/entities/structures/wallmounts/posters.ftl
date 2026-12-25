@@ -16,7 +16,7 @@ ent-PosterJRAnnualReport = Junk Recyclers — годовой отчёт
 ent-PosterJRTragicAccident = Junk Recyclers — трагическая случайность
     .desc = Хватит замалчивать о несчастных случаях! На руках JR больше крови, чем у Синдиката! Куда делась целая раса?
 
-ent-PosterJRSpaceJunk = Junk Recyclers — космический мусор 
+ent-PosterJRSpaceJunk = Junk Recyclers — космический мусор
     .desc = Выбрасывая мусор в открытый космос помни, что загрязнение космического пространства уже достигло критической отметки. Ты же не хочешь, чтобы выкинутый стержень пробил какую-нибудь научно-исследовательскую станцию?
 
 ent-PosterJRCarpLivesImportant = Junk Recyclers — жизни карпов важны
@@ -45,3 +45,8 @@ ent-PosterALAvensisLegalPromotionalPoster = Avensis Legal - рекламный �
 
 ent-PosterALAvensisLegalPromotionalPosterAlt = Avensis Legal - рекламный плакат
     .desc = Обычный рекламный плакат, призывающий пользоваться услугами юристов из Avensis Legal.
+ent-PosterAvenirWork = рекламный постер — "Работай для Avenir"
+    .desc = Работай на станции Авенир! Строй свое будущее!
+
+ent-PosterAvenirDead = "Мы не забудем"
+    .desc = NanoTrasen уничтожили станцию Авенир и весь экипаж ради денег! Отомстим жадной корпорации!
