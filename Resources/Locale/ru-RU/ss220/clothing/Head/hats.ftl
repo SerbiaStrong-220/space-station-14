@@ -173,3 +173,5 @@ ent-ClothingHeadHatLawyerALHat = строгая шляпа сотрудника 
 ent-ClothingHeadHatALRepresentativeBeret = строгий берет представителя AL
     .desc = Покажите всем свои юридические знания и опыт в судебных делах! Считайте это подарком от Avensis Legal.
     .suffix = AL, За время в игре
+ent-ClothingHeadHatTinfoil = шапочка из фольги
+    .desc = Она точно защитит вас от промывки мозгов.
