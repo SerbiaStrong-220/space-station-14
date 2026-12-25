@@ -135,6 +135,9 @@
     - type: Sprite
       sprite: SS220/Structures/Wallmounts/al_posters.rsi
       state: avensis_legal4
+
+- type: entity
+  parent: PosterBase     
   id: PosterAvenirWork
   name: advertisement for the station "Work for Avenir"
   description: "Work for the Avenir station! Build your future!"
