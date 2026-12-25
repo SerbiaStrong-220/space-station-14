@@ -6,7 +6,7 @@ namespace Content.Shared.SS220.FoodPlate;
 
 /// <summary>
 /// Allows food to be served on a plate. Inherited from FoodBase.
-/// Disable for raw ingredients and meals that already include tableware.
+/// Disable for non-food items, packaging, and meals that already include tableware.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class PlateableComponent : Component

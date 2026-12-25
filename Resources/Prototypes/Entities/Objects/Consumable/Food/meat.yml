@@ -58,10 +58,6 @@
   id: FoodMeatRawBase
   abstract: true
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -163,10 +159,6 @@
   name: raw carp fillet
   description: Your last words being "Wow, exotic!" are not worth it. The taste itself though? Maybe.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - fishy
@@ -207,10 +199,6 @@
   name: raw bacon
   description: A raw piece of bacon.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -402,10 +390,6 @@
   id: FoodMeatCorgi
   description: The tainted gift of an evil crime. The meat may be delicious, but at what cost?
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -510,10 +494,6 @@
   name: dragon flesh
   description: The dense meat of the space-era apex predator is oozing with its mythical ichor. Ironically, best eaten raw.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -634,10 +614,6 @@
   id: FoodMeatPlant
   description: All the joys of healthy eating with all the fun of cannibalism.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Sprite
     state: plant
 
@@ -647,10 +623,6 @@
   name: rotten meat
   description: Halfway to becoming fertilizer for your garden.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -713,10 +685,6 @@
   name: raw spider leg
   description: A still twitching leg of a giant spider... you don't really want to eat this, do you?
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Sprite
     state: spiderleg
   - type: SolutionContainerManager
@@ -745,10 +713,6 @@
   name: meatwheat clump
   description: This doesn't look like meat, but your standards aren't that high to begin with.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - falsemeat
@@ -784,10 +748,6 @@
   name: raw snake meat
   description: A long piece of snake meat, hopefully not poisonous.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -824,10 +784,6 @@
   name: raw xeno meat
   description: A slab of xeno meat, dripping with acid.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - meaty
@@ -869,10 +825,6 @@
   id: FoodMeatRouny
   description: A slab of meat from an innocent red friend.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
     - meaty
@@ -912,10 +864,6 @@
   name: killer tomato meat
   description: A slice from a huge tomato.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Sprite
     state: tomato
   - type: SliceableFood
@@ -979,10 +927,6 @@
   name: meat clown
   description: A delicious, round piece of meat clown. How horrifying.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Item
     storedOffset: 0,3
   - type: FlavorProfile
@@ -1004,10 +948,6 @@
   name: meatball
   description: A raw ball of meat. Meat ball.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Item
     size: Tiny
     shape:
@@ -1036,10 +976,6 @@
   name: meat patty
   description: A flat slab of ground meat. Ready for grillin'.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: Tag
     tags:
     - Raw
@@ -1069,10 +1005,6 @@
   name: slimeball
   description: A gelatinous shaping of slime jelly.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: false
-  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - slimy
@@ -2268,10 +2200,6 @@
   name: salami slice
   description: A slice of cured salami.
   components:
-  #SS220-food-plate begin
-  - type: Plateable
-    enabled: true
-  #SS220-food-plate end
   - type: Item
     size: Tiny
     shape:

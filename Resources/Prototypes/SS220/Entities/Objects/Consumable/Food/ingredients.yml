@@ -249,8 +249,6 @@
   id: FoodMushroomCooked
   description: Cooked Cantharellus Cibarius, gatherer's delight.
   components:
-  - type: Plateable
-    enabled: true
   - type: FlavorProfile
     flavors:
     - mushroom
