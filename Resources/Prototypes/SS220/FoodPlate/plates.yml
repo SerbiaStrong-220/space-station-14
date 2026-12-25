@@ -21,7 +21,7 @@
   components:
   - type: FoodPlate
     layout: FoodPlateLarge
-    maxItems: 10
+    maxItems: 5
     maxWeight: 10
     blacklist:
       components:
