@@ -1,5 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Robust.Shared.Prototypes;
+
 namespace Content.Server.SS220.SponsorGifts.Components;
 
 /// <summary>
@@ -9,4 +11,10 @@ namespace Content.Server.SS220.SponsorGifts.Components;
 [RegisterComponent]
 public sealed partial class SponsorGiftComponent : Component
 {
+    /// <summary>
+    /// Reward prototypes excluded from this gift after collecting all paid loadouts and vendor rewards.
+    /// Exclusions affect only the gift pool, not the availability of these items through their original sources.
+    /// </summary>
+    [DataField]
+    public HashSet<EntProtoId> ExcludedRewards = [];
 }

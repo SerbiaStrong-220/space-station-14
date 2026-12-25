@@ -18,6 +18,26 @@
   parent: BaseSingleUseStorage
   components:
   - type: SponsorGift
+    excludedRewards:
+    - BoxHugNitrogenSponsor
+    - BoxHugSponsor
+    - BoxMimeNitrogenSponsor
+    - BoxMimeSponsor
+    - BoxSurvivalBrigmedicNitrogenSponsor
+    - BoxSurvivalBrigmedicSponsor
+    - BoxSurvivalEngineeringNitrogenSponsor
+    - BoxSurvivalEngineeringSponsor
+    - BoxSurvivalMedicalNitrogenSponsor
+    - BoxSurvivalMedicalSponsor
+    - BoxSurvivalNitrogenSponsor
+    - BoxSurvivalSecurityNitrogenSponsor
+    - BoxSurvivalSecuritySponsor
+    - BoxSurvivalSponsor
+    - ClothingSponsorCyberChemVisor
+    - ClothingSponsorCyberEngVisor
+    - ClothingSponsorCyberMedVisor
+    - ClothingSponsorCyberSecVisor
+    - ClothingSponsorCyberVestSecurity
   - type: Sprite
     sprite: SS220/Objects/Storage/sponsor_gift.rsi
     layers:

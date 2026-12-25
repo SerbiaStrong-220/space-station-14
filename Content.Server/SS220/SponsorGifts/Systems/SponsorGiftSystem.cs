@@ -131,7 +131,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         if (!TryComp<SingleUseStorageComponent>(ent, out var storage) || storage.Filled)
             return;
 
-        if (!TryGetRewardWeights(out var weights))
+        if (!TryGetRewardWeights(ent.Comp, out var weights))
         {
             Log.Error("No paid sponsor loadout items are available for station gifts.");
             return;
@@ -145,11 +145,13 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     /// Builds a deduplicated pool from paid SponsorTier loadouts and shlepovend reward groups.
     /// Every higher subscription tier makes an individual item four times rarer; smaller categories
     /// also have fewer lottery tickets in total. Nested loadout effect groups are supported.
-    /// Items accessible at several paid tiers belong to the cheapest one. Staff-only rewards are excluded.
+    /// Items accessible at several paid tiers belong to the cheapest one. Staff-only rewards and this
+    /// gift's configured exclusions are omitted, regardless of which source contributed the item.
     /// </summary>
+    /// <param name="gift">Gift configuration containing reward exclusions.</param>
     /// <param name="weights">Fresh relative per-item weights, not normalized probabilities; empty on failure.</param>
     /// <returns>True if at least one non-abstract item can be selected.</returns>
-    private bool TryGetRewardWeights(out Dictionary<EntProtoId, float> weights)
+    private bool TryGetRewardWeights(SponsorGiftComponent gift, out Dictionary<EntProtoId, float> weights)
     {
         var tiers = new Dictionary<EntProtoId, SponsorTier>();
         foreach (var loadout in _prototype.EnumeratePrototypes<LoadoutPrototype>())
@@ -178,7 +180,12 @@ public sealed partial class SponsorGiftSystem : EntitySystem
 
         weights = new Dictionary<EntProtoId, float>();
         foreach (var (item, tier) in tiers)
+        {
+            if (gift.ExcludedRewards.Contains(item))
+                continue;
+
             weights.Add(item, MathF.Pow(TierWeightMultiplier, (int)tier - (int)SponsorTier.Shlopa));
+        }
 
         return weights.Count > 0;
     }
