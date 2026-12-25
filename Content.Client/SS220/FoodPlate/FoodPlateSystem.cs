@@ -66,8 +66,10 @@ public sealed partial class FoodPlateSystem : EntitySystem
             return;
 
         Entity<SpriteComponent?> target = (ent.Owner, sprite);
-        for (var i = 0; _sprites.RemoveLayer(target, $"plate-food-{i}", false); i++)
+        var layerIndex = 0;
+        while (_sprites.RemoveLayer(target, $"plate-food-{layerIndex}", false))
         {
+            layerIndex++;
         }
 
         var items = new List<(SpriteComponent Sprite, Box2 Bounds)>();
