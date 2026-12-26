@@ -1042,6 +1042,9 @@ CultYoggCocoonSedativeSting: ShellSedativeSting
 # 2026-07-17 - SS220 Sponsor objects update
 ClothingSponsorScarfTube: ClothingMaskNeckGaiter
 
+# 2026-09-15 - SS220 TapeRecorder & Bodycam update
+BodySecurityCamera: BodyCameraSecurity
+
 # 2026-10-03 - SS220 Remove corvax centcom console
 CentcomComputerComms: CentcommComputerComms
 CentcomCommsComputerCircuitboard: CentcommCommsComputerCircuitboard
@@ -1071,3 +1074,9 @@ FoodLubroShroomCultDead: FoodLubroShroomDead
 FoodMikoTrapShroomCult: FoodMikoTrapShroom
 ShellClaw: ShellPincer
 ShellBeach: ShellScourge
+
+# 2026-08-10 - SS220 SetSelector
+LockedUnicaBox: LockedSecureRevolverSetSelectorCase
+
+# 2026-11-14 - SS220 messenger server
+BaseMessengerServer: PDANanotrasenMessengerServer

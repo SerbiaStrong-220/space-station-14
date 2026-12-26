@@ -1,10 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Linq;
-using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Shared.Speech;
+using Content.Shared.SS220.TouretteSyndrome;
 using Content.Server.SS220.Traits.Components;
 
 namespace Content.Server.SS220.Traits.Systems;

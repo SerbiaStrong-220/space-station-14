@@ -1,40 +1,78 @@
 <!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
-
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-
+                      xmlns:local="clr-namespace:Content.Client.SS220.Shlepovend.UI"
+                      xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       Title="{Loc 'shlepovend-ui-window'}"
-                      Resizable="False"
-                      MinSize="810 750"
-                      SetSize="810 750">
-
-<BoxContainer Orientation="Vertical" Margin="5 5">
-    <!-- Top Bar (Highest role, available tokens) -->
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-        <Label Text="subscription level placeholder" Name="SubscriptionLabel" VerticalAlignment="Top" HorizontalExpand="True"/>
-        <TextureRect
-            TexturePath="/Textures/SS220/Interface/Misc/sponsor_cash.png"
-            VerticalAlignment="Center"
-            Stretch="KeepAspectCentered"
-            VerticalExpand="True"/>
-        <Label Text="tokens left placeholder" Name = "TokensLabel" VerticalAlignment="Top" HorizontalExpand="True"/>
-    </BoxContainer>
-
-    <ScrollContainer HorizontalExpand="True" VerticalExpand="True" VScrollEnabled="True">
-        <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Name="RewardGroupList"/>
-    </ScrollContainer>
-
-    <!-- Footer (DS status, boosty link) -->
-    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SetHeight="40" Align="End">
-        <Label Text="{Loc 'shlepovend-discord-not-linked'}" Modulate="#ff0000" Name="NotLinkedLabel"/>
-        <Button Name="DiscordButton"
-            Text="{Loc 'shlepovend-go-to-discord'}"
-            HorizontalExpand="False"/>
-        <Button Name="BoostyButton"
-            Text="{Loc 'shlepovend-go-to-boosty'}"
-            HorizontalExpand="False"/>
-    </BoxContainer>
-</BoxContainer>
-
+                      Resizable="False" SetSize="1030 740">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <graphics:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
+            <BoxContainer SeparationOverride="8">
+                <Label Text="{Loc 'shlepovend-categories'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="6 0" HorizontalExpand="True"/>
+                <BoxContainer Name="TierButtons" SetWidth="272" SeparationOverride="2"/>
+                <CheckBox Name="AvailableOnly" Text="{Loc 'shlepovend-available-only'}"/>
+                <LineEdit Name="Search" SetWidth="250" PlaceHolder="{Loc 'shlepovend-search'}"/>
+            </BoxContainer>
+            <BoxContainer Name="Categories" SeparationOverride="0"/>
+            <BoxContainer VerticalExpand="True" SeparationOverride="6">
+                <PanelContainer SetWidth="238">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BackgroundColor="#252527"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+                        <PanelContainer>
+                            <PanelContainer.PanelOverride>
+                                <graphics:StyleBoxFlat BackgroundColor="#232325" BorderColor="#887B66" BorderThickness="0 0 0 2"/>
+                            </PanelContainer.PanelOverride>
+                            <Label Text="{Loc 'shlepovend-preview'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="7 4"/>
+                        </PanelContainer>
+                        <BoxContainer Name="Details" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
+                            <PanelContainer SetHeight="200" Margin="6 6 6 0">
+                                <PanelContainer.PanelOverride>
+                                    <graphics:StyleBoxFlat BackgroundColor="#484846"/>
+                                </PanelContainer.PanelOverride>
+                                <SpriteView Name="Preview" Scale="5 5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </PanelContainer>
+                            <ScrollContainer Name="DetailsScroll" HScrollEnabled="False" VerticalExpand="True" Margin="10 0">
+                                <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                                    <RichTextLabel Name="FullName" SetWidth="200"/>
+                                    <RichTextLabel Name="Tier" SetWidth="200"/>
+                                    <RichTextLabel Name="Description" SetWidth="200" Modulate="#E2DED6"/>
+                                    <RichTextLabel Name="JobRestriction" SetWidth="200" Modulate="#D8BBA0"/>
+                                </BoxContainer>
+                            </ScrollContainer>
+                            <Button Name="Buy" Margin="6 0 6 6" SetHeight="32"/>
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <graphics:StyleBoxFlat BackgroundColor="#232325" BorderColor="#887B66" BorderThickness="0 0 0 2"/>
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Margin="7 4" SeparationOverride="6">
+                            <Label Name="CatalogTitle" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" HorizontalExpand="True"/>
+                            <Control SetSize="216 22" VerticalAlignment="Center">
+                                <ProgressBar Name="TokenBar"/>
+                                <Label Name="TokensLabel" Align="Right" Margin="6 0 6 2" StyleClasses="LabelSmall" FontColorOverride="#FFF6E5"/>
+                            </Control>
+                        </BoxContainer>
+                    </PanelContainer>
+                    <Label Name="NoResults" Text="{Loc 'shlepovend-no-results'}" Align="Center" Visible="False" Margin="0 16"/>
+                    <local:ShlepovendCatalog Name="Catalog" HScrollEnabled="False" VerticalExpand="True"/>
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer SeparationOverride="8">
+                <Label Name="SubscriptionLabel" HorizontalExpand="True" HorizontalAlignment="Left"
+                       MouseFilter="Pass" Margin="6 0" Modulate="#C5BFB4"/>
+                <Label Text="{Loc 'shlepovend-discord-not-linked'}" Modulate="#C8B9B0" Name="NotLinkedLabel"/>
+                <Button Name="DiscordButton" Text="{Loc 'shlepovend-go-to-discord'}"/>
+                <Button Name="BoostyButton" Text="{Loc 'shlepovend-go-to-boosty'}"/>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
 </controls:FancyWindow>

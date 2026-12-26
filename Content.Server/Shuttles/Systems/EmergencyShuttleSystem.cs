@@ -375,21 +375,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
 
         // Trigger shuttle timers on the shuttle.
 
-        var time = TimeSpan.FromSeconds(_consoleAccumulator);
-        if (TryComp<DeviceNetworkComponent>(shuttle, out var netComp))
-        {
-            var payload = new NetworkPayload
-            {
-                [ShuttleTimerMasks.ShuttleMap] = shuttle,
-                [ShuttleTimerMasks.SourceMap] = targetXform.MapUid,
-                [ShuttleTimerMasks.DestMap] = _roundEnd.GetCentcomm(),
-                [ShuttleTimerMasks.ShuttleTime] = time,
-                [ShuttleTimerMasks.SourceTime] = time,
-                [ShuttleTimerMasks.DestTime] = time + TimeSpan.FromSeconds(TransitTime),
-                [ShuttleTimerMasks.Docked] = true,
-            };
-            _deviceNetworkSystem.QueuePacket(shuttle.Value, null, payload, netComp.TransmitFrequency);
-        }
+        UpdateEmergencyDepartureTimer(result.Station.Owner, shuttle.Value); //SS220-emergency-shuttle-departure-control
 
         // Play announcement audio.
 
@@ -639,6 +625,7 @@ public sealed partial class EmergencyShuttleSystem : SharedEmergencyShuttleSyste
         EnsureComp<ProtectedGridComponent>(shuttle.Value);
         EnsureComp<PreventPilotComponent>(shuttle.Value);
         EnsureComp<EmergencyShuttleComponent>(shuttle.Value);
+        _deviceNetworkSystem.EnsureWirelessTransmitter(shuttle.Value, "ShuttleTimer"); //SS220-emergency-shuttle-departure-control
 
         Log.Info($"Added emergency shuttle {ToPrettyString(shuttle)} for station {ToPrettyString(ent)} and centcomm {ToPrettyString(ent.Comp2.Entity)}");
     }

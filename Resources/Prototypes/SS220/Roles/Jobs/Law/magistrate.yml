@@ -7,10 +7,10 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Command
-      time: 288000 # Заглушка - 80 часов
+      time: 20h
     - !type:RoleTimeRequirement
       role: JobIAA
-      time: 180000 # Заглушка - 50 часов
+      time: 20h
     - !type:AgeRequirement
       requiredAge: 32
     - !type:SpeciesRequirement #SS220-jobbans begin
