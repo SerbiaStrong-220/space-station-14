@@ -19,4 +19,10 @@ public sealed partial class BlackboardTargetQuery : UtilityQuery
     /// </summary>
     [DataField]
     public string? LeashRangeKey;
+
+    /// <summary>
+    /// Excludes the entity being followed even if it is otherwise a valid target.
+    /// </summary>
+    [DataField]
+    public bool ExcludeFollowTarget;
 }

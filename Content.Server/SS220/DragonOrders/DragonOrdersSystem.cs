@@ -8,6 +8,7 @@ using Content.Shared.Actions;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
@@ -58,6 +59,8 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         SubscribeLocalEvent<DragonBroodComponent, DamageChangedEvent>(OnBroodDamaged);
         SubscribeLocalEvent<DragonGuardedComponent, DamageChangedEvent>(OnGuardedDamaged);
         SubscribeLocalEvent<DragonGuardedComponent, EntityTerminatingEvent>(OnGuardedTerminating);
+        SubscribeLocalEvent<DragonDestroyTargetComponent, MobStateChangedEvent>(OnDestroyTargetStateChanged);
+        SubscribeLocalEvent<DragonDestroyTargetComponent, EntityTerminatingEvent>(OnDestroyTargetTerminating);
     }
 
     private void OnDragonMapInit(Entity<DragonOrdersComponent> dragon, ref MapInitEvent args)
@@ -67,14 +70,23 @@ public sealed partial class DragonOrdersSystem : EntitySystem
             _actions.AddAction(dragon, action);
         }
 
-        EnsureComp<DragonGuardedComponent>(dragon).Dragons.Add(dragon);
+        if (dragon.Comp.GuardTarget is { } guard && TerminatingOrDeleted(guard))
+            dragon.Comp.GuardTarget = null;
+
+        EnsureComp<DragonGuardedComponent>(dragon.Comp.GuardTarget ?? dragon.Owner).Dragons.Add(dragon);
+        if (dragon.Comp.DestroyTarget is { } target)
+        {
+            dragon.Comp.DestroyTarget = null;
+            SetDestroyTarget(dragon, target);
+        }
     }
 
     private void OnDragonShutdown(Entity<DragonOrdersComponent> dragon, ref ComponentShutdown args)
     {
         StopGuarding(dragon, dragon.Comp.GuardTarget ?? dragon.Owner);
+        SetDestroyTarget(dragon, null);
 
-        var query = EntityQueryEnumerator<DragonBroodComponent, HTNComponent>();
+        var query = AllEntityQuery<DragonBroodComponent, HTNComponent>();
         while (query.MoveNext(out var brood, out var htn))
         {
             if (brood.Dragon != dragon.Owner)
@@ -84,6 +96,7 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
             StopPlan(htn);
             htn.Blackboard.Remove<EntityUid>(BroodDragonKey);
+            htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
             htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
             htn.Blackboard.Remove<EntityUid>(GuardAggressorKey);
             _htn.Replan(htn);
@@ -108,15 +121,18 @@ public sealed partial class DragonOrdersSystem : EntitySystem
             return;
         }
 
+        if (args.Type == DragonOrderType.Destroy && (TerminatingOrDeleted(target) || _mobState.IsDead(target)))
+            return;
+
         args.Handled = true;
 
         if (args.Type == DragonOrderType.Destroy)
         {
-            dragon.Comp.DestroyTarget = target;
+            SetDestroyTarget(dragon, target);
         }
         else
         {
-            dragon.Comp.DestroyTarget = null;
+            SetDestroyTarget(dragon, null);
             SetGuardTarget(dragon, target);
         }
 
@@ -188,6 +204,12 @@ public sealed partial class DragonOrdersSystem : EntitySystem
             return;
         }
 
+        if (htn.Blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.FollowTarget, out var guarded, EntityManager) &&
+            guarded.EntityId == aggressor)
+        {
+            return;
+        }
+
         htn.Blackboard.SetValue(SelfAggressorKey, aggressor);
     }
 
@@ -242,6 +264,65 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         ApplyOrders((member, htn), (dragon, orders));
     }
 
+    private void SetDestroyTarget(Entity<DragonOrdersComponent> dragon, EntityUid? target)
+    {
+        if (dragon.Comp.DestroyTarget is { } previous &&
+            !TerminatingOrDeleted(previous) &&
+            TryComp<DragonDestroyTargetComponent>(previous, out var marker))
+        {
+            marker.Dragons.Remove(dragon);
+            if (marker.Dragons.Count == 0)
+                RemComp(previous, marker);
+        }
+
+        dragon.Comp.DestroyTarget = null;
+
+        if (target is not { } next || TerminatingOrDeleted(next) || _mobState.IsDead(next))
+            return;
+
+        dragon.Comp.DestroyTarget = next;
+        EnsureComp<DragonDestroyTargetComponent>(next).Dragons.Add(dragon);
+    }
+
+    private void OnDestroyTargetStateChanged(EntityUid uid, DragonDestroyTargetComponent marker, MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Dead)
+            return;
+
+        FinishDestroyOrders(uid, marker);
+        RemComp(uid, marker);
+    }
+
+    private void OnDestroyTargetTerminating(Entity<DragonDestroyTargetComponent> target, ref EntityTerminatingEvent args)
+    {
+        FinishDestroyOrders(target, target.Comp);
+    }
+
+    /// <summary>
+    /// Ends the order permanently when the target dies or is removed. Later revival is not a new order.
+    /// </summary>
+    private void FinishDestroyOrders(EntityUid target, DragonDestroyTargetComponent marker)
+    {
+        foreach (var dragon in marker.Dragons)
+        {
+            if (TryComp<DragonOrdersComponent>(dragon, out var orders) && orders.DestroyTarget == target)
+                orders.DestroyTarget = null;
+        }
+
+        var query = AllEntityQuery<DragonBroodComponent, HTNComponent>();
+        while (query.MoveNext(out var brood, out var htn))
+        {
+            if (brood.Dragon is not { } dragon || !marker.Dragons.Contains(dragon))
+                continue;
+
+            StopPlan(htn);
+            htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
+            _htn.Replan(htn);
+        }
+
+        marker.Dragons.Clear();
+    }
+
     private void SetGuardTarget(Entity<DragonOrdersComponent> dragon, EntityUid target)
     {
         var current = dragon.Comp.GuardTarget ?? dragon.Owner;
@@ -278,12 +359,14 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         var dragonCoords = _transform.GetMapCoordinates(dragon);
         var count = 0;
 
-        var query = EntityQueryEnumerator<DragonBroodComponent, HTNComponent, TransformComponent>();
+        // Keep already-owned paused brood synchronized without adopting other paused entities.
+        var query = AllEntityQuery<DragonBroodComponent, HTNComponent, TransformComponent>();
         while (query.MoveNext(out var member, out var brood, out var htn, out var xform))
         {
+            var paused = MetaData(member).EntityPaused;
             if (brood.Dragon != dragon.Owner)
             {
-                if (HasLivingDragon(brood) ||
+                if (paused || HasLivingDragon(brood) ||
                     !_transform.GetMapCoordinates(member, xform).InRange(dragonCoords, dragon.Comp.AdoptRange))
                 {
                     continue;
@@ -294,7 +377,7 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
             ApplyOrders((member, htn), dragon);
 
-            if (_mobState.IsDead(member))
+            if (paused || _mobState.IsDead(member))
                 continue;
 
             count++;
@@ -308,6 +391,10 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
     private void StopPlan(HTNComponent htn)
     {
+        htn.PlanningToken?.Cancel();
+        htn.PlanningToken = null;
+        htn.PlanningJob = null;
+
         if (htn.Plan == null)
             return;
 
@@ -321,8 +408,11 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
         var blackboard = member.Comp.Blackboard;
         blackboard.SetValue(BroodDragonKey, dragon.Owner);
-        blackboard.SetValue(NPCBlackboard.FollowTarget, new EntityCoordinates(dragon.Comp.GuardTarget ?? dragon.Owner, Vector2.Zero));
+        var guardTarget = dragon.Comp.GuardTarget ?? dragon.Owner;
+        blackboard.SetValue(NPCBlackboard.FollowTarget, new EntityCoordinates(guardTarget, Vector2.Zero));
         blackboard.Remove<EntityUid>(GuardAggressorKey);
+        if (blackboard.TryGetValue<EntityUid>(SelfAggressorKey, out var aggressor, EntityManager) && aggressor == guardTarget)
+            blackboard.Remove<EntityUid>(SelfAggressorKey);
 
         if (dragon.Comp.DestroyTarget is { } target && !TerminatingOrDeleted(target))
             blackboard.SetValue(DestroyTargetKey, target);

@@ -281,6 +281,7 @@ public sealed partial class DragonSystem : EntitySystem
             return;
 
         // SS220 Dragon rifts charged buff BGN
+        // Healing uses the same bloodstream capacity and metabolism as devouring.
         if (TryComp<DevourerComponent>(uid, out var devourer))
             _bloodstream.TryAddToBloodstream(uid, new Solution(devourer.Chemical, devourer.HealRate * DevourHealsPerChargedRift));
 
@@ -305,7 +306,7 @@ public sealed partial class DragonSystem : EntitySystem
             }
             else
             {
-                _popup.PopupEntity(Loc.GetString("carp-rift-speed-buff"), uid, uid);
+                _popup.PopupEntity(Loc.GetString("carp-rift-speed-buff", ("seconds", (int) RiftSpeedBoostDuration.TotalSeconds)), uid, uid);
             }
         }
         // SS220 Dragon rifts charged buff END

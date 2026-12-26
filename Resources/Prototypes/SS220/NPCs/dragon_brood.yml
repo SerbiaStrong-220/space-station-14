@@ -26,9 +26,6 @@
       task: FollowCompound
   - tasks:
     - !type:HTNCompoundTask
-      task: MeleeCombatCompound
-  - tasks:
-    - !type:HTNCompoundTask
       task: IdleCompound
   - tasks:
     - !type:HTNPrimitiveTask
@@ -171,8 +168,10 @@
   - !type:BlackboardTargetQuery
     key: GuardAggressor
     leashRangeKey: GuardAggressorRange
+    excludeFollowTarget: true
   - !type:BlackboardTargetQuery
     key: SelfAggressor
+    excludeFollowTarget: true
   considerations:
   - !type:TargetIsAliveCon
     curve: !type:BoolCurve

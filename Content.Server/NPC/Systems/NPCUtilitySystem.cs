@@ -513,6 +513,13 @@ public sealed class NPCUtilitySystem : EntitySystem
                 if (!blackboard.TryGetValue<EntityUid>(targetQuery.Key, out var target, EntityManager) || !Exists(target))
                     break;
 
+                if (targetQuery.ExcludeFollowTarget &&
+                    blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.FollowTarget, out var follow, EntityManager) &&
+                    follow.EntityId == target)
+                {
+                    break;
+                }
+
                 if (targetQuery.LeashRangeKey is { } leashRangeKey &&
                     blackboard.TryGetValue<float>(leashRangeKey, out var leashRange, EntityManager) &&
                     (!blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.FollowTarget, out var leashCoords, EntityManager) ||

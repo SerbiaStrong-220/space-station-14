@@ -91,10 +91,13 @@
       tasks:
         - !type:HTNCompoundTask
           task: DragonBroodCompound
-    #SS220-dragon-orders end
-    - tasks:
+    - preconditions:
+        - !type:KeyNotExistsPrecondition
+          key: BroodDragon
+      tasks:
         - !type:HTNCompoundTask
           task: MeleeAgressiveCombatCompound #SS220 Agressive Combat
+    #SS220-dragon-orders end
     - tasks:
         - !type:HTNCompoundTask
           task: FollowCompound
