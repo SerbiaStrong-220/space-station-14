@@ -7,7 +7,7 @@ using Robust.Shared.Random;
 
 namespace Content.Shared.Placeable;
 
-public sealed class PlaceableSurfaceSystem : EntitySystem
+public sealed partial class PlaceableSurfaceSystem : EntitySystem //SS220-folding-table-place
 {
     [Dependency] private readonly IRobustRandom _random = default!;
     [Dependency] private readonly SharedHandsSystem _handsSystem = default!;
@@ -63,6 +63,11 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
         if (!surface.IsPlaceable)
             return;
 
+        //SS220-folding-table-place begin
+        if (!CanPlaceOnSurface(uid))
+            return;
+        //SS220-folding-table-place end
+
         // 99% of the time they want to dump the stuff inside on the table, they can manually place with q if they really need to.
         // Just causes prediction CBT otherwise.
         if (HasComp<DumpableComponent>(args.Used))
@@ -97,6 +102,11 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
 
     private void OnGetDumpableVerb(Entity<PlaceableSurfaceComponent> ent, ref GetDumpableVerbEvent args)
     {
+        //SS220-folding-table-place begin
+        if (!CanPlaceOnSurface(ent))
+            return;
+        //SS220-folding-table-place end
+
         args.Verb = Loc.GetString("dump-placeable-verb-name", ("surface", ent));
     }
 
@@ -105,7 +115,13 @@ public sealed class PlaceableSurfaceSystem : EntitySystem
         if (args.Handled)
             return;
 
+        //SS220-folding-table-place begin
         args.Handled = true;
+
+        if (!CanPlaceOnSurface(ent))
+            return;
+        //SS220-folding-table-place end
+
         args.PlaySound = true;
 
         var (targetPos, targetRot) = _transformSystem.GetWorldPositionRotation(ent);
