@@ -30,6 +30,12 @@ public sealed partial class LanguageComponent : Component
     public HashSet<LanguageDefinition> AvailableLanguages = [];
     public IReadOnlyList<LanguageDefinition> SpokenLanguages => [.. AvailableLanguages.Where(l => l.CanSpeak)];
 
+    /// <summary>
+    ///  Languages granted by encryption keys. The Entity can understand them but cannot speak.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public HashSet<ProtoId<LanguagePrototype>> EncryptionKeyLanguages = [];
+
     [DataField, AutoNetworkedField]
     public bool KnowAllLanguages;
 }
