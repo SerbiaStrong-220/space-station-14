@@ -72,13 +72,17 @@ public sealed partial class PhotocopierSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<PhotocopierComponent, ApcPowerReceiverComponent>();
-        while (query.MoveNext(out var uid, out var photocopier, out var receiver))
+        if (Count<ActivePhotocopierComponent>() == 0)
+            return;
+
+        var query = EntityQueryEnumerator<ActivePhotocopierComponent, PhotocopierComponent, ApcPowerReceiverComponent>();
+        while (query.MoveNext(out var uid, out _, out var photocopier, out var receiver))
         {
             if (!receiver.Powered)
                 continue;
 
             ProcessPrinting(uid, frameTime, photocopier);
+            DeactivateIfIdle(uid, photocopier);
         }
     }
 
@@ -117,6 +121,8 @@ public sealed partial class PhotocopierSystem : EntitySystem
         ent.Comp.EntityOnTop = null;
         ent.Comp.HumanoidProfileOnTop = null;
         ent.Comp.PrintAudioStream = null;
+        if (!TerminatingOrDeleted(ent))
+            RemComp<ActivePhotocopierComponent>(ent);
     }
 
     private void OnCollisionChanged(Entity<PhotocopierComponent> ent, ref ShapeCollisionTrackerUpdatedEvent args)
@@ -184,6 +190,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
         {
             StopPrinting(ent, ent.Comp, false);
             ent.Comp.ManualButtBurnAnimationRemainingTime = null;
+            DeactivateIfIdle(ent, ent.Comp);
         }
 
         TryUpdateVisualState(ent, ent.Comp);
@@ -283,6 +290,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
             return;
 
         component.ManualButtBurnAnimationRemainingTime = component.ManualButtBurnDuration;
+        EnsureComp<ActivePhotocopierComponent>(uid);
         TryUpdateVisualState(uid, component);
 
         if (component.EntityOnTop is not { } entityOnTop)
@@ -406,6 +414,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
     {
         ResetState(uid, component);
         StopPrintingSound(component, _audio);
+        DeactivateIfIdle(uid, component);
 
         if (updateVisualsAndUi)
         {
@@ -432,6 +441,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
 
         component.State = state;
         component.CopiesQueued = Math.Clamp(amount, 0, component.MaxQueueLength);
+        EnsureComp<ActivePhotocopierComponent>(uid);
 
         if (state == PhotocopierState.Copying)
             _itemSlots.SetLock(uid, component.PaperSlot, true);
@@ -454,6 +464,18 @@ public sealed partial class PhotocopierSystem : EntitySystem
         component.IsCopyingPhysicalButt = false;
 
         _itemSlots.SetLock(uid, component.PaperSlot, false);
+    }
+
+    /// <summary>
+    /// A copier only needs per-tick processing while a print job or manual burn timer is pending.
+    /// </summary>
+    private void DeactivateIfIdle(EntityUid uid, PhotocopierComponent component)
+    {
+        if (component.CopiesQueued <= 0 && component.PrintingTimeRemaining <= 0 &&
+            component.ManualButtBurnAnimationRemainingTime == null)
+        {
+            RemComp<ActivePhotocopierComponent>(uid);
+        }
     }
 
     private void ProcessPrinting(EntityUid uid, float frameTime, PhotocopierComponent component)
