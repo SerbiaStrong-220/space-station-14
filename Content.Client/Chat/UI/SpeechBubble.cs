@@ -229,7 +229,7 @@ namespace Content.Client.Chat.UI
         }
     }
 
-    public sealed class FancyTextSpeechBubble : SpeechBubble
+    public sealed partial class FancyTextSpeechBubble : SpeechBubble //SS220-voice-of-god
     {
 
         public FancyTextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null)
@@ -239,6 +239,11 @@ namespace Content.Client.Chat.UI
 
         protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor = null)
         {
+            //SS220-voice-of-god begin
+            if (message.WrappedMessage.StartsWith("[VoiceOfGod]", StringComparison.Ordinal))
+                return BuildVoiceOfGodBubble(message, speechStyleClass, fontColor);
+            //SS220-voice-of-god end
+
             if (!ConfigManager.GetCVar(CCVars.ChatEnableFancyBubbles))
             {
                 var label = new RichTextLabel

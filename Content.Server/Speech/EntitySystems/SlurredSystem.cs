@@ -61,7 +61,7 @@ public sealed class SlurredSystem : SharedSlurredSystem
     private void GetAccent(EntityUid uid, ref AccentGetEvent args)
     {
         var scale = GetProbabilityScale(uid);
-        args.Message = Accentuate(args.Message, scale);
+        args.ApplySpeechImpairment(Accentuate(args.Message, scale)); //SS220-voice-of-god
     }
 
     private string Accentuate(string message, float scale)

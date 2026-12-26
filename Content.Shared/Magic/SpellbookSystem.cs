@@ -74,7 +74,11 @@ public sealed class SpellbookSystem : EntitySystem
             var mindActionContainerComp = EnsureComp<ActionsContainerComponent>(mindId);
 
             if (_netManager.IsServer)
+            { //SS220-voice-of-god begin
                 _actionContainer.TransferAllActionsWithNewAttached(ent, mindId, args.Args.User, newContainer: mindActionContainerComp);
+                var learned = new SpellbookLearnedEvent(args.Args.User, mindId);
+                RaiseLocalEvent(ent.Owner, ref learned);
+            } //SS220-voice-of-god end
         }
         else
         {
