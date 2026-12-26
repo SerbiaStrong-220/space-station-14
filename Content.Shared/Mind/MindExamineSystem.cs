@@ -2,6 +2,7 @@ using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.SS220.MindExtension.Events;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 
@@ -33,7 +34,25 @@ public sealed class MindExamineSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        var message = ent.Comp.State switch
+        //SS220-recoverable-mind-examine start
+        var state = ent.Comp.State;
+        if (state is MindState.Catatonic or MindState.Irrecoverable)
+        {
+            // Previous bodies are tracked only on the server. Do not predict an irreversible loss.
+            var canReturn = _net.IsClient && !IsClientSide(ent.Owner);
+            if (!_net.IsClient)
+            {
+                var ev = new MindBodyReturnabilityEvent();
+                RaiseLocalEvent(ent.Owner, ref ev);
+                canReturn = ev.CanReturn;
+            }
+
+            if (canReturn)
+                state = state == MindState.Irrecoverable ? MindState.Dead : MindState.None;
+        }
+
+        var message = state switch
+        //SS220-recoverable-mind-examine end
         {
             MindState.Irrecoverable => $"[color=mediumpurple]{Loc.GetString("comp-mind-examined-dead-and-irrecoverable", ("ent", ent.Owner))}[/color]",
             MindState.DeadSSD => $"[color=yellow]{Loc.GetString("comp-mind-examined-dead-and-ssd", ("ent", ent.Owner))}[/color]",
