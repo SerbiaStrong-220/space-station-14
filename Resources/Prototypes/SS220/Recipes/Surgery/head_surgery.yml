@@ -10,11 +10,11 @@
     failureMessage: surgery-head-complex-inventory-requirement-failure
     slotNames:
     - head
-  - !type:WhitelistRequirement
-    subject: strap
+  - !type:LyingPatientRequirement
+    subject: target
     description: surgery-strap-bed-requirement-description
     failureMessage: surgery-strap-bed-requirement-failure
-    whitelist:
+    strapWhitelist:
       tags:
       - Bed
       components:
@@ -74,6 +74,8 @@
       edgeTooltip: to-head-change-tts
       actions:
       - !type:ChangeTtsAction
+        surgery: HeadSurgery
+        node: retract-head-skin
     # deeper
     - to: saw-skull-bone
       id: saw-skull-bone

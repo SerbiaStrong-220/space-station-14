@@ -13,6 +13,11 @@ public sealed partial class SurgeryEdgeSelectorEdgesState : BoundUserInterfaceSt
     public List<EdgeSelectInfo> Infos { init; get; } = new();
 
     public NetEntity? Used;
+
+    /// <summary>
+    /// Whose steps these are: the state goes to everyone who has the selector of this patient open.
+    /// </summary>
+    public NetEntity User;
 }
 
 [Serializable, NetSerializable]
