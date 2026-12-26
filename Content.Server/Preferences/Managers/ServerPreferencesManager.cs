@@ -240,7 +240,10 @@ namespace Content.Server.Preferences.Managers
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
-                await QueueCharacterWrite(userId, () => _db.SaveSelectedCharacterIndexAsync(userId, index)); //SS220-character-preferences
+                //SS220-character-preferences begin
+                // Serialize selection changes with slot writes and deletes so older writes cannot overwrite them.
+                await QueueCharacterWrite(userId, () => _db.SaveSelectedCharacterIndexAsync(userId, index));
+                //SS220-character-preferences end
             }
         }
 
@@ -280,9 +283,9 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor, curPrefs.ConstructionFavorites);
 
-            //SS220-character-preferences begin
             if (session != null && ShouldStorePrefs(session.Channel.AuthType))
             {
+                //SS220-character-preferences begin
                 if (prefsData.UnverifiedProfiles is { } stored &&
                     stored.TryGetValue(slot, out var saved) &&
                     curPrefs.Characters.TryGetValue(slot, out var previous))
@@ -292,8 +295,8 @@ namespace Content.Server.Preferences.Managers
                 }
 
                 await QueueCharacterWrite(userId, () => _db.SaveCharacterSlotAsync(userId, profile, slot));
+                //SS220-character-preferences end
             }
-            //SS220-character-preferences end
         }
 
         public async Task SetConstructionFavorites(NetUserId userId, List<ProtoId<ConstructionPrototype>> favorites)

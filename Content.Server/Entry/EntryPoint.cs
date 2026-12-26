@@ -245,7 +245,8 @@ namespace Content.Server.Entry
         {
             var dest = _cfg.GetCVar(CCVars.DestinationFile);
             //SS220-character-preferences begin
-            // Init skips these managers only when generating data.
+            // Init returns early when generating data, before these managers are initialized.
+            // Flush pending character writes before closing the database.
             if (string.IsNullOrEmpty(dest))
             {
                 _preferences.Shutdown();
