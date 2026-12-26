@@ -378,6 +378,13 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWeaponry
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+#SS220-restore-nukeops-uplink end
 
 - type: listing
   id: UplinkBulldog
@@ -429,6 +436,13 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWeaponry
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+#SS220-restore-nukeops-uplink end
 
 - type: listing
   id: UplinkEstocBundle
@@ -452,6 +466,13 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWeaponry
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+#SS220-restore-nukeops-uplink end
 
 # ss220 - post upstream - uplink tweaks - bgn
 # - type: listing
@@ -493,6 +514,13 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWeaponry
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+#SS220-restore-nukeops-uplink end
 
 - type: listing
   id: UplinkL6SawBundle
@@ -516,6 +544,15 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWeaponry
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+      - DebugUplink
+#SS220-restore-nukeops-uplink end
 
 # Explosives
 
@@ -2648,6 +2685,15 @@
 #SS220-uplink-200tc end
   categories:
   - UplinkWearables
+#SS220-restore-nukeops-uplink begin
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+      - DebugUplink
+#SS220-restore-nukeops-uplink end
 
 - type: listing
   id: UplinkClothingOuterHardsuitJuggernaut
@@ -2674,6 +2720,14 @@
     blacklist:
       components:
       - SurplusBundle
+#SS220-restore-nukeops-uplink begin
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+      - DebugUplink
+#SS220-restore-nukeops-uplink end
 # ss220-fix-uplink-end
 
 #SS220 Syndie visor buff begin
