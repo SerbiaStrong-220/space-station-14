@@ -1,5 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Buckle;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
@@ -7,6 +9,7 @@ using Content.Shared.Popups;
 using Content.Shared.SS220.Grab;
 using Content.Shared.Weapons.Misc;
 using Robust.Shared.Map;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.SS220.Teleport.Systems;
@@ -16,6 +19,8 @@ namespace Content.Shared.SS220.Teleport.Systems;
 /// </summary>
 public sealed partial class SharedTeleportSystem : EntitySystem
 {
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private PullingSystem _pulling = default!;
     [Dependency] private SharedGrabSystem _grab = default!;
@@ -69,10 +74,9 @@ public sealed partial class SharedTeleportSystem : EntitySystem
         var beforeTeleport = new BeforeTeleportEvent(target);
         RaiseLocalEvent(teleporter, ref beforeTeleport);
 
-        if (unbuckle)
-            ReleaseTeleportTarget(target);
-        else
-            StopTeleportRelationships(target);
+        StopTeleportRelationships(target);
+        if (unbuckle && TryComp<BuckleComponent>(target, out var buckle) && buckle.Buckled)
+            _buckle.Unbuckle((target, buckle), target);
 
         _transform.SetCoordinates(target, Transform(target), destination);
 
