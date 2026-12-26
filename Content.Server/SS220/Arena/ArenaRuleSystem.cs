@@ -4,6 +4,7 @@ using Content.Server.Chat.Managers;
 using Content.Server.GameTicking.Rules;
 using Content.Server.Popups;
 using Content.Shared.Chat;
+using Content.Shared.Clothing;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -40,6 +41,7 @@ public sealed partial class ArenaRuleSystem : GameRuleSystem<ArenaRuleComponent>
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedStationSpawningSystem _stationSpawning = default!;
+    [Dependency] private LoadoutSystem _loadouts = default!;
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPointLightSystem _light = default!;
@@ -279,16 +281,23 @@ public sealed partial class ArenaRuleSystem : GameRuleSystem<ArenaRuleComponent>
 
     private void EquipLoadout(Entity<ArenaRuleComponent> ent, EntityUid fighter, ArenaTeam team, int memberIndex)
     {
-        if (ResolveLoadout(ent, team, memberIndex) is not { } loadoutId)
-            return;
-
-        if (!_proto.TryIndex(loadoutId, out var gear))
+        var additionalLoadout = ent.Comp.AdditionalRoleLoadout;
+        if (ResolveLoadout(ent, team, memberIndex) is { } loadoutId)
         {
-            Log.Warning($"Loadout '{loadoutId}' not found.");
-            return;
+            if (_proto.TryIndex(loadoutId, out var gear))
+            {
+                _stationSpawning.EquipStartingGear(fighter, gear, raiseEvent: additionalLoadout == null);
+            }
+            else
+            {
+                Log.Warning($"Loadout '{loadoutId}' not found.");
+            }
         }
 
-        _stationSpawning.EquipStartingGear(fighter, gear);
+        // LoadoutSystem applies the species restrictions and raises StartingGearEquippedEvent
+        // after every item is equipped, allowing the existing internals system to connect the tank.
+        if (additionalLoadout is { } roleLoadout)
+            _loadouts.Equip(fighter, null, [roleLoadout]);
     }
 
     private static ProtoId<StartingGearPrototype>? ResolveLoadout(Entity<ArenaRuleComponent> ent, ArenaTeam team, int memberIndex)
