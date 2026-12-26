@@ -1,0 +1,9 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: construction
+  id: ClothingHeadHatTinfoil
+  graph: ClothingHeadHatTinfoil
+  startNode: start
+  targetNode: hat
+  category: construction-category-clothing
+  objectType: Item

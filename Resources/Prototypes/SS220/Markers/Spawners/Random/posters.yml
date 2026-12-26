@@ -66,6 +66,7 @@
       - PosterJRAnnualReport
       - PosterJRSpaceJunk
       - PosterJRCarpLivesImportant
+      - PosterAvenirWork
     chance: 1
 
 - type: entity
@@ -150,4 +151,5 @@
       - PosterContrabandExoChomp
       - PosterJRDestroyersOfTheWorld
       - PosterJRTragicAccident
+      - PosterAvenirDead
     chance: 1

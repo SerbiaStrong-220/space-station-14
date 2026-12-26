@@ -1,3 +1,24 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: OrganAnimalStomach
+  id: OrganCatStomach
+  name: cat stomach
+  components:
+  - type: Sprite
+    sprite: SS220/Mobs/Species/Tajaran/organs.rsi
+  - type: Stomach
+    specialDigestible:
+      tags:
+      - Fruit
+      - ReptilianFood
+      - Meat
+      - Pill
+      - Crayon
+      - Paper
+      - Bread
+      - Omnivorous
+
 - type: entity
   id: BaseMobCatBody
   abstract: true
@@ -9,6 +30,6 @@
         children:
         - id: OrganAnimalLungs
         - id: OrganAnimalHeart
-        - id: OrganTajaranStomach
+        - id: OrganCatStomach
         - id: OrganAnimalLiver
         - id: OrganAnimalKidneys

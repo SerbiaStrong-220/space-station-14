@@ -4,9 +4,12 @@
   description: job-description-warden
   playTimeTracker: JobWarden
   requirements:
+    - !type:RoleTimeRequirement
+      role: JobSecurityOfficer
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Security
-      time: 30h # SS220-RoleTime
+      time: 10h
     - !type:SpeciesRequirement #SS220-jobbans begin
       inverted: true
       species:

@@ -1,0 +1,47 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: SetSelectorBase
+  components:
+  - type: SetSelector
+  - type: ActivatableUI
+    key: enum.SetSelectorUIKey.Key
+    singleUser: true
+  - type: ActivatableUIRequiresAccess
+  - type: UserInterface
+    interfaces:
+      enum.SetSelectorUIKey.Key:
+        type: SetSelectorBoundUserInterface
+
+- type: entity
+  abstract: true
+  parent: SetSelectorBase
+  id: SetSelectorBriefcaseBase
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+    - state: locked
+      shader: unshaded
+  - type: Item
+    size: Ginormous
+
+- type: entity
+  parent: SetSelectorBriefcaseBase
+  id: SetCaseBlueshieldPrimaryWeapon
+  name: blueshield weapon case
+  suffix: Set selector
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Storage/Briefcases/bs_weapon_case_large.rsi
+  - type: AccessReader
+    access: [["Blueshield"]]
+  - type: SetSelector
+    spawnedStoragePrototype: BriefcaseWeaponBlueshield
+    maxSelectedSets: 1
+    possibleSets:
+    - WeaponBlasterKRSSet
+    - WeaponDrozdSet
+    - WeaponRifleCommandoSet
