@@ -1,16 +1,17 @@
 using Content.Shared.Interaction;
 using Content.Shared.Pinpointer;
-using System.Linq;
 using System.Numerics;
 using Robust.Shared.Utility;
 using Content.Server.Shuttles.Events;
 
 namespace Content.Server.Pinpointer;
 
-public sealed class PinpointerSystem : SharedPinpointerSystem
+//SS220-pinpointer-optimization begin
+public sealed partial class PinpointerSystem : SharedPinpointerSystem
 {
-    [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    //SS220-pinpointer-optimization end
 
     private EntityQuery<TransformComponent> _xformQuery;
 
@@ -23,16 +24,16 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         SubscribeLocalEvent<FTLCompletedEvent>(OnLocateTarget);
     }
 
-    public override bool TogglePinpointer(Entity<PinpointerComponent?> ent)
+    //SS220-pinpointer-optimization begin
+    public override void SetActive(Entity<PinpointerComponent?> ent, bool isActive)
     {
-        if (!Resolve(ent, ref ent.Comp))
-            return false;
+        if (!Resolve(ent, ref ent.Comp) || ent.Comp.IsActive == isActive)
+            return;
 
-        var isActive = !ent.Comp.IsActive;
-        SetActive(ent, isActive);
+        base.SetActive(ent, isActive);
         UpdateAppearance(ent);
-        return isActive;
     }
+    //SS220-pinpointer-optimization end
 
     private void UpdateAppearance(Entity<PinpointerComponent?, AppearanceComponent?> ent)
     {
@@ -66,7 +67,7 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
 
         while (query.MoveNext(out var uid, out var pinpointer))
         {
-            if (pinpointer.CanRetarget)
+            if (pinpointer.CanRetarget || !pinpointer.IsActive) //SS220-pinpointer-optimization
                 continue;
 
             LocateTarget((uid, pinpointer));
@@ -101,7 +102,10 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         var query = EntityQueryEnumerator<PinpointerComponent>();
         while (query.MoveNext(out var uid, out var pinpointer))
         {
-            UpdateDirectionToTarget((uid, pinpointer));
+            //SS220-pinpointer-optimization begin
+            if (pinpointer.IsActive)
+                UpdateDirectionToTarget((uid, pinpointer));
+            //SS220-pinpointer-optimization end
         }
     }
 
@@ -114,22 +118,26 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         if (!Resolve(ent, ref ent.Comp))
             return null;
 
-        // sort all entities in distance increasing order
+        //SS220-pinpointer-optimization begin
         var mapId = ent.Comp.MapID;
-        var l = new SortedList<float, EntityUid>();
+        EntityUid? nearest = null;
+        var nearestDistance = float.PositiveInfinity;
         var worldPos = _transform.GetWorldPosition(ent.Comp);
-
         foreach (var (otherUid, _) in EntityManager.GetAllComponents(whitelist))
         {
             if (!_xformQuery.TryGetComponent(otherUid, out var compXform) || compXform.MapID != mapId)
                 continue;
 
             var dist = (_transform.GetWorldPosition(compXform) - worldPos).LengthSquared();
-            l.TryAdd(dist, otherUid);
+            if (nearest != null && dist >= nearestDistance)
+                continue;
+
+            nearest = otherUid;
+            nearestDistance = dist;
         }
 
-        // return uid with a smallest distance
-        return l.Count > 0 ? l.First().Value : null;
+        return nearest;
+        //SS220-pinpointer-optimization end
     }
 
     /// <summary>
@@ -145,15 +153,9 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
         if (!pinpointer.IsActive)
             return;
 
-        var target = pinpointer.Target;
-        if (target == null || !Exists(target.Value))
-        {
-            SetDistance(ent, Distance.Unknown);
-            UpdateAppearance(ent); // SS220 cursed pinpointer fix
-            return;
-        }
-
-        var dirVec = CalculateDirection(ent, target.Value);
+        //SS220-pinpointer-optimization begin
+        var dirVec = pinpointer.Target is { } target ? CalculateDirection(ent, target) : null;
+        //SS220-pinpointer-optimization end
         var oldDist = pinpointer.DistanceToTarget;
         if (dirVec != null)
         {
@@ -176,12 +178,12 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
     /// <returns>Null if failed to calculate distance between two entities</returns>
     private Vector2? CalculateDirection(EntityUid pinUid, EntityUid trgUid)
     {
-        var xformQuery = GetEntityQuery<TransformComponent>();
-
+        //SS220-pinpointer-optimization begin
+        // Reuse the initialized transform query.
         // check if entities have transform component
-        if (!xformQuery.TryGetComponent(pinUid, out var pin))
+        if (!_xformQuery.TryGetComponent(pinUid, out var pin))
             return null;
-        if (!xformQuery.TryGetComponent(trgUid, out var trg))
+        if (!_xformQuery.TryGetComponent(trgUid, out var trg))
             return null;
 
         // check if they are on same map
@@ -189,8 +191,9 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
             return null;
 
         // get world direction vector
-        var dir = _transform.GetWorldPosition(trg, xformQuery) - _transform.GetWorldPosition(pin, xformQuery);
+        var dir = _transform.GetWorldPosition(trg, _xformQuery) - _transform.GetWorldPosition(pin, _xformQuery);
         return dir;
+        //SS220-pinpointer-optimization end
     }
 
     private Distance CalculateDistance(Vector2 vec, PinpointerComponent pinpointer)

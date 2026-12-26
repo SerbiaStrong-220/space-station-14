@@ -7,10 +7,12 @@ using Content.Shared.Interaction;
 
 namespace Content.Shared.Pinpointer;
 
-public abstract class SharedPinpointerSystem : EntitySystem
+//SS220-pinpointer-optimization begin
+public abstract partial class SharedPinpointerSystem : EntitySystem
 {
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly EmagSystem _emag = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private EmagSystem _emag = default!;
+    //SS220-pinpointer-optimization end
 
     public override void Initialize()
     {
@@ -112,7 +114,7 @@ public abstract class SharedPinpointerSystem : EntitySystem
     /// <summary>
     ///     Activate/deactivate pinpointer screen. If it has target it will start tracking it.
     /// </summary>
-    public void SetActive(Entity<PinpointerComponent?> ent, bool isActive)
+    public virtual void SetActive(Entity<PinpointerComponent?> ent, bool isActive) //SS220-pinpointer-optimization
     {
         if (!Resolve(ent, ref ent.Comp))
             return;

@@ -1,15 +1,16 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Server.Medical.SuitSensors;
+using System.Linq;
+using Content.Shared.Access.Systems;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Medical.SuitSensor;
 using Content.Shared.Medical.SuitSensors;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Pinpointer;
 using Content.Shared.SS220.Pinpointer;
+using Robust.Shared.Map;
 using Robust.Shared.Timing;
-using System.Linq;
-using Content.Shared.Access.Systems;
 
 namespace Content.Server.SS220.Pinpointer;
 
@@ -18,12 +19,22 @@ public sealed partial class PinpointerSystem : EntitySystem
     [Dependency] private SharedUserInterfaceSystem _uiSystem = default!;
     [Dependency] private SharedPinpointerSystem _pinpointer = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private SuitSensorSystem _suit = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private SharedIdCardSystem _idCard = default!;
 
+    // Snapshots are shared only within a refresh batch. Published sets must never be mutated.
+    private readonly Dictionary<MapId, HashSet<TrackedItem>> _crewLists = [];
+    private readonly Dictionary<MapId, HashSet<TrackedItem>> _itemLists = [];
+    private readonly Dictionary<Type, HashSet<TrackedItem>> _componentLists = [];
+    private readonly Dictionary<(MapId Map, string Dna), EntityUid> _dnaTargets = [];
+    private readonly HashSet<TrackedItem> _emptyList = [];
+    private bool _dnaCollected;
+
     public override void Initialize()
     {
+        base.Initialize();
+        SubscribeLocalEvent<PinpointerComponent, BoundUIOpenedEvent>(OnUiOpened);
+        SubscribeLocalEvent<PinpointerComponent, BoundUIClosedEvent>(OnUiClosed);
         SubscribeLocalEvent<PinpointerComponent, PinpointerTargetPick>(OnPickTarget);
         SubscribeLocalEvent<PinpointerComponent, PinpointerCrewTargetPick>(OnPickCrew);
         SubscribeLocalEvent<PinpointerComponent, PinpointerDnaPick>(OnDnaPicked);
@@ -37,198 +48,247 @@ public sealed partial class PinpointerSystem : EntitySystem
 
         var curTime = _gameTiming.CurTime;
         var query = EntityQueryEnumerator<PinpointerComponent, UserInterfaceComponent>();
-
-        while (query.MoveNext(out var uid, out var pinpointer, out _))
+        while (query.MoveNext(out var uid, out var pinpointer, out var ui))
         {
-            if (curTime < pinpointer.NextUpdate)
+            if (curTime < pinpointer.NextUpdate || !_uiSystem.HasUi(uid, PinpointerUIKey.Key, ui))
                 continue;
 
             pinpointer.NextUpdate = curTime + pinpointer.UpdateInterval;
+            if (pinpointer.Mode == PinpointerMode.Dna && pinpointer.IsActive &&
+                pinpointer.DnaToTrack is { Length: > 0 } dna &&
+                (pinpointer.Target is not { } target || TerminatingOrDeleted(target)))
+            {
+                SetDnaTarget((uid, pinpointer), dna, GetDnaTarget(Transform(uid).MapID, dna));
+            }
 
-            UpdateTrackers(uid, pinpointer);
+            if (pinpointer.Mode == PinpointerMode.Item && pinpointer.TrackedByDnaEntity is { } tracked && TerminatingOrDeleted(tracked))
+                pinpointer.TrackedByDnaEntity = null;
+
+            // Tracking must remain independent of UI visibility and cached UI contents.
+            if (pinpointer.Target is { } selected && !IsTargetValid((uid, pinpointer), selected))
+            {
+                _pinpointer.SetTarget(uid, null);
+                _pinpointer.SetActive(uid, false);
+            }
+
+            if (_uiSystem.IsUiOpen((uid, ui), PinpointerUIKey.Key))
+                UpdateUserInterface((uid, pinpointer));
         }
+
+        ClearSnapshots();
     }
 
-    private void UpdateTrackers(EntityUid uid, PinpointerComponent comp)
+    private void OnUiOpened(Entity<PinpointerComponent> ent, ref BoundUIOpenedEvent args)
     {
-        switch (comp.Mode)//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-        {
-            case PinpointerMode.Crew:
-                UpdateCrewTrackers(uid, comp);
-                break;
-
-            case PinpointerMode.Item:
-                UpdateItemTrackers(uid, comp);
-                break;
-
-            case PinpointerMode.Component:
-                UpdateTargetsTrackers(uid, comp);
-                break;
-            case PinpointerMode.Dna:
-                if (!comp.IsActive)
-                    break;
-
-                if (string.IsNullOrEmpty(comp.DnaToTrack))
-                    break;
-
-                if (comp.Target != null && Exists(comp.Target.Value))
-                    break;
-
-                SetDnaTarget(uid, comp, comp.DnaToTrack);
-                break;
-        }
-
-        if (comp.Target != null && !IsTargetValid(comp))
-        {
-            _pinpointer.SetTarget(uid, null);
-            _pinpointer.TogglePinpointer(uid);
-        }
-
-        UpdateUserInterface((uid, comp));
-        Dirty(uid, comp);
-    }
-
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-    private void UpdateCrewTrackers(EntityUid uid, PinpointerComponent comp)
-    {
-        comp.Sensors.Clear();
-
-        var sensorQuery = EntityQueryEnumerator<SuitSensorComponent, DeviceNetworkComponent>();
-
-        while (sensorQuery.MoveNext(out var sensorUid, out var sensorComp, out _))
-        {
-            if (sensorComp.Mode != SuitSensorMode.SensorCords || sensorComp.User == null)
-                continue;
-
-            var stateSensor = _suit.GetSensorState(sensorUid);
-            if (stateSensor == null)
-                continue;
-
-            if (Transform(sensorUid).MapUid != Transform(uid).MapUid)
-                continue;
-
-            string? jobIcon = null;
-
-            if (_idCard.TryFindIdCard(sensorComp.User.Value, out var idCard))
-                jobIcon = idCard.Comp.JobIcon;
-
-            comp.Sensors.Add(new TrackedItem(GetNetEntity(sensorUid), stateSensor.Name, jobIcon));
-        }
-    }
-
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-    private void UpdateItemTrackers(EntityUid uid, PinpointerComponent comp)
-    {
-        comp.TrackedItems.Clear();
-
-        var itemQuery = EntityQueryEnumerator<TrackedItemComponent>();
-
-        while (itemQuery.MoveNext(out var itemUid, out _))
-        {
-            if (Transform(itemUid).MapUid != Transform(uid).MapUid)
-                continue;
-
-            comp.TrackedItems.Add(new TrackedItem(GetNetEntity(itemUid), MetaData(itemUid).EntityName));
-        }
-
-        if (string.IsNullOrEmpty(comp.DnaToTrack) || comp.TrackedByDnaEntity == null)
+        if (!Equals(args.UiKey, PinpointerUIKey.Key))
             return;
 
-        comp.TrackedItems.Add(new TrackedItem(GetNetEntity(comp.TrackedByDnaEntity.Value), comp.DnaToTrack));
+        UpdateUserInterface(ent);
+        ClearSnapshots();
     }
 
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-    private void UpdateTargetsTrackers(EntityUid uid, PinpointerComponent comp)
+    private void OnUiClosed(Entity<PinpointerComponent> ent, ref BoundUIClosedEvent args)
     {
-        comp.Targets.Clear();
+        if (Equals(args.UiKey, PinpointerUIKey.Key) && !TerminatingOrDeleted(ent.Owner) &&
+            !_uiSystem.IsUiOpen(ent.Owner, PinpointerUIKey.Key))
+            _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, null);
+    }
 
-        if (comp.TargetsComponent is null)
-            return;
+    /// <summary>Discard batch lookups without modifying snapshots already held by BUIs.</summary>
+    private void ClearSnapshots()
+    {
+        _crewLists.Clear();
+        _itemLists.Clear();
+        _componentLists.Clear();
+        _dnaTargets.Clear();
+        _dnaCollected = false;
+    }
 
-        if (!_componentFactory.TryGetRegistration(comp.TargetsComponent, out var registration))
-            return;
-
-        var query1 = EntityManager.AllEntityQueryEnumerator(registration.Type);
-        while (query1.MoveNext(out var target, out _))
+    // Use the same eligibility conditions as the suit-sensor status path, but only read
+    // the ID data needed by the pinpointer; it never displays health or department data.
+    private bool TryGetCrewUser(SuitSensorComponent sensor, TransformComponent transform, out EntityUid user)
+    {
+        user = default;
+        if (sensor.Mode != SuitSensorMode.SensorCords || sensor.User is not { } wearer ||
+            transform.GridUid == null || !HasComp<MobStateComponent>(wearer))
         {
-            comp.Targets.Add(new TrackedItem(GetNetEntity(target), MetaData(target).EntityName));
+            return false;
         }
+
+        user = wearer;
+        return true;
     }
 
-    private bool IsTargetValid(PinpointerComponent comp)
+    private HashSet<TrackedItem> GetCrewList(MapId map)
     {
-        if (comp.Target == null)
+        if (_crewLists.TryGetValue(map, out var list))
+            return list;
+
+        list = [];
+        var query = EntityQueryEnumerator<SuitSensorComponent, DeviceNetworkComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var sensor, out _, out var transform))
+        {
+            if (transform.MapID != map || !TryGetCrewUser(sensor, transform, out var user))
+                continue;
+
+            string? name = null;
+            string? job = null;
+            if (_idCard.TryFindIdCard(user, out var card))
+            {
+                name = card.Comp.FullName;
+                job = card.Comp.JobIcon;
+            }
+
+            list.Add(new TrackedItem(GetNetEntity(uid), name ?? Loc.GetString("suit-sensor-component-unknown-name"), job));
+        }
+
+        _crewLists.Add(map, list);
+        return list;
+    }
+
+    private HashSet<TrackedItem> GetItemList(Entity<PinpointerComponent> ent, MapId map)
+    {
+        if (!_itemLists.TryGetValue(map, out var list))
+        {
+            list = [];
+            var query = EntityQueryEnumerator<TrackedItemComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out _, out var transform))
+            {
+                if (transform.MapID == map)
+                    list.Add(new TrackedItem(GetNetEntity(uid), MetaData(uid).EntityName));
+            }
+            _itemLists.Add(map, list);
+        }
+
+        if (ent.Comp.DnaToTrack is not { Length: > 0 } dna ||
+            ent.Comp.TrackedByDnaEntity is not { } target || TerminatingOrDeleted(target))
+        {
+            return list;
+        }
+
+        // The extra DNA result belongs to this particular uplink, not the shared map list.
+        return new HashSet<TrackedItem>(list) { new(GetNetEntity(target), dna) };
+    }
+
+    private Type? GetTargetComponent(PinpointerComponent comp)
+    {
+        return comp.TargetsComponent != null && _componentFactory.TryGetRegistration(comp.TargetsComponent, out var registration)
+            ? registration.Type
+            : null;
+    }
+
+    private HashSet<TrackedItem> GetComponentList(PinpointerComponent comp)
+    {
+        if (GetTargetComponent(comp) is not { } type)
+            return _emptyList;
+
+        if (_componentLists.TryGetValue(type, out var list))
+            return list;
+
+        // Component mode deliberately includes other maps and paused entities.
+        list = [];
+        var query = EntityManager.AllEntityQueryEnumerator(type);
+        while (query.MoveNext(out var uid, out _))
+            list.Add(new TrackedItem(GetNetEntity(uid), MetaData(uid).EntityName));
+
+        _componentLists.Add(type, list);
+        return list;
+    }
+
+    private bool IsTargetValid(Entity<PinpointerComponent> ent, EntityUid target)
+    {
+        if (TerminatingOrDeleted(target))
             return false;
 
-        return comp.Mode switch
+        var map = Transform(ent).MapID;
+        var transform = Transform(target);
+        switch (ent.Comp.Mode)
         {
-            PinpointerMode.Crew => comp.Sensors.Any(sensor => GetEntity(sensor.Entity) == comp.Target),
-            PinpointerMode.Item => comp.TrackedItems.Any(item => item.Entity == GetNetEntity(comp.Target.Value)),
-            PinpointerMode.Component => comp.Targets.Any(target => GetEntity(target.Entity) == comp.Target),
-            PinpointerMode.Dna => comp.TrackedByDnaEntity == comp.Target,
-            _ => false,
-        };
+            case PinpointerMode.Crew:
+                return !IsPaused(target) && TryComp<SuitSensorComponent>(target, out var sensor) &&
+                       HasComp<DeviceNetworkComponent>(target) &&
+                       transform.MapID == map && TryGetCrewUser(sensor, transform, out _);
+            case PinpointerMode.Item:
+                return (ent.Comp.TrackedByDnaEntity == target && !string.IsNullOrEmpty(ent.Comp.DnaToTrack)) ||
+                       (!IsPaused(target) && HasComp<TrackedItemComponent>(target) && transform.MapID == map);
+            case PinpointerMode.Component:
+                return GetTargetComponent(ent.Comp) is { } type && HasComp(target, type);
+            case PinpointerMode.Dna:
+                return ent.Comp.TrackedByDnaEntity == target;
+            default:
+                return false;
+        }
     }
 
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
     private void OnPickCrew(Entity<PinpointerComponent> ent, ref PinpointerCrewTargetPick args)
     {
-        _pinpointer.SetTarget(ent.Owner, GetEntity(args.Target));
-        _pinpointer.SetActive(ent.Owner, true);
+        if (ent.Comp.Mode == PinpointerMode.Crew)
+            TryPickTarget(ent, args.Target);
     }
 
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
     private void OnPickTarget(Entity<PinpointerComponent> ent, ref PinpointerTargetPick args)
     {
-        _pinpointer.SetTarget(ent.Owner, GetEntity(args.Target));
+        if (ent.Comp.Mode is PinpointerMode.Item or PinpointerMode.Component)
+            TryPickTarget(ent, args.Target);
+    }
+
+    private void TryPickTarget(Entity<PinpointerComponent> ent, NetEntity netTarget)
+    {
+        if (!TryGetEntity(netTarget, out var target) || !IsTargetValid(ent, target.Value))
+            return;
+
+        _pinpointer.SetTarget(ent.Owner, target);
         _pinpointer.SetActive(ent.Owner, true);
     }
 
-    //ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
     private void OnDnaPicked(Entity<PinpointerComponent> ent, ref PinpointerDnaPick args)
     {
-        var query = EntityQueryEnumerator<DnaComponent>();
-
-        while (query.MoveNext(out var target, out var dnaComponent))
+        if (ent.Comp.Mode != PinpointerMode.Item || string.IsNullOrEmpty(args.Dna) ||
+            FindDnaTarget(Transform(ent).MapID, args.Dna) is not { } target)
         {
-            if (dnaComponent.DNA != args.Dna)
-                continue;
+            return;
+        }
 
-            if (Transform(target).MapUid != Transform(ent.Owner).MapUid)
-                continue;
+        SetDnaTarget(ent, args.Dna, target);
+        if (!ent.Comp.SavedDnas.Contains(args.Dna))
+            ent.Comp.SavedDnas.Add(args.Dna);
 
-            _pinpointer.SetTarget(ent.Owner, target);
-            _pinpointer.SetActive(ent.Owner, true);
-            ent.Comp.DnaToTrack = args.Dna;
-            ent.Comp.TrackedByDnaEntity = target;
-
-            if (!string.IsNullOrEmpty(args.Dna) && !ent.Comp.SavedDnas.Contains(args.Dna))
-            {
-                ent.Comp.SavedDnas.Add(args.Dna);
-                Dirty(ent.Owner, ent.Comp);
-                UpdateDnaList(ent.Owner, ent.Comp);
-            }
-            break;
+        if (_uiSystem.IsUiOpen(ent.Owner, PinpointerUIKey.Key))
+        {
+            UpdateUserInterface(ent);
+            ClearSnapshots();
         }
     }
 
     private void UpdateUserInterface(Entity<PinpointerComponent> ent)
     {
-        if (!Exists(ent.Owner) || !_uiSystem.IsUiOpen(ent.Owner, PinpointerUIKey.Key))
-            return;
+        _uiSystem.TryGetUiState<BoundUserInterfaceState>(ent.Owner, PinpointerUIKey.Key, out var state);
+        var map = Transform(ent).MapID;
 
-        switch (ent.Comp.Mode)//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
+        switch (ent.Comp.Mode)
         {
             case PinpointerMode.Crew:
-                _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerCrewUIState(ent.Comp.Sensors));
+                var crew = GetCrewList(map);
+                if (state is not PinpointerCrewUIState crewState || !crewState.Sensors.SetEquals(crew))
+                    _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerCrewUIState(crew));
                 break;
-
             case PinpointerMode.Item:
-                _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerItemUIState(ent.Comp.TrackedItems));
+                var items = GetItemList(ent, map);
+                if (state is not PinpointerItemUIState itemState || !itemState.Items.SetEquals(items))
+                    _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerItemUIState(items));
                 break;
-
             case PinpointerMode.Component:
-                _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerComponentUIState(ent.Comp.Targets));
+                var targets = GetComponentList(ent.Comp);
+                if (state is not PinpointerComponentUIState targetState || !targetState.Targets.SetEquals(targets))
+                    _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key, new PinpointerComponentUIState(targets));
+                break;
+            case PinpointerMode.Dna:
+                if (state is not PinpointerDnaListState dnaState || dnaState.ActiveDna != ent.Comp.DnaToTrack ||
+                    !dnaState.SavedDnas.SequenceEqual(ent.Comp.SavedDnas))
+                {
+                    _uiSystem.SetUiState(ent.Owner, PinpointerUIKey.Key,
+                        new PinpointerDnaListState(new List<string>(ent.Comp.SavedDnas), ent.Comp.DnaToTrack));
+                }
                 break;
         }
     }
@@ -238,8 +298,8 @@ public sealed partial class PinpointerSystem : EntitySystem
         if (ent.Comp.Mode != PinpointerMode.Dna || !ent.Comp.SavedDnas.Contains(args.Dna))
             return;
 
-        SetDnaTarget(ent.Owner, ent.Comp, args.Dna);
-        UpdateDnaList(ent.Owner, ent.Comp);
+        SetDnaTarget(ent, args.Dna, FindDnaTarget(Transform(ent).MapID, args.Dna));
+        UpdateDnaList(ent);
     }
 
     private void OnAddDna(Entity<PinpointerComponent> ent, ref PinpointerAddDnaMessage args)
@@ -249,41 +309,51 @@ public sealed partial class PinpointerSystem : EntitySystem
 
         var cleanDna = args.Dna.ToUpper().Trim();
         if (!ent.Comp.SavedDnas.Contains(cleanDna))
-        {
             ent.Comp.SavedDnas.Add(cleanDna);
-            Dirty(ent, ent.Comp);
-        }
 
-        SetDnaTarget(ent.Owner, ent.Comp, cleanDna);
-        UpdateDnaList(ent.Owner, ent.Comp);
+        SetDnaTarget(ent, cleanDna, FindDnaTarget(Transform(ent).MapID, cleanDna));
+        UpdateDnaList(ent);
     }
 
-    private void SetDnaTarget(EntityUid uid, PinpointerComponent comp, string dna)
+    private EntityUid? FindDnaTarget(MapId map, string dna)
     {
-        var query = EntityQueryEnumerator<DnaComponent>();
-        while (query.MoveNext(out var target, out var dnaComp))
+        var query = EntityQueryEnumerator<DnaComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var comp, out var transform))
         {
-            if (dnaComp.DNA != dna || Transform(target).MapUid != Transform(uid).MapUid)
-                continue;
-
-            _pinpointer.SetTarget(uid, target);
-            _pinpointer.SetActive(uid, true);
-            comp.DnaToTrack = dna;
-            comp.TrackedByDnaEntity = target;
-            return;
+            if (comp.DNA == dna && transform.MapID == map)
+                return uid;
         }
-        comp.DnaToTrack = dna;
-        comp.TrackedByDnaEntity = null;
-        _pinpointer.SetTarget(uid, null);
-        _pinpointer.SetActive(uid, true);
+
+        return null;
     }
 
-    private void UpdateDnaList(EntityUid uid, PinpointerComponent comp)
+    private EntityUid? GetDnaTarget(MapId map, string dna)
     {
-        if (!_uiSystem.IsUiOpen(uid, PinpointerUIKey.Key))
-            return;
+        if (!_dnaCollected)
+        {
+            _dnaCollected = true;
+            var query = EntityQueryEnumerator<DnaComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out var comp, out var transform))
+            {
+                if (!string.IsNullOrEmpty(comp.DNA))
+                    _dnaTargets.TryAdd((transform.MapID, comp.DNA), uid);
+            }
+        }
 
-        var state = new PinpointerDnaListState(comp.SavedDnas, comp.DnaToTrack);
-        _uiSystem.SetUiState(uid, PinpointerUIKey.Key, state);
+        return _dnaTargets.TryGetValue((map, dna), out var target) ? target : null;
+    }
+
+    private void SetDnaTarget(Entity<PinpointerComponent> ent, string dna, EntityUid? target)
+    {
+        ent.Comp.DnaToTrack = dna;
+        ent.Comp.TrackedByDnaEntity = target;
+        _pinpointer.SetTarget(ent.Owner, target);
+        _pinpointer.SetActive(ent.Owner, true);
+    }
+
+    private void UpdateDnaList(Entity<PinpointerComponent> ent)
+    {
+        if (_uiSystem.IsUiOpen(ent.Owner, PinpointerUIKey.Key))
+            UpdateUserInterface(ent);
     }
 }
