@@ -69,6 +69,10 @@
   name: copypasta
   description: You probably shouldn't try this, you always hear people talking about how bad it is...
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     size: Normal
     shape:

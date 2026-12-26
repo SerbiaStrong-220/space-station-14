@@ -4,6 +4,8 @@
   name: baked bnuuy with oranges
   description: High cuisine requires sacrifices, served with the warden's tears.
   components:
+  - type: Plateable
+    enabled: false
   - type: FlavorProfile
     flavors:
       - bnuuynyatina

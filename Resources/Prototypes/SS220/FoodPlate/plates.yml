@@ -1,0 +1,46 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: foodPlateLayout
+  id: FoodPlateLarge
+  maxHeight: 22
+  rows:
+  - ["24,-9.5"]
+  - ["24,-6", "18,-10.5"]
+  - ["22,-4.5", "24,-7.5", "16,-10.5"]
+
+- type: foodPlateLayout
+  id: FoodPlateSmall
+  maxHeight: 17
+  rows:
+  - ["19,-6.5"]
+  - ["18,-3.5", "14,-7"]
+
+- type: entity
+  abstract: true
+  id: BaseServingPlate
+  components:
+  - type: FoodPlate
+    layout: FoodPlateLarge
+    maxItems: 5
+    maxWeight: 10
+    blacklist:
+      components:
+      - FoodPlate
+      - Storage
+      - Utensil
+      - Openable
+  - type: ContainerContainer
+    containers:
+      food_plate: !type:Container
+
+- type: entity
+  abstract: true
+  parent: BaseServingPlate
+  id: BaseSmallServingPlate
+  components:
+  - type: FoodPlate
+    layout: FoodPlateSmall
+    maxItems: 2
+    maxWeight: 2
+    maxItemSize: Small
+    fullSize: Small

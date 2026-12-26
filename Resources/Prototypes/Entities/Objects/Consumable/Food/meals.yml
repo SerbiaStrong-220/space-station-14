@@ -31,6 +31,10 @@
   name: loaded baked potato
   description: Totally baked.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: FlavorProfile
@@ -47,6 +51,10 @@
   name: space fries
   description: AKA, French Fries, Freedom Fries, etc.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -63,6 +71,10 @@
   name: cheesy fries
   description: Fries. Covered in cheese. Duh.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -80,6 +92,10 @@
   name: carrot fries
   description: Tasty fries from fresh carrots.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -106,6 +122,10 @@
   name: nachos
   description: Chips from Space Mexico.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: Edible
@@ -133,6 +153,10 @@
   name: cheesy nachos
   description: The delicious combination of nachos and melting cheese.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: Edible
@@ -161,6 +185,10 @@
   name: Cuban nachos
   description: That's some dangerously spicy nachos.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: Edible
@@ -192,6 +220,10 @@
   name: mint
   description: It's wafer thin.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile
@@ -215,6 +247,10 @@
   name: eggplant parmigiana
   description: The only good recipe for eggplant.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: FlavorProfile
@@ -243,6 +279,10 @@
   name: yaki imo
   description: Made with roasted sweet potatoes!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-2
   - type: FlavorProfile
@@ -259,6 +299,10 @@
   name: Cuban carp
   description: A grifftastic sandwich that burns your tongue and then leaves it numb!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 3,-7
   - type: FlavorProfile
@@ -293,6 +337,10 @@
   name: corned beef and cabbage
   description: Now you can feel like a real tourist vacationing in Ireland.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile
@@ -415,6 +463,10 @@
   name: eggs benedict
   description: There is only one egg on this, how rude.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - egg
@@ -442,6 +494,10 @@
   name: cheese omelette
   description: Cheesy.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile
@@ -468,6 +524,10 @@
   name: fried egg
   description: A fried egg, with a touch of salt and pepper.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile
@@ -505,6 +565,10 @@
   name: milk ape
   description: The king of Jungle Thick.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     size: Normal
     shape:
@@ -548,6 +612,10 @@
   name: salty sweet miso cola soup
   description: Jesus christ.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     size: Normal
     shape:
@@ -645,6 +713,10 @@
   name: melon fruit bowl
   description: The only salad where you can eat the bowl.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -678,6 +750,10 @@
   name: corn in butter
   description: Buttery.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedOffset: 0,-5
   - type: Edible

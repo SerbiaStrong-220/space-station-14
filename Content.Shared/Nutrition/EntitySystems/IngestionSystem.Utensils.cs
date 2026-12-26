@@ -5,6 +5,7 @@ using Content.Shared.Nutrition.Components;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Tools.EntitySystems;
 using Robust.Shared.Audio;
+using Robust.Shared.Network;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
@@ -14,6 +15,7 @@ public sealed partial class IngestionSystem
 {
     [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _net = default!; //SS220-food-plate
 
     [Dependency] private readonly EntityQuery<UtensilComponent> _utensilsQuery = default!;
 
@@ -41,19 +43,22 @@ public sealed partial class IngestionSystem
         RaiseLocalEvent(target, ref ev);
 
         // SS220-Ingestion-popup-fix begin
-        // Target doesn't require to use Utensil here, get out
-        if (ev.RequiredTypes == UtensilType.None)
+        // Target doesn't accept utensils here, get out
+        if (ev.Types == UtensilType.None)
             return false;
         // SS220-Ingestion-popup-fix end
 
         //Prevents food usage with a wrong utensil
         if (ev.Types != UtensilType.None && (ev.Types & utensil.Comp.Types) == 0)
         {
-            _popup.PopupClient(Loc.GetString("ingestion-try-use-wrong-utensil", ("verb", GetEdibleVerb(target)), ("food", target), ("utensil", utensil.Owner)), user, user);
+            //SS220-food-plate begin
+            if (_net.IsServer)
+                _popup.PopupEntity(Loc.GetString("ingestion-try-use-wrong-utensil", ("verb", GetEdibleVerb(target)), ("food", target), ("utensil", utensil.Owner)), user, user);
+            //SS220-food-plate end
             return true;
         }
 
-        if (!_interactionSystem.InRangeUnobstructed(user, target, popup: true))
+        if (!_interactionSystem.InRangeUnobstructed(user, TryGetFoodPlate(target, out var plate) ? plate : target, popup: true)) //SS220-food-plate
             return true;
 
         return TryIngest(user, user, target);

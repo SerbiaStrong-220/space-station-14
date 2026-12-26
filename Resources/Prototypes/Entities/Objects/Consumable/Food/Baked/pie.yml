@@ -6,6 +6,10 @@
   parent: FoodInjectableBase
   id: FoodPieBase
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     shape:
     - 0,0,1,0
@@ -437,6 +441,10 @@
   id: FoodTartMime
   description: "\"      \""
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - nothing
@@ -470,6 +478,10 @@
   id: FoodPieAmanita
   description: Sweet and tasty poison pie.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - mushroom
@@ -494,6 +506,10 @@
   id: FoodPiePlump
   description: I bet you love stuff made out of plump helmets!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - mushroom
@@ -509,6 +525,10 @@
   id: FoodTartGrape
   description: A tasty dessert that reminds you of the wine you didn't make.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - sweet
@@ -537,6 +557,10 @@
   id: FoodTartGapple
   description: A tasty dessert that won't make it through a metal detector.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - apple
@@ -554,6 +578,10 @@
   id: FoodTartCoco
   description: A tasty dessert made of chocolate, with a liquid core.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: true
+  #SS220-food-plate end
   - type: FlavorProfile
     flavors:
       - chocolate

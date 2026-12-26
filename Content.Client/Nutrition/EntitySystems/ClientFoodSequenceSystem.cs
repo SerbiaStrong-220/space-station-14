@@ -7,6 +7,7 @@ namespace Content.Client.Nutrition.EntitySystems;
 public sealed class ClientFoodSequenceSystem : SharedFoodSequenceSystem
 {
     [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private SS220.FoodPlate.FoodPlateSystem _plates = default!; //SS220-food-plate
 
     public override void Initialize()
     {
@@ -19,6 +20,7 @@ public sealed class ClientFoodSequenceSystem : SharedFoodSequenceSystem
             return;
 
         UpdateFoodVisuals(start, sprite);
+        _plates.RefreshParent(start); //SS220-food-plate
     }
 
     private void UpdateFoodVisuals(Entity<FoodSequenceStartPointComponent> start, SpriteComponent? sprite = null)
