@@ -186,6 +186,8 @@
     - id: Telescopichka # SS220 Ya-lybly-translit
     - id: ClothingEyesHudSecurity # Dec is sec
     - id: HandHeldImplantMedicalScanner # SS220-surgery-scanner
+    - id: PhotoCamera # SS220-Photography
+    - id: PhotoCameraFilm # SS220-Photography
     # SS220-our-stuff-end
     - id: ClothingEyesGlassesNoir
     - id: ClothingHeadHatDetGadget
