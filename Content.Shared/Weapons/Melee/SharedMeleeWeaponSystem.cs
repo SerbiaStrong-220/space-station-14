@@ -475,7 +475,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         }
         // SS220-Extend Weapon Logic-End
 
-        var ev = new AttemptMeleeEvent();
+        var ev = new AttemptMeleeEvent(user); // ss220-holocigar
         RaiseLocalEvent(weaponUid, ref ev);
 
         if (weapon.SwingBeverage)

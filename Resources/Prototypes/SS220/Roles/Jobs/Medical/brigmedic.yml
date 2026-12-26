@@ -6,7 +6,7 @@
   requirements:
   - !type:DepartmentTimeRequirement
     department: Medical
-    time: 72000
+    time: 2.5h
   startingGear: BrigmedicGear
   experienceDefinition: BrigmedicRoleExperience
   icon: "JobIconBrigmedic"

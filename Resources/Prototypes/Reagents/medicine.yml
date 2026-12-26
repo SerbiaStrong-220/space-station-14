@@ -1188,6 +1188,10 @@
   color: "#91C3F7"
   metabolisms:
     Digestion:
+      #SS220-holy-water-healing begin
+      metabolites:
+        Holywater: 1
+      #SS220-holy-water-healing end
       effects:
       - !type:SatiateThirst
         factor: 3
