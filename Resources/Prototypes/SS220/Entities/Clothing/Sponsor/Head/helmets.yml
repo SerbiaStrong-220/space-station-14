@@ -10,7 +10,7 @@
     sprite: SS220/Clothing/Sponsor/Head/Helmets/guard_helmet.rsi
 
 - type: entity
-  parent: ClothingSponsorHeadBase
+  parent: [ClothingSponsorHeadBase, BaseFoldable]
   id: ShlepovendBikeHelmet
   name: bike helmet
   description: A replica motorcycle helmet with a hinged visor.

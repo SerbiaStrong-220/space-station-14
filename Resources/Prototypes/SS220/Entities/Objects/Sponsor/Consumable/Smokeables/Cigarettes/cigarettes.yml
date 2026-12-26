@@ -24,8 +24,8 @@
       smokable:
         maxVol: 140
         reagents:
-          - ReagentId: NeoNicotinoid
-            Quantity: 140
+        - ReagentId: NeoNicotinoid
+          Quantity: 140
 
 - type: entity
   parent: [SponsorItemBase, CigPackBase]

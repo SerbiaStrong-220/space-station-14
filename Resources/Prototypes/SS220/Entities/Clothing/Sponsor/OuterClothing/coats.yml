@@ -266,7 +266,7 @@
     clothingVisuals: {}
 
 - type: entity
-  parent: [SponsorItemBase, ClothingOuterCoatBomber]
+  parent: [SponsorItemBase, ClothingOuterCoatBomber, BaseFoldable]
   id: ShlepovendDriver
   name: driver jacket
   description: A driver's jacket with a front zipper.
@@ -284,8 +284,8 @@
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
-    unfoldVerbText: fold-unzip-verb
-    foldVerbText: fold-zip-verb
+    unfoldVerbText: fold-zip-verb
+    foldVerbText: fold-unzip-verb
   - type: FoldableClothing
     foldedEquippedPrefix: open
     foldedHeldPrefix: open
@@ -345,7 +345,7 @@
     tags: []
 
 - type: entity
-  parent: ClothingSponsorOuterStorageBase
+  parent: [ClothingSponsorOuterStorageBase, BaseFoldable]
   id: ShlepovendEiJacketBanda
   name: black-and-gold leather jacket
   description: A leather Etamin jacket with a front zipper.
@@ -363,8 +363,8 @@
   - type: Appearance
   - type: Foldable
     canFoldInsideContainer: true
-    unfoldVerbText: fold-unzip-verb
-    foldVerbText: fold-zip-verb
+    unfoldVerbText: fold-zip-verb
+    foldVerbText: fold-unzip-verb
   - type: FoldableClothing
     foldedEquippedPrefix: open
     foldedHeldPrefix: open

@@ -18,8 +18,8 @@
     - DrinkCan
 
 - type: entity
-  id: DrinkCanPackBeerSponsor
   parent: [SponsorItemBase, DrinkCanPack]
+  id: DrinkCanPackBeerSponsor
   name: six-pack of Tracker beer
   description: Progress is impossible without beer!
   components:
@@ -28,7 +28,7 @@
   - type: Storage
     whitelist:
       tags:
-        - SponsorBeer
+      - SponsorBeer
     hideStackVisualsWhenClosed: false
   - type: EntityTableContainerFill
     containers:

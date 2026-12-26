@@ -137,6 +137,8 @@
       visible: false
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Eyes/Hud/security_eyepatch.rsi
+  - type: FoldableClothing
+    foldedEquippedPrefix: flip
   - type: Tag
     tags:
     - PetWearable
