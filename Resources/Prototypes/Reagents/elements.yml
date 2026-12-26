@@ -251,6 +251,15 @@
   color: "#00ff04"
   meltingPoint: 700.0
   boilingPoint: 1737.0
+  #SS220-nucleation begin
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Radiation: 2
+  #SS220-nucleation end
 
 - type: reagent
   id: Silicon
@@ -333,7 +342,25 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-nucleation begin
+      - !type:SatiateHunger
+        factor: 1.25
+        conditions:
+        - !type:ComponentCondition
+          components: [Nucleation]
+      - !type:EvenHealthChange
+        conditions:
+        - !type:ComponentCondition
+          components: [Nucleation]
+        damage:
+          Brute: -0.25
+          Burn: -0.25
       - !type:HealthChange
+        conditions:
+        - !type:ComponentCondition
+          components: [Nucleation]
+          inverted: true
+      #SS220-nucleation end
         damage:
           types:
             Radiation: 2

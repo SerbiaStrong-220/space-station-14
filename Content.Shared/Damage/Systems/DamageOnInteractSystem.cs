@@ -1,6 +1,7 @@
 using Content.Shared.Administration.Logs;
 using Content.Shared.Damage.Components;
 using Content.Shared.Database;
+using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
@@ -59,20 +60,41 @@ public sealed class DamageOnInteractSystem : EntitySystem
 
         if (!entity.Comp.IgnoreResistances)
         {
-            // try to get damage on interact protection from either the inventory slots of the entity
+            //SS220-nucleation begin
+            // Innate protection must not be lost when wearing gloves.
             _inventorySystem.TryGetInventoryEntity<DamageOnInteractProtectionComponent>(args.User, out var protectiveEntity);
-
-            // or checking the entity for  the comp itself if the inventory didn't work
-            if (protectiveEntity.Comp == null && TryComp<DamageOnInteractProtectionComponent>(args.User, out var protectiveComp))
-                protectiveEntity = (args.User, protectiveComp);
-
-
-            // if protectiveComp isn't null after all that, it means the user has protection,
-            // so let's calculate how much they resist
             if (protectiveEntity.Comp != null)
-            {
                 totalDamage = DamageSpecifier.ApplyModifierSet(totalDamage, protectiveEntity.Comp.DamageProtection);
+
+            if (TryComp<DamageOnInteractProtectionComponent>(args.User, out var innateProtection))
+            {
+                var innateDamage = DamageSpecifier.ApplyModifierSet(entity.Comp.Damage, innateProtection.DamageProtection);
+
+                if (protectiveEntity.Comp == null)
+                {
+                    totalDamage = innateDamage;
+                }
+                else
+                {
+                    // Both protect against the same interaction; choose the stronger protection
+                    // for each damage type without stacking the reductions.
+                    foreach (var (type, damage) in entity.Comp.Damage.DamageDict)
+                    {
+                        if (damage <= 0)
+                            continue;
+
+                        var remaining = FixedPoint2.Min(
+                            totalDamage.DamageDict.GetValueOrDefault(type),
+                            innateDamage.DamageDict.GetValueOrDefault(type));
+
+                        if (remaining == 0)
+                            totalDamage.DamageDict.Remove(type);
+                        else
+                            totalDamage.DamageDict[type] = remaining;
+                    }
+                }
             }
+            //SS220-nucleation end
         }
 
         totalDamage = _damageableSystem.ChangeDamage(args.User, totalDamage, origin: args.Target);
