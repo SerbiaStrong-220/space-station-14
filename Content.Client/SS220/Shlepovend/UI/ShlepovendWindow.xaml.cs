@@ -42,9 +42,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private readonly ShlepovendSystem _shlepovendSys;
     private readonly SponsorLinks _links;
-    private readonly ButtonGroup _categories = new(false);
-    private readonly ButtonGroup _tiers = new(false);
-    private readonly int _roundTokens;
+    private ButtonGroup _categories = new(false);
+    private ButtonGroup _tiers = new(false);
+    private int _roundTokens;
     private ShlepovendItemButton? _selected;
     private (TimeSpan Time, Vector2 Position)? _lastClick;
     private SlotFlags _category = SlotFlags.All;
@@ -56,24 +56,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         IoCManager.InjectDependencies(this);
         _shlepovendSys = _entMan.System<ShlepovendSystem>();
 
-        var tiers = _discordPlayerInfo.GetSponsorTier();
-        var tier = _shlepovendSys.GetHighestTier(tiers);
-        _roundTokens = tier?.RoundstartTokens ?? 0;
         InitializeTokenBar();
-        SubscriptionLabel.Text = Loc.GetString("shlepovend-subscription-level",
-            ("subscription", tier?.Name ?? Loc.GetString("shlepovend-subscription-level-unknown")));
-        var roleNames = tiers.Distinct()
-            .OrderByDescending(role => role)
-            .Select(role => _shlepovendSys.GetTierRewardOrDefault(role)?.Name)
-            .OfType<string>()
-            .ToArray();
-        if (roleNames.Length > 0)
-            SubscriptionLabel.ToolTip = Loc.GetString("shlepovend-player-roles", ("roles", string.Join(Environment.NewLine, roleNames)));
-
-        NotLinkedLabel.Visible = tiers.Length == 0;
-
-        AddItems(tiers);
-        AddCategories();
         Search.OnTextChanged += _ => FilterCatalog();
         AvailableOnly.OnToggled += _ => FilterCatalog();
         Buy.OnPressed += _ => TryBuySelected();
@@ -86,9 +69,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
         base.EnteredTree();
 
         _links.Subscribe();
-        UpdateState(jobChanged: true);
-        FilterCatalog();
         _shlepovendSys.StateChanged += UpdateState;
+        _discordPlayerInfo.SponsorStatusChanged += RefreshSponsorStatus;
+        RefreshSponsorStatus();
     }
 
     private void InitializeTokenBar()
@@ -102,7 +85,39 @@ public sealed partial class ShlepovendWindow : FancyWindow
         track.SetPatchMargin(StyleBox.Margin.All, 5);
         TokenBar.BackgroundStyleBoxOverride = track;
         TokenBar.ForegroundStyleBoxOverride = new StyleBoxTexture(track) { Modulate = Color.FromHex("#536B54") };
+    }
+
+    /// <summary>Rebuild the accessible catalog when the asynchronous server response changes.</summary>
+    private void RefreshSponsorStatus()
+    {
+        var tiers = _discordPlayerInfo.GetSponsorTier();
+        var tier = _shlepovendSys.GetHighestTier(tiers);
+        _roundTokens = tier?.RoundstartTokens ?? 0;
         TokenBar.MaxValue = Math.Max(1, _roundTokens);
+        SubscriptionLabel.Text = Loc.GetString("shlepovend-subscription-level",
+            ("subscription", tier?.Name ?? Loc.GetString("shlepovend-subscription-level-unknown")));
+        var roleNames = tiers.Distinct()
+            .OrderByDescending(role => role)
+            .Select(role => _shlepovendSys.GetTierRewardOrDefault(role)?.Name)
+            .OfType<string>()
+            .ToArray();
+        SubscriptionLabel.ToolTip = roleNames.Length > 0
+            ? Loc.GetString("shlepovend-player-roles", ("roles", string.Join(Environment.NewLine, roleNames)))
+            : null;
+        NotLinkedLabel.Visible = tiers.Length == 0;
+
+        SelectItem(null);
+        Catalog.Items.RemoveAllChildren();
+        TierButtons.RemoveAllChildren();
+        Categories.RemoveAllChildren();
+        _tiers = new ButtonGroup(false);
+        _categories = new ButtonGroup(false);
+        _category = SlotFlags.All;
+        _selectedTier = null;
+        AddItems(tiers);
+        AddCategories();
+        UpdateState(jobChanged: true);
+        FilterCatalog();
     }
 
     private void AddItems(SponsorTier[] tiers)
@@ -341,6 +356,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
         _links.Unsubscribe();
         _shlepovendSys.StateChanged -= UpdateState;
+        _discordPlayerInfo.SponsorStatusChanged -= RefreshSponsorStatus;
         SelectItem(null);
     }
 }

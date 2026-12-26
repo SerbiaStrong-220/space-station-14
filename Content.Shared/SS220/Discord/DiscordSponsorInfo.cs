@@ -16,13 +16,13 @@ public sealed class DiscordSponsorInfo
     public SponsorTier[] Tiers { get; set; } = Array.Empty<SponsorTier>();
 
     /// <summary>
-    /// Checks a role using either an exact match or the ordered subscription tiers.
+    /// Checks a role using either an exact match or the ordered subscription tiers. Staff roles always require an exact match.
     /// </summary>
     public static bool HasTier(SponsorTier[] tiers, SponsorTier required, bool exact)
     {
         foreach (var tier in tiers)
         {
-            if (exact ? tier == required : tier >= required)
+            if (tier == required || !exact && required >= SponsorTier.Shlopa && tier >= required)
                 return true;
         }
 

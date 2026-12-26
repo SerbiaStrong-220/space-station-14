@@ -26,7 +26,7 @@ public sealed class SponsorEntityPreview : SpriteView
 
     public EntityUid? EnsureItem()
     {
-        if (_item is { } item)
+        if (_item is { } item && EntMan.EntityExists(item))
             return item;
 
         if (_prototype is not { } prototype)
