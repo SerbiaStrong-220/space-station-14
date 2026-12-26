@@ -142,8 +142,7 @@ public sealed partial class ToggleableClothingSystem
     {
         // CanEquip cannot reach the item inside the carrier's private container.
         _transform.DropNextTo(item, wearer);
-        if (!_inventorySystem.TryGetSlotEntity(wearer, slot, out _)
-            && _inventorySystem.TryEquip(wearer, item, slot, silent: true))
+        if (_inventorySystem.TryRestoreDisplacedClothing(wearer, item, slot))
             return;
 
         PickupOrNotify(wearer, item);
@@ -156,8 +155,8 @@ public sealed partial class ToggleableClothingSystem
         if (!_inventorySystem.TryGetSlotEntity(wearer, slot, out var item))
             return;
 
-        if (_inventorySystem.TryGetSlotEntity(wearer, "outerClothing", out var suit)
-            && _inventorySystem.CanUseSuitStorage(suit.Value, item.Value))
+        if (_inventorySystem.TryGetSlot(wearer, slot, out var definition) &&
+            _inventorySystem.CanUseDependentSlot(wearer, definition, item.Value))
             return;
 
         if (_inventorySystem.TryUnequip(wearer, slot, out var removed, force: true))
