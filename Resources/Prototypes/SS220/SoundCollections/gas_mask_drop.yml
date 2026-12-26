@@ -1,0 +1,6 @@
+﻿- type: soundCollection
+  id: GasMaskDrop
+  files:
+  - /Audio/SS220/Items/GasMask/gas_mask_drop1.ogg
+  - /Audio/SS220/Items/GasMask/gas_mask_drop2.ogg
+  - /Audio/SS220/Items/GasMask/gas_mask_drop3.ogg

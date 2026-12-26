@@ -114,16 +114,18 @@
 
 # Юридический
 - type: entity
-  parent: ClothingUniformBase
+  parent: ClothingUniformFoldableBaseSS220
   id: ClothingUniformJumpsuitNTR
-  name: NanoTrasen Representative uniform
-  description: The uniform of the NanoTrasen Representative. Carry the truth of the corporation with your own hands.
+  name: uniform NanoTrasen Representative
+  description: A well-ironed dress shirt and matching set of black pants.
   suffix: For playtime
   components:
   - type: Sprite
     sprite: SS220/Clothing/Uniforms/Jumpsuit/ntr.rsi
   - type: Clothing
     sprite: SS220/Clothing/Uniforms/Jumpsuit/ntr.rsi
+  - type: FoldableClothing
+    foldedHeldPrefix: null # Reuse the regular in-hand sprites with the tie.
 
 - type: entity
   parent: [ClothingUniformBase, ClothingUniformFoldableBaseSS220]
@@ -910,6 +912,14 @@
   name: black jumpsuit
   description: A generic black jumpsuit with no rank markings.
   components:
+  - type: ItemToggle
+    activated: true
+    onUse: false
+    onActivate: false
+    verbToggleOn: stamina-convert-toggle-verb-on
+    verbToggleOff: stamina-convert-toggle-verb-off
+    popupActivate: stamina-convert-toggle-popup-on
+    popupDeactivate: stamina-convert-toggle-popup-off
   - type: StaminaResistance
     damageCoefficient: 0.1
   - type: StaminaConvertArmor

@@ -25,6 +25,7 @@ using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
 using Content.Shared.SS220.MalfAI;
+using Content.Shared.Silicons.Laws.Components;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.Tag;
 using Robust.Shared.Configuration;
@@ -82,7 +83,6 @@ public sealed partial class MalfAiMachineModulesSystem : EntitySystem
 
     private static readonly LocId AbilityNoVision = "malfai-ability-no-vision";
     private static readonly LocId MachineOverrideAlready = "malfai-machine-override-already";
-    private static readonly LocId MachineOverrideLimit = "malfai-machine-override-limit";
     private static readonly LocId MachineOverrideDone = "malfai-machine-override-done";
     private static readonly LocId MachineOverloadAlready = "malfai-machine-overload-already";
     private static readonly LocId MachineOverloadPrimed = "malfai-machine-overload-primed";
@@ -172,23 +172,6 @@ public sealed partial class MalfAiMachineModulesSystem : EntitySystem
         if (HasConflictingMachineState(target))
         {
             _popup.PopupEntity(Loc.GetString(MachineOverrideAlready), performer, performer);
-            return;
-        }
-
-        var maxConstructs = _cfg.GetCVar(CCVars220.MalfAiMaxOverrides);
-        var constructs = 0;
-        var cq = EntityQueryEnumerator<MalfAiOverriddenMachineComponent>();
-        while (cq.MoveNext(out var cUid, out _))
-        {
-            if (TerminatingOrDeleted(cUid))
-                continue;
-
-            constructs++;
-        }
-
-        if (maxConstructs > 0 && constructs >= maxConstructs)
-        {
-            _popup.PopupEntity(Loc.GetString(MachineOverrideLimit, ("max", maxConstructs)), performer, performer);
             return;
         }
 
@@ -323,7 +306,9 @@ public sealed partial class MalfAiMachineModulesSystem : EntitySystem
             return;
         }
 
-        var emagged = new GotEmaggedEvent(performer, EmagType.All);
+        // Access handlers make the event repeatable, but silicon law hacking must be permanent.
+        var type = HasComp<EmagSiliconLawComponent>(target) ? EmagType.Interaction : EmagType.All;
+        var emagged = new GotEmaggedEvent(performer, type);
         RaiseLocalEvent(target, ref emagged);
         if (!emagged.Handled)
         {
@@ -336,7 +321,7 @@ public sealed partial class MalfAiMachineModulesSystem : EntitySystem
         if (!emagged.Repeatable)
         {
             var emaggedComp = EnsureComp<EmaggedComponent>(target);
-            emaggedComp.EmagType |= EmagType.All;
+            emaggedComp.EmagType |= type;
             Dirty(target, emaggedComp);
         }
 
