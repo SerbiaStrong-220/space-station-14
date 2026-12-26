@@ -1525,6 +1525,7 @@
         - !type:GenericStatusEffect
           key: RatvarianLanguage
           component: RatvarianLanguage
+          type: Add #SS220-cogchamp-accent
         - !type:SatiateThirst
           factor: 2
 
