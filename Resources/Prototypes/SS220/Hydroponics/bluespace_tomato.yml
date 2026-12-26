@@ -1,8 +1,8 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: seed
-  id: bluespaceTomato
   parent: blueTomato
+  id: bluespaceTomato
   name: seeds-bluespace-tomato-name
   displayName: seeds-bluespace-tomato-display-name
   plantRsi: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
@@ -21,8 +21,8 @@
       PotencyDivisor: 25
 
 - type: entity
-  id: BluespaceTomatoSeeds
   parent: BlueTomatoSeeds
+  id: BluespaceTomatoSeeds
   name: packet of bluespace tomato seeds
   components:
   - type: Seed
@@ -31,12 +31,18 @@
     sprite: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
 
 - type: entity
-  id: FoodBluespaceTomato
   parent: FoodBlueTomato
+  id: FoodBluespaceTomato
   name: bluespace tomato
   description: A tomato that refuses to stay in one place.
   components:
   - type: BluespaceTomato
+    minPotency: 1
+    maxPotency: 50
+    minRange: 1
+    baseRange: 2
+    maxRange: 7
+    biteRange: 1
   - type: Sprite
     sprite: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
   - type: Item
@@ -61,8 +67,8 @@
         Quantity: 10
 
 - type: entity
-  id: EffectBluespaceTomatoSparks
   parent: EffectSparks
+  id: EffectBluespaceTomatoSparks
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn

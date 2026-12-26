@@ -1,67 +1,67 @@
 {
-  "version": 1,
-  "license": "CC-BY-SA-3.0",
-  "copyright": "Ported from tgstation (https://github.com/tgstation/tgstation) via BandaStation. Source: BandaStation contributors, https://github.com/ss220club/BandaStation/tree/c918273778e91deb1fb3fa1ecaf158f2e295158b/icons/obj/service/hydroponics (growing_fruits.dmi, harvest.dmi, seeds.dmi). Converted from DMI to RSI for SS220, harvest rewind expanded into frames. Seed packet resprited for SS220 using the bluespace tomato fruit palette (produce.png) and the SS14 blue_tomato.rsi/seed.png shape. Original blue tomato RSI credits: Taken from https://github.com/vgstation-coders/vgstation13 at 1dbcf389b0ec6b2c51b002df5fef8dd1519f8068, inhands by mubururu_ (github), Growth stages, harvest, dead, and produce sprites created by Chaoticaa (GitHub), inhands modified by Prole0 (GitHub)",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-    {
-      "name": "dead"
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Plant and fruit sprites ported from /tg/station (https://github.com/tgstation/tgstation) via BandaStation contributors (https://github.com/ss220club/BandaStation/tree/c918273778e91deb1fb3fa1ecaf158f2e295158b/icons/obj/service/hydroponics). growing_fruits.dmi: dead, stage-1 through stage-6 and harvest (reverse playback expanded into frames). harvest.dmi: all 12 produce frames. Seed packet recolor (seed.png only): Made by Hvoev for SS220 using SS14 Objects/Specific/Hydroponics/blue_tomato.rsi/seed.png and the palette of produce.png. Original blue_tomato.rsi credits: Taken from https://github.com/vgstation-coders/vgstation13 at 1dbcf389b0ec6b2c51b002df5fef8dd1519f8068, inhands by mubururu_ (github), Growth stages, harvest, dead, and produce sprites created by Chaoticaa (GitHub), inhands modified by Prole0 (GitHub)",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-      "name": "stage-1"
-    },
-    {
-      "name": "stage-2"
-    },
-    {
-      "name": "stage-3"
-    },
-    {
-      "name": "stage-4"
-    },
-    {
-      "name": "stage-5"
-    },
-    {
-      "name": "stage-6"
-    },
-    {
-      "name": "harvest",
-      "delays": [
-        [
-          2.5,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
-        ]
-      ]
-    },
-    {
-      "name": "produce",
-      "delays": [
-        [
-          4.0,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1,
-          0.1
-        ]
-      ]
-    },
-    {
-      "name": "seed"
-    }
-  ]
+    "states": [
+        {
+            "name": "dead"
+        },
+        {
+            "name": "stage-1"
+        },
+        {
+            "name": "stage-2"
+        },
+        {
+            "name": "stage-3"
+        },
+        {
+            "name": "stage-4"
+        },
+        {
+            "name": "stage-5"
+        },
+        {
+            "name": "stage-6"
+        },
+        {
+            "name": "harvest",
+            "delays": [
+                [
+                    2.5,
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.2,
+                    0.2
+                ]
+            ]
+        },
+        {
+            "name": "produce",
+            "delays": [
+                [
+                    4.0,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.1
+                ]
+            ]
+        },
+        {
+            "name": "seed"
+        }
+    ]
 }
