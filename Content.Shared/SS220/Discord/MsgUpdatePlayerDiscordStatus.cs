@@ -16,16 +16,20 @@ public sealed class MsgUpdatePlayerDiscordStatus : NetMessage
 
     public override void ReadFromBuffer(NetIncomingMessage buffer, IRobustSerializer serializer)
     {
-        if (buffer.ReadBoolean())
+        var hasInfo = buffer.ReadBoolean();
+        buffer.ReadPadBits();
+        if (!hasInfo)
         {
-            buffer.ReadPadBits();
-            var length = buffer.ReadVariableInt32();
-            using var stream = new MemoryStream();
-            buffer.ReadAlignedMemory(stream, length);
-            serializer.DeserializeDirect<DiscordSponsorInfo>(stream, out var info);
-
-            Info = info;
+            Info = null;
+            return;
         }
+
+        var length = buffer.ReadVariableInt32();
+        using var stream = new MemoryStream();
+        buffer.ReadAlignedMemory(stream, length);
+        serializer.DeserializeDirect<DiscordSponsorInfo>(stream, out var info);
+
+        Info = info;
     }
 
     public override void WriteToBuffer(NetOutgoingMessage buffer, IRobustSerializer serializer)

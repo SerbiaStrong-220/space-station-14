@@ -16,6 +16,20 @@ public sealed class DiscordSponsorInfo
     public SponsorTier[] Tiers { get; set; } = Array.Empty<SponsorTier>();
 
     /// <summary>
+    /// Checks a role using either an exact match or the ordered subscription tiers.
+    /// </summary>
+    public static bool HasTier(SponsorTier[] tiers, SponsorTier required, bool exact)
+    {
+        foreach (var tier in tiers)
+        {
+            if (exact ? tier == required : tier >= required)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// Gets the display color for the given sponsor tier as a CSS hex string, or null if the tier has no assigned color.
     /// </summary>
     public static string? GetTierColor(SponsorTier tier)

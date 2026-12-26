@@ -29,6 +29,12 @@ public sealed partial class CCVars220
     public static readonly CVarDef<string> InfoLinksBoosty =
         CVarDef.Create("infolinks.boosty", "", CVar.SERVER | CVar.REPLICATED);
 
+    /// <summary>
+    /// UTC timestamp of the first sponsorship window display on this client.
+    /// </summary>
+    public static readonly CVarDef<string> SponsorWindowLastShown =
+        CVarDef.Create("sponsor.last_window_shown", "", CVar.CLIENTONLY | CVar.ARCHIVE);
+
     public static readonly CVarDef<int> TraitorDeathMatchStartingBalance =
         CVarDef.Create("game.traitor_deathmatch_starting_balance", 200, CVar.SERVER);
 

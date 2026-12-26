@@ -24,16 +24,7 @@ public abstract partial class SharedSponsorTierRequirementLoadoutEffect : Loadou
 
     protected bool CheckRequirement(SponsorTier[] playerTiers)
     {
-        var result = false;
-        foreach (var tier in playerTiers)
-        {
-            result = IsExact ? tier == Requirement : (int)tier >= (int)Requirement;
-
-            if (result)
-                break;
-        }
-
-        return result;
+        return DiscordSponsorInfo.HasTier(playerTiers, Requirement, IsExact);
     }
 
     protected FormattedMessage FormInsufficientReason(IPrototypeManager prototypeManager)

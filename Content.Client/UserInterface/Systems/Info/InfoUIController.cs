@@ -13,11 +13,19 @@ namespace Content.Client.UserInterface.Systems.Info;
 public sealed class InfoUIController : UIController, IOnStateExited<GameplayState>
 {
     [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
-    [Dependency] private readonly INetManager _netManager = default!;
+    [Dependency] private readonly IClientNetManager _netManager = default!; //SS220-sponsor-window
     [Dependency] private readonly IPrototypeManager _prototype = default!;
 
     private RulesPopup? _rulesPopup;
     private RulesAndInfoWindow? _infoWindow;
+
+    //SS220-sponsor-window begin
+    private INetChannel? _rulesInformationChannel;
+
+    public bool CanShowLobbyPopup => _rulesInformationChannel != null &&
+                                     _rulesInformationChannel == _netManager.ServerChannel &&
+                                     _rulesPopup == null;
+    //SS220-sponsor-window end
 
     private static readonly ProtoId<GuideEntryPrototype> DefaultRuleset = "DefaultRuleset";
 
@@ -31,6 +39,7 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
 
         _netManager.RegisterNetMessage<RulesAcceptedMessage>();
         _netManager.RegisterNetMessage<SendRulesInformationMessage>(OnRulesInformationMessage);
+        _netManager.Disconnect += OnDisconnected; //SS220-sponsor-window
 
         _consoleHost.RegisterCommand("fuckrules",
             "",
@@ -44,10 +53,20 @@ public sealed class InfoUIController : UIController, IOnStateExited<GameplayStat
     private void OnRulesInformationMessage(SendRulesInformationMessage message)
     {
         RulesEntryId = message.CoreRules;
+        _rulesInformationChannel = message.MsgChannel; //SS220-sponsor-window
 
         if (message.ShouldShowRules)
             ShowRules(message.PopupTime);
     }
+
+    //SS220-sponsor-window begin
+    private void OnDisconnected(object? sender, NetDisconnectedArgs args)
+    {
+        _rulesInformationChannel = null;
+        _rulesPopup?.Orphan();
+        _rulesPopup = null;
+    }
+    //SS220-sponsor-window end
 
     public void OnStateExited(GameplayState state)
     {
