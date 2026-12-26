@@ -56,7 +56,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             }
         }
 
-        return new SurgeryEdgeSelectorEdgesState { Infos = edgesInfoList, Used = GetNetEntity(used) };
+        return new SurgeryEdgeSelectorEdgesState { Infos = edgesInfoList, Used = GetNetEntity(used), User = GetNetEntity(user) };
     }
 
     private bool TryGetSurgeryNode(ProtoId<SurgeryGraphPrototype> surgeryGraphId, string node, [NotNullWhen(true)] out SurgeryGraphNode? foundNode)

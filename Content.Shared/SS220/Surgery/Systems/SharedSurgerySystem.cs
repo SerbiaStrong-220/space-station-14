@@ -11,6 +11,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Rejuvenate;
 using Content.Shared.SS220.Surgery.Components;
 using Content.Shared.SS220.Surgery.Graph;
 using Content.Shared.SS220.Surgery.Ui;
@@ -70,6 +71,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         InitializeRisk();
 
         SubscribeLocalEvent<SurgeryPatientComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<SurgeryPatientComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<SurgeryPatientComponent, InteractUsingEvent>(OnSurgeryPatientInteractUsing);
         Subs.BuiEvents<SurgeryPatientComponent>(EdgeSelectorBUIKey, subs =>
         {
@@ -99,6 +101,15 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             if (SurgeryGraph.ExamineDescription(currentNode) is { } description)
                 args.PushMarkup(Loc.GetString(description), SurgeryExaminePushPriority);
         }
+    }
+
+    private void OnRejuvenate(Entity<SurgeryPatientComponent> entity, ref RejuvenateEvent args)
+    {
+        if (entity.Comp.OngoingSurgeries.Count == 0)
+            return;
+
+        entity.Comp.OngoingSurgeries.Clear();
+        Dirty(entity);
     }
 
     private void OnSurgeryPatientInteractUsing(Entity<SurgeryPatientComponent> entity, ref InteractUsingEvent args)
