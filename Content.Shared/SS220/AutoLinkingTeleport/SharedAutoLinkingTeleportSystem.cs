@@ -27,7 +27,7 @@ public abstract partial class SharedAutoLinkingTeleportSystem : EntitySystem
 
     private void OnTeleportRequest(Entity<AutoLinkingTeleportComponent> ent, ref TeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryGetDestination(ent, out var destination))
@@ -43,16 +43,17 @@ public abstract partial class SharedAutoLinkingTeleportSystem : EntitySystem
 
     private void OnGhostTeleportRequest(Entity<AutoLinkingTeleportComponent> ent, ref GhostTeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryGetDestination(ent, out var destination))
             return;
 
         var destinationCoordinates = Transform(destination).Coordinates;
-        if (!_teleport.TryTeleportGhost(args.Target, destinationCoordinates))
+        if (!destinationCoordinates.IsValid(EntityManager))
             return;
 
+        _teleport.TeleportGhost(args.Target, destinationCoordinates);
         args.Handled = true;
     }
 
@@ -98,7 +99,11 @@ public abstract partial class SharedAutoLinkingTeleportSystem : EntitySystem
         EntityUid user,
         EntityCoordinates destinationCoordinates)
     {
-        return _teleport.TryTeleport(ent, target, destinationCoordinates);
+        if (!destinationCoordinates.IsValid(EntityManager))
+            return false;
+
+        _teleport.Teleport(ent, target, destinationCoordinates);
+        return true;
     }
 
     protected virtual void UpdateVisuals(Entity<AutoLinkingTeleportComponent> ent)
