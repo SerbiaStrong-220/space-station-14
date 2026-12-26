@@ -30,7 +30,7 @@ public sealed class CriminalRecordsBoundUserInterface : BoundUserInterface
         if (EntMan.TryGetComponent<CriminalRecordsConsole220Component>(Owner, out var comp))
         {
             _window.SetSecurityMode(comp.IsSecurity);
-            _window.EditCooldown = (int) comp.EditCooldown.TotalSeconds;
+            _window.EditCooldown = (int)comp.EditCooldown.TotalSeconds;
         }
 
         _window.OpenCentered();
@@ -71,7 +71,14 @@ public sealed class CriminalRecordsBoundUserInterface : BoundUserInterface
     protected override void Dispose(bool disposing)
     {
         base.Dispose(disposing);
-        if (disposing)
-            _window?.Dispose();
+        if (!disposing)
+            return;
+
+        if (_window == null)
+            return;
+
+        _window.OnClose -= Close;
+        _window.Close();
+        _window = null;
     }
 }
