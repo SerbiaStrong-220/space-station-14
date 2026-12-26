@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared.CCVar;
 using Content.Shared.SS220.CCVars;
 using Robust.Client.UserInterface;
@@ -11,22 +12,65 @@ namespace Content.Client.SS220.Sponsors;
 /// <summary>
 /// Configures the project links consistently across sponsor interfaces.
 /// </summary>
-public static class SponsorLinks
+public sealed class SponsorLinks
 {
-    public static void Configure(IConfigurationManager config, IUriOpener uri, Button discord, Button boosty)
+    private readonly IConfigurationManager _config;
+    private readonly IUriOpener _uri;
+    private readonly Button _discord;
+    private readonly Button _boosty;
+
+    public SponsorLinks(IConfigurationManager config, IUriOpener uri, Button discord, Button boosty)
     {
-        ConfigureButton(discord, uri, config.GetCVar(CCVars.InfoLinksDiscord));
-        ConfigureButton(boosty, uri, config.GetCVar(CCVars220.InfoLinksBoosty));
+        _config = config;
+        _uri = uri;
+        _discord = discord;
+        _boosty = boosty;
+
+        _discord.OnPressed += _ => OpenLink(CCVars.InfoLinksDiscord);
+        _boosty.OnPressed += _ => OpenLink(CCVars220.InfoLinksBoosty);
     }
 
-    private static void ConfigureButton(Button button, IUriOpener uri, string url)
+    /// <summary>
+    /// Refreshes the links when the window enters the tree and listens only while it is open.
+    /// </summary>
+    public void Subscribe()
     {
-        button.Visible = Uri.TryCreate(url, UriKind.Absolute, out var link) &&
-            (link.Scheme == Uri.UriSchemeHttps || link.Scheme == Uri.UriSchemeHttp);
-        if (!button.Visible || link == null)
-            return;
+        _config.OnValueChanged(CCVars.InfoLinksDiscord, UpdateDiscord, true);
+        _config.OnValueChanged(CCVars220.InfoLinksBoosty, UpdateBoosty, true);
+    }
 
-        button.ToolTip = link.AbsoluteUri;
-        button.OnPressed += _ => uri.OpenUri(link);
+    public void Unsubscribe()
+    {
+        _config.UnsubValueChanged(CCVars.InfoLinksDiscord, UpdateDiscord);
+        _config.UnsubValueChanged(CCVars220.InfoLinksBoosty, UpdateBoosty);
+    }
+
+    private void UpdateDiscord(string url)
+    {
+        UpdateButton(_discord, url);
+    }
+
+    private void UpdateBoosty(string url)
+    {
+        UpdateButton(_boosty, url);
+    }
+
+    private void OpenLink(CVarDef<string> cvar)
+    {
+        if (TryGetLink(_config.GetCVar(cvar), out var link))
+            _uri.OpenUri(link);
+    }
+
+    private static void UpdateButton(Button button, string url)
+    {
+        var valid = TryGetLink(url, out var link);
+        button.Visible = valid;
+        button.ToolTip = valid ? link?.AbsoluteUri : null;
+    }
+
+    private static bool TryGetLink(string url, [NotNullWhen(true)] out Uri? link)
+    {
+        return Uri.TryCreate(url, UriKind.Absolute, out link) &&
+            (link.Scheme == Uri.UriSchemeHttps || link.Scheme == Uri.UriSchemeHttp);
     }
 }

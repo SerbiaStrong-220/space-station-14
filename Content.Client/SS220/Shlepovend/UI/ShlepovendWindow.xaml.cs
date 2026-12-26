@@ -7,7 +7,6 @@ using Content.Client.SS220.Discord;
 using Content.Client.SS220.Sponsors;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
-using Content.Shared.CCVar;
 using Content.Shared.Inventory;
 using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.Shlepovend;
@@ -42,6 +41,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     public event Action<ProtoId<ShlepaRewardGroupPrototype>, EntProtoId>? OnPurchase;
 
     private readonly ShlepovendSystem _shlepovendSys;
+    private readonly SponsorLinks _links;
     private readonly ButtonGroup _categories = new(false);
     private readonly ButtonGroup _tiers = new(false);
     private readonly int _roundTokens;
@@ -78,13 +78,14 @@ public sealed partial class ShlepovendWindow : FancyWindow
         AvailableOnly.OnToggled += _ => FilterCatalog();
         Buy.OnPressed += _ => TryBuySelected();
 
-        SponsorLinks.Configure(_conf, _uri, DiscordButton, BoostyButton);
+        _links = new SponsorLinks(_conf, _uri, DiscordButton, BoostyButton);
     }
 
     protected override void EnteredTree()
     {
         base.EnteredTree();
 
+        _links.Subscribe();
         UpdateState(jobChanged: true);
         FilterCatalog();
         _shlepovendSys.StateChanged += UpdateState;
@@ -338,6 +339,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     {
         base.ExitedTree();
 
+        _links.Unsubscribe();
         _shlepovendSys.StateChanged -= UpdateState;
         SelectItem(null);
     }

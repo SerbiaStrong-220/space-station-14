@@ -36,6 +36,7 @@ public sealed partial class SponsorWindow : FancyWindow
     [Dependency] private ITaskManager _taskManager = default!;
 
     private readonly ShlepovendSystem _rewards;
+    private readonly SponsorLinks _links;
     private readonly Stylesheet _captionStyle;
 
     public SponsorWindow()
@@ -48,13 +49,14 @@ public sealed partial class SponsorWindow : FancyWindow
                 .Prop(Label.StylePropertyFont, _resources.NotoStack(size: 11)),
         ]);
 
-        SponsorLinks.Configure(_config, _uri, Discord, Boosty);
+        _links = new SponsorLinks(_config, _uri, Discord, Boosty);
     }
 
     protected override void EnteredTree()
     {
         base.EnteredTree();
 
+        _links.Subscribe();
         Refresh();
         _discord.SponsorStatusChanged += UpdateCurrentTier;
         _prototypes.PrototypesReloaded += OnPrototypesReloaded;
@@ -62,6 +64,7 @@ public sealed partial class SponsorWindow : FancyWindow
 
     protected override void ExitedTree()
     {
+        _links.Unsubscribe();
         _discord.SponsorStatusChanged -= UpdateCurrentTier;
         _prototypes.PrototypesReloaded -= OnPrototypesReloaded;
 
