@@ -22,7 +22,7 @@ public sealed partial class AkimboSkillSystem : SkillEntitySystem
         EnsureComp<AkimboOwnerComponent>(user.Value, out var ownerComp);
         ownerComp.Level = ent.Comp.Level;
 
-        var ev = new AkimboSkillAdded(ent.Owner);
+        var ev = new AkimboSkillAddedEvent(ent.Owner);
         RaiseLocalEvent(user.Value.Owner, ref ev);
     }
 

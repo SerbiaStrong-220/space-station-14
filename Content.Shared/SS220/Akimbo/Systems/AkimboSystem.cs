@@ -33,7 +33,7 @@ public sealed partial class AkimboSystem : EntitySystem
         SubscribeLocalEvent<AkimboComponent, ExaminedEvent>(OnExamined);
 
         SubscribeLocalEvent<AkimboOwnerComponent, AkimboToggleActionEvent>(OnAkimboAction);
-        SubscribeLocalEvent<AkimboOwnerComponent, AkimboSkillAdded>(OnSkillAdded);
+        SubscribeLocalEvent<AkimboOwnerComponent, AkimboSkillAddedEvent>(OnSkillAdded);
         SubscribeLocalEvent<AkimboOwnerComponent, MapInitEvent>(OnOwnerMapInit);
         SubscribeLocalEvent<AkimboOwnerComponent, ComponentShutdown>(OnOwnerCompShutdown);
 
@@ -65,7 +65,7 @@ public sealed partial class AkimboSystem : EntitySystem
         RefreshAkimboModifiers(ent);
     }
 
-    private void OnSkillAdded(Entity<AkimboOwnerComponent> ent, ref AkimboSkillAdded args)
+    private void OnSkillAdded(Entity<AkimboOwnerComponent> ent, ref AkimboSkillAddedEvent args)
     {
         UpdateAction(ent);
         RefreshAkimboModifiers(ent);
@@ -130,6 +130,7 @@ public sealed partial class AkimboSystem : EntitySystem
         args.MinAngle = (args.MinAngle + ent.Comp.MinAngle) * ent.Comp.SpreadMultiplier;
         args.MaxAngle = (args.MaxAngle + ent.Comp.MaxAngle) * ent.Comp.SpreadMultiplier;
     }
+
     private void OnRequestShoot(RequestShootEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } user)

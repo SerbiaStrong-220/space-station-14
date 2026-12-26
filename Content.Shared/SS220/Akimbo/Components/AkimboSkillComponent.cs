@@ -16,4 +16,4 @@ public sealed partial class AkimboSkillComponent : Component
 }
 
 [ByRefEvent]
-public record struct AkimboSkillAdded(EntityUid User);
+public record struct AkimboSkillAddedEvent(EntityUid User);
