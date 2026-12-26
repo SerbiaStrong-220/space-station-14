@@ -469,6 +469,22 @@
 #ss220 dynamic-price end
 
 - type: listing
+  id: Holocigar
+  name: uplink-holocigar
+  description: uplink-holocigar-desc
+  productEntity: Holocigar
+  cost:
+    Telecrystal: 50
+  categories: [ UplinkWearables ]
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 70
+    MediumDynamic:
+      Telecrystal: 50
+    HardDynamic:
+      Telecrystal: 30
+
+- type: listing
   id: ClothingSilentShoes
   name: uplink-silent-shoes-name
   description: uplink-silent-shoes-desc
@@ -573,7 +589,7 @@
   id: UplinkCQCManual
   name: uplink-cqc-manual-name
   description: uplink-cqc-manual-desc
-  icon: {sprite: /Textures/SS220/Objects/Misc/cqc_manual.rsi, state: icon}
+  icon: {sprite: /Textures/SS220/Objects/Misc/manual.rsi, state: cqc}
   productEntity: CQCManual
   discountCategory: rareDiscounts
   discountDownTo:

@@ -6,12 +6,15 @@
   description: job-description-cmo
   playTimeTracker: JobChiefMedicalOfficer
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Medical
-      time: 50h # SS220-RoleTime
     - !type:RoleTimeRequirement
       role: JobChemist
-      time: 5h # SS220-RoleTime 2
+      time: 2.5h
+    - !type:RoleTimeRequirement
+      role: JobMedicalDoctor
+      time: 5h
+    - !type:DepartmentTimeRequirement
+      department: Medical
+      time: 10h
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC
