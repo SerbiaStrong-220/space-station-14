@@ -14,4 +14,5 @@ public sealed partial class AkimboSkillComponent : Component
     [DataField, AutoNetworkedField]
     public int Level;
 }
-
+[ByRefEvent]
+public record struct AkimboSkillAdded(EntityUid User);

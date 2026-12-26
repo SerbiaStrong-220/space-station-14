@@ -12,6 +12,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 
 public sealed partial class AkimboSystem : EntitySystem
 {
@@ -19,6 +20,7 @@ public sealed partial class AkimboSystem : EntitySystem
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedCombatModeSystem _combatMode = default!;
     [Dependency] private SharedActionsSystem _action = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {
@@ -29,10 +31,44 @@ public sealed partial class AkimboSystem : EntitySystem
         SubscribeLocalEvent<AkimboComponent, EntGotRemovedFromContainerMessage>(OnRemove);
         SubscribeLocalEvent<AkimboComponent, GunRefreshModifiersEvent>(OnGunRefresh);
         SubscribeLocalEvent<AkimboComponent, ExaminedEvent>(OnExamined);
+
         SubscribeLocalEvent<AkimboOwnerComponent, AkimboToggleActionEvent>(OnAkimboAction);
+        SubscribeLocalEvent<AkimboOwnerComponent, AkimboSkillAdded>(OnSkillAdded);
+        SubscribeLocalEvent<AkimboOwnerComponent, MapInitEvent>(OnOwnerMapInit);
+        SubscribeLocalEvent<AkimboOwnerComponent, ComponentShutdown>(OnOwnerCompShutdown);
 
         SubscribeLocalEvent<IgnoreAkimboLevelComponent, ComponentInit>(OnIgnoreAkimboInit);
         SubscribeLocalEvent<IgnoreAkimboLevelComponent, ComponentShutdown>(OnIgnoreAkimboShutdown);
+    }
+    private void OnExamined(Entity<AkimboComponent> ent, ref ExaminedEvent args)
+    {
+        if (ent.Comp.RequiredLevel == null)
+        {
+            var noLevelLoc = Loc.GetString("akimbo-examined-no-level");
+            args.PushMarkup(noLevelLoc, 100);
+            return;
+        }
+
+        var loc = Loc.GetString("akimbo-examined", ("level", ent.Comp.RequiredLevel.Value));
+        args.PushMarkup(loc, 100);
+    }
+
+    private void OnOwnerCompShutdown(Entity<AkimboOwnerComponent> ent, ref ComponentShutdown args)
+    {
+        _action.RemoveAction(ent.Owner, ent.Comp.AkimboActionEntity);
+        RefreshAkimboModifiers(ent);
+    }
+
+    private void OnOwnerMapInit(Entity<AkimboOwnerComponent> ent, ref MapInitEvent args)
+    {
+        UpdateAction(ent);
+        RefreshAkimboModifiers(ent);
+    }
+
+    private void OnSkillAdded(Entity<AkimboOwnerComponent> ent, ref AkimboSkillAdded args)
+    {
+        UpdateAction(ent);
+        RefreshAkimboModifiers(ent);
     }
 
     private void OnIgnoreAkimboShutdown(Entity<IgnoreAkimboLevelComponent> ent, ref ComponentShutdown args)
@@ -50,33 +86,24 @@ public sealed partial class AkimboSystem : EntitySystem
         if (args.Handled)
             return;
 
-        ent.Comp.IsOn = args.Toggle;
+        ent.Comp.IsOn = !ent.Comp.IsOn;
+        if (ent.Comp.AkimboActionEntity != null)
+            _action.SetToggled(ent.Comp.AkimboActionEntity, ent.Comp.IsOn);
+
         args.Handled = true;
+        RefreshAkimboModifiers(ent);
         Dirty(ent);
-    }
-
-    private void OnExamined(Entity<AkimboComponent> ent, ref ExaminedEvent args)
-    {
-        if (ent.Comp.RequiredLevel == null)
-        {
-            var noLevelLoc = Loc.GetString("akimbo-examined-no-level");
-            args.PushMarkup(noLevelLoc, 100);
-            return;
-        }
-
-        var loc = Loc.GetString("akimbo-examined", ("level", ent.Comp.RequiredLevel.Value));
-        args.PushMarkup(loc, 100);
     }
 
     private void OnInsert(Entity<AkimboComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
-        UpdateAction(ent, args.Container.Owner);
+        UpdateAction(args.Container.Owner);
         RefreshAkimboModifiers(args.Container.Owner, ent);
     }
 
     private void OnRemove(Entity<AkimboComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        UpdateAction(ent, args.Container.Owner);
+        UpdateAction(args.Container.Owner);
         RefreshAkimboModifiers(args.Container.Owner, ent);
     }
 
@@ -95,7 +122,9 @@ public sealed partial class AkimboSystem : EntitySystem
         if (!MeetsSkillRequirement(ent, user))
             return;
 
-        if (!HasAnotherAkimbo(ent, user))
+        var guns = CountValidAkimboGunsInHands(user);
+
+        if (guns < 2)
             return;
 
         args.MinAngle = (args.MinAngle + ent.Comp.MinAngle) * ent.Comp.SpreadMultiplier;
@@ -107,7 +136,7 @@ public sealed partial class AkimboSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } user)
             return;
 
-        if (!TryGetEntity(ev.Gun, out var gun))
+        if (!TryGetEntity(ev.Gun, out _))
             return;
 
         if (!TryComp<AkimboOwnerComponent>(user, out var ownerComp))
@@ -152,22 +181,28 @@ public sealed partial class AkimboSystem : EntitySystem
         return akimboOwner.Level >= akimbo.RequiredLevel.Value;
     }
 
-    private bool HasAnotherAkimbo(Entity<AkimboComponent> ent, EntityUid user)
+    private int CountValidAkimboGunsInHands(EntityUid target)
     {
-        if (!_hands.IsHolding(user, ent.Owner))
-            return false;
+        if (!HasComp<HandsComponent>(target))
+            return 0;
 
-        var hands = _hands.EnumerateHeld(user);
+        int valid = 0;
+        var hands = _hands.EnumerateHeld(target);
         foreach (var held in hands)
         {
-            if (held == ent.Owner)
+            if (!HasComp<GunComponent>(held))
                 continue;
 
-            if (TryComp<AkimboComponent>(held, out var akimbo) && MeetsSkillRequirement(akimbo, user))
-                return true;
+            if (!TryComp<AkimboComponent>(held, out var akimbo))
+                continue;
+
+            if (!MeetsSkillRequirement(akimbo, target))
+                continue;
+
+            valid++;
         }
 
-        return false;
+        return valid;
     }
 
     private void RefreshAkimboModifiers(EntityUid user, EntityUid? targetGun = null)
@@ -193,15 +228,22 @@ public sealed partial class AkimboSystem : EntitySystem
         }
     }
 
-    private void UpdateAction(Entity<AkimboComponent> ent, EntityUid user)
+    private void UpdateAction(EntityUid user)
     {
+        if (_net.IsClient)
+            return;
+
         if (!TryComp<AkimboOwnerComponent>(user, out var ownerComp))
             return;
 
-        if (HasAnotherAkimbo(ent, user))
+        var guns = CountValidAkimboGunsInHands(user);
+
+        if (guns >= 2)
             _action.AddAction(user, ref ownerComp.AkimboActionEntity, ownerComp.AkimboAction);
 
-        else
+        else if (ownerComp.AkimboActionEntity != null)
             _action.RemoveAction(user, ownerComp.AkimboActionEntity);
+
+        Dirty(user, ownerComp);
     }
 }

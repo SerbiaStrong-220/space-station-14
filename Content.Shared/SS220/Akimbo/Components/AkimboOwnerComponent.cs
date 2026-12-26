@@ -22,7 +22,7 @@ public sealed partial class AkimboOwnerComponent : Component
     [DataField]
     public EntProtoId? AkimboAction = "ActionAkimboToggle";
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public EntityUid? AkimboActionEntity;
 }
 

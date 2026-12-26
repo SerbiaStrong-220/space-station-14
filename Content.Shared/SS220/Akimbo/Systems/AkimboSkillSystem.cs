@@ -1,5 +1,4 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
-
 using Content.Shared.SS220.Akimbo.Components;
 using Content.Shared.SS220.Experience.Skill;
 
@@ -21,6 +20,9 @@ public sealed partial class AkimboSkillSystem : SkillEntitySystem
 
         EnsureComp<AkimboOwnerComponent>(user.Value, out var ownerComp);
         ownerComp.Level = ent.Comp.Level;
+
+        var ev = new AkimboSkillAdded(ent.Owner);
+        RaiseLocalEvent(user.Value.Owner, ref ev);
     }
 
     private void OnCompRemove(Entity<AkimboSkillComponent> ent, ref ComponentRemove args)

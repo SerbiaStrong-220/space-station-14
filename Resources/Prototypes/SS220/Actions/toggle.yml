@@ -40,3 +40,16 @@
     useDelay: 2
     itemIconStyle: NoItem
     icon: { sprite: SS220/Clothing/Eyes/Glasses/nightvision.rsi, state: night }
+
+- type: entity
+  id: ActionAkimboToggle
+  name: Toggle akimbo
+  description: Full Force Forward!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 1
+    icon: { sprite: SS220/Interface/Actions/action_akimbo.rsi, state: akimboOff }
+    iconOn: { sprite: SS220/Interface/Actions/action_akimbo.rsi, state: akimbo }
+  - type: InstantAction
+    event: !type:AkimboToggleActionEvent
