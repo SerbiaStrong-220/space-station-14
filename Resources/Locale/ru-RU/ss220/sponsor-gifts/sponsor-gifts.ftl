@@ -2,3 +2,9 @@
 
 ent-SponsorStationGift = подарок
     .desc = Неожиданный подарок. Что же внутри?
+
+single-use-package-verb-open = Распаковать
+single-use-package-examine-open = Упаковка уже раскрыта.
+
+sponsor-gift-announcement = На станции разбился Гринч и выронил подарки. Пора их найти!
+sponsor-gift-announcement-sender = Праздничное оповещение

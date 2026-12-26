@@ -42,4 +42,13 @@ public sealed partial class StationGiftScheduleComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoPausedField]
     public TimeSpan NextSpawn;
+
+    /// <summary>
+    /// Reward weights prepared for the currently executing batch only. Cleared after the batch and on
+    /// prototype reload; manual gifts outside a batch always build their pool from current prototypes.
+    /// </summary>
+    public Dictionary<EntProtoId, float>? PreparedRewardWeights;
+
+    /// <summary>Exclusions associated with the prepared pool; gifts with different exclusions cannot reuse it.</summary>
+    public HashSet<EntProtoId>? PreparedRewardExclusions;
 }

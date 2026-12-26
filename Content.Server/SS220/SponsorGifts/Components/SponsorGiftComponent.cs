@@ -5,14 +5,14 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.SS220.SponsorGifts.Components;
 
 /// <summary>
-/// Selects one paid sponsor reward before the entity's SingleUseStorage initial fill.
-/// Contains no storage logic; an entity without SingleUseStorage is ignored by the reward provider.
+/// Selects one paid sponsor reward before the entity's SingleUsePackage initial fill.
+/// Contains no storage logic; an entity without SingleUsePackage is ignored by the reward provider.
 /// </summary>
 [RegisterComponent]
 public sealed partial class SponsorGiftComponent : Component
 {
     /// <summary>
-    /// Reward prototypes excluded from this gift after collecting all paid loadouts and vendor rewards.
+    /// Reward prototypes excluded from this gift after collecting paid shlepovend rewards.
     /// Exclusions affect only the gift pool, not the availability of these items through their original sources.
     /// </summary>
     [DataField]

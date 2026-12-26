@@ -1,23 +1,21 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server.Station.Components;
 using Content.Server.Station.Events;
+using Content.Server.Station.Systems;
 using Content.Server.SS220.StationRandomSpawn.Systems;
 using Content.Server.SS220.SponsorGifts.Components;
 using Content.Shared.Item;
-using Content.Shared.Preferences.Loadouts;
-using Content.Shared.Preferences.Loadouts.Effects;
-using Content.Shared.Roles;
 using Content.Shared.Prototypes;
 using Content.Shared.Random.Helpers;
 using Content.Shared.SS220.Discord;
 using Content.Shared.SS220.CCVars;
-using Content.Shared.SS220.Loadouts;
 using Content.Shared.SS220.Shlepovend;
-using Content.Shared.SS220.Storage.Components;
-using Content.Shared.SS220.Storage.Systems;
+using Content.Shared.SS220.SingleUsePackage.Components;
+using Content.Shared.SS220.SingleUsePackage.Systems;
 using Content.Shared.Station.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Configuration;
@@ -27,8 +25,8 @@ using Robust.Shared.Timing;
 namespace Content.Server.SS220.SponsorGifts.Systems;
 
 /// <summary>
-/// Schedules station gifts and selects their contents from paid loadouts and shlepovend groups.
-/// Placement and extract-only storage lifetimes are delegated to their respective reusable systems.
+/// Schedules station gifts and selects their contents from paid shlepovend groups.
+/// Placement and one-time package lifetimes are delegated to their respective reusable systems.
 /// </summary>
 /// <remarks>
 /// This is an independent periodic scheduler, not a random station GameRule. Its global switch is
@@ -44,7 +42,9 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private ChatSystem _chat = default!;
     [Dependency] private StationRandomSpawnSystem _spawn = default!;
+    [Dependency] private StationSystem _stations = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -53,8 +53,9 @@ public sealed partial class SponsorGiftSystem : EntitySystem
         Subs.CVar(_config, CCVars220.SponsorGiftsEnabled, OnEnabledChanged);
         SubscribeLocalEvent<StationEventEligibleComponent, StationPostInitEvent>(OnStationInit);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStarting);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         SubscribeLocalEvent<SponsorGiftComponent, MapInitEvent>(OnGiftInit,
-            before: new[] { typeof(SingleUseStorageSystem) });
+            before: new[] { typeof(SingleUsePackageSystem) });
     }
 
     /// <summary>
@@ -114,39 +115,123 @@ public sealed partial class SponsorGiftSystem : EntitySystem
             if (schedule.NextSpawn <= _timing.CurTime)
                 schedule.NextSpawn = _timing.CurTime + schedule.Interval;
 
-            for (var i = 0; i < schedule.Count; i++)
-            {
-                if (!_spawn.TrySpawnOnStation((uid, data), schedule.Prototype, out _))
-                    break;
-            }
+            var spawned = SpawnBatch((uid, schedule, data));
+            AnnounceSpawnedGifts((uid, data), spawned);
         }
     }
 
     /// <summary>
-    /// Chooses exactly one reward before SingleUseStorage handles MapInit. Already filled containers are
+    /// Prepares placement candidates and reward weights once for a due batch. Prepared weights live on
+    /// this station only for the synchronous spawn loop, never beyond it or across prototype reloads.
+    /// </summary>
+    private int SpawnBatch(Entity<StationGiftScheduleComponent, StationDataComponent> station)
+    {
+        var schedule = station.Comp1;
+        if (schedule.Count <= 0 || !_spawn.TryGetSpawnTiles((station.Owner, station.Comp2), out var candidates))
+            return 0;
+
+        try
+        {
+            if (_prototype.TryIndex(schedule.Prototype, out var prototype) &&
+                prototype.TryGetComponent<SponsorGiftComponent>(out var gift, Factory))
+            {
+                if (TryGetRewardWeights(gift, out var weights))
+                {
+                    schedule.PreparedRewardWeights = weights;
+                    schedule.PreparedRewardExclusions = new HashSet<EntProtoId>(gift.ExcludedRewards);
+                }
+            }
+
+            var spawned = 0;
+            for (var i = 0; i < schedule.Count; i++)
+            {
+                if (!_spawn.TrySpawnOnStation((station.Owner, station.Comp2), schedule.Prototype, candidates, out _))
+                    break;
+
+                spawned++;
+            }
+
+            return spawned;
+        }
+        finally
+        {
+            ClearPreparedRewards(schedule);
+        }
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (!args.WasModified<EntityPrototype>() && !args.WasModified<ShlepaRewardGroupPrototype>())
+            return;
+
+        var query = AllEntityQuery<StationGiftScheduleComponent>();
+        while (query.MoveNext(out var schedule))
+            ClearPreparedRewards(schedule);
+    }
+
+    private static void ClearPreparedRewards(StationGiftScheduleComponent schedule)
+    {
+        schedule.PreparedRewardWeights = null;
+        schedule.PreparedRewardExclusions = null;
+    }
+
+    /// <summary>
+    /// Announces a successful scheduled batch only to the target station.
+    /// Empty or completely failed batches do not send an announcement.
+    /// </summary>
+    private void AnnounceSpawnedGifts(Entity<StationDataComponent> station, int spawnedCount)
+    {
+        if (spawnedCount <= 0)
+            return;
+
+        _chat.DispatchStationAnnouncement(station.Owner,
+            Loc.GetString("sponsor-gift-announcement"),
+            Loc.GetString("sponsor-gift-announcement-sender"));
+    }
+
+    /// <summary>
+    /// Chooses exactly one reward before SingleUsePackage handles MapInit. Already filled containers are
     /// left intact, and manually spawned gifts still receive rewards when periodic spawning is disabled.
     /// </summary>
     private void OnGiftInit(Entity<SponsorGiftComponent> ent, ref MapInitEvent args)
     {
-        if (!TryComp<SingleUseStorageComponent>(ent, out var storage) || storage.Filled)
+        if (!TryComp<SingleUsePackageComponent>(ent, out var package) || package.Filled)
             return;
 
-        if (!TryGetRewardWeights(ent.Comp, out var weights))
+        if (!TryGetBatchRewardWeights(ent, out var weights) && !TryGetRewardWeights(ent.Comp, out weights))
         {
-            Log.Error("No paid sponsor loadout items are available for station gifts.");
+            Log.Error("No paid shlepovend items are available for station gifts.");
             return;
         }
 
-        storage.Contents.Clear();
-        storage.Contents.Add(_random.Pick(weights));
+        package.Contents.Clear();
+        package.Contents.Add(_random.Pick(weights));
+    }
+
+    /// <summary>Reuses a batch pool only on its station and only when the gift's exclusions match.</summary>
+    private bool TryGetBatchRewardWeights(Entity<SponsorGiftComponent> gift,
+        out Dictionary<EntProtoId, float> weights)
+    {
+        weights = default!;
+        var station = _stations.GetOwningStation(gift);
+        if (station == null || !TryComp<StationGiftScheduleComponent>(station, out var schedule))
+            return false;
+
+        if (schedule.PreparedRewardWeights == null || schedule.PreparedRewardExclusions == null)
+            return false;
+
+        if (!gift.Comp.ExcludedRewards.SetEquals(schedule.PreparedRewardExclusions))
+            return false;
+
+        weights = schedule.PreparedRewardWeights;
+        return true;
     }
 
     /// <summary>
-    /// Builds a deduplicated pool from paid SponsorTier loadouts and shlepovend reward groups.
+    /// Builds a deduplicated pool exclusively from paid shlepovend reward groups, not loadouts.
     /// Every higher subscription tier makes an individual item four times rarer; smaller categories
-    /// also have fewer lottery tickets in total. Nested loadout effect groups are supported.
-    /// Items accessible at several paid tiers belong to the cheapest one. Staff-only rewards and this
-    /// gift's configured exclusions are omitted, regardless of which source contributed the item.
+    /// also have fewer lottery tickets in total. Items sold at several paid tiers use the cheapest one.
+    /// Staff-only rewards, abstract/non-item prototypes and this gift's exclusions are omitted.
     /// </summary>
     /// <param name="gift">Gift configuration containing reward exclusions.</param>
     /// <param name="weights">Fresh relative per-item weights, not normalized probabilities; empty on failure.</param>
@@ -154,21 +239,6 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     private bool TryGetRewardWeights(SponsorGiftComponent gift, out Dictionary<EntProtoId, float> weights)
     {
         var tiers = new Dictionary<EntProtoId, SponsorTier>();
-        foreach (var loadout in _prototype.EnumeratePrototypes<LoadoutPrototype>())
-        {
-            SponsorTier? tier = null;
-            CollectTier(loadout.Effects, new HashSet<ProtoId<LoadoutEffectGroupPrototype>>(), ref tier);
-            if (loadout.SponsorTierLoadoutEffects != null)
-                CollectTier(loadout.SponsorTierLoadoutEffects, new HashSet<ProtoId<LoadoutEffectGroupPrototype>>(), ref tier);
-
-            if (tier == null)
-                continue;
-
-            AddGear(loadout, tier.Value, tiers);
-            if (loadout.StartingGear != null)
-                AddGear(_prototype.Index(loadout.StartingGear.Value), tier.Value, tiers);
-        }
-
         foreach (var group in _prototype.EnumeratePrototypes<ShlepaRewardGroupPrototype>())
         {
             if (group.RequiredRole is not { } tier || tier < SponsorTier.Shlopa || tier > SponsorTier.CriticalMassShlopa)
@@ -191,47 +261,8 @@ public sealed partial class SponsorGiftSystem : EntitySystem
     }
 
     /// <summary>
-    /// Resolves the cheapest paid requirement through nested effect groups, including sponsor overrides.
-    /// The visited set prevents cyclic groups from recursing indefinitely; staff-only requirements do not add a tier.
-    /// </summary>
-    private void CollectTier(List<LoadoutEffect> effects, HashSet<ProtoId<LoadoutEffectGroupPrototype>> visited,
-        ref SponsorTier? tier)
-    {
-        foreach (var effect in effects)
-        {
-            if (effect is SharedSponsorTierRequirementLoadoutEffect sponsor &&
-                sponsor.Requirement >= SponsorTier.Shlopa && sponsor.Requirement <= SponsorTier.CriticalMassShlopa)
-            {
-                if (tier == null || sponsor.Requirement < tier.Value)
-                    tier = sponsor.Requirement;
-            }
-            else if (effect is GroupLoadoutEffect group && visited.Add(group.Proto))
-            {
-                var prototype = _prototype.Index(group.Proto);
-                CollectTier(prototype.Effects, visited, ref tier);
-                if (prototype.SponsorTierLoadoutEffects != null)
-                    CollectTier(prototype.SponsorTierLoadoutEffects, visited, ref tier);
-            }
-        }
-    }
-
-    /// <summary>Collects equipment, hand items and stored items from inline or referenced starting gear.</summary>
-    private void AddGear(IEquipmentLoadout gear, SponsorTier tier, Dictionary<EntProtoId, SponsorTier> tiers)
-    {
-        foreach (var item in gear.Equipment.Values)
-            AddItem(item, tier, tiers);
-        foreach (var item in gear.Inhand)
-            AddItem(item, tier, tiers);
-        foreach (var items in gear.Storage.Values)
-        {
-            foreach (var item in items)
-                AddItem(item, tier, tiers);
-        }
-    }
-
-    /// <summary>
     /// Adds only concrete item prototypes, deduplicating repeated entries and keeping their cheapest paid tier.
-    /// This prevents duplicate loadouts from increasing a reward's number of lottery tickets.
+    /// This prevents duplicate vendor entries from increasing a reward's number of lottery tickets.
     /// </summary>
     private void AddItem(EntProtoId item, SponsorTier tier, Dictionary<EntProtoId, SponsorTier> tiers)
     {

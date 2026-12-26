@@ -47,7 +47,7 @@ using Robust.Shared.Map.Enumerators;
 
 namespace Content.Shared.Storage.EntitySystems;
 
-public abstract partial class SharedStorageSystem : EntitySystem // SS220-single-use-storage
+public abstract class SharedStorageSystem : EntitySystem
 {
     [Dependency] private   readonly IConfigurationManager _cfg = default!;
     [Dependency] private   readonly IPrototypeManager _prototype = default!;
@@ -1054,14 +1054,6 @@ public abstract partial class SharedStorageSystem : EntitySystem // SS220-single
             return false;
         }
 
-        // SS220-single-use-storage begin
-        if (!TryInsertAttempt(uid, insertEnt))
-        {
-            reason = null;
-            return false;
-        }
-        // SS220-single-use-storage end
-
         if (Transform(insertEnt).Anchored)
         {
             reason = "comp-storage-anchored-failure";
@@ -1197,11 +1189,6 @@ public abstract partial class SharedStorageSystem : EntitySystem // SS220-single
 
         if (!Resolve(uid, ref storageComp))
             return false;
-
-        // SS220-single-use-storage begin
-        if (!TryInsertAttempt(uid, insertEnt))
-            return false;
-        // SS220-single-use-storage end
 
         /*
          * 1. If the inserted thing is stackable then try to stack it to existing stacks
@@ -1620,15 +1607,11 @@ public abstract partial class SharedStorageSystem : EntitySystem // SS220-single
         if (!Resolve(itemEnt, ref itemEnt.Comp) || !Resolve(storageEnt, ref storageEnt.Comp))
             return false;
 
-        // SS220-single-use-storage begin
-        // A shape's origin may be outside its occupied cells. Validate its actual bounds, not its origin.
         var gridBounds = storageEnt.Comp.Grid.GetBoundingBox();
-        var itemShape = ItemSystem.GetAdjustedItemShape(itemEnt, rotation, position);
-        var itemBounds = itemShape.GetBoundingBox();
-        if (!gridBounds.Contains(itemBounds.Left, itemBounds.Bottom) ||
-            !gridBounds.Contains(itemBounds.Right, itemBounds.Top))
+        if (!gridBounds.Contains(position))
             return false;
-        // SS220-single-use-storage end
+
+        var itemShape = ItemSystem.GetAdjustedItemShape(itemEnt, rotation, position);
         // Ignore the item's existing location for fitting purposes.
         _ignored.Clear();
 

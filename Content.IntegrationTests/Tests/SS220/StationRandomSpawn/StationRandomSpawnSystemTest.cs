@@ -91,9 +91,14 @@ public sealed class StationRandomSpawnSystemTest : GameTest
             Assert.That(randomSpawn.TrySpawnOnStation(centcomm, "TestStationRandomSpawnItem220", out _), Is.False);
             Assert.That(randomSpawn.TrySpawnOnStation(trade, "TestStationRandomSpawnItem220", out _), Is.False);
 
+            Assert.That(randomSpawn.TryGetSpawnTiles(station, out var candidates), Is.True);
             for (var i = 0; i < 32; i++)
             {
-                Assert.That(randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", out var spawned), Is.True);
+                EntityUid? spawned;
+                var success = i % 2 == 0
+                    ? randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", out spawned)
+                    : randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", candidates, out spawned);
+                Assert.That(success, Is.True);
                 var xform = SEntMan.GetComponent<TransformComponent>(spawned!.Value);
                 Assert.That(xform.GridUid, Is.EqualTo(grid.Owner));
                 Assert.That(xform.Coordinates.Position.X, Is.EqualTo(2.5f));
@@ -101,9 +106,23 @@ public sealed class StationRandomSpawnSystemTest : GameTest
                 SEntMan.DeleteEntity(spawned.Value);
             }
 
-            SEntMan.SpawnEntity("TestStationRandomSpawnMachine220", new EntityCoordinates(grid.Owner, 2.5f, 0.5f));
+            var blocker = SEntMan.SpawnEntity("TestStationRandomSpawnMachine220", new EntityCoordinates(grid.Owner, 2.5f, 0.5f));
             Assert.That(randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", out var absent), Is.False);
             Assert.That(absent, Is.Null);
+            Assert.That(randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", candidates, out _), Is.False,
+                "Prepared candidates must observe obstacles added after collection.");
+
+            SEntMan.DeleteEntity(blocker);
+            Assert.That(randomSpawn.TryGetSpawnTiles(station, out candidates), Is.True);
+            maps.SetTile(grid, new Vector2i(2, 0), Tile.Empty);
+            Assert.That(randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", candidates, out _), Is.False,
+                "A prepared floor tile must not remain usable after becoming space.");
+
+            maps.SetTile(grid, new Vector2i(2, 0), map.Tile.Tile);
+            Assert.That(randomSpawn.TryGetSpawnTiles(station, out candidates), Is.True);
+            stations.RemoveGridFromStation(station, grid.Owner);
+            Assert.That(randomSpawn.TrySpawnOnStation(station, "TestStationRandomSpawnItem220", candidates, out _), Is.False,
+                "Prepared candidates must not allow spawning on a grid removed from the station.");
         });
     }
 }
