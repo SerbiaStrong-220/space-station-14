@@ -20,6 +20,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
 
   # Магистрат
@@ -36,6 +37,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
 
@@ -55,6 +57,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
 
@@ -75,6 +78,7 @@
   - SurvivalVox
   - GroupSpeciesBreathToolSecurity
   - Trinkets
+  - IdStickers
   - CommandInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -99,6 +103,7 @@
   - SurvivalVox
   - GroupSpeciesBreathToolSecurity
   - Trinkets
+  - IdStickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -121,6 +126,7 @@
   - SurvivalVox
   - GroupSpeciesBreathToolSecurity
   - Trinkets
+  - IdStickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - WorkerCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
@@ -146,6 +152,7 @@
   - SurvivalVox
   - GroupSpeciesBreathToolMedical
   - Trinkets
+  - IdStickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -166,6 +173,7 @@
   - SurvivalBrigMedic #SS220-Brigmedic SurvivalBox Fix
   - SurvivalVox
   - Trinkets
+  - IdStickers
   - BrigmedicInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal
@@ -188,6 +196,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -212,6 +221,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - ScienceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -233,6 +243,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
@@ -253,6 +264,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - WorkerCash #SS220-Cash-personal
 
@@ -270,6 +282,7 @@
   - SurvivalVox
   - GroupSpeciesBreathTool
   - Trinkets
+  - IdStickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - WorkerCash #SS220-Cash-personal
 

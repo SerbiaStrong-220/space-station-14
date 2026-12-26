@@ -1,9 +1,13 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Item;
+using Content.Shared.PDA;
+using Content.Shared.SS220.IdCardSticker;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Robust.Shared.Containers;
@@ -90,13 +94,13 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         if (!_proto.TryIndex(args.Proto, out var prototype))
             return;
 
+        if (!PdaAndIdProtos.Contains(prototype) || !prototype.TryGetComponent<PdaComponent>(out _, _factory))
+            return;
+
         var target = ent.Comp.PdaSlot.Item;
 
         if (target != null && TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
             Dirty(target.Value, targetComp);
-
-        if (!PdaAndIdProtos.Contains(prototype))
-            return;
 
         ent.Comp.PdaChosenProto = args.Proto;
         Dirty(ent);
@@ -112,6 +116,9 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
         if (!_proto.TryIndex(args.Proto, out var prototype))
             return;
 
+        if (!PdaAndIdProtos.Contains(prototype) || !prototype.TryGetComponent<IdCardComponent>(out _, _factory))
+            return;
+
         var target = ent.Comp.IdCardSlot.Item;
 
         if (target != null && TryComp<PdaIdPainterTargetComponent>(target, out var targetComp))
@@ -119,8 +126,8 @@ public abstract partial class SharedPdaIdPainterSystem : EntitySystem
             Dirty(target.Value, targetComp);
         }
 
-        if (!PdaAndIdProtos.Contains(prototype))
-            return;
+        if (_net.IsServer && target is { } card)
+            RemComp<AppliedIdCardStickerComponent>(card);
 
         ent.Comp.IdChosenProto = prototype;
         Dirty(ent);
