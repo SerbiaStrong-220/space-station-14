@@ -13,4 +13,5 @@ admin-logs-signature-popup-cant-find-signature = Этой подписи не с
 humanoid-profile-signature-saved-label = Сохранённая подпись:
 humanoid-profile-signature-brush-write = Шрифт ручки
 humanoid-profile-signature-brush-erase = Ластик
+humanoid-profile-signature-mouse-hint = ЛКМ — рисовать, ПКМ — стирать.
 humanoid-profile-editor-other-tab = Разное
