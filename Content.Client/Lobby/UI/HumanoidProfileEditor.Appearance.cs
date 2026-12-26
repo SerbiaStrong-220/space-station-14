@@ -102,7 +102,7 @@ public sealed partial class HumanoidProfileEditor
         if (Profile == null)
             return;
 
-        var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).SkinColoration;
+        var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).GetSkinColoration(Profile.Sex); //SS220-sex-skin-coloration
         var strategy = _prototypeManager.Index(skin).Strategy;
 
         switch (strategy.InputType)
@@ -217,6 +217,7 @@ public sealed partial class HumanoidProfileEditor
 
         UpdateGenderControls();
         _markingsModel.SetOrganSexes(newSex);
+        OnSkinColorOnValueChanged(reloadPreview: false); //SS220-sex-skin-coloration
         ReloadPreview();
         UpdateTtsVoicesControls(); // SS220 Tts
     }
@@ -254,11 +255,11 @@ public sealed partial class HumanoidProfileEditor
         }
     }
 
-    private void OnSkinColorOnValueChanged()
+    private void OnSkinColorOnValueChanged(bool reloadPreview = true) //SS220-sex-skin-coloration
     {
         if (Profile is null) return;
 
-        var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).SkinColoration;
+        var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).GetSkinColoration(Profile.Sex); //SS220-sex-skin-coloration
         var strategy = _prototypeManager.Index(skin).Strategy;
 
         switch (strategy.InputType)
@@ -296,6 +297,7 @@ public sealed partial class HumanoidProfileEditor
         }
 
         _rgbSkinColorSelector.Color = Profile.Appearance.SkinColor; // SS220-fix-color-mis-showing
-        ReloadProfilePreview();
+        if (reloadPreview) //SS220-sex-skin-coloration
+            ReloadProfilePreview();
     }
 }
