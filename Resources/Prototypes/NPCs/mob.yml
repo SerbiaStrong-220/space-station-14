@@ -84,9 +84,20 @@
 - type: htnCompound
   id: DragonCarpCompound
   branches:
-    - tasks:
+    #SS220-dragon-orders begin
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: BroodDragon
+      tasks:
+        - !type:HTNCompoundTask
+          task: DragonBroodCompound
+    - preconditions:
+        - !type:KeyNotExistsPrecondition
+          key: BroodDragon
+      tasks:
         - !type:HTNCompoundTask
           task: MeleeAgressiveCombatCompound #SS220 Agressive Combat
+    #SS220-dragon-orders end
     - tasks:
         - !type:HTNCompoundTask
           task: FollowCompound
