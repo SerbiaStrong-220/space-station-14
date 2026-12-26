@@ -406,6 +406,7 @@ namespace Content.Server.Database
         public int ProfileId { get; set; }
 
         public string TraitName { get; set; } = null!;
+        public string? Arguments { get; set; } //SS220-trait-options
     }
 
     // SS220 Tts begin
