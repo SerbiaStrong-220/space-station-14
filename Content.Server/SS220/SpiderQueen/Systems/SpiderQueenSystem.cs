@@ -181,7 +181,7 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
                 spiderEgg.EggOwner = user;
         }
 
-        if (TryComp<SpiderQueenComponent>(user, out var spiderQueen))
+        if (args.Cost != FixedPoint2.Zero && TryComp<SpiderQueenComponent>(user, out var spiderQueen))
             ChangeBloodPointsAmount(user, spiderQueen, -args.Cost);
     }
 
@@ -289,7 +289,7 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
 
         _mapSystem.SetTile(grid.Value, curTile.GridIndices, new Tile(placedTile.TileId, variant: variant));
 
-        if (TryComp<SpiderQueenComponent>(args.User, out var spiderQueen))
+        if (args.Cost != FixedPoint2.Zero && TryComp<SpiderQueenComponent>(args.User, out var spiderQueen))
             ChangeBloodPointsAmount(args.User, spiderQueen, -args.Cost);
 
         args.Handled = true;
