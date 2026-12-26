@@ -11,12 +11,15 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
+using Content.Shared.Rejuvenate;
 using Content.Shared.SS220.Pathology;
 using Content.Shared.SS220.Surgery.Components;
 using Content.Shared.SS220.Surgery.Graph;
+using Content.Shared.SS220.Surgery.Graph.Requirements;
 using Content.Shared.SS220.Surgery.Ui;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Collections;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -72,6 +75,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         InitializeOperating();
 
         SubscribeLocalEvent<SurgeryPatientComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<SurgeryPatientComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<SurgeryPatientComponent, OrganRemovedFromEvent>(OnOrganRemoved);
         SubscribeLocalEvent<SurgeryPatientComponent, InteractUsingEvent>(OnSurgeryPatientInteractUsing);
         Subs.BuiEvents<SurgeryPatientComponent>(EdgeSelectorBUIKey, subs =>
         {
@@ -101,6 +106,48 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             if (SurgeryGraph.ExamineDescription(currentNode) is { } description)
                 args.PushMarkup(Loc.GetString(description), SurgeryExaminePushPriority);
         }
+    }
+
+    private void OnRejuvenate(Entity<SurgeryPatientComponent> entity, ref RejuvenateEvent args)
+    {
+        if (entity.Comp.OngoingSurgeries.Count == 0)
+            return;
+
+        entity.Comp.OngoingSurgeries.Clear();
+        Dirty(entity);
+    }
+
+    /// <summary>
+    /// An operation whose zone left the body (e.g. on a hand torn off with its arm) can't be continued or closed, so it ends.
+    /// </summary>
+    private void OnOrganRemoved(Entity<SurgeryPatientComponent> entity, ref OrganRemovedFromEvent args)
+    {
+        if (_net.IsClient || TerminatingOrDeleted(entity) || !TryComp<OrganComponent>(args.Organ, out var organ) || organ.Category is not { } category)
+            return;
+
+        var lostSurgeries = new ValueList<ProtoId<SurgeryGraphPrototype>>();
+        foreach (var surgeryId in entity.Comp.OngoingSurgeries.Keys)
+        {
+            if (_prototype.Resolve(surgeryId, out var graph) && NeedsOrgan(graph, category))
+                lostSurgeries.Add(surgeryId);
+        }
+
+        foreach (var surgeryId in lostSurgeries)
+        {
+            entity.Comp.OngoingSurgeries.Remove(surgeryId);
+            Dirty(entity);
+        }
+    }
+
+    private static bool NeedsOrgan(SurgeryGraphPrototype graph, ProtoId<OrganCategoryPrototype> category)
+    {
+        foreach (var requirement in graph.Requirements)
+        {
+            if (requirement is HasOrganRequirement { Subject: SurgeryGraphRequirementSubject.Target } hasOrgan && hasOrgan.Category == category)
+                return true;
+        }
+
+        return false;
     }
 
     private void OnSurgeryPatientInteractUsing(Entity<SurgeryPatientComponent> entity, ref InteractUsingEvent args)

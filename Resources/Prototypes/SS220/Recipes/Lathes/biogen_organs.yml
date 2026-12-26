@@ -116,13 +116,13 @@
 - type: latheRecipe
   parent: BaseBioGenOrganRecipe
   id: BioGenOrganDionaLungs
-  result: OrganDionaLungs
+  result: OrganDionaLungsNymphing # the own organ of the species, otherwise it is rejected
   name: lathe-recipe-BioGenOrganDionaLungs-name
 
 - type: latheRecipe
   parent: BaseBioGenOrganRecipe
   id: BioGenOrganDionaStomach
-  result: OrganDionaStomach
+  result: OrganDionaStomachNymphing
   name: lathe-recipe-BioGenOrganDionaStomach-name
 
 - type: latheRecipe

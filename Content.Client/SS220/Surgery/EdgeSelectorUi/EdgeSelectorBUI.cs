@@ -32,6 +32,9 @@ public sealed class EdgeSelectorBUI(EntityUid owner, Enum uiKey) : BoundUserInte
         switch (state)
         {
             case SurgeryEdgeSelectorEdgesState msg:
+                // another surgeon operates on the same patient
+                if (EntMan.GetEntity(msg.User) != PlayerManager.LocalEntity)
+                    break;
 
                 _used = msg.Used;
 

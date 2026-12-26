@@ -383,6 +383,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - LeftArmCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftarm-skin
+      id: leftarm-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftArmCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftarm-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -407,6 +419,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - LeftArmArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftarm-skin
+      id: leftarm-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftArmArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftarm-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -433,6 +457,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - LeftArmBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftarm-skin
+      id: leftarm-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftArmBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftarm-amputated
     baseNode: limb-amputated
@@ -916,6 +952,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - RightArmCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightarm-skin
+      id: rightarm-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightArmCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightarm-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -940,6 +988,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - RightArmArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightarm-skin
+      id: rightarm-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightArmArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightarm-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -966,6 +1026,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - RightArmBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightarm-skin
+      id: rightarm-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightArmBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightarm-amputated
     baseNode: limb-amputated
@@ -1414,6 +1486,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - LeftHandCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-lefthand-skin
+      id: lefthand-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftHandCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: lefthand-amputated
     baseNode: limb-amputated
@@ -1862,6 +1946,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - RightHandCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-righthand-skin
+      id: righthand-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightHandCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: righthand-amputated
     baseNode: limb-amputated
@@ -2345,6 +2441,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - LeftLegCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftleg-skin
+      id: leftleg-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftLegCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftleg-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -2369,6 +2477,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - LeftLegArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftleg-skin
+      id: leftleg-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftLegArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftleg-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -2395,6 +2515,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - LeftLegBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftleg-skin
+      id: leftleg-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftLegBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftleg-amputated
     baseNode: limb-amputated
@@ -2878,6 +3010,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - RightLegCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightleg-skin
+      id: rightleg-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightLegCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightleg-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -2902,6 +3046,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - RightLegArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightleg-skin
+      id: rightleg-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightLegArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightleg-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -2928,6 +3084,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - RightLegBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightleg-skin
+      id: rightleg-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightLegBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightleg-amputated
     baseNode: limb-amputated
@@ -3377,6 +3545,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - LeftFootCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-leftfoot-skin
+      id: leftfoot-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LeftFootCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: leftfoot-amputated
     baseNode: limb-amputated
@@ -3826,6 +4006,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - RightFootCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-rightfoot-skin
+      id: rightfoot-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: RightFootCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: rightfoot-amputated
     baseNode: limb-amputated

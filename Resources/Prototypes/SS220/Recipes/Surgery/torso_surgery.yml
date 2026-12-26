@@ -509,6 +509,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - TorsoCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-torso-skin
+      id: torso-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: TorsoCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: torso-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -533,6 +545,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - TorsoArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-torso-skin
+      id: torso-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: TorsoArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: torso-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -559,6 +583,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - TorsoBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-torso-skin
+      id: torso-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: TorsoBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: saw-rib-bone-gelled-fixed
     baseNode: saw-bone-gelled-fixed
@@ -1158,6 +1194,18 @@
         failureMessage: surgery-pathology-requirement-failure-compound
         curePathologies:
         - LowerTorsoCompoundFracture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-lowertorso-skin
+      id: lowertorso-compound-reset-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LowerTorsoCompoundFracture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: lowertorso-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -1182,6 +1230,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - LowerTorsoArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-lowertorso-skin
+      id: lowertorso-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LowerTorsoArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: lowertorso-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -1208,6 +1268,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - LowerTorsoBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-lowertorso-skin
+      id: lowertorso-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: LowerTorsoBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: seal-wound
     baseNode: seal-wound

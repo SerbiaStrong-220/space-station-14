@@ -65,7 +65,12 @@ public sealed partial class LimitationReviveSystem
             ent.Comp.DamageCountingTime = null;
 
             // a living body won't come back from death, so the long death is counted here
-            if (timer >= ent.Comp.BeforeDamageDelay)
+            if (timer is null)
+            {
+                // it had expired before the brain was taken out, the damage is already in the brain
+                ent.Comp.DeathCounter++;
+            }
+            else if (timer >= ent.Comp.BeforeDamageDelay)
             {
                 ApplyClinicalDeathExpiry(ent);
                 ent.Comp.DeathCounter++;

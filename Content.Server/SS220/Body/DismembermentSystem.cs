@@ -194,6 +194,10 @@ public sealed partial class DismembermentSystem : EntitySystem
         if (_mobState.IsAlive(ent))
             _chat.TryEmoteWithChat(ent, ScreamEmote, ChatTransmitRange.Normal, ignoreActionBlocker: true);
 
+        // a prosthesis leaves its mount without a wound
+        if (HasComp<ProsthesisComponent>(part))
+            return;
+
         if (TryComp<BloodstreamComponent>(ent, out var bloodstream))
             _bloodstream.TryModifyBleedAmount((ent, bloodstream), bloodstream.MaxBleedAmount);
 

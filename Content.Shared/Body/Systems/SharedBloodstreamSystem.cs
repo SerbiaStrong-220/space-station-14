@@ -230,32 +230,37 @@ public abstract class SharedBloodstreamSystem : EntitySystem
         // Shows massively bleeding at 0.75x the max bleed rate.
         if (ent.Comp.BleedAmount > ent.Comp.MaxBleedAmount * 0.75f)
         {
-            args.Message.PushNewline();
+            if (!args.Message.IsEmpty) //SS220-surgery-update
+                args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-massive-bleeding", ("target", ent.Owner)));
         }
         // Shows bleeding message when bleeding above half the max rate, but less than massively.
         else if (ent.Comp.BleedAmount > ent.Comp.MaxBleedAmount * 0.5f)
         {
-            args.Message.PushNewline();
+            if (!args.Message.IsEmpty) //SS220-surgery-update
+                args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-strong-bleeding", ("target", ent.Owner)));
         }
         // Shows bleeding message when bleeding above 0.25x the max rate, but less than half the max.
         else if (ent.Comp.BleedAmount > ent.Comp.MaxBleedAmount * 0.25f)
         {
-            args.Message.PushNewline();
+            if (!args.Message.IsEmpty) //SS220-surgery-update
+                args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-bleeding", ("target", ent.Owner)));
         }
         // Shows bleeding message when bleeding below 0.25x the max cap
         else if (ent.Comp.BleedAmount > 0)
         {
-            args.Message.PushNewline();
+            if (!args.Message.IsEmpty) //SS220-surgery-update
+                args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-slight-bleeding", ("target", ent.Owner)));
         }
 
         // If the mob's blood level is below the damage threshhold, the pale message is added.
         if (GetBloodLevel(ent.AsNullable()) < ent.Comp.BloodlossThreshold)
         {
-            args.Message.PushNewline();
+            if (!args.Message.IsEmpty) //SS220-surgery-update
+                args.Message.PushNewline();
             args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-looks-pale", ("target", ent.Owner)));
         }
     }

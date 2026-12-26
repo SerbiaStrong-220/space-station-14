@@ -393,6 +393,18 @@
         failureMessage: surgery-pathology-requirement-failure-cranial-fissure
         curePathologies:
         - HeadCranialFissure
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-head-skin
+      id: head-cranial-fissure-prepped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: HeadCranialFissure
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: head-arterial-clamped
     baseNode: arterial-puncture-clamped
@@ -417,6 +429,18 @@
         failureMessage: surgery-pathology-requirement-failure-arterial
         curePathologies:
         - HeadArterialPuncture
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-head-skin
+      id: head-arterial-clamped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: HeadArterialPuncture
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: head-necrosis-excised
     baseNode: burn-necrosis-excised
@@ -443,6 +467,18 @@
         failureMessage: surgery-pathology-requirement-failure-necrosis
         curePathologies:
         - HeadBurnNecrosis
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: retract-head-skin
+      id: head-necrosis-excised-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: HeadBurnNecrosis
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: saw-skull-bone-gelled-fixed
     baseNode: saw-bone-gelled-fixed
@@ -1006,6 +1042,18 @@
         failureMessage: surgery-pathology-requirement-failure-eye-corneal
         curePathologies:
         - EyeCornealTrauma
+    # the trauma may be cured or lost with the body part in the middle of the repair
+    - to: eyes-retract-lids
+      id: eyes-cornea-prepped-return
+      baseEdge: retract-skin
+      edgeTooltip: to-return-to-incision
+      visibilityRequirements:
+      - !type:HavePathologyRequirement
+        subject: target
+        invert: true
+        pathology: EyeCornealTrauma
+        description: surgery-pathology-requirement-description-already-cured
+        failureMessage: surgery-pathology-requirement-failure-already-cured
 
   - node: seal-wound
     baseNode: seal-wound

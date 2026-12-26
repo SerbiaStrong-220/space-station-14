@@ -76,6 +76,7 @@ to-seal-arterial-puncture = Закрыть разрыв артерии
 to-excise-burn-necrosis = Иссечь некротические ткани
 to-remove-burn-necrosis = Удалить некротические ткани
 to-drill-cranial-fissure = Зачистить трещину черепа
+to-return-to-incision = Вернуться к разрезу
 
 surgery-pathology-requirement-description-dislocation = Наличие вывиха в этой зоне
 surgery-pathology-requirement-failure-dislocation = Вывиха в этой зоне не обнаружено!
@@ -87,3 +88,5 @@ surgery-pathology-requirement-description-arterial = Наличие разрыв
 surgery-pathology-requirement-failure-arterial = Разрыва артерии в этой зоне не обнаружено!
 surgery-pathology-requirement-description-necrosis = Наличие ожогового некроза в этой зоне
 surgery-pathology-requirement-failure-necrosis = Ожогового некроза в этой зоне не обнаружено!
+surgery-pathology-requirement-description-already-cured = Травмы в этой зоне больше нет
+surgery-pathology-requirement-failure-already-cured = Травма в этой зоне ещё не вылечена!

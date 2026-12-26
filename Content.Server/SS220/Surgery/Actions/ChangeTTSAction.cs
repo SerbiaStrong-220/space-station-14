@@ -6,6 +6,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Surgery.Components;
 using Content.Shared.SS220.Surgery.Graph;
+using Content.Shared.SS220.Surgery.Systems;
 using Content.Shared.SS220.TTS;
 using Content.Shared.SS220.TTS.Requirements;
 using Robust.Shared.Player;
@@ -63,6 +64,10 @@ public sealed partial class ChangeTtsAction : ISurgeryGraphEdgeAction
         {
             return;
         }
+
+        // the patient may have stood up or put a hat on while the dialog was open
+        if (!entityManager.System<SharedSurgerySystem>().CanPerformAnyEdgeInSurgery((patient, patientComp), Surgery, used: null, surgeon))
+            return;
 
         if (!TtsVoicePreferences.TryParse(newPreferencesStr, out var chosen))
             return;

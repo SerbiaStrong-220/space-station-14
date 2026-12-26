@@ -21,8 +21,7 @@ namespace Content.Server.Entry
             "HolidayRsiSwap",
             "OptionsVisualizer",
             "AnomalyScannerScreen",
-            "MultipartMachineGhost",
-            "SeveredOrganVisuals", //SS220-surgery-update
+            "MultipartMachineGhost"
         };
     }
 }
