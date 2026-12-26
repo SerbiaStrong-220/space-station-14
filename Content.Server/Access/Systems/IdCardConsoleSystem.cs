@@ -172,13 +172,13 @@ public sealed class IdCardConsoleSystem : SharedIdCardConsoleSystem
         }
 
         UpdateStationRecord(uid, targetId, newFullName, newJobTitle, job);
-        if ((!TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
-            || keyStorage.Key is not { } key
-            || !_record.TryGetRecord<GeneralStationRecord>(key, out _))
-            && newJobProto != string.Empty)
+        //SS220-new-feature begin
+        // Preserve the job prototype when the client only changes the name or job title.
+        if (newJobProto.HasValue && TryComp<IdCardComponent>(targetId, out var idComp))
         {
-            Comp<IdCardComponent>(targetId).JobPrototype = newJobProto;
+            idComp.JobPrototype = newJobProto.Value;
         }
+        //SS220-new-feature end
 
         if (!newAccessList.TrueForAll(x => component.AccessLevels.Contains(x)))
         {
