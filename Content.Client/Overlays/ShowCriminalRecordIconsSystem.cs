@@ -1,8 +1,6 @@
-using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Overlays;
-using Content.Shared.PDA;
 using Content.Shared.Security.Components;
 using Content.Shared.SS220.CriminalRecords;
 using Content.Shared.StatusIcon;
@@ -15,6 +13,7 @@ public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCrimi
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
     [Dependency] private readonly AccessReaderSystem _accessReader = default!;
+    [Dependency] private readonly SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
 
     public override void Initialize()
     {
@@ -39,21 +38,13 @@ public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCrimi
         {
             foreach (var item in items)
             {
-                // ID Card
-                if (TryComp(item, out IdCardComponent? id))
-                {
-                    securityRecordType = id.CurrentSecurityRecord?.RecordType; //SS220 Criminal-Records
-                    break;
-                }
+                //SS220-floppa-ss13-items begin
+                if (!_idCards.TryGetIdCard(item, out var card))
+                    continue;
 
-                // PDA
-                if (TryComp(item, out PdaComponent? pda)
-                    && pda.ContainedId != null
-                    && TryComp(pda.ContainedId, out id))
-                {
-                    securityRecordType = id.CurrentSecurityRecord?.RecordType; //SS220 Criminal-Records
-                    break;
-                }
+                securityRecordType = card.Comp.CurrentSecurityRecord?.RecordType;
+                break;
+                //SS220-floppa-ss13-items end
             }
         }
 

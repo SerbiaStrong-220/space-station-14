@@ -75,3 +75,62 @@
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/moryachok_flops.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/Shoes/Boots/moryachok_flops.rsi
+
+- type: entity
+  parent: ClothingSponsorShoesBase
+  id: ShlepovendFurBoots
+  name: fur boots
+  description: Tall boots with a thick fur lining.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/fur_boots.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/fur_boots.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingSponsorShoesBase
+  id: ShlepovendNobleBoot
+  name: noble's boots
+  description: Tall dress boots with elaborate stitching.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/noble_boot.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/noble_boot.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: ClothingSponsorShoesBase
+  id: ShlepovendVeteranBoots
+  name: veteran jackboots
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/veteran_boots.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/veteran_boots.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+
+- type: entity
+  parent: [SponsorItemBase, ClothingShoesBootsLaceup]
+  id: ShlepovendEiShoes
+  name: black-and-gold boots
+  description: Black lace-up boots with gold details.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/ei_shoes.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Shoes/Boots/ei_shoes.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable

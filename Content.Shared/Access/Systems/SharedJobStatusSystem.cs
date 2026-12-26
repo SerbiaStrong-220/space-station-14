@@ -1,7 +1,5 @@
-using Content.Shared.Access.Components;
 using Content.Shared.Hands;
 using Content.Shared.Inventory.Events;
-using Content.Shared.PDA;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.StatusIcon;
@@ -10,10 +8,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Access.Systems;
 
-public abstract class SharedJobStatusSystem : EntitySystem
+public abstract partial class SharedJobStatusSystem : EntitySystem //SS220-floppa-ss13-items
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    //SS220-floppa-ss13-items begin
+    [Dependency] private SharedIdCardSystem _idCards = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    //SS220-floppa-ss13-items end
 
     private static readonly ProtoId<JobIconPrototype> JobIconForNoId = "JobIconNoId";
 
@@ -28,6 +28,8 @@ public abstract class SharedJobStatusSystem : EntitySystem
         SubscribeLocalEvent<JobStatusComponent, DidEquipHandEvent>((uid, comp, _) => UpdateStatus((uid, comp)));
         SubscribeLocalEvent<JobStatusComponent, DidUnequipEvent>((uid, comp, _) => UpdateStatus((uid, comp)));
         SubscribeLocalEvent<JobStatusComponent, DidUnequipHandEvent>((uid, comp, _) => UpdateStatus((uid, comp)));
+
+        SubscribeLocalEvent<JobStatusComponent, DidSwitchHandEvent>((uid, comp, _) => UpdateStatus((uid, comp))); //SS220-floppa-ss13-items
     }
 
     /// <summary>
@@ -40,27 +42,11 @@ public abstract class SharedJobStatusSystem : EntitySystem
 
         var iconId = JobIconForNoId;
 
-        if (_accessReader.FindAccessItemsInventory(ent.Owner, out var items))
-        {
-            foreach (var item in items)
-            {
-                // ID Card
-                if (TryComp<IdCardComponent>(item, out var id))
-                {
-                    iconId = id.JobIcon;
-                    break;
-                }
-
-                // PDA
-                if (TryComp<PdaComponent>(item, out var pda)
-                    && pda.ContainedId != null
-                    && TryComp(pda.ContainedId, out id))
-                {
-                    iconId = id.JobIcon;
-                    break;
-                }
-            }
-        }
+        //SS220-floppa-ss13-items begin
+        // Match IdentitySystem and identity-related records: active hand first, then the ID slot.
+        if (_idCards.TryFindIdCard(ent.Owner, out var card))
+            iconId = card.Comp.JobIcon;
+        //SS220-floppa-ss13-items end
 
         // SS220 Add borg icon for hud begin
         if (HasComp<BorgChassisComponent>(ent) && iconId == JobIconForNoId)
@@ -77,8 +63,14 @@ public abstract class SharedJobStatusSystem : EntitySystem
         }
         // SS220 Add borg icon for hud end
 
+        //SS220-floppa-ss13-items begin
+        var isCrew = _prototype.Index(iconId).IsCrewJob;
+        if (ent.Comp.JobStatusIcon == iconId && ent.Comp.IsCrew == isCrew)
+            return;
+
         ent.Comp.JobStatusIcon = iconId;
-        ent.Comp.IsCrew = _prototype.Index(iconId).IsCrewJob;
+        ent.Comp.IsCrew = isCrew;
+        //SS220-floppa-ss13-items end
         Dirty(ent);
     }
 }

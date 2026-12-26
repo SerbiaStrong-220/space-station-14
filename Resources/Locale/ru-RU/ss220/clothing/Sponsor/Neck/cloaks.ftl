@@ -22,3 +22,12 @@ ent-ClothingNeckCloakFloppa = шкура Шлёпы
     .desc = Это — не то, что вы думаете.
 ent-ClothingSponsorNeckLoroveds = плащ повествования
     .desc = Особый плащ, преподнесенный хранителям, чье предназначение в сохранении памяти мира.
+
+ent-ShlepovendFurCape = меховая накидка
+    .desc = Короткая накидка с густой меховой оторочкой.
+ent-ShlepovendEiCloakHoodless = чёрно-золотая накидка
+    .desc = Чёрная накидка на плечи с золотой окантовкой.
+ent-ShlepovendFancyCloak = нарядный плащ
+    .desc = Парадный плащ с декоративной отделкой.
+ent-ShlepovendEiCloakBanda = плащ с золотой отделкой
+    .desc = Чёрный плащ Etamin с золотой отделкой и съёмным капюшоном.

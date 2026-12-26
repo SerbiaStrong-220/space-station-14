@@ -1,4 +1,5 @@
 ﻿using Content.Server.Administration;
+using Content.Server.SS220.Cargo;
 using Content.Server.Cargo.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Administration;
@@ -207,6 +208,11 @@ public sealed class PricingSystem : EntitySystem
     /// </summary>
     public double GetEstimatedPrice(EntityPrototype prototype)
     {
+        //SS220-floppa-ss13-items begin
+        if (prototype.Components.ContainsKey(Factory.GetComponentName<SponsorItemPricingComponent>()))
+            return 0;
+        //SS220-floppa-ss13-items end
+
         var ev = new EstimatedPriceCalculationEvent(prototype);
 
         RaiseLocalEvent(ref ev);
@@ -242,6 +248,11 @@ public sealed class PricingSystem : EntitySystem
     /// </remarks>
     public double GetPrice(EntityUid uid, bool includeContents = true)
     {
+        //SS220-floppa-ss13-items begin
+        if (HasComp<SponsorItemPricingComponent>(uid))
+            return includeContents ? GetContentsPrice(uid) : 0;
+        //SS220-floppa-ss13-items end
+
         var ev = new PriceCalculationEvent();
         RaiseLocalEvent(uid, ref ev);
 
@@ -263,19 +274,28 @@ public sealed class PricingSystem : EntitySystem
             price += GetStaticPrice(uid);
         }
 
-        if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
+        //SS220-floppa-ss13-items begin
+        if (includeContents)
+            price += GetContentsPrice(uid);
+
+        return price;
+    }
+
+    private double GetContentsPrice(EntityUid uid)
+    {
+        var price = 0.0;
+        if (TryComp<ContainerManagerComponent>(uid, out var containers))
         {
             foreach (var container in containers.Containers.Values)
             {
                 foreach (var ent in container.ContainedEntities)
-                {
                     price += GetPrice(ent);
-                }
             }
         }
 
         return price;
     }
+    //SS220-floppa-ss13-items end
 
     private double GetMaterialsPrice(EntityUid uid)
     {

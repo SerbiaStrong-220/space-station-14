@@ -8,6 +8,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.PDA;
 using Content.Shared.Roles;
+using Content.Shared.SS220.Access;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
@@ -15,17 +16,19 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Access.Systems;
 
-public abstract class SharedIdCardSystem : EntitySystem
+public abstract partial class SharedIdCardSystem : EntitySystem //SS220-floppa-ss13-items
 {
-    [Dependency] private readonly IConfigurationManager _cfgManager = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly SharedAccessSystem _access = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly InventorySystem _inventorySystem = default!;
-    [Dependency] private readonly MetaDataSystem _metaSystem = default!;
-    [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-    [Dependency] private readonly SharedJobStatusSystem _jobStatus = default!;
+    //SS220-floppa-ss13-items begin
+    [Dependency] private IConfigurationManager _cfgManager = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedAccessSystem _access = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventorySystem = default!;
+    [Dependency] private MetaDataSystem _metaSystem = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private SharedJobStatusSystem _jobStatus = default!;
+    //SS220-floppa-ss13-items end
 
     // CCVar.
     private int _maxNameLength;
@@ -34,6 +37,7 @@ public abstract class SharedIdCardSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeWalletId(); //SS220-floppa-ss13-items
 
         SubscribeLocalEvent<IdCardComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<IdCardComponent, AfterAutoHandleStateEvent>(OnHandleState);
@@ -49,8 +53,10 @@ public abstract class SharedIdCardSystem : EntitySystem
         // When a player gets renamed their id card is renamed as well to match.
         // Unfortunately since TryFindIdCard will succeed if the entity is also a card this means that the card will
         // keep renaming itself unless we return early.
-        // We also do not include the PDA itself being renamed, as that triggers the same event (e.g. for chameleon PDAs).
-        if (HasComp<IdCardComponent>(ev.Uid) || HasComp<PdaComponent>(ev.Uid))
+        //SS220-floppa-ss13-items begin
+        // Renaming a card holder should also leave the contained card's name alone.
+        if (HasComp<IdCardComponent>(ev.Uid) || HasComp<PdaComponent>(ev.Uid) || HasComp<WalletIdComponent>(ev.Uid))
+        //SS220-floppa-ss13-items end
             return;
 
         if (TryFindIdCard(ev.Uid, out var idCard))
@@ -81,11 +87,7 @@ public abstract class SharedIdCardSystem : EntitySystem
 
     private void OnHandleState(Entity<IdCardComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        // Try to update the job status icon of the player owning the ID, if any.
-        if (HasComp<PdaComponent>(Transform(ent).ParentUid))
-            _jobStatus.UpdateStatus(Transform(Transform(ent).ParentUid).ParentUid); //ID is inside a PDA
-        else
-            _jobStatus.UpdateStatus(Transform(ent).ParentUid); //ID is held/directly in the ID slot
+        RefreshCardHolder(ent); //SS220-floppa-ss13-items
     }
 
     /// <summary>
@@ -114,7 +116,7 @@ public abstract class SharedIdCardSystem : EntitySystem
 
     /// <summary>
     ///     Attempt to get an id card component from an entity, either by getting it directly from the entity, or by
-    ///     getting the contained id from a <see cref="PdaComponent"/>.
+    ///     getting the contained ID from a <see cref="PdaComponent"/> or a wallet. //SS220-floppa-ss13-items
     /// </summary>
     public bool TryGetIdCard(EntityUid uid, out Entity<IdCardComponent> idCard)
     {
@@ -131,8 +133,7 @@ public abstract class SharedIdCardSystem : EntitySystem
             return true;
         }
 
-        idCard = default;
-        return false;
+        return TryGetWalletId(uid, out idCard); //SS220-floppa-ss13-items
     }
 
     /// <summary>
@@ -188,6 +189,7 @@ public abstract class SharedIdCardSystem : EntitySystem
 
         id.JobIcon = jobIcon.ID;
         Dirty(uid, id);
+        RefreshCardHolder(uid); //SS220-floppa-ss13-items
 
         if (player != null)
         {
@@ -313,6 +315,7 @@ public abstract class SharedIdCardSystem : EntitySystem
                 ("fullName", id.FullName),
                 ("jobSuffix", jobSuffix));
         _metaSystem.SetEntityName(uid, val);
+        RefreshCardHolder(uid); //SS220-floppa-ss13-items
     }
 
     private static string ExtractFullTitle(IdCardComponent idCardComponent)
