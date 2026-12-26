@@ -193,7 +193,7 @@ binds:
 - function: ToggleActiveBlocking
   type: State
   key: B
-  mod1: Shift
+  mod1: Control
 #SS220 shield rework end
 - function: AltActivateItemInHand
   type: State
