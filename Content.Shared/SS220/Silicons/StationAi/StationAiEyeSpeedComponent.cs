@@ -7,7 +7,6 @@ public sealed partial class StationAiEyeSpeedComponent : Component
 {
     public const float MinSpeed = 1f;
     public const float MaxSpeed = 24f;
-    public const float SpeedStep = 0.1f;
     public const int SpeedDecimals = 1;
 
     /// <summary>

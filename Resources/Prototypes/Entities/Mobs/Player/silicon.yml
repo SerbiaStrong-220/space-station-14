@@ -40,10 +40,6 @@
     - ActionAIOpenMessenger #SS220-messenger-ai-contact
   - type: UserInterface
     interfaces:
-      #SS220-station-ai-eye-speed begin
-      enum.StationAiEyeSpeedUiKey.Key:
-        type: StationAiEyeSpeedBoundUserInterface
-      #SS220-station-ai-eye-speed end
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
       enum.CrewMonitoringUIKey.Key:
@@ -82,10 +78,6 @@
       #SS220 Station Ai Actions end
   - type: IntrinsicUI
     uis:
-      #SS220-station-ai-eye-speed begin
-      enum.StationAiEyeSpeedUiKey.Key:
-        toggleAction: ActionAiChangeEyeSpeed
-      #SS220-station-ai-eye-speed end
     #SS220 Station Ai Actions start
       enum.RadarConsoleUiKey.Key:
         toggleAction: ActionAiShowRadar

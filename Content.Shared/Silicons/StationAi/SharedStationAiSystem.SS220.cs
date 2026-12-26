@@ -2,23 +2,11 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.SS220.Silicons.StationAi;
-using Content.Shared.UserInterface;
 
 namespace Content.Shared.Silicons.StationAi;
 
 public abstract partial class SharedStationAiSystem
 {
-    private void InitializeEyeSpeed()
-    {
-        SubscribeLocalEvent<StationAiHeldComponent, IntrinsicUIOpenAttemptEvent>(OnEyeSpeedUiAttempt);
-    }
-
-    private void OnEyeSpeedUiAttempt(Entity<StationAiHeldComponent> ent, ref IntrinsicUIOpenAttemptEvent args)
-    {
-        if (args.Key is StationAiEyeSpeedUiKey.Key && (!ValidateAi((ent.Owner, ent.Comp)) || !TryGetRemoteEye(ent, out _)))
-            args.Cancel();
-    }
-
     public static bool IsValidEyeSpeed(float speed) =>
         speed is >= StationAiEyeSpeedComponent.MinSpeed and <= StationAiEyeSpeedComponent.MaxSpeed;
 

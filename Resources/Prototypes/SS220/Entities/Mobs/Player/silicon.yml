@@ -167,21 +167,6 @@
     event: !type:ToggleIntrinsicUIEvent { key: enum.SuperMatterObserverUiKey.Key }
 
 - type: entity
-  parent: BaseAction
-  id: ActionAiChangeEyeSpeed
-  name: Adjust AI eye speed
-  description: Adjust the flight speed of your AI eye.
-  components:
-  - type: Action
-    icon:
-      sprite: SS220/Interface/Actions/actions_ai.rsi
-      state: eye_speed
-    priority: -8
-    itemIconStyle: NoItem
-  - type: InstantAction
-    event: !type:ToggleIntrinsicUIEvent { key: enum.StationAiEyeSpeedUiKey.Key }
-
-- type: entity
   id: PlayerBorgChassisClownMimeBattery
   parent: BorgChassisClownMime
   name: CloIme cyborg
