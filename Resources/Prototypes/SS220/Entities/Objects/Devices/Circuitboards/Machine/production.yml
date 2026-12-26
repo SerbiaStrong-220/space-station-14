@@ -112,3 +112,17 @@
     prototype: KitchenFoodProcessor
     stackRequirements:
       Manipulator: 4
+
+- type: entity
+  id: QuantumPadMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: quantum pad machine board
+  description: A machine printed circuit board for a quantum pad.
+  components:
+  - type: Sprite
+    state: supply
+  - type: MachineBoard
+    prototype: QuantumPad
+    stackRequirements:
+      Manipulator: 2
+      Steel: 5
