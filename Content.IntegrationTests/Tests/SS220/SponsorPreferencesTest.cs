@@ -25,6 +25,25 @@ public sealed class SponsorPreferencesTest : GameTest
 {
     public override PoolSettings PoolSettings => new() { InLobby = true, Dirty = true };
 
+    // Do not rely on the current balance of real voices (their requirements may change).
+    private const string SponsorVoice = "SponsorPreferencesTestVoice";
+
+    [TestPrototypes]
+    private const string TestVoice = """
+        - type: ttsVoice
+          id: SponsorPreferencesTestVoice
+          name: Test sponsor voice
+          speaker: dude
+          provider: Silero
+          editorHidden: true
+          requirement: !type:TtsAllRequirement
+            requirements:
+            - !type:TtsSexRequirement
+              sexes: [ Male ]
+            - !type:TtsSponsorRequirement
+              sponsorTier: Shlopa
+        """;
+
     private sealed class SponsorApi(Func<bool> inGame) : HttpMessageHandler
     {
         public TaskCompletionSource<string> Result = new();
@@ -54,7 +73,7 @@ public sealed class SponsorPreferencesTest : GameTest
         var db = Server.ResolveDependency<IServerDbManager>();
         var api = new SponsorApi(() => Server.PlayerMan.Sessions.Any(s => s.Status == SessionStatus.InGame));
         var profile = new HumanoidCharacterProfile { Name = "Иван Смирнов", Species = "Human" };
-        profile.VoicePreferences[TtsProvider.Silero] = "Dude";
+        profile.VoicePreferences[TtsProvider.Silero] = SponsorVoice;
         var role = new RoleLoadout("JobPassenger");
         role.SelectedLoadouts["CommonBackpack"] = [new Loadout { Prototype = "CommonSatchel" }];
         role.SelectedLoadouts["Survival"] = [new Loadout { Prototype = "EmergencyOxygenSponsor" }];
@@ -88,7 +107,7 @@ public sealed class SponsorPreferencesTest : GameTest
         await RenameCharacter("Иван Смирнов");
         var stored = await db.GetPlayerPreferencesAsync(uid, default);
         var saved = stored.Profiles.Single(p => p.Slot == 0);
-        Assert.That(saved.TtsVoicePreferences.Single(p => p.ProviderName == "Silero").VoiceId, Is.EqualTo("Barney"));
+        Assert.That(saved.TtsVoicePreferences.Single(p => p.ProviderName == "Silero").VoiceId, Is.EqualTo(SharedTtsSystem.DefaultVoicePreferences[TtsProvider.Silero].Id));
         Assert.That(saved.Loadouts.Single(l => l.RoleName == "JobPassenger").Groups
             .Single(g => g.GroupName == "Survival").Loadouts.Single().LoadoutName, Is.EqualTo("EmergencyOxygen"));
     }
@@ -128,7 +147,7 @@ public sealed class SponsorPreferencesTest : GameTest
     private static void CheckSelections(HumanoidCharacterProfile profile, bool subscribed)
     {
         var groups = profile.Loadouts["JobPassenger"].SelectedLoadouts;
-        Assert.That(profile.VoicePreferences[TtsProvider.Silero].Id, Is.EqualTo(subscribed ? "Dude" : "Barney"));
+        Assert.That(profile.VoicePreferences[TtsProvider.Silero].Id, Is.EqualTo(subscribed ? SponsorVoice : SharedTtsSystem.DefaultVoicePreferences[TtsProvider.Silero].Id));
         Assert.That(groups["Survival"].Single().Prototype.Id, Is.EqualTo(subscribed ? "EmergencyOxygenSponsor" : "EmergencyOxygen"));
         Assert.That(groups["CommonBackpack"].Single().Prototype.Id, Is.EqualTo("CommonSatchel"));
     }
