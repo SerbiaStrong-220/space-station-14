@@ -12,3 +12,5 @@ ent-KitchenElectricGrillAdvancedCircuitboard = продвинутый элект
     .desc = Печатная плата для продвинутого электрогриля.
 ent-FoodProcessorMachineCircuitboard = кухонный комбайн (машинная плата)
     .desc = Печатная плата для кухонного комбайна.
+ent-MeteorDefenseTurretMachineCircuitboard = противометеоритная турель УККЗ "Василиск" (машинная плата)
+    .desc = Печатная плата для сборки противометеоритной турели.

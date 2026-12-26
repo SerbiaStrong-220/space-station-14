@@ -226,6 +226,142 @@
       cell_slot: !type:ContainerSlot
 
 - type: entity
+  parent: [BaseWeaponTurret, ConstructibleMachine]
+  id: MeteorDefenseTurret
+  name: meteor defense turret
+  description: An automated laser turret that intercepts incoming meteors.
+  components:
+  - type: Repairable
+    doAfterDelay: 10
+    allowSelfRepair: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+    - trigger:
+        !type:DamageTrigger
+        damage: 600
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Machine
+    board: MeteorDefenseTurretMachineCircuitboard
+  - type: ResearchClient
+  - type: AccessReader
+    access: [[Engineering], [Research]]
+  - type: ActivatableUI
+    key: enum.ResearchClientUiKey.Key
+    verbOnly: true
+    verbText: air-defense-select-research-server
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUIRequiresAnchor
+  - type: UserInterface
+    interfaces:
+      enum.ResearchClientUiKey.Key:
+        type: ResearchClientBoundUserInterface
+  - type: Anchorable
+  - type: HTN
+    enabled: false
+    rootTask:
+      task: EnergyTurretCompound
+  - type: Appearance
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/sentry_turret.rsi
+    drawdepth: FloorObjects
+    granularLayersRendering: true
+    layers:
+    - state: support
+      color: "#B9CFCC"
+      renderingStrategy: NoRotation
+    - state: base
+      color: "#FFD197"
+    # ahahah should I leave it?
+    - sprite: Decals/markings.rsi
+      state: vent_small
+      color: "#A2B6AE"
+    - state: stun
+      color: "#99FF68"
+      shader: unshaded
+      map: ["laser"]
+    - state: panel
+      renderingStrategy: NoRotation
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.AmmoVisuals.HasAmmo:
+        laser:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+      airDefense:
+        shape: !type:PhysShapeCircle
+          radius: 28
+        hard: false
+        mask:
+        - HighImpassable
+  - type: AirDefense
+    targetFixtureId: projectile
+    whitelist:
+      components:
+      - Meteor
+    defaultMissProbability: 0.4
+    missProbabilityByTechnology:
+      MeteorDefense: 0.1
+  - type: Gun
+    projectileSpeed: 15
+    fireRate: 1.5
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_svalinn.ogg
+  - type: BatteryAmmoProvider
+    proto: BasicHitscan
+    fireCost: 600
+  - type: Battery
+    netsync: false
+    maxCharge: 6000
+    startingCharge: 0
+  - type: BatteryCharger
+    voltage: Medium
+    node: input
+  - type: PowerNetworkBattery
+    canDischarge: false
+    maxSupply: 0
+    maxChargeRate: 300
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+  - type: StaticPrice
+    price: 2099
+
+- type: entity
   save: false
   id: PlantsShooterTurretBase
   abstract: true
@@ -315,7 +451,7 @@
     - Caustic
     - Asphyxiation
     - Radiation
-    - Cerebral 
+    - Cerebral
   - type: Barotrauma
     damage:
       types:
