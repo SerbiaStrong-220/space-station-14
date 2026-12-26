@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using Content.Shared.Speech;
+using Content.Shared.Chat;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffect;
@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
+public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSystem //SS220-cogchamp-accent
 {
-    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!; //SS220-cogchamp-accent
 
     private static readonly ProtoId<StatusEffectPrototype> RatvarianKey = "RatvarianLanguage";
 
@@ -36,12 +36,15 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
     private static Regex GUAPattern = new Regex(@"(gu)(a)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex ANDPattern = new Regex(@"\b(\s)(and)(\s)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex TOMYPattern = new Regex(@"(to|my)\s", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    private static Regex ProperNouns = new Regex(@"(ratvar)|(nezbere)|(sevtuq)|(nzcrentr)|(inath-neq)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static Regex ProperNouns = new Regex(@"(ratvar)|(nezbere)|(sevtuq)|(nzcrentr)|(inath-neq)|(ратвар)", RegexOptions.Compiled | RegexOptions.IgnoreCase); //SS220-cogchamp-accent
+    private const string RussianAlphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"; //SS220-cogchamp-accent
 
     public override void Initialize()
     {
-        // Activate before other modifications so translation works properly
-        SubscribeLocalEvent<RatvarianLanguageComponent, AccentGetEvent>(OnAccent, before: new[] {typeof(SharedSlurredSystem), typeof(SharedStutteringSystem)});
+        //SS220-cogchamp-accent start
+        // Encode the result of ordinary accents, so their word/sound substitutions still occur.
+        SubscribeLocalEvent<RatvarianLanguageComponent, TransformSpeechEvent>(OnAccent, after: [typeof(AccentSystem)]);
+        //SS220-cogchamp-accent end
     }
 
     public override void DoRatvarian(EntityUid uid, TimeSpan time, bool refresh, StatusEffectsComponent? status = null)
@@ -52,10 +55,15 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
         _statusEffects.TryAddStatusEffect<RatvarianLanguageComponent>(uid, RatvarianKey, time, refresh, status);
     }
 
-    private void OnAccent(EntityUid uid, RatvarianLanguageComponent component, AccentGetEvent args)
+    //SS220-cogchamp-accent start
+    private void OnAccent(Entity<RatvarianLanguageComponent> ent, ref TransformSpeechEvent args)
     {
+        if (args.Cancelled)
+            return;
+
         args.Message = Translate(args.Message);
     }
+    //SS220-cogchamp-accent end
 
     private string Translate(string message)
     {
@@ -107,7 +115,7 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
                     }
                     else
                     {
-                        newWord.Append(word[i]);
+                        newWord.Append(RotateRussianLetter(letter)); //SS220-cogchamp-accent
                     }
                 }
             }
@@ -115,4 +123,20 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
         }
         return finalMessage.ToString().Trim();
     }
+
+    //SS220-cogchamp-accent start
+    /// <summary>
+    /// Applies the same 13-letter shift to Russian letters, preserving case.
+    /// The Latin rules and non-alphabetic characters are unchanged.
+    /// </summary>
+    private static char RotateRussianLetter(char letter)
+    {
+        var index = RussianAlphabet.IndexOf(char.ToLowerInvariant(letter));
+        if (index < 0)
+            return letter;
+
+        var rotated = RussianAlphabet[(index + 13) % RussianAlphabet.Length];
+        return char.IsUpper(letter) ? char.ToUpperInvariant(rotated) : rotated;
+    }
+    //SS220-cogchamp-accent end
 }
