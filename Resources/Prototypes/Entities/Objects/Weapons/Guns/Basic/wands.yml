@@ -8,6 +8,19 @@
     - state: poly
     - state: poly-effect
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
+      shader: unshaded
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: poly-inhand-left
+      - state: poly-inhand-left-unshaded
+        shader: unshaded
+      right:
+      - state: poly-inhand-right
+      - state: poly-inhand-right-unshaded
+        shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/Magic/staff_animation.ogg
@@ -45,10 +58,25 @@
   description: Great big balls of fire!
   components:
   - type: Sprite
+    sprite: SS220/Objects/Weapons/Magic/staff.rsi #SS220-wizard-staves-resprite
     layers:
     - state: fire
-    - state: fire-effect
+    - state: fire-unshaded #SS220-wizard-staves-resprite
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
+      shader: unshaded
+  - type: Item
+    sprite: SS220/Objects/Weapons/Magic/staff_x64.rsi
+    inhandVisuals:
+      left:
+      - state: fire-inhand-left
+      - state: fire-inhand-left-unshaded
+        shader: unshaded
+      right:
+      - state: fire-inhand-right
+      - state: fire-inhand-right-unshaded
+        shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: Gun
     fireRate: 0.25
     soundGunshot:
@@ -66,6 +94,7 @@
   id: WeaponWandLocker
   components:
   - type: Sprite
+    sprite: SS220/Objects/Weapons/Magic/staff.rsi #SS220-wizard-staves-resprite
     layers:
     - state: locker
       map: ["base"]
@@ -105,8 +134,21 @@
   - type: Sprite
     layers:
     - state: death
-    - state: death-effect
+    - state: death-unshaded #SS220-wizard-staves-resprite
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
+      shader: unshaded
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: death-inhand-left
+      - state: death-inhand-left-unshaded
+        shader: unshaded
+      right:
+      - state: death-inhand-right
+      - state: death-inhand-right-unshaded
+        shader: unshaded
+    #SS220-wizard-staves-resprite end
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/mateba.ogg # PUNCH
@@ -127,6 +169,15 @@
     - state: door
     - state: door-effect
       map: ["effect"]
+    #SS220-wizard-staves-resprite begin
+  - type: Item
+    heldPrefix: door
+    inhandVisuals:
+      left:
+      - state: door-inhand-left
+      right:
+      - state: door-inhand-right
+    #SS220-wizard-staves-resprite end
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/Magic/staff_door.ogg
