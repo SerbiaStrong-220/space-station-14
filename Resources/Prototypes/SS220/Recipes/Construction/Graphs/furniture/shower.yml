@@ -1,0 +1,39 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: constructionGraph
+  id: Shower
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: frame
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+  - node: frame
+    entity: ShowerFrame
+    edges:
+    - to: shower
+      steps:
+      - tool: Screwing
+        doAfter: 2
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DestroyEntity { }
+      steps:
+      - tool: Welding
+        doAfter: 2
+  - node: shower
+    entity: Shower
+    edges:
+    # Not a screwdriver: it turns the temperature valve of a built shower
+    - to: frame
+      steps:
+      - tool: Anchoring
+        doAfter: 2

@@ -1,0 +1,104 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: Shower
+  name: душ
+  description: Обливает всех, кто стоит под ним, содержимым своего бака. Бак сам понемногу наполняется водой, но в него можно залить что угодно. Температура воды меняется отвёрткой.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: SS220/Structures/Furniture/shower.rsi
+    noRot: true
+    drawdepth: OverMobs
+    layers:
+    - state: shower
+    - state: water
+      map: [ "water" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ShowerVisuals.Running:
+        water:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Shower
+  - type: SolutionContainerManager
+    solutions:
+      shower:
+        maxVol: 200
+        reagents:
+        - ReagentId: Water
+          Quantity: 200
+  - type: SolutionRegeneration
+    solution: shower
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 1
+  - type: RefillableSolution
+    solution: shower
+  - type: ExaminableSolution
+    solution: shower
+  - type: AmbientSound
+    enabled: false
+    volume: -6
+    range: 7
+    sound:
+      path: /Audio/SS220/Machines/Shower/shower_mid1.ogg
+  - type: Construction
+    graph: Shower
+    node: shower
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ShowerFrame
+  name: каркас душа
+  description: Каркас душа. Чтобы собрать душ, закрутите его отвёрткой.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: SS220/Structures/Furniture/shower.rsi
+    noRot: true
+    drawdepth: OverMobs
+    state: shower_frame
+  - type: Construction
+    graph: Shower
+    node: frame
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
