@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Content.Shared.SS220.Arena.Lobby;
 using Robust.Shared.Prototypes;
@@ -11,6 +12,12 @@ public sealed partial class ArenaRuleComponent : Component
 {
     [DataField]
     public List<ArenaMapEntry> Maps = new();
+
+    /// <summary>
+    /// Optional species-aware gear applied once after the arena's regular starting gear.
+    /// </summary>
+    [DataField]
+    public ProtoId<RoleLoadoutPrototype>? AdditionalRoleLoadout;
 
     [DataField]
     public ArenaSelectionMode SelectionMode = ArenaSelectionMode.Rotation;
