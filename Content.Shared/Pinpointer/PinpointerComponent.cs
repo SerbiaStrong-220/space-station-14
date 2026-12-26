@@ -67,21 +67,7 @@ public sealed partial class PinpointerComponent : Component
     public bool HasTarget => DistanceToTarget != Distance.Unknown;
 
     //ss220 add pinpointer ui start
-    [DataField]
-    [AutoNetworkedField]
-    [Access(Other = AccessPermissions.ReadWriteExecute)]
-    public HashSet<TrackedItem> Sensors = [];//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-
-    [DataField]
-    [AutoNetworkedField]
-    [Access(Other = AccessPermissions.ReadWriteExecute)]
-    public HashSet<TrackedItem> TrackedItems = [];//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-
-    [DataField]
-    [AutoNetworkedField]
-    [Access(Other = AccessPermissions.ReadWriteExecute)]
-    public HashSet<TrackedItem> Targets = [];//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
-
+    //SS220-pinpointer-optimization: target lists are sent exclusively through BUI state.
     [DataField]
     [AutoNetworkedField]
     [Access(Other = AccessPermissions.ReadWriteExecute)]
