@@ -11,6 +11,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
+using Content.Server.Database;
 using Content.Shared.CCVar;
 using Content.Shared.Players;
 using Content.Shared.SS220.CCVars;
@@ -29,6 +30,9 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     [Dependency] private IServerNetManager _netMgr = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IAdminManager _adminManager = default!;
+    [Dependency] private UserDbDataManager _userDb = default!;
+
+    private static readonly TimeSpan SponsorInfoTimeout = TimeSpan.FromSeconds(5);
 
     internal SponsorUsers? CachedSponsorUsers => _cachedSponsorUsers;
 
@@ -90,6 +94,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     void IPostInjectInit.PostInject()
     {
         _playerManager.PlayerStatusChanged += PlayerManager_PlayerStatusChanged;
+        _userDb.AddOnLoadPlayer(LoadSponsorInfo);
     }
 
     private async void CheckDiscordLinked(MsgRecheckDiscordLink msg)
@@ -135,40 +140,28 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             e.Session.Channel.SendMessage(msg);
         }
 
-        if (e.NewStatus == SessionStatus.InGame)
-        {
-            await UpdateUserDiscordRolesStatus(e);
-        }
-
         if (e.NewStatus == SessionStatus.Disconnected)
         {
             _cachedSponsorInfo.Remove(e.Session.UserId);
         }
     }
 
-    private async Task UpdateUserDiscordRolesStatus(SessionStatusEventArgs e)
+    private async Task LoadSponsorInfo(ICommonSession session, CancellationToken cancel)
     {
-        await UpdateSponsorInfo(e.Session.UserId);
-        _cachedSponsorInfo.TryGetValue(e.Session.UserId, out var info);
+        // Content data survives reconnects. Never validate against a previous session's tiers.
+        var data = session.ContentData()!;
+        data.SponsorInfo = null;
+        var info = await GetSponsorInfo(session.UserId, cancel);
+        cancel.ThrowIfCancellationRequested();
 
-        if (info is not null)
-        {
-            _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus
-            {
-                Info = info
-            },
-            e.Session.Channel);
+        data.SponsorInfo = info;
+        _cachedSponsorInfo[session.UserId] = info;
 
-            // Cache info in content data
-            var contentPlayerData = e.Session.ContentData();
-            if (contentPlayerData == null)
-                return;
-
-            contentPlayerData.SponsorInfo = info;
-        }
+        // The client also validates profiles, so send the result before FinishLoad sends preferences.
+        _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
     }
 
-    private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)
+    private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId, CancellationToken cancel = default)
     {
         if (string.IsNullOrEmpty(_linkApiUrl))
         {
@@ -177,12 +170,14 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         try
         {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
+            timeout.CancelAfter(SponsorInfoTimeout);
             var url = $"{_linkApiUrl}/api/userinfo/{WebUtility.UrlEncode(userId.ToString())}";
-            var response = await _httpClient.GetAsync(url);
+            using var response = await _httpClient.GetAsync(url, timeout.Token);
 
             if (response.StatusCode != HttpStatusCode.OK)
             {
-                var errorText = await response.Content.ReadAsStringAsync();
+                var errorText = await response.Content.ReadAsStringAsync(timeout.Token);
 
                 _sawmill.Error(
                     "Failed to get player sponsor info: [{StatusCode}] {Response}",
@@ -192,7 +187,12 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
                 return null;
             }
 
-            return await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
+            var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions(), timeout.Token);
+            return info?.Tiers == null ? null : info;
+        }
+        catch (OperationCanceledException) when (cancel.IsCancellationRequested)
+        {
+            throw;
         }
         catch (Exception exc)
         {
