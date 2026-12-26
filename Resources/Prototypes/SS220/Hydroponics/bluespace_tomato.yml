@@ -1,15 +1,25 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 - type: seed
-  parent: blueTomato
   id: bluespaceTomato
   name: seeds-bluespace-tomato-name
+  noun: seeds-noun-seeds
   displayName: seeds-bluespace-tomato-display-name
   plantRsi: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
   packetPrototype: BluespaceTomatoSeeds
   productPrototypes:
   - FoodBluespaceTomato
-  mutationPrototypes: []
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 8
+  production: 6
+  yield: 2
+  potency: 10
+  waterConsumption: 0.60
+  nutrientConsumption: 0.70
+  idealLight: 8
+  idealHeat: 298
+  splatPrototype: PuddleSplatter
   chemicals:
     Nutriment:
       Min: 1
