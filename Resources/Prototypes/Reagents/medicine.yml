@@ -1409,6 +1409,17 @@
   metabolisms:
     Bloodstream:
       effects:
+      #SS220-mood begin
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectMoodTreatment
+        time: 2
+        type: Update
+        conditions:
+        - !type:ReagentCondition
+          reagent: Psicodine
+          min: 1
+          max: 29.99
+      #SS220-mood end
       - !type:HealthChange
         conditions:
         - !type:ReagentCondition

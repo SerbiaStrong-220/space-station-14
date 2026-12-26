@@ -18,3 +18,7 @@
   id: Survival
   name: guide-entry-survival
   text: "/ServerInfo/Guidebook/Survival.xml"
+  #SS220-mood begin
+  children:
+  - Mood
+  #SS220-mood end

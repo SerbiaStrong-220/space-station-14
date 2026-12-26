@@ -1,3 +1,5 @@
+using Content.Shared.SS220.Mood.Events;
+using Content.Shared.SS220.Lathe.Components;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Administration.Logs;
@@ -37,7 +39,7 @@ using Robust.Shared.Timing;
 namespace Content.Server.Lathe
 {
     [UsedImplicitly]
-    public sealed class LatheSystem : SharedLatheSystem
+    public sealed partial class LatheSystem : SharedLatheSystem //SS220-mood
     {
         [Dependency] private readonly IGameTiming _timing = default!;
         [Dependency] private readonly IPrototypeManager _proto = default!;
@@ -65,6 +67,7 @@ namespace Content.Server.Lathe
         public override void Initialize()
         {
             base.Initialize();
+            InitializeOrderConfirmation(); //SS220-lathe
             SubscribeLocalEvent<LatheComponent, GetMaterialWhitelistEvent>(OnGetWhitelist);
             SubscribeLocalEvent<LatheComponent, MapInitEvent>(OnMapInit);
             SubscribeLocalEvent<LatheComponent, PowerChangedEvent>(OnPowerChanged);
@@ -89,7 +92,7 @@ namespace Content.Server.Lathe
             var query = EntityQueryEnumerator<LatheProducingComponent, LatheComponent>();
             while (query.MoveNext(out var uid, out var comp, out var lathe))
             {
-                if (lathe.CurrentRecipe == null)
+                if (lathe.CurrentRecipe == null || comp.ProductionPaused) //SS220-lathe
                     continue;
 
                 if (_timing.CurTime - comp.StartTime >= comp.ProductionLength)
@@ -97,9 +100,9 @@ namespace Content.Server.Lathe
             }
 
             var heatQuery = EntityQueryEnumerator<LatheHeatProducingComponent, LatheProducingComponent, TransformComponent>();
-            while (heatQuery.MoveNext(out var uid, out var heatComp, out _, out var xform))
+            while (heatQuery.MoveNext(out var uid, out var heatComp, out var producing, out var xform)) //SS220-lathe
             {
-                if (_timing.CurTime < heatComp.NextSecond)
+                if (producing.ProductionPaused || _timing.CurTime < heatComp.NextSecond) //SS220-lathe
                     continue;
                 heatComp.NextSecond += TimeSpan.FromSeconds(1);
 
@@ -170,7 +173,7 @@ namespace Content.Server.Lathe
             return ev.Recipes.ToList();
         }
 
-        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null)
+        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null, EntityUid? user = null) //SS220-mood
         {
             if (!Resolve(uid, ref component))
                 return false;
@@ -182,13 +185,28 @@ namespace Content.Server.Lathe
             if (!CanProduce(uid, recipe, quantity, component))
                 return false;
 
-            foreach (var (mat, amount) in GetAdjustedAmount(component, recipe))
+            //SS220-mood begin
+            var attempt = new MoodLatheQueueEvent(uid);
+            if (user is { } actor)
+                RaiseLocalEvent(actor, ref attempt);
+            if (attempt.Cancelled)
+                return false;
+
+            var batch = new LatheRecipeBatch(recipe.ID, 0, quantity)
+            {
+                Initiator = user,
+                MoodSavingChance = recipe.ApplyMaterialDiscount ? attempt.SavingChance : 0f,
+                MoodSavingFraction = attempt.SavingFraction,
+                ReservedMaterials = GetAdjustedAmount(component, recipe).ToDictionary(p => p.mat, p => p.amount),
+            };
+            foreach (var (mat, amount) in batch.ReservedMaterials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, -amount * quantity);
 
-            if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID)
+            if (component.Queue.Last is { } node && CanMergeBatches(node.Value, batch))
                 node.ValueRef.ItemsRequested += quantity;
             else
-                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity));
+                component.Queue.AddLast(batch);
+            //SS220-mood end
 
             return true;
         }
@@ -209,6 +227,8 @@ namespace Content.Server.Lathe
             var time = _reagentSpeed.ApplySpeed(uid, recipe.CompleteTime) * component.TimeMultiplier;
 
             var lathe = EnsureComp<LatheProducingComponent>(uid);
+            lathe.CurrentBatch = batch; //SS220-mood
+            lathe.ProductionPaused = false; //SS220-lathe
             lathe.StartTime = _timing.CurTime;
             lathe.ProductionLength = time;
             component.CurrentRecipe = recipe;
@@ -231,6 +251,9 @@ namespace Content.Server.Lathe
         {
             if (!Resolve(uid, ref comp, ref prodComp, false))
                 return;
+
+            if (prodComp.ProductionPaused) //SS220-lathe
+                return; //SS220-lathe
 
             if (comp.CurrentRecipe != null)
             {
@@ -262,6 +285,15 @@ namespace Content.Server.Lathe
                 }
             }
 
+            //SS220-mood begin
+            if (comp.CurrentRecipe != null && prodComp.CurrentBatch is { ReservedMaterials: { } paid } completed)
+            {
+                var completedEvent = new MoodLatheCompletedEvent(completed.Initiator, paid,
+                    completed.MoodSavingChance, completed.MoodSavingFraction);
+                RaiseLocalEvent(uid, ref completedEvent);
+            }
+            prodComp.CurrentBatch = null;
+            //SS220-mood end
             comp.CurrentRecipe = null;
             prodComp.StartTime = _timing.CurTime;
 
@@ -282,7 +314,10 @@ namespace Content.Server.Lathe
             if (producing == null && component.Queue.First is { } node)
                 producing = node.Value.Recipe;
 
-            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), producing);
+            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), producing)
+            {
+                RequiresOrderConfirmation = HasComp<LatheOrderConfirmationComponent>(uid), //SS220-lathe
+            };
             _uiSys.SetUiState(uid, LatheUiKey.Key, state);
         }
 
@@ -357,11 +392,13 @@ namespace Content.Server.Lathe
         {
             if (!args.Powered)
             {
-                AbortProduction(uid);
+                if (!TryPauseProduction(uid, component)) //SS220-lathe
+                    AbortProduction(uid);
             }
             else
             {
-                TryStartProducing(uid, component);
+                if (!TryResumeProduction(uid, component)) //SS220-lathe
+                    TryStartProducing(uid, component);
             }
         }
 
@@ -448,8 +485,14 @@ namespace Content.Server.Lathe
         {
             _proto.Resolve(lathe.CurrentRecipe, out var recipe);
 
-            foreach (var (mat, amount) in GetAdjustedAmount(lathe, recipe!))
+            //SS220-mood begin
+            var materials = TryComp<LatheProducingComponent>(uid, out var producing) &&
+                producing.CurrentBatch?.ReservedMaterials is { } paid
+                ? paid.Select(p => (p.Key, p.Value))
+                : GetAdjustedAmount(lathe, recipe!);
+            foreach (var (mat, amount) in materials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, amount);
+            //SS220-mood end
         }
 
         /// <summary>
@@ -462,8 +505,13 @@ namespace Content.Server.Lathe
 
             _proto.Resolve(batch.Recipe, out var recipe);
 
-            foreach (var (mat, amount) in GetAdjustedAmount(lathe, recipe!))
+            //SS220-mood begin
+            var materials = batch.ReservedMaterials is { } paid
+                ? paid.Select(p => (p.Key, p.Value))
+                : GetAdjustedAmount(lathe, recipe!);
+            foreach (var (mat, amount) in materials)
                 _materialStorage.TryChangeMaterialAmount(uid, mat, amount * delta);
+            //SS220-mood end
         }
 
         public void AbortProduction(EntityUid uid, LatheComponent? component = null)
@@ -473,21 +521,7 @@ namespace Content.Server.Lathe
 
             if (component.CurrentRecipe != null)
             {
-                if (component.Queue.Count > 0)
-                {
-                    // Batch abandoned while printing last item, need to create a one-item batch
-                    var batch = component.Queue.First();
-                    if (batch.Recipe != component.CurrentRecipe)
-                    {
-                        var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
-                        component.Queue.AddFirst(newBatch);
-                    }
-                    else if (batch.ItemsPrinted > 0)
-                    {
-                        batch.ItemsPrinted--;
-                    }
-                }
-
+                //SS220-mood: The in-flight item is refunded, not also requeued with a free reservation.
                 RefundCurrentRecipe(uid, component);
                 component.CurrentRecipe = null;
             }
@@ -500,17 +534,12 @@ namespace Content.Server.Lathe
 
         private void OnLatheQueueRecipeMessage(EntityUid uid, LatheComponent component, LatheQueueRecipeMessage args)
         {
+            //SS220-lathe begin
+            if (HasComp<LatheOrderConfirmationComponent>(uid))
+                return;
             if (_proto.TryIndex(args.ID, out LatheRecipePrototype? recipe))
-            {
-                if (TryAddToQueue(uid, recipe, args.Quantity, component))
-                {
-                    _adminLogger.Add(LogType.Action,
-                        LogImpact.Low,
-                        $"{ToPrettyString(args.Actor):player} queued {args.Quantity} {GetRecipeName(recipe)} at {ToPrettyString(uid):lathe}");
-                }
-            }
-            TryStartProducing(uid, component);
-            UpdateUserInterfaceState(uid, component);
+                QueueRecipeForActor((uid, component), recipe, args.Quantity, args.Actor);
+            //SS220-lathe end
         }
 
         private void OnLatheSyncRequestMessage(EntityUid uid, LatheComponent component, LatheSyncRequestMessage args)
@@ -527,6 +556,9 @@ namespace Content.Server.Lathe
         /// <param name="args"></param>
         public void OnLatheDeleteRequestMessage(EntityUid uid, LatheComponent component, ref LatheDeleteRequestMessage args)
         {
+            if (HasComp<LatheOrderConfirmationComponent>(uid)) //SS220-lathe
+                return; //SS220-lathe
+
             if (args.Index < 0 || args.Index >= component.Queue.Count)
                 return;
 
@@ -594,6 +626,9 @@ namespace Content.Server.Lathe
 
         public void OnLatheAbortFabricationMessage(EntityUid uid, LatheComponent component, ref LatheAbortFabricationMessage args)
         {
+            if (HasComp<LatheOrderConfirmationComponent>(uid)) //SS220-lathe
+                return; //SS220-lathe
+
             if (component.CurrentRecipe == null)
                 return;
 

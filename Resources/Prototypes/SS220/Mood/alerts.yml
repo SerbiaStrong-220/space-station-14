@@ -1,0 +1,28 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: alert
+  id: Mood
+  name: mood-alert-name
+  description: mood-alert-description
+  minSeverity: 0
+  maxSeverity: 8
+  icons:
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood1
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood2
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood3
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood4
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood5
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood6
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood7
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood8
+  - sprite: /Textures/SS220/Interface/Mood/mood.rsi
+    state: mood9
+  clickEvent: !type:MoodAlertEvent

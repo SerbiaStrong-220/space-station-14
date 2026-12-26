@@ -1,3 +1,4 @@
+using Content.Shared.SS220.Mood.Events;
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Alert;
 using Content.Shared.Damage.Systems;
@@ -12,7 +13,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.Nutrition.EntitySystems;
 
-public sealed class HungerSystem : EntitySystem
+public sealed partial class HungerSystem : EntitySystem //SS220-mood
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
@@ -155,15 +156,14 @@ public sealed class HungerSystem : EntitySystem
             _alerts.ClearAlertCategory(uid, component.HungerAlertCategory);
         }
 
-        if (component.HungerThresholdDecayModifiers.TryGetValue(component.CurrentThreshold, out var modifier))
-        {
-            component.ActualDecayRate = component.BaseDecayRate * modifier;
-            DirtyField(uid, component, nameof(HungerComponent.ActualDecayRate));
-            SetAuthoritativeHungerValue((uid, component), GetHunger(component));
-        }
+        RefreshMoodDecayRate((uid, component)); //SS220-mood
 
         component.LastThreshold = component.CurrentThreshold;
         DirtyField(uid, component, nameof(HungerComponent.LastThreshold));
+        //SS220-mood begin
+        var changed = new HungerThresholdChangedEvent(component.CurrentThreshold);
+        RaiseLocalEvent(uid, ref changed);
+        //SS220-mood end
     }
 
     private void DoContinuousHungerEffects(EntityUid uid, HungerComponent? component = null)

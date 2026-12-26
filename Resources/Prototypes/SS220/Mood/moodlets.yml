@@ -1,0 +1,145 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: BaseMoodlet
+  abstract: true
+  parent: StatusEffectBase
+  components:
+  - type: StatusEffect
+    whitelist:
+      components:
+      - Mood
+
+- type: entity
+  id: MoodletFed
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: nutrition
+    change: 5
+    description: mood-moodlet-Fed
+
+- type: entity
+  id: MoodletHungry
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: nutrition
+    change: -3
+    description: mood-moodlet-Hungry
+
+- type: entity
+  id: MoodletStarving
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: nutrition
+    change: -10
+    description: mood-moodlet-Starving
+
+- type: entity
+  id: MoodletGoodFood
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: food
+    change: 2
+    description: mood-moodlet-GoodFood
+    duration: 300
+
+- type: entity
+  id: MoodletBadFood
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: food
+    change: -6
+    description: mood-moodlet-BadFood
+    duration: 240
+
+- type: entity
+  id: MoodletHug
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: hug
+    change: 1
+    description: mood-moodlet-Hug
+    duration: 120
+
+- type: entity
+  id: MoodletPet
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: pet
+    change: 3
+    description: mood-moodlet-Pet
+    duration: 300
+
+- type: entity
+  id: MoodletMinorInjury
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: injury
+    change: -2
+    description: mood-moodlet-MinorInjury
+
+- type: entity
+  id: MoodletInjury
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: injury
+    change: -5
+    description: mood-moodlet-Injury
+
+- type: entity
+  id: MoodletSevereInjury
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: injury
+    change: -8
+    description: mood-moodlet-SevereInjury
+
+- type: entity
+  id: MoodletDirtyEnvironment
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: environment
+    change: -2
+    description: mood-moodlet-DirtyEnvironment
+
+- type: entity
+  id: MoodletBadSmell
+  parent: BaseMoodlet
+  name: moodlet
+  components:
+  - type: Moodlet
+    category: smell
+    change: -4
+    description: mood-moodlet-BadSmell
+
+- type: entity
+  id: MoodletVisualHorror
+  parent: BaseMoodlet
+  components:
+  - type: Moodlet
+    category: visual-horror
+    change: -2
+    duration: 120
+    description: mood-moodlet-VisualHorror
