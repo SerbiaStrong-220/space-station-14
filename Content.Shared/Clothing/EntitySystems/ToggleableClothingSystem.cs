@@ -16,7 +16,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Clothing.EntitySystems;
 
-public sealed class ToggleableClothingSystem : EntitySystem
+public sealed partial class ToggleableClothingSystem : EntitySystem //SS220-modsuit-part-1-replace
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly INetManager _netMan = default!;
@@ -31,16 +31,20 @@ public sealed class ToggleableClothingSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeReplacement(); //SS220-modsuit-part-1-replace
 
         SubscribeLocalEvent<ToggleableClothingComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<ToggleableClothingComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ToggleableClothingComponent, ToggleClothingEvent>(OnToggleClothing);
         SubscribeLocalEvent<ToggleableClothingComponent, GetItemActionsEvent>(OnGetActions);
         SubscribeLocalEvent<ToggleableClothingComponent, ComponentRemove>(OnRemoveToggleable);
-        SubscribeLocalEvent<ToggleableClothingComponent, GotUnequippedEvent>(OnToggleableUnequip);
+        //SS220-modsuit-part-1-replace begin
+        // Clear the removed garment's layer occlusion before restoring clothing to its slot.
+        SubscribeLocalEvent<ToggleableClothingComponent, GotUnequippedEvent>(OnToggleableUnequip, after: [typeof(ClothingSystem)]);
+        //SS220-modsuit-part-1-replace end
 
         SubscribeLocalEvent<AttachedClothingComponent, InteractHandEvent>(OnInteractHand);
-        SubscribeLocalEvent<AttachedClothingComponent, GotUnequippedEvent>(OnAttachedUnequip);
+        SubscribeLocalEvent<AttachedClothingComponent, GotUnequippedEvent>(OnAttachedUnequip, after: [typeof(ClothingSystem)]); //SS220-modsuit-part-1-replace
         SubscribeLocalEvent<AttachedClothingComponent, ComponentRemove>(OnRemoveAttached);
         SubscribeLocalEvent<AttachedClothingComponent, BeingUnequippedAttemptEvent>(OnAttachedUnequipAttempt);
 
@@ -140,11 +144,10 @@ public sealed class ToggleableClothingSystem : EntitySystem
             || toggleCom.Container == null)
             return;
 
-        if (!_inventorySystem.TryUnequip(Transform(uid).ParentUid, toggleCom.Slot, force: true))
-            return;
-
-        _containerSystem.Insert(uid, toggleCom.Container);
-        args.Handled = true;
+        //SS220-modsuit-part-1-replace begin
+        var wearer = Transform(uid).ParentUid;
+        args.Handled = TryRetract(toggleCom, wearer, wearer);
+        //SS220-modsuit-part-1-replace end
     }
 
     /// <summary>
@@ -156,11 +159,10 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
 
-        // If the attached clothing is not currently in the container, this just assumes that it is currently equipped.
-        // This should maybe double check that the entity currently in the slot is actually the attached clothing, but
-        // if its not, then something else has gone wrong already...
-        if (component.Container != null && component.Container.ContainedEntity == null && component.ClothingUid != null)
-            _inventorySystem.TryUnequip(args.EquipTarget, component.Slot, force: true, triggerHandContact: true);
+        //SS220-modsuit-part-1-replace begin
+        if (component.Container is { ContainedEntity: null })
+            TryRetract(component, args.EquipTarget, args.EquipTarget, triggerHandContact: true);
+        //SS220-modsuit-part-1-replace end
     }
 
     private void OnRemoveToggleable(EntityUid uid, ToggleableClothingComponent component, ComponentRemove args)
@@ -216,10 +218,15 @@ public sealed class ToggleableClothingSystem : EntitySystem
         if (LifeStage(component.AttachedUid) > EntityLifeStage.MapInitialized)
             return;
 
-        // As unequipped gets called in the middle of container removal, we cannot call a container-insert without causing issues.
-        // So we delay it and process it during a system update:
-        if (toggleComp.ClothingUid != null && toggleComp.Container != null)
-            _containerSystem.Insert(toggleComp.ClothingUid.Value, toggleComp.Container);
+        //SS220-modsuit-part-1-replace begin
+        if (toggleComp.ClothingUid != uid || toggleComp.Container == null)
+            return;
+
+        if (!TerminatingOrDeleted(uid))
+            _containerSystem.Insert(uid, toggleComp.Container);
+
+        RestoreReplacement(component.AttachedUid, args);
+        //SS220-modsuit-part-1-replace end
     }
 
     /// <summary>
@@ -241,9 +248,14 @@ public sealed class ToggleableClothingSystem : EntitySystem
 
         var parent = Transform(target).ParentUid;
         if (component.Container.ContainedEntity == null)
-            _inventorySystem.TryUnequip(user, parent, component.Slot, force: true);
+            TryRetract(component, user, parent); //SS220-modsuit-part-1-replace
         else if (_inventorySystem.TryGetSlotEntity(parent, component.Slot, out var existing))
         {
+            //SS220-modsuit-part-1-replace begin
+            if (user == parent && HandleReplacement((target, component), parent, existing.Value))
+                return;
+            //SS220-modsuit-part-1-replace end
+
             _popupSystem.PopupClient(Loc.GetString("toggleable-clothing-remove-first", ("entity", existing)),
                 user, user);
         }
