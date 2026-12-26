@@ -189,6 +189,9 @@
   parent: [ OrganBaseEyes, OrganNucleationInternal, OrganNucleationExternal ]
   id: OrganNucleationEyes
   components:
+  - type: Item
+    heldPrefix: eyeballs
+    sprite: SS220/Mobs/Species/Nucleation/organs.rsi
   - type: SuperMatterImmune
   - type: PointLight
     color: "#ffe67a"
@@ -220,6 +223,10 @@
 - type: entity
   parent: [ OrganBaseHeart, OrganNucleationInternal, OrganNucleationMetabolizer ]
   id: OrganNucleationHeart
+  components:
+  - type: Item
+    heldPrefix: heart
+    sprite: SS220/Mobs/Species/Nucleation/organs.rsi
 
 - type: entity
   parent: OrganNucleationInternal

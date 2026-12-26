@@ -141,7 +141,6 @@
           32:
             sprite: SS220/Mobs/Species/Nucleation/displacement.rsi
             state: shoes
-    displacements:
       neck:
         sizeMaps:
           32:

@@ -13,7 +13,7 @@ public sealed partial class SuperMatterSystem
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
 
-    public void ConsumeObject(
+    private void ConsumeObject(
         EntityUid targetUid,
         Entity<SuperMatterComponent> crystal,
         bool spawnEntity = false,

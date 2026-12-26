@@ -93,11 +93,11 @@
   - !type:ApplyStatusEffectSpecial
     statusEffects:
     - TraitStatusEffectPainNumbness
-  #SS220-nucleation-bgn
+  #SS220-nucleation begin
   blacklist:
     components:
     - Nucleation
-  #SS220-nucleation-end
+  #SS220-nucleation end
 
 - type: trait
   id: Hemophilia
