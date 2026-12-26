@@ -262,6 +262,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
     private void OnGrabberShutdown(Entity<GrabberComponent> grabber, ref ComponentShutdown ev)
     {
         var comp = grabber.Comp;
+        SetGrabCorrectionActive(grabber, false);
 
         if (comp.Grabbing is not { } grabbable)
             return;
@@ -406,6 +407,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
         ChangeGrabStage((grabber, grabberComp), (grabbable, grabbable.Comp), GrabStage.None);
 
         grabberComp.Grabbing = null;
+        SetGrabCorrectionActive(grabber, false);
         Dirty(grabber, grabberComp);
 
         grabbable.Comp.GrabbedBy = null;
@@ -459,6 +461,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
         }
         grabber.Comp.Grabbing = grabbable;
         grabbable.Comp.GrabbedBy = grabber;
+        SetGrabCorrectionActive(grabber, true);
 
         PlaceGrabbable(grabber, grabbable);
         // Create the joint
@@ -495,6 +498,12 @@ public abstract partial class SharedGrabSystem : EntitySystem
     #endregion
 
     #region Private API
+    /// <summary>
+    /// Notify the server when a grab starts, ends, or the grabber component shuts down.
+    /// The client does not perform continuous position correction.
+    /// </summary>
+    protected virtual void SetGrabCorrectionActive(EntityUid grabber, bool active) { }
+
     /// <summary>
     /// Position victim in front of grabber
     /// </summary>
