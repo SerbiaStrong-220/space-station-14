@@ -168,6 +168,7 @@ namespace Content.Client.Options.UI.Tabs
             }
 
             AddHeader("ui-options-header-general");
+            AddToggleCvarCheckBox("ui-options-vanilla-aim", CCVars220.ControlVanillaAim); //SS220 weapon overhaul
             AddToggleCvarCheckBox("ui-options-hotkey-keymap", CVars.DisplayUSQWERTYHotkeys);
             AddToggleCvarCheckBox("ui-options-hold-to-attack-melee", CCVars.ControlHoldToAttackMelee);
             // AddToggleCvarCheckBox("ui-options-hold-to-attack-ranged", CCVars.ControlHoldToAttackRanged); //SS220-balance-update

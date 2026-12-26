@@ -1,5 +1,6 @@
 // © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.
 using Content.Client.Weapons.Ranged.Systems;
+using Content.Shared.CombatMode;
 using Content.Shared.SS220.Weapons.Components;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -40,6 +41,7 @@ public sealed partial class GunTargetingOverlay : Overlay
         var player = _player.LocalEntity;
 
         if (player == null ||
+            !_entManager.TryGetComponent<CombatModeComponent>(player, out var combat) || !combat.IsInCombatMode ||
             !_entManager.TryGetComponent<TransformComponent>(player, out var xform))
         {
             return;
@@ -73,7 +75,8 @@ public sealed partial class GunTargetingOverlay : Overlay
             overlayColor = Color.Orange;
 
         // Show current angle
-        worldHandle.DrawCircle(mapPos.Position + currentAngle.RotateVec(direction), 0.08f, overlayColor, true);
-        worldHandle.DrawCircle(mapPos.Position + (-currentAngle).RotateVec(direction), 0.08f, overlayColor, true);
+        worldHandle.DrawCircle(mousePos.Position, 0.05f, overlayColor, true);
+        worldHandle.DrawCircle(mapPos.Position + currentAngle.RotateVec(direction), 0.05f, overlayColor, true);
+        worldHandle.DrawCircle(mapPos.Position + (-currentAngle).RotateVec(direction), 0.05f, overlayColor, true);
     }
 }
