@@ -14,6 +14,7 @@ public enum SuperMatterObserverUiKey : byte
 public sealed class SuperMatterStateUpdate(
                                             int id,
                                             NetEntity? smGridId,
+                                            NetEntity crystalEntity,
                                             bool isActive,
                                             string name,
                                             float integrity,
@@ -31,6 +32,8 @@ public sealed class SuperMatterStateUpdate(
     public int Id { get; } = id;
     public string Name { get; } = name;
     public NetEntity? SMGridId { get; } = smGridId;
+    /// <summary>Network identity of the physical crystal emitting this sample.</summary>
+    public NetEntity CrystalEntity { get; } = crystalEntity;
     public bool IsActive { get; } = isActive;
     public float Pressure { get; } = pressure;
     public float Integrity { get; } = integrity;

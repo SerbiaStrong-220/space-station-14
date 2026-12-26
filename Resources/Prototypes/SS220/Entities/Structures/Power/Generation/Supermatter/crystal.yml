@@ -91,6 +91,7 @@
     state: icon
   - type: Appearance
   - type: SuperMatterObserverVisualReceiver
+    crystalOnly: true
     unActiveState:
       shaded: icon
       unshaded: field

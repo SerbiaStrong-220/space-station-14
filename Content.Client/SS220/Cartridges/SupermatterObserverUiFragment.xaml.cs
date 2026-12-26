@@ -46,8 +46,17 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
     public void LoadCrystal()
     {
         CrystalNavigationBar.RemoveAllChildren();
-        if (Observer == null)
+        if (Observer == null || Observer.Deleted)
+        {
+            Observer = null;
+            CrystalKey = null;
+            ClearDisplayedData();
             return;
+        }
+        if (CrystalKey is { } key && !Observer.Names.ContainsKey(key))
+            CrystalKey = null;
+        if (CrystalKey == null)
+            ClearDisplayedData();
         foreach (var (crystalKey, name) in Observer.Names)
         {
             var crystalButton = new CrystalButton
@@ -55,6 +64,7 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
                 Text = name,
                 StyleBoxOverride = new StyleBoxFlat(Color.DarkGray),
                 CrystalKey = crystalKey,
+                Pressed = CrystalKey == crystalKey,
                 ToggleMode = true,
                 Margin = new Thickness(2, 0, 2, 0),
                 StyleClasses = { "OpenBoth" }
@@ -69,21 +79,30 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
     }
     public void LoadCachedData()
     {
-        if (Observer == null
-            || CrystalKey == null)
+        if (Observer == null || Observer.Deleted || CrystalKey is not { } key ||
+            !Observer.Names.ContainsKey(key) || !Observer.Integrities.TryGetValue(key, out var integrities) ||
+            !Observer.Matters.TryGetValue(key, out var matters) || !Observer.InternalEnergy.TryGetValue(key, out var energies) ||
+            integrities.Count == 0 || matters.Count == 0 || energies.Count == 0)
+        {
+            ClearDisplayedData();
             return;
-        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH, Observer.Integrities[CrystalKey.Value],
-                                                        -1f, Observer.Integrities[CrystalKey.Value].Count));
-        ColorState.LoadMovingPoint(new Vector2(Observer.Matters[CrystalKey.Value].Last().Value, Observer.InternalEnergy[CrystalKey.Value].Last().Value),
-                                     new Vector2(Observer.Matters[CrystalKey.Value].Last().Derv, Observer.InternalEnergy[CrystalKey.Value].Last().Derv));
+        }
+        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH, integrities, -1f, integrities.Count));
+        ColorState.LoadMovingPoint(new Vector2(matters[^1].Value, energies[^1].Value),
+            new Vector2(matters[^1].Derv, energies[^1].Derv));
     }
+    private void ClearDisplayedData()
+    {
+        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH));
+        ColorState.DeleteMovingPoint();
+    }
+
     public void UpdateState(SuperMatterObserverUpdateState msg)
     {
         if (Disposed)
             return;
 
-        if (Observer == null
-            || CrystalKey == null)
+        if (Observer == null || Observer.Deleted || CrystalKey == null || !Observer.Names.ContainsKey(CrystalKey.Value))
             return;
         if (msg.Id != CrystalKey)
             return;
@@ -96,6 +115,12 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
         if (Disposed)
             return;
 
+        if (Observer == null || Observer.Deleted || !observerEntities.Any(ent => ReferenceEquals(ent.Comp, Observer)))
+        {
+            Observer = null;
+            CrystalKey = null;
+        }
+        LoadCrystal();
         ServerNavigationBar.RemoveAllChildren();
         foreach (var (observerUid, observerComp) in observerEntities)
         {
@@ -104,6 +129,7 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
                 Text = observerUid.ToString(),
                 StyleBoxOverride = new StyleBoxFlat(Color.DarkGray),
                 ObserverComponent = observerComp,
+                Pressed = ReferenceEquals(observerComp, Observer),
                 Margin = new Thickness(2, 0, 2, 0),
                 ToggleMode = true,
                 StyleClasses = { "OpenBoth" }
