@@ -372,6 +372,11 @@
   - type: Inventory
     templateId: medibot
   - type: DoAfter
+# SS220-medibot2.0 begin
+  - type: MedibotMode
+  - type: AccessReader
+    access: [["Medical"]]
+# SS220-medibot2.0 end
 
 - type: entity
   parent:
