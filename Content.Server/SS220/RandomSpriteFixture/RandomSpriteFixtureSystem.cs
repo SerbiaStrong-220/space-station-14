@@ -21,8 +21,11 @@ public sealed partial class RandomSpriteFixtureSystem : EntitySystem
 
     private void OnMapInit(Entity<RandomSpriteFixtureComponent> ent, ref MapInitEvent args)
     {
+        if (!TryComp<RandomSpriteComponent>(ent, out var randomSprite))
+            return;
+
         Box2? bounds = null;
-        foreach (var (state, _) in Comp<RandomSpriteComponent>(ent).Selected.Values)
+        foreach (var (state, _) in randomSprite.Selected.Values)
         {
             if (ent.Comp.Bounds.TryGetValue(state, out var stateBounds))
                 bounds = bounds?.Union(stateBounds) ?? stateBounds;

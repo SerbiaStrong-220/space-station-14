@@ -80,6 +80,8 @@
           box18: ""
           box19: ""
           box20: ""
+  - type: Sprite
+    snapCardinals: false
   - type: RandomSpriteFixture
     bounds:
       box1: "-0.45,-0.25,-0.06,0.31"
