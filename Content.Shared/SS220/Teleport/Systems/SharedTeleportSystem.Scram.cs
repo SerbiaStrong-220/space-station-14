@@ -36,12 +36,16 @@ public sealed partial class SharedTeleportSystem
         if (SelectRandomTileInRange(target, radius, (CollisionGroup)physics.CollisionMask) is not { } destination)
             return false;
 
+        ReleaseTeleportTarget(target);
+        _transform.SetCoordinates(target, destination);
+        return true;
+    }
+
+    private void ReleaseTeleportTarget(EntityUid target)
+    {
         StopTeleportRelationships(target);
         if (TryComp<BuckleComponent>(target, out var buckle) && buckle.Buckled)
             _buckle.Unbuckle((target, buckle), target);
-
-        _transform.SetCoordinates(target, destination);
-        return true;
     }
 
     private EntityCoordinates? SelectRandomTileInRange(EntityUid target, Vector2 radius, CollisionGroup mask)

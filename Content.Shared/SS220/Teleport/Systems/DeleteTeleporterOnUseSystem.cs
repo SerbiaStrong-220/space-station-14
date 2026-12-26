@@ -18,6 +18,9 @@ public sealed partial class DeleteTeleporterOnUseSystem : EntitySystem
 
     private void OnTargetTeleported(Entity<DeleteTeleporterOnUseComponent> ent, ref TargetTeleportedEvent args)
     {
+        if (args.PreserveUses)
+            return;
+
         ent.Comp.RemainingUses--;
 
         if (ent.Comp.RemainingUses > 0)

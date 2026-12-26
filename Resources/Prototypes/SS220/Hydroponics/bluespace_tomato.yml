@@ -37,12 +37,24 @@
   description: A tomato that refuses to stay in one place.
   components:
   - type: BluespaceTomato
+  - type: IngestedTeleportTrigger
+    distance: 1
+  - type: ThrownHitTeleportTrigger
+    targetWhitelist:
+      components:
+      - MobState
+  - type: RandomTeleportInRadius
+    minRadius: 1
+    radius: 2
+  - type: TeleportRadiusFromPotency
     minPotency: 1
     maxPotency: 50
-    minRange: 1
-    baseRange: 2
-    maxRange: 7
-    biteRange: 1
+    maxRadius: 7
+  - type: DeleteTeleporterOnUse
+  - type: SpawnBeforeTeleport
+    spawnPrototype: EffectBluespaceTomatoSparks
+  - type: SpawnAfterTeleport
+    spawnPrototype: EffectBluespaceTomatoSparks
   - type: Sprite
     sprite: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
   - type: Item
@@ -72,7 +84,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
-    lifetime: 0.7
+    lifetime: 0.6
   - type: Sprite
     layers:
     - shader: unshaded
