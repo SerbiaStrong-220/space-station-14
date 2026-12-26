@@ -2,7 +2,6 @@
 
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Systems;
-using Content.Shared.SS220.Teleport.Systems;
 using Content.Shared.Throwing;
 using Content.Shared.Whitelist;
 using Robust.Shared.Physics.Events;
@@ -16,7 +15,7 @@ public sealed partial class ThrownHitTeleportTriggerSystem : EntitySystem
 {
     [Dependency] private MobStateSystem _mobs = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private SharedTeleportSystem _teleport = default!;
+    [Dependency] private TeleportTriggerSystem _trigger = default!;
 
     public override void Initialize()
     {
@@ -47,6 +46,6 @@ public sealed partial class ThrownHitTeleportTriggerSystem : EntitySystem
 
         var user = thrown.Thrower ?? args.OtherEntity;
         var request = new TeleportRequestEvent(args.OtherEntity, user);
-        _teleport.TryRequestTeleport(ent, request);
+        _trigger.TryRequestTeleport(ent, request);
     }
 }

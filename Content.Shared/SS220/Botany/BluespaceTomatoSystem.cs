@@ -5,13 +5,13 @@ using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.SS220.Teleport;
-using Content.Shared.SS220.Teleport.Systems;
+using Content.Shared.SS220.Teleport.Triggers;
 
 namespace Content.Shared.SS220.Botany;
 
 public sealed partial class BluespaceTomatoSystem : EntitySystem
 {
-    [Dependency] private SharedTeleportSystem _teleport = default!;
+    [Dependency] private TeleportTriggerSystem _trigger = default!;
 
     public override void Initialize()
     {
@@ -35,6 +35,6 @@ public sealed partial class BluespaceTomatoSystem : EntitySystem
 
         args.Handled = true;
         var request = new TeleportRequestEvent(args.User, args.User);
-        _teleport.TryRequestTeleport(ent, request, "bluespace-tomato-no-safe-location");
+        _trigger.TryRequestTeleport(ent, request, "bluespace-tomato-no-safe-location");
     }
 }

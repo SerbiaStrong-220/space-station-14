@@ -32,7 +32,7 @@ public sealed partial class TeleportToRandomPoweredLightSystem : EntitySystem
 
     private void OnTeleportRequest(Entity<TeleportToRandomPoweredLightComponent> ent, ref TeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryTeleportToDestination(ent, args.Target))
@@ -43,7 +43,7 @@ public sealed partial class TeleportToRandomPoweredLightSystem : EntitySystem
 
     private void OnGhostTeleportRequest(Entity<TeleportToRandomPoweredLightComponent> ent, ref GhostTeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryTeleportGhostToDestination(args.Target))
@@ -57,11 +57,13 @@ public sealed partial class TeleportToRandomPoweredLightSystem : EntitySystem
         if (!TryGetDestination(target, out var destinationCoordinates, out var destinationType))
             return false;
 
-        if (!_teleport.TryTeleport(teleporter, target, destinationCoordinates))
+        if (!destinationCoordinates.IsValid(EntityManager))
         {
             LogTeleportFailure(target, destinationType);
             return false;
         }
+
+        _teleport.Teleport(teleporter, target, destinationCoordinates);
 
         LogFallbackSuccess(target, destinationType);
         return true;
@@ -72,11 +74,13 @@ public sealed partial class TeleportToRandomPoweredLightSystem : EntitySystem
         if (!TryGetDestination(target, out var destinationCoordinates, out var destinationType))
             return false;
 
-        if (!_teleport.TryTeleportGhost(target, destinationCoordinates))
+        if (!destinationCoordinates.IsValid(EntityManager))
         {
             LogTeleportFailure(target, destinationType);
             return false;
         }
+
+        _teleport.TeleportGhost(target, destinationCoordinates);
 
         LogFallbackSuccess(target, destinationType);
         return true;

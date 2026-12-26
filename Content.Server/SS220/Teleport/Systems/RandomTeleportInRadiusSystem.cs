@@ -4,7 +4,6 @@ using Content.Server.SS220.Teleport.Components;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.SS220.Teleport;
-using Content.Shared.SS220.Teleport.Components;
 using Content.Shared.SS220.Teleport.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -34,9 +33,7 @@ public sealed partial class RandomTeleportInRadiusSystem : EntitySystem
         if (args.Handled || ent.Comp.Teleporting)
             return;
 
-        // Impact damage may have queued the first hit for deletion before this request.
-        if (TerminatingOrDeleted(ent) ||
-            TryComp<DeleteTeleporterOnUseComponent>(ent, out var uses) && uses.RemainingUses <= 0)
+        if (TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         ent.Comp.Teleporting = true;
@@ -45,7 +42,8 @@ public sealed partial class RandomTeleportInRadiusSystem : EntitySystem
             if (!TryGetDestination(ent, args, out var destination))
                 return;
 
-            args.Handled = _teleport.TryTeleport(ent, args.Target, destination, args.PreserveUses, unbuckle: true);
+            _teleport.Teleport(ent, args.Target, destination);
+            args.Handled = true;
         }
         finally
         {
@@ -63,9 +61,9 @@ public sealed partial class RandomTeleportInRadiusSystem : EntitySystem
         var radius = request.FixedDistance ?? teleporter.Comp.Radius;
         if (request.FixedDistance == null)
         {
-            var modifier = new TryModifyRadiusEvent(request.Target, request.User, radius);
-            RaiseLocalEvent(teleporter, ref modifier);
-            radius = modifier.Radius;
+            var ev = new RefreshTeleportRadiusModifiersEvent(request.Target, request.User);
+            RaiseLocalEvent(teleporter, ref ev);
+            radius *= ev.RadiusModifier;
         }
 
         if (!float.IsFinite(radius) || radius <= 0 || radius < minRadius)
@@ -101,6 +99,6 @@ public sealed partial class RandomTeleportInRadiusSystem : EntitySystem
                 destination = candidate.Offset(offset);
         }
 
-        return count > 0;
+        return count > 0 && destination.IsValid(EntityManager);
     }
 }

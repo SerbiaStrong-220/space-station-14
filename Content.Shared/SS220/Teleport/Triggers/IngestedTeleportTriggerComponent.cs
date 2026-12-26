@@ -14,6 +14,9 @@ public sealed partial class IngestedTeleportTriggerComponent : Component, ISeria
     [DataField(required: true)]
     public int Distance;
 
+    /// <summary>Runtime state during the synchronous teleport request for a bite.</summary>
+    public bool InProgress;
+
     void ISerializationHooks.AfterDeserialization()
     {
         if (Distance <= 0)

@@ -46,10 +46,10 @@
   - type: RandomTeleportInRadius
     minRadius: 1
     radius: 2
-  - type: TeleportRadiusFromPotency
+  - type: PotencyBasedTeleportRadiusModifier
     minPotency: 1
     maxPotency: 50
-    maxRadius: 7
+    maxMultiplier: 3.5
   - type: DeleteTeleporterOnUse
   - type: SpawnBeforeTeleport
     spawnPrototype: EffectBluespaceTomatoSparks

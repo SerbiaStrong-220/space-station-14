@@ -5,12 +5,12 @@ using Robust.Shared.Serialization;
 namespace Content.Server.SS220.Teleport.Components;
 
 /// <summary>
-/// Interpolates between the base and maximum teleport radii using the harvested seed's potency.
+/// Scales the teleport radius with produce potency. Potency at or below MinPotency leaves the radius unchanged.
 /// </summary>
 [RegisterComponent]
-public sealed partial class TeleportRadiusFromPotencyComponent : Component, ISerializationHooks
+public sealed partial class PotencyBasedTeleportRadiusModifierComponent : Component, ISerializationHooks
 {
-    /// <summary>Potency at which the provider's base radius applies.</summary>
+    /// <summary>Potency above which the multiplier starts changing.</summary>
     [DataField(required: true)]
     public float MinPotency;
 
@@ -18,19 +18,19 @@ public sealed partial class TeleportRadiusFromPotencyComponent : Component, ISer
     [DataField(required: true)]
     public float MaxPotency;
 
-    /// <summary>Maximum travel radius in metres at or above MaxPotency.</summary>
+    /// <summary>Radius multiplier at or above MaxPotency.</summary>
     [DataField(required: true)]
-    public float MaxRadius;
+    public float MaxMultiplier;
 
     void ISerializationHooks.AfterDeserialization()
     {
-        if (!float.IsFinite(MinPotency))
+        if (!float.IsFinite(MinPotency) || MinPotency < 0)
             throw new ArgumentOutOfRangeException(nameof(MinPotency));
 
         if (!float.IsFinite(MaxPotency) || MaxPotency <= MinPotency)
             throw new ArgumentOutOfRangeException(nameof(MaxPotency), MaxPotency, "Must exceed minPotency.");
 
-        if (!float.IsFinite(MaxRadius) || MaxRadius <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaxRadius));
+        if (!float.IsFinite(MaxMultiplier) || MaxMultiplier <= 0)
+            throw new ArgumentOutOfRangeException(nameof(MaxMultiplier));
     }
 }

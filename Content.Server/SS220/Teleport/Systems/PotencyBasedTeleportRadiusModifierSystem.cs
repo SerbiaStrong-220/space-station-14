@@ -8,19 +8,19 @@ using Content.Shared.SS220.Teleport;
 namespace Content.Server.SS220.Teleport.Systems;
 
 /// <summary>
-/// Applies produce potency to the radius supplied by a teleport destination provider.
+/// Contributes a radius multiplier based on produce potency.
 /// </summary>
-public sealed partial class TeleportRadiusFromPotencySystem : EntitySystem
+public sealed partial class PotencyBasedTeleportRadiusModifierSystem : EntitySystem
 {
     [Dependency] private BotanySystem _botany = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<TeleportRadiusFromPotencyComponent, TryModifyRadiusEvent>(OnTryModifyRadius);
+        SubscribeLocalEvent<PotencyBasedTeleportRadiusModifierComponent, RefreshTeleportRadiusModifiersEvent>(OnRefreshTeleportRadiusModifiers);
     }
 
-    private void OnTryModifyRadius(Entity<TeleportRadiusFromPotencyComponent> ent, ref TryModifyRadiusEvent args)
+    private void OnRefreshTeleportRadiusModifiers(Entity<PotencyBasedTeleportRadiusModifierComponent> ent, ref RefreshTeleportRadiusModifiersEvent args)
     {
         if (!TryComp<ProduceComponent>(ent, out var produce))
             return;
@@ -28,8 +28,11 @@ public sealed partial class TeleportRadiusFromPotencySystem : EntitySystem
         if (!_botany.TryGetSeed(produce, out var seed))
             return;
 
+        if (!float.IsFinite(seed.Potency))
+            return;
+
         var comp = ent.Comp;
         var fraction = Math.Clamp((seed.Potency - comp.MinPotency) / (comp.MaxPotency - comp.MinPotency), 0f, 1f);
-        args.Radius += (comp.MaxRadius - args.Radius) * fraction;
+        args.ModifyRadius(1f + (comp.MaxMultiplier - 1f) * fraction);
     }
 }

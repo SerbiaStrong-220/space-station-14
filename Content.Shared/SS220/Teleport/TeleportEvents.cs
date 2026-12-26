@@ -24,9 +24,6 @@ public record struct TeleportRequestEvent(EntityUid Target, EntityUid User)
     /// <summary>Optional fixed travel distance, bypassing radius modifiers.</summary>
     public float? FixedDistance;
 
-    /// <summary>Leave consumption to the caller, for example when eating a portion.</summary>
-    public bool PreserveUses;
-
     /// <summary>
     ///     Whether a teleport implementation has successfully handled this request.
     /// </summary>
@@ -53,11 +50,7 @@ public record struct GhostTeleportRequestEvent(EntityUid Target)
 /// </summary>
 /// <param name="Target">The entity that was teleported.</param>
 [ByRefEvent, Serializable]
-public record struct TargetTeleportedEvent(EntityUid Target)
-{
-    /// <summary>Whether this teleport leaves the device's remaining uses intact.</summary>
-    public bool PreserveUses;
-}
+public record struct TargetTeleportedEvent(EntityUid Target);
 
 /// <summary>
 ///     Notifies the target that it has been teleported.
@@ -78,12 +71,19 @@ public record struct TeleportedEvent(EntityUid Teleporter);
 public record struct TeleportUseAttemptEvent(EntityUid Target, EntityUid User, bool Cancelled = false);
 
 /// <summary>
-/// Requests optional radius modification before a teleport destination is selected.
-/// Raised on the teleporter with the provider's base radius; modifiers may change <see cref="Radius"/>.
-/// Without matching component handlers, the supplied radius remains unchanged.
+/// Collects multiplicative radius modifiers on the teleporter before destination selection.
+/// Fixed-distance requests bypass this event.
 /// </summary>
-/// <param name="Target">The entity being teleported.</param>
-/// <param name="User">The entity that activated the teleporter.</param>
-/// <param name="Radius">The maximum distance in metres, initially supplied by the destination provider.</param>
 [ByRefEvent]
-public record struct TryModifyRadiusEvent(EntityUid Target, EntityUid User, float Radius);
+public struct RefreshTeleportRadiusModifiersEvent(EntityUid target, EntityUid user)
+{
+    public EntityUid Target { get; } = target;
+    public EntityUid User { get; } = user;
+
+    public float RadiusModifier { get; private set; } = 1f;
+
+    public void ModifyRadius(float multiplier)
+    {
+        RadiusModifier *= multiplier;
+    }
+}
