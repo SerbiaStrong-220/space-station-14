@@ -1,0 +1,103 @@
+{
+    "version": 1,
+    "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
+    "copyright": "Made by MIXnikita (Discord) for SS220",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "Head-0",
+            "directions": 4
+        },
+        {
+            "name": "Head-1",
+            "directions": 4
+        },
+        {
+            "name": "Head-2",
+            "directions": 4
+        },
+        {
+            "name": "Head-3",
+            "directions": 4
+        },
+        {
+            "name": "LeftArm-0",
+            "directions": 4
+        },
+        {
+            "name": "LeftArm-1",
+            "directions": 4
+        },
+        {
+            "name": "LeftFoot-0",
+            "directions": 4
+        },
+        {
+            "name": "LeftFoot-1",
+            "directions": 4
+        },
+        {
+            "name": "LeftHand-0",
+            "directions": 4
+        },
+        {
+            "name": "LeftHand-1",
+            "directions": 4
+        },
+        {
+            "name": "LeftLeg-0",
+            "directions": 4
+        },
+        {
+            "name": "LeftLeg-1",
+            "directions": 4
+        },
+        {
+            "name": "RightArm-0",
+            "directions": 4
+        },
+        {
+            "name": "RightArm-1",
+            "directions": 4
+        },
+        {
+            "name": "RightFoot-0",
+            "directions": 4
+        },
+        {
+            "name": "RightFoot-1",
+            "directions": 4
+        },
+        {
+            "name": "RightHand-0",
+            "directions": 4
+        },
+        {
+            "name": "RightHand-1",
+            "directions": 4
+        },
+        {
+            "name": "RightLeg-0",
+            "directions": 4
+        },
+        {
+            "name": "RightLeg-1",
+            "directions": 4
+        },
+        {
+            "name": "Torso-0",
+            "directions": 4
+        },
+        {
+            "name": "Torso-1",
+            "directions": 4
+        },
+        {
+            "name": "Torso-2",
+            "directions": 4
+        }
+    ]
+}

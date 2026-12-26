@@ -19,6 +19,9 @@ public readonly record struct PathologySeverityChanged(ProtoId<PathologyPrototyp
 [ByRefEvent]
 public readonly record struct PathologyStackCountChanged(ProtoId<PathologyPrototype> PathologyId, int Severity, int PreviousCount, int NewCount);
 
+/// <summary>
+/// Raised on pathology owner before the pathology is removed or lowered to a lower level, cancelling keeps it as it is.
+/// </summary>
 [ByRefEvent]
 public record struct PathologyRemoveAttempt(ProtoId<PathologyPrototype> PathologyId, int CurrentSeverity, bool Cancelled = false);
 
@@ -28,4 +31,4 @@ public readonly record struct PathologyRemovedEvent(ProtoId<PathologyPrototype> 
 // related to pathology, but not the main logic
 
 [ByRefEvent]
-public record struct GetPathologyHealerDamageModifier(ProtoId<PathologyPrototype> PathologyId, EntityUid Owner, EntityUid Target, float Modifier = 1f);
+public record struct GetPathologyHealerDamageModifier(ProtoId<PathologyPrototype> PathologyId, EntityUid Patient, EntityUid Healer, float Modifier = 1f);

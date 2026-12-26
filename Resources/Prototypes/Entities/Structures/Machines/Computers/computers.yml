@@ -684,12 +684,53 @@
   name: body scanner computer
   description: A body scanner.
   components:
+  #SS220-surgery-update begin
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request-med
+    - map: ["computerLayerKeys"]
+      state: med_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  #SS220-surgery-update end
   - type: Computer
     board: BodyScannerComputerCircuitboard
   - type: PointLight
     radius: 1.5
     energy: 4.0
     color: "#1f8c28"
+  #SS220-surgery-update begin
+  - type: OperatingComputer
+  - type: BodyAnalyzer
+  - type: DeviceLinkSource
+    range: 5
+    ports:
+    - OperatingTableSender
+  - type: ActivatableUI
+    key: enum.BodyAnalyzerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BodyAnalyzerUiKey.Key:
+        type: BodyAnalyzerBUI
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ItemSlots
+    slots:
+      surgery_disk_slot:
+        name: operating-computer-slot-component-slot-name-disk
+        whitelist:
+          tags:
+          - SurgeryDisk
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      surgery_disk_slot: !type:ContainerSlot
+  #SS220-surgery-update end
 
 - type: entity
   parent: BaseComputerAiAccess
