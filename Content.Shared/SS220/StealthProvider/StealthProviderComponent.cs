@@ -18,8 +18,9 @@ public sealed partial class StealthProviderComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float Range = 3f;
 
-    [ViewVariables(VVAccess.ReadWrite)]
-    public List<Entity<ProvidedStealthComponent>> ProvidedEntities = new List<Entity<ProvidedStealthComponent>>();
+    /// <summary>Recipients currently linked to this provider on the server.</summary>
+    [ViewVariables]
+    public readonly HashSet<EntityUid> ProvidedEntities = [];
 }
 
 [ByRefEvent]
