@@ -43,4 +43,5 @@ public enum NotificationType : byte
 {
     Halt,
     Support,
+    Say,
 }

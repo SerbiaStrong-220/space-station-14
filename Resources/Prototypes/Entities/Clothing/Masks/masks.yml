@@ -53,7 +53,9 @@
       enum.SmartGasMaskUiKey.Key:
         type: SmartGasMaskBoundUserInterface
   - type: SmartGasMask
-    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskSupport"] #SS220 - Smart gas mask - end
+    #SS220-smart-mask-down-command begin
+    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskDown", "AlertSmartGasMaskSupport"] #SS220 - Smart gas mask - end
+    #SS220-smart-mask-down-command end
   - type: Armor
     modifiers:
       coefficients:
@@ -460,7 +462,9 @@
       enum.SmartGasMaskUiKey.Key:
         type: SmartGasMaskBoundUserInterface
   - type: SmartGasMask
-    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskSupport"]
+    #SS220-smart-mask-down-command begin
+    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskDown", "AlertSmartGasMaskSupport"]
+    #SS220-smart-mask-down-command end
     #SS220 - add-smart-mask-swat-and-blueshield - end
   - type: Tag
     tags:
@@ -521,7 +525,9 @@
       enum.SmartGasMaskUiKey.Key:
         type: SmartGasMaskBoundUserInterface
   - type: SmartGasMask
-    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskERTSupport"] #SS220 - Smart gas mask - end
+    #SS220-smart-mask-down-command begin
+    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskDown", "AlertSmartGasMaskERTSupport"] #SS220 - Smart gas mask - end
+    #SS220-smart-mask-down-command end
   - type: FlashImmunity
   - type: EyeProtection
   - type: Armor

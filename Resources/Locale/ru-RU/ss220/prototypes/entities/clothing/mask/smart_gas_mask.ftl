@@ -9,3 +9,7 @@ alert-smart-gas-mask-halt =  Сообщение об остановки
 alert-smart-gas-mask-ert-support = Запросить поддержку
 
 ent-ActionSmartGasMask = Использовать умный противогаз
+
+smartgasmask-down-message-1 = На землю!!!
+smartgasmask-down-message-2 = Лежать!!!
+alert-smart-gas-mask-down = Приказать лечь

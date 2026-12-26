@@ -44,7 +44,7 @@
       enum.SmartGasMaskUiKey.Key:
         type: SmartGasMaskBoundUserInterface
   - type: SmartGasMask
-    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskSupport"]
+    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskDown", "AlertSmartGasMaskSupport"]
     #SS220 - add-smart-mask-swat-and-blueshield - end
   - type: FlashImmunity
   - type: EyeProtection
@@ -71,7 +71,7 @@
       enum.SmartGasMaskUiKey.Key:
         type: SmartGasMaskBoundUserInterface
   - type: SmartGasMask
-    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskSupport"]
+    selectablePrototypes: ["AlertSmartGasMaskHalt", "AlertSmartGasMaskDown", "AlertSmartGasMaskSupport"]
   - type: Armor
     modifiers:
       coefficients:
