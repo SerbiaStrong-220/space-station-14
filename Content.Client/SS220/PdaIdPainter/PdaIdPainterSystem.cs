@@ -1,3 +1,5 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Client.PDA;
 using Content.Client.SS220.IdCardSticker;
 using Content.Shared.SS220.PdaIdPainter;
@@ -9,7 +11,7 @@ namespace Content.Client.SS220.PdaIdPainter;
 public sealed partial class PdaIdPainterSystem : SharedPdaIdPainterSystem
 {
     [Dependency] private IComponentFactory _factory = default!;
-    [Dependency] private readonly IdCardStickerSystem _stickers = default!;
+    [Dependency] private IdCardStickerSystem _stickers = default!;
 
     public override void Initialize()
     {

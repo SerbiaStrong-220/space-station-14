@@ -8,7 +8,7 @@ namespace Content.Shared.SS220.IdCardSticker;
 
 public sealed partial class SharedIdCardStickerSystem : EntitySystem
 {
-    [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private INetManager _net = default!;
 
     public override void Initialize()
     {

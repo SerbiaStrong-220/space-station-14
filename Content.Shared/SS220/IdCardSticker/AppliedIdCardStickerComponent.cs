@@ -8,6 +8,9 @@ namespace Content.Shared.SS220.IdCardSticker;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class AppliedIdCardStickerComponent : Component
 {
+    /// <summary>
+    /// Prototype of the cosmetic sticker rendered above the card's original sprite.
+    /// </summary>
     [DataField, AutoNetworkedField]
     public EntProtoId? Sticker;
 }

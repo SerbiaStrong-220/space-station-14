@@ -13,7 +13,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- CaptainJobTrinkets
   - GroupSpeciesBreathTool
   - CAPSiutstorage #SS220-Cutlass-Update
@@ -35,7 +35,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- HoPJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -72,7 +72,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- PassengerJobTrinkets
   - GroupSpeciesBreathTool
   - WorkerCash #SS220-Cash-personal
@@ -89,7 +89,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - BartenderJobTrinkets
   - GroupSpeciesBreathTool
@@ -105,7 +105,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ServiceWorkerJobTrinkets
   - GroupSpeciesBreathTool
@@ -125,7 +125,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ChefJobTrinkets
   - GroupSpeciesBreathTool
@@ -140,7 +140,7 @@
   - LibrarianEyes #SS220 ADD Monocle
   - Survival
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SurvivalVox #SS220-Survival-Loadout
   #- LibrarianJobTrinkets
@@ -164,7 +164,7 @@
   - SurvivalVox #SS220-Survival-Loadout
   - Gloves #SS220-IAA-Loadouts
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- LawyerJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -186,7 +186,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ChaplainJobTrinkets
   - GroupSpeciesBreathTool
@@ -210,7 +210,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - JanitorJobTrinkets
   - GroupSpeciesBreathTool
@@ -230,7 +230,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- BotanistJobTrinkets
   - GroupSpeciesBreathTool
@@ -256,7 +256,7 @@
   - SurvivalClown
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - ClownJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -279,7 +279,7 @@
   - SurvivalMime
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- MimeJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -299,7 +299,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- MusicianJobTrinkets
   - Instruments
@@ -324,7 +324,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- QuartermasterJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -344,7 +344,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - CargoInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- CargoTechnicianJobTrinkets
   - GroupSpeciesBreathTool
@@ -365,7 +365,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - CargoInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- SalvageSpecialistJobTrinkets
   - GroupSpeciesBreathTool
@@ -390,7 +390,7 @@
   - SurvivalExtended
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- ChiefEngineerJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -405,7 +405,7 @@
   - SurvivalExtended
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- TechnicalAssistantJobTrinkets
   - GroupSpeciesBreathTool
@@ -425,7 +425,7 @@
   - SurvivalExtended
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- StationEngineerJobTrinkets
   - GroupSpeciesBreathTool
@@ -444,7 +444,7 @@
   - SurvivalExtended
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- AtmosphericTechnicianJobTrinkets
   - GroupSpeciesBreathTool
@@ -471,7 +471,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   #- ResearchDirectorJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
@@ -494,7 +494,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ScienceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ScientistJobTrinkets
   - GroupSpeciesBreathTool
@@ -511,7 +511,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ScienceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ResearchAssistantJobTrinkets
   - GroupSpeciesBreathTool
@@ -533,7 +533,7 @@
   - SurvivalSecurity
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - HeadOfSecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - HeadofSecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
@@ -556,7 +556,7 @@
   - SurvivalSecurity
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - WardenJobTrinkets
   - GroupSpeciesBreathToolSecurity
@@ -580,7 +580,7 @@
   - SurvivalSecurity
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
@@ -600,7 +600,7 @@
   - SurvivalSecurity
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - DetectiveJobTrinkets
   - GroupSpeciesBreathToolSecurity
@@ -615,7 +615,7 @@
   - SurvivalSecurity
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- SecurityCadetJobTrinkets
   - GroupSpeciesBreathToolSecurity
@@ -634,7 +634,7 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ReporterJobTrinkets
   - GroupSpeciesBreathTool
@@ -652,7 +652,7 @@
   - SurvivalVox #SS220-Survival-Loadout
   - GroupSpeciesBreathToolMedical #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- PsychologistJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration

@@ -8,9 +8,9 @@ namespace Content.Client.SS220.IdCardSticker;
 
 public sealed partial class IdCardStickerSystem : EntitySystem
 {
-    [Dependency] private readonly IComponentFactory _factory = default!;
-    [Dependency] private readonly IPrototypeManager _prototypes = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
 
     private enum Layers
     {
@@ -42,7 +42,10 @@ public sealed partial class IdCardStickerSystem : EntitySystem
             !_prototypes.TryIndex(applied.Sticker, out var prototype) ||
             !prototype.TryGetComponent(out SpriteComponent? sticker, _factory) ||
             sticker.BaseRSI is not { } rsi)
+        {
+            _sprite.RemoveLayer((card.Owner, card.Comp), Layers.Sticker, logMissing: false);
             return;
+        }
 
         var layer = _sprite.LayerMapReserve((card.Owner, card.Comp), Layers.Sticker);
         _sprite.LayerSetRsi((card.Owner, card.Comp), layer, rsi, "icon");

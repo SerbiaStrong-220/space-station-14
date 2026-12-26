@@ -3,16 +3,22 @@
 - type: entity
   abstract: true
   parent: BaseItem
-  id: ShlepovendIdStickerBase
-  suffix: Sponsor, Floppa
+  id: IdStickerBase
   name: ID card sticker
   description: Apply it to an ID card to change its appearance while keeping its access and owner's data.
   components:
-  - type: IdCardSticker
   - type: Sprite
     state: icon
   - type: Item
     size: Tiny
+  - type: IdCardSticker
+
+- type: entity
+  abstract: true
+  parent: IdStickerBase
+  id: ShlepovendIdStickerBase
+  name: ID card sticker
+  suffix: Sponsor, Floppa
 
 - type: entity
   parent: ShlepovendIdStickerBase

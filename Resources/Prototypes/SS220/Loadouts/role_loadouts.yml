@@ -288,8 +288,3 @@
   groups:
   - SurvivalCentcom
 #! Эксклюзивы карт (Конец)
-
-- type: roleLoadout
-  id: JobPrisoner
-  groups:
-  - IdStickers

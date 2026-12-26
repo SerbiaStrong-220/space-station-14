@@ -19,7 +19,7 @@
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
 #  - ChiefMedicalOfficerJobTrinkets
   - GroupSpeciesBreathToolMedical
   #SS220-TwoOne-Floppa-Iteration begin
@@ -43,7 +43,7 @@
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - MedicalDoctorJobTrinkets
   - GroupSpeciesBreathToolMedical
@@ -65,7 +65,7 @@
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - MedicalInternJobTrinkets
   - GroupSpeciesBreathToolMedical
@@ -87,7 +87,7 @@
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
 #  - ChemistJobTrinkets
   - GroupSpeciesBreathToolMedical
@@ -111,7 +111,7 @@
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
-  - IdStickers #SS220-third-floppa-iteration
+  - IdStickers #SS220-id-card-stickers
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   - ParamedicBelt #ss220 ParamedInterdyne
 #  - ParamedicJobTrinkets

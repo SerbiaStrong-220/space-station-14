@@ -1,10 +1,12 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-ent-ShlepovendIdStickerBase = наклейка для ID-карты
+ent-IdStickerBase = наклейка для ID-карты
     .desc = Наносится на ID-карту и меняет её оформление. Доступы и данные владельца сохраняются.
+ent-ShlepovendIdStickerBase = { ent-IdStickerBase }
+    .desc = { ent-IdStickerBase.desc }
 ent-ShlepovendIdStickerPrisoner = тюремная наклейка для ID-карты
     .desc = { ent-ShlepovendIdStickerBase.desc }
-ent-ShlepovendIdStickerEmag = с проводами наклейка для ID-карты
+ent-ShlepovendIdStickerEmag = наклейка с проводами для ID-карты
     .desc = { ent-ShlepovendIdStickerBase.desc }
 ent-ShlepovendIdStickerGold = золотая наклейка для ID-карты
     .desc = { ent-ShlepovendIdStickerBase.desc }
