@@ -380,6 +380,18 @@
     targetUser: true
 
 - type: entity
+  parent: MobIpc
+  id: MobIpcConstructed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Construction
+    graph: Ipc
+    node: empty
+    defaultTarget: complete
+  - type: InitialBody
+    organs: {}
+
+- type: entity
   parent: OrganBase
   id: OrganIpc
   abstract: true
@@ -422,11 +434,16 @@
 - type: entity
   parent: [ OrganBaseTorso, OrganIpcExternal ]
   id: OrganIpcTorso
+  components:
+  - type: Tag
+    tags: [ IpcTorso ]
 
 - type: entity
   parent: [ OrganBaseHead, OrganIpcExternal ]
   id: OrganIpcHead
   components:
+  - type: Tag
+    tags: [ IpcHead ]
   - type: VisualOrganMarkings
     hideableLayers:
     - enum.HumanoidVisualLayers.Snout
@@ -436,34 +453,58 @@
 - type: entity
   parent: [ OrganBaseArmLeft, OrganIpcExternal ]
   id: OrganIpcArmLeft
+  components:
+  - type: Tag
+    tags: [ IpcArmLeft ]
 
 - type: entity
   parent: [ OrganBaseArmRight, OrganIpcExternal ]
   id: OrganIpcArmRight
+  components:
+  - type: Tag
+    tags: [ IpcArmRight ]
 
 - type: entity
   parent: [ OrganBaseHandLeft, OrganIpcExternal ]
   id: OrganIpcHandLeft
+  components:
+  - type: Tag
+    tags: [ IpcHandLeft ]
 
 - type: entity
   parent: [ OrganBaseHandRight, OrganIpcExternal ]
   id: OrganIpcHandRight
+  components:
+  - type: Tag
+    tags: [ IpcHandRight ]
 
 - type: entity
   parent: [ OrganBaseLegLeft, OrganIpcExternal ]
   id: OrganIpcLegLeft
+  components:
+  - type: Tag
+    tags: [ IpcLegLeft ]
 
 - type: entity
   parent: [ OrganBaseLegRight, OrganIpcExternal ]
   id: OrganIpcLegRight
+  components:
+  - type: Tag
+    tags: [ IpcLegRight ]
 
 - type: entity
   parent: [ OrganBaseFootLeft, OrganIpcExternal ]
   id: OrganIpcFootLeft
+  components:
+  - type: Tag
+    tags: [ IpcFootLeft ]
 
 - type: entity
   parent: [ OrganBaseFootRight, OrganIpcExternal ]
   id: OrganIpcFootRight
+  components:
+  - type: Tag
+    tags: [ IpcFootRight ]
 
 - type: entity
   parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganIpcInternal ]

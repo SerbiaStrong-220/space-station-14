@@ -1,4 +1,69 @@
 - type: latheRecipe
+  parent: CyborgEndoskeleton
+  id: IpcEndoskeleton
+  result: IpcEndoskeleton
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcTorso
+  result: OrganIpcTorso
+  name: lathe-recipe-OrganIpcTorso-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHead
+  result: OrganIpcHead
+  name: lathe-recipe-OrganIpcHead-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcArmLeft
+  result: OrganIpcArmLeft
+  name: lathe-recipe-OrganIpcArmLeft-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcArmRight
+  result: OrganIpcArmRight
+  name: lathe-recipe-OrganIpcArmRight-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcLegLeft
+  result: OrganIpcLegLeft
+  name: lathe-recipe-OrganIpcLegLeft-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcLegRight
+  result: OrganIpcLegRight
+  name: lathe-recipe-OrganIpcLegRight-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHandLeft
+  result: OrganIpcHandLeft
+  name: lathe-recipe-OrganIpcHandLeft-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcHandRight
+  result: OrganIpcHandRight
+  name: lathe-recipe-OrganIpcHandRight-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcFootLeft
+  result: OrganIpcFootLeft
+  name: lathe-recipe-OrganIpcFootLeft-name
+
+- type: latheRecipe
+  parent: BaseBorgLimbRecipe
+  id: OrganIpcFootRight
+  result: OrganIpcFootRight
+  name: lathe-recipe-OrganIpcFootRight-name
+
+- type: latheRecipe
   id: BorgModuleProtoKineticAccelerator
   result: BorgModuleProtoKineticAccelerator
   categories: [ Robotics ]

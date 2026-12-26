@@ -1,6 +1,12 @@
 species-name-ipc = КПБ
 
 ent-MobIpc = Урист МакКПБ
+ent-MobIpcConstructed = { ent-MobIpc }
+ent-IpcEndoskeleton = эндоскелет КПБ
+    .desc = Каркас для сборки тела КПБ.
+ipc-construction-guide = Прикрепите к эндоскелету голову, торс, обе руки, обе кисти, обе ноги и обе стопы КПБ.
+construction-graph-component-ipc-headset = любую гарнитуру
+construction-graph-ipc-camera = нагрудную камеру СБ
 ent-ActionDrainBattery = Опустошить заряд
     .desc = Опустошает энергию из источника питания, чтобы зарядить себя.
 

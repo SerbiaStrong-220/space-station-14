@@ -7,6 +7,19 @@
   - PositronicBrain
   - SciFlash
   - CyborgEndoskeleton
+  #SS220-ipc-construction begin
+  - IpcEndoskeleton
+  - OrganIpcTorso
+  - OrganIpcHead
+  - OrganIpcArmLeft
+  - OrganIpcArmRight
+  - OrganIpcHandLeft
+  - OrganIpcHandRight
+  - OrganIpcLegLeft
+  - OrganIpcLegRight
+  - OrganIpcFootLeft
+  - OrganIpcFootRight
+  #SS220-ipc-construction end
 
 - type: latheRecipePack
   id: BorgModulesStatic
