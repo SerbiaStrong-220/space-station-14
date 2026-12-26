@@ -89,6 +89,7 @@ public abstract partial class SharedPathologySystem
     private void OnPathologyRemoved(Entity<PathologyHolderComponent> ent, ref PathologyRemovedEvent args)
     {
         RefreshHeldGuns(ent.Owner);
+        _blindable.UpdateIsBlind(ent.Owner);
     }
 
     private void OnHolderEquippedHand(Entity<PathologyHolderComponent> ent, ref DidEquipHandEvent args)

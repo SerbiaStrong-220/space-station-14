@@ -63,6 +63,7 @@ public abstract partial class SharedPathologySystem : EntitySystem
 
         RefreshOverriddenStatusEffects(entity, pathologyPrototype);
         HandleTraumaSeverityChanged(entity, ref args);
+        _blindable.UpdateIsBlind(entity.Owner);
     }
 
     /// <summary>

@@ -18,6 +18,8 @@ namespace Content.IntegrationTests.SS220.Tests.Surgery;
 [TestFixture]
 public sealed class SurgerySystemTest
 {
+    private static readonly ProtoId<DamageTypePrototype> SlashDamage = "Slash";
+
     [TestPrototypes]
     private const string SurgeryDummyPrototypes = @"
 - type: entity
@@ -264,7 +266,7 @@ public sealed class SurgerySystemTest
             scalpel = entMng.SpawnEntity("SurgeryDummyScalpel", MapCoordinates.Nullspace);
             var tool = entMng.GetComponent<SurgeryToolComponent>(scalpel);
             tool.FailureModifier = 1f;
-            tool.FailureDamage = new DamageSpecifier(protoManager.Index<DamageTypePrototype>("Slash"), 5);
+            tool.FailureDamage = new DamageSpecifier(protoManager.Index(SlashDamage), 5);
 
             var entity = new Entity<SurgeryPatientComponent>(patient, patientComp);
             Assert.That(surgerySystem.TryStartSurgery(entity, surgeryGraphId, surgeon, surgeon), Is.True);

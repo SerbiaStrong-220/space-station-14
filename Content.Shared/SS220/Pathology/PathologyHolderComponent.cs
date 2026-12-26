@@ -22,9 +22,6 @@ public sealed partial class PathologyHolderComponent : Component
     [AutoNetworkedField]
     public HashSet<ProtoId<TraitPrototype>> AppliedTraits = new();
 
-    [ViewVariables]
-    public TimeSpan NextUpdate;
-
     /// <summary>
     /// The body doll of the player, shown while the holder exists.
     /// </summary>

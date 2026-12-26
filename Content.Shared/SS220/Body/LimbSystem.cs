@@ -4,7 +4,9 @@ using Content.Shared.Body;
 using Content.Shared.Movement.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Shared.SS220.Body;
 
@@ -97,6 +99,27 @@ public sealed partial class LimbSystem : EntitySystem
             if (!_body.TryInsertOrgan(body, organ))
                 _transform.DropNextTo(organ, body);
         }
+    }
+
+    /// <summary>
+    /// Finds an organ carried by the limb, e.g. the brain of a severed head.
+    /// </summary>
+    public bool TryGetAttachedOrgan(Entity<LimbComponent?> limb, ProtoId<OrganCategoryPrototype> category, [NotNullWhen(true)] out Entity<OrganComponent>? attachedOrgan)
+    {
+        attachedOrgan = null;
+        if (!Resolve(limb, ref limb.Comp, logMissing: false))
+            return false;
+
+        foreach (var attached in limb.Comp.Container.ContainedEntities)
+        {
+            if (!TryComp<OrganComponent>(attached, out var organ) || organ.Category != category)
+                continue;
+
+            attachedOrgan = (attached, organ);
+            return true;
+        }
+
+        return false;
     }
 
     private bool HasSupportingLimb(EntityUid body)

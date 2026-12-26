@@ -26,11 +26,14 @@ public abstract partial class SharedPathologySystem : EntitySystem
 
     public static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(1f);
 
+    private TimeSpan _lastUpdate;
+
     private readonly List<ProtoId<PathologyPrototype>> _updateBuffer = new();
 
     public override void Initialize()
     {
         SubscribeLocalEvent<PathologyHolderComponent, RejuvenateEvent>(OnRejuvenate);
+        SubscribeLocalEvent<PathologyHolderComponent, EntityUnpausedEvent>(OnUnpaused);
         SubscribeLocalEvent<ZombieComponent, PathologyAddedAttempt>(OnZombiePathologyAddAttempt);
         SubscribeLocalEvent<PathologyHolderComponent, EntityZombifiedEvent>(OnZombified);
 
@@ -39,6 +42,7 @@ public abstract partial class SharedPathologySystem : EntitySystem
         InitializeTraumaEffectsEvents();
         InitializeOrganEvents();
         InitializeTopicalCureEvents();
+        InitializeBlindnessEvents();
     }
 
     public override void Update(float frameTime)
@@ -48,19 +52,16 @@ public abstract partial class SharedPathologySystem : EntitySystem
         if (_net.IsClient || _gameTiming.Paused)
             return;
 
+        if (_gameTiming.CurTime < _lastUpdate)
+            return;
+
+        _lastUpdate = _gameTiming.CurTime + UpdateInterval;
+
         var query = EntityQueryEnumerator<PathologyHolderComponent>();
         while (query.MoveNext(out var uid, out var holder))
         {
             if (holder.ActivePathologies.Count == 0)
                 continue;
-
-            if (holder.NextUpdate > _gameTiming.CurTime)
-                continue;
-
-            if (holder.NextUpdate == TimeSpan.Zero || _gameTiming.CurTime - holder.NextUpdate > UpdateInterval)
-                holder.NextUpdate = _gameTiming.CurTime + UpdateInterval;
-            else
-                holder.NextUpdate += UpdateInterval;
 
             // effects can add or remove pathologies (damage triggers, death, zombification), so iterate over a snapshot
             _updateBuffer.Clear();
@@ -90,6 +91,19 @@ public abstract partial class SharedPathologySystem : EntitySystem
                 }
             }
         }
+    }
+
+    private void OnUnpaused(Entity<PathologyHolderComponent> entity, ref EntityUnpausedEvent args)
+    {
+        if (_net.IsClient || entity.Comp.ActivePathologies.Count == 0)
+            return;
+
+        foreach (var data in entity.Comp.ActivePathologies.Values)
+        {
+            data.LevelStartTime += args.PausedTime;
+        }
+
+        Dirty(entity);
     }
 
     private void OnZombiePathologyAddAttempt(Entity<ZombieComponent> entity, ref PathologyAddedAttempt args)

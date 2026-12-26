@@ -53,6 +53,7 @@ public sealed partial class InitialBodySystem
     /// An organ fits the body when the species has its category and the organ metabolizes the same stages as the species' own one,
     /// e.g. a slime core is a brain that also digests and filters blood, so it can't replace a human brain and vice versa.
     /// An animal organ fits only a body whose own organ is an animal one.
+    /// A head has to fit together with the brain inside it, otherwise the brain gets into a body it can't be transplanted to.
     /// </summary>
     public bool IsOrganCompatible(EntityUid body, Entity<OrganComponent?> organ)
     {
@@ -67,6 +68,9 @@ public sealed partial class InitialBodySystem
             return false;
 
         if (HasComp<AnimalOrganComponent>(organ) && !speciesOrgan.TryGetComponent<AnimalOrganComponent>(out _, _componentFactory))
+            return false;
+
+        if (_limb.TryGetAttachedOrgan(organ.Owner, BrainCategory, out var brain) && !IsOrganCompatible(body, brain.Value.AsNullable()))
             return false;
 
         speciesOrgan.TryGetComponent<MetabolizerComponent>(out var speciesMetabolizer, _componentFactory);

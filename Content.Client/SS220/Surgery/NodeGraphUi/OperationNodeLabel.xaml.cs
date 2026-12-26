@@ -99,7 +99,7 @@ public sealed partial class OperationNodeLabel : BoxContainer
     /// Marks the node the ongoing operation is at. Only its steps show whether they can be done now,
     /// the patient will change before the operation reaches the other ones.
     /// </summary>
-    public void SetActive(bool active, EntityUid patient, EntityUid performer)
+    public void SetActive(bool active, EntityUid? patient, EntityUid? performer)
     {
         CurrentNodeFoldedIcon.ModulateSelfOverride = active ? OperationDescriptionBullet : null;
         CurrentNodeOpenIcon.ModulateSelfOverride = active ? OperationDescriptionBullet : null;
@@ -110,8 +110,8 @@ public sealed partial class OperationNodeLabel : BoxContainer
             if (child is not EdgeDescription edge)
                 continue;
 
-            if (active)
-                edge.UpdateAvailability(patient, performer);
+            if (active && patient is { } target && performer is { } surgeon)
+                edge.UpdateAvailability(target, surgeon);
             else
                 edge.SetAvailable(true);
         }

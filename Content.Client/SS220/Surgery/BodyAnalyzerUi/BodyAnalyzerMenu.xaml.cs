@@ -66,14 +66,14 @@ public sealed partial class BodyAnalyzerMenu : FancyWindow
 
             PatientStatus.ShowUnknownStatus();
             UpdateOngoing(null);
+            OperationDescription.UpdateNodeShowTarget(null, null);
             return;
         }
 
         var status = _surgeryPatientAnalyzer.GetStatus(patient);
         PatientStatus.ShowStatus(status);
         UpdateOngoing(patient);
-        if (_player.LocalEntity is { } performer)
-            OperationDescription.UpdateNodeShowTarget(patient, performer);
+        OperationDescription.UpdateNodeShowTarget(patient, _player.LocalEntity);
 
         TreatmentSuggestion.ShowSuggestion(_surgeryPatientAnalyzer.GetTreatmentRecommendation(status));
     }

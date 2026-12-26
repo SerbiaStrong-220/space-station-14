@@ -45,9 +45,9 @@ public sealed partial class OperationDescription : Control
     }
 
     /// <summary>
-    /// Marks the node the patient's shown operation is at, if it goes on.
+    /// Marks the node the patient's shown operation is at, if it goes on. Without a patient no node is marked.
     /// </summary>
-    public void UpdateNodeShowTarget(EntityUid patient, EntityUid performer)
+    public void UpdateNodeShowTarget(EntityUid? patient, EntityUid? performer)
     {
         string? currentNode = null;
         if (_currentOperation is { } operation
