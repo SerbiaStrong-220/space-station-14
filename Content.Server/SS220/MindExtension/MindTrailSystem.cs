@@ -18,6 +18,7 @@ public partial class MindExtensionSystem //MindTrailSystem
         SubscribeNetworkEvent<ExtensionReturnRequest>(OnExtensionReturnActionEvent);
         SubscribeNetworkEvent<GhostBodyListRequest>(OnGhostBodyListRequestEvent);
         SubscribeNetworkEvent<DeleteTrailPointRequest>(OnDeleteTrailPointRequest);
+        SubscribeLocalEvent<MindExaminableComponent, MindBodyReturnabilityEvent>(OnMindBodyReturnability);
     }
 
     #region Handlers
@@ -81,6 +82,25 @@ public partial class MindExtensionSystem //MindTrailSystem
     {
         if (TryGetExtension(args.SenderSession.UserId, out var data) && data.Trail.Remove(ev.Entity))
             RaiseNetworkEvent(new DeleteTrailPointResponse(ev.Entity), args.SenderSession.Channel);
+    }
+
+    private void OnMindBodyReturnability(Entity<MindExaminableComponent> ent, ref MindBodyReturnabilityEvent args)
+    {
+        if (TerminatingOrDeleted(ent.Owner))
+            return;
+
+        var target = GetNetEntity(ent.Owner);
+        foreach (var (user, data) in _mindExtensions)
+        {
+            // Only a recorded former body counts. Admin-only transfers are not gameplay reentry.
+            if (!data.Trail.ContainsKey(target) ||
+                IsAvailableToEnterEntity(ent.Owner, data, user) != BodyStateToEnter.Available ||
+                !_mind.TryGetMind(user, out _))
+                continue;
+
+            args.CanReturn = true;
+            return;
+        }
     }
 
     #endregion
