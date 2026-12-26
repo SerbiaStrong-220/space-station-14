@@ -279,9 +279,6 @@
     sprite: SS220/Clothing/OuterClothing/Coats/commissar.rsi
   - type: Clothing
     sprite: SS220/Clothing/OuterClothing/Coats/commissar.rsi
-  - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHatHoodWardenArmored
-    slot: head
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
@@ -297,6 +294,17 @@
           - Radio
 
 # ПНТ
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: ClothingOuterCoatNTRJacket
+  name: NTR's jacket
+  description: A fancy black jacket; standard issue to Nanotrasen Representatives.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/OuterClothing/Coats/ntr.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/OuterClothing/Coats/ntr.rsi
+
 - type: entity
   parent: ClothingOuterStorageBase
   id: ClothingOuterCoatNTRFormalDress

@@ -1,8 +1,12 @@
+using System.Numerics;
+using Content.Shared.Emp; // SS220 MalfAI
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.StationAi;
+using Robust.Shared.Containers;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Threading;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.Silicons.StationAi;
 
@@ -19,18 +23,27 @@ public sealed class StationAiVisionSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _maps = default!;
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
     [Dependency] private readonly SharedPowerReceiverSystem _power = default!;
+    [Dependency] private readonly SharedContainerSystem _container = default!; // SS220-taperecorder-bodycam
+    [Dependency] private IGameTiming _timing = default!;
 
     [Dependency] private readonly EntityQuery<OccluderComponent> _occluderQuery = default!;
 
     private SeedJob _seedJob;
     private ViewJob _job;
+    private EntityQuery<StationAiVisionComponent> _visionQuery; // SS220-taperecorder-bodycam
 
     private readonly HashSet<Entity<OccluderComponent>> _occluders = new();
     private readonly HashSet<Entity<StationAiVisionComponent>> _seeds = new();
+    // SS220-taperecorder-bodycam begin
+    // Lookup by component skips seeds inside containers (worn body cameras), so they are tracked separately.
+    private readonly HashSet<EntityUid> _containedSeeds = new();
+    // SS220-taperecorder-bodycam end
     private readonly HashSet<Vector2i> _viewportTiles = new();
 
     // Dummy set
     private readonly HashSet<Vector2i> _singleTiles = new();
+    private readonly Dictionary<EntityUid, float> _expansionByGrid = new();
+    private TimeSpan _expansionCachedAt = TimeSpan.MinValue;
 
     // Occupied tiles per-run.
     // For now it's only 1-grid supported but updating to TileRefs if required shouldn't be too hard.
@@ -45,6 +58,15 @@ public sealed class StationAiVisionSystem : EntitySystem
     {
         base.Initialize();
 
+        // SS220-taperecorder-bodycam begin
+        _visionQuery = GetEntityQuery<StationAiVisionComponent>();
+
+        SubscribeLocalEvent<StationAiVisionComponent, ComponentInit>(OnVisionInit);
+        SubscribeLocalEvent<StationAiVisionComponent, ComponentShutdown>(OnVisionShutdown);
+        SubscribeLocalEvent<StationAiVisionComponent, EntGotInsertedIntoContainerMessage>(OnVisionInserted);
+        SubscribeLocalEvent<StationAiVisionComponent, EntGotRemovedFromContainerMessage>(OnVisionRemoved);
+        // SS220-taperecorder-bodycam end
+
         _seedJob = new()
         {
             System = this,
@@ -57,6 +79,60 @@ public sealed class StationAiVisionSystem : EntitySystem
             System = this,
             VisibleTiles = _singleTiles,
         };
+    }
+
+    // SS220-taperecorder-bodycam begin
+    private void OnVisionInit(Entity<StationAiVisionComponent> ent, ref ComponentInit args)
+    {
+        if (_container.IsEntityInContainer(ent))
+            _containedSeeds.Add(ent);
+    }
+
+    private void OnVisionShutdown(Entity<StationAiVisionComponent> ent, ref ComponentShutdown args)
+    {
+        _containedSeeds.Remove(ent);
+    }
+
+    private void OnVisionInserted(Entity<StationAiVisionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        _containedSeeds.Add(ent);
+    }
+
+    private void OnVisionRemoved(Entity<StationAiVisionComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    {
+        _containedSeeds.Remove(ent);
+    }
+    // SS220-taperecorder-bodycam end
+
+    /// <summary>
+    /// Returns the search margin needed to include active vision sources on this grid.
+    /// </summary>
+    public float GetExpansionSize(EntityUid gridUid)
+    {
+        if (_expansionCachedAt != _timing.CurTime)
+        {
+            _expansionByGrid.Clear();
+            var query = EntityQueryEnumerator<StationAiVisionComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out var vision, out var xform))
+            {
+                if (!vision.Enabled
+                    || xform.GridUid is not { } seedGrid
+                    || HasComp<EmpDisabledComponent>(uid)
+                    || vision.NeedsPower && !_power.IsPowered(uid)
+                    || vision.NeedsAnchoring && !xform.Anchored)
+                    continue;
+
+                var size = vision.Range + 1f;
+                if (!_expansionByGrid.TryGetValue(seedGrid, out var current) || size > current)
+                    _expansionByGrid[seedGrid] = size;
+            }
+
+            _expansionCachedAt = _timing.CurTime;
+        }
+
+        return _expansionByGrid.TryGetValue(gridUid, out var expansion)
+            ? MathF.Max(8.5f, expansion)
+            : 8.5f;
     }
 
     /// <summary>
@@ -82,6 +158,10 @@ public sealed class StationAiVisionSystem : EntitySystem
             if (!seed.Comp.Enabled)
                 continue;
 
+            // SS220 MalfAI: EMP-disabled seeds provide no AI vision, even without a power requirement.
+            if (HasComp<EmpDisabledComponent>(seed.Owner))
+                continue;
+
             if (seed.Comp.NeedsPower && !_power.IsPowered(seed.Owner))
                 continue;
 
@@ -91,7 +171,7 @@ public sealed class StationAiVisionSystem : EntitySystem
             _job.Data.Add(seed);
         }
 
-        if (_seeds.Count == 0)
+        if (_job.Data.Count == 0)
             return false;
 
         // Skip occluders step if we're just doing range checks.
@@ -169,6 +249,10 @@ public sealed class StationAiVisionSystem : EntitySystem
             if (!seed.Comp.Enabled)
                 continue;
 
+            // SS220 MalfAI: keep client vision consistent with server access checks.
+            if (HasComp<EmpDisabledComponent>(seed.Owner))
+                continue;
+
             if (seed.Comp.NeedsPower && !_power.IsPowered(seed.Owner))
                 continue;
 
@@ -178,7 +262,7 @@ public sealed class StationAiVisionSystem : EntitySystem
             _job.Data.Add(seed);
         }
 
-        if (_seeds.Count == 0)
+        if (_job.Data.Count == 0)
             return;
 
         // Get viewport tiles
@@ -298,6 +382,23 @@ public sealed class StationAiVisionSystem : EntitySystem
         public void Execute()
         {
             System._lookup.GetLocalEntitiesIntersecting(Grid.Owner, ExpandedBounds, System._seeds, flags: LookupFlags.All | LookupFlags.Approximate);
+
+            // SS220-taperecorder-bodycam begin
+            if (System._containedSeeds.Count == 0)
+                return;
+
+            var invMatrix = System._xforms.GetInvWorldMatrix(Grid);
+            foreach (var uid in System._containedSeeds)
+            {
+                var xform = System.Transform(uid);
+                if (xform.GridUid != Grid.Owner || !System._visionQuery.TryComp(uid, out var vision))
+                    continue;
+
+                var localPos = Vector2.Transform(System._xforms.GetWorldPosition(xform), invMatrix);
+                if (ExpandedBounds.Contains(localPos))
+                    System._seeds.Add((uid, vision));
+            }
+            // SS220-taperecorder-bodycam end
         }
     }
 
@@ -329,9 +430,8 @@ public sealed class StationAiVisionSystem : EntitySystem
             // Either xray-vision or system is doing a quick-and-dirty check.
             if (!seed.Comp.Occluded || System.FastPath)
             {
-                var squircles = Maps.GetLocalTilesIntersecting(Grid.Owner,
-                    Grid.Comp,
-                    new Circle(System._xforms.GetWorldPosition(seedXform), seed.Comp.Range), ignoreEmpty: false);
+                // SS220 MalfAI: seed position is in world coordinates.
+                var squircles = Maps.GetTilesIntersecting(Grid.Owner, Grid.Comp, new Circle(System._xforms.GetWorldPosition(seedXform), seed.Comp.Range), ignoreEmpty: false);
 
                 lock (VisibleTiles)
                 {
