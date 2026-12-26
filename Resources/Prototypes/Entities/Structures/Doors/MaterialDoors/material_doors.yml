@@ -5,6 +5,10 @@
   name: door
   description: A door, where will it lead?
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: FoVOverlay # SS220 perspective-wall-fov
   - type: Anchorable
     flags:
@@ -135,6 +139,10 @@
   id: GoldDoor
   name: gold door
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/gold_door.rsi
   - type: Construction
@@ -162,6 +170,10 @@
   id: SilverDoor
   name: silver door
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/silver_door.rsi
   - type: Construction
@@ -224,6 +236,10 @@
   id: WoodDoor
   name: wooden door
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 4
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/wood_door.rsi
   - type: Door
@@ -260,6 +276,10 @@
   id: PaperDoor
   name: paper door
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 0.25
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/paper_door.rsi
   - type: Door
@@ -297,6 +317,10 @@
   name: web door
   description: A door, leading to the lands of the spiders... or a spaced room.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 0.25
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/web_door.rsi
   - type: Door
@@ -333,6 +357,10 @@
   id: CardDoor
   name: cardboard door
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 1
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/card_door.rsi
   - type: Door
@@ -375,6 +403,10 @@
   name: ironstone door
   description: A mysterious door made of rune-etched stone.
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Doors/MineralDoors/ironstone_door.rsi
   - type: Door
