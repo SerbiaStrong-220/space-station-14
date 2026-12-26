@@ -130,7 +130,6 @@ public sealed partial class AkimboSystem : EntitySystem
         args.MinAngle = (args.MinAngle + ent.Comp.MinAngle) * ent.Comp.SpreadMultiplier;
         args.MaxAngle = (args.MaxAngle + ent.Comp.MaxAngle) * ent.Comp.SpreadMultiplier;
     }
-
     private void OnRequestShoot(RequestShootEvent ev, EntitySessionEventArgs args)
     {
         if (args.SenderSession.AttachedEntity is not { } user)
