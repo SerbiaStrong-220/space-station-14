@@ -10,6 +10,8 @@ public sealed class SuperMatterObserverBUI : BoundUserInterface
     [ViewVariables]
     private SuperMatterObserverMenu? _menu;
 
+    internal SuperMatterObserverMenu? Menu => _menu;
+
     public SuperMatterObserverBUI(EntityUid owner, Enum uiKey) : base(owner, uiKey) { }
 
     protected override void Open()

@@ -59,7 +59,7 @@ public sealed partial class SuperMatterSystem
             return;
         }
 
-        var ev = new SuperMatterStateUpdate(uid.Id, GetNetEntity(Transform(uid).GridUid), comp.Activated,
+        var ev = new SuperMatterStateUpdate(uid.Id, GetNetEntity(Transform(uid).GridUid), GetNetEntity(uid), comp.Activated,
                                             comp.Name, GetIntegrity(comp), pressure, comp.Temperature,
                                             (comp.Matter, matterDerv),
                                             (comp.InternalEnergy, internalEnergyDerv),

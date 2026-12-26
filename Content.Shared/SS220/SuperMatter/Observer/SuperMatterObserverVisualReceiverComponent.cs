@@ -8,6 +8,10 @@ namespace Content.Shared.SS220.SuperMatter.Observer;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class SuperMatterObserverVisualReceiverComponent() : Component
 {
+    /// <summary>Only receive samples emitted by this physical crystal; unbound displays keep grid-wide updates.</summary>
+    [DataField, AutoNetworkedField]
+    public bool CrystalOnly;
+
     [DataField, AutoNetworkedField]
     public Dictionary<SuperMatterVisualLayers, string>? UnActiveState;
     [DataField, AutoNetworkedField]
