@@ -1,7 +1,7 @@
 <Document>
 # Управление
 
-<!-- SS220-guidebook-settings begin --><Box Orientation="Vertical"><CommandButton Text="ui-options-tab-controls" Command="options 2"/></Box>
+<!-- SS220-guidebook-settings begin -->Откройте игровое меню клавишей [color=yellow][bold][keybind="ShowEscapeMenu"/][/bold][/color], выберите [bold]Настройки[/bold] и откройте вкладку [bold]Управление[/bold].
 
 В настройках нажмите левой кнопкой мыши на поле привязки, затем нажмите нужную клавишу или сочетание. Для сочетания с Ctrl удерживайте его, пока не отпустите вторую клавишу. Правая кнопка мыши снимает привязку. Кнопка [bold]Сбросить[/bold] рядом с действием восстанавливает его стандартные клавиши.
 
@@ -23,6 +23,7 @@
 - На радаре консоли управления орудиями шаттла удерживайте [color=yellow][bold][keybind="FireShuttle"/][/bold][/color] для стрельбы.
 
 Настройки шага, экипировки, озвучки и интерфейса собраны в разделе [textlink="Настройки игры" link="SS220PlayerSettings"/].
+
 ## Перемещение
 
 Двигайтесь клавишами [color=yellow][bold][keybind="MoveUp"/][keybind="MoveLeft"/][keybind="MoveDown"/][keybind="MoveRight"/][/bold][/color]. Удерживайте [color=yellow][bold][keybind="Walk"/][/bold][/color], чтобы идти шагом. Режим шага можно переключать одним нажатием, если включить соответствующий параметр в [textlink="настройках" link="SS220PlayerSettings"/].
