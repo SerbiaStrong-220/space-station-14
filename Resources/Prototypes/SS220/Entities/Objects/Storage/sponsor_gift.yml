@@ -7,6 +7,9 @@
   components:
   - type: Item
     size: Ginormous
+  - type: ContainerContainer
+    containers:
+      single-use-package: !type:Container
   - type: SingleUsePackage
   - type: Openable
     closeable: false
