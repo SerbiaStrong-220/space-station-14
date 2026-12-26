@@ -20,3 +20,7 @@ ent-ClothingShoesSpaceNinjaFake = { ent-ClothingShoesSpaceNinja }
 ent-ClothingBootsJanitorJR = рабочие ботинки уборщика JR
         .suffix = JR, За время в игре
         .desc = Они были изготовлены по просьбе рабочих, так как резиновые подошвы затрудняли ходьбу.
+
+ent-ClothingShoesBootsLaceupLawyerAL = коричневые туфли юриста AL
+        .suffix = AL, За время в игре
+        .desc = Казалось бы, обычные туфли, но они покрыты недешевым лаком. Ничего не жалко для юристов Avensis Legal.

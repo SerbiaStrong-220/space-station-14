@@ -38,3 +38,5 @@ stamp-component-stamped-name-DoAP = Департамент защиты акти
 stamp-component-stamped-name-blue-shield = Синий Щит
 
 stamp-component-stamped-name-redwings = Красные Крылья
+
+stamp-component-stamped-name-al = Avensis Legal

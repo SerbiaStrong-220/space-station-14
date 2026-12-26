@@ -448,3 +448,36 @@
       neck:
       - state: vulpear-equipped-NECK
 
+- type: entity
+  parent: ClothingNeckPinBase
+  id: ClothingNeckAvenirPin
+  name: avenir pin
+  description: A special patch issued to commemorate the return of the Avenir station to service following repairs.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Neck/pins.rsi
+    layers:
+    - state: avenir-icon
+  - type: Clothing
+    sprite: SS220/Clothing/Neck/pins.rsi
+    clothingVisuals:
+      neck:
+      - state: avenir-equipped-NECK
+
+- type: entity
+  parent: ClothingNeckPinBase
+  id: ClothingNeckAvensisPin
+  name: avensis legal pin
+  description: A lapel pin indicating your affiliation with Avensis Legal.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Neck/pins.rsi
+    layers:
+    - state: avensis-icon
+  - type: Clothing
+    sprite: SS220/Clothing/Neck/pins.rsi
+    clothingVisuals:
+      neck:
+      - state: avensis-equipped-NECK
+

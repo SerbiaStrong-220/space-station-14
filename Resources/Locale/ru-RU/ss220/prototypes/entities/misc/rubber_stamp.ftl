@@ -27,3 +27,6 @@ ent-RubberStampRedwings = печать "Красного Крыла"
 
 ent-RubberStampChameleon = печать-хамелеон
     .desc = Синдикатная печать, способная принимать вид печатей глав станции.
+
+ent-RubberStampAL = печать Avensis Legal 
+    .desc = печать особой серии, представляющая компанию Avensis Legal. С такой игрушкой можно многого натворить.

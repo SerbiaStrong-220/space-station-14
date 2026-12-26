@@ -6,3 +6,5 @@ loadout-group-ntr-headset = ПНТ, гарнитура
 loadout-group-ntr-neck = ПНТ, шея
 loadout-group-ntr-backpack = ПНТ, рюкзак
 loadout-group-ntr-role-trinket = ПНТ, безделушки
+loadout-group-ntr-shoes = ПНТ, обувь
+loadout-group-ntr-pda = ПНТ, КПК

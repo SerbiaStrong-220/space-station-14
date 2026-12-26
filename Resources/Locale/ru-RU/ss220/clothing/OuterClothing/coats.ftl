@@ -60,3 +60,10 @@ ent-ClothingOuterCoatJanitorJRBomber = бомбер уборщика JR
 ent-ClothingOuterCoatJRSalvageTrench = плащ утилизатора JR
     .desc = Износостойкий и стильный тренч, защищающий в том числе от мелкодисперсной пыли.
     .suffix = { ent-ClothingOuterCoatDeadAnarchist.suffix }
+
+ent-ClothingOuterCoatALRepresentativeCoat = пальто уважаемого представителя AL
+    .desc = Единственное такое пальто на станции, и оно у вас, ведь вы достойны. Второго такого нет. Все благодаря Avensis Legal.
+    .suffix = AL, За время в игре
+ent-ClothingOuterCoatLawyerALCoat = дорогой пиджак юриста AL
+    .desc = Первоклассный пиджак для первоклассных юристов Avensis Legal.
+    .suffix = AL, За время в игре

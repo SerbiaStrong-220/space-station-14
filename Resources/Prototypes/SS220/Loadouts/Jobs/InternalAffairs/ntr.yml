@@ -12,6 +12,25 @@
   - !type:GroupLoadoutEffect
     proto: AdministratorSponsorTier
 
+- type: loadoutEffectGroup
+  id: AvensisLegalRepresentative
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobLawyer
+      time: 30h
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNanoTrasenRepresentative
+      time: 20h
+  sponsorTierLoadoutEffects:
+  - !type:GroupLoadoutEffect
+    proto: SeniorDevTeamTier
+  - !type:GroupLoadoutEffect
+    proto: AdministratorSponsorTier
+
 # Headset
 - type: loadout
   id: NanoTrasenRepresentativeHeadset
@@ -39,6 +58,14 @@
   equipment:
     head: ClothingHeadNTRTophat
 
+- type: loadout
+  id: AvensisLegalRepresentativeBeret
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: AvensisLegalRepresentative
+  equipment:
+    head: ClothingHeadHatALRepresentativeBeret
+
 # Jumpsuit
 - type: loadout
   id: JumpsuitNTR
@@ -53,6 +80,14 @@
     proto: NanoTrasenRepresentativeCloakShoulder
   equipment:
     neck: ClothingNeckWhiteMantleCentcomShoulder
+
+- type: loadout
+  id: AvensisLegalRepresentativeScarf
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: AvensisLegalRepresentative
+  equipment:
+    neck: ClothingNeckScarfALRepresentative
 
 # Outerclothing
 - type: loadout
@@ -74,3 +109,25 @@
   id: NanoTrasenRepresentativeFormalCoat
   equipment:
     outerClothing: ClothingOuterCoatNTRFormalCoat
+    
+- type: loadout
+  id: AvensisLegalRepresentativeCoat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: AvensisLegalRepresentative
+  equipment:
+    outerClothing: ClothingOuterCoatALRepresentativeCoat
+
+# PDA 
+- type: loadout
+  id: AvensisLegalRepresentativePDA
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: AvensisLegalRepresentative
+  equipment:
+    id: ALRepresentativePDA
+
+- type: loadout
+  id: NanoTrasenRepresentativePDA
+  equipment:
+    id: NanoTrasenRepresentativePDA

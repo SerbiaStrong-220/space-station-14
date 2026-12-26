@@ -20,9 +20,11 @@
 
 - type: startingGear
   id: LawyerGear
-  equipment:
-    shoes: ClothingShoesBootsLaceup
-    id: LawyerPDA
+#SS220-avensis-legal begin
+#  equipment:
+#    shoes: ClothingShoesBootsLaceup
+#    id: LawyerPDA
+#SS220-avensis-legal end
 #    ears: ClothingHeadsetLaw #SS220-Law Department
   inhand:
     - BriefcaseBrownFilled

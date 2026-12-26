@@ -57,9 +57,6 @@
 
 - type: startingGear
   id: NanoTrasenRepresentativeGear
-  equipment:
-    shoes: ClothingShoesBootsLaceup
-    id: NanoTrasenRepresentativePDA
   inhand:
     - BriefcaseMagistrateFilled
   storage:
