@@ -212,6 +212,12 @@ public sealed partial class DarkReaperComponent : Component
     public EntProtoId EntityToSpawnAfterConsuming = "SS220Gore";
 
     /// <summary>
+    /// Remains spawned instead of organic gore after consuming an IPC.
+    /// </summary>
+    [DataField(serverOnly: true)]
+    public EntProtoId IpcEntityToSpawnAfterConsuming = "SS220IpcScrap";
+
+    /// <summary>
     /// Probability than item in inventory slot gets dropped when target is consumed.
     /// Rolls for each inventory slot.
     /// </summary>
