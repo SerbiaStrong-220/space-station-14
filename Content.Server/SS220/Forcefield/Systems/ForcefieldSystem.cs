@@ -1,17 +1,17 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using Content.Server.SS220.Pvs;
 using Content.Shared.Damage;
 using Content.Shared.SS220.Forcefield.Components;
 using Content.Shared.SS220.Forcefield.Systems;
 using Robust.Server.GameObjects;
-using Robust.Server.GameStates;
 using Robust.Server.Player;
 using Robust.Shared;
-using Robust.Shared.Utility;
 using Robust.Shared.Configuration;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
-using System.Linq;
+using Robust.Shared.Map;
+using Robust.Shared.Enums;
 using System.Numerics;
 using Content.Shared.Damage.Systems;
 
@@ -22,35 +22,68 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
     [Dependency] private FixtureSystem _fixture = default!;
     [Dependency] private PhysicsSystem _physics = default!;
     [Dependency] private TransformSystem _transform = default!;
-    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+    [Dependency] private NavigationPvsOverrideSystem _pvs = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
 
-    private readonly Dictionary<EntityUid, List<ICommonSession>> _curPvsOverrides = [];
+    private readonly List<(ICommonSession Session, MapCoordinates Position)> _playerPositions = [];
+    private readonly HashSet<SessionPvsEntry> _desiredOverrides = [];
+    private float _pvsRange;
 
     public override void Initialize()
     {
         base.Initialize();
+
+        Subs.CVar(_configurationManager, CVars.NetMaxUpdateRange, value => _pvsRange = value, true);
 
         SubscribeLocalEvent<ForcefieldComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<ForcefieldComponent, DamageChangedEvent>(OnDamageChange);
         SubscribeLocalEvent<ForcefieldComponent, MoveEvent>(OnMove);
     }
 
+    public override void Shutdown()
+    {
+        _playerPositions.Clear();
+        _desiredOverrides.Clear();
+        _pvs.UpdateForcefieldOverrides(_desiredOverrides);
+        base.Shutdown();
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<ForcefieldComponent>();
-        while (query.MoveNext(out var uid, out var comp))
+        _desiredOverrides.Clear();
+        var query = EntityQueryEnumerator<ForcefieldComponent, TransformComponent>();
+        if (!query.MoveNext(out var uid, out var comp, out var xform))
         {
-            UpdatePvsOverride((uid, comp));
-
-            if (!comp.Params.Shape.Dirty)
-                continue;
-
-            RefreshFigure((uid, comp));
+            _pvs.UpdateForcefieldOverrides(_desiredOverrides);
+            return;
         }
+
+        // Resolve each attached player's world position once, rather than once per field.
+        _playerPositions.Clear();
+        foreach (var session in _player.Sessions)
+        {
+            if (session.Status == SessionStatus.Disconnected || session.AttachedEntity is not { } attached ||
+                !TryComp(attached, out TransformComponent? playerXform) || playerXform.MapID == MapId.Nullspace)
+            {
+                continue;
+            }
+
+            _playerPositions.Add((session, _transform.GetMapCoordinates(attached, xform: playerXform)));
+        }
+
+        do
+        {
+            if (comp.Params.Shape.Dirty)
+                RefreshFigure((uid, comp));
+
+            CollectPvsOverrides((uid, comp), xform);
+        } while (query.MoveNext(out uid, out comp, out xform));
+
+        _pvs.UpdateForcefieldOverrides(_desiredOverrides);
+        _playerPositions.Clear();
     }
 
     private void OnMapInit(Entity<ForcefieldComponent> entity, ref MapInitEvent args)
@@ -69,6 +102,11 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
 
     private void OnMove(Entity<ForcefieldComponent> entity, ref MoveEvent args)
     {
+        // Physics already updates fixture proxies on translation and reparenting. The shape's
+        // local geometry only depends on its parameters and the local rotation.
+        if (!entity.Comp.Params.Shape.Dirty && entity.Comp.Params.Shape.OwnerRotation == args.NewRotation)
+            return;
+
         RefreshFigure(entity);
     }
 
@@ -104,7 +142,7 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
         var density = forcefield.Params.Density / shapes.Count;
         for (var i = 0; i < shapes.Count; i++)
         {
-            var shape = shapes.ElementAt(i);
+            var shape = shapes[i];
             _fixture.TryCreateFixture(
             entity,
             shape,
@@ -121,46 +159,21 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
         _fixture.FixtureUpdate(entity, manager: fixtures);
     }
 
-    private void UpdatePvsOverride(Entity<ForcefieldComponent> entity)
+    private void CollectPvsOverrides(Entity<ForcefieldComponent> entity, TransformComponent xform)
     {
-        var pvsRange = _configurationManager.GetCVar(CVars.NetMaxUpdateRange);
+        if (xform.MapID == MapId.Nullspace || _playerPositions.Count == 0)
+            return;
+
         var invWorldMatrix = _transform.GetInvWorldMatrix(entity);
-        var curOverrides = _curPvsOverrides.GetOrNew(entity);
-
-        foreach (var session in _player.Sessions)
+        foreach (var (session, position) in _playerPositions)
         {
-            var attachedEnt = session.AttachedEntity;
-            if (attachedEnt is null)
+            if (position.MapId != xform.MapID)
                 continue;
 
-            var entMapCoords = _transform.GetMapCoordinates(attachedEnt.Value);
-            var forcefieldMapCoords = _transform.GetMapCoordinates(entity);
-
-            if (forcefieldMapCoords.MapId != entMapCoords.MapId)
-                continue;
-
-            var entLocalPos = Vector2.Transform(entMapCoords.Position, invWorldMatrix);
-            var inPvs = entity.Comp.Params.Shape.InRange(entLocalPos, pvsRange);
-
-            if (inPvs)
-            {
-                if (!curOverrides.Contains(session))
-                {
-                    _pvsOverride.AddSessionOverride(entity, session);
-                    curOverrides.Add(session);
-                }
-            }
-            else
-            {
-                if (curOverrides.Contains(session))
-                {
-                    _pvsOverride.RemoveSessionOverride(entity, session);
-                    curOverrides.Remove(session);
-                }
-            }
+            var localPosition = Vector2.Transform(position.Position, invWorldMatrix);
+            if (entity.Comp.Params.Shape.InRange(localPosition, _pvsRange))
+                _desiredOverrides.Add(new SessionPvsEntry(entity.Owner, session));
         }
-
-        _curPvsOverrides.TryAdd(entity.Owner, curOverrides);
     }
 }
 
