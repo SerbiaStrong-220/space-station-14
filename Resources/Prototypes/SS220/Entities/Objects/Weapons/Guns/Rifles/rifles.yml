@@ -21,6 +21,4 @@
     - FullAuto
     - SemiAuto
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
-      params:
-        volume: -4
+      path: /Audio/SS220/Weapons/Guns/Gunshots/rifle_silencer_shot.ogg
