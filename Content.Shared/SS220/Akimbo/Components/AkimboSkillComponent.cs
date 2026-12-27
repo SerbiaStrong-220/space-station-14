@@ -13,6 +13,9 @@ public sealed partial class AkimboSkillComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public int Level;
+
+    [DataField]
+    public EntityUid? UserUid;
 }
 
 [ByRefEvent]

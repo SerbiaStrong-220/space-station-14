@@ -19,6 +19,7 @@ public sealed partial class AkimboSkillSystem : SkillEntitySystem
         if (!ResolveExperienceEntityFromSkillEntity(ent, out var user))
             return;
 
+        ent.Comp.UserUid = user;
         EnsureComp<AkimboOwnerComponent>(user.Value, out var ownerComp);
         ownerComp.Level = ent.Comp.Level;
 
@@ -28,9 +29,7 @@ public sealed partial class AkimboSkillSystem : SkillEntitySystem
 
     private void OnCompRemove(Entity<AkimboSkillComponent> ent, ref ComponentRemove args)
     {
-        if (!ResolveExperienceEntityFromSkillEntity(ent, out var user))
-            return;
-
-        RemComp<AkimboOwnerComponent>(user.Value);
+        if (ent.Comp.UserUid != null)
+            RemComp<AkimboOwnerComponent>(ent.Comp.UserUid.Value);
     }
 }

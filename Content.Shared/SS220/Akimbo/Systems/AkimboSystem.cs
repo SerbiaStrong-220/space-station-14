@@ -73,11 +73,13 @@ public sealed partial class AkimboSystem : EntitySystem
 
     private void OnIgnoreAkimboShutdown(Entity<IgnoreAkimboLevelComponent> ent, ref ComponentShutdown args)
     {
+        UpdateAction(ent);
         RefreshAkimboModifiers(ent);
     }
 
     private void OnIgnoreAkimboInit(Entity<IgnoreAkimboLevelComponent> ent, ref ComponentInit args)
     {
+        UpdateAction(ent);
         RefreshAkimboModifiers(ent);
     }
 
@@ -129,6 +131,7 @@ public sealed partial class AkimboSystem : EntitySystem
 
         args.MinAngle = (args.MinAngle + ent.Comp.MinAngle) * ent.Comp.SpreadMultiplier;
         args.MaxAngle = (args.MaxAngle + ent.Comp.MaxAngle) * ent.Comp.SpreadMultiplier;
+        args.FireRate *= ent.Comp.FireRateMultiplier;
     }
 
     private void OnRequestShoot(RequestShootEvent ev, EntitySessionEventArgs args)
@@ -136,10 +139,13 @@ public sealed partial class AkimboSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } user)
             return;
 
-        if (!TryGetEntity(ev.Gun, out _))
+        if (!TryGetEntity(ev.Gun, out var gun))
             return;
 
         if (!TryComp<AkimboOwnerComponent>(user, out var ownerComp))
+            return;
+
+        if (!TryComp<AkimboComponent>(gun, out var mainAkimboComp))
             return;
 
         if (!ownerComp.IsOn)
