@@ -166,7 +166,13 @@ public sealed partial class SingleUsePackageSystem : EntitySystem
                 continue;
             }
 
-            _hands.PickupOrDrop(user, item);
+            if (user == null)
+                continue;
+
+            if (_hands.TryPickupAnyHand(user.Value, item))
+                continue;
+
+            _transform.DropNextTo(item, ent.Owner);
         }
     }
 }
