@@ -6,6 +6,10 @@ namespace Content.Shared.SS220.Atmos;
 /// An event that occurs before barotrauma damage is dealt.
 /// </summary>
 [ByRefEvent]
-public sealed partial class BarotraumaDamageAttemptEvent : CancellableEntityEventArgs
+public record struct BarotraumaDamageAttemptEvent(bool Cancelled = false)
 {
+    public void Cancel()
+    {
+        Cancelled = true;
+    }
 }
