@@ -135,11 +135,14 @@ public sealed partial class SponsorGiftSystem : EntitySystem
             if (_prototype.TryIndex(schedule.Prototype, out var prototype) &&
                 prototype.TryGetComponent<SponsorGiftComponent>(out var gift, Factory))
             {
-                if (TryGetRewardWeights(gift, out var weights))
+                if (!TryGetRewardWeights(gift, out var weights))
                 {
-                    schedule.PreparedRewardWeights = weights;
-                    schedule.PreparedRewardExclusions = new HashSet<EntProtoId>(gift.ExcludedRewards);
+                    Log.Error($"No eligible rewards for {schedule.Prototype} on {ToPrettyString(station.Owner)}.");
+                    return 0;
                 }
+
+                schedule.PreparedRewardWeights = weights;
+                schedule.PreparedRewardExclusions = new HashSet<EntProtoId>(gift.ExcludedRewards);
             }
 
             var spawned = 0;
