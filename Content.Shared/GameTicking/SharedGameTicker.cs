@@ -68,6 +68,17 @@ namespace Content.Shared.GameTicking
     [Serializable, NetSerializable]
     public sealed class TickerJoinGameEvent : EntityEventArgs
     {
+        //SS220-critical-heartbeat begin
+        /// <summary>
+        /// True when joining or reconnecting after the server has ended the round.
+        /// </summary>
+        public bool RoundEnded { get; }
+
+        public TickerJoinGameEvent(bool roundEnded)
+        {
+            RoundEnded = roundEnded;
+        }
+        //SS220-critical-heartbeat end
     }
 
     [Serializable, NetSerializable]

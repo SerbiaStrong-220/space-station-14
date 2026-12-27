@@ -7,12 +7,15 @@ using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.StatusEffectNew;
+using Content.Shared.Traits.Assorted;
 using Robust.Client.Audio;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
 using Robust.Client.State;
 using Robust.Shared.Audio;
-using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Client.SS220.Audio;
 
@@ -28,13 +31,15 @@ public sealed partial class CriticalHeartbeatSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private MobThresholdSystem _thresholds = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private IResourceCache _resources = default!;
 
     // HumanHealth severity 4 uses MathF.Round(4 * damage / critThreshold).
     private const float StartHealthFraction = 0.875f;
     private const float SlowBeatSeconds = 1.0f;
     private const float FastBeatSeconds = 0.45f;
     private static readonly TimeSpan EvaluationInterval = TimeSpan.FromSeconds(0.1);
-    private static readonly SoundPathSpecifier Beat = new("/Audio/SS220/Effects/CriticalHeartbeat/heartbeat.ogg");
+    private static readonly ResPath BeatPath = new("/Audio/SS220/Effects/Heartbeat/heartbeat.ogg");
 
     private EntityUid? _subject;
     private EntityUid? _stream;
@@ -56,7 +61,7 @@ public sealed partial class CriticalHeartbeatSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent args) => _roundEnded = true;
 
-    private void OnJoinGame(TickerJoinGameEvent args) => _roundEnded = false;
+    private void OnJoinGame(TickerJoinGameEvent args) => _roundEnded = args.RoundEnded;
 
     public override void Shutdown()
     {
@@ -67,23 +72,32 @@ public sealed partial class CriticalHeartbeatSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         // Audio scheduling outside prediction avoids replaying sounds during rollback.
-        if (_roundEnded || _timing.Paused || _state.CurrentState is not GameplayState ||
-            _player.LocalEntity is not { } uid || TerminatingOrDeleted(uid) ||
-            !TryComp<MobStateComponent>(uid, out var mob) ||
-            mob.CurrentState is not (MobState.Alive or MobState.Critical) ||
-            MetaData(uid).EntityPaused)
+        if (_roundEnded || _timing.Paused || _state.CurrentState is not GameplayState)
         {
             ResetPlayback();
             return;
         }
 
-        var now = _timing.RealTime;
+        if (_player.LocalEntity is not { } uid || TerminatingOrDeleted(uid) || MetaData(uid).EntityPaused)
+        {
+            ResetPlayback();
+            return;
+        }
+
+        if (!TryComp<MobStateComponent>(uid, out var mob) ||
+            mob.CurrentState is not (MobState.Alive or MobState.Critical))
+        {
+            ResetPlayback();
+            return;
+        }
+
         if (_subject != uid)
         {
             ResetPlayback();
             _subject = uid;
         }
 
+        var now = _timing.RealTime;
         if (now >= _nextEvaluation)
         {
             _nextEvaluation = now + EvaluationInterval;
@@ -97,7 +111,9 @@ public sealed partial class CriticalHeartbeatSystem : EntitySystem
         // protects against overlap on pause, delayed playback or timing changes.
         _stream = _audio.Stop(_stream);
         var volume = MathHelper.Lerp(-2f, 0f, _urgency);
-        _stream = _audio.PlayGlobal(Beat, Filter.Local(), false, AudioParams.Default.WithVolume(volume))?.Entity;
+        // The AudioStream overload is local-only without a recorded global-audio replay event.
+        if (_resources.TryGetResource<AudioResource>(BeatPath, out var beat))
+            _stream = _audio.PlayGlobal(beat.AudioStream, null, AudioParams.Default.WithVolume(volume))?.Entity;
         _nextBeat = now + TimeSpan.FromSeconds(MathHelper.Lerp(SlowBeatSeconds, FastBeatSeconds, _urgency));
     }
 
@@ -105,8 +121,19 @@ public sealed partial class CriticalHeartbeatSystem : EntitySystem
     {
         if (!TryComp<DamageableComponent>(uid, out var damageable) ||
             !TryComp<MobThresholdsComponent>(uid, out var thresholds) ||
-            !thresholds.ShowOverlays ||
-            !_thresholds.TryGetThresholdForState(uid, MobState.Critical, out var crit, thresholds) ||
+            !thresholds.ShowOverlays)
+        {
+            StopBeat();
+            return;
+        }
+
+        if (state == MobState.Alive && _statusEffects.TryEffectsWithComp<PainNumbnessStatusEffectComponent>(uid, out _))
+        {
+            StopBeat();
+            return;
+        }
+
+        if (!_thresholds.TryGetThresholdForState(uid, MobState.Critical, out var crit, thresholds) ||
             !_thresholds.TryGetDeadThreshold(uid, out var dead, thresholds))
         {
             StopBeat();
