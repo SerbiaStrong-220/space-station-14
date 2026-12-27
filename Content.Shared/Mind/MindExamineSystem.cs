@@ -39,7 +39,7 @@ public sealed class MindExamineSystem : EntitySystem
         if (state is MindState.Catatonic or MindState.Irrecoverable)
         {
             // Previous bodies are tracked only on the server. Do not predict an irreversible loss.
-            var canReturn = _net.IsClient && !IsClientSide(ent.Owner);
+            var canReturn = _net.IsClient && _net.IsConnected && !IsClientSide(ent.Owner);
             if (!_net.IsClient)
             {
                 var ev = new MindBodyReturnabilityEvent();
