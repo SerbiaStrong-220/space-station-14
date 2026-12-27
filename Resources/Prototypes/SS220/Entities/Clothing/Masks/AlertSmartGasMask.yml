@@ -1,9 +1,7 @@
 - type: alertSmartGasMask
   id: AlertSmartGasMaskSupport
   name: alert-smart-gas-mask-support
-  icon:
-    sprite: SS220/Interface/Actions/smart_gas_mask.rsi
-    state: backup
+  icon: Interface/Actions/harmOff.png
   notificationType: Support
   locIdMessage: ["smartgasmask-support-message"]
   coolDown: 120
@@ -11,9 +9,7 @@
 - type: alertSmartGasMask
   id: AlertSmartGasMaskHalt
   name: alert-smart-gas-mask-halt
-  icon: 
-    sprite: Clothing/Mask/gassecurity.rsi
-    state: icon
+  icon: Interface/AdminActions/pause.png
   notificationType: Halt
   alertSound: /Audio/SS220/Items/SmartGasMask/sound_voice_complionator_halt.ogg
   locIdMessage: ["smartgasmask-halt-message-1", "smartgasmask-halt-message-2", "smartgasmask-halt-message-3"]
@@ -22,9 +18,7 @@
 - type: alertSmartGasMask
   id: AlertSmartGasMaskERTSupport
   name: alert-smart-gas-mask-ert-support
-  icon:
-    sprite: SS220/Interface/Actions/smart_gas_mask.rsi
-    state: backup
+  icon: Interface/Actions/harmOff.png
   notificationType: Support
   locIdMessage: ["smartgasmask-ert-support-message"]
   coolDown: 120
@@ -33,8 +27,8 @@
   id: AlertSmartGasMaskDown
   name: alert-smart-gas-mask-down
   icon:
-    sprite: SS220/Interface/Actions/smart_gas_mask.rsi
-    state: down
+    sprite: Interface/Alerts/stunnable.rsi
+    state: knocked-down
   notificationType: Say
   locIdMessage: ["smartgasmask-down-message-1", "smartgasmask-down-message-2"]
   coolDown: 10
