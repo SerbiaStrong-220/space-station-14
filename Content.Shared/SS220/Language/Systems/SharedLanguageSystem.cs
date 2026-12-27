@@ -97,7 +97,7 @@ public abstract partial class SharedLanguageSystem : EntitySystem
     /// <summary>
     /// Adds languages granted by encryption keys. They allow the entity to understand but not speak them.
     /// </summary>
-    public void SetEncryptionKeyLanguages(Entity<LanguageComponent> ent, IEnumerable<ProtoId<LanguagePrototype>> languageIds)
+    internal void SetEncryptionKeyLanguages(Entity<LanguageComponent> ent, IEnumerable<ProtoId<LanguagePrototype>> languageIds)
     {
         var languages = new HashSet<ProtoId<LanguagePrototype>>();
         foreach (var languageId in languageIds)
