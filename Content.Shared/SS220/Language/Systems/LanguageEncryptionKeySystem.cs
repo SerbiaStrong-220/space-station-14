@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind.Components;
 using Content.Shared.Radio.Components;
@@ -14,6 +15,7 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
 {
     [Dependency] private SharedLanguageSystem _language = default!;
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -36,7 +38,7 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!TryGetWearer(args.Container.Owner, out var wearer))
             return;
 
-        RefreshKeyLanguages(wearer.Value, args.Container.Owner);
+        RefreshKeyLanguages(wearer.Value);
     }
 
     private void OnKeyRemoved(Entity<LanguageEncryptionKeyComponent> ent, ref EntGotRemovedFromContainerMessage args)
@@ -47,21 +49,27 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!TryGetWearer(args.Container.Owner, out var wearer))
             return;
 
-        RefreshKeyLanguages(wearer.Value, args.Container.Owner);
+        RefreshKeyLanguages(wearer.Value);
     }
 
     private void OnEquipped(GotEquippedEvent args)
     {
-        if (!HasComp<HeadsetComponent>(args.Equipment))
+        if (!TryComp<HeadsetComponent>(args.Equipment, out var headset) ||
+            !args.SlotFlags.HasFlag(headset.RequiredSlot))
+        {
             return;
+        }
 
-        RefreshKeyLanguages(args.EquipTarget, args.Equipment);
+        RefreshKeyLanguages(args.EquipTarget);
     }
 
     private void OnUnequipped(GotUnequippedEvent args)
     {
-        if (!HasComp<HeadsetComponent>(args.Equipment))
+        if (!TryComp<HeadsetComponent>(args.Equipment, out var headset) ||
+            !args.SlotFlags.HasFlag(headset.RequiredSlot))
+        {
             return;
+        }
 
         RefreshKeyLanguages(args.EquipTarget);
     }
@@ -71,7 +79,7 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         RefreshKeyLanguages(ent.Owner);
     }
 
-    private void RefreshKeyLanguages(EntityUid wearer, EntityUid? changedHolder = null)
+    private void RefreshKeyLanguages(EntityUid wearer)
     {
         if (!TryComp<LanguageComponent>(wearer, out var langComp))
             return;
@@ -79,8 +87,19 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         var languages = new HashSet<ProtoId<LanguagePrototype>>();
         CollectKeyLanguages(wearer, languages);
 
-        if (changedHolder is { } holder && holder != wearer)
-            CollectKeyLanguages(holder, languages);
+        if (_inventory.TryGetContainerSlotEnumerator(wearer, out var slots))
+        {
+            while (slots.NextItem(out var item, out var slot))
+            {
+                if (!TryComp<HeadsetComponent>(item, out var headset) ||
+                    !slot.SlotFlags.HasFlag(headset.RequiredSlot))
+                {
+                    continue;
+                }
+
+                CollectKeyLanguages(item, languages);
+            }
+        }
 
         _language.SetEncryptionKeyLanguages((wearer, langComp), languages);
     }
