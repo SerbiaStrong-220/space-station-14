@@ -26,9 +26,9 @@ public sealed partial class PinpointerSystem : EntitySystem
     private readonly Dictionary<MapId, HashSet<TrackedItem>> _crewLists = [];
     private readonly Dictionary<MapId, HashSet<TrackedItem>> _itemLists = [];
     private readonly Dictionary<Type, HashSet<TrackedItem>> _componentLists = [];
-    private readonly Dictionary<(MapId Map, string Dna), EntityUid> _dnaTargets = [];
+    private readonly Dictionary<(MapId Map, string Dna), EntityUid?> _dnaTargets = [];
+    private readonly List<EntityUid> _pendingDnaSearches = [];
     private readonly HashSet<TrackedItem> _emptyList = [];
-    private bool _dnaCollected;
 
     public override void Initialize()
     {
@@ -54,28 +54,75 @@ public sealed partial class PinpointerSystem : EntitySystem
                 continue;
 
             pinpointer.NextUpdate = curTime + pinpointer.UpdateInterval;
-            if (pinpointer.Mode == PinpointerMode.Dna && pinpointer.IsActive &&
-                pinpointer.DnaToTrack is { Length: > 0 } dna &&
-                (pinpointer.Target is not { } target || TerminatingOrDeleted(target)))
+            if (TryGetDnaSearch((uid, pinpointer), out var key))
             {
-                SetDnaTarget((uid, pinpointer), dna, GetDnaTarget(Transform(uid).MapID, dna));
+                _pendingDnaSearches.Add(uid);
+                _dnaTargets.TryAdd(key, null);
+                continue;
             }
 
-            if (pinpointer.Mode == PinpointerMode.Item && pinpointer.TrackedByDnaEntity is { } tracked && TerminatingOrDeleted(tracked))
-                pinpointer.TrackedByDnaEntity = null;
+            RefreshPinpointer(uid, pinpointer, ui);
+        }
 
-            // Tracking must remain independent of UI visibility and cached UI contents.
-            if (pinpointer.Target is { } selected && !IsTargetValid((uid, pinpointer), selected))
+        if (_pendingDnaSearches.Count != 0)
+        {
+            CollectDnaTargets();
+            foreach (var pending in _pendingDnaSearches)
             {
-                _pinpointer.SetTarget(uid, null);
-                _pinpointer.SetActive(uid, false);
+                if (TerminatingOrDeleted(pending) || !TryComp<PinpointerComponent>(pending, out var pendingPinpointer) ||
+                    !TryComp<UserInterfaceComponent>(pending, out var pendingUi) ||
+                    !_uiSystem.HasUi(pending, PinpointerUIKey.Key, pendingUi))
+                {
+                    continue;
+                }
+
+                // Recheck the request before applying a result collected earlier in this batch.
+                if (TryGetDnaSearch((pending, pendingPinpointer), out var pendingKey))
+                {
+                    if (!_dnaTargets.TryGetValue(pendingKey, out var target))
+                        target = FindDnaTarget(pendingKey.Map, pendingKey.Dna);
+
+                    SetDnaTarget((pending, pendingPinpointer), pendingKey.Dna, target);
+                }
+
+                RefreshPinpointer(pending, pendingPinpointer, pendingUi);
             }
 
-            if (_uiSystem.IsUiOpen((uid, ui), PinpointerUIKey.Key))
-                UpdateUserInterface((uid, pinpointer));
+            _pendingDnaSearches.Clear();
+            _dnaTargets.Clear();
         }
 
         ClearSnapshots();
+    }
+
+    private bool TryGetDnaSearch(Entity<PinpointerComponent> ent, out (MapId Map, string Dna) key)
+    {
+        key = default;
+        if (ent.Comp.Mode != PinpointerMode.Dna || !ent.Comp.IsActive ||
+            ent.Comp.DnaToTrack is not { Length: > 0 } dna ||
+            (ent.Comp.Target is { } target && !TerminatingOrDeleted(target)))
+        {
+            return false;
+        }
+
+        key = (Transform(ent).MapID, dna);
+        return true;
+    }
+
+    private void RefreshPinpointer(EntityUid uid, PinpointerComponent pinpointer, UserInterfaceComponent ui)
+    {
+        if (pinpointer.Mode == PinpointerMode.Item && pinpointer.TrackedByDnaEntity is { } tracked && TerminatingOrDeleted(tracked))
+            pinpointer.TrackedByDnaEntity = null;
+
+        // Tracking must remain independent of UI visibility and cached UI contents.
+        if (pinpointer.Target is { } selected && !IsTargetValid((uid, pinpointer), selected))
+        {
+            _pinpointer.SetTarget(uid, null);
+            _pinpointer.SetActive(uid, false);
+        }
+
+        if (_uiSystem.IsUiOpen((uid, ui), PinpointerUIKey.Key))
+            UpdateUserInterface((uid, pinpointer));
     }
 
     private void OnUiOpened(Entity<PinpointerComponent> ent, ref BoundUIOpenedEvent args)
@@ -100,8 +147,6 @@ public sealed partial class PinpointerSystem : EntitySystem
         _crewLists.Clear();
         _itemLists.Clear();
         _componentLists.Clear();
-        _dnaTargets.Clear();
-        _dnaCollected = false;
     }
 
     // Use the same eligibility conditions as the suit-sensor status path, but only read
@@ -327,20 +372,35 @@ public sealed partial class PinpointerSystem : EntitySystem
         return null;
     }
 
-    private EntityUid? GetDnaTarget(MapId map, string dna)
+    /// <summary>
+    /// Resolve only the requested map/DNA pairs in this batch, retaining the first match
+    /// in normal entity-query order. A single distinct request keeps the early-exit search.
+    /// </summary>
+    private void CollectDnaTargets()
     {
-        if (!_dnaCollected)
+        if (_dnaTargets.Count == 1)
         {
-            _dnaCollected = true;
-            var query = EntityQueryEnumerator<DnaComponent, TransformComponent>();
-            while (query.MoveNext(out var uid, out var comp, out var transform))
+            foreach (var key in _dnaTargets.Keys)
             {
-                if (!string.IsNullOrEmpty(comp.DNA))
-                    _dnaTargets.TryAdd((transform.MapID, comp.DNA), uid);
+                _dnaTargets[key] = FindDnaTarget(key.Map, key.Dna);
+                return;
             }
         }
 
-        return _dnaTargets.TryGetValue((map, dna), out var target) ? target : null;
+        var remaining = _dnaTargets.Count;
+        var query = EntityQueryEnumerator<DnaComponent, TransformComponent>();
+        while (remaining > 0 && query.MoveNext(out var uid, out var comp, out var transform))
+        {
+            if (string.IsNullOrEmpty(comp.DNA))
+                continue;
+
+            var key = (transform.MapID, comp.DNA);
+            if (!_dnaTargets.TryGetValue(key, out var target) || target != null)
+                continue;
+
+            _dnaTargets[key] = uid;
+            remaining--;
+        }
     }
 
     private void SetDnaTarget(Entity<PinpointerComponent> ent, string dna, EntityUid? target)
