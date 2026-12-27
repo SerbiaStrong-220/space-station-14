@@ -2,7 +2,9 @@ using System.Numerics;
 using Content.Shared.Emp; // SS220 MalfAI
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.StationAi;
+using Content.Shared.SS220.Silicons.StationAi;
 using Robust.Shared.Containers;
+using Robust.Shared.GameStates;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Threading;
@@ -62,6 +64,7 @@ public sealed class StationAiVisionSystem : EntitySystem
         _visionQuery = GetEntityQuery<StationAiVisionComponent>();
 
         SubscribeLocalEvent<StationAiVisionComponent, ComponentInit>(OnVisionInit);
+        SubscribeLocalEvent<StationAiVisionComponent, AfterAutoHandleStateEvent>(OnVisionState); //SS220-station-ai-vision-expansion-optimization
         SubscribeLocalEvent<StationAiVisionComponent, ComponentShutdown>(OnVisionShutdown);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotInsertedIntoContainerMessage>(OnVisionInserted);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotRemovedFromContainerMessage>(OnVisionRemoved);
@@ -86,11 +89,15 @@ public sealed class StationAiVisionSystem : EntitySystem
     {
         if (_container.IsEntityInContainer(ent))
             _containedSeeds.Add(ent);
+
+        RefreshExpansionSource(ent); //SS220-station-ai-vision-expansion-optimization
     }
 
     private void OnVisionShutdown(Entity<StationAiVisionComponent> ent, ref ComponentShutdown args)
     {
         _containedSeeds.Remove(ent);
+        RemComp<StationAiExtendedVisionComponent>(ent); //SS220-station-ai-vision-expansion-optimization
+        _expansionCachedAt = TimeSpan.MinValue; //SS220-station-ai-vision-expansion-optimization
     }
 
     private void OnVisionInserted(Entity<StationAiVisionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
@@ -104,6 +111,26 @@ public sealed class StationAiVisionSystem : EntitySystem
     }
     // SS220-taperecorder-bodycam end
 
+    //SS220-station-ai-vision-expansion-optimization begin
+    private void OnVisionState(Entity<StationAiVisionComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        RefreshExpansionSource(ent);
+    }
+
+    /// <summary>
+    /// Updates the local index of cameras whose range can exceed the default search margin.
+    /// </summary>
+    public void RefreshExpansionSource(Entity<StationAiVisionComponent> ent)
+    {
+        if (ent.Comp.Range > 7.5f)
+            EnsureComp<StationAiExtendedVisionComponent>(ent);
+        else
+            RemComp<StationAiExtendedVisionComponent>(ent);
+
+        _expansionCachedAt = TimeSpan.MinValue;
+    }
+    //SS220-station-ai-vision-expansion-optimization end
+
     /// <summary>
     /// Returns the search margin needed to include active vision sources on this grid.
     /// </summary>
@@ -112,8 +139,10 @@ public sealed class StationAiVisionSystem : EntitySystem
         if (_expansionCachedAt != _timing.CurTime)
         {
             _expansionByGrid.Clear();
-            var query = EntityQueryEnumerator<StationAiVisionComponent, TransformComponent>();
-            while (query.MoveNext(out var uid, out var vision, out var xform))
+            //SS220-station-ai-vision-expansion-optimization begin
+            var query = EntityQueryEnumerator<StationAiExtendedVisionComponent, StationAiVisionComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out _, out var vision, out var xform))
+            //SS220-station-ai-vision-expansion-optimization end
             {
                 if (!vision.Enabled
                     || xform.GridUid is not { } seedGrid

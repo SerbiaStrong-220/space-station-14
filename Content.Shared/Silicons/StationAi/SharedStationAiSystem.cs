@@ -673,6 +673,7 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         comp.Occluded = false;
         if (range > comp.Range)
             comp.Range = range;
+        _vision.RefreshExpansionSource((uid, comp)); //SS220-station-ai-vision-expansion-optimization
         Dirty(uid, comp);
     }
     // SS220 MalfAI end

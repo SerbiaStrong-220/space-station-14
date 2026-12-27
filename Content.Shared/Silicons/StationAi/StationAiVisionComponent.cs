@@ -6,7 +6,7 @@ namespace Content.Shared.StationAi;
 /// <summary>
 /// Attached to entities that grant vision to the station AI, such as cameras.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, Access(typeof(SharedStationAiSystem))]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), Access(typeof(SharedStationAiSystem))] //SS220-station-ai-vision-expansion-optimization
 public sealed partial class StationAiVisionComponent : Component
 {
     /// <summary>
