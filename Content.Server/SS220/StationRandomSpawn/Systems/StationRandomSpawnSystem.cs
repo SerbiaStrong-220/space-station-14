@@ -72,8 +72,11 @@ public sealed partial class StationRandomSpawnSystem : EntitySystem
     /// The caller owns this mutable list and must not share it between unrelated batches or prototypes.
     /// Clearance is checked for the tile, not for arbitrary large prototype-specific physics footprints.
     /// </remarks>
-    public bool TrySpawnOnStation(Entity<StationDataComponent?> station, EntProtoId prototype,
-        List<TileRef> candidates, [NotNullWhen(true)] out EntityUid? spawned)
+    public bool TrySpawnOnStation(
+        Entity<StationDataComponent?> station,
+        EntProtoId prototype,
+        List<TileRef> candidates,
+        [NotNullWhen(true)] out EntityUid? spawned)
     {
         spawned = null;
         if (!Resolve(station.Owner, ref station.Comp, false) || !HasComp<StationEventEligibleComponent>(station))
