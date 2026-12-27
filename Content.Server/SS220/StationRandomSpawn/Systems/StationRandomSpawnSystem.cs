@@ -30,7 +30,9 @@ public sealed partial class StationRandomSpawnSystem : EntitySystem
     /// with <see cref="TryGetSpawnTiles"/> and reuse the overload taking that list instead of rescanning grids.
     /// Raises <see cref="StationRandomSpawnAttemptEvent"/> before placement and never falls back to another station.
     /// </summary>
-    public bool TrySpawnOnStation(Entity<StationDataComponent?> station, EntProtoId prototype,
+    public bool TrySpawnOnStation(
+        Entity<StationDataComponent?> station,
+        EntProtoId prototype,
         [NotNullWhen(true)] out EntityUid? spawned)
     {
         spawned = null;
