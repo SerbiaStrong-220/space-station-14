@@ -13,8 +13,7 @@ namespace Content.Shared.SS220.CriminalRecords;
 
 public abstract partial class SharedCriminalRecordSystem : EntitySystem
 {
-    [Dependency] private AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCards = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private InventorySystem _inventory = default!;
 
@@ -46,20 +45,9 @@ public abstract partial class SharedCriminalRecordSystem : EntitySystem
         if (!scannerOn)
             return;
 
-        CriminalRecord? record = null;
-
-        if (_accessReader.FindAccessItemsInventory(ent.Owner, out var items))
-        {
-            foreach (var item in items)
-            {
-                if (!_idCards.TryGetIdCard(item, out var card) ||
-                    card.Comp.CurrentSecurityRecord is not { } currentRecord)
-                    continue;
-
-                record = currentRecord;
-                break;
-            }
-        }
+        var record = _idCards.TryFindIdCard(ent.Owner, out var card)
+            ? card.Comp.CurrentSecurityRecord
+            : null;
 
         //SS220 Criminal-Records begin
         if (record != null)

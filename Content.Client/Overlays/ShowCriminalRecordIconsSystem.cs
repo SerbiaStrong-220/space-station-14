@@ -9,11 +9,12 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Overlays;
 
-public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCriminalRecordIconsComponent>
+public sealed partial class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCriminalRecordIconsComponent> //SS220-floppa-ss13-items
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
+    //SS220-floppa-ss13-items begin
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
+    //SS220-floppa-ss13-items end
 
     public override void Initialize()
     {
@@ -33,20 +34,11 @@ public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCrimi
         // if (_prototype.TryIndex<StatusIconPrototype>(component.StatusIcon.Id, out var iconPrototype))
         //     ev.StatusIcons.Add(iconPrototype);
 
-        string? securityRecordType = null;
-        if (_accessReader.FindAccessItemsInventory(uid, out var items))
-        {
-            foreach (var item in items)
-            {
-                //SS220-floppa-ss13-items begin
-                if (!_idCards.TryGetIdCard(item, out var card))
-                    continue;
-
-                securityRecordType = card.Comp.CurrentSecurityRecord?.RecordType;
-                break;
-                //SS220-floppa-ss13-items end
-            }
-        }
+        //SS220-floppa-ss13-items begin
+        var securityRecordType = _idCards.TryFindIdCard(uid, out var card)
+            ? card.Comp.CurrentSecurityRecord?.RecordType
+            : null;
+        //SS220-floppa-ss13-items end
 
         if (securityRecordType != null)
         {
