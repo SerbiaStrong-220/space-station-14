@@ -36,7 +36,7 @@ public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSys
     private static Regex GUAPattern = new Regex(@"(gu)(a)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex ANDPattern = new Regex(@"\b(\s)(and)(\s)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex TOMYPattern = new Regex(@"(to|my)\s", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    private static Regex ProperNouns = new Regex(@"(ratvar)|(nezbere)|(sevtuq)|(nzcrentr)|(inath-neq)|(ратвар)", RegexOptions.Compiled | RegexOptions.IgnoreCase); //SS220-cogchamp-accent
+    private static readonly Regex ProperNouns = new Regex(@"(?<![\p{L}\p{M}\p{N}_])(?:ratvar|nezbere|sevtuq|nzcrentr|inath-neq|ратвар)(?![\p{L}\p{M}\p{N}_])", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); //SS220-cogchamp-accent
     private const string RussianAlphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"; //SS220-cogchamp-accent
 
     public override void Initialize()
@@ -65,12 +65,29 @@ public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSys
     }
     //SS220-cogchamp-accent end
 
-    private string Translate(string message)
+    //SS220-cogchamp-accent begin
+    private static string Translate(string message)
     {
-        var ruleTranslation = message;
-        var finalMessage = new StringBuilder();
-        var newWord = new StringBuilder();
+        var finalMessage = new StringBuilder(message.Length);
+        // Identify complete names before inserting any Ratvarian hyphens, otherwise an inserted
+        // hyphen could turn part of an ordinary word into an apparent proper name.
+        var position = 0;
+        foreach (Match name in ProperNouns.Matches(message))
+        {
+            AppendTranslatedGap(finalMessage, message[position..name.Index], position != 0);
+            finalMessage.Append(name.Value);
+            position = name.Index + name.Length;
+        }
 
+        AppendTranslatedGap(finalMessage, message[position..], position != 0);
+        return finalMessage.ToString();
+    }
+
+    private static void AppendTranslatedGap(StringBuilder builder, string text, bool followsName)
+    {
+        // Keep the preceding word boundary for ANDPattern when this gap follows a proper
+        // name. The temporary prefix is removed before rotation.
+        var ruleTranslation = followsName ? "x" + text : text;
         ruleTranslation = THPattern.Replace(ruleTranslation, "$&`");
         ruleTranslation = TEPattern.Replace(ruleTranslation, "$&-");
         ruleTranslation = ETPattern.Replace(ruleTranslation, "-$&");
@@ -80,49 +97,23 @@ public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSys
         ruleTranslation = ANDPattern.Replace(ruleTranslation, "-$2-");
         ruleTranslation = TOMYPattern.Replace(ruleTranslation, "$1-");
 
-        var temp = ruleTranslation.Split(' ');
-
-        foreach (var word in temp)
-        {
-            newWord.Clear();
-
-            if (ProperNouns.IsMatch(word))
-                newWord.Append(word);
-
-            else
-            {
-                for (int i = 0; i < word.Length; i++)
-                {
-                    var letter = word[i];
-
-                    if (letter >= 97 && letter <= 122)
-                    {
-                        var letterRot = letter + 13;
-
-                        if (letterRot > 122)
-                            letterRot -= 26;
-
-                        newWord.Append((char) letterRot);
-                    }
-                    else if (letter >= 65 && letter <= 90)
-                    {
-                        var letterRot = letter + 13;
-
-                        if (letterRot > 90)
-                            letterRot -= 26;
-
-                        newWord.Append((char) letterRot);
-                    }
-                    else
-                    {
-                        newWord.Append(RotateRussianLetter(letter)); //SS220-cogchamp-accent
-                    }
-                }
-            }
-            finalMessage.Append(newWord + " ");
-        }
-        return finalMessage.ToString().Trim();
+        // Rotate the gaps directly so punctuation and whitespace survive unchanged.
+        AppendRotated(builder, ruleTranslation.AsSpan(followsName ? 1 : 0));
     }
+
+    private static void AppendRotated(StringBuilder builder, ReadOnlySpan<char> text)
+    {
+        foreach (var letter in text)
+        {
+            if (letter is >= 'a' and <= 'z')
+                builder.Append((char) ('a' + (letter - 'a' + 13) % 26));
+            else if (letter is >= 'A' and <= 'Z')
+                builder.Append((char) ('A' + (letter - 'A' + 13) % 26));
+            else
+                builder.Append(RotateRussianLetter(letter));
+        }
+    }
+    //SS220-cogchamp-accent end
 
     //SS220-cogchamp-accent start
     /// <summary>
