@@ -81,10 +81,7 @@ public sealed partial class StationRandomSpawnSystem : EntitySystem
 
         while (candidates.Count > 0)
         {
-            var index = _random.Next(candidates.Count);
-            var tile = candidates[index];
-            candidates[index] = candidates[^1];
-            candidates.RemoveAt(candidates.Count - 1);
+            var tile = candidates.RemoveSwap(_random.Next(candidates.Count));
 
             if (!TryGetSpawnCoordinates((station.Owner, station.Comp), tile, out var coordinates))
                 continue;
