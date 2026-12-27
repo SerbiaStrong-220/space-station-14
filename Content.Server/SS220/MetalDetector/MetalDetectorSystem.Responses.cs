@@ -51,31 +51,35 @@ public sealed partial class MetalDetectorSystem
             return;
 
         PlayReaction(ent, message, ent.Comp.Beep, ent.Owner, ent.Comp.ContrabandPopup, ent.Owner,
-            MetalDetectorVisualState.Alarm, feedback: true);
+            MetalDetectorVisualState.Alarm);
     }
 
     /// <summary>
     /// Secret mode: electrocutes a visitor who looks too clean.
     /// The shock itself is never skipped by the feedback cooldown; only its sound, popup and sprite are.
     /// </summary>
-    private void Punish(Entity<MetalDetectorComponent> ent, TimeSpan now, EntityUid target)
+    private bool TryShock(Entity<MetalDetectorComponent> ent, EntityUid target)
     {
         DebugTools.Assert(ent.Comp.ShockDamage > 0);
         DebugTools.Assert(ent.Comp.ShockSiemens > 0f);
 
         // Insulation does not help: the gate shocks regardless of gloves or hardsuit.
         // If the electrocution failed, show no message, flash or sound and do not start the cooldown.
-        if (!_electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ShockDamage,
-                ent.Comp.ShockDuration, true, ent.Comp.ShockSiemens, ignoreInsulation: true))
+        return _electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ShockDamage,
+            ent.Comp.ShockDuration, true, ent.Comp.ShockSiemens, ignoreInsulation: true);
+    }
+
+    private void ShockFeedback(Entity<MetalDetectorComponent> ent, TimeSpan now, EntityUid target)
+    {
+        if (!TryStartFeedback(ent, now))
             return;
 
-        var feedback = TryStartFeedback(ent, now);
         var message = RandomPhrase(ent.Comp.SecretMessages);
         if (string.IsNullOrEmpty(message))
             message = Loc.GetString(ent.Comp.ClearMessage);
 
         PlayReaction(ent, message, ent.Comp.ShockSound, target, ent.Comp.ShockPopup, target,
-            MetalDetectorVisualState.Secret, feedback);
+            MetalDetectorVisualState.Secret);
     }
 
     /// <summary>
@@ -87,16 +91,12 @@ public sealed partial class MetalDetectorSystem
         EntityUid soundTarget,
         LocId popup,
         EntityUid popupTarget,
-        MetalDetectorVisualState state,
-        bool feedback)
+        MetalDetectorVisualState state)
     {
         Say(ent, message);
 
-        if (feedback)
-        {
-            _audio.PlayPvs(sound, soundTarget);
-            _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
-        }
+        _audio.PlayPvs(sound, soundTarget);
+        _popup.PopupEntity(Loc.GetString(popup), popupTarget, PopupType.MediumCaution);
 
         SetVisualState(ent.Owner, state);
 

@@ -6,6 +6,11 @@
 # Состояния: scangate_open/scangate — обычная рамка, scangate_black_open/scangate_black — обесточенная,
 # passive/scanning/alarm — зелёный, синий и красный луч сканирования.
 
+- type: shader
+  id: MetalDetectorAmber
+  kind: source
+  path: /Textures/SS220/Shaders/metal_detector_amber.swsl
+
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
   id: MetalDetector
@@ -23,6 +28,10 @@
     - state: passive
       map: ["beam"]
       shader: unshaded
+    - state: passive
+      map: ["emergency"]
+      shader: MetalDetectorAmber
+      visible: false
     - state: scangate
       map: ["icon_closed"]
     - state: scangate_open
@@ -37,6 +46,12 @@
           Alarm: { state: alarm, visible: true }
           Secret: { state: scanning, visible: true }
           NoPower: { visible: false }
+          Off: { visible: false }
+        emergency:
+          Normal: { visible: false }
+          Alarm: { visible: false }
+          Secret: { visible: false }
+          NoPower: { visible: true }
           Off: { visible: false }
         icon_closed:
           Normal: { state: scangate }
@@ -73,7 +88,7 @@
     access: [["Security"]]
     examinationText: metaldetector-access-examination
   - type: Rotatable
-    rotateWhileAnchored: true
+    rotateWhileAnchored: false
   - type: Transform
     noRot: false
     anchored: true

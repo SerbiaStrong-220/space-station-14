@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Linq;
 using Content.Shared.Access.Components;
 using Content.Shared.Contraband;
 using Content.Shared.Ghost;
@@ -168,8 +169,8 @@ public sealed partial class MetalDetectorSystem
         {
             if (contraband)
                 SayClear(ent);
-            else
-                Punish(ent, now, target);
+            else if (TryShock(ent, target))
+                ShockFeedback(ent, now, target);
 
             return;
         }
@@ -216,6 +217,31 @@ public sealed partial class MetalDetectorSystem
         // Contacts can go stale if a fixture was regenerated; drop everything that is no longer at the gate.
         ent.Comp.Visitors.RemoveWhere(uid => TerminatingOrDeleted(uid) || !IsInRange(ent, uid));
         ent.Comp.ThrownItems.RemoveWhere(uid => TerminatingOrDeleted(uid) || !IsInRange(ent, uid));
+
+        if (ent.Comp.Mode == MetalDetectorMode.Secret)
+        {
+            // Damage can trigger contact changes. Snapshot the occupants before applying it.
+            var now = _timing.CurTime;
+            EntityUid? firstShocked = null;
+            var detected = false;
+            foreach (var visitor in ent.Comp.Visitors.ToArray())
+            {
+                if (TerminatingOrDeleted(visitor))
+                    continue;
+
+                if (HasContraband(visitor, ent.Comp))
+                    detected = true;
+                else if (TryShock(ent, visitor))
+                    firstShocked ??= visitor;
+            }
+
+            if (firstShocked is { } shocked)
+                ShockFeedback(ent, now, shocked);
+            else if (detected || ent.Comp.ThrownItems.Any(item => HasContraband(item, ent.Comp)))
+                SayClear(ent);
+
+            return;
+        }
 
         EntityUid? firstClean = null;
         foreach (var visitor in ent.Comp.Visitors)

@@ -16,8 +16,23 @@ namespace Content.Server.SS220.MetalDetector;
 /// </summary>
 public sealed partial class MetalDetectorSystem
 {
+    private void OnUnpaused(Entity<MetalDetectorComponent> ent, ref EntityUnpausedEvent args)
+    {
+        var comp = ent.Comp;
+        comp.PowerLostAt += args.PausedTime;
+        if (comp.ReactionEndsAt != TimeSpan.Zero)
+            comp.ReactionEndsAt += args.PausedTime;
+        if (comp.NextFeedback != TimeSpan.Zero)
+            comp.NextFeedback += args.PausedTime;
+        if (comp.NextGreeting != TimeSpan.Zero)
+            comp.NextGreeting += args.PausedTime;
+        if (comp.NextNoAccessPopup != TimeSpan.Zero)
+            comp.NextNoAccessPopup += args.PausedTime;
+    }
+
     private void InitializeVisuals()
     {
+        SubscribeLocalEvent<MetalDetectorComponent, EntityUnpausedEvent>(OnUnpaused);
         SubscribeLocalEvent<MetalDetectorComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<MetalDetectorComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<MetalDetectorComponent, ExaminedEvent>(OnExamined);
