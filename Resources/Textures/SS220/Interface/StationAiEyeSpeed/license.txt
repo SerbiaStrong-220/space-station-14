@@ -1,0 +1,1 @@
+scale.png, pointer.png, highlight.png, maximum.png, standard.png, minimum.png: made by RetroCringeW for SS220, EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt.

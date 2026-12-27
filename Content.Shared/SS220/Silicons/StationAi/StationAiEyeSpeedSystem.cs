@@ -1,14 +1,22 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.ActionBlocker;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Silicons.StationAi;
-using Content.Shared.SS220.Silicons.StationAi;
+using Robust.Shared.Serialization;
 
-namespace Content.Server.SS220.Silicons.StationAi;
+namespace Content.Shared.SS220.Silicons.StationAi;
+
+[Serializable, NetSerializable]
+public sealed class SetStationAiEyeSpeedEvent(float speed) : EntityEventArgs
+{
+    public float Speed { get; } = speed;
+}
 
 public sealed partial class StationAiEyeSpeedSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _blocker = default!;
     [Dependency] private SharedStationAiSystem _stationAi = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
 
@@ -16,26 +24,37 @@ public sealed partial class StationAiEyeSpeedSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeAllEvent<SetStationAiEyeSpeedEvent>(OnSetSpeed);
         SubscribeLocalEvent<StationAiEyeSpeedComponent, StationAiEyeAttachedEvent>(OnEyeAttached);
     }
 
-    public bool TrySetSpeed(EntityUid ai, float speed)
+    private void OnSetSpeed(SetStationAiEyeSpeedEvent message, EntitySessionEventArgs args)
     {
-        if (!SharedStationAiSystem.IsValidEyeSpeed(speed) ||
-            !TryComp<StationAiEyeSpeedComponent>(ai, out var component) ||
-            !TryGetEyeMovement(ai, out var eye))
-            return false;
+        if (args.SenderSession.AttachedEntity is { } ai &&
+            _blocker.CanComplexInteract(ai) &&
+            TryComp<StationAiEyeSpeedComponent>(ai, out var component))
+            SetSpeed((ai, component), message.Speed);
+    }
 
-        speed = MathF.Round(speed, StationAiEyeSpeedComponent.SpeedDecimals);
-        component.Speed = speed;
+    private void SetSpeed(Entity<StationAiEyeSpeedComponent> ai, float speed)
+    {
+        if (!float.IsFinite(speed) || speed < ai.Comp.MinSpeed || speed > ai.Comp.MaxSpeed ||
+            !TryGetEyeMovement(ai, out var eye))
+            return;
+
+        speed = Math.Clamp(MathF.Round(speed), ai.Comp.MinSpeed, ai.Comp.MaxSpeed);
+        if (ai.Comp.Speed != speed)
+        {
+            ai.Comp.Speed = speed;
+            Dirty(ai);
+        }
         ApplySpeed(eye, speed);
-        return true;
     }
 
     private void OnEyeAttached(Entity<StationAiEyeSpeedComponent> ent, ref StationAiEyeAttachedEvent args)
     {
         if (ent.Comp.Speed is { } speed)
-            TrySetSpeed(ent.Owner, speed);
+            SetSpeed(ent, speed);
     }
 
     private bool TryGetEyeMovement(EntityUid ai, out Entity<MovementSpeedModifierComponent> eye)
