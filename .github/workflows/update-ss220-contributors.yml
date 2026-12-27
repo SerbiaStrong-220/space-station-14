@@ -1,0 +1,45 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+name: Update SS220 contributors
+
+on:
+  schedule:
+    - cron: 0 0 * * 0
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ss220-contributor-credits
+  cancel-in-progress: false
+
+jobs:
+  update-credits:
+    if: github.repository == 'SerbiaStrong-220/space-station-14'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4.2.2
+        with:
+          ref: master
+          fetch-depth: 1
+
+      - name: Rebuild merged PR authors
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: Tools/dump_ss220_contributors.ps1
+
+      - name: Create or update contributors pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: Update SS220 contributors
+          title: Update SS220 contributors
+          body: |
+            This automated pull request updates the SS220 credits with authors of merged pull requests.
+          branch: automated/ss220-credits
+          delete-branch: true
+          add-paths: Resources/Credits/SS220GitHub.txt

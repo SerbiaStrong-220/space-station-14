@@ -432,9 +432,9 @@
   description: An blue armored suit that provides good protection.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusblue.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusblue.rsi #SS220-wizard-clothing-resprite
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -443,9 +443,9 @@
   description: A red armored suit that provides good protection.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusred.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusred.rsi #SS220-wizard-clothing-resprite
 
 - type: entity
   parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowSuitStorageClothing ]

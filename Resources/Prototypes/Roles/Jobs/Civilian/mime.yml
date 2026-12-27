@@ -4,11 +4,8 @@
   description: job-description-mime
   playTimeTracker: JobMime
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Civilian
-      time: 36000 # SS220-RoleTime 2
     - !type:OverallPlaytimeRequirement
-       time: 20h # SS220-RoleTime 2
+      time: 4h
   startingGear: MimeGear
   experienceDefinition: MimeRoleExperience # SS220-experience
   icon: "JobIconMime"
