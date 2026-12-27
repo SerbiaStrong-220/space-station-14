@@ -251,7 +251,7 @@ public sealed partial class SponsorGiftSystem : EntitySystem
                 AddItem(item, tier, tiers);
         }
 
-        weights = new Dictionary<EntProtoId, float>();
+        weights = [];
         foreach (var (item, tier) in tiers)
         {
             if (gift.ExcludedRewards.Contains(item))
