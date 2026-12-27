@@ -108,7 +108,9 @@ public sealed partial class StationRandomSpawnSystem : EntitySystem
     }
 
     /// <summary>Revalidates a snapshot tile against the current station membership, floor and collisions.</summary>
-    private bool TryGetSpawnCoordinates(Entity<StationDataComponent> station, TileRef tile,
+    private bool TryGetSpawnCoordinates(
+        Entity<StationDataComponent> station,
+        TileRef tile,
         out EntityCoordinates coordinates)
     {
         coordinates = default;
