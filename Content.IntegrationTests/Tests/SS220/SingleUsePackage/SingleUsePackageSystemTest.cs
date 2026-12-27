@@ -95,6 +95,14 @@ public sealed class SingleUsePackageSystemTest : GameTest
             var openable = SEntMan.System<OpenableSystem>();
             var prototypes = Pair.GetPrototypesWithComponent<SingleUsePackageComponent>(ignoreTestPrototypes: false);
             Assert.That(prototypes, Is.Not.Empty);
+
+            var paidRewards = Server.ResolveDependency<IPrototypeManager>()
+                .EnumeratePrototypes<ShlepaRewardGroupPrototype>()
+                .Where(group => group.RequiredRole >= SponsorTier.Shlopa &&
+                    group.RequiredRole <= SponsorTier.CriticalMassShlopa)
+                .SelectMany(group => group.Rewards.Keys)
+                .ToHashSet();
+
             foreach (var (prototype, _) in prototypes)
             {
                 var box = SEntMan.SpawnEntity(prototype.ID, map.GridCoords);
