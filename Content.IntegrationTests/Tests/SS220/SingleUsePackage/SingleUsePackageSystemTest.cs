@@ -240,7 +240,7 @@ public sealed class SingleUsePackageSystemTest : GameTest
                 Assert.That(SEntMan.GetComponent<TransformComponent>(reward).GridUid, Is.EqualTo(map.Grid.Owner));
             }
 
-            var count = SEntMan.EntityCount;
+            var count = CountGameplayEntities();
             SEntMan.EventBus.RaiseLocalEvent(box, new UseInHandEvent(user));
             Assert.That(CountGameplayEntities(), Is.EqualTo(count));
             Assert.That(package.Container.ContainedEntities, Is.Empty);
