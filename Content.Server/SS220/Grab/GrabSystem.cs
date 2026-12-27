@@ -40,14 +40,12 @@ public sealed partial class GrabSystem : SharedGrabSystem
         var query = EntityQueryEnumerator<ActiveGrabberComponent, GrabberComponent>();
         while (query.MoveNext(out var uid, out _, out var grabber))
         {
-            if (grabber.Grabbing is not { } grabbableUid || !Exists(grabbableUid))
+            if (grabber.Grabbing is not { } grabbableUid || TerminatingOrDeleted(grabbableUid) ||
+                !_grabbableQuery.TryComp(grabbableUid, out var grabbableComp) || grabbableComp.GrabbedBy != uid)
             {
-                RemComp<ActiveGrabberComponent>(uid);
+                BreakGrabFromGrabber((uid, grabber));
                 continue;
             }
-
-            if (!_grabbableQuery.TryComp(grabbableUid, out var grabbableComp))
-                continue;
 
             PlaceGrabbable((uid, grabber), (grabbableUid, grabbableComp));
         }
