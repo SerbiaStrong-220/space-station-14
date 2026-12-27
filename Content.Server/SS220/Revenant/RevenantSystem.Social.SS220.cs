@@ -153,7 +153,7 @@ public sealed partial class RevenantSystem
         if (target == uid || TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target) ||
             HasComp<RevenantComponent>(target) || HasComp<GhostComponent>(target) ||
             HasComp<SpectralComponent>(target) ||
-            !_mobState.IsAlive(target) || !TryComp<ActorComponent>(target, out var actor) ||
+            !(_mobState.IsAlive(target) || _mobState.IsCritical(target)) || !TryComp<ActorComponent>(target, out var actor) ||
             actor.PlayerSession.Status != SessionStatus.InGame || actor.PlayerSession.AttachedEntity != target ||
             !_harvestMind.TryGetMind(target, out _, out var mind) || mind.UserId != actor.PlayerSession.UserId ||
             _horrorContainers.IsEntityInContainer(target) ||
