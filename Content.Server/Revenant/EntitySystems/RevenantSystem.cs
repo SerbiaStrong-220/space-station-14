@@ -3,6 +3,7 @@ using Content.Server.Actions;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Store.Systems;
+using Content.Server.SS220.Revenant;
 using Content.Shared.Alert;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -49,6 +50,7 @@ public sealed partial class RevenantSystem : EntitySystem
     [Dependency] private readonly VisibilitySystem _visibility = default!;
     [Dependency] private readonly ProjectileSystem _projectile = default!; // SS220 fix
     [Dependency] private readonly TurfSystem _turf = default!;
+    [Dependency] private RevenantCounterplaySystem _counterplay = default!; //SS220-revenant-update
     public override void Initialize()
     {
         base.Initialize();
@@ -64,6 +66,10 @@ public sealed partial class RevenantSystem : EntitySystem
         SubscribeLocalEvent<RevenantComponent, GetVisMaskEvent>(OnRevenantGetVis);
 
         InitializeAbilities();
+        //SS220-revenant-update begin
+        InitializeHorrorAbilities();
+        InitializeSocialAbilities();
+        //SS220-revenant-update end
     }
 
     private void OnRevenantGetVis(Entity<RevenantComponent> ent, ref GetVisMaskEvent args)
@@ -73,6 +79,7 @@ public sealed partial class RevenantSystem : EntitySystem
 
     private void OnStartup(EntityUid uid, RevenantComponent component, ComponentStartup args)
     {
+        EnsureComp<RevenantCounterplayComponent>(uid); //SS220-revenant-update
         //update the icon
         ChangeEssenceAmount(uid, 0, component);
 
@@ -115,13 +122,13 @@ public sealed partial class RevenantSystem : EntitySystem
 
     private void OnDamage(EntityUid uid, RevenantComponent component, DamageChangedEvent args)
     {
-        if (!HasComp<CorporealComponent>(uid) || args.DamageDelta == null)
+        if (_counterplay.IsDormant(uid) || !HasComp<CorporealComponent>(uid) || args.DamageDelta == null) //SS220-revenant-update
             return;
 
         var essenceDamage = args.DamageDelta.GetTotal().Float() * component.DamageToEssenceCoefficient * -1;
         ChangeEssenceAmount(uid, essenceDamage, component);
         // SS220 revenant-stuns-damage-dealer-begin
-        if (component.StunTime is null || args.Origin is null || HasComp<MindShieldComponent>(args.Origin))
+        if (!args.DamageIncreased || component.StunTime is null || args.Origin is null || HasComp<MindShieldComponent>(args.Origin)) //SS220-revenant-update
             return;
 
         _stun.TryUpdateParalyzeDuration(args.Origin.Value, component.StunTime.Value);
@@ -130,56 +137,81 @@ public sealed partial class RevenantSystem : EntitySystem
 
     public bool ChangeEssenceAmount(EntityUid uid, FixedPoint2 amount, RevenantComponent? component = null, bool allowDeath = true, bool regenCap = false)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(uid, ref component) || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid)) //SS220-revenant-update
             return false;
 
         if (!allowDeath && component.Essence + amount <= 0)
             return false;
 
+        //SS220-revenant-update begin
         component.Essence += amount;
-        Dirty(uid, component);
-
         if (regenCap)
-            FixedPoint2.Min(component.Essence, component.EssenceRegenCap);
+            component.Essence = FixedPoint2.Min(component.Essence, component.EssenceRegenCap);
+
+        Dirty(uid, component);
+        //SS220-revenant-update end
 
         if (TryComp<StoreComponent>(uid, out var store))
             _store.UpdateUserInterface(uid, uid, store);
 
         _alerts.ShowAlert(uid, component.EssenceAlert);
 
-        if (component.Essence <= 0)
+        //SS220-revenant-update begin
+        if (component.Essence <= 0 && !_counterplay.TryEnterDormancy((uid, component)))
         {
             Spawn(component.SpawnOnDeathPrototype, Transform(uid).Coordinates);
             QueueDel(uid);
         }
+        //SS220-revenant-update end
+        return true;
+    }
+
+    //SS220-revenant-update begin
+    /// <summary>Checks an ability without consuming essence or changing manifestation.</summary>
+    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, bool popup = true)
+    {
+        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || abilityCost < 0)
+            return false;
+
+        if (_counterplay.IsSuppressed(uid))
+        {
+            if (popup)
+                _popup.PopupEntity(Loc.GetString("ss220-revenant-suppressed"), uid, uid);
+            return false;
+        }
+
+        if (component.Essence <= abilityCost)
+        {
+            if (popup)
+                _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
+            return false;
+        }
+
+        var tileref = _turf.GetTileRef(Transform(uid).Coordinates);
+        if (tileref != null && _physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+        {
+            if (popup)
+                _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
+            return false;
+        }
+
         return true;
     }
 
     private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
     {
-        if (component.Essence <= abilityCost)
-        {
-            _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
+        if (!float.IsFinite(debuffs.X) || !float.IsFinite(debuffs.Y) || debuffs.X < 0 || debuffs.Y < 0 ||
+            !CanUseAbility(uid, component, abilityCost) || !ChangeEssenceAmount(uid, -abilityCost, component, false))
             return false;
-        }
 
-        var tileref = _turf.GetTileRef(Transform(uid).Coordinates);
-        if (tileref != null)
-        {
-            if(_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
-            {
-                _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
-                return false;
-            }
-        }
-
-        ChangeEssenceAmount(uid, -abilityCost, component, false);
-
-        _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
-        _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
+        if (debuffs.Y > 0)
+            _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
+        if (debuffs.X > 0)
+            _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
 
         return true;
     }
+    //SS220-revenant-update end
 
     public void MakeVisible(bool visible)
     {
@@ -235,12 +267,15 @@ public sealed partial class RevenantSystem : EntitySystem
                 continue;
             rev.Accumulator -= 1;
 
+            //SS220-revenant-update begin
+            if (_counterplay.IsDormant(uid) || _counterplay.IsSuppressed(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+
             if (rev.Essence < rev.EssenceRegenCap)
-            {
-                ChangeEssenceAmount(uid, rev.EssencePerSecond, rev, regenCap: true);
-            }
+                ChangeEssenceAmount(uid, GetEssenceRegen(uid, rev), rev, regenCap: true);
 
             ChillArea((uid, rev));
+            //SS220-revenant-update end
         }
     }
 }

@@ -1,0 +1,19 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: Ectoplasm
+  id: RevenantDormantEctoplasm
+  name: restless ectoplasm
+  description: A spirit is trying to reform inside these remains. Destroy them or apply holy water before it returns.
+  components:
+  - type: RevenantResidue
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 20
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "/tg/station contributors; native 32px crops from https://github.com/tgstation/tgstation/blob/42b7362831f8be11b7feb23b10febc6f5c38cd35/icons/mob/actions/actions_revenant.dmi (mirror_talk as manifest, r_vortex, r_scatter, blight).",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "manifest"
+        },
+        {
+            "name": "vortex"
+        },
+        {
+            "name": "scatter"
+        },
+        {
+            "name": "blight"
+        }
+    ]
+}
