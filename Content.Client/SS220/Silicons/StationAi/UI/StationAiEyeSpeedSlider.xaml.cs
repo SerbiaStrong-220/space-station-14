@@ -6,7 +6,6 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
-using Robust.Shared.Maths;
 
 namespace Content.Client.SS220.Silicons.StationAi.UI;
 

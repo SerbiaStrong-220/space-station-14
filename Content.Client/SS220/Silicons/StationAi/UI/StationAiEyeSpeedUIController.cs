@@ -23,6 +23,10 @@ public sealed partial class StationAiEyeSpeedUIController : UIController
     [UISystemDependency] private readonly TransformSystem _transform = default!;
     [UISystemDependency] private readonly SpriteSystem _sprites = default!;
 
+    private EntityQuery<StationAiEyeSpeedComponent> _settingsQuery;
+    private EntityQuery<MovementSpeedModifierComponent> _movementQuery;
+    private EntityQuery<SpriteComponent> _spriteQuery;
+
     private LayoutContainer? _viewport;
     private StationAiEyeSpeedHud? _hud;
     private EntityUid? _eye;
@@ -37,6 +41,9 @@ public sealed partial class StationAiEyeSpeedUIController : UIController
 
     private void OnScreenLoad()
     {
+        _settingsQuery = EntityManager.GetEntityQuery<StationAiEyeSpeedComponent>();
+        _movementQuery = EntityManager.GetEntityQuery<MovementSpeedModifierComponent>();
+        _spriteQuery = EntityManager.GetEntityQuery<SpriteComponent>();
         _viewport = UIManager.ActiveScreen?.FindControl<LayoutContainer>("ViewportContainer");
     }
 
@@ -52,10 +59,10 @@ public sealed partial class StationAiEyeSpeedUIController : UIController
             return;
 
         if (_players.LocalEntity is not { } brain ||
-            !EntityManager.TryGetComponent<StationAiEyeSpeedComponent>(brain, out var settings) ||
+            !_settingsQuery.TryComp(brain, out var settings) ||
             !_ai.TryGetRemoteEye(brain, out var eye) ||
-            !EntityManager.TryGetComponent<MovementSpeedModifierComponent>(eye, out var movement) ||
-            !EntityManager.TryGetComponent<SpriteComponent>(eye, out var sprite))
+            !_movementQuery.TryComp(eye, out var movement) ||
+            !_spriteQuery.TryComp(eye, out var sprite))
         {
             RemoveHud();
             return;
@@ -90,7 +97,7 @@ public sealed partial class StationAiEyeSpeedUIController : UIController
     private void OnSpeedSelected(float speed)
     {
         if (_eye is not { } eye ||
-            !EntityManager.TryGetComponent<MovementSpeedModifierComponent>(eye, out var movement) ||
+            !_movementQuery.TryComp(eye, out var movement) ||
             movement.BaseSprintSpeed == speed)
             return;
 
