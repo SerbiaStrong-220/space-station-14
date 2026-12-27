@@ -93,9 +93,10 @@ public partial class MindExtensionSystem //MindTrailSystem
         foreach (var (user, data) in _mindExtensions)
         {
             // Only a recorded former body counts. Admin-only transfers are not gameplay reentry.
-            if (!data.Trail.ContainsKey(target) ||
-                IsAvailableToEnterEntity(ent.Owner, data, user) != BodyStateToEnter.Available ||
-                !_mind.TryGetMind(user, out _))
+            if (!data.Trail.ContainsKey(target))
+                continue;
+
+            if (IsAvailableToEnterEntity(ent.Owner, data, user) != BodyStateToEnter.Available)
                 continue;
 
             args.CanReturn = true;
