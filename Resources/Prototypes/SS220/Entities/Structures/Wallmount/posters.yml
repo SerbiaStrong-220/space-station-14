@@ -58,3 +58,22 @@
       sprite: SS220/Structures/Wallmounts/jr_posters.rsi
       state: jrposter_legal4
 
+- type: entity
+  parent: PosterBase
+  id: PosterAvenirWork
+  name: advertisement for the station "Work for Avenir"
+  description: "Work for the Avenir station! Build your future!"
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/av_posters.rsi
+      state: avenir_legal
+
+- type: entity
+  parent: PosterBase
+  id: PosterAvenirDead
+  name: "We won’t forget"
+  description: "NanoTrasen destroyed the Avenir station and the entire crew for the sake of money! We will take revenge on the greedy corporation!"
+  components:
+    - type: Sprite
+      sprite: SS220/Structures/Wallmounts/av_posters.rsi
+      state: avenir_contraband
