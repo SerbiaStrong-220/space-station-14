@@ -64,6 +64,9 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
     private List<Entity<MapGridComponent>> _grids = new();
 
+    // Reuse geometry storage for every forcefield draw.
+    private readonly List<Vector2> _forcefieldVertices = new(); //SS220-shuttle-radar-render-optimization
+
     public ShuttleNavControl() : base(64f, 256f, 256f)
     {
         RobustXamlLoader.Load(this);
@@ -218,7 +221,13 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         var mapPos = _transform.ToMapCoordinates(_coordinates.Value);
         var posMatrix = Matrix3Helpers.CreateTransform(_coordinates.Value.Position, _rotation.Value);
         var ourEntRot = RotateWithEntity ? _transform.GetWorldRotation(xform) : _rotation.Value;
-        var ourEntMatrix = Matrix3Helpers.CreateTransform(_transform.GetWorldPosition(xform), ourEntRot);
+        //SS220-shuttle-radar-render-optimization begin
+        var ourWorldPosition = _transform.GetWorldPosition(xform);
+        var ourEntMatrix = Matrix3Helpers.CreateTransform(ourWorldPosition, ourEntRot);
+        var radarWorldPosition = ShowIFF && _consoleEntity is { } console
+            ? _transform.GetWorldPosition(console)
+            : ourWorldPosition;
+        //SS220-shuttle-radar-render-optimization end
         var shuttleToWorld = Matrix3x2.Multiply(posMatrix, ourEntMatrix);
         Matrix3x2.Invert(shuttleToWorld, out var worldToShuttle);
         var shuttleToView = Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) * Matrix3x2.CreateTranslation(MidPointVector);
@@ -288,20 +297,16 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 var gridCentre = Vector2.Transform(gridBody.LocalCenter, curGridToView);
 
                 // ss220 add normally distance to any grids start
-                var gridTransform = xformQuery.GetComponent(grid);
-                var gridWorldPos = _transform.GetWorldPosition(gridTransform);
-                var ourWorldPos = _transform.GetWorldPosition(xform);
-
-                if (_consoleEntity != null)
-                    ourWorldPos = _transform.GetWorldPosition(_consoleEntity.Value);
-
-                var gridDistance = (gridWorldPos - ourWorldPos).Length();
+                //SS220-shuttle-radar-render-optimization begin
+                var gridWorldPos = curGridToWorld.Translation;
+                var gridDistance = (gridWorldPos - radarWorldPosition).Length();
+                //SS220-shuttle-radar-render-optimization end
                 // ss220 add normally distance to any grids end
 
                 var labelText = Loc.GetString("shuttle-console-iff-label", ("name", labelName),
                     ("distance", $"{gridDistance:0.0}"));
 
-                var mapCoords = _transform.GetWorldPosition(gUid);
+                var mapCoords = gridWorldPos; //SS220-shuttle-radar-render-optimization
                 var coordsText = $"({mapCoords.X:0.0}, {mapCoords.Y:0.0})";
 
                 // yes 1.0 scale is intended here.
@@ -487,23 +492,50 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             var worldMatrix = _transform.GetWorldMatrix(uid);
 
-            var draw = false;
-            var verts = new List<Vector2>();
-            foreach (var localPos in comp.Params.Shape.GetTrianglesVerts())
-            {
-                var mapPos = Vector2.Transform(localPos, worldMatrix);
-                if (viewBounds.Contains(mapPos))
-                    draw = true;
-
-                verts.Add(Vector2.Transform(mapPos, worldToView));
-            }
-
-            if (!draw)
+            //SS220-shuttle-radar-render-optimization begin
+            if (!TryBuildForcefieldVertices(comp.Params.Shape.GetTrianglesVerts(), worldMatrix, worldToView, viewBounds, _forcefieldVertices))
                 continue;
 
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, verts, comp.Params.Color.WithAlpha(0.6f));
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _forcefieldVertices, comp.Params.Color.WithAlpha(0.6f));
+            //SS220-shuttle-radar-render-optimization end
         }
     }
+
+    //SS220-shuttle-radar-render-optimization begin
+    /// <summary>
+    /// Fills a reusable buffer with the visible field's view-space vertices.
+    /// The original vertex-based visibility criterion is preserved.
+    /// </summary>
+    internal static bool TryBuildForcefieldVertices(
+        IReadOnlyList<Vector2> localVertices,
+        Matrix3x2 worldMatrix,
+        Matrix3x2 worldToView,
+        Box2Rotated viewBounds,
+        List<Vector2> vertices)
+    {
+        var draw = false;
+        vertices.Clear();
+        vertices.EnsureCapacity(localVertices.Count);
+        for (var i = 0; i < localVertices.Count; i++)
+        {
+            var mapPos = Vector2.Transform(localVertices[i], worldMatrix);
+            if (!draw && viewBounds.Contains(mapPos))
+                draw = true;
+
+            vertices.Add(mapPos);
+        }
+
+        if (!draw)
+            return false;
+
+        for (var i = 0; i < vertices.Count; i++)
+        {
+            vertices[i] = Vector2.Transform(vertices[i], worldToView);
+        }
+
+        return true;
+    }
+    //SS220-shuttle-radar-render-optimization end
 
     private void DrawHitscans(DrawingHandleScreen handle, Matrix3x2 worldToView, TransformComponent gridXform, Box2Rotated viewBounds)
     {
@@ -511,6 +543,10 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         const float maxColorOnProgressStart = 0.3f;
         const float maxColorOnProgressEnd = 0.6f;
 
+        //SS220-shuttle-radar-render-optimization begin
+        var viewAABB = viewBounds.CalcBoundingBox();
+        Span<Vector2> verts = stackalloc Vector2[4];
+        //SS220-shuttle-radar-render-optimization end
         foreach (var info in _shuttleNavInfo.GetDrawInfo<ShuttleNavInfoSystem.HitscanDrawInfo>())
         {
             var remainingTime = info.EndTime - _gameTiming.CurTime;
@@ -532,18 +568,15 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
             var worldBounds = new Box2Rotated(Box2.FromDimensions(left, bottom, width, height), dir.ToWorldAngle(), center);
             var worldAABB = worldBounds.CalcBoundingBox();
-            var viewAABB = viewBounds.CalcBoundingBox();
-
             if (!viewAABB.Intersects(worldAABB))
                 continue;
 
-            Vector2[] verts =
-            [
-                Vector2.Transform(worldBounds.BottomLeft, worldToView),
-                Vector2.Transform(worldBounds.BottomRight, worldToView),
-                Vector2.Transform(worldBounds.TopRight, worldToView),
-                Vector2.Transform(worldBounds.TopLeft, worldToView)
-            ];
+            //SS220-shuttle-radar-render-optimization begin
+            verts[0] = Vector2.Transform(worldBounds.BottomLeft, worldToView);
+            verts[1] = Vector2.Transform(worldBounds.BottomRight, worldToView);
+            verts[2] = Vector2.Transform(worldBounds.TopRight, worldToView);
+            verts[3] = Vector2.Transform(worldBounds.TopLeft, worldToView);
+            //SS220-shuttle-radar-render-optimization end
 
             var maxColor = info.Color.WithAlpha(0.75f);
             var minColor = new Color(
