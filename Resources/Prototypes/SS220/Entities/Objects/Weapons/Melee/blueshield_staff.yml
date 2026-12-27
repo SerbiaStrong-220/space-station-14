@@ -1,0 +1,125 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [BaseItem, BaseSecurityContraband]
+  id: BlueshieldCombatStaff
+  name: combat electrostaff
+  description: A combat electrostaff made for Blue Shield officers. It powers up only when held in both hands.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Melee/blueshield_staff.rsi
+    layers:
+    - state: off
+      map: [ "enum.ToggleableVisuals.Layer" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { state: on, shader: unshaded }
+          False: { state: off, shader: shaded }
+  - type: Item
+    size: Large
+    heldPrefix: off
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Melee/blueshield_staff.rsi
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: Wieldable
+    wieldSound: null
+    wieldedInhandPrefix: off-wielded
+  - type: ItemToggle
+    onUse: false
+    onActivate: false
+    predictable: false
+    soundActivate:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/activate.ogg
+      params:
+        volume: 7
+    soundDeactivate:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/deactivate.ogg
+      params:
+        volume: -7
+    soundFailToActivate:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/activate_fail.ogg
+      params:
+        variation: 0.025
+  - type: ToggleableVisuals
+    spriteLayer: null
+    inhandVisuals:
+      left:
+      - state: on-inhand-left
+      right:
+      - state: on-inhand-right
+  - type: ItemToggleActiveSound
+    activeSound:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/hum.ogg
+      params:
+        volume: 1
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnSwing:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/swing.ogg
+      params:
+        volume: 3
+        variation: 0.025
+    activatedSoundOnHit:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/hit.ogg
+      params:
+        volume: 3
+        variation: 0.025
+    activatedSoundOnHitNoDamage:
+      path: /Audio/SS220/Weapons/Melee/BlueshieldStaff/hit.ogg
+      params:
+        volume: -10
+        variation: 0.025
+    activatedDamage:
+      types:
+        Blunt: 10
+        Shock: 7
+  - type: ComponentToggler
+    components:
+    - type: DisarmMalus
+      malus: 0.7
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1.5
+    angle: 100
+    range: 1.8
+    bluntStaminaDamageFactor: 0
+    damage:
+      types:
+        Blunt: 7
+  - type: StaminaDamageOnHit
+    damage: 70
+    sound: /Audio/SS220/Weapons/Melee/BlueshieldStaff/hit.ogg
+  - type: Stunbaton
+    energyPerUse: 80
+  - type: Battery
+    maxCharge: 1000
+    startingCharge: 1000
+  - type: BatterySelfRecharger
+    autoRechargeRate: 40
+  - type: AltBlocking
+    rangeBlockProb: 0
+    meleeBlockProb: 0
+    activeRangeBlockProb: 0.75
+    activeMeleeBlockProb: 0.8
+  - type: ToggleBlockingChance
+    toggledRangeBlockProb: 0
+    toggledMeleeBlockProb: 0
+  - type: Damageable
+    damageContainer: Invulnerable
+  - type: ArmorBlock
+  - type: AltArmor
+    tresholdDict:
+      Piercing: 42
+      Blunt: 25
+      Heat: 30
+      Slash: 25
+      Radiation: 1000
+      Poison: 1000
+      Caustic: 1000
+  - type: StaticPrice
+    price: 500

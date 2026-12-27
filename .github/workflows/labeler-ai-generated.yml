@@ -2,17 +2,13 @@
 
 name: "Labels: AI-Generated"
 
+# Called only after the file labeler completes, under its per-PR concurrency lock.
 on:
-  pull_request_target:
-    types: [opened, reopened, edited, unlabeled]
+  workflow_call:
 
 permissions:
   issues: write
   pull-requests: write
-
-concurrency:
-  group: ai-generated-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
 
 jobs:
   label:

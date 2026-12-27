@@ -2,17 +2,13 @@
 
 name: "Labels: PR size"
 
+# Called only after the file labeler completes, under its per-PR concurrency lock.
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
+  workflow_call:
 
 permissions:
   issues: write
   pull-requests: write
-
-concurrency:
-  group: pr-size-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
 
 jobs:
   label:
