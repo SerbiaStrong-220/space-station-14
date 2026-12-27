@@ -27,7 +27,14 @@ public sealed partial class StaminaDamageConversionSystem : EntitySystem
         var staminaDamage = 0f;
         foreach (var (key, value) in args.DamageDelta.DamageDict)
         {
-            if (value > 0 && ent.Comp.ConversionDict.TryGetValue(key, out var coefficient) && coefficient > 0f)
+            if (value <= 0 || !ent.Comp.ConversionDict.TryGetValue(key, out var coefficient) || coefficient <= 0f)
+                continue;
+
+            // Melee weapons retain their own Blunt coefficient; all other damage uses the
+            // recipient's conversion table. Only the actual post-resistance delta is converted.
+            if (key.Id == "Blunt" && args.MeleeBluntStaminaDamageFactor is { } meleeFactor)
+                staminaDamage += Math.Max(0f, (value * meleeFactor).Float());
+            else
                 staminaDamage += value.Float() * coefficient;
         }
 

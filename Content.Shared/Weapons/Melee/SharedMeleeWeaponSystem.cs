@@ -625,7 +625,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
 
-        if (Damageable.TryChangeDamage(target.Value, modifiedDamage, out var damageResult, origin:user, ignoreResistances:resistanceBypass))
+        if (Damageable.TryChangeDamage(target.Value, modifiedDamage, out var damageResult, origin: user, ignoreResistances: resistanceBypass, meleeBluntStaminaDamageFactor: component.BluntStaminaDamageFactor)) //SS220-stamina-conversion
         {
             // If the target has stamina and is taking blunt damage, they should also take stamina damage based on their blunt to stamina factor
             if (!HasComp<StaminaDamageConversionComponent>(target.Value) && damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage)) //SS220-stamina-conversion
@@ -816,7 +816,7 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
 
-            var damageResult = Damageable.ChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass);
+            var damageResult = Damageable.ChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass, meleeBluntStaminaDamageFactor: component.BluntStaminaDamageFactor); //SS220-stamina-conversion
 
             if (damageResult.GetTotal() > FixedPoint2.Zero)
             {
