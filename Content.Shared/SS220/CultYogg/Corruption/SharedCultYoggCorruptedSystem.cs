@@ -1,6 +1,8 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Actions.Components;
 using Content.Shared.Administration.Logs;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
@@ -331,6 +333,14 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
         {
             if (recipe.FromEntity.PrototypeId is { } prototypeId)
                 _recipesBySourcePrototypeId.Add(prototypeId, recipe);
+            else if (recipe.FromEntity.PrototypeFamilies is { Length: > 0 } families)
+            {
+                foreach (var family in families)
+                {
+                    _recipesBySourcePrototypeId.Add(family, recipe);
+                    _recipiesByParentPrototypeId.Add(family, recipe);
+                }
+            }
             else if (recipe.FromEntity.StackType is { } stackType)
                 _recipesBySourceStackType.Add(stackType, recipe);
             else if (recipe.FromEntity.ParentPrototypeId is { } parentPrototypeId)
@@ -409,12 +419,19 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
         var coords = Transform(entity).Coordinates;
         foreach (var container in _containerSystem.GetAllContainers(entity, containerManager))
         {
+            // Built-in actions and attached clothing belong to the item, not its storage.
+            if (container.ID == ActionsContainerComponent.ContainerId)
+                continue;
+
             //We do not drop the hidden shell or object, as it is essentially part of it.
             if (container.ID == ItemShellComponent.ContentContainerId && HasComp<ItemShellComponent>(entity))
                 continue;
 
             foreach (var item in container.ContainedEntities)
             {
+                if (HasComp<AttachedClothingComponent>(item))
+                    continue;
+
                 _dropEntitiesBuffer.Add(item);
             }
         }

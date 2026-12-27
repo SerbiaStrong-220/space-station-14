@@ -65,6 +65,12 @@ public partial struct CorruptionInitialEntityUnion
     public ProtoId<EntityPrototype>? PrototypeId { get; private set; }
 
     /// <summary>
+    /// Matches the listed prototypes and all their descendants.
+    /// </summary>
+    [DataField]
+    public ProtoId<EntityPrototype>[]? PrototypeFamilies { get; private set; }
+
+    /// <summary>
     /// Defines that source entity should be a stack with specified stack type
     /// </summary>
     [DataField]

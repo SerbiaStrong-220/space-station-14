@@ -202,6 +202,57 @@
     </ColorBox>
     <ColorBox Color="#292833" OutlineColor="#514957">
       <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingOuterArmorBasic" Caption="" Scale="1.5" Margin="2"/>
+        Бронежилет, противоударная или тяжёлая броня
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingOuterArmorLiving" Caption="" Scale="1.5" Margin="2"/>
+        [color=#a4885c]Живой бронежилет[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        Снижает колющий урон на 65%. Прирастает к владельцу.
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingOuterWinterCoat" Caption="" Scale="1.5" Margin="2"/>
+        Зимнее пальто, тренч, бомбер, лабораторный халат или толстовка
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingOuterCoatLiving" Caption="" Scale="1.5" Margin="2"/>
+        [color=#a4885c]Живое пальто[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        Согревает и защищает от ударов, порезов и пуль. Прирастает к владельцу. Содержимое карманов выпадает.
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingNeckScarfStripedRed" Caption="" Scale="1.5" Margin="2"/>
+        Шарф, накидка, плащ голиафа или мантия
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        <GuideEntityEmbed Entity="ClothingNeckCloakLiving" Caption="" Scale="1.5" Margin="2"/>
+        [color=#a4885c]Живая накидка[/color]
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
+        Снижает физический урон на 15% и ускоряет ходьбу и бег на 10%. Прирастает к владельцу.
+      </Box>
+    </ColorBox>
+    <ColorBox Color="#292833" OutlineColor="#514957">
+      <Box Orientation="Vertical" HorizontalAlignment="Stretch" Margin="6">
         <GuideEntityEmbed Entity="ClothingBackpack" Caption="" Scale="1.5" Margin="2"/>
         Рюкзак
       </Box>

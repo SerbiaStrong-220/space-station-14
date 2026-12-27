@@ -1,0 +1,44 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [ClothingOuterStorageToggleableBase, BaseRestrictedLivingItem, BaseLivingCuttableEquipment]
+  id: ClothingOuterCoatLiving
+  name: living coat
+  description: Something warm stirs beneath the lining.
+  suffix: CultYogg
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.60
+        Slash: 0.60
+        Piercing: 0.55
+        Heat: 0.65
+        Caustic: 0.70
+  - type: ExplosionResistance
+    damageCoefficient: 0.85
+  - type: Sprite
+    sprite: SS220/Clothing/OuterClothing/Coats/cult_yogg.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/OuterClothing/Coats/cult_yogg.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodLivingCoat
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+  - type: DropOnDeath
+  - type: StuckOnEquip
+  - type: Tag
+    tags:
+    - YoggEquipment
+    - CultYoggStealthProvidable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLivingCoat
+  name: living coat hood
+  description: A hood covered in overlapping scales.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hoods/Coat/cult_yogg.rsi
