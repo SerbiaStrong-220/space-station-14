@@ -129,7 +129,19 @@ namespace Content.Client.Hands
                     for (var i = 0; i < combo.Count; i++)
                     {
                         var step = combo[i];
-                        var stateName = step.ToString().ToLower();
+                        //SS220-martial-arts-overlay-optimization begin
+                        // Avoid allocating an enum name every frame.
+                        var stateName = step switch
+                        {
+                            CombatSequenceStep.Harm => "harm",
+                            CombatSequenceStep.Push => "push",
+                            CombatSequenceStep.Grab => "grab",
+                            _ => null,
+                        };
+
+                        if (stateName == null)
+                            continue;
+                        //SS220-martial-arts-overlay-optimization end
 
                         if (!rsiActual.TryGetState(stateName, out var state))
                         {
