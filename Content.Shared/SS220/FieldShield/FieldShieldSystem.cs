@@ -81,7 +81,8 @@ public sealed partial class FieldShieldProviderSystem : EntitySystem
 
     private void OnFieldShieldRemove(Entity<FieldShieldComponent> entity, ref ComponentRemove _)
     {
-        RemComp<UpdateQueuedFieldShieldComponent>(entity);
+        if (!TerminatingOrDeleted(entity))
+            RemCompDeferred<UpdateQueuedFieldShieldComponent>(entity);
     }
 
     private void OnFieldShieldExamined(Entity<FieldShieldComponent> entity, ref ExaminedEvent args)
