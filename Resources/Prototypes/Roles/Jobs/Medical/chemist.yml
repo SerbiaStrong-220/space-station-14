@@ -6,7 +6,7 @@
   requirements:
     - !type:DepartmentTimeRequirement
       department: Medical
-      time: 10h # SS220-RoleTime 2
+      time: 5h
   startingGear: ChemistGear
   experienceDefinition: ChemistRoleExperience # SS220-experience
   icon: "JobIconChemist"

@@ -35,15 +35,13 @@ public sealed class LogWindowTest : InteractionTest
         // Find the log search field and refresh buttons
         var search = logWindow.Logs.LogSearch;
         var refresh = logWindow.Logs.RefreshButton;
-        var cont = logWindow.Logs.LogsContainer;
-
+        var searchResult = await WaitForLog(logWindow, guid); // SS220 check fix Wait for the initial round state and automatic query before refreshing.
         // Search for the log we added earlier.
         await Client.WaitPost(() => search.Text = guid.ToString());
         await ClickControl(refresh);
-        await RunTicks(5);
-        var searchResult = cont.Children.Where(x => x.Visible && x is AdminLogLabel).Cast<AdminLogLabel>().ToArray();
+        searchResult = await WaitForLog(logWindow, guid, searchResult[0]); // SS220 check fix
         Assert.That(searchResult.Length, Is.EqualTo(1));
-        Assert.That(searchResult[0].Log.Message, Contains.Substring($" test log 1: {guid}"));
+        Assert.That(searchResult[0].Log.Message, Contains.Substring($" test log 1: {guid}")); // SS220 check fix
 
         // Add a new log
         guid = Guid.NewGuid();
@@ -52,9 +50,42 @@ public sealed class LogWindowTest : InteractionTest
         // Update the search and refresh
         await Client.WaitPost(() => search.Text = guid.ToString());
         await ClickControl(refresh);
-        await RunTicks(5);
-        searchResult = cont.Children.Where(x => x.Visible && x is AdminLogLabel).Cast<AdminLogLabel>().ToArray();
+        searchResult = await WaitForLog(logWindow, guid, searchResult[0]); // SS220 check fix
         Assert.That(searchResult.Length, Is.EqualTo(1));
-        Assert.That(searchResult[0].Log.Message, Contains.Substring($" test log 2: {guid}"));
+        Assert.That(searchResult[0].Log.Message, Contains.Substring($" test log 2: {guid}")); // SS220 check fix
     }
+
+    // SS220 check fix begin
+    private async Task<AdminLogLabel[]> WaitForLog(AdminLogsWindow window, Guid guid, AdminLogLabel previousLabel = null)
+    {
+        const int maxTicks = 600;
+        var expected = guid.ToString();
+        AdminLogLabel[] visible = [];
+        AdminLogLabel[] all = [];
+        var roundId = 0;
+
+        for (var tick = 0; tick <= maxTicks; tick++)
+        {
+            await Client.WaitPost(() =>
+            {
+                all = window.Logs.LogsContainer.Children.OfType<AdminLogLabel>().ToArray();
+                visible = all.Where(label => label.Visible).ToArray();
+                roundId = window.Logs.SelectedRoundId;
+            });
+
+            // A refresh replaces the controls, even if the same log still matches the search.
+            if (!all.Contains(previousLabel) && visible.Any(label => label.Log.Message.Contains(expected)))
+                return visible;
+
+            if (tick < maxTicks)
+                await RunTicks(1);
+        }
+
+        Assert.Fail($"Log {expected} did not appear after {maxTicks} ticks. " +
+                    $"Round: {roundId}; total labels: {all.Length}; visible: {visible.Length}; " +
+                    $"previous row still present: {all.Contains(previousLabel)}; " +
+                    $"present before visibility filtering: {all.Any(label => label.Log.Message.Contains(expected))}.");
+        return visible;
+    }
+    // SS220 check fix end
 }
