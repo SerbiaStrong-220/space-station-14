@@ -149,8 +149,8 @@ public sealed partial class SingleUsePackageSystem : EntitySystem
     }
 
     /// <summary>
-    /// Releases the actual contained entities at the package's mover coordinates, then attempts pickup if a user
-    /// opened it. Full/missing hands leave rewards on the floor. Marks release before events to prevent reentry.
+    /// Releases the original rewards at the package's mover coordinates. If the opener cannot pick up
+    /// a reward, drops it next to the package. Marks release before events to prevent reentry.
     /// </summary>
     private void ReleaseContents(Entity<SingleUsePackageComponent> ent, EntityUid? user)
     {
