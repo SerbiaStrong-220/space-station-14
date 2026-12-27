@@ -173,21 +173,6 @@ public sealed class CustomFoVOverlay : Overlay
         }
     }
 
-    internal bool HasCandidate(EntityUid gridUid, Vector2i tile)
-    {
-        return _grids.TryGetValue(gridUid, out var grid) && grid.Entities != null && grid.Entities.ContainsKey(tile);
-    }
-
-    internal bool TryGetCandidate(EntityUid gridUid, Vector2i tile, out EntityUid entity)
-    {
-        entity = default;
-        if (!_grids.TryGetValue(gridUid, out var grid) || grid.Entities == null || !grid.Entities.TryGetValue(tile, out var candidate))
-            return false;
-
-        entity = candidate.Owner;
-        return true;
-    }
-
     internal void ClearCandidates()
     {
         foreach (var grid in _grids.Values)
