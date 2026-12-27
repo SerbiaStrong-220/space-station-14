@@ -117,6 +117,10 @@ public sealed class SingleUsePackageSystemTest : GameTest
                 Assert.That(items.Select(x => SEntMan.GetComponent<MetaDataComponent>(x).EntityPrototype!.ID),
                     Is.EquivalentTo(package.Contents.Select(x => x.Id)), prototype.ID);
                 Assert.That(package.InitializingItem, Is.Null);
+
+                if (SEntMan.HasComponent<Content.Server.SS220.SponsorGifts.Components.SponsorGiftComponent>(box))
+                    Assert.That(items, Has.Length.EqualTo(1), prototype.ID);
+
                 foreach (var item in items)
                     Assert.That(containers.Remove(item, package.Container), Is.False, "Cannot extract a sealed reward.");
 
