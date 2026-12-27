@@ -75,7 +75,9 @@ public sealed partial class GunTargetingOverlay : Overlay
             overlayColor = Color.Orange;
 
         // Show current angle
-        worldHandle.DrawCircle(mousePos.Position, 0.05f, overlayColor, true);
+        if (_guns.ShowTargetingCenter)
+            worldHandle.DrawCircle(mousePos.Position, 0.05f, overlayColor, true);
+
         worldHandle.DrawCircle(mapPos.Position + currentAngle.RotateVec(direction), 0.05f, overlayColor, true);
         worldHandle.DrawCircle(mapPos.Position + (-currentAngle).RotateVec(direction), 0.05f, overlayColor, true);
     }

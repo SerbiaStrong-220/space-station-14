@@ -103,6 +103,7 @@ public sealed class CombatModeSystem : SharedCombatModeSystem
 
     private void OnShowCombatIndicatorsChanged(bool isShow)
     {
+        _gunSystem.ShowTargetingCenter = isShow; //SS220 weapon overhaul
         _overlayManager.RemoveOverlay<CombatModeIndicatorsOverlay>(); //SS220 weapon overhaul
 
         if (isShow)
