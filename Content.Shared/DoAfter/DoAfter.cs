@@ -61,6 +61,12 @@ public sealed partial class DoAfter
     public Color? BarColorOverride;
     // SS220-changeable-doafter-bar-color-end
 
+    //SS220-doafter-trait-optimization begin
+    /// <summary>Optional elapsed delay for a trait-induced failure of this attempt.</summary>
+    [DataField]
+    public TimeSpan? TraitFailureDelay;
+    //SS220-doafter-trait-optimization end
+
     /// <summary>
     ///     If <see cref="DoAfterArgs.NeedHand"/> is true, this is the hand that was selected when the doafter started.
     /// </summary>
@@ -102,6 +108,7 @@ public sealed partial class DoAfter
         TargetDistance = other.TargetDistance;
         InitialHand = other.InitialHand;
         InitialItem = other.InitialItem;
+        TraitFailureDelay = other.TraitFailureDelay; //SS220-doafter-trait-optimization
         BarColorOverride = other.BarColorOverride; // SS220-changeable-doafter-bar-color
 
         NetUserPosition = other.NetUserPosition;

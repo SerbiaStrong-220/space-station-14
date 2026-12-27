@@ -11,6 +11,4 @@ public sealed partial class ChangeSpeedDoAftersComponent : Component
 
     [DataField]
     public float? ChanceToFail;
-
-    public Dictionary<int, TimeSpan> ScheduledCancelTimes = new();
 }

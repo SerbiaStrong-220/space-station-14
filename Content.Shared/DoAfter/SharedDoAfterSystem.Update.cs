@@ -102,10 +102,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         {
             var doAfter = _doAfters[i];
 
-            //ss220 add traits start
-            RaiseLocalEvent(doAfter.Args.User, new DoAfterUpdateEvent(doAfter.StartTime, doAfter.Index), true);
-            //ss220 add traits start
-
             if (doAfter.CancelledTime != null)
             {
                 if (time - doAfter.CancelledTime.Value > ExcessTime)
@@ -125,6 +121,23 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                 }
                 continue;
             }
+
+            //SS220-doafter-trait-optimization begin
+            if (doAfter.TraitFailureDelay is { } delay && time - doAfter.StartTime >= delay)
+            {
+                doAfter.TraitFailureDelay = null;
+                var ev = new DoAfterTraitFailureEvent(doAfter.Index);
+                RaiseLocalEvent(doAfter.Args.User, ref ev);
+                if (ev.Cancel)
+                {
+                    InternalCancel(doAfter, comp);
+                    dirty = true;
+                    continue;
+                }
+
+                dirty = true;
+            }
+            //SS220-doafter-trait-optimization end
 
             if (ShouldCancel(doAfter))
             {
