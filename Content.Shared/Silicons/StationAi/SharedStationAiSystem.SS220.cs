@@ -6,7 +6,6 @@ namespace Content.Shared.Silicons.StationAi;
 
 public abstract partial class SharedStationAiSystem
 {
-    //SS220-station-ai-eye-speed begin
     public bool TryGetRemoteEye(EntityUid ai, [NotNullWhen(true)] out EntityUid? eye)
     {
         eye = null;
@@ -20,5 +19,4 @@ public abstract partial class SharedStationAiSystem
         eye = remoteEye;
         return true;
     }
-    //SS220-station-ai-eye-speed end
 }
