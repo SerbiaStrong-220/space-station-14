@@ -53,7 +53,7 @@ public abstract partial class SharedGunSystem
     /// </summary>
     private void OnChamberActivate(EntityUid uid, ChamberMagazineAmmoProviderComponent component, ActivateInWorldEvent args)
     {
-        if (args.Handled || !args.Complex || args.FromUseInHand)
+        if (args.Handled || !args.Complex || args.FromUseInHand || component.BoltClosed is null)
             return;
 
         args.Handled = true;
