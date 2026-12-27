@@ -18,6 +18,7 @@ public sealed partial class NavigationPvsOverrideSystem : EntitySystem
 
     private readonly HashSet<SessionPvsEntry> _radar = [];
     private readonly HashSet<SessionPvsEntry> _forcefields = [];
+    private readonly List<SessionPvsEntry> _removed = [];
 
     public override void Initialize()
     {
@@ -58,22 +59,23 @@ public sealed partial class NavigationPvsOverrideSystem : EntitySystem
         // Both producers rebuild their desired set each tick, including the empty/idle case.
         foreach (var entry in current)
         {
-            if (!desired.Contains(entry) && !other.Contains(entry))
-            {
-                _pvs.RemoveSessionOverride(entry.Entity, entry.Session);
-            }
+            if (!desired.Contains(entry))
+                _removed.Add(entry);
         }
+
+        foreach (var entry in _removed)
+        {
+            current.Remove(entry);
+            if (!other.Contains(entry))
+                _pvs.RemoveSessionOverride(entry.Entity, entry.Session);
+        }
+        _removed.Clear();
 
         foreach (var entry in desired)
         {
-            if (!current.Contains(entry) && !other.Contains(entry))
-            {
+            if (current.Add(entry) && !other.Contains(entry))
                 _pvs.AddSessionOverride(entry.Entity, entry.Session);
-            }
         }
-
-        current.Clear();
-        current.UnionWith(desired);
     }
 
     public override void Shutdown()
