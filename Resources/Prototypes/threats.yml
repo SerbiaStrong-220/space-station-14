@@ -3,7 +3,7 @@
   id: NinjaThreats
   weights:
     # Dragon: 1 SS220-no-ninja-majors
-    # Revenant: 1 #SS220-november-event-balance
+    Revenant: 1 #SS220-november-event-balance
     # SpiderQueen: 1 #SS220 spider queen antag
     Sleepers: 1 # SS220-no-ninja-majors
 
