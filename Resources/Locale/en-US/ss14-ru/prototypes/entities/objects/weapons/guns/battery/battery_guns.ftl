@@ -6,8 +6,10 @@ ent-WeaponLaserGun = retro laser gun
     .desc = A weapon using light amplified by the stimulated emission of radiation.
 ent-WeaponMakeshiftLaser = makeshift laser gun
     .desc = Better pray it won't burn your hands off.
-ent-WeaponLaserCarbine = laser gun
-    .desc = Favoured by Nanotrasen Security for being cheap and easy to use.
+#SS220-laser-gun-update begin
+ent-WeaponLaserCarbine = Type 5 laser gun
+    .desc = The standard Nanotrasen security laser. Holds sixteen single shots on a full charge.
+#SS220-laser-gun-update end
 ent-WeaponLaserCarbinePractice = practice laser gun
     .desc = A modified version of the basic laser gun, this one fires less concentrated energy bolts designed for target practice.
 ent-WeaponPulsePistol = pulse pistol

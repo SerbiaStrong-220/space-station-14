@@ -23,3 +23,59 @@
       entity_storage:
         id: ClothingOuterArmorReflective
         amount: 3
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateArmoryLaserType5Standard
+  name: Type 5 laser pack
+  description: Contains one standard Type 5 laser gun. Requires Armory access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserCarbine
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateArmoryLaserType5CCargo
+  name: Type 5C laser pistol pack
+  description: Contains one Type 5C pistol in a shoulder holster. Requires Armory access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ClothingBeltHolsterType5CFilled
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateArmoryLaserType5RSingle
+  name: Type 5R laser carbine pack
+  description: Contains one Type 5R laser carbine. Requires Armory access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserType5R
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateArmoryLaserType5RBatch
+  name: Type 5R laser carbine crate
+  description: Contains three Type 5R laser carbines. Requires Armory access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserType5R
+        amount: 3
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateArmoryLaserType3Classic
+  name: Type 3 laser pack
+  description: Contains one classic Type 3 laser gun. Requires Armory access to open.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: WeaponLaserType3

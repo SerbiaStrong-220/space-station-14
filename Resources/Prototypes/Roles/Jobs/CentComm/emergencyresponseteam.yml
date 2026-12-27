@@ -83,16 +83,12 @@
   experienceDefinition: ERTLeaderRoleExperience # SS220-experience-update
   equipment:
     pocket2: WeaponDisabler
-    suitstorage: WeaponRifleLecterXL8
+    suitstorage: WeaponLaserType5A #SS220-laser-gun-update
   storage:
     back:
     - HoloprojectorField
     - PhoneInstrument
     - PinpointerNuclear
-    - MagazineRifle
-    - MagazineRifle
-    - MagazineRifleIncendiary
-    - MagazineRifleUranium
     - MedkitCombatFilled # End of first line
     - GrenadeShrapnel
     - EmpGrenade

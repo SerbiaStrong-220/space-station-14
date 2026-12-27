@@ -605,3 +605,23 @@
     damage:
       types:
         Piercing: 120
+
+- type: entity
+  parent: BulletLaser
+  id: Type5RCarbineBolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 15
+
+- type: entity
+  parent: BulletLaser
+  id: Type5ARifleBolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 20

@@ -215,6 +215,10 @@
   id: WeaponLaserGun
   description: A weapon using light amplified by the stimulated emission of radiation.
   components:
+  #SS220-laser-gun-update begin
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-retro
+  #SS220-laser-gun-update end
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/laser_retro.rsi
     layers:
@@ -311,10 +315,23 @@
   - type: Appearance
 
 - type: entity
-  name: laser carbine
+  name: Type 5 laser gun #SS220-laser-gun-update
   parent: [BaseLaserRifle, BaseGunWieldable, BaseSecurityContraband]
   id: WeaponLaserCarbine
-  description: Favoured by Nanotrasen Security for being cheap and easy to use.
+  description: The standard Nanotrasen security laser. Holds sixteen single shots on a full charge. #SS220-laser-gun-update
+  #SS220-laser-gun-update begin
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5.rsi
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5.rsi
+  - type: MagazineVisuals
+    zeroVisible: true
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-type5
+  #SS220-laser-gun-update end
 
 - type: entity
   name: practice laser carbine
@@ -519,6 +536,10 @@
   id: WeaponXrayCannon
   description: An experimental weapon that uses concentrated x-ray energy against its target.
   components:
+  #SS220-laser-gun-update begin
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-xray
+  #SS220-laser-gun-update end
   - type: Item
     size: Huge
     shape:
@@ -718,6 +739,10 @@
   id: WeaponAntiqueLaser
   description: This is an antique laser pistol. All craftsmanship is of the highest quality. It is decorated with a mahogany grip and chrome filigree. The object menaces with spikes of energy. On the item is an image of a captain and a clown. The clown is dead. The captain is striking a heroic pose.
   components:
+  #SS220-laser-gun-update begin
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-antique
+  #SS220-laser-gun-update end
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/antiquelasergun.rsi
     layers:

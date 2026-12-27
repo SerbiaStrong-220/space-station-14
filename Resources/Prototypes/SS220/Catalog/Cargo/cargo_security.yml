@@ -17,3 +17,53 @@
   cost: 2000
   category: cargoproduct-category-name-security
   group: market
+
+- type: cargoProduct
+  id: ArmoryLaserType5Standard
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5.rsi
+    state: icon
+  product: CrateArmoryLaserType5Standard
+  cost: 2000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryLaserType5CCargo
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5c.rsi
+    state: icon
+  product: CrateArmoryLaserType5CCargo
+  cost: 1250
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryLaserType5RSingle
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5r.rsi
+    state: icon
+  product: CrateArmoryLaserType5RSingle
+  cost: 4000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryLaserType5RBatch
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5r.rsi
+    state: icon
+  product: CrateArmoryLaserType5RBatch
+  cost: 11250
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: ArmoryLaserType3Classic
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Battery/type3.rsi
+    state: icon
+  product: CrateArmoryLaserType3Classic
+  cost: 2000
+  category: cargoproduct-category-name-armory
+  group: market

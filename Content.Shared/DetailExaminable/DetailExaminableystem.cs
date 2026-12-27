@@ -5,9 +5,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.DetailExaminable;
 
-public sealed class DetailExaminableSystem : EntitySystem
+public sealed partial class DetailExaminableSystem : EntitySystem //SS220-laser-gun-update
 {
-    [Dependency] private readonly ExamineSystemShared _examine = default!;
+    [Dependency] private ExamineSystemShared _examine = default!; //SS220-laser-gun-update
 
     public override void Initialize()
     {
@@ -18,6 +18,11 @@ public sealed class DetailExaminableSystem : EntitySystem
 
     private void OnGetExamineVerbs(Entity<DetailExaminableComponent> ent, ref GetVerbsEvent<ExamineVerb> args)
     {
+        //SS220-laser-gun-update begin
+        if (ent.Comp.ContentLoc == null && string.IsNullOrWhiteSpace(ent.Comp.Content))
+            return;
+        //SS220-laser-gun-update end
+
         if (Identity.Name(args.Target, EntityManager) != MetaData(args.Target).EntityName)
             return;
 
@@ -30,7 +35,10 @@ public sealed class DetailExaminableSystem : EntitySystem
             Act = () =>
             {
                 var markup = new FormattedMessage();
-                markup.AddMarkupPermissive(ent.Comp.Content);
+                //SS220-laser-gun-update begin
+                var content = ent.Comp.ContentLoc is { } key ? Loc.GetString(key) : ent.Comp.Content;
+                markup.AddMarkupPermissive(content);
+                //SS220-laser-gun-update end
                 _examine.SendExamineTooltip(user, ent, markup, false, false);
             },
             Text = Loc.GetString("detail-examinable-verb-text"),

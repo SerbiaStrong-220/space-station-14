@@ -414,3 +414,126 @@
         soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/hidg_rifle.ogg
       magState: heal-mag
   - type: DnaLockable
+
+- type: entity
+  parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
+  id: WeaponLaserType5C
+  name: Type 5C laser pistol
+  description: A compact service laser with a ten-shot capacitor. Its short charging cycle is the trade-off for carrying less charge.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5c.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-unshaded-4
+      map: ["enum.GunVisualLayers.MagUnshaded"]
+      shader: unshaded
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,1,1
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5c.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5c.rsi
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: true
+  - type: Appearance
+  - type: Battery
+    externalChargerMultiplier: 3
+  - type: BatteryAmmoProvider
+    proto: Type5CPistolBeam
+    fireCost: 100
+  - type: Tag
+    tags:
+    - Sidearm
+    - LaserWeapon
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-type5c
+
+- type: entity
+  abstract: true
+  parent: BaseLaserRifle
+  id: BaseWeaponLaserType5Burst
+  components:
+  - type: Gun
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    shotsPerBurst: 2
+    projectileSpeed: 37.5
+  - type: Clothing
+    slots:
+    - Back
+    - suitStorage
+  - type: MagazineVisuals
+    zeroVisible: true
+
+- type: entity
+  parent: [BaseWeaponLaserType5Burst, BaseSecurityContraband]
+  id: WeaponLaserType5R
+  name: Type 5R laser carbine
+  description: A service carbine that fires paired laser bolts. A full capacitor holds thirteen bursts.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5r.rsi
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5r.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5r.rsi
+  - type: Gun
+    burstFireRate: 5
+  - type: Battery
+    maxCharge: 1001
+    startingCharge: 1001
+  - type: BatteryAmmoProvider
+    proto: Type5RCarbineBolt
+    fireCost: 38.5
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-type5r
+
+- type: entity
+  parent: [BaseWeaponLaserType5Burst, BaseCentcommContraband]
+  id: WeaponLaserType5A
+  name: Type 5A assault laser rifle
+  description: A two-handed rifle issued to emergency response commanders. Its shielding reduces, but does not stop, EMP drain.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5a.rsi
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,4,1
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5a.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5a.rsi
+  - type: Gun
+    burstFireRate: 10
+  - type: GunRequiresWield
+  - type: BatteryAmmoProvider
+    proto: Type5ARifleBolt
+    fireCost: 25
+  - type: EmpResistance
+    strengthMultiplier: 0.5
+    durationMultiplier: 0.5
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-type5a
+
+- type: entity
+  parent: [BaseLaserRifle, BaseSecurityContraband]
+  id: WeaponLaserType3
+  name: Type 3 laser gun
+  description: An older Nanotrasen service laser. The shell still has its original green charge gauge.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/type3.rsi
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Battery/type3.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/type3.rsi
+  - type: MagazineVisuals
+    zeroVisible: true
+  - type: DetailExaminable
+    contentLoc: laser-family-lore-type3
