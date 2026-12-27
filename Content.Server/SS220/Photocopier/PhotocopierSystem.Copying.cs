@@ -16,7 +16,7 @@ public sealed partial class PhotocopierSystem
     /// Finds photocopyable components and saves their data.
     /// </summary>
     /// <returns>Dictionary of component types and corresponding data structures.
-    /// Ready to be assigned to DataToCopy field of PhotocopierComponent.</returns>
+    /// Ready to be cached with the active photocopy job.</returns>
     public Dictionary<Type, IPhotocopiedComponentData> GetDataToCopyFromEntity(EntityUid uid)
     {
         var output = new Dictionary<Type, IPhotocopiedComponentData>();
@@ -161,19 +161,16 @@ public sealed partial class PhotocopierSystem
     }
 
     /// <summary>
-    /// Spawns a copy of paper using data cached in <see cref="PhotocopierComponent.DocumentsToCopy"/>
+    /// Spawns a copy of paper using data cached in <see cref="ActivePhotocopierComponent.DocumentsToCopy"/>
     /// </summary>
-    private void SpawnCopyFromPhotocopier(EntityUid uid, int documentIndex, PhotocopierComponent? component = null)
+    private void SpawnCopyFromPhotocopier(EntityUid uid, int documentIndex, ActivePhotocopierComponent active)
     {
-        if (!Resolve(uid, ref component))
-            return;
-
-        if (documentIndex < 0 || documentIndex >= component.DocumentsToCopy.Count)
+        if (documentIndex < 0 || documentIndex >= active.DocumentsToCopy.Count)
         {
-            _sawmill.Error($"Entity {uid} tried to spawn a copy of paper, but document index {documentIndex} is out of range, total documents: {component.DocumentsToCopy.Count}.");
+            _sawmill.Error($"Entity {uid} tried to spawn a copy of paper, but document index {documentIndex} is out of range, total documents: {active.DocumentsToCopy.Count}.");
             return;
         }
-        var document = component.DocumentsToCopy[documentIndex];
+        var document = active.DocumentsToCopy[documentIndex];
 
         SpawnCopy(Transform(uid).Coordinates, document.MetaData, document.Data);
     }
