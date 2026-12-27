@@ -6,7 +6,6 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
-using Content.Shared.Popups;
 using Content.Shared.SS220.Weapons.Ranged.Components;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Events;
@@ -18,7 +17,6 @@ namespace Content.Shared.SS220.Weapons.Ranged.Systems;
 public abstract partial class SharedGasWeaponSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _container = default!;
-    [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -47,7 +45,7 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
             return;
 
         args.Cancel();
-        Popup.PopupPredictedCursor(Loc.GetString("gas-gun-fired-empty"), args.User);
+        // The server provides the sole authoritative feedback, including stale client budgets.
     }
 
     /// <summary>
@@ -82,7 +80,8 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
 
     private void OnGasWeaponAltVerb(Entity<GasWeaponComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanInteract || !args.CanAccess || !ent.Comp.InternalTank || GetGas(ent) == null)
+        if (!args.CanInteract || !args.CanAccess || !args.CanComplexInteract ||
+            !ent.Comp.InternalTank || GetGas(ent) == null)
             return;
 
         var user = args.User;
@@ -96,6 +95,11 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
 
     private void StartFlush(Entity<GasWeaponComponent> ent, EntityUid user)
     {
+        if (TerminatingOrDeleted(ent) || !_actionBlocker.CanComplexInteract(user) ||
+            !_actionBlocker.CanInteract(user, ent) || !_interaction.InRangeUnobstructed(user, ent.Owner) ||
+            !ent.Comp.InternalTank || GetGas(ent) == null)
+            return;
+
         var doAfterArgs = new DoAfterArgs(EntityManager,
             user,
             ent.Comp.FlushTime,
@@ -113,6 +117,7 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
     private void OnFlushDoAfter(Entity<GasWeaponComponent> ent, ref GasWeaponFlushTankDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || !ent.Comp.InternalTank ||
+            !_actionBlocker.CanComplexInteract(args.User) ||
             !_actionBlocker.CanInteract(args.User, ent) ||
             !_interaction.InRangeUnobstructed(args.User, ent.Owner) ||
             GetGas(ent) is not { } tank)

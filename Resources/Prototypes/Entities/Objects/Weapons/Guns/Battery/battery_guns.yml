@@ -945,7 +945,7 @@
 
 - type: entity
   name: energy shotgun
-  parent: [BaseWeaponBattery, BaseGunWieldable, GasTankBase] #SS220-plasma-weapon-gas
+  parent: [BaseWeaponBattery, BaseGunWieldable]
   id: WeaponEnergyShotgun
   description: Basically a plasma cannon that throws EM-contained clouds of overheated gas. Has fairly short effective distance but that doesn't matter much on close ranges. #SS220-plasma-weapon-gas
   components:
@@ -963,6 +963,22 @@
     zeroVisible: false
   - type: Appearance
   #SS220-plasma-weapon-gas begin
+  - type: ActivatableUI
+    key: enum.SharedGasTankUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.SharedGasTankUiKey.Key:
+        type: GasTankBoundUserInterface
+  - type: GasTank
+    canConnectInternals: false
+    outputPressure: 21.3
+    air:
+      volume: 5
+      temperature: 293.15
+    tankLowPressure: 30.0
+  - type: Explosive
+    explosionType: MicroBomb
+    maxIntensity: 20
   - type: GasWeapon
     internalTank: true
     gasUsage: 0.14

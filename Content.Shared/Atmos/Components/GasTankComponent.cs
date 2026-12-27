@@ -62,6 +62,14 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
     [DataField, AutoNetworkedField]
     public EntityUid? User;
 
+    //SS220-plasma-weapon-gas begin
+    /// <summary>
+    ///     Whether this reservoir may be selected as a source of breathing gas.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool CanConnectInternals = true;
+    //SS220-plasma-weapon-gas end
+
     /// <summary>
     ///     True if this entity was recently moved out of a container. This might have been a hand -> inventory
     ///     transfer, or it might have been the user dropping the tank. This indicates the tank needs to be checked.
