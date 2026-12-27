@@ -13,6 +13,6 @@ public sealed partial class ApplyDamageCombatEffect : CombatSequenceEffect
     public override void Execute(Entity<MartialArtistComponent> user, EntityUid target)
     {
         var damageable = Entity.System<DamageableSystem>();
-        damageable.TryChangeDamage(target, Damage, origin: user);
+        damageable.TryChangeDamage(target, Damage, origin: user, directAttack: true);
     }
 }
