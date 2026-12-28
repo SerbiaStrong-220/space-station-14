@@ -305,7 +305,10 @@ public sealed partial class IngestionSystem : EntitySystem
             return;
 
         var food = args.Target.Value;
-        if (!TryResolvePlateFood(ref food, args.PlatedFood)) return; //SS220-food-plate
+        //SS220-food-plate begin
+        if (!TryResolvePlateFood(ref food, args.PlatedFood))
+            return;
+        //SS220-food-plate end
 
         var blockerEv = new IngestibleEvent();
         RaiseLocalEvent(food, ref blockerEv);
