@@ -1,0 +1,52 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: constructionGraph
+  id: Ipc
+  start: start
+  graph:
+  - node: start
+    entity: IpcEndoskeleton
+    edges:
+    - to: empty
+      steps:
+      - assemblyId: ipc
+        guideString: ipc-construction-guide
+      - prototype: MicrophoneInstrument
+        name: ent-MicrophoneInstrument
+      - component: Headset
+        name: construction-graph-component-ipc-headset
+      - prototype: BodySecurityCamera
+        name: construction-graph-ipc-camera
+      - tag: Flashlight
+        name: ent-FlashlightLantern
+      - tag: ComputerTelevisionCircuitboard
+        name: construction-graph-tag-television-board
+      - component: ApcElectronics
+        name: construction-graph-component-apc-electronics
+      - material: Cable
+        amount: 10
+      - material: CableMV
+        amount: 5
+      - component: PowerCell
+        name: construction-graph-component-power-cell
+        store: cell_slot
+      - tool: Pulsing
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 1
+
+  - node: empty
+    entity: MobIpcConstructed
+    actions:
+    - !type:MoveContainer
+      from: part-container
+      to: body_organs
+    edges:
+    - to: complete
+      steps:
+      - prototype: OrganIpcBrain
+        name: ent-OrganIpcBrain
+        store: body_organs
+  - node: complete
+    nodeName: species-name-ipc
+    entity: MobIpcConstructed
