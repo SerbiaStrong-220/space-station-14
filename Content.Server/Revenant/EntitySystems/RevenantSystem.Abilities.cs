@@ -274,6 +274,7 @@ public sealed partial class RevenantSystem
             return;
 
         args.Handled = true;
+        _counterplay.TryDispelWards(uid, component.DefileRadius);
         //SS220-revenant-update end
         var tiles = _mapSystem.GetTilesIntersecting(
             xform.GridUid.Value,

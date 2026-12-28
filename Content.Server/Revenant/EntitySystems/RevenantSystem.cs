@@ -3,6 +3,7 @@ using Content.Server.Actions;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.GameTicking;
 using Content.Server.Store.Systems;
+using Content.Server.SS220.Revenant;
 using Content.Shared.Alert;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
@@ -49,6 +50,11 @@ public sealed partial class RevenantSystem : EntitySystem
     [Dependency] private readonly VisibilitySystem _visibility = default!;
     [Dependency] private readonly ProjectileSystem _projectile = default!; // SS220 fix
     [Dependency] private readonly TurfSystem _turf = default!;
+
+    //SS220-revenant-update begin
+    [Dependency] private RevenantCounterplaySystem _counterplay = default!;
+    //SS220-revenant-update end
+
     public override void Initialize()
     {
         base.Initialize();
@@ -73,6 +79,7 @@ public sealed partial class RevenantSystem : EntitySystem
 
     private void OnStartup(EntityUid uid, RevenantComponent component, ComponentStartup args)
     {
+        EnsureComp<RevenantCounterplayComponent>(uid); //SS220-revenant-update
         //update the icon
         ChangeEssenceAmount(uid, 0, component);
 
@@ -115,13 +122,13 @@ public sealed partial class RevenantSystem : EntitySystem
 
     private void OnDamage(EntityUid uid, RevenantComponent component, DamageChangedEvent args)
     {
-        if (!HasComp<CorporealComponent>(uid) || args.DamageDelta == null)
+        if (_counterplay.IsDormant(uid) || !HasComp<CorporealComponent>(uid) || args.DamageDelta == null) //SS220-revenant-update
             return;
 
         var essenceDamage = args.DamageDelta.GetTotal().Float() * component.DamageToEssenceCoefficient * -1;
         ChangeEssenceAmount(uid, essenceDamage, component);
         //SS220-revenant-update begin
-        if (!args.DamageIncreased || EntityManager.IsQueuedForDeletion(uid))
+        if (!args.DamageIncreased || EntityManager.IsQueuedForDeletion(uid) || _counterplay.IsSuppressed(uid))
             return;
         //SS220-revenant-update end
 
@@ -155,7 +162,7 @@ public sealed partial class RevenantSystem : EntitySystem
         _alerts.ShowAlert(uid, component.EssenceAlert);
 
         //SS220-revenant-update begin
-        if (component.Essence <= 0)
+        if (component.Essence <= 0 && !_counterplay.TryEnterDormancy((uid, component)))
         {
             Spawn(component.SpawnOnDeathPrototype, Transform(uid).Coordinates);
             QueueDel(uid);
@@ -172,6 +179,13 @@ public sealed partial class RevenantSystem : EntitySystem
     {
         if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || abilityCost < 0)
             return false;
+
+        if (_counterplay.IsSuppressed(uid))
+        {
+            if (popup)
+                _popup.PopupEntity(Loc.GetString("ss220-revenant-suppressed"), uid, uid);
+            return false;
+        }
 
         if (component.Essence <= abilityCost)
         {
@@ -191,14 +205,18 @@ public sealed partial class RevenantSystem : EntitySystem
         return true;
     }
 
-    private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
+    private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs, bool activateAura = true)
     {
         if (!float.IsFinite(debuffs.X) || !float.IsFinite(debuffs.Y) || debuffs.X < 0 || debuffs.Y < 0 ||
             !CanUseAbility(uid, component, abilityCost) || !ChangeEssenceAmount(uid, -abilityCost, component, false))
             return false;
 
         if (debuffs.Y > 0)
-            _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
+        {
+            var duration = TimeSpan.FromSeconds(debuffs.Y);
+            if (_statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", duration, false) && activateAura)
+                _counterplay.ExtendPassiveAura(uid, duration);
+        }
         if (debuffs.X > 0)
             _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
 
@@ -261,7 +279,7 @@ public sealed partial class RevenantSystem : EntitySystem
             rev.Accumulator -= 1;
 
             //SS220-revenant-update begin
-            if (EntityManager.IsQueuedForDeletion(uid))
+            if (_counterplay.IsDormant(uid) || _counterplay.IsSuppressed(uid) || EntityManager.IsQueuedForDeletion(uid))
                 continue;
 
             if (rev.Essence < rev.EssenceRegenCap)
