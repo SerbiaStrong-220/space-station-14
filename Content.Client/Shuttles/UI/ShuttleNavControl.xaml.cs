@@ -66,6 +66,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
     // Reuse geometry storage for every forcefield draw.
     private readonly List<Vector2> _forcefieldVertices = new(); //SS220-shuttle-radar-render-optimization
+    private readonly Vector2[] _hitscanVertices = new Vector2[4]; //SS220-shuttle-radar-render-optimization
 
     public ShuttleNavControl() : base(64f, 256f, 256f)
     {
@@ -545,7 +546,6 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
         //SS220-shuttle-radar-render-optimization begin
         var viewAABB = viewBounds.CalcBoundingBox();
-        Span<Vector2> verts = stackalloc Vector2[4];
         //SS220-shuttle-radar-render-optimization end
         foreach (var info in _shuttleNavInfo.GetDrawInfo<ShuttleNavInfoSystem.HitscanDrawInfo>())
         {
@@ -572,10 +572,10 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 continue;
 
             //SS220-shuttle-radar-render-optimization begin
-            verts[0] = Vector2.Transform(worldBounds.BottomLeft, worldToView);
-            verts[1] = Vector2.Transform(worldBounds.BottomRight, worldToView);
-            verts[2] = Vector2.Transform(worldBounds.TopRight, worldToView);
-            verts[3] = Vector2.Transform(worldBounds.TopLeft, worldToView);
+            _hitscanVertices[0] = Vector2.Transform(worldBounds.BottomLeft, worldToView);
+            _hitscanVertices[1] = Vector2.Transform(worldBounds.BottomRight, worldToView);
+            _hitscanVertices[2] = Vector2.Transform(worldBounds.TopRight, worldToView);
+            _hitscanVertices[3] = Vector2.Transform(worldBounds.TopLeft, worldToView);
             //SS220-shuttle-radar-render-optimization end
 
             var maxColor = info.Color.WithAlpha(0.75f);
@@ -594,7 +594,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             else
                 color = maxColor;
 
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, color);
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, _hitscanVertices, color);
         }
 
         float GetProgress(float min, float max, float current)
