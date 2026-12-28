@@ -90,6 +90,26 @@ public sealed class AlertsUIController : UIController, IOnStateEntered<GameplayS
         }
     }
 
+    //SS220-vampire-antagonist begin
+    /// <summary>
+    /// Gets the alert description and any additional owner-specific text at the time of hovering.
+    /// </summary>
+    public string GetAlertTooltipDescription(AlertPrototype alert)
+    {
+        var description = Loc.GetString(alert.Description);
+
+        if (_player.LocalEntity is not { } player)
+            return description;
+
+        var ev = new GetAlertTooltipDescriptionEvent(alert);
+        EntityManager.EventBus.RaiseLocalEvent(player, ref ev);
+
+        return ev.ExtraDescription is { Length: > 0 } extra
+            ? $"{description}\n\n{extra}"
+            : description;
+    }
+    //SS220-vampire-antagonist end
+
     public void UpdateAlertSpriteEntity(EntityUid spriteViewEnt, AlertPrototype alert)
     {
         if (_player.LocalEntity is not { } player)

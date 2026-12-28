@@ -81,7 +81,10 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
         private Control SupplyTooltip(Control? sender)
         {
             var msg = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Name));
-            var desc = FormattedMessage.FromMarkupOrThrow(Loc.GetString(Alert.Description));
+            //SS220-vampire-antagonist begin
+            var description = UserInterfaceManager.GetUIController<AlertsUIController>().GetAlertTooltipDescription(Alert);
+            var desc = FormattedMessage.FromMarkupOrThrow(description);
+            //SS220-vampire-antagonist end
             return new ActionAlertTooltip(msg, desc) { Cooldown = Cooldown };
         }
 

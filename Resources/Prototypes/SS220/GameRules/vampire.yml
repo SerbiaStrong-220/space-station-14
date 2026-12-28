@@ -1,0 +1,28 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Admin chooses one eligible body. This rule never automatically selects from the round.
+- type: entity
+  id: VampireAdminRule
+  parent: BaseGameRule
+  components:
+  - type: VampireRule
+  - type: AntagSelection
+    assignmentComplete: true
+    selectionTime: PostPlayerSpawn
+    definitions:
+    - prefRoles: [ Vampire ]
+      min: 0
+      max: 0
+      pickPlayer: false
+      lateJoinAdditional: false
+      whitelist:
+        requireAll: true
+        components: [ HumanoidProfile, Bloodstream ]
+      blacklist:
+        components: [ AntagImmune, Ipc, MindShield, Vampire ]
+      briefing:
+        text: vampire-briefing
+        color: DarkRed
+      components:
+      - type: Vampire
+      mindRoles: [ MindRoleVampire ]
