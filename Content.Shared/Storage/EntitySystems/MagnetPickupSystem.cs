@@ -52,7 +52,6 @@ public sealed class MagnetPickupSystem : EntitySystem
     // SS220-MagnetToggle begin
     private void OnMagnetToggled(Entity<MagnetPickupComponent> ent, ref ItemToggledEvent args)
     {
-        //SS220-magnet-pickup-active-optimization begin
         if (ent.Comp.Enabled == args.Activated)
             return;
 
@@ -70,10 +69,8 @@ public sealed class MagnetPickupSystem : EntitySystem
 
         RefreshActiveMagnet(ent);
         Dirty(ent, ent.Comp);
-        //SS220-magnet-pickup-active-optimization end
     }
 
-    //SS220-magnet-pickup-active-optimization begin
     private void OnMagnetStartup(Entity<MagnetPickupComponent> ent, ref ComponentStartup args)
     {
         RefreshActiveMagnet(ent);
@@ -96,7 +93,6 @@ public sealed class MagnetPickupSystem : EntitySystem
         else
             RemComp<ActiveMagnetPickupComponent>(ent);
     }
-    //SS220-magnet-pickup-active-optimization end
 
     private void OnMagnetToggleVerb(Entity<MagnetPickupComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
     {
@@ -130,7 +126,7 @@ public sealed class MagnetPickupSystem : EntitySystem
             if (!comp.WorksOutsideSlot)
             {
 
-                if (!_inventory.TryGetContainingSlot((uid, xform, MetaData(uid)), out var slotDef)) //SS220-magnet-pickup-active-optimization
+                if (!_inventory.TryGetContainingSlot((uid, xform, MetaData(uid)), out var slotDef))
                     continue;
 
                 if ((slotDef.SlotFlags & comp.SlotFlags) == 0x0)
