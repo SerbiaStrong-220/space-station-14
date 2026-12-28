@@ -1,5 +1,5 @@
 using Content.Shared.Damage;
-using Robust.Shared.GameStates;
+using Content.Shared.SS220.Zombies;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Zombies;
@@ -7,9 +7,22 @@ namespace Content.Shared.Zombies;
 /// <summary>
 /// Temporary because diseases suck.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent] //SS220-zombie-infection-diagnosis
 public sealed partial class PendingZombieComponent : Component
 {
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Last stage reported privately to the infected character.
+    /// </summary>
+    public ZombieInfectionStage? LastWarningStage;
+
+    /// <summary>
+    /// Keeps the late-stage diagnosis from regressing when a patient leaves critical condition.
+    /// </summary>
+    [DataField]
+    public bool Advanced;
+    //SS220-zombie-infection-diagnosis end
+
     /// <summary>
     /// Damage dealt every second to infected individuals.
     /// </summary>

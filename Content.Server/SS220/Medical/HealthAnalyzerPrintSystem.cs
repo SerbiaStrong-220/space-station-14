@@ -20,6 +20,7 @@ using Content.Shared.Popups;
 using Content.Shared.SS220.LimitationRevive;
 using Content.Shared.SS220.MedicalScanner;
 using Content.Shared.SS220.Paper;
+using Content.Shared.SS220.Zombies;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -90,7 +91,8 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
         bool? bleeding,
         bool? unrevivable,
         int? counterDeath,
-        string? dna)
+        string? dna,
+        ZombieInfectionStage? infectionStage = null)
     {
         string status;
         var builder = new StringBuilder();
@@ -128,6 +130,11 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
         }
 
         builder.AppendLine(Loc.GetString("health-analyzer-report-status", ("value", status)));
+
+        if (infectionStage is { } stage)
+        {
+            builder.AppendLine(Loc.GetString("zombie-diagnosis-line", ("stage", Loc.GetString(stage.GetLocId()))));
+        }
 
         if (clinicalDeathTimeRemaining is { } timeLeft)
         {

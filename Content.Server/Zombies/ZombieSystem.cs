@@ -83,6 +83,10 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<IncurableZombieComponent, MapInitEvent>(OnPendingMapInit);
 
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
+            //SS220-zombie-infection-diagnosis begin
+            InitializeDiagnosis();
+            InitializeRecovery();
+            //SS220-zombie-infection-diagnosis end
         }
 
         private void OnBeforeRemoveAnomalyOnDeath(Entity<PendingZombieComponent> ent, ref BeforeRemoveAnomalyOnDeathEvent args)
@@ -132,6 +136,7 @@ namespace Content.Server.Zombies
                 comp.NextTick = curTime + TimeSpan.FromSeconds(1f);
 
                 comp.GracePeriod -= TimeSpan.FromSeconds(1f);
+                UpdateInfectionWarning(uid, comp); //SS220-zombie-infection-diagnosis
                 if (comp.GracePeriod > TimeSpan.Zero)
                     continue;
 

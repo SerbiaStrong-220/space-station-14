@@ -24,6 +24,19 @@ public sealed class PacificationSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!; //ss220 add clone pacified comp to clone entity
 
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Retains the pacification configuration without a previous target or its popup cooldown.
+    /// </summary>
+    public PacifiedComponent GetRecoveryConfiguration(PacifiedComponent component)
+    {
+        var snapshot = _serialization.CreateCopy(component, notNullableOverride: true);
+        snapshot.LastAttackedEntity = null;
+        snapshot.NextPopupTime = null;
+        return snapshot;
+    }
+    //SS220-zombie-infection-diagnosis end
+
     public override void Initialize()
     {
         base.Initialize();

@@ -1,4 +1,6 @@
 using Content.Server.Medical.Components;
+using Content.Server.Zombies;
+using Content.Shared.SS220.Zombies;
 using Content.Shared.Body.Components;
 using Content.Server.SS220.LimitationRevive; //SS220 LimitationRevive
 using Content.Server.SS220.Medical;
@@ -26,7 +28,7 @@ using Content.Shared.Forensics.Components;
 
 namespace Content.Server.Medical;
 
-public sealed class HealthAnalyzerSystem : EntitySystem
+public sealed partial class HealthAnalyzerSystem : EntitySystem //SS220-zombie-infection-diagnosis
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly PowerCellSystem _cell = default!;
@@ -39,6 +41,19 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popupSystem = default!;
     [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
     [Dependency] private readonly HealthAnalyzerPrintSystem _healthAnalyzerPrint = default!; // ss220 add health analyzer
+
+    [Dependency] private ZombieSystem _zombies = default!; //SS220-zombie-infection-diagnosis
+
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Checks that a held scanner is actively monitoring the selected patient.
+    /// </summary>
+    public bool IsScanningPatient(EntityUid analyzer, EntityUid patient)
+    {
+        return TryComp<HealthAnalyzerComponent>(analyzer, out var component) &&
+               component.ScannedEntity == patient && component.IsAnalyzerActive && _cell.HasDrawCharge(analyzer);
+    }
+    //SS220-zombie-infection-diagnosis end
 
     public override void Initialize()
     {
@@ -166,6 +181,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
         healthAnalyzer.Comp.ScannedEntity = target;
 
         _toggle.TryActivate(healthAnalyzer.Owner);
+        healthAnalyzer.Comp.IsAnalyzerActive = true; //SS220-zombie-infection-diagnosis
 
         UpdateScannedUser(healthAnalyzer, target, true);
     }
@@ -179,6 +195,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     {
         //Unlink the analyzer
         healthAnalyzer.Comp.ScannedEntity = null;
+        healthAnalyzer.Comp.IsAnalyzerActive = false; //SS220-zombie-infection-diagnosis
 
         _toggle.TryDeactivate(healthAnalyzer.Owner);
 
@@ -212,7 +229,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             || !HasComp<DamageableComponent>(target))
             return;
 
-        var uiState = GetHealthAnalyzerUiState(target, healthAnalyzer); // ss220 add health analyzer
+        var uiState = GetHealthAnalyzerUiState(target, healthAnalyzer, scanMode); //SS220-zombie-infection-diagnosis
         uiState.ScanMode = scanMode;
 
         _uiSystem.ServerSendUiMessage(
@@ -227,12 +244,13 @@ public sealed class HealthAnalyzerSystem : EntitySystem
     /// </summary>
     /// <param name="target">The entity being scanned</param>
     /// <returns></returns>
-    public HealthAnalyzerUiState GetHealthAnalyzerUiState(EntityUid? target, EntityUid healthAnalyzer) // ss220 add health analyzer
+    public HealthAnalyzerUiState GetHealthAnalyzerUiState(EntityUid? target, EntityUid healthAnalyzer, bool includeInfectionDiagnosis = true) //SS220-zombie-infection-diagnosis
     {
         if (!target.HasValue || !TryComp<DamageableComponent>(target, out var damageable)) // ss220 add health analyzer
             return new HealthAnalyzerUiState();
 
         var entity = target.Value;
+        ZombieInfectionStage? zombieDiagnosis = includeInfectionDiagnosis ? _zombies.GetInfectionStage(entity) : null; //SS220-zombie-infection-diagnosis
         var bodyTemperature = float.NaN;
 
         if (TryComp<TemperatureComponent>(entity, out var temp))
@@ -272,7 +290,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             ? Identity.Name(target.Value, EntityManager)
             : Loc.GetString("health-analyzer-window-entity-unknown-text");
 
-        if (TryComp<HealthAnalyzerComponent>(healthAnalyzer, out var healthAnalyzerComp))
+        if (TryComp<HealthAnalyzerComponent>(healthAnalyzer, out var healthAnalyzerComp) && includeInfectionDiagnosis)
         {
             healthAnalyzerComp.LastScannedName = scannedName;
             healthAnalyzerComp.LastScannedReport = _healthAnalyzerPrint.BuildScanReport(
@@ -284,7 +302,8 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                 bleeding,
                 unrevivable,
                 counterDeath,
-                dna);
+                dna,
+                zombieDiagnosis);
         }
         // ss220 add health analyzer end
 
@@ -298,6 +317,11 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             counterDeath, //SS220 LimitationRevive
             healthAnalyzerComp?.CanPrint ?? false, // SS220-health-analyzer-report
             dna // SS220 Redwings DnaScan
-        );
+        )
+        //SS220-zombie-infection-diagnosis begin
+        {
+            ZombieDiagnosis = zombieDiagnosis,
+        };
+        //SS220-zombie-infection-diagnosis end
     }
 }

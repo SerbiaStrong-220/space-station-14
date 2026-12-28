@@ -52,13 +52,23 @@ public abstract class SharedCombatModeSystem : EntitySystem
         _popup.PopupClient(Loc.GetString(msg), args.Performer, args.Performer);
     }
 
-    public void SetCanDisarm(EntityUid entity, bool canDisarm, CombatModeComponent? component = null)
+    public void SetCanDisarm(EntityUid entity, bool? canDisarm, CombatModeComponent? component = null) //SS220-zombie-infection-diagnosis
     {
         if (!Resolve(entity, ref component))
             return;
 
         component.CanDisarm = canDisarm;
     }
+
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Whether disarming is enabled, disabled, or unsupported by this entity.
+    /// </summary>
+    public bool? GetCanDisarm(EntityUid entity)
+    {
+        return TryComp<CombatModeComponent>(entity, out var component) ? component.CanDisarm : null;
+    }
+    //SS220-zombie-infection-diagnosis end
 
     public bool IsInCombatMode(EntityUid? entity, CombatModeComponent? component = null)
     {
