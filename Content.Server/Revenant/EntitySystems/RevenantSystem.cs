@@ -155,23 +155,37 @@ public sealed partial class RevenantSystem : EntitySystem
         return true;
     }
 
-    private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
+    //SS220-revenant-update begin
+    /// <summary>
+    /// Checks an ability without consuming essence or changing manifestation.
+    /// </summary>
+    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, bool popup = true)
     {
+        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || abilityCost < 0)
+            return false;
+
         if (component.Essence <= abilityCost)
         {
-            _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
+            if (popup)
+                _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
             return false;
         }
 
         var tileref = _turf.GetTileRef(Transform(uid).Coordinates);
-        if (tileref != null)
+        if (tileref != null && _physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
         {
-            if(_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
-            {
+            if (popup)
                 _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
-                return false;
-            }
+            return false;
         }
+
+        return true;
+    }
+
+    private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
+    {
+        if (!CanUseAbility(uid, component, abilityCost))
+            return false;
 
         ChangeEssenceAmount(uid, -abilityCost, component, false);
 
@@ -180,6 +194,7 @@ public sealed partial class RevenantSystem : EntitySystem
 
         return true;
     }
+    //SS220-revenant-update end
 
     public void MakeVisible(bool visible)
     {
