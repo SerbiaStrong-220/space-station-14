@@ -2,7 +2,9 @@
 
 using System.Linq;
 using Content.Server.SS220.Vampire.Components;
+using Content.Shared.Body.Components;
 using Content.Shared.Chat.Prototypes;
+using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -43,6 +45,8 @@ public sealed partial class VampireSystem
     private const int BloodLossPerTick = 4;
     private const int RegenerationCost = 2;
     private const int RegenerationRate = 2;
+    private const int RegenerationBloodVolume = 2;
+    private const float RegenerationBleedReduction = 2f;
     private const float StarvationSpeedMultiplier = 0.65f;
     private const float FireDamageMultiplier = 1.25f;
 
@@ -144,11 +148,62 @@ public sealed partial class VampireSystem
             }
         }
 
-        if (!healing.Empty &&
-            _damage.TryChangeDamage((ent, damageable), healing, ignoreResistances: true, interruptsDoAfters: false))
+        var healed = RegenerateBloodstream(ent.Owner);
+
+        if (!healing.Empty)
+        {
+            healed |= _damage.TryChangeDamage((ent, damageable), healing, ignoreResistances: true, interruptsDoAfters: false);
+        }
+
+        if (healed)
         {
             ent.Comp.Blood -= RegenerationCost;
         }
+    }
+
+    /// <summary>
+    /// Treats actual bleeding and missing physiological blood as part of the same paid regeneration cycle.
+    /// </summary>
+    private bool RegenerateBloodstream(EntityUid uid)
+    {
+        if (!TryComp<BloodstreamComponent>(uid, out var bloodstream))
+            return false;
+
+        var healed = false;
+
+        if (bloodstream.BleedAmount > 0)
+        {
+            healed = _bloodstream.TryModifyBleedAmount((uid, bloodstream), -RegenerationBleedReduction);
+        }
+
+        if (!_solutions.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var solution))
+            return healed;
+
+        var deficit = GetBloodDeficit(bloodstream, solution);
+
+        if (deficit <= FixedPoint2.Zero)
+            return healed;
+
+        // Native regulation uses the body's own reference reagents and equilibrates to its normal blood volume.
+        // Its return value alone does not guarantee a change, so charge only if actual missing blood is restored.
+        if (_bloodstream.TryModifyBloodLevel((uid, bloodstream), RegenerationBloodVolume))
+        {
+            healed |= GetBloodDeficit(bloodstream, solution) < deficit;
+        }
+
+        return healed;
+    }
+
+    private static FixedPoint2 GetBloodDeficit(BloodstreamComponent bloodstream, Solution solution)
+    {
+        var deficit = FixedPoint2.Zero;
+
+        foreach (var (reagent, quantity) in bloodstream.BloodReferenceSolution)
+        {
+            deficit += FixedPoint2.Max(FixedPoint2.Zero, quantity - solution.GetTotalPrototypeQuantity(reagent.Prototype));
+        }
+
+        return deficit;
     }
 
     private void OnSpeed(Entity<VampireComponent> ent, ref RefreshMovementSpeedModifiersEvent args)

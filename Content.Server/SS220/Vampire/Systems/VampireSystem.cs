@@ -13,7 +13,6 @@ using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.SS220.Vampire;
-using Content.Shared.SS220.Vampire.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
@@ -115,7 +114,6 @@ public sealed partial class VampireSystem : EntitySystem
         }
 
         _alerts.ClearAlert(ent.Owner, Phylactery);
-        RemComp<VampireBloodAlertComponent>(ent);
 
         if (ent.Comp.OriginalHunger is { } hunger && !HasComp<HungerComponent>(ent))
         {
@@ -148,16 +146,6 @@ public sealed partial class VampireSystem : EntitySystem
     {
         var vampire = ent.Comp;
         vampire.Blood = Math.Clamp(vampire.Blood, 0f, Capacity);
-
-        var counter = EnsureComp<VampireBloodAlertComponent>(ent);
-        var amount = (int) vampire.Blood;
-
-        if (counter.Amount != amount || counter.Capacity != (int) Capacity)
-        {
-            counter.Amount = amount;
-            counter.Capacity = (int) Capacity;
-            Dirty(ent.Owner, counter);
-        }
 
         var severity = (short) Math.Clamp(
             (int) MathF.Round(PhylacterySeverity * vampire.Blood / Capacity),
