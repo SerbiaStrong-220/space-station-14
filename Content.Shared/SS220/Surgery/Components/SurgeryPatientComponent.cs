@@ -54,7 +54,8 @@ public sealed partial class SurgeryPatientComponent : Component
     public float ImprovisedToolDelayMultiplier = 1.6f;
 
     /// <summary>
-    /// Step delay in seconds that no modifiers can go below.
+    /// Step delay in seconds that no surgery modifiers can go below.
+    /// The general modifiers of every DoAfter (e.g. the server cvar) are applied after it.
     /// </summary>
     [DataField]
     public float MinStepDelay = 0.5f;

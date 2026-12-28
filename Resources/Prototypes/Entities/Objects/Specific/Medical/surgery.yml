@@ -33,9 +33,6 @@
     soundHit:
       path: /Audio/Effects/lightburn.ogg
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     toolType: Cautery
     sound:
@@ -190,10 +187,6 @@
         Slash: 8
 # SS220 Throwable Changes end
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
-    - Scalpel
   - type: SurgeryTool
     toolType: Scalpel
     speedModifier: 0.8
@@ -232,10 +225,6 @@
         Heat: 6
 # SS220 Throwable Changes end
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
-    - Scalpel
   - type: SurgeryTool
     toolType: Scalpel
     additionalToolTypes:
@@ -263,9 +252,6 @@
     sprite: Objects/Specific/Medical/Surgery/scissors.rsi
     storedRotation: 90
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     failureDamage:
       types:
@@ -289,9 +275,6 @@
     heldPrefix: hemostat
     storedRotation: 90
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     failureDamage:
       types:
@@ -332,9 +315,6 @@
     qualities:
       - Sawing
   #SS220-surgery-update begin
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     failureDamage:
       types:

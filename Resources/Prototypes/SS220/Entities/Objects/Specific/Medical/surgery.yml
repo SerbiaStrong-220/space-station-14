@@ -173,9 +173,6 @@
   - type: Item
     heldPrefix: setter
     storedRotation: 90
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     failureDamage:
       types:

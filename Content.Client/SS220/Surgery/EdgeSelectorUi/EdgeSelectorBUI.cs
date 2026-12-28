@@ -17,32 +17,33 @@ public sealed class EdgeSelectorBUI(EntityUid owner, Enum uiKey) : BoundUserInte
     private readonly Color _backGroundUnavailableEdge = Color.Black.WithAlpha(0.7f);
     private readonly Color _hoverBackGroundUnavailableEdge = Color.Black.WithAlpha(0.5f);
 
-    private NetEntity? _used;
+    /// <summary>
+    /// Can come before the menu is created.
+    /// </summary>
+    private SurgeryEdgeSelectorEdgesMessage? _steps;
 
     protected override void Open()
     {
         base.Open();
         _menu = this.CreateWindow<SimpleRadialMenu>();
         _menu.Track(Owner);
+        ShowSteps();
         _menu.OpenOverMouseScreenPosition();
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        switch (state)
-        {
-            case SurgeryEdgeSelectorEdgesState msg:
-                // another surgeon operates on the same patient
-                if (EntMan.GetEntity(msg.User) != PlayerManager.LocalEntity)
-                    break;
+        if (message is not SurgeryEdgeSelectorEdgesMessage steps)
+            return;
 
-                _used = msg.Used;
+        _steps = steps;
+        ShowSteps();
+    }
 
-                var buttons = ConvertInfosToButtons(msg.Infos);
-                _menu?.SetButtons(buttons);
-
-                break;
-        }
+    private void ShowSteps()
+    {
+        if (_steps is not null)
+            _menu?.SetButtons(ConvertInfosToButtons(_steps.Infos));
     }
 
     private IEnumerable<RadialMenuOptionBase> ConvertInfosToButtons(List<EdgeSelectInfo> selectInfos)
@@ -70,7 +71,7 @@ public sealed class EdgeSelectorBUI(EntityUid owner, Enum uiKey) : BoundUserInte
         {
             SurgeryId = surgeryId,
             TargetId = targetEdgeId,
-            Used = _used
+            Used = _steps?.Used
         };
 
         SendPredictedMessage(msg);
