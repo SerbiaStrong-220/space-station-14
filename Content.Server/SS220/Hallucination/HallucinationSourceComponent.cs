@@ -31,6 +31,12 @@ public sealed partial class HallucinationSourceComponent : Component
     public bool RequireLineOfSight;
 
     /// <summary>
+    /// Raise the cancellable source attempt event before a pulse.
+    /// </summary>
+    [DataField]
+    public bool RaiseAttemptEvent;
+
+    /// <summary>
     /// Next time after which we will check entities to send them hallucination
     /// </summary>
     [ViewVariables]

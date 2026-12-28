@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server.Atmos.Components;
 using Content.Server.Damage.Components;
@@ -96,18 +97,25 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
     {
         // The native throw system creates a hit fixture only for one-fixture objects.
         return !HasComp<RevenantPossessedItemComponent>(item) && !HasComp<ThrownItemComponent>(item) &&
-               TryComp<FixturesComponent>(item, out var fixtures) && fixtures.Fixtures.Count == 1 && IsLooseItem(item);
+               TryComp<FixturesComponent>(item, out var fixtures) && fixtures.Fixtures.Count == 1 && TryGetLooseItem(item, out _);
     }
 
-    private bool IsLooseItem(EntityUid item, float impendingSpeed = ThrowSpeed)
+    private bool TryGetLooseItem(EntityUid item, [NotNullWhen(true)] out PhysicsComponent? physics,
+        float impendingSpeed = ThrowSpeed)
     {
-        return !TerminatingOrDeleted(item) && !EntityManager.IsQueuedForDeletion(item) &&
-               HasComp<ItemComponent>(item) && !HasComp<MobStateComponent>(item) &&
-               !_containers.IsEntityInContainer(item) &&
-               TryComp(item, out TransformComponent? xform) && !xform.Anchored &&
-               TryComp<PhysicsComponent>(item, out var physics) &&
-               (physics.BodyType & (BodyType.Dynamic | BodyType.KinematicController)) != 0 && physics.Mass > 0f &&
-               !HasAdditionalThrowEffects(item, physics, impendingSpeed);
+        physics = null;
+        if (TerminatingOrDeleted(item) || EntityManager.IsQueuedForDeletion(item) ||
+            !HasComp<ItemComponent>(item) || HasComp<MobStateComponent>(item))
+            return false;
+
+        if (_containers.IsEntityInContainer(item) || !TryComp(item, out TransformComponent? xform) || xform.Anchored)
+            return false;
+
+        if (!TryComp(item, out physics) ||
+            (physics.BodyType & (BodyType.Dynamic | BodyType.KinematicController)) == 0 || !(physics.Mass > 0f))
+            return false;
+
+        return !HasAdditionalThrowEffects(item, physics, impendingSpeed);
     }
 
     /// <summary>
@@ -118,32 +126,38 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
     /// </summary>
     private bool HasAdditionalThrowEffects(EntityUid item, PhysicsComponent physics, float impendingSpeed)
     {
-        // Direct hit handlers and weapon-specific effects.
-        if (HasComp<GunComponent>(item) || HasComp<ProjectileComponent>(item) ||
-            HasComp<DamageOtherOnHitComponent>(item) || HasComp<StaminaDamageOnCollideComponent>(item) ||
-            HasComp<EnsnaringComponent>(item) || HasComp<StunOnCollideComponent>(item) ||
-            HasComp<EmbeddableProjectileComponent>(item) || HasComp<MeleeThrowOnHitComponent>(item) ||
-            HasComp<BalloonPopperComponent>(item) || HasComp<CreamPieComponent>(item) ||
-            HasComp<OrigamiWeaponComponent>(item))
-            return true;
-
-        // Native contact effects can fire while a thrown item is moving or sliding.
-        if (HasComp<DamageContactsComponent>(item) ||
-            HasComp<StunOnContactComponent>(item) || HasComp<StunsContactsComponent>(item) ||
-            HasComp<DamageOnStunContactComponent>(item) || HasComp<ElectrifiedComponent>(item) ||
-            HasComp<DamageMarkerOnCollideComponent>(item) || HasComp<IgniteOnCollideComponent>(item) ||
-            HasComp<SpeedModifierContactsComponent>(item) || HasComp<FrictionContactsComponent>(item) ||
-            HasComp<SlipperyComponent>(item) || HasComp<SlidingComponent>(item) ||
-            HasComp<CollisionTeleportTriggerComponent>(item) || HasComp<StoreOnCollideComponent>(item))
+        if (HasNativeHitEffects(item) || HasNativeContactEffects(item) || HasNativeTriggerEffects(item))
             return true;
 
         // BaseItem has this component by default (threshold 20, self-damage only).
         // Reject fragile items only when the paranormal impulse could reach their actual threshold.
-        if (HasComp<DamageableComponent>(item) && TryComp<DamageOnHighSpeedImpactComponent>(item, out var impact) &&
-            physics.LinearVelocity.Length() + impendingSpeed >= impact.MinimumSpeed)
-            return true;
+        return HasComp<DamageableComponent>(item) && TryComp<DamageOnHighSpeedImpactComponent>(item, out var impact) &&
+               physics.LinearVelocity.Length() + impendingSpeed >= impact.MinimumSpeed;
+    }
 
-        // Landing handlers, armed timed devices and event-driven triggers, including Fulgora.
+    private bool HasNativeHitEffects(EntityUid item)
+    {
+        return HasComp<GunComponent>(item) || HasComp<ProjectileComponent>(item) ||
+               HasComp<DamageOtherOnHitComponent>(item) || HasComp<StaminaDamageOnCollideComponent>(item) ||
+               HasComp<EnsnaringComponent>(item) || HasComp<StunOnCollideComponent>(item) ||
+               HasComp<EmbeddableProjectileComponent>(item) || HasComp<MeleeThrowOnHitComponent>(item) ||
+               HasComp<BalloonPopperComponent>(item) || HasComp<CreamPieComponent>(item) ||
+               HasComp<OrigamiWeaponComponent>(item);
+    }
+
+    private bool HasNativeContactEffects(EntityUid item)
+    {
+        return HasComp<DamageContactsComponent>(item) ||
+               HasComp<StunOnContactComponent>(item) || HasComp<StunsContactsComponent>(item) ||
+               HasComp<DamageOnStunContactComponent>(item) || HasComp<ElectrifiedComponent>(item) ||
+               HasComp<DamageMarkerOnCollideComponent>(item) || HasComp<IgniteOnCollideComponent>(item) ||
+               HasComp<SpeedModifierContactsComponent>(item) || HasComp<FrictionContactsComponent>(item) ||
+               HasComp<SlipperyComponent>(item) || HasComp<SlidingComponent>(item) ||
+               HasComp<CollisionTeleportTriggerComponent>(item) || HasComp<StoreOnCollideComponent>(item);
+    }
+
+    private bool HasNativeTriggerEffects(EntityUid item)
+    {
         return HasComp<TriggerOnThrowDoHitComponent>(item) || HasComp<TriggerOnThrownComponent>(item) ||
                HasComp<TriggerOnLandComponent>(item) || HasComp<TriggerOnCollideComponent>(item) ||
                HasComp<TriggerOnTimedCollideComponent>(item) || HasComp<TriggerOnProximityComponent>(item) ||
@@ -166,10 +180,14 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
     private bool TryThrowItem(EntityUid item, Vector2 direction, EntityUid revenant,
         bool compensateFriction = true, bool resetVelocity = false)
     {
-        if (!IsLooseItem(item) || HasComp<ThrownItemComponent>(item) ||
-            !HasComp<RevenantComponent>(revenant) || TerminatingOrDeleted(revenant) ||
-            !float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || direction.LengthSquared() < 0.01f ||
-            !TryComp<PhysicsComponent>(item, out var physics) || !_physics.WakeBody(item, body: physics))
+        if (TerminatingOrDeleted(revenant) || !HasComp<RevenantComponent>(revenant) ||
+            HasComp<ThrownItemComponent>(item))
+            return false;
+
+        if (!float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || direction.LengthSquared() < 0.01f)
+            return false;
+
+        if (!TryGetLooseItem(item, out var physics) || !_physics.WakeBody(item, body: physics))
             return false;
 
         // The curse actively directs the object; do not add another impulse to the remains
@@ -261,14 +279,15 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
                 continue;
 
             curse.NextThrow = now + ThrowInterval;
-            if (!IsLooseItem(item) || _counterplay.IsSuppressed(curse.Revenant) ||
+            if (curse.ThrowsLeft <= 0 ||
                 !xform.Coordinates.TryDistance(EntityManager, Transform(curse.Revenant).Coordinates, out var ownerDistance) ||
                 ownerDistance > OwnerRange)
             {
                 RemCompDeferred(item, curse);
                 continue;
             }
-            if (curse.ThrowsLeft <= 0)
+
+            if (!TryGetLooseItem(item, out _) || _counterplay.IsSuppressed(curse.Revenant))
             {
                 RemCompDeferred(item, curse);
                 continue;
@@ -336,22 +355,28 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
         ent.Comp.CanHit = false;
         // A possessed object arrests its paranormal impulse at the end of the throw.
         // This keeps it nearby even in zero gravity; normal items keep their vanilla physics.
-        if (IsLooseItem(ent, impendingSpeed: 0f))
-            _physics.SetLinearVelocity(ent, Vector2.Zero);
+        if (TryGetLooseItem(ent, out var physics, impendingSpeed: 0f))
+            _physics.SetLinearVelocity(ent, Vector2.Zero, body: physics);
     }
 
     private void OnHit(Entity<RevenantPossessedItemComponent> ent, ref ThrowDoHitEvent args)
     {
-        if (!ent.Comp.CanHit || !IsLooseItem(ent, impendingSpeed: 0f) || args.Component.Thrower != ent.Comp.Revenant ||
-            ent.Comp.Expires <= _timing.CurTime || TerminatingOrDeleted(args.Target) ||
-            TerminatingOrDeleted(ent.Comp.Revenant) || !HasComp<RevenantComponent>(ent.Comp.Revenant) ||
-            _counterplay.IsSuppressed(ent.Comp.Revenant) ||
-            !_mobState.IsAlive(args.Target) || args.Target == ent.Comp.Revenant ||
-            HasComp<RevenantComponent>(args.Target))
+        var revenant = ent.Comp.Revenant;
+        if (!ent.Comp.CanHit || args.Component.Thrower != revenant || ent.Comp.Expires <= _timing.CurTime)
+            return;
+
+        if (TerminatingOrDeleted(revenant) || !HasComp<RevenantComponent>(revenant))
+            return;
+
+        if (args.Target == revenant || TerminatingOrDeleted(args.Target) ||
+            !_mobState.IsAlive(args.Target) || HasComp<RevenantComponent>(args.Target))
+            return;
+
+        if (!TryGetLooseItem(ent, out var physics, impendingSpeed: 0f) || _counterplay.IsSuppressed(revenant))
             return;
 
         ent.Comp.CanHit = false;
-        _physics.SetLinearVelocity(ent, Vector2.Zero);
+        _physics.SetLinearVelocity(ent, Vector2.Zero, body: physics);
         var block = new ThrowableProjectileBlockAttemptEvent(new DamageSpecifier(_hitDamage), ent.Owner);
         RaiseLocalEvent(args.Target, ref block);
         if (!block.Cancelled && block.Damage is { } damage)

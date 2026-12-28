@@ -65,10 +65,13 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
             if (!HasComp<TransformComponent>(sourceUid))
                 continue;
 
-            var attempt = new HallucinationSourceAttemptEvent();
-            RaiseLocalEvent(sourceUid, ref attempt);
-            if (attempt.Cancelled)
-                continue;
+            if (hallucinationSource.RaiseAttemptEvent)
+            {
+                var attempt = new HallucinationSourceAttemptEvent();
+                RaiseLocalEvent(sourceUid, ref attempt);
+                if (attempt.Cancelled)
+                    continue;
+            }
 
             var hallucinationTargets = _entityLookup.GetEntitiesInRange<MindContainerComponent>(
                                         Transform(sourceUid).Coordinates, hallucinationSource.RangeOfHallucinations);
@@ -103,7 +106,7 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
     /// <returns> false if protected and true if not</returns>
     public override bool TryAdd(EntityUid target, HallucinationSetting hallucination)
     {
-        if (!CanAdd(target, hallucination)) //SS220-revenant-update
+        if (!CanAdd(target, hallucination))
             return false;
 
         if (TryFindHallucination(target, hallucination))
@@ -118,7 +121,6 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
         return true;
     }
 
-    // SS220-revenant-update begin
     /// <summary>
     /// Checks hallucination immunity without adding or refreshing a hallucination.
     /// </summary>
@@ -126,7 +128,6 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
     {
         return !Protected(target, hallucination);
     }
-    // SS220-revenant-update end
 
     public override bool Remove(Entity<SharedHallucinationComponent> entity, HallucinationSetting hallucination)
     {

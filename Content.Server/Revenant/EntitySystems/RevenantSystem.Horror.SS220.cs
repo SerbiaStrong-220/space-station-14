@@ -72,6 +72,9 @@ public sealed partial class RevenantSystem
         var popups = 0;
         foreach (var witness in witnesses)
         {
+            if (popups >= MaxManifestPopups && newMinds.Count >= horror.MaxNewWitnesses)
+                break;
+
             var target = witness.Owner;
             if (target == uid || witness.Comp.Mind is not { } mind || !HasComp<ActorComponent>(target) ||
                 !HasComp<HumanoidProfileComponent>(target) || !_mobState.IsAlive(target) ||
@@ -122,11 +125,11 @@ public sealed partial class RevenantSystem
             return;
         }
 
-        if (!TryUseAbility(uid, revenant, horror.PoltergeistCost, horror.PoltergeistDebuffs))
+        if (!TryApplyValidatedAbility(uid, revenant, horror.PoltergeistCost, horror.PoltergeistDebuffs))
             return;
 
         args.Handled = true;
-        foreach (var item in items)
+        foreach (var (item, _) in items)
             _possession.TryPossess(item, uid, horror.PoltergeistDuration, horror.PoltergeistThrows);
     }
 
@@ -171,10 +174,10 @@ public sealed partial class RevenantSystem
 
         var cost = scatter ? horror.ScatterCost : horror.VortexCost;
         var debuffs = scatter ? horror.ScatterDebuffs : horror.VortexDebuffs;
-        if (!TryUseAbility(uid, revenant, cost, debuffs))
+        if (!TryApplyValidatedAbility(uid, revenant, cost, debuffs))
             return false;
 
-        foreach (var item in items)
+        foreach (var (item, _) in items)
         {
             var offset = _transformSystem.GetWorldPosition(item) - center.Position;
             var direction = scatter ? Vector2.Normalize(offset) * horror.VortexRadius : -offset;
@@ -184,41 +187,53 @@ public sealed partial class RevenantSystem
         return true;
     }
 
-    private List<EntityUid> GetNearbyLooseItems(EntityUid uid, MapCoordinates center, float radius, int maxItems,
-        bool excludeCenter = false)
+    private List<(EntityUid Item, float Distance)> GetNearbyLooseItems(EntityUid uid, MapCoordinates center,
+        float radius, int maxItems, bool excludeCenter = false)
     {
         if (maxItems <= 0 || radius <= 0 || center.MapId == MapId.Nullspace)
             return [];
 
         var source = _transformSystem.ToMapCoordinates(Transform(uid).Coordinates);
-        var candidates = new List<(EntityUid Item, float Distance)>();
+        var radiusSquared = radius * radius;
+        var selected = new List<(EntityUid Item, float Distance)>(Math.Min(maxItems, 16));
         foreach (var item in _lookup.GetEntitiesInRange<ItemComponent>(center, radius,
                      LookupFlags.Dynamic | LookupFlags.Sundries))
         {
             var itemPos = _transformSystem.ToMapCoordinates(Transform(item).Coordinates);
             var distance = Vector2.DistanceSquared(center.Position, itemPos.Position);
-            // Exclude already-centred items before sorting/capping. A targeted vortex must not
-            // extend the original reach of the revenant or pull objects through obstacles.
-            if (itemPos.MapId != center.MapId || (excludeCenter && distance < 0.01f) ||
-                Vector2.DistanceSquared(source.Position, itemPos.Position) > radius * radius ||
-                !_possession.CanPossess(item) || !_interact.InRangeUnobstructed(uid, item.Owner, radius))
+            if (itemPos.MapId != center.MapId || !float.IsFinite(distance) || (excludeCenter && distance < 0.01f) ||
+                Vector2.DistanceSquared(source.Position, itemPos.Position) > radiusSquared)
+                continue;
+
+            // Keep only the nearest usable objects. A farther object cannot displace an already
+            // validated nearer object, so it needs neither the component blacklist nor raycasts.
+            var index = selected.Count;
+            while (index > 0)
+            {
+                var previous = selected[index - 1];
+                if (previous.Distance < distance ||
+                    (previous.Distance == distance && previous.Item.CompareTo(item.Owner) <= 0))
+                    break;
+
+                index--;
+            }
+
+            if (index >= maxItems || !_possession.CanPossess(item))
+                continue;
+
+            if (!_interact.InRangeUnobstructed(uid, item.Owner, radius))
                 continue;
 
             if (center != source && !_interact.InRangeUnobstructed(center, itemPos, radius,
                     predicate: entity => entity == uid || entity == item.Owner))
                 continue;
 
-            candidates.Add((item.Owner, distance));
-        }
-        candidates.Sort(static (a, b) => a.Distance.CompareTo(b.Distance));
-        var selected = new List<EntityUid>(Math.Min(maxItems, candidates.Count));
-        foreach (var candidate in candidates)
-        {
-            if (selected.Count >= maxItems)
-                break;
+            if (selected.Count == maxItems)
+                selected.RemoveAt(selected.Count - 1);
 
-            selected.Add(candidate.Item);
+            selected.Insert(index, (item.Owner, distance));
         }
+
         return selected;
     }
 
@@ -247,7 +262,7 @@ public sealed partial class RevenantSystem
             return false;
         }
 
-        if (!TryUseAbility(uid, revenant, revenant.BlightCost, revenant.BlightDebuffs))
+        if (!TryApplyValidatedAbility(uid, revenant, revenant.BlightCost, revenant.BlightDebuffs))
             return false;
 
         foreach (var victim in victims)
@@ -272,12 +287,20 @@ public sealed partial class RevenantSystem
         var origin = _transformSystem.ToMapCoordinates(Transform(uid).Coordinates);
         var center = _transformSystem.ToMapCoordinates(args.Target);
         if (origin.MapId == MapId.Nullspace || origin.MapId != center.MapId ||
-            !float.IsFinite(center.Position.X) || !float.IsFinite(center.Position.Y) ||
-            !_interact.InRangeUnobstructed(origin, center, horror.NightmareRange, predicate: entity => entity == uid))
+            !float.IsFinite(center.Position.X) || !float.IsFinite(center.Position.Y))
             return;
 
         if (!CanUseAbility(uid, revenant, horror.NightmareCost))
             return;
+
+        if (!_interact.InRangeUnobstructed(origin, center, horror.NightmareRange, predicate: entity => entity == uid))
+            return;
+
+        if (horror.NightmareMaxTargets <= 0)
+        {
+            _popup.PopupEntity(Loc.GetString("revenant-no-vulnerable-targets"), uid, uid);
+            return;
+        }
 
         var victims = new List<(EntityUid Target, float Distance)>();
         foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(center, horror.NightmareRadius))
@@ -297,14 +320,14 @@ public sealed partial class RevenantSystem
             victims.Add((target, Vector2.DistanceSquared(center.Position, position.Position)));
         }
 
-        if (victims.Count == 0 || horror.NightmareMaxTargets <= 0)
+        if (victims.Count == 0)
         {
             _popup.PopupEntity(Loc.GetString("revenant-no-vulnerable-targets"), uid, uid);
             return;
         }
 
         // All validation is complete before essence is spent. No corporeal or stun duration is applied.
-        if (!TryUseAbility(uid, revenant, horror.NightmareCost, Vector2.Zero))
+        if (!TryApplyValidatedAbility(uid, revenant, horror.NightmareCost, Vector2.Zero))
             return;
 
         args.Handled = true;
