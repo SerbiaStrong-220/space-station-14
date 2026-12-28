@@ -64,7 +64,7 @@ public sealed class StationAiVisionSystem : EntitySystem
         _visionQuery = GetEntityQuery<StationAiVisionComponent>();
 
         SubscribeLocalEvent<StationAiVisionComponent, ComponentInit>(OnVisionInit);
-        SubscribeLocalEvent<StationAiVisionComponent, AfterAutoHandleStateEvent>(OnVisionState); //SS220-station-ai-vision-expansion-optimization
+        SubscribeLocalEvent<StationAiVisionComponent, AfterAutoHandleStateEvent>(OnVisionState);
         SubscribeLocalEvent<StationAiVisionComponent, ComponentShutdown>(OnVisionShutdown);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotInsertedIntoContainerMessage>(OnVisionInserted);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotRemovedFromContainerMessage>(OnVisionRemoved);
@@ -90,14 +90,14 @@ public sealed class StationAiVisionSystem : EntitySystem
         if (_container.IsEntityInContainer(ent))
             _containedSeeds.Add(ent);
 
-        RefreshExpansionSource(ent); //SS220-station-ai-vision-expansion-optimization
+        RefreshExpansionSource(ent);
     }
 
     private void OnVisionShutdown(Entity<StationAiVisionComponent> ent, ref ComponentShutdown args)
     {
         _containedSeeds.Remove(ent);
-        RemComp<StationAiExtendedVisionComponent>(ent); //SS220-station-ai-vision-expansion-optimization
-        _expansionCachedAt = TimeSpan.MinValue; //SS220-station-ai-vision-expansion-optimization
+        RemComp<StationAiExtendedVisionComponent>(ent);
+        _expansionCachedAt = TimeSpan.MinValue;
     }
 
     private void OnVisionInserted(Entity<StationAiVisionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
