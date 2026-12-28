@@ -211,7 +211,6 @@ public abstract partial class SharedMoverController : VirtualController
         }
 
         // SS220-try-to-reduce-idle-computing-cost-begin
-        //SS220-mover-idle-input-optimization begin
         // Sample subtick input once, using the actual movement mode below.
         var (walkInput, sprintInput) = GetVelocityInput(mover);
         if (walkInput == Vector2.Zero && sprintInput == Vector2.Zero
@@ -227,7 +226,6 @@ public abstract partial class SharedMoverController : VirtualController
             SetWishDir((uid, mover), Vector2.Zero);
             return;
         }
-        //SS220-mover-idle-input-optimization end
         // SS220-try-to-reduce-idle-computing-cost-end
 
         /*
