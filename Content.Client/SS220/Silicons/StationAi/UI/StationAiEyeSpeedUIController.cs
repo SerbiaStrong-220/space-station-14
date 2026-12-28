@@ -19,9 +19,9 @@ public sealed partial class StationAiEyeSpeedUIController : UIController
 {
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IEyeManager _eyes = default!;
-    [UISystemDependency] private readonly StationAiSystem _ai = default!;
-    [UISystemDependency] private readonly TransformSystem _transform = default!;
-    [UISystemDependency] private readonly SpriteSystem _sprites = default!;
+    [UISystemDependency] private StationAiSystem _ai = default!;
+    [UISystemDependency] private TransformSystem _transform = default!;
+    [UISystemDependency] private SpriteSystem _sprites = default!;
 
     private EntityQuery<StationAiEyeSpeedComponent> _settingsQuery;
     private EntityQuery<MovementSpeedModifierComponent> _movementQuery;
