@@ -28,6 +28,11 @@
   - type: Temperature
     currentTemperature: 310.15
   #SS220-surgery-update end
+  # SS220 fix-organ-trash-bag (begin)
+  - type: Tag
+    tags:
+      - Organ
+  # SS220 fix-organ-trash-bag (end)
 
 - type: entity
   parent: OrganBase
