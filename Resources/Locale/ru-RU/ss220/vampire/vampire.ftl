@@ -9,7 +9,6 @@ vampire-pref-objective = Выжить и покинуть станцию, не �
 vampire-council = Совет теней
 vampire-alert-name = Филактерия крови
 vampire-alert-desc = Запас крови. Ниже 160 единиц наступает голод; при истощении вы начнёте умирать.
-vampire-alert-amount = Запас крови: [color=#800000]{ $current } / { $max }[/color].
 vampire-feed-start = Вы впились в жертву. Отпустите её или повторно нажмите способность, чтобы остановиться.
 vampire-feed-dangerous-start = Жертва уже опасно обескровлена. Вы осознанно сделаете ещё один глоток.
 vampire-feed-victim-start = Чьи-то клыки вонзились в вашу плоть, вытягивая кровь!

@@ -9,7 +9,6 @@ vampire-pref-objective = Survive and escape without breaking the Masquerade.
 vampire-council = Council of Shadows
 vampire-alert-name = Blood phylactery
 vampire-alert-desc = Your blood reserve. Hunger begins below 160 units; an empty phylactery can kill you.
-vampire-alert-amount = Your blood: [color=#800000]{ $current } / { $max }[/color].
 vampire-feed-start = You sink your fangs in. Release your prey or use Feed again to stop.
 vampire-feed-dangerous-start = Your prey has dangerously low blood. You will deliberately take just one more sip.
 vampire-feed-victim-start = Fangs pierce your flesh and begin drawing blood!
