@@ -159,42 +159,48 @@ public sealed partial class RevenantSystem : EntitySystem
     /// <summary>
     /// Checks an ability without consuming essence or changing manifestation.
     /// </summary>
-    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, bool popup = true)
+    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost)
+    //SS220-revenant-update end
     {
+        //SS220-revenant-update begin
         if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || abilityCost < 0)
             return false;
+        //SS220-revenant-update end
 
         if (component.Essence <= abilityCost)
         {
-            if (popup)
-                _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
             return false;
         }
 
         var tileref = _turf.GetTileRef(Transform(uid).Coordinates);
-        if (tileref != null && _physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+        if (tileref != null)
         {
-            if (popup)
+            if(_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+            {
                 _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
-            return false;
+                return false;
+            }
         }
 
-        return true;
+        return true; //SS220-revenant-update
     }
 
+    //SS220-revenant-update begin
     private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
     {
         if (!CanUseAbility(uid, component, abilityCost))
             return false;
 
-        ChangeEssenceAmount(uid, -abilityCost, component, false);
+        if (!ChangeEssenceAmount(uid, -abilityCost, component, false))
+            return false;
+    //SS220-revenant-update end
 
         _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
         _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
 
         return true;
     }
-    //SS220-revenant-update end
 
     public void MakeVisible(bool visible)
     {
