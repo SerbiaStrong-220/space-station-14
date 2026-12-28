@@ -74,7 +74,7 @@ public sealed partial class RevenantSystem : EntitySystem
     private void OnStartup(EntityUid uid, RevenantComponent component, ComponentStartup args)
     {
         //update the icon
-        ChangeEssenceAmount(uid, 0, component);
+        ChangeEssenceAmount(uid, 0, component, forceUpdate: true); //SS220-revenant-update
 
         //default the visuals
         _appearance.SetData(uid, RevenantVisuals.Corporeal, false);
@@ -133,34 +133,41 @@ public sealed partial class RevenantSystem : EntitySystem
         // SS220 revenant-stuns-damage-dealer-end
     }
 
-    public bool ChangeEssenceAmount(EntityUid uid, FixedPoint2 amount, RevenantComponent? component = null, bool allowDeath = true, bool regenCap = false)
+    //SS220-revenant-update begin
+    public bool ChangeEssenceAmount(EntityUid uid, FixedPoint2 amount, RevenantComponent? component = null,
+        bool allowDeath = true, bool regenCap = false, bool forceUpdate = false)
+    //SS220-revenant-update end
     {
         if (!Resolve(uid, ref component) || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid)) //SS220-revenant-update
             return false;
 
-        if (!allowDeath && component.Essence + amount <= 0)
+        //SS220-revenant-update begin
+        var newEssence = component.Essence + amount;
+        if (!allowDeath && newEssence <= 0)
+        //SS220-revenant-update end
             return false;
 
         //SS220-revenant-update begin
-        component.Essence += amount;
         if (regenCap)
-            component.Essence = FixedPoint2.Min(component.Essence, component.EssenceRegenCap);
+            newEssence = FixedPoint2.Min(newEssence, component.EssenceRegenCap);
 
-        Dirty(uid, component);
+        if (!forceUpdate && newEssence > 0 && component.Essence == newEssence)
+            return true;
+
+        component.Essence = newEssence;
         //SS220-revenant-update end
+        Dirty(uid, component);
 
         if (TryComp<StoreComponent>(uid, out var store))
             _store.UpdateUserInterface(uid, uid, store);
 
         _alerts.ShowAlert(uid, component.EssenceAlert);
 
-        //SS220-revenant-update begin
         if (component.Essence <= 0)
         {
             Spawn(component.SpawnOnDeathPrototype, Transform(uid).Coordinates);
             QueueDel(uid);
         }
-        //SS220-revenant-update end
         return true;
     }
 
@@ -168,43 +175,64 @@ public sealed partial class RevenantSystem : EntitySystem
     /// <summary>
     /// Checks an ability without consuming essence or changing manifestation.
     /// </summary>
-    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, bool popup = true)
+    private bool CanUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost)
+    //SS220-revenant-update end
     {
+        //SS220-revenant-update begin
         if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || abilityCost < 0)
             return false;
+        //SS220-revenant-update end
 
         if (component.Essence <= abilityCost)
         {
-            if (popup)
-                _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("revenant-not-enough-essence"), uid, uid);
             return false;
         }
 
         var tileref = _turf.GetTileRef(Transform(uid).Coordinates);
-        if (tileref != null && _physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+        if (tileref != null)
         {
-            if (popup)
+            if(_physics.GetEntitiesIntersectingBody(uid, (int) CollisionGroup.Impassable).Count > 0)
+            {
                 _popup.PopupEntity(Loc.GetString("revenant-in-solid"), uid, uid);
-            return false;
+                return false;
+            }
         }
 
-        return true;
+        return true; //SS220-revenant-update
     }
 
+    //SS220-revenant-update begin
     private bool TryUseAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
     {
-        if (!float.IsFinite(debuffs.X) || !float.IsFinite(debuffs.Y) || debuffs.X < 0 || debuffs.Y < 0 ||
-            !CanUseAbility(uid, component, abilityCost) || !ChangeEssenceAmount(uid, -abilityCost, component, false))
+        if (!AreValidDebuffs(debuffs) || !CanUseAbility(uid, component, abilityCost))
+            return false;
+
+        return TryApplyValidatedAbility(uid, component, abilityCost, debuffs);
+    }
+
+    private static bool AreValidDebuffs(Vector2 debuffs)
+    {
+        return float.IsFinite(debuffs.X) && float.IsFinite(debuffs.Y) && debuffs.X >= 0 && debuffs.Y >= 0;
+    }
+
+    /// <summary>
+    /// Applies an ability immediately after CanUseAbility and read-only target selection.
+    /// Do not call after events that could change the caster's restrictions.
+    /// </summary>
+    private bool TryApplyValidatedAbility(EntityUid uid, RevenantComponent component, FixedPoint2 abilityCost, Vector2 debuffs)
+    {
+        if (!AreValidDebuffs(debuffs) || !ChangeEssenceAmount(uid, -abilityCost, component, false))
             return false;
 
         if (debuffs.Y > 0)
             _statusEffects.TryAddStatusEffect<CorporealComponent>(uid, "Corporeal", TimeSpan.FromSeconds(debuffs.Y), false);
         if (debuffs.X > 0)
             _stun.TryAddStunDuration(uid, TimeSpan.FromSeconds(debuffs.X));
+    //SS220-revenant-update end
 
         return true;
     }
-    //SS220-revenant-update end
 
     public void MakeVisible(bool visible)
     {
@@ -263,12 +291,12 @@ public sealed partial class RevenantSystem : EntitySystem
             //SS220-revenant-update begin
             if (EntityManager.IsQueuedForDeletion(uid))
                 continue;
+            //SS220-revenant-update end
 
             if (rev.Essence < rev.EssenceRegenCap)
                 ChangeEssenceAmount(uid, rev.EssencePerSecond, rev, regenCap: true);
 
             ChillArea((uid, rev));
-            //SS220-revenant-update end
         }
     }
 }
