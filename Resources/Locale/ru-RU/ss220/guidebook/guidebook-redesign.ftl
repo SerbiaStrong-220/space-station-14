@@ -12,6 +12,7 @@ ss220-guidebook-search-results-count = Найдено статей: {$count}
 ss220-guidebook-search-results-count-limited = Показано {$shown} из {$count} найденных статей
 ss220-guidebook-search-no-results = По запросу «{$query}» ничего не найдено.
 ss220-guidebook-search-min-length = Введите минимум 2 символа для поиска.
+ss220-guidebook-search-indexing = Индексирование руководства…
 ss220-guidebook-search-back-to-results = ← Вернуться к результатам поиска («{$query}»)
 ss220-guidebook-search-recipe-ingredients = Ингредиенты: {$ingredients} · {$time} сек
 ss220-guidebook-search-recipe-reagent-unit = {$name} {$amount} ед.

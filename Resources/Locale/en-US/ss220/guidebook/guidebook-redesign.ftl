@@ -12,6 +12,7 @@ ss220-guidebook-search-results-count = Articles found: {$count}
 ss220-guidebook-search-results-count-limited = Showing {$shown} of {$count} found articles
 ss220-guidebook-search-no-results = No results found for "{$query}".
 ss220-guidebook-search-min-length = Enter at least 2 characters to search.
+ss220-guidebook-search-indexing = Indexing guidebook…
 ss220-guidebook-search-back-to-results = ← Back to search results ("{$query}")
 ss220-guidebook-search-recipe-ingredients = Ingredients: {$ingredients} · {$time}s
 ss220-guidebook-search-recipe-reagent-unit = {$name} {$amount}u

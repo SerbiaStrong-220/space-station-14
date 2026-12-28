@@ -1,9 +1,11 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Globalization;
 using System.Linq;
 using System.Numerics;
 using Content.Client.SS220.Guidebook;
 using Content.Client.SS220.Guidebook.Controls;
+using Content.Client.UserInterface.ControlExtensions;
 using Content.Client.UserInterface.Controls.FancyTree;
 using Content.Client.UserInterface.Systems.Info;
 using Content.Shared.CCVar;
@@ -12,6 +14,7 @@ using Content.Shared.Guidebook;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
@@ -26,12 +29,14 @@ public sealed partial class GuidebookWindow
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
 
     public const string StyleIdentifierTreeButton = "guidebook-tree-button";
 
     private const int MinSearchLength = 2;
     private const int MaxDisplayedSearchResults = 50;
     private const float SearchDebounceSeconds = 0.15f;
+    private const double IndexStepBudgetMs = 1.0;
     private const int TreeDepthIndent = 14;
     private const string ArrowUpTexturePath = "/Textures/SS220/Interface/Misc/up.png";
     private const string ArrowDownTexturePath = "/Textures/SS220/Interface/Misc/down.png";
@@ -46,11 +51,20 @@ public sealed partial class GuidebookWindow
 
     private ProtoId<GuideEntryPrototype>? _currentDisplayedEntry;
     private bool _suppressHistoryPush;
+    private bool _suppressSelectionShow;
+
+    private bool _expandToggleDirty;
+    private bool? _lastAnyExpanded;
+    private CultureInfo? _lastExpandButtonCulture;
 
     private bool _searchDirty;
     private float _searchDebounceRemaining;
+    private bool _userWantsSearchResults;
+    private bool _indexingInProgress;
+    private bool _pendingAllowShortQuery;
     private string _activeSearchQuery = string.Empty;
     private string? _pendingFilterHint;
+    private string? _pendingFallbackFilterName;
     private bool _openedFromSearch;
 
     public void SetSearchIndex(GuidebookSearchIndex index)
@@ -62,12 +76,13 @@ public sealed partial class GuidebookWindow
     {
         Tree.DrawLines = false;
         Tree.ShowLeafFoldIcon = false;
-        Tree.OnItemExpandedChanged += _ => UpdateExpandToggleButton();
+        Tree.OnItemExpandedChanged += _ => _expandToggleDirty = true;
 
         NavBackButton.OnPressed += _ => NavigateBack();
         NavForwardButton.OnPressed += _ => NavigateForward();
         NavHomeButton.OnPressed += _ => NavigateHome();
         ToggleExpandButton.OnPressed += _ => ToggleTreeExpansion();
+        HomeButton.OnPressed += _ => NavigateToRulesRoot();
 
         GlobalSearchBar.OnTextChanged += OnGlobalSearchTextChanged;
         GlobalSearchBar.OnTextEntered += OnGlobalSearchTextEntered;
@@ -87,6 +102,7 @@ public sealed partial class GuidebookWindow
         item.Button.StyleIdentifier = StyleIdentifierTreeButton;
         item.Button.Margin = new Thickness(depth * TreeDepthIndent + 2, 2, 4, 2);
         item.Button.MinHeight = isRoot ? 32 : 28;
+        item.Button.OnPressed += _ => OnTreeItemPressedSS220(entry);
 
         item.FoldIcon.VerticalAlignment = VAlignment.Center;
         item.Label.VerticalAlignment = VAlignment.Center;
@@ -110,6 +126,16 @@ public sealed partial class GuidebookWindow
         item.Icon.VerticalAlignment = VAlignment.Center;
         item.Icon.Margin = new Thickness(4, 0, 4, 0);
         item.Icon.Visible = true;
+    }
+
+    private void OnTreeItemPressedSS220(GuideEntry entry)
+    {
+        if (Tree.SelectedItem?.Metadata is GuideEntry selected &&
+            selected.Id == entry.Id &&
+            (_currentDisplayedEntry != entry.Id || SearchResultsPanel.Visible))
+        {
+            ShowGuide(entry);
+        }
     }
 
     private static int GetTreeItemDepth(TreeItem item)
@@ -139,14 +165,30 @@ public sealed partial class GuidebookWindow
     {
         _backHistory.Clear();
         _forwardHistory.Clear();
-        _currentDisplayedEntry = Tree.SelectedItem?.Metadata is GuideEntry selectedEntry
-            ? selectedEntry.Id
-            : null;
-        UpdateExpandToggleButton();
+        _currentDisplayedEntry = null;
+        _indexingInProgress = false;
+        _searchIndex?.InvalidateStructureCache();
+
+        _expandToggleDirty = true;
+        _lastAnyExpanded = null;
 
         RebuildBreadcrumbs();
         ClearGlobalSearch();
         UpdateNavigationButtons();
+    }
+
+    private void SelectEntryWithoutHistorySS220(GuideEntry entry)
+    {
+        _suppressHistoryPush = true;
+        try
+        {
+            SelectEntry(entry);
+        }
+        finally
+        {
+            _suppressHistoryPush = false;
+            UpdateNavigationButtons();
+        }
     }
 
     private void OnBeforeEntryShownSS220(GuideEntry entry)
@@ -163,43 +205,116 @@ public sealed partial class GuidebookWindow
 
         if (!_openedFromSearch)
         {
+            _userWantsSearchResults = false;
+            _searchDirty = false;
             HideSearchResultsView();
             SearchReturnContainer.Visible = false;
         }
-
-        UpdateNavigationButtons();
     }
 
     private void OnAfterGuideShownSS220(GuideEntry entry)
     {
-        if (!_suppressHistoryPush &&
-            _currentDisplayedEntry != null &&
-            _currentDisplayedEntry.Value != entry.Id)
-        {
-            _backHistory.Push(_currentDisplayedEntry.Value);
-            _forwardHistory.Clear();
-        }
-
-        _currentDisplayedEntry = entry.Id;
+        ReturnContainer.Visible = entry.RuleEntry;
 
         if (_pendingFilterHint != null)
         {
             var hint = _pendingFilterHint;
+            var fallbackName = _pendingFallbackFilterName;
             _pendingFilterHint = null;
+            _pendingFallbackFilterName = null;
 
             if (entry.FilterEnabled)
             {
                 SearchBar.Text = hint;
-                HandleFilter();
+                var visibleCount = ApplyLocalFilter(hint);
+                if (visibleCount == 0 &&
+                    !string.IsNullOrEmpty(fallbackName) &&
+                    !fallbackName.Equals(hint, StringComparison.OrdinalIgnoreCase))
+                {
+                    SearchBar.Text = fallbackName;
+                    ApplyLocalFilter(fallbackName);
+                }
             }
         }
 
         UpdateNavigationButtons();
     }
 
+    private void HandleFilterSS220()
+    {
+        ApplyLocalFilter(SearchBar.Text);
+    }
+
+    private int ApplyLocalFilter(string rawQuery)
+    {
+        if (_currentDisplayedEntry == null ||
+            !_entries.TryGetValue(_currentDisplayedEntry.Value, out var entry) ||
+            !entry.FilterEnabled)
+        {
+            return 0;
+        }
+
+        var foundElements = EntryContainer.GetSearchableControls();
+        var query = rawQuery.Trim();
+        var tokens = query.Length == 0
+            ? Array.Empty<string>()
+            : query.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        var visibleCount = 0;
+        foreach (var element in foundElements)
+        {
+            var matched = tokens.Length == 0 || MatchesAllTokens(element, tokens);
+            if (element is Control control)
+                control.Visible = matched;
+            else
+                element.SetHiddenState(matched, string.Empty);
+
+            if (matched)
+                visibleCount++;
+        }
+
+        return visibleCount;
+    }
+
+    private static bool MatchesAllTokens(ISearchableControl element, string[] tokens)
+    {
+        foreach (var token in tokens)
+        {
+            if (!element.CheckMatchesSearch(token))
+                return false;
+        }
+
+        return true;
+    }
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        if (_expandToggleDirty)
+        {
+            _expandToggleDirty = false;
+            UpdateExpandToggleButton();
+        }
+
+        if (!IsOpen)
+            return;
+
+        if (_indexingInProgress && _searchIndex != null)
+        {
+            if (_searchIndex.StepBuildIndex(IndexStepBudgetMs))
+                return;
+
+            _indexingInProgress = false;
+
+            if (_userWantsSearchResults && !string.IsNullOrWhiteSpace(GlobalSearchBar.Text))
+            {
+                _searchDirty = false;
+                ExecuteGlobalSearch(GlobalSearchBar.Text, _pendingAllowShortQuery);
+            }
+
+            return;
+        }
 
         if (!_searchDirty)
             return;
@@ -209,7 +324,8 @@ public sealed partial class GuidebookWindow
             return;
 
         _searchDirty = false;
-        ExecuteGlobalSearch(GlobalSearchBar.Text, allowShortQuery: false);
+        if (_userWantsSearchResults)
+            ExecuteGlobalSearch(GlobalSearchBar.Text, allowShortQuery: false);
     }
 
     private void OnGlobalSearchTextChanged(LineEdit.LineEditEventArgs args)
@@ -219,6 +335,7 @@ public sealed partial class GuidebookWindow
 
         if (!hasText)
         {
+            _userWantsSearchResults = false;
             _searchDirty = false;
             _activeSearchQuery = string.Empty;
             HideSearchResultsView();
@@ -226,6 +343,7 @@ public sealed partial class GuidebookWindow
             return;
         }
 
+        _userWantsSearchResults = true;
         _searchDirty = true;
         _searchDebounceRemaining = SearchDebounceSeconds;
     }
@@ -233,6 +351,7 @@ public sealed partial class GuidebookWindow
     private void OnGlobalSearchTextEntered(LineEdit.LineEditEventArgs args)
     {
         _searchDirty = false;
+        _userWantsSearchResults = !string.IsNullOrWhiteSpace(args.Text);
         ExecuteGlobalSearch(args.Text, allowShortQuery: true);
     }
 
@@ -244,6 +363,8 @@ public sealed partial class GuidebookWindow
 
         if (query.Length == 0)
         {
+            _userWantsSearchResults = false;
+            _searchDirty = false;
             HideSearchResultsView();
             SearchReturnContainer.Visible = false;
             return;
@@ -260,6 +381,16 @@ public sealed partial class GuidebookWindow
 
         _searchIndex ??= new GuidebookSearchIndex();
         var activeCoreRuleId = UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry().Id;
+
+        if (!_searchIndex.PrepareIndexing(_entries, activeCoreRuleId))
+        {
+            _indexingInProgress = true;
+            _pendingAllowShortQuery = allowShortQuery;
+            SearchResultsHeader.Text = Loc.GetString("ss220-guidebook-search-indexing");
+            return;
+        }
+
+        _indexingInProgress = false;
         var results = _searchIndex.Search(query, _entries, _entryBreadcrumbs, activeCoreRuleId);
 
         if (results.Count == 0)
@@ -346,29 +477,16 @@ public sealed partial class GuidebookWindow
         if (!_entries.TryGetValue(result.EntryId, out var entry))
             return;
 
+        _searchDirty = false;
+        _userWantsSearchResults = false;
         _openedFromSearch = true;
         _pendingFilterHint = result.FilterHint;
+        _pendingFallbackFilterName = result.MatchedItemName;
 
         try
         {
             HideSearchResultsView();
-
-            if (Tree.TryGetIndexFromMetadata(entry, out var index))
-            {
-                Tree.ExpandParentEntries(index.Value);
-                if (Tree.SelectedIndex == index)
-                {
-                    ShowGuide(entry);
-                }
-                else
-                {
-                    Tree.SetSelectedIndex(index);
-                }
-            }
-            else
-            {
-                ShowGuide(entry);
-            }
+            SelectEntry(entry);
 
             if (!string.IsNullOrEmpty(_activeSearchQuery))
             {
@@ -382,6 +500,7 @@ public sealed partial class GuidebookWindow
         {
             _openedFromSearch = false;
             _pendingFilterHint = null;
+            _pendingFallbackFilterName = null;
         }
     }
 
@@ -393,12 +512,14 @@ public sealed partial class GuidebookWindow
             return;
         }
 
+        _userWantsSearchResults = true;
         SearchReturnContainer.Visible = false;
         ShowSearchResultsView();
     }
 
     private void ClearGlobalSearch()
     {
+        _userWantsSearchResults = false;
         _searchDirty = false;
         _activeSearchQuery = string.Empty;
         GlobalSearchBar.Text = string.Empty;
@@ -467,6 +588,13 @@ public sealed partial class GuidebookWindow
             SelectEntry(firstEntry);
     }
 
+    private void NavigateToRulesRoot()
+    {
+        var coreRuleId = UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry().Id;
+        if (_entries.TryGetValue(coreRuleId, out var coreRuleEntry))
+            SelectEntry(coreRuleEntry);
+    }
+
     private void NavigateToWithoutHistory(ProtoId<GuideEntryPrototype> id)
     {
         if (!_entries.TryGetValue(id, out var entry))
@@ -475,6 +603,8 @@ public sealed partial class GuidebookWindow
             return;
         }
 
+        _userWantsSearchResults = false;
+        _searchDirty = false;
         _suppressHistoryPush = true;
         try
         {
@@ -498,11 +628,42 @@ public sealed partial class GuidebookWindow
                 ShowGuide(entry);
             else
                 Tree.SetSelectedIndex(index);
+
+            return;
+        }
+
+        if (entry.RuleEntry)
+        {
+            var coreRuleId = UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry().Id;
+            if (_entries.TryGetValue(coreRuleId, out var coreRuleEntry) &&
+                Tree.TryGetIndexFromMetadata(coreRuleEntry, out var coreIndex))
+            {
+                _suppressSelectionShow = true;
+                try
+                {
+                    Tree.ExpandParentEntries(coreIndex.Value);
+                    Tree.SetSelectedIndex(coreIndex);
+                }
+                finally
+                {
+                    _suppressSelectionShow = false;
+                }
+            }
         }
         else
         {
-            ShowGuide(entry);
+            _suppressSelectionShow = true;
+            try
+            {
+                Tree.SetSelectedIndex(null);
+            }
+            finally
+            {
+                _suppressSelectionShow = false;
+            }
         }
+
+        ShowGuide(entry);
     }
 
     private bool HasAnyExpandedSection()
@@ -523,12 +684,22 @@ public sealed partial class GuidebookWindow
         else
             Tree.SetAllExpanded(true);
 
-        UpdateExpandToggleButton();
+        _expandToggleDirty = true;
     }
 
     private void UpdateExpandToggleButton()
     {
+        if (_lastExpandButtonCulture != _loc.DefaultCulture)
+        {
+            _lastAnyExpanded = null;
+            _lastExpandButtonCulture = _loc.DefaultCulture;
+        }
+
         var anyExpanded = HasAnyExpandedSection();
+        if (_lastAnyExpanded == anyExpanded)
+            return;
+
+        _lastAnyExpanded = anyExpanded;
         ToggleExpandTopArrow.TexturePath = anyExpanded ? ArrowDownTexturePath : ArrowUpTexturePath;
         ToggleExpandBottomArrow.TexturePath = anyExpanded ? ArrowUpTexturePath : ArrowDownTexturePath;
         ToggleExpandLabel.Text = Loc.GetString(anyExpanded
