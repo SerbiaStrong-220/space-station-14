@@ -65,10 +65,13 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
             if (!HasComp<TransformComponent>(sourceUid))
                 continue;
 
-            var attempt = new HallucinationSourceAttemptEvent();
-            RaiseLocalEvent(sourceUid, ref attempt);
-            if (attempt.Cancelled)
-                continue;
+            if (hallucinationSource.RaiseAttemptEvent)
+            {
+                var attempt = new HallucinationSourceAttemptEvent();
+                RaiseLocalEvent(sourceUid, ref attempt);
+                if (attempt.Cancelled)
+                    continue;
+            }
 
             var hallucinationTargets = _entityLookup.GetEntitiesInRange<MindContainerComponent>(
                                         Transform(sourceUid).Coordinates, hallucinationSource.RangeOfHallucinations);

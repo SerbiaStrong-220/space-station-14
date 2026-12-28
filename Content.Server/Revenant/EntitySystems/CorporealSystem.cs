@@ -14,9 +14,7 @@ public sealed class CorporealSystem : SharedCorporealSystem
     [Dependency] private readonly VisibilitySystem _visibilitySystem = default!;
     [Dependency] private readonly GameTicker _ticker = default!;
 
-    //SS220-revenant-update begin
-    [Dependency] private RevenantCounterplaySystem _counterplay = default!;
-    //SS220-revenant-update end
+    [Dependency] private RevenantCounterplaySystem _counterplay = default!; //SS220-revenant-update
 
     public override void OnStartup(EntityUid uid, CorporealComponent component, ComponentStartup args)
     {
