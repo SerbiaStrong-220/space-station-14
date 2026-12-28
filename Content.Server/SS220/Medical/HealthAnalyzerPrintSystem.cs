@@ -91,7 +91,7 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
         bool? unrevivable,
         int? counterDeath,
         string? dna,
-        bool reportsDead = false) //SS220-vampire-antagonist
+        bool reportsDead = false)
     {
         string status;
         var builder = new StringBuilder();
@@ -117,12 +117,11 @@ public sealed partial class HealthAnalyzerPrintSystem : EntitySystem
         builder.AppendLine(Loc.GetString("health-analyzer-report-dna", ("dna", dnaText)));
         // Redwings DnaScan - end
 
-        //SS220-vampire-antagonist begin
         if (reportsDead)
         {
             status = GetStatus(MobState.Dead);
         }
-        else if (mobState != null) //SS220-vampire-antagonist end
+        else if (mobState != null)
         {
             status = mobState.CurrentState == MobState.Dead && clinicalDeathTimeRemaining > TimeSpan.Zero
                 ? Loc.GetString("health-analyzer-window-entity-clinical-dead-text")

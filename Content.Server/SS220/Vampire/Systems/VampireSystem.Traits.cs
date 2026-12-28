@@ -8,7 +8,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Fluids;
 using Content.Shared.Medical;
 using Content.Shared.Nutrition;
-using Content.Shared.SS220.Vampire.Events;
+using Content.Shared.SS220.Medical.Events;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Vampire.Systems;
@@ -25,13 +25,13 @@ public sealed partial class VampireSystem
 
     private void InitializeTraits()
     {
-        SubscribeLocalEvent<VampireComponent, VampireScanEvent>(OnVitals);
+        SubscribeLocalEvent<VampireComponent, MedicalStatusOverrideEvent>(OnVitals);
         SubscribeLocalEvent<VampireComponent, IngestingEvent>(OnIngest);
     }
 
-    private static void OnVitals(Entity<VampireComponent> ent, ref VampireScanEvent args)
+    private static void OnVitals(Entity<VampireComponent> ent, ref MedicalStatusOverrideEvent args)
     {
-        args.Lifeless = true;
+        args.ReportsDead = true;
     }
 
     private void OnIngest(Entity<VampireComponent> ent, ref IngestingEvent args)
