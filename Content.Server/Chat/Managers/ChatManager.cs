@@ -37,17 +37,6 @@ internal sealed partial class ChatManager : IChatManager
         { "revolutionary", "#aa00ff" }
     };
 
-    // ss220 sponsor-chat-colors start
-    private static readonly Dictionary<SponsorTier, string> BoostyOocColors = new()
-    {
-        { SponsorTier.Shlopa, "#1f8b4c" },
-        { SponsorTier.BigShlopa, "#d877cf" },
-        { SponsorTier.HugeShlopa, "#ad1457" },
-        { SponsorTier.GoldenShlopa, "#ffd700" },
-        { SponsorTier.CriticalMassShlopa, "#74e7cd" }
-    };
-    // ss220 sponsor-chat-colors end
-
     [Dependency] private readonly IReplayRecordingManager _replay = default!;
     [Dependency] private readonly IServerNetManager _netManager = default!;
     [Dependency] private readonly IAdminManager _adminManager = default!;
@@ -320,7 +309,7 @@ internal sealed partial class ChatManager : IChatManager
         var sponsorInfo = player.ContentData()?.SponsorInfo;
         if (sponsorInfo is not null && !_adminManager.HasAdminFlag(player, AdminFlags.Admin))
         {
-            if (sponsorInfo.Tiers.Any() && BoostyOocColors.TryGetValue(sponsorInfo.Tiers.Max(), out var sponsorColor))
+            if (sponsorInfo.Tiers.Any() && DiscordSponsorInfo.GetTierColor(sponsorInfo.Tiers.Max()) is { } sponsorColor)
             {
                 wrappedMessage = Loc.GetString("chat-manager-send-ooc-patron-wrap-message", ("patronColor", sponsorColor), ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));
             }
