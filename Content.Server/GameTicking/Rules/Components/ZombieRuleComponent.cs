@@ -25,4 +25,11 @@ public sealed partial class ZombieRuleComponent : Component
     /// </summary>
     [DataField]
     public float ZombieShuttleCallPercentage = 0.7f;
+    //SS220-zombie-outbreak-progression begin
+    /// <summary>
+    /// Whether a stalled, still-active outbreak may offer a limited reinforcement ghost role.
+    /// </summary>
+    [DataField]
+    public bool ReinforcementsEnabled = true;
+    //SS220-zombie-outbreak-progression end
 }
