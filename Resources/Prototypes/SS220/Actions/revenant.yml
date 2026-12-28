@@ -10,7 +10,7 @@
     itemIconStyle: BigAction
     useDelay: 20
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_tg.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: manifest
   - type: InstantAction
     event: !type:RevenantManifestActionEvent

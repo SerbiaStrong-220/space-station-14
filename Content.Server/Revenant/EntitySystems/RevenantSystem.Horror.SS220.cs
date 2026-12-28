@@ -50,6 +50,9 @@ public sealed partial class RevenantSystem
         var popups = 0;
         foreach (var witness in witnesses)
         {
+            if (popups >= MaxManifestPopups && newMinds.Count >= horror.MaxNewWitnesses)
+                break;
+
             var target = witness.Owner;
             if (target == uid || witness.Comp.Mind is not { } mind || !HasComp<ActorComponent>(target) ||
                 !HasComp<HumanoidProfileComponent>(target) || !_mobState.IsAlive(target) ||
