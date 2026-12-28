@@ -173,9 +173,6 @@
   - type: Item
     heldPrefix: setter
     storedRotation: 90
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     failureDamage:
       types:
@@ -197,9 +194,6 @@
     state: adv_retractor
   - type: Item
     storedRotation: 90
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     toolType: Retractor
     additionalToolTypes:
@@ -226,9 +220,6 @@
     state: e_cautery
   - type: Item
     storedRotation: 90
-  - type: Tag
-    tags:
-    - SurgeryTool
   - type: SurgeryTool
     toolType: Cautery
     additionalToolTypes:

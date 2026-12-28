@@ -15,7 +15,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     /// </summary>
     private const int RequirementPriorityFailureMessageEdgeSelectorDrop = -1;
 
-    public SurgeryEdgeSelectorEdgesState MakeSelectorState(Entity<SurgeryPatientComponent> entity, EntityUid? used, EntityUid user)
+    public SurgeryEdgeSelectorEdgesMessage MakeSelectorMessage(Entity<SurgeryPatientComponent> entity, EntityUid? used, EntityUid user)
     {
         var edgesInfoList = new List<EdgeSelectInfo>();
 
@@ -56,7 +56,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             }
         }
 
-        return new SurgeryEdgeSelectorEdgesState { Infos = edgesInfoList, Used = GetNetEntity(used), User = GetNetEntity(user) };
+        return new SurgeryEdgeSelectorEdgesMessage { Infos = edgesInfoList, Used = GetNetEntity(used), Actor = user };
     }
 
     private bool TryGetSurgeryNode(ProtoId<SurgeryGraphPrototype> surgeryGraphId, string node, [NotNullWhen(true)] out SurgeryGraphNode? foundNode)
@@ -133,10 +133,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         return true;
     }
 
-    /// <param name="predicted">False if only the server checks it, then the server sends the failure popup itself</param>
-    public bool CanMeetRequirements(Entity<SurgeryPatientComponent> entity, SurgeryGraphEdge edge, EntityUid? used, EntityUid user, bool predicted = true)
+    public bool CanMeetRequirements(Entity<SurgeryPatientComponent> entity, SurgeryGraphEdge edge, EntityUid? used, EntityUid user)
     {
-        return CheckRequirements(entity, edge, used, user, applyEffects: false, predicted);
+        return CheckRequirements(entity, edge, used, user, applyEffects: false, predicted: true);
     }
 
     /// <summary>
@@ -147,6 +146,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         return CheckRequirements(entity, edge, used, user, applyEffects: true, predicted: false);
     }
 
+    /// <param name="predicted">False if only the server checks it, then the server sends the failure popup itself</param>
     private bool CheckRequirements(Entity<SurgeryPatientComponent> entity, SurgeryGraphEdge edge, EntityUid? used, EntityUid user, bool applyEffects, bool predicted)
     {
         foreach (var requirement in SurgeryGraph.GetVisibilityRequirements(edge))

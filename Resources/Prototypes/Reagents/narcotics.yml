@@ -103,7 +103,7 @@
           min: 20
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       #SS220-surgery-update end
       # Main effects
@@ -174,7 +174,7 @@
           min: 45
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       #SS220-surgery-update end
       # Main effects
@@ -317,7 +317,7 @@
       #SS220-surgery-update begin
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       #SS220-surgery-update end
       - !type:ModifyStatusEffect
@@ -389,7 +389,7 @@
       #SS220-surgery-update begin
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       #SS220-surgery-update end
       - !type:ModifyStatusEffect
@@ -580,7 +580,7 @@
       #SS220-surgery-update begin
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       #SS220-surgery-update end
       - !type:Emote

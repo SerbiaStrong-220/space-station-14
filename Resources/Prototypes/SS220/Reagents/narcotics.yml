@@ -178,7 +178,7 @@
         refresh: false
       - !type:ModifyStatusEffect
         effectProto: StatusEffectSurgicalAnalgesia
-        type: Add
+        type: Update
         time: 5
       - !type:Hallucination
         setting:

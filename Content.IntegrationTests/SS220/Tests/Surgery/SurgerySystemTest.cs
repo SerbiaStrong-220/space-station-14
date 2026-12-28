@@ -113,6 +113,50 @@ public sealed class SurgerySystemTest
     }
 
     [Test]
+    public async Task CannotStartOngoingSurgeryTest()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings
+        {
+            Connected = true,
+            DummyTicker = false
+        });
+
+        var server = pair.Server;
+        var entMng = server.ResolveDependency<IEntityManager>();
+        var surgerySystem = entMng.System<SharedSurgerySystem>();
+
+        EntityUid dummyPatient = default!;
+        EntityUid dummyUser = default!;
+        const string surgeryGraphId = "TestSurgeryGraph";
+
+        await server.WaitAssertion(() =>
+        {
+            dummyPatient = entMng.SpawnEntity("SurgeryDummyPatient", MapCoordinates.Nullspace);
+            dummyUser = entMng.SpawnEntity("MobHuman", MapCoordinates.Nullspace);
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var entity = new Entity<SurgeryPatientComponent>(dummyPatient, entMng.GetComponent<SurgeryPatientComponent>(dummyPatient));
+
+            var started1 = surgerySystem.TryStartSurgery(entity, surgeryGraphId, dummyUser, dummyUser);
+            Assert.That(started1, Is.True);
+
+            var canStartSecondTime = surgerySystem.CanStartSurgery(dummyUser, surgeryGraphId, dummyPatient, dummyUser, out var reason);
+            var started2 = surgerySystem.TryStartSurgery(entity, surgeryGraphId, dummyUser, dummyUser);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(canStartSecondTime, Is.False);
+                Assert.That(started2, Is.False);
+                Assert.That(reason, Is.Not.Null);
+            });
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task SurgeryProgressionDoAfterTest()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings

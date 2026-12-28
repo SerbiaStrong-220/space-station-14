@@ -164,8 +164,8 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             return;
         }
 
-        var edgeSelectorState = MakeSelectorState(entity, args.Used, args.User);
-        switch (edgeSelectorState.Infos.Count)
+        var edgeSelectorMessage = MakeSelectorMessage(entity, args.Used, args.User);
+        switch (edgeSelectorMessage.Infos.Count)
         {
             case 0:
                 if (!HasComp<SurgeryToolComponent>(args.Used))
@@ -183,7 +183,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                 break;
 
             case 1:
-                var info = edgeSelectorState.Infos[0];
+                var info = edgeSelectorMessage.Infos[0];
 
                 if (GetEdgeTargeting(entity, info.SurgeryProtoId, info.TargetEdgeId) is not { } targetingEdge)
                     return;
@@ -193,7 +193,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                     if (!IsSurgeryItem(args.Used))
                         return;
 
-                    // the selector state drops the reason of a wrong tool, but no selector is shown here
+                    // the selector message drops the reason of a wrong tool, but no selector is shown here
                     var reason = GetPerformSurgeryEdgeInfo(entity, targetingEdge, args.Used, args.User).FailureReason;
                     _popup.PopupPredictedCursor(reason, args.User);
                     args.Handled = true;
@@ -206,7 +206,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             default:
                 EdgeSelectInfo? metedInfo = null;
                 var metedCount = 0;
-                foreach (var selectInfo in edgeSelectorState.Infos)
+                foreach (var selectInfo in edgeSelectorMessage.Infos)
                 {
                     if (!selectInfo.MetEdgeRequirement)
                         continue;
@@ -236,11 +236,14 @@ public abstract partial class SharedSurgerySystem : EntitySystem
                         break;
                     }
 
-                    // We send full state so no reason for ui being at any entity.
                     if (!_userInterface.TryOpenUi(buiOwner, EdgeSelectorBUIKey, args.User))
                         return;
 
-                    _userInterface.SetUiState(buiOwner, EdgeSelectorBUIKey, edgeSelectorState);
+                    if (_net.IsServer)
+                        _userInterface.ServerSendUiMessage(buiOwner, EdgeSelectorBUIKey, edgeSelectorMessage, args.User);
+                    else
+                        _userInterface.RaiseUiMessage(buiOwner, EdgeSelectorBUIKey, edgeSelectorMessage);
+
                     args.Handled = true;
                 }
                 break;
@@ -264,7 +267,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         if (args.Used is { } netUsed)
         {
             used = GetEntity(netUsed);
-            if (!Exists(used) || !_hands.IsHolding(args.Actor, used.Value, out _))
+
+            // the DoAfter watches only the active hand, a tool from the other one could be dropped during the step
+            if (!Exists(used) || _hands.GetActiveItem(args.Actor) != used)
                 return;
         }
 
@@ -310,7 +315,11 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     {
         if (args.Cancelled)
         {
-            var failedEdge = ReachedFailurePoint(args) ? GetEdgeTargeting(entity, args.SurgeryGraph, args.EdgeId) : null;
+            // the operation was reset or moved on by someone else, it's not the surgeon's mistake
+            if (GetEdgeTargeting(entity, args.SurgeryGraph, args.EdgeId) is not { } interruptedEdge)
+                return;
+
+            var failedEdge = ReachedFailurePoint(args) ? interruptedEdge : null;
             OnSurgeryFailure(args, failedEdge);
 
             if (failedEdge is not null)
@@ -329,12 +338,6 @@ public abstract partial class SharedSurgerySystem : EntitySystem
 
         if (GetEdgeTargeting(entity, surgeryPrototype, args.EdgeId) is not { } chosenEdge)
             return;
-
-        if (!CanMeetRequirements(entity, chosenEdge, args.Used, args.User, predicted: false))
-        {
-            ResyncPatient(entity);
-            return;
-        }
 
         if (!TryMeetRequirement(entity, chosenEdge, args.Used, args.User))
         {
