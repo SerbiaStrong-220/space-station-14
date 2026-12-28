@@ -7,7 +7,6 @@ vampire-pref-objective = Survive and escape without breaking the Masquerade.
 vampire-council = Council of Shadows
 vampire-alert-name = Blood phylactery
 vampire-alert-desc = Your blood reserve. Hunger begins below 160 units; an empty phylactery can kill you.
-vampire-alert-amount = Your blood: [color=#800000]{ $current } / { $max }[/color].
 vampire-feed-start = You sink your fangs in. Release your prey or use Feed again to stop.
 vampire-feed-dangerous-start = Your prey has dangerously low blood. You will deliberately take just one more sip.
 vampire-feed-victim-start = Fangs pierce your flesh and begin drawing blood!
@@ -29,5 +28,5 @@ vampire-admin-ineligible = This character needs a compatible living body and an 
 vampire-report-role = participant in the Masquerade
 vampire-report-vampire = { $name } (vampire)
 
-vampire-briefing = You are a vampire. Hover over the blood phylactery alert for your reserve, find blood and maintain the Masquerade. Survive and escape the station. Other vampires are not necessarily allies.
+vampire-briefing = You are a vampire. Watch your blood phylactery, find blood and maintain the Masquerade. Survive and escape the station. Other vampires are not necessarily allies.
 vampire-hunger-warning = Blood hunger weakens you.
