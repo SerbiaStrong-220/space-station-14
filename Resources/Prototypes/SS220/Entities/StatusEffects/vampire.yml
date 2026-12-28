@@ -4,3 +4,5 @@
   id: VampireMesmerized
   parent: MobStatusEffectDebuff
   name: mesmerized
+  components:
+  - type: VampireMesmerizedStatusEffect

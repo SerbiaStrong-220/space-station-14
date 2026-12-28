@@ -71,8 +71,10 @@ public sealed partial class VampireSystem
 
     private void OnSelected(Entity<VampireRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
-        if (!TryComp<VampireComponent>(args.EntityUid, out var vampire) ||
-            !_minds.TryGetMind(args.EntityUid, out var mindId, out var mind))
+        if (!TryComp<VampireComponent>(args.EntityUid, out var vampire))
+            return;
+
+        if (!_minds.TryGetMind(args.EntityUid, out var mindId, out var mind))
             return;
 
         vampire.BoundMind = mindId;
@@ -129,11 +131,11 @@ public sealed partial class VampireSystem
     private void OnMindAdded(Entity<VampireComponent> ent, ref MindAddedMessage args)
     {
         // A temporary visit/SSD does not remove a mind. A different occupant does not inherit someone else's curse.
-        if (ent.Comp.BoundMind is { } owner &&
-            (owner != args.Mind.Owner || !_roles.MindHasRole<VampireRoleComponent>(owner)))
-        {
+        if (ent.Comp.BoundMind is not { } owner)
+            return;
+
+        if (owner != args.Mind.Owner || !_roles.MindHasRole<VampireRoleComponent>(owner))
             RemoveCurse(ent.Owner);
-        }
     }
 
     private void OnMindRemoved(Entity<VampireComponent> ent, ref MindRemovedMessage args)
@@ -168,8 +170,10 @@ public sealed partial class VampireSystem
 
     private void OnRoleRemoved(RoleRemovedEvent args)
     {
-        if (!TryComp<VampireMindLifecycleComponent>(args.MindId, out var lifecycle) ||
-            _roles.MindHasRole<VampireRoleComponent>(args.MindId))
+        if (!TryComp<VampireMindLifecycleComponent>(args.MindId, out var lifecycle))
+            return;
+
+        if (_roles.MindHasRole<VampireRoleComponent>(args.MindId))
             return;
 
         // Use the original cursed body even when its owner is currently a non-returnable ghost.
@@ -186,12 +190,11 @@ public sealed partial class VampireSystem
 
     private void ForgetBody(Entity<VampireComponent> ent)
     {
-        if (ent.Comp.BoundMind is { } mind &&
-            TryComp<VampireMindLifecycleComponent>(mind, out var lifecycle) &&
-            lifecycle.Body == ent.Owner)
-        {
+        if (ent.Comp.BoundMind is not { } mind)
+            return;
+
+        if (TryComp<VampireMindLifecycleComponent>(mind, out var lifecycle) && lifecycle.Body == ent.Owner)
             lifecycle.Body = null;
-        }
     }
 
     private void UnregisterVampire(Entity<VampireComponent> ent)
@@ -214,14 +217,16 @@ public sealed partial class VampireSystem
 
         RemoveEscapeObjective(mindId, mind);
 
-        if (ent.Comp.Rule is { } ruleUid &&
-            TryComp<VampireRuleComponent>(ruleUid, out var rule) &&
-            rule.Vampires.Remove(mindId) &&
-            rule.Vampires.Count == 0)
-        {
-            // End the explicit one-player rule as well. Native selection otherwise retains its
-            // preselected session and can block future manual grants even after the role is removed.
-            _ticker.EndGameRule(ruleUid);
-        }
+        if (ent.Comp.Rule is not { } ruleUid)
+            return;
+
+        if (!TryComp<VampireRuleComponent>(ruleUid, out var rule))
+            return;
+
+        if (!rule.Vampires.Remove(mindId) || rule.Vampires.Count != 0)
+            return;
+
+        // End the explicit one-player rule so a new manual grant is possible.
+        _ticker.EndGameRule(ruleUid);
     }
 }

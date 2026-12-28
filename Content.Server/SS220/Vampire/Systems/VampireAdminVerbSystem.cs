@@ -56,20 +56,24 @@ public sealed partial class VampireAdminVerbSystem : EntitySystem
     {
         mind = default;
 
-        if (!_mobs.IsAlive(target) ||
-            !_vampires.IsEligibleAdminBody(target) ||
-            HasComp<VampireComponent>(target))
+        if (!_mobs.IsAlive(target) || HasComp<VampireComponent>(target))
             return false;
 
-        if (!TryComp<ActorComponent>(target, out var actor) ||
-            actor.PlayerSession.Status != SessionStatus.InGame ||
-            actor.PlayerSession.AttachedEntity != target)
+        if (!_vampires.IsEligibleAdminBody(target))
+            return false;
+
+        if (!TryComp<ActorComponent>(target, out var actor))
+            return false;
+
+        var session = actor.PlayerSession;
+        if (session.Status != SessionStatus.InGame || session.AttachedEntity != target)
             return false;
 
         // The native force-grant path must retain the player's original mind, rather than creating a new one.
-        if (!_minds.TryGetMind(target, out mind, out var mindComp) ||
-            actor.PlayerSession.GetMind() != mind ||
-            mindComp.OwnedEntity != target)
+        if (!_minds.TryGetMind(target, out mind, out var mindComp))
+            return false;
+
+        if (session.GetMind() != mind || mindComp.OwnedEntity != target)
             return false;
 
         return !_roles.MindHasRole<VampireRoleComponent>(mind);
@@ -124,7 +128,10 @@ public sealed partial class VampireAdminVerbSystem : EntitySystem
 
     private void Grant(EntityUid user, EntityUid target, EntityUid expectedMind)
     {
-        if (!CanAdmin(user) || !TryGetGrantMind(target, out var mind) || mind != expectedMind)
+        if (!CanAdmin(user))
+            return;
+
+        if (!TryGetGrantMind(target, out var mind) || mind != expectedMind)
             return;
 
         var session = Comp<ActorComponent>(target).PlayerSession;
@@ -143,9 +150,9 @@ public sealed partial class VampireAdminVerbSystem : EntitySystem
 
         _antags.MakeAntag(selection, session, selection.Comp.Definitions[0]);
 
-        if (!TryComp<VampireComponent>(target, out var vampire) ||
-            vampire.BoundMind != expectedMind || vampire.Rule != rule ||
-            !_roles.MindHasRole<VampireRoleComponent>(expectedMind))
+        var hasCurse = TryComp<VampireComponent>(target, out var vampire) &&
+            vampire.BoundMind == expectedMind && vampire.Rule == rule;
+        if (!hasCurse || !_roles.MindHasRole<VampireRoleComponent>(expectedMind))
         {
             if (vampire != null && (vampire.Rule == rule || vampire.Rule == null))
             {

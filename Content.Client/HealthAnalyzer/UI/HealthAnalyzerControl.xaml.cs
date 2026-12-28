@@ -233,9 +233,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 : GetStatus(mobStateComponent.CurrentState);
             //SS220-vampire-antagonist begin
             if (state.ReportsDead)
-            {
                 StatusLabel.Text = GetStatus(MobState.Dead);
-            }
             //SS220-vampire-antagonist end
         }
         else
