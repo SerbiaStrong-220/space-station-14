@@ -129,7 +129,6 @@ namespace Content.Client.Hands
                     for (var i = 0; i < combo.Count; i++)
                     {
                         var step = combo[i];
-                        //SS220-martial-arts-overlay-optimization begin
                         // Avoid allocating an enum name every frame.
                         var stateName = step switch
                         {
@@ -141,7 +140,6 @@ namespace Content.Client.Hands
 
                         if (stateName == null)
                             continue;
-                        //SS220-martial-arts-overlay-optimization end
 
                         if (!rsiActual.TryGetState(stateName, out var state))
                         {
