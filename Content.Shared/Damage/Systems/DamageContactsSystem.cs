@@ -119,11 +119,9 @@ public sealed class DamageContactsSystem : EntitySystem
     private void OnMove(Entity<DamagedByContactComponent> ent, ref MoveEvent args)
     {
         var (uid, component) = ent;
-        //SS220-contact-damage-dirty-optimization begin
         // Only track movement when it affects damage timing.
         if (component.StandStillTime <= TimeSpan.Zero || component.LastMovement == _timing.CurTime)
             return;
-        //SS220-contact-damage-dirty-optimization end
 
         component.LastMovement = _timing.CurTime;
         Dirty(uid, component);
