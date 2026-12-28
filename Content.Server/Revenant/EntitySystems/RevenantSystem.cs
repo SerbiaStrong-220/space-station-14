@@ -70,6 +70,9 @@ public sealed partial class RevenantSystem : EntitySystem
         SubscribeLocalEvent<RevenantComponent, GetVisMaskEvent>(OnRevenantGetVis);
 
         InitializeAbilities();
+        //SS220-revenant-update begin
+        InitializeHorrorAbilities();
+        //SS220-revenant-update end
     }
 
     private void OnRevenantGetVis(Entity<RevenantComponent> ent, ref GetVisMaskEvent args)
@@ -283,7 +286,7 @@ public sealed partial class RevenantSystem : EntitySystem
                 continue;
 
             if (rev.Essence < rev.EssenceRegenCap)
-                ChangeEssenceAmount(uid, rev.EssencePerSecond, rev, regenCap: true);
+                ChangeEssenceAmount(uid, GetEssenceRegen(uid, rev), rev, regenCap: true);
 
             ChillArea((uid, rev));
             //SS220-revenant-update end

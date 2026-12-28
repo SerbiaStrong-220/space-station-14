@@ -81,6 +81,10 @@
   - type: ActionGrant
     actions:
     - ActionRevenantShop
+    #SS220-revenant-update begin
+    - ActionRevenantManifest
+  - type: RevenantHorror
+    #SS220-revenant-update end
   - type: Store
     categories:
     - RevenantAbilities
