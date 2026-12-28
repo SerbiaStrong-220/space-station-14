@@ -9,12 +9,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Overlays;
 
-public sealed partial class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCriminalRecordIconsComponent> //SS220-floppa-ss13-items
+public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCriminalRecordIconsComponent>
 {
-    //SS220-floppa-ss13-items begin
-    [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private SharedIdCardSystem _idCards = default!;
-    //SS220-floppa-ss13-items end
+    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
 
     public override void Initialize()
     {
@@ -34,11 +32,9 @@ public sealed partial class ShowCriminalRecordIconsSystem : EquipmentHudSystem<S
         // if (_prototype.TryIndex<StatusIconPrototype>(component.StatusIcon.Id, out var iconPrototype))
         //     ev.StatusIcons.Add(iconPrototype);
 
-        //SS220-floppa-ss13-items begin
         var securityRecordType = _idCards.TryFindIdCard(uid, out var card)
             ? card.Comp.CurrentSecurityRecord?.RecordType
             : null;
-        //SS220-floppa-ss13-items end
 
         if (securityRecordType != null)
         {

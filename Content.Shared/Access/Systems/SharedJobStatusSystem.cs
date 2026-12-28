@@ -8,12 +8,10 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Access.Systems;
 
-public abstract partial class SharedJobStatusSystem : EntitySystem //SS220-floppa-ss13-items
+public abstract class SharedJobStatusSystem : EntitySystem
 {
-    //SS220-floppa-ss13-items begin
-    [Dependency] private SharedIdCardSystem _idCards = default!;
-    [Dependency] private IPrototypeManager _prototype = default!;
-    //SS220-floppa-ss13-items end
+    [Dependency] private SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
+    [Dependency] private readonly IPrototypeManager _prototype = default!;
 
     private static readonly ProtoId<JobIconPrototype> JobIconForNoId = "JobIconNoId";
 

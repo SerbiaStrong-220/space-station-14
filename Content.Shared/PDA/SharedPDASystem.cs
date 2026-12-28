@@ -5,13 +5,11 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared.PDA
 {
-    public abstract partial class SharedPdaSystem : EntitySystem //SS220-floppa-ss13-items
+    public abstract class SharedPdaSystem : EntitySystem
     {
-        //SS220-floppa-ss13-items begin
-        [Dependency] protected ItemSlotsSystem ItemSlotsSystem = default!;
-        [Dependency] protected SharedAppearanceSystem Appearance = default!;
-        [Dependency] private SharedIdCardSystem _idCards = default!;
-        //SS220-floppa-ss13-items end
+        [Dependency] protected readonly ItemSlotsSystem ItemSlotsSystem = default!;
+        [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
+        [Dependency] private SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
 
         public override void Initialize()
         {
