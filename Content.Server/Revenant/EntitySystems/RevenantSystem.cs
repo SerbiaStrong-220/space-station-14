@@ -128,7 +128,7 @@ public sealed partial class RevenantSystem : EntitySystem
         var essenceDamage = args.DamageDelta.GetTotal().Float() * component.DamageToEssenceCoefficient * -1;
         ChangeEssenceAmount(uid, essenceDamage, component);
         // SS220 revenant-stuns-damage-dealer-begin
-        if (!args.DamageIncreased || component.StunTime is null || args.Origin is null || HasComp<MindShieldComponent>(args.Origin)) //SS220-revenant-update
+        if (!args.DamageIncreased || component.StunTime is null || args.Origin is null || HasComp<MindShieldComponent>(args.Origin))
             return;
 
         _stun.TryUpdateParalyzeDuration(args.Origin.Value, component.StunTime.Value);

@@ -9,9 +9,9 @@ namespace Content.Server.Revenant.EntitySystems;
 /// <summary>
 /// This handles...
 /// </summary>
-public sealed partial class RevenantOverloadedLightsSystem : SharedRevenantOverloadedLightsSystem //SS220-revenant-update
+public sealed class RevenantOverloadedLightsSystem : SharedRevenantOverloadedLightsSystem
 {
-    [Dependency] private BeamSystem _beam = default!; //SS220-revenant-update
+    [Dependency] private readonly BeamSystem _beam = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!; //SS220-revenant-update
 
     protected override void OnZap(Entity<RevenantOverloadedLightsComponent> lights)
