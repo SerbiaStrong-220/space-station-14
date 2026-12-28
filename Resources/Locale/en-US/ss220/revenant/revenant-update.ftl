@@ -2,6 +2,8 @@ ss220-revenant-role-description = You are a revenant. Manifest before new witnes
 
 ent-ActionRevenantManifest = Manifest
     .desc = Show yourself to the living without activating the passive hallucination aura. New witnesses provide stolen essence and briefly boost regeneration.
+ent-ActionRevenantWhisper = Whisper
+    .desc = Send an unsettling private message to a nearby living target.
 ent-ActionRevenantPoltergeist = Poltergeist
     .desc = Costs 35 essence. Curses up to four loose objects for 12 seconds, each making up to three attacks for 6 blunt damage on a hit.
 ent-ActionRevenantVortex = Vortex
@@ -12,6 +14,8 @@ ent-ActionRevenantBlight = Blight
     .desc = Costs 45 essence. Temporarily weakens and slows nearby unprotected living creatures.
 ent-ActionRevenantNightmare = Nightmare
     .desc = Costs 35 essence. Haunt up to four nearby unprotected living creatures in a selected area for 20 seconds without materializing.
+ent-ActionRevenantBloodWriting = Blood Writing
+    .desc = Leave a cleanable message on the floor using Russian letters, digits and punctuation. Costs 5 to 19 essence: 4 plus 1 per 4 glyphs, rounded up; spaces are free.
 ent-RevenantBlightSlowdown = revenant blight
     .desc = { "" }
 
@@ -25,6 +29,9 @@ ss220-revenant-blight-name = Blight
 ss220-revenant-blight-desc = Drains stamina and slows nearby unprotected crew for 8 seconds. Costs 45 essence.
 ss220-revenant-nightmare-name = Nightmare
 ss220-revenant-nightmare-desc = Haunts up to four nearest unprotected living creatures within 3 tiles of the selected point with spectral apparitions and an eerie sound. Cast range: 5 tiles. Duration: 20 seconds. Does not reveal you. Costs 35 essence.
+ss220-revenant-blood-writing-name = Blood Writing
+ss220-revenant-blood-writing-desc = Leaves a cleanable message of up to 60 characters using Russian letters, digits and punctuation. Costs 4 essence + 1 per 4 glyphs, rounded up.
+
 revenant-manifest-witness = A spectral figure materializes before you!
 revenant-manifest-no-new-witnesses = There are no new witnesses nearby.
 revenant-manifest-reward = New witnesses: { $count }. Stolen essence gained: { $amount }.

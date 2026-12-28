@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "license": "OFL",
+  "copyright": "Rasterized from Caveat Bold (Copyright 2014 The Caveat Project Authors), SIL OFL 1.1. https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/caveat . Handwritten blood glyph raster adaptation for SS220. Full license: ../revenant_blood_glyphs-license.txt.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "u0410"
+    },
+    {
+      "name": "u0411"
+    },
+    {
+      "name": "u0412"
+    },
+    {
+      "name": "u0413"
+    },
+    {
+      "name": "u0414"
+    },
+    {
+      "name": "u0415"
+    },
+    {
+      "name": "u0401"
+    },
+    {
+      "name": "u0416"
+    },
+    {
+      "name": "u0417"
+    },
+    {
+      "name": "u0418"
+    },
+    {
+      "name": "u0419"
+    },
+    {
+      "name": "u041A"
+    },
+    {
+      "name": "u041B"
+    },
+    {
+      "name": "u041C"
+    },
+    {
+      "name": "u041D"
+    },
+    {
+      "name": "u041E"
+    },
+    {
+      "name": "u041F"
+    },
+    {
+      "name": "u0420"
+    },
+    {
+      "name": "u0421"
+    },
+    {
+      "name": "u0422"
+    },
+    {
+      "name": "u0423"
+    },
+    {
+      "name": "u0424"
+    },
+    {
+      "name": "u0425"
+    },
+    {
+      "name": "u0426"
+    },
+    {
+      "name": "u0427"
+    },
+    {
+      "name": "u0428"
+    },
+    {
+      "name": "u0429"
+    },
+    {
+      "name": "u042A"
+    },
+    {
+      "name": "u042B"
+    },
+    {
+      "name": "u042C"
+    },
+    {
+      "name": "u042D"
+    },
+    {
+      "name": "u042E"
+    },
+    {
+      "name": "u042F"
+    },
+    {
+      "name": "u0030"
+    },
+    {
+      "name": "u0031"
+    },
+    {
+      "name": "u0032"
+    },
+    {
+      "name": "u0033"
+    },
+    {
+      "name": "u0034"
+    },
+    {
+      "name": "u0035"
+    },
+    {
+      "name": "u0036"
+    },
+    {
+      "name": "u0037"
+    },
+    {
+      "name": "u0038"
+    },
+    {
+      "name": "u0039"
+    },
+    {
+      "name": "u0021"
+    },
+    {
+      "name": "u003F"
+    },
+    {
+      "name": "u002E"
+    },
+    {
+      "name": "u002C"
+    },
+    {
+      "name": "u003A"
+    },
+    {
+      "name": "u003B"
+    },
+    {
+      "name": "u0028"
+    },
+    {
+      "name": "u0029"
+    },
+    {
+      "name": "u002D"
+    }
+  ]
+}

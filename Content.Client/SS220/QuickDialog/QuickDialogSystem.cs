@@ -23,7 +23,8 @@ public sealed partial class QuickDialogSystem : EntitySystem
     private void OpenDialog(QuickDialogDescOpenEvent ev)
     {
         var ok = (ev.Buttons & QuickDialogButtonFlag.OkButton) != 0;
-        var window = new DialogWindowDesc(ev.Title, ev.Description, ev.Prompts, ok: ok);
+        var cancel = (ev.Buttons & QuickDialogButtonFlag.CancelButton) != 0;
+        var window = new DialogWindowDesc(ev.Title, ev.Description, ev.Prompts, ok: ok, cancel: cancel);
 
         window.OnConfirmed += responses =>
         {

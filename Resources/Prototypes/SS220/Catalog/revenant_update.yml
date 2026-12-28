@@ -64,3 +64,16 @@
   conditions:
   - !type:ListingLimitedStockCondition
     stock: 1
+
+- type: listing
+  id: RevenantBloodWriting
+  name: ss220-revenant-blood-writing-name
+  description: ss220-revenant-blood-writing-desc
+  productAction: ActionRevenantBloodWriting
+  cost:
+    StolenEssence: 5
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1

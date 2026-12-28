@@ -84,6 +84,7 @@
     - ActionRevenantShop
     #SS220-revenant-update begin
     - ActionRevenantManifest
+    - ActionRevenantWhisper
   - type: RevenantHorror
     #SS220-revenant-update end
   - type: Store

@@ -8,7 +8,7 @@ public sealed partial class QuickDialogSystem
 {
     [PublicAPI]
     public void OpenDialog<T1>(ICommonSession session, string title, string description, string prompt, Action<T1> okAction,
-        Action? cancelAction = null)
+        Action? cancelAction = null, int? maxLength = null) //SS220-revenant-update
     {
         OpenDialogInternal(
             session,
@@ -16,7 +16,7 @@ public sealed partial class QuickDialogSystem
             description,
             new List<QuickDialogEntry>
             {
-                new("1", TypeToEntryType(typeof(T1)), prompt)
+                new("1", TypeToEntryType(typeof(T1)), prompt, maxLength: maxLength) //SS220-revenant-update
             },
             QuickDialogButtonFlag.OkButton | QuickDialogButtonFlag.CancelButton,
             (ev =>

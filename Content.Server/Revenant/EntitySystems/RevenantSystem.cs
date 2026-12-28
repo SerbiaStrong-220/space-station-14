@@ -72,6 +72,7 @@ public sealed partial class RevenantSystem : EntitySystem
         InitializeAbilities();
         //SS220-revenant-update begin
         InitializeHorrorAbilities();
+        InitializeSocialAbilities();
         //SS220-revenant-update end
     }
 

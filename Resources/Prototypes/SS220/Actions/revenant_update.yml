@@ -17,6 +17,28 @@
 
 - type: entity
   parent: BaseAction
+  id: ActionRevenantWhisper
+  name: Whisper
+  description: Send an unsettling private message to someone nearby.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 8
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: transmit
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:RevenantWhisperActionEvent
+
+- type: entity
+  parent: BaseAction
   id: ActionRevenantPoltergeist
   name: Poltergeist
   description: Costs 35 essence. Curses nearby loose objects, causing them to attack the living temporarily.
@@ -95,3 +117,21 @@
     checkCanAccess: false
   - type: WorldTargetAction
     event: !type:RevenantNightmareActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantBloodWriting
+  name: Blood Writing
+  description: Inscribe a cleanable Russian message on the floor. Costs 4 essence plus 1 per 4 glyphs, rounded up.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 5
+    icon:
+      sprite: SS220/Interface/Actions/revenant_update_imp.rsi
+      state: bloodwriting
+  - type: TargetAction
+    range: 7
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:RevenantBloodWritingActionEvent
