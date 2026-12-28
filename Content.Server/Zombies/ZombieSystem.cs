@@ -75,7 +75,7 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<ZombieComponent, GetCharactedDeadIcEvent>(OnGetCharacterDeadIC);
             SubscribeLocalEvent<ZombieComponent, GetCharacterUnrevivableIcEvent>(OnGetCharacterUnrevivableIC);
             SubscribeLocalEvent<ZombieComponent, MindAddedMessage>(OnMindAdded);
-            SubscribeLocalEvent<ZombieComponent, MindRemovedMessage>(OnMindRemoved);
+            SubscribeLocalEvent<ZombieComponent, BeforeMindRemovedMessage>(OnMindRemoved); //SS220-zombie-conversion
 
             SubscribeLocalEvent<PendingZombieComponent, MapInitEvent>(OnPendingMapInit);
             SubscribeLocalEvent<PendingZombieComponent, BeforeRemoveAnomalyOnDeathEvent>(OnBeforeRemoveAnomalyOnDeath);
@@ -107,7 +107,7 @@ namespace Content.Server.Zombies
 
         private void OnPendingMapInit(EntityUid uid, PendingZombieComponent component, MapInitEvent args)
         {
-            if (_mobState.IsDead(uid))
+            if (_mobState.IsDead(uid) && component.ZombifyOnInitIfDead) //SS220-zombie-conversion
             {
                 ZombifyEntity(uid);
                 return;
@@ -125,6 +125,11 @@ namespace Content.Server.Zombies
             var query = EntityQueryEnumerator<PendingZombieComponent, Shared.Damage.Components.DamageableComponent, MobStateComponent>();
             while (query.MoveNext(out var uid, out var comp, out var damage, out var mobState))
             {
+                //SS220-zombie-conversion begin
+                if (_mobState.IsDead(uid, mobState))
+                    continue;
+
+                //SS220-zombie-conversion end
                 // Process only once per second
                 if (comp.NextTick > curTime)
                     continue;
@@ -215,6 +220,8 @@ namespace Content.Server.Zombies
             }
         }
 
+        internal bool HasZombifyableTag(EntityUid target) => _tag.HasTag(target, ZombifyableTag); //SS220-zombie-conversion
+
         private float GetZombieInfectionChance(EntityUid uid, ZombieComponent zombieComponent)
         {
             var chance = zombieComponent.BaseZombieInfectionChance;
@@ -283,8 +290,18 @@ namespace Content.Server.Zombies
                     if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread)
                         continue;
 
-                    // If the target is dead and can be infected, infect.
-                    ZombifyEntity(uid);
+                    //SS220-zombie-conversion begin
+                    // Biting a critically injured or dead target only infects it.
+                    if (!HasComp<PendingZombieComponent>(uid))
+                    {
+                        AddComp(uid, new PendingZombieComponent
+                        {
+                            ZombifyOnInitIfDead = false,
+                        });
+                    }
+
+                    EnsureComp<ZombifyOnDeathComponent>(uid);
+                    //SS220-zombie-conversion end
                     args.Handled = true;
 
                     _damageable.TryChangeDamage(entity.Owner, entity.Comp.HealingOnBite, true, false);
@@ -339,9 +356,12 @@ namespace Content.Server.Zombies
         }
 
         // Remove the role when getting cloned, getting gibbed and borged, or leaving the body via any other method.
-        private void OnMindRemoved(Entity<ZombieComponent> ent, ref MindRemovedMessage args)
+        private void OnMindRemoved(Entity<ZombieComponent> ent, ref BeforeMindRemovedMessage args) //SS220-zombie-conversion
         {
-            _role.MindRemoveRole<ZombieRoleComponent>((args.Mind.Owner,  args.Mind.Comp));
+            //SS220-zombie-conversion begin
+            if (_role.MindHasRole<ZombieRoleComponent>(args.Mind))
+                _role.MindRemoveRole<ZombieRoleComponent>((args.Mind.Owner, args.Mind.Comp));
+            //SS220-zombie-conversion end
         }
     }
 }

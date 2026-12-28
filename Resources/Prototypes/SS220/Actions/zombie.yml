@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseAction
+  id: ActionZombieConvert
+  name: Convert infected
+  description: Turn a critically injured or dead infected victim into a zombie.
+  components:
+  - type: Action
+    icon: { sprite: Interface/Misc/job_icons.rsi, state: Zombie }
+  - type: TargetAction
+    range: 1.2
+  - type: EntityTargetAction
+    canTargetSelf: false
+    event: !type:ZombieConvertActionEvent
+    whitelist:
+      components:
+      - MobState
