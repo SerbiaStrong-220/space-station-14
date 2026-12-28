@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
+  "copyright": "Sprited by mixnikita (Discord) for SS220",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "familiar_block"
+    },
+    {
+      "name": "desiccation_block"
+    },
+    {
+      "name": "boilingblood_block"
+    },
+    {
+      "name": "punch_block"
+    },
+    {
+      "name": "earthquake_block"
+    },
+    {
+      "name": "rage_block"
+    },
+    {
+      "name": "hiding_block"
+    },
+    {
+      "name": "mask_block"
+    },
+    {
+      "name": "step_block"
+    },
+    {
+      "name": "hunter_block"
+    },
+    {
+      "name": "clow_block"
+    },
+    {
+      "name": "disembodiment_block"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.SS220.Vampire;
 using Content.Shared.SS220.Vampire.Components;
+using Content.Shared.SS220.Vampire.UI;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Timing;
@@ -24,6 +25,7 @@ public sealed partial class VampireSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private AlertsSystem _alerts = default!;
     [Dependency] private MobStateSystem _mobs = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
@@ -35,6 +37,7 @@ public sealed partial class VampireSystem : EntitySystem
     [Dependency] private HungerSystem _hunger = default!;
 
     private static readonly EntProtoId EscapeObjective = "VampireEscapeObjective";
+    private static readonly EntProtoId BookAction = "ActionVampireBook";
     private static readonly EntProtoId FeedAction = "ActionVampireFeed";
     private static readonly EntProtoId HypnosisAction = "ActionVampireHypnosis";
 
@@ -58,10 +61,16 @@ public sealed partial class VampireSystem : EntitySystem
         InitializeAbilities();
         InitializeTraits();
         InitializeLifecycle();
+        InitializeUi();
     }
 
     private void OnInit(Entity<VampireComponent> ent, ref MapInitEvent args)
     {
+        _ui.SetUi((ent, EnsureComp<UserInterfaceComponent>(ent)),
+            VampireBookKey.Book,
+            new InterfaceData("VampireBookBoundUserInterface"));
+
+        Give(ent, VampireAbility.Book, BookAction);
         Give(ent, VampireAbility.Feed, FeedAction);
         Give(ent, VampireAbility.Hypnosis, HypnosisAction);
 
@@ -108,6 +117,7 @@ public sealed partial class VampireSystem : EntitySystem
         ent.Comp.Revoked = true;
         UnregisterVampire(ent);
 
+        _ui.CloseUi(ent.Owner, VampireBookKey.Book);
 
         foreach (var action in ent.Comp.Actions.Values)
         {
@@ -180,5 +190,7 @@ public sealed partial class VampireSystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("vampire-hunger-warning"), ent.Owner, ent.Owner);
             }
         }
+
+        RefreshBook(ent);
     }
 }

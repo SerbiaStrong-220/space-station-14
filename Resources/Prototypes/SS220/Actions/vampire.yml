@@ -2,6 +2,24 @@
 
 - type: entity
   parent: BaseAction
+  id: ActionVampireBook
+  name: Phylactery
+  description: "Check your blood reserve, hunger and abilities."
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: openbook
+    iconOn:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: openbook_select
+    useDelay: 5
+  - type: InstantAction
+    event: !type:VampireUseActionEvent
+      ability: Book
+
+- type: entity
+  parent: BaseAction
   id: ActionVampireFeed
   name: Feed
   description: "Start or stop feeding on your held victim, or use a blood pack or container of blood in your active hand."

@@ -1,0 +1,13 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<LayoutContainer xmlns="https://spacestation14.io" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 SetSize="312 153">
+  <TextureButton Name="FirstSlot" SetSize="96 96" Scale="3 3" Disabled="True"/>
+  <TextureButton Name="SecondSlot" SetSize="96 96" Scale="3 3" Disabled="True"/>
+  <TextureButton Name="ThirdSlot" SetSize="96 96" Scale="3 3" Disabled="True"/>
+  <TextureButton Name="Upgrade" SetSize="54 51" Scale="3 3" Disabled="True"/>
+  <TextureRect Name="FirstPoint" SetSize="36 36" Stretch="Scale"/>
+  <TextureRect Name="SecondPoint" SetSize="36 36" Stretch="Scale"/>
+  <TextureRect Name="ThirdPoint" SetSize="36 36" Stretch="Scale"/>
+  <TextureRect Name="FourthPoint" SetSize="36 36" Stretch="Scale"/>
+  <TextureRect Name="FifthPoint" SetSize="36 36" Stretch="Scale"/>
+</LayoutContainer>

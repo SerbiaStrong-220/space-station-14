@@ -14,6 +14,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Systems;
+using Content.Shared.SS220.Vampire.UI;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Vampire.Systems;
@@ -180,6 +181,7 @@ public sealed partial class VampireSystem
         if (args.NewMobState != MobState.Alive)
         {
             StopFeeding(ent);
+            _ui.CloseUi(ent.Owner, VampireBookKey.Book);
         }
 
         if (args.NewMobState != MobState.Dead || ent.Comp.Blood > 0)

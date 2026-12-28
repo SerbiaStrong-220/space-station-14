@@ -15,6 +15,12 @@
     },
     {
       "name": "hypnosis"
+    },
+    {
+      "name": "openbook"
+    },
+    {
+      "name": "openbook_select"
     }
   ]
 }

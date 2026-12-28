@@ -7,6 +7,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Speech;
 using Content.Shared.SS220.Vampire;
 using Content.Shared.SS220.Vampire.Events;
+using Content.Shared.SS220.Vampire.UI;
 using Content.Shared.StatusEffectNew.Components;
 using Content.Shared.Stunnable;
 using Robust.Shared.Prototypes;
@@ -58,6 +59,11 @@ public sealed partial class VampireSystem
 
         switch (args.Ability)
         {
+            case VampireAbility.Book:
+                _ui.TryToggleUi(ent.Owner, VampireBookKey.Book, ent.Owner);
+                RefreshBook(ent);
+                break;
+
             case VampireAbility.Feed:
                 if (!TryBeginFeed(ent))
                     return;

@@ -7,6 +7,7 @@ namespace Content.Shared.SS220.Vampire;
 [Serializable, NetSerializable]
 public enum VampireAbility : byte
 {
-    Feed = 1,
-    Hypnosis = 2,
+    Book,
+    Feed,
+    Hypnosis,
 }

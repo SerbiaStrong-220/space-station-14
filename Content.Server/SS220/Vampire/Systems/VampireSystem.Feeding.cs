@@ -507,6 +507,7 @@ public sealed partial class VampireSystem
         if (!TerminatingOrDeleted(ent.Owner))
         {
             EndFeedCooldown(ent);
+            RefreshBook(ent);
 
             if (notify)
             {
