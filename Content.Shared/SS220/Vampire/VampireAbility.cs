@@ -8,4 +8,5 @@ namespace Content.Shared.SS220.Vampire;
 public enum VampireAbility : byte
 {
     Feed = 1,
+    Hypnosis = 2,
 }

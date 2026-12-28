@@ -36,12 +36,14 @@ public sealed partial class VampireSystem : EntitySystem
 
     private static readonly EntProtoId EscapeObjective = "VampireEscapeObjective";
     private static readonly EntProtoId FeedAction = "ActionVampireFeed";
+    private static readonly EntProtoId HypnosisAction = "ActionVampireHypnosis";
 
     private static readonly ProtoId<AlertPrototype> Phylactery = "VampirePhylactery";
     private static readonly ProtoId<AlertCategoryPrototype> Breathing = "Breathing";
 
     private const float Capacity = 550f;
     private const float HungerThreshold = 160f;
+    private const int HypnosisCost = 25;
     private const int PhylacterySeverity = 18;
 
     public override void Initialize()
@@ -61,6 +63,7 @@ public sealed partial class VampireSystem : EntitySystem
     private void OnInit(Entity<VampireComponent> ent, ref MapInitEvent args)
     {
         Give(ent, VampireAbility.Feed, FeedAction);
+        Give(ent, VampireAbility.Hypnosis, HypnosisAction);
 
         // Keep metabolism intact: carried reagents, medicines and alcohol still work.
         if (TryComp<HungerComponent>(ent, out var hunger))

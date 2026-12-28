@@ -2,6 +2,8 @@
 
 ent-ActionVampireFeed = Feed
     .desc = Grab a living victim. Draw up to 25 units every 3.5 s, stopping at 60% of their blood. Use again to allow one dangerous sip. Blood packs and containers replenish 20% of the consumed amount.
+ent-ActionVampireHypnosis = Hypnosis
+    .desc = Paralyzes and silences living creatures within 2 tiles for 20 seconds. Costs 25 blood. Does not affect Cainites.
 vampire-role-name = Vampire
 vampire-pref-objective = Survive and escape without breaking the Masquerade.
 vampire-council = Council of Shadows
