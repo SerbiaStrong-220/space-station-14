@@ -672,7 +672,6 @@ public sealed class PullingSystem : EntitySystem
     // SS220-MIT-pull-visualization-begin
     public override void FrameUpdate(float frameTime)
     {
-        //SS220-pull-visualization-optimization begin
         // The active marker is maintained when pulling starts, stops, and when a client receives state.
         var query = EntityQueryEnumerator<ActivePullerComponent, PullerComponent>();
         while (query.MoveNext(out var uid, out _, out var puller))
@@ -682,7 +681,6 @@ public sealed class PullingSystem : EntitySystem
 
             if (_combatMode.IsInCombatMode(uid))
                 continue;
-            //SS220-pull-visualization-optimization end
 
             var pulledPos = _transform.GetMapCoordinates(pulled).Position;
             var pullerPos = _transform.GetMapCoordinates(uid).Position;
