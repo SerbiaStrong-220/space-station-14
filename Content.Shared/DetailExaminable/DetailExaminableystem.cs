@@ -5,9 +5,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.DetailExaminable;
 
-public sealed partial class DetailExaminableSystem : EntitySystem //SS220-laser-gun-update
+public sealed class DetailExaminableSystem : EntitySystem
 {
-    [Dependency] private ExamineSystemShared _examine = default!; //SS220-laser-gun-update
+    [Dependency] private readonly ExamineSystemShared _examine = default!;
 
     public override void Initialize()
     {
