@@ -90,7 +90,6 @@ public sealed partial class PolymorphSystem : EntitySystem
             //SS220-cult-hotfix-23-start #3988
             if (TryComp<PolymorphTimerComponent>(uid, out var timerComp) && comp.Configuration.Duration != null)
             {
-                //SS220-polymorph-timer-dirty-optimization begin
                 // Synchronize only changed timer digits.
                 var remaining = (int)(comp.Configuration.Duration - comp.Time);
                 if (timerComp.AlertTime != remaining)
@@ -99,9 +98,7 @@ public sealed partial class PolymorphSystem : EntitySystem
                     Dirty(uid, timerComp);
                 }
 
-                if (!_alerts.IsShowingAlert(uid, timerComp.PolymorphTimerAlert))
-                    _alerts.ShowAlert(uid, timerComp.PolymorphTimerAlert);
-                //SS220-polymorph-timer-dirty-optimization end
+                _alerts.ShowAlert(uid, timerComp.PolymorphTimerAlert);
             }
             //SS220-cult-hotfix-23-end #3988
 
