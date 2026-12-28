@@ -231,6 +231,12 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             StatusLabel.Text = mobStateComponent.CurrentState == MobState.Dead && clinicalDeathTimeRemaining > TimeSpan.Zero
                 ? Loc.GetString("health-analyzer-window-entity-clinical-dead-text")
                 : GetStatus(mobStateComponent.CurrentState);
+            //SS220-vampire-antagonist begin
+            if (state.ReportsDead)
+            {
+                StatusLabel.Text = GetStatus(MobState.Dead);
+            }
+            //SS220-vampire-antagonist end
         }
         else
         {

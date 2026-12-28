@@ -23,6 +23,12 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
 public struct HealthAnalyzerUiState
 {
     public readonly NetEntity? TargetEntity;
+    //SS220-vampire-antagonist begin
+    /// <summary>
+    /// Overrides the displayed medical status without changing the actual mob state.
+    /// </summary>
+    public bool ReportsDead;
+    //SS220-vampire-antagonist end
     public float Temperature;
     public float BloodLevel;
     public bool CanPrint; // SS220-health-analyzer-report
