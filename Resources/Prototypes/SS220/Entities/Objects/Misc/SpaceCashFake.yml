@@ -5,6 +5,7 @@
   name: spesos
   description: You gotta have money.
   components:
+  - type: CashStackNormalizer
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -47,13 +48,14 @@
   name: stack-fake-credit
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
   spawn: SpaceCashFake
+  maxCount: 1000
 
 # material for SpaceCashFake and fackeCash price
 - type: material
   id: FakeCredit
   name: materials-fake-credit
   unit: materials-unit-bill
-  stackEntity: SpaceCash
+  stackEntity: SpaceCashFake
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
   price: 0.2
 

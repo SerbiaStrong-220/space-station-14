@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Server.Cargo.Components;
+using Content.Server.SS220.Banking.Components;
+using Content.Server.SS220.Banking.Systems;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -27,6 +29,7 @@ namespace Content.Server.Cargo.Systems
         [Dependency] private readonly SharedTransformSystem _transformSystem = default!;
         [Dependency] private readonly EmagSystem _emag = default!;
         [Dependency] private readonly IGameTiming _timing = default!;
+        [Dependency] private BankCertificateSystem _certificates = default!; // SS220-cash-certificate
 
         private void InitializeConsole()
         {
@@ -56,6 +59,29 @@ namespace Content.Server.Cargo.Systems
             QueueDel(args.Used);
             args.Handled = true;
         }
+
+        // SS220-cash-certificate begin
+        private void OnInteractUsingCertificate(EntityUid uid, CargoOrderConsoleComponent component, ref InteractUsingEvent args)
+        {
+            if (args.Handled || _station.GetOwningStation(args.Used) is not { } stationUid ||
+                !TryComp<StationBankAccountComponent>(stationUid, out var bank))
+                return;
+
+            var account = component.Account;
+            if (!_certificates.TryRedeemCertificate(args.Used, amount =>
+                {
+                    if (!bank.Accounts.TryGetValue(account, out var balance) || (long) balance + amount > int.MaxValue)
+                        return false;
+
+                    UpdateBankAccount((stationUid, bank), amount, account);
+                    return true;
+                }))
+                return;
+
+            _audio.PlayPvs(ApproveSound, uid);
+            args.Handled = true;
+        }
+        // SS220-cash-certificate end
 
         private void OnInteractUsingSlip(Entity<CargoOrderConsoleComponent> ent, ref InteractUsingEvent args, CargoSlipComponent slip)
         {
@@ -100,6 +126,12 @@ namespace Content.Server.Cargo.Systems
             {
                 OnInteractUsingCash(uid, component, ref args);
             }
+            // SS220-cash-certificate begin
+            else if (HasComp<BankCertificateComponent>(args.Used))
+            {
+                OnInteractUsingCertificate(uid, component, ref args);
+            }
+            // SS220-cash-certificate end
             else if (TryComp<CargoSlipComponent>(args.Used, out var slip) && component.Mode == CargoOrderConsoleMode.DirectOrder)
             {
                 OnInteractUsingSlip((uid, component), ref args, slip);

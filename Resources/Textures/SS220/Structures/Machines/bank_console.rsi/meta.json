@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Computer base: Alecksohs (Tojo) and ExusA, Paradise #27853; directional screens/keyboards: S34NW, Markolie/mvanalphen (accounts DB update 5e95ae82b4761a2da1d4afe7d32efc559899287e), Paradise and /tg contributors; converted to RSI for SS220. Source: https://github.com/ParadiseSS13/Paradise/blob/b95e40cfc0dc17e5a5bd7f39cb2b423b35301927/icons/obj/computer.dmi",
+  "states": [
+    {
+      "name": "computer",
+      "directions": 4
+    },
+    {
+      "name": "accounts",
+      "directions": 4,
+      "delays": [
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "generic_key",
+      "directions": 4
+    },
+    {
+      "name": "generic_key_off",
+      "directions": 4
+    }
+  ]
+}

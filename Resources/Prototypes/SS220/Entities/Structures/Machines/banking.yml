@@ -1,0 +1,107 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: BankServer
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  name: bank server
+  description: Processes accounts and transactions for the station.
+  components:
+  - type: BankServer
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_server.rsi
+    snapCardinals: true
+    layers:
+    - state: core_off
+    - state: core
+      visible: false
+      map: ["bankServerPowered"]
+    - state: panel
+      visible: false
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Machine
+    board: BankServerMachineCircuitboard
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BankServerVisuals.Online:
+        bankServerPowered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Repairable
+    doAfterDelay: 8
+    fuelCost: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ComputerBankAccounts
+  parent: BaseComputer
+  name: bank accounts terminal
+  description: An authorized station banking management terminal.
+  components:
+  - type: BankConsole
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_console.rsi
+    snapCardinals: true
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_key_off
+    - map: ["computerLayerScreen"]
+      state: accounts
+      visible: false
+      shader: unshaded
+    - map: ["computerLayerKeys"]
+      state: generic_key
+      visible: false
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      sprite: Structures/Machines/computers.rsi
+      state: generic_panel_open
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+        computerLayerKeys:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+      enum.WiresVisuals.MaintenancePanelState:
+        enum.WiresVisualLayers.MaintenancePanel:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Computer
+    board: BankAccountsComputerCircuitboard
+  - type: AccessReader
+    access: [["Captain"], ["HeadOfPersonnel"]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.BankingUiKey.Key
+    blockSpectators: true
+  - type: UserInterface
+    interfaces:
+      enum.BankingUiKey.Key:
+        type: BankConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

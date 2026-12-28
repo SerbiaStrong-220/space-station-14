@@ -9,3 +9,4 @@
   name: stack-credit
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
   spawn: SpaceCash
+  maxCount: 1000 # SS220-cash-stack-limit

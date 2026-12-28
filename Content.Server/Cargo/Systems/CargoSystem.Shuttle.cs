@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Cargo.Components;
+using Content.Server.SS220.Banking.Components;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -192,7 +193,7 @@ public sealed partial class CargoSystem
 
     private bool CanSell(EntityUid uid, TransformComponent xform)
     {
-        if (_mobQuery.HasComponent(uid))
+        if (_mobQuery.HasComponent(uid) || HasComp<BankCertificateComponent>(uid)) // SS220-cash-certificate
         {
             return false;
         }

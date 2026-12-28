@@ -285,6 +285,7 @@
     - CargoBoardsStatic
     - MedicalBoardsStatic
     - EngineeringBoardsStatic
+    - BankingBoardsStatic #SS220-station-economy-banking
     dynamicPacks:
     - EngineeringBoards
     - CargoBoards

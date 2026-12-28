@@ -9,7 +9,6 @@ public sealed partial class SlotMachineComponent : Component
 {
     public const int MinBet = 100;
     public const string CreditStackId = "Credit";
-    public const string CashPrototypeId = "SpaceCash";
 
     [DataField, AutoNetworkedField]
     public string[] Reels = { "seven", "seven", "seven" };

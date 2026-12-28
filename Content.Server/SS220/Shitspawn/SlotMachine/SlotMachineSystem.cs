@@ -2,6 +2,7 @@ using Content.Shared.SS220.Shitspawn.SlotMachine;
 using Content.Shared.Stacks;
 using Content.Shared.UserInterface;
 using Content.Server.Stack;
+using Content.Server.SS220.Economy.CashStacks;
 using Content.Server.Popups;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
@@ -17,6 +18,7 @@ public sealed partial class SlotMachineSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private StackSystem _stack = default!;
+    [Dependency] private CashStackSystem _cashStacks = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -170,9 +172,8 @@ public sealed partial class SlotMachineSystem : EntitySystem
         if (comp.StoredCredits <= 0)
             return;
 
-        var money = Spawn(SlotMachineComponent.CashPrototypeId, Transform(uid).Coordinates);
-        if (TryComp<StackComponent>(money, out var stack))
-            _stack.SetCount((money, stack), comp.StoredCredits);
+        if (!_cashStacks.TryPay(comp.StoredCredits, Transform(uid).Coordinates))
+            return;
 
         _popup.PopupEntity(Loc.GetString("slot-machine-popup-collected", ("amount", comp.StoredCredits)), args.Actor, args.Actor);
         comp.StoredCredits = 0;
