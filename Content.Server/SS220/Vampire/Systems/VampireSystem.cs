@@ -99,6 +99,7 @@ public sealed partial class VampireSystem : EntitySystem
     private void OnShutdown(Entity<VampireComponent> ent, ref ComponentShutdown args)
     {
         StopFeeding(ent, notify: false);
+        ent.Comp.StoredDna.Clear();
         ForgetBody(ent);
 
         if (TerminatingOrDeleted(ent.Owner))
