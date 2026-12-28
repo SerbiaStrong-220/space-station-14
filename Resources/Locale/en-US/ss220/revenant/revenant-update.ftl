@@ -42,4 +42,4 @@ revenant-no-overload-targets = No lit fixtures with an accessible target are nea
 revenant-blight-victim = A wave of weakness washes over you.
 revenant-nightmare-victim = Spectral figures emerge around you.
 revenant-nightmare-result = Living creatures haunted: { $count }.
-ss220-revenant-soul-ssd = You cannot harvest the soul of a living player who is disconnected or not controlling their body.
+ss220-revenant-soul-ssd = You cannot begin harvesting the soul of a living player who is disconnected or not controlling their body.
