@@ -150,7 +150,8 @@ public sealed partial class RevenantSystem
     }
 
     //SS220-revenant-update begin
-    private bool CanHarvest(EntityUid uid, EntityUid target, RevenantComponent revenant, EssenceComponent essence)
+    private bool CanHarvest(EntityUid uid, EntityUid target, RevenantComponent revenant, EssenceComponent essence,
+        EntityUid? connectedLivingMind = null)
     {
         if (TerminatingOrDeleted(target))
             return false;
@@ -170,9 +171,9 @@ public sealed partial class RevenantSystem
             return false;
         }
 
-        // SSD automatically causes SleepingComponent. Protect living disconnected players before testing sleep,
-        // both when the harvest begins and when its do-after completes.
-        if (mobState.CurrentState != MobState.Dead && IsPlayerUnavailable(target))
+        // SSD automatically causes SleepingComponent. Reject new harvests of disconnected players;
+        // a legitimately started harvest does not become invalid just because the same victim disconnects.
+        if (mobState.CurrentState != MobState.Dead && IsPlayerUnavailable(target, connectedLivingMind))
         {
             _popup.PopupEntity(Loc.GetString("ss220-revenant-soul-ssd"), target, uid, PopupType.SmallCaution);
             return false;
@@ -191,14 +192,16 @@ public sealed partial class RevenantSystem
     /// Checks the current player session and body attachment instead of treating all sleeping mobs as SSD.
     /// A mindless body is not an SSD player.
     /// </summary>
-    private bool IsPlayerUnavailable(EntityUid target)
+    private bool IsPlayerUnavailable(EntityUid target, EntityUid? connectedLivingMind)
     {
-        if (!_harvestMind.TryGetMind(target, out _, out var mind) || mind.UserId is not { } userId)
+        if (!_harvestMind.TryGetMind(target, out var mindId, out var mind) || mind.UserId is not { } userId)
             return false;
 
-        return !_harvestPlayers.TryGetSessionById(userId, out var session) ||
-               session.Status != SessionStatus.InGame ||
-               session.AttachedEntity != target ||
+        // Only this living player, validated when this exact do-after began, may disconnect mid-harvest.
+        if (!_harvestPlayers.TryGetSessionById(userId, out var session) || session.Status != SessionStatus.InGame)
+            return mindId != connectedLivingMind;
+
+        return session.AttachedEntity != target ||
                (TryComp<SSDIndicatorComponent>(target, out var ssd) && ssd.IsSSD);
     }
 
@@ -207,7 +210,13 @@ public sealed partial class RevenantSystem
         if (!CanHarvest(uid, target, revenant, essence))
             return;
 
-        var doAfter = new DoAfterArgs(EntityManager, uid, revenant.HarvestDebuffs.X, new HarvestEvent(), uid, target: target)
+        EntityUid? connectedLivingMind = null;
+        if ((_mobState.IsAlive(target) || _mobState.IsCritical(target)) &&
+            _harvestMind.TryGetMind(target, out var mindId, out var mind) && mind.UserId != null)
+            connectedLivingMind = mindId;
+
+        var harvest = new HarvestEvent { ConnectedLivingMind = connectedLivingMind };
+        var doAfter = new DoAfterArgs(EntityManager, uid, revenant.HarvestDebuffs.X, harvest, uid, target: target)
         {
             DistanceThreshold = 2,
             BreakOnMove = true,
@@ -227,7 +236,8 @@ public sealed partial class RevenantSystem
     {
         _appearance.SetData(uid, RevenantVisuals.Harvesting, false);
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target ||
-            !TryComp<EssenceComponent>(target, out var essence) || !CanHarvest(uid, target, component, essence))
+            !TryComp<EssenceComponent>(target, out var essence) ||
+            !CanHarvest(uid, target, component, essence, args.ConnectedLivingMind))
             return;
 
         var resultMessage = Loc.GetString("revenant-soul-finish-harvest", ("target", target));
