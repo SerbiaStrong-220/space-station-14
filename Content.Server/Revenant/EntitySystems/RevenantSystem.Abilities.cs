@@ -37,6 +37,7 @@ using Robust.Shared.Map.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 using Content.Server.NPC.HTN;
+using Robust.Server.GameObjects;
 
 namespace Content.Server.Revenant.EntitySystems;
 
@@ -76,7 +77,7 @@ public sealed partial class RevenantSystem
 
     private void OnInteract(EntityUid uid, RevenantComponent component, UserActivateInWorldEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !CanUseAbility(uid, component, 0)) //SS220-revenant-update
             return;
 
         if (args.Target == args.User)
@@ -124,7 +125,7 @@ public sealed partial class RevenantSystem
 
     private void OnSoulSearch(EntityUid uid, RevenantComponent component, SoulEvent args)
     {
-        if (args.Handled || args.Cancelled)
+        if (args.Handled || args.Cancelled || !CanUseAbility(uid, component, 0)) //SS220-revenant-update
             return;
 
         if (!TryComp<EssenceComponent>(args.Args.Target, out var essence))
@@ -266,21 +267,19 @@ public sealed partial class RevenantSystem
         if (args.Handled)
             return;
 
-        if (!TryUseAbility(uid, component, component.DefileCost, component.DefileDebuffs))
+        //SS220-revenant-update begin
+        var xform = Transform(uid);
+        if (!TryComp<MapGridComponent>(xform.GridUid, out var map) ||
+            !TryUseAbility(uid, component, component.DefileCost, component.DefileDebuffs))
             return;
 
         args.Handled = true;
-
-        //var coords = Transform(uid).Coordinates;
-        //var gridId = coords.GetGridUid(EntityManager);
-        var xform = Transform(uid);
-        if (!TryComp<MapGridComponent>(xform.GridUid, out var map))
-            return;
+        //SS220-revenant-update end
         var tiles = _mapSystem.GetTilesIntersecting(
             xform.GridUid.Value,
             map,
             Box2.CenteredAround(_transformSystem.GetWorldPosition(xform),
-            new Vector2(component.DefileRadius * 2, component.DefileRadius)))
+            new Vector2(component.DefileRadius * 2))) //SS220-revenant-update
             .ToArray();
 
         _random.Shuffle(tiles);
@@ -341,40 +340,54 @@ public sealed partial class RevenantSystem
         //ss220 Revenant buff end
     }
 
+    //SS220-revenant-update begin
     private void OnOverloadLightsAction(EntityUid uid, RevenantComponent component, RevenantOverloadLightsActionEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !CanUseAbility(uid, component, component.OverloadCost))
             return;
+
+        var targets = _lookup.GetEntitiesInRange<MobStateComponent>(Transform(uid).Coordinates, component.OverloadRadius);
+        var selected = new Dictionary<EntityUid, EntityUid>();
+        foreach (var target in targets)
+        {
+            if (target.Owner == uid || !_mobState.IsAlive(target.Owner) || _revenantContainers.IsEntityInContainer(target.Owner) ||
+                !_interact.InRangeUnobstructed(uid, target.Owner, component.OverloadRadius))
+                continue;
+
+            var targetCoords = Transform(target.Owner).Coordinates;
+            EntityUid? closest = null;
+            var best = float.MaxValue;
+            foreach (var light in _lookup.GetEntitiesInRange<PoweredLightComponent>(targetCoords, component.OverloadZapRadius))
+            {
+                if (selected.ContainsKey(light.Owner) || HasComp<RevenantOverloadedLightsComponent>(light.Owner) ||
+                    !TryComp<PointLightComponent>(light.Owner, out var point) || !point.Enabled ||
+                    !targetCoords.TryDistance(EntityManager, Transform(light.Owner).Coordinates, out var distance) || distance >= best ||
+                    !_interact.InRangeUnobstructed(light.Owner, target.Owner, component.OverloadZapRadius) ||
+                    !_interact.InRangeUnobstructed(uid, light.Owner, component.OverloadRadius))
+                    continue;
+
+                closest = light.Owner;
+                best = distance;
+            }
+
+            if (closest is { } source)
+                selected.Add(source, target.Owner);
+        }
+
+        if (selected.Count == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("revenant-no-overload-targets"), uid, uid);
+            return;
+        }
 
         if (!TryUseAbility(uid, component, component.OverloadCost, component.OverloadDebuffs))
             return;
 
         args.Handled = true;
-
-        var xform = Transform(uid);
-        var poweredLights = GetEntityQuery<PoweredLightComponent>();
-        var mobState = GetEntityQuery<MobStateComponent>();
-        var lookup = _lookup.GetEntitiesInRange(uid, component.OverloadRadius);
-        //TODO: feels like this might be a sin and a half
-        foreach (var ent in lookup)
-        {
-            if (!mobState.HasComponent(ent) || !_mobState.IsAlive(ent))
-                continue;
-
-            var nearbyLights = _lookup.GetEntitiesInRange(ent, component.OverloadZapRadius)
-                .Where(e => poweredLights.HasComponent(e) && !HasComp<RevenantOverloadedLightsComponent>(e) &&
-                            _interact.InRangeUnobstructed(e, uid, -1)).ToArray();
-
-            if (!nearbyLights.Any())
-                continue;
-
-            //get the closest light
-            var allLight = nearbyLights.OrderBy(e =>
-                Transform(e).Coordinates.TryDistance(EntityManager, xform.Coordinates, out var dist) ? component.OverloadZapRadius : dist);
-            var comp = EnsureComp<RevenantOverloadedLightsComponent>(allLight.First());
-            comp.Target = ent; //who they gon fire at?
-        }
+        foreach (var (light, target) in selected)
+            EnsureComp<RevenantOverloadedLightsComponent>(light).Target = target;
     }
+    //SS220-revenant-update end
 
     private void OnBlightAction(EntityUid uid, RevenantComponent component, RevenantBlightActionEvent args)
     {
