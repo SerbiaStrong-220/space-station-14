@@ -16,14 +16,19 @@ public sealed partial class VampireSystem
 
     private void OnUse(Entity<VampireComponent> ent, ref VampireUseActionEvent args)
     {
-        if (args.Handled || args.Performer != ent.Owner || !_mobs.IsAlive(ent))
+        if (args.Handled || args.Performer != ent.Owner)
+            return;
+
+        if (!_mobs.IsAlive(ent))
             return;
 
         if (!ent.Comp.Actions.TryGetValue(args.Ability, out var granted) || granted != args.Action.Owner)
             return;
 
-        if (!TryComp<ActionComponent>(granted, out var action) ||
-            !action.Enabled || action.Cooldown?.End > _timing.CurTime)
+        if (!TryComp<ActionComponent>(granted, out var action))
+            return;
+
+        if (!action.Enabled || action.Cooldown?.End > _timing.CurTime)
             return;
 
         if (args.Ability != VampireAbility.Feed || !TryBeginFeed(ent))
