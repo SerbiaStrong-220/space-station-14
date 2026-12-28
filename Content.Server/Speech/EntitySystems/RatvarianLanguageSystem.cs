@@ -8,9 +8,9 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSystem //SS220-cogchamp-accent
+public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
 {
-    [Dependency] private StatusEffectsSystem _statusEffects = default!; //SS220-cogchamp-accent
+    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;
 
     private static readonly ProtoId<StatusEffectPrototype> RatvarianKey = "RatvarianLanguage";
 
@@ -36,7 +36,7 @@ public sealed partial class RatvarianLanguageSystem : SharedRatvarianLanguageSys
     private static Regex GUAPattern = new Regex(@"(gu)(a)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex ANDPattern = new Regex(@"\b(\s)(and)(\s)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex TOMYPattern = new Regex(@"(to|my)\s", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    private static readonly Regex ProperNouns = new Regex(@"(?<![\p{L}\p{M}\p{N}_])(?:ratvar|nezbere|sevtuq|nzcrentr|inath-neq|ратвар)(?![\p{L}\p{M}\p{N}_])", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); //SS220-cogchamp-accent
+    private static Regex ProperNouns = new Regex(@"(?<![\p{L}\p{M}\p{N}_])(?:ratvar|nezbere|sevtuq|nzcrentr|inath-neq|ратвар)(?![\p{L}\p{M}\p{N}_])", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); //SS220-cogchamp-accent
     private const string RussianAlphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"; //SS220-cogchamp-accent
 
     public override void Initialize()
