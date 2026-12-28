@@ -150,7 +150,7 @@ public sealed partial class GunSystem : SharedGunSystem
                         EnsureComp<AimedProjectileComponent>(ent.Value);
 
                     CreateAndFireProjectiles(ent.Value, newAmmo, isAimed);
-                    firedAmmoCount++; //SS220-plasma-weapon-gas
+                    firedAmmoCount++;
                     // SS220 Weapon overhaul end
 
                     break;
