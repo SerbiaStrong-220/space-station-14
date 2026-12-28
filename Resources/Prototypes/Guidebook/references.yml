@@ -2,6 +2,11 @@
   id: References
   name: guide-entry-references
   priority: 30
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Librarian
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/References.xml"
   children:
   - Chemicals
@@ -13,12 +18,22 @@
 - type: guideEntry
   id: Drinks
   name: guide-entry-drinks
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Bartender
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/ReferenceTables/Drinks.xml"
   filterEnabled: True
 
 - type: guideEntry
   id: FoodRecipes
   name: guide-entry-foodrecipes
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Chef
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/FoodRecipes.xml"
   filterEnabled: True
   children:
@@ -137,5 +152,10 @@
 - type: guideEntry
   id: Lawsets
   name: guide-entry-lawsets
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: StationAi
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/ReferenceTables/Lawsets.xml"
   filterEnabled: True

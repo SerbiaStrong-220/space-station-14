@@ -2,6 +2,9 @@
   id: SS220SpaceLaw
   name: guide-entry-ss220-spacelaw
   priority: 1
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Lawyer
   text: "/ServerInfo/SS220/Guidebook/Security/SpaceLaw.xml"
   children:
   - SS220LethalForce

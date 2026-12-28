@@ -46,4 +46,12 @@ public class GuideEntry
     ///     If the guide is the child of some other guide, the order simply determined by the order of children in <see cref="Children"/>.
     /// </summary>
     [DataField] public int Priority = 0;
+
+    //SS220-guidebook-redesign begin
+    /// <summary>
+    ///     Optional icon displayed next to this entry in the guidebook navigation tree.
+    /// </summary>
+    [DataField]
+    public SpriteSpecifier? Icon;
+    //SS220-guidebook-redesign end
 }

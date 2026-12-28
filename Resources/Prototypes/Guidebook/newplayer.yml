@@ -2,6 +2,11 @@
   id: NewPlayer
   name: guide-entry-newplayer
   priority: 0
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Visitor
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/NewPlayer/NewPlayer.xml"
   children:
   - Controls

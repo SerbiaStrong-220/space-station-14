@@ -1,6 +1,11 @@
 ﻿- type: guideEntry
   id: Engineering
   name: guide-entry-engineering
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ChiefEngineer
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Engineering/Engineering.xml"
   children:
   - Construction
@@ -12,6 +17,11 @@
 - type: guideEntry
   id: Construction
   name: guide-entry-construction
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/research_disciplines.rsi
+    state: industrial
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Engineering/Construction.xml"
   children:
   - Airlocks
@@ -43,6 +53,11 @@
 - type: guideEntry
   id: Atmospherics
   name: guide-entry-atmospherics
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: AtmosphericTechnician
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Engineering/Atmospherics.xml"
   children:
   - GasManipulation
@@ -266,11 +281,21 @@
 - type: guideEntry
   id: ShuttleCraft
   name: guide-entry-shuttle-craft
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: StationEngineer
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Engineering/Shuttlecraft.xml"
 
 - type: guideEntry
   id: Networking
   name: guide-entry-networking
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: TechnicalAssistant
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Engineering/Networking.xml"
   children:
   - AccessConfigurator

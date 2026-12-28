@@ -45,6 +45,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         // SS220 add pin button begin
         PinUISystem.AddPinButtonBeforeTarget(this, CloseButton);
         // SS220 add pin button end
+
+        InitializeSS220(); //SS220-guidebook-redesign
     }
 
     public void HandleClick(string link)
@@ -97,6 +99,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
     {
         if (item != null && item.Metadata is GuideEntry entry)
         {
+            OnBeforeEntryShownSS220(entry); //SS220-guidebook-redesign
             ShowGuide(entry);
 
             var isRulesEntry = entry.RuleEntry;
@@ -134,6 +137,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         }
 
         LastEntry = entry.Id;
+        OnAfterGuideShownSS220(entry); //SS220-guidebook-redesign
 
         var (linkableControls, linkControls) = GetLinkableControlsAndLinks(EntryContainer);
 
@@ -181,6 +185,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             var item = Tree.Items.FirstOrDefault(x => x.Metadata is GuideEntry entry && entry.Id == selected);
             Tree.SetSelectedIndex(item?.Index);
         }
+
+        OnGuidesUpdatedSS220(); //SS220-guidebook-redesign
     }
 
     private IEnumerable<GuideEntry> GetSortedEntries(List<ProtoId<GuideEntryPrototype>>? rootEntries)
@@ -243,6 +249,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         item.Metadata = entry;
         var name = Loc.GetString(entry.Name);
         item.Label.Text = name;
+        ApplyEntryIconSS220(item, entry); //SS220-guidebook-redesign
 
         foreach (var child in entry.Children)
         {

@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Medical
   name: guide-entry-medical
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ChiefMedicalOfficer
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Medical/Medical.xml"
   children:
   - MedicalDoctor
@@ -11,6 +16,11 @@
 - type: guideEntry
   id: MedicalDoctor
   name: guide-entry-medicaldoctor
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: MedicalDoctor
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Medical/MedicalDoctor.xml"
   # SS220-medical-changes-begin
   children:
@@ -21,6 +31,11 @@
 - type: guideEntry
   id: Cloning
   name: guide-entry-cloning
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Geneticist
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Medical/Cloning.xml"
 
 - type: guideEntry
@@ -31,6 +46,11 @@
 - type: guideEntry
   id: Chemist
   name: guide-entry-chemist
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Chemist
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Medical/Chemist.xml"
   children:
   # - Medicine

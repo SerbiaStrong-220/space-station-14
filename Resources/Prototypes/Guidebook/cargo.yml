@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Cargo
   name: guide-entry-cargo
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: QuarterMaster
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Cargo/Cargo.xml"
   children:
   - CargoBounties
@@ -9,9 +14,19 @@
 - type: guideEntry
   id: CargoBounties
   name: guide-entry-cargo-bounties
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: CargoTechnician
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Cargo/CargoBounties.xml"
 
 - type: guideEntry
   id: Salvage
   name: guide-entry-salvage
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ShaftMiner
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Cargo/Salvage.xml"

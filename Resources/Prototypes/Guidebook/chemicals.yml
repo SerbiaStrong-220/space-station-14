@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Chemicals
   name: guide-entry-chemicals
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/research_disciplines.rsi
+    state: biochemical
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Chemicals.xml"
   children:
   - Elements

@@ -4,6 +4,7 @@ using Content.Client.Guidebook;
 using Content.Client.Guidebook.Controls;
 using Content.Client.Lobby;
 using Content.Client.Players.PlayTimeTracking;
+using Content.Client.SS220.Guidebook;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
 using Content.Shared.Guidebook;
@@ -29,6 +30,7 @@ public sealed class GuidebookUIController : UIController, IOnStateEntered<LobbyS
     private const int PlaytimeOpenGuidebook = 60;
 
     private GuidebookWindow? _guideWindow;
+    private GuidebookSearchIndex? _searchIndex; //SS220-guidebook-redesign
     private MenuButton? GuidebookButton => UIManager.GetActiveUIWidgetOrNull<MenuBar.Widgets.GameTopMenuBar>()?.GuidebookButton;
     private ProtoId<GuideEntryPrototype>? _lastEntry;
 
@@ -48,6 +50,10 @@ public sealed class GuidebookUIController : UIController, IOnStateEntered<LobbyS
 
         // setup window
         _guideWindow = UIManager.CreateWindow<GuidebookWindow>();
+        //SS220-guidebook-redesign begin
+        _searchIndex ??= new GuidebookSearchIndex();
+        _guideWindow.SetSearchIndex(_searchIndex);
+        //SS220-guidebook-redesign end
         _guideWindow.OnClose += OnWindowClosed;
         _guideWindow.OnOpen += OnWindowOpen;
 
@@ -212,7 +218,7 @@ public sealed class GuidebookUIController : UIController, IOnStateEntered<LobbyS
         _guideWindow.Tree.SetAllExpanded(false);
         _guideWindow.Tree.SetAllExpanded(true, 1);
 
-        _guideWindow.OpenCenteredRight();
+        _guideWindow.OpenCentered(); //SS220-guidebook-redesign
     }
 
     public void OpenGuidebook(

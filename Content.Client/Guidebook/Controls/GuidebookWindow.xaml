@@ -2,27 +2,102 @@
                 xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
                 xmlns:fancyTree="clr-namespace:Content.Client.UserInterface.Controls.FancyTree"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                SetSize="900 700"
-                MinSize="100 200"
+                SetSize="1200 800"
+                MinSize="600 400"
                 Resizable="True"
                 Title="{Loc 'guidebook-window-title'}">
+    <!-- SS220-guidebook-redesign begin -->
     <SplitContainer Orientation="Horizontal" HorizontalExpand="True" Name="Split">
         <!-- Guide select -->
-        <BoxContainer Orientation="Horizontal" Name="TreeBox">
-            <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
+        <BoxContainer Orientation="Horizontal" Name="TreeBox" MinWidth="310">
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="NavToolbar" Orientation="Horizontal" MinHeight="38" Margin="4 4 4 4">
+                    <Button Name="NavBackButton"
+                            Text="&lt;"
+                            StyleClasses="OpenRight"
+                            MinWidth="32"
+                            Disabled="True"
+                            ToolTip="{Loc 'ss220-guidebook-nav-back-tooltip'}"/>
+                    <Button Name="NavForwardButton"
+                            Text="&gt;"
+                            StyleClasses="OpenBoth"
+                            MinWidth="32"
+                            Disabled="True"
+                            ToolTip="{Loc 'ss220-guidebook-nav-forward-tooltip'}"/>
+                    <Button Name="NavHomeButton"
+                            Text="{Loc 'ss220-guidebook-nav-home-button'}"
+                            StyleClasses="OpenLeft"
+                            ToolTip="{Loc 'ss220-guidebook-nav-home-tooltip'}"/>
+                    <Control HorizontalExpand="True"/>
+                    <ContainerButton Name="ToggleExpandButton"
+                                     StyleClasses="button"
+                                     MinWidth="116"
+                                     ToolTip="{Loc 'ss220-guidebook-nav-collapse-all-tooltip'}">
+                        <BoxContainer Orientation="Horizontal"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center">
+                            <BoxContainer Orientation="Vertical"
+                                          VerticalAlignment="Center"
+                                          Margin="0 0 6 0">
+                                <TextureRect Name="ToggleExpandTopArrow"
+                                             TexturePath="/Textures/SS220/Interface/Misc/down.png"
+                                             SetSize="9 5"
+                                             Stretch="KeepAspectCentered"
+                                             Margin="0 0 0 2"/>
+                                <TextureRect Name="ToggleExpandBottomArrow"
+                                             TexturePath="/Textures/SS220/Interface/Misc/up.png"
+                                             SetSize="9 5"
+                                             Stretch="KeepAspectCentered"/>
+                            </BoxContainer>
+                            <Label Name="ToggleExpandLabel"
+                                   Text="{Loc 'ss220-guidebook-nav-collapse-all-button'}"
+                                   VerticalAlignment="Center"/>
+                        </BoxContainer>
+                    </ContainerButton>
+                </BoxContainer>
+                <cc:HSeparator StyleClasses="LowDivider"/>
+                <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
+            </BoxContainer>
             <cc:VSeparator StyleClasses="LowDivider" Margin="0 -2"/>
         </BoxContainer>
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Name="GlobalSearchContainer" Orientation="Horizontal" MinHeight="38" Margin="6 4 6 4">
+                <LineEdit Name="GlobalSearchBar"
+                          PlaceHolder="{Loc 'ss220-guidebook-global-search-placeholder'}"
+                          HorizontalExpand="True"/>
+                <ContainerButton Name="ClearGlobalSearchButton"
+                                 StyleClasses="button"
+                                 MinWidth="36"
+                                 Margin="4 0 0 0"
+                                 Visible="False"
+                                 ToolTip="{Loc 'ss220-guidebook-search-clear-tooltip'}">
+                    <TextureRect TexturePath="/Textures/Interface/Nano/cross.svg.png"
+                                 SetSize="16 16"
+                                 Stretch="KeepAspectCentered"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"/>
+                </ContainerButton>
+            </BoxContainer>
+            <cc:HSeparator StyleClasses="LowDivider"/>
+            <BoxContainer Name="SearchReturnContainer" Orientation="Horizontal" Visible="False" Margin="6 4 6 0">
+                <Button Name="BackToSearchButton" HorizontalAlignment="Left"/>
+            </BoxContainer>
             <BoxContainer Name="SearchContainer" Visible="False" HorizontalExpand="True">
                 <LineEdit
                     Name="SearchBar"
                     PlaceHolder="{Loc 'guidebook-filter-placeholder-text'}"
                     HorizontalExpand="True"
-                    Margin="0 5 10 5">
+                    Margin="6 5 10 5">
                 </LineEdit>
             </BoxContainer>
             <BoxContainer Access="Internal" Name="ReturnContainer" Orientation="Horizontal" HorizontalAlignment="Right" Visible="False">
                 <Button Name="HomeButton" Text="{Loc 'ui-rules-button-home'}" Margin="0 0 10 0"/>
+            </BoxContainer>
+            <BoxContainer Name="SearchResultsPanel" Orientation="Vertical" Visible="False" HorizontalExpand="True" VerticalExpand="True">
+                <Label Name="SearchResultsHeader" StyleClasses="LabelSubText" Margin="8 6 8 4"/>
+                <ScrollContainer Name="SearchResultsScroll" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" Name="SearchResultsContainer" Margin="8 4 8 8"/>
+                </ScrollContainer>
             </BoxContainer>
             <ScrollContainer Name="Scroll" HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
                 <Control>
@@ -36,4 +111,5 @@
             </ScrollContainer>
         </BoxContainer>
     </SplitContainer>
+    <!-- SS220-guidebook-redesign end -->
 </controls:FancyWindow>
