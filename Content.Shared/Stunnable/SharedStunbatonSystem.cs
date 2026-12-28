@@ -5,12 +5,10 @@ using Content.Shared.Power.EntitySystems;
 
 namespace Content.Shared.Stunnable;
 
-public abstract partial class SharedStunbatonSystem : EntitySystem //SS220-stunbaton-charge
+public abstract class SharedStunbatonSystem : EntitySystem
 {
-    //SS220-stunbaton-charge begin
-    [Dependency] private ActionBlockerSystem _actionBlocker = default!;
-    [Dependency] private SharedBatterySystem _chargeBattery = default!;
-    //SS220-stunbaton-charge end
+    [Dependency] private readonly ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedBatterySystem _chargeBattery = default!; //SS220-stunbaton-charge
 
     public override void Initialize()
     {
