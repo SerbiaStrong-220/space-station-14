@@ -71,7 +71,7 @@ public sealed class DragonRiftSystem : EntitySystem
                 {
                     _dragon.RiftCharged(comp.Dragon.Value);
                     _npc.SetBlackboard(ent, NPCBlackboard.FollowTarget, new EntityCoordinates(comp.Dragon.Value, Vector2.Zero));
-                    _dragonOrders.AddToBrood(comp.Dragon.Value, ent); //SS220-dragon-orders
+                    _dragonOrders.AddToBrood(comp.Dragon.Value, ent);
                 }
                 // ss220 add shark for dragon rift end
 
