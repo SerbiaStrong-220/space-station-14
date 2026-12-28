@@ -46,7 +46,7 @@ public sealed partial class VampireSystem
         if (drawn <= 0)
             return;
 
-        ent.Comp.Blood += (float) drawn * StoredBloodEfficiency;
+        ent.Comp.Blood += (float) drawn;
         RefreshBlood(ent);
     }
 
