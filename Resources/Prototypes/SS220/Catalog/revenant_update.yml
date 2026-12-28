@@ -1,0 +1,66 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: listing
+  id: RevenantPoltergeist
+  name: ss220-revenant-poltergeist-name
+  description: ss220-revenant-poltergeist-desc
+  productAction: ActionRevenantPoltergeist
+  cost:
+    StolenEssence: 30
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: RevenantVortex
+  name: ss220-revenant-vortex-name
+  description: ss220-revenant-vortex-desc
+  productAction: ActionRevenantVortex
+  cost:
+    StolenEssence: 40
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: RevenantScatter
+  name: ss220-revenant-scatter-name
+  description: ss220-revenant-scatter-desc
+  productAction: ActionRevenantScatter
+  cost:
+    StolenEssence: 60
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: RevenantBlight
+  name: ss220-revenant-blight-name
+  description: ss220-revenant-blight-desc
+  productAction: ActionRevenantBlight
+  cost:
+    StolenEssence: 75
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
+  id: RevenantNightmare
+  name: ss220-revenant-nightmare-name
+  description: ss220-revenant-nightmare-desc
+  productAction: ActionRevenantNightmare
+  cost:
+    StolenEssence: 50
+  categories:
+  - RevenantAbilities
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1

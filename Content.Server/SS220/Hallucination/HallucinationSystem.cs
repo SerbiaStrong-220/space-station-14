@@ -103,7 +103,7 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
     /// <returns> false if protected and true if not</returns>
     public override bool TryAdd(EntityUid target, HallucinationSetting hallucination)
     {
-        if (Protected(target, hallucination))
+        if (!CanAdd(target, hallucination)) //SS220-revenant-update
             return false;
 
         if (TryFindHallucination(target, hallucination))
@@ -117,6 +117,16 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
         Add(target, hallucination);
         return true;
     }
+
+    // SS220-revenant-update begin
+    /// <summary>
+    /// Checks hallucination immunity without adding or refreshing a hallucination.
+    /// </summary>
+    public bool CanAdd(EntityUid target, HallucinationSetting hallucination)
+    {
+        return !Protected(target, hallucination);
+    }
+    // SS220-revenant-update end
 
     public override bool Remove(Entity<SharedHallucinationComponent> entity, HallucinationSetting hallucination)
     {

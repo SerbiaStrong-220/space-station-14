@@ -57,6 +57,7 @@
   - type: GhostTakeoverAvailable
   - type: Revenant
     stunTime: 4 # SS220 revenant-buff
+    blightCost: 45 #SS220-revenant-update
     malfunctionWhitelist:
       components:
       # emag lockers open

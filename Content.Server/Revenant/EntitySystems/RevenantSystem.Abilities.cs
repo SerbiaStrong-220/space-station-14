@@ -388,19 +388,13 @@ public sealed partial class RevenantSystem
         foreach (var (light, target) in selected)
             EnsureComp<RevenantOverloadedLightsComponent>(light).Target = target;
     }
-    //SS220-revenant-update end
 
     private void OnBlightAction(EntityUid uid, RevenantComponent component, RevenantBlightActionEvent args)
     {
-        if (args.Handled)
-            return;
-
-        if (!TryUseAbility(uid, component, component.BlightCost, component.BlightDebuffs))
-            return;
-
-        args.Handled = true;
-        // TODO: When disease refactor is in.
+        if (!args.Handled)
+            args.Handled = TryUseBlight(uid, component);
     }
+    //SS220-revenant-update end
 
     private void OnMalfunctionAction(EntityUid uid, RevenantComponent component, RevenantMalfunctionActionEvent args)
     {
