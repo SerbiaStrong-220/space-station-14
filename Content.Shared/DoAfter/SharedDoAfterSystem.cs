@@ -235,10 +235,8 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         id = new DoAfterId(args.User, comp.NextId++);
 
         //ss220 add traits start
-        //SS220-doafter-trait-optimization begin
         var beforeStart = new BeforeDoAfterStartEvent(args, id.Value.Index);
         RaiseLocalEvent(args.User, beforeStart, true);
-        //SS220-doafter-trait-optimization end
         args.Delay *= args.DelayModifier;
         //ss220 add traits end
 
