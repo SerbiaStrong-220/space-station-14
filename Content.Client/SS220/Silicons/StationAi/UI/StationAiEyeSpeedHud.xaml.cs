@@ -44,7 +44,7 @@ public sealed partial class StationAiEyeSpeedHud : LayoutContainer
         if (SpeedSlider.Position != position)
             SetPosition(SpeedSlider, position);
 
-        var side = origin + new Vector2(width, -Presets.Height) / 2;
+        var side = origin + new Vector2(SpeedSlider.SetWidth, -Presets.Height) / 2;
         if (Presets.Position != side)
             SetPosition(Presets, side);
     }
