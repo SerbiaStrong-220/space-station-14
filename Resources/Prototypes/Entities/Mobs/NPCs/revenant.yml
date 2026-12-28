@@ -85,8 +85,8 @@
     #SS220-revenant-update begin
     - ActionRevenantManifest
     - ActionRevenantWhisper
-  - type: RevenantHorror
     #SS220-revenant-update end
+  - type: RevenantHorror #SS220-revenant-update
   - type: Store
     categories:
     - RevenantAbilities
@@ -129,7 +129,10 @@
   - type: HallucinationImmune
   - type: HallucinationSource
     range: 5
-    requireLineOfSight: true #SS220-revenant-update
+    #SS220-revenant-update begin
+    requireLineOfSight: true
+    raiseAttemptEvent: true
+    #SS220-revenant-update end
     isActive: false
     hallucination:
         componentName: MindShield

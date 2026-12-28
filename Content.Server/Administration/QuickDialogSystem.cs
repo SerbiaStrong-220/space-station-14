@@ -38,26 +38,38 @@ public sealed partial class QuickDialogSystem : EntitySystem
 
     private void Handler(QuickDialogResponseEvent msg, EntitySessionEventArgs args)
     {
-        if (!_openDialogs.ContainsKey(msg.DialogId) || !_openDialogsByUser[args.SenderSession.UserId].Contains(msg.DialogId))
+        //SS220-revenant-update begin
+        if (IsExpiredDescriptionDialog(args.SenderSession, msg.DialogId))
+            return;
+
+        if (!_openDialogs.TryGetValue(msg.DialogId, out var callbacks) ||
+            !_openDialogsByUser.TryGetValue(args.SenderSession.UserId, out var dialogs) || !dialogs.Contains(msg.DialogId))
+        //SS220-revenant-update end
         {
             args.SenderSession.Channel.Disconnect($"Replied with invalid quick dialog data with id {msg.DialogId}.");
             return;
         }
 
-        switch (msg.ButtonPressed)
+        //SS220-revenant-update begin
+        if (msg.ButtonPressed is not (QuickDialogButtonFlag.OkButton or QuickDialogButtonFlag.CancelButton))
         {
-            case QuickDialogButtonFlag.OkButton:
-                _openDialogs[msg.DialogId].okAction.Invoke(msg);
-                break;
-            case QuickDialogButtonFlag.CancelButton:
-                _openDialogs[msg.DialogId].cancelAction.Invoke();
-                break;
-            default:
-                throw new ArgumentOutOfRangeException();
+            args.SenderSession.Channel.Disconnect($"Replied with invalid quick dialog button for id {msg.DialogId}.");
+            return;
         }
 
         _openDialogs.Remove(msg.DialogId);
-        _openDialogsByUser[args.SenderSession.UserId].Remove(msg.DialogId);
+        dialogs.Remove(msg.DialogId);
+        //SS220-revenant-update end
+
+        switch (msg.ButtonPressed)
+        {
+            case QuickDialogButtonFlag.OkButton:
+                callbacks.okAction.Invoke(msg); //SS220-revenant-update
+                break;
+            case QuickDialogButtonFlag.CancelButton:
+                callbacks.cancelAction.Invoke(); //SS220-revenant-update
+                break;
+        }
     }
 
     private int GetDialogId()

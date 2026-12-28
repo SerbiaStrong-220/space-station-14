@@ -10,7 +10,7 @@
     itemIconStyle: BigAction
     useDelay: 20
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_tg.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: manifest
   - type: InstantAction
     event: !type:RevenantManifestActionEvent
@@ -62,7 +62,7 @@
     itemIconStyle: BigAction
     useDelay: 15
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_tg.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: vortex
   - type: TargetAction
     range: 4
@@ -80,7 +80,7 @@
     itemIconStyle: BigAction
     useDelay: 25
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_tg.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: scatter
   - type: InstantAction
     event: !type:RevenantScatterActionEvent
@@ -95,7 +95,7 @@
     itemIconStyle: BigAction
     useDelay: 20
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_tg.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: blight
   - type: InstantAction
     event: !type:RevenantBlightActionEvent
@@ -128,7 +128,7 @@
     itemIconStyle: BigAction
     useDelay: 5
     icon:
-      sprite: SS220/Interface/Actions/revenant_update_imp.rsi
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
       state: bloodwriting
   - type: TargetAction
     range: 7

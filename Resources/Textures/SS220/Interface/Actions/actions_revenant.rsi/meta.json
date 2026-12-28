@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from https://github.com/ss220-space/Paradise/blob/HEAD/icons/mob/actions/actions.dmi",
+    "copyright": "Taken from https://github.com/ss220-space/Paradise/blob/HEAD/icons/mob/actions/actions.dmi; manifest, vortex, scatter, blight: /tg/station contributors; native 32px crops from https://github.com/tgstation/tgstation/blob/42b7362831f8be11b7feb23b10febc6f5c38cd35/icons/mob/actions/actions_revenant.dmi (mirror_talk as manifest, r_vortex, r_scatter, blight); bloodwriting: Impstation contributors; identical original asset in Impstation and Delta-V. Taken from https://github.com/DeltaV-Station/Delta-v/blob/1a119a1ba8cfa8ac973ee84cecc71c74de6a8ee8/Resources/Textures/Interface/Actions/blood-writing.png",
     "size": {
         "x": 32,
         "y": 32
@@ -27,6 +27,21 @@
         },
         {
             "name": "transmit"
+        },
+        {
+            "name": "manifest"
+        },
+        {
+            "name": "vortex"
+        },
+        {
+            "name": "scatter"
+        },
+        {
+            "name": "blight"
+        },
+        {
+            "name": "bloodwriting"
         }
     ]
 }

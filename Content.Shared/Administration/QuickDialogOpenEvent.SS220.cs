@@ -30,13 +30,22 @@ public sealed class QuickDialogDescOpenEvent : EntityEventArgs
     /// </summary>
     public QuickDialogButtonFlag Buttons = QuickDialogButtonFlag.OkButton | QuickDialogButtonFlag.CancelButton;
 
-    public QuickDialogDescOpenEvent(string title, string description, List<QuickDialogEntry> prompts, int dialogId, QuickDialogButtonFlag buttons)
+    //SS220-revenant-update begin
+    /// <summary>
+    /// Optional timeout for dialogs whose action expires while the window is open.
+    /// </summary>
+    public TimeSpan? Timeout;
+
+    public QuickDialogDescOpenEvent(string title, string description, List<QuickDialogEntry> prompts, int dialogId, QuickDialogButtonFlag buttons,
+        TimeSpan? timeout = null)
+    //SS220-revenant-update end
     {
         Title = title;
         Description = description;
         Prompts = prompts;
         Buttons = buttons;
         DialogId = dialogId;
+        Timeout = timeout; //SS220-revenant-update
     }
 }
 

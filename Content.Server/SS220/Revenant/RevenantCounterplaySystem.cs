@@ -245,11 +245,11 @@ public sealed partial class RevenantCounterplaySystem : EntitySystem
         }
     }
 
-    private void Suppress(Entity<RevenantCounterplayComponent> spirit, TimeSpan duration)
+    private bool Suppress(Entity<RevenantCounterplayComponent> spirit, TimeSpan duration)
     {
         var until = _timing.CurTime + duration;
         if (until <= spirit.Comp.SuppressedUntil)
-            return;
+            return false;
 
         if (spirit.Comp.SuppressedUntil <= _timing.CurTime)
             _popup.PopupEntity(Loc.GetString("ss220-revenant-suppressed"), spirit, spirit);
@@ -258,11 +258,13 @@ public sealed partial class RevenantCounterplaySystem : EntitySystem
         RefreshPassiveAura(spirit.Owner, spirit.Comp);
 
         // Do not make a phasing spirit solid inside a wall; its abilities are still suppressed.
-        if (_physics.GetEntitiesIntersectingBody(spirit, (int) CollisionGroup.Impassable).Count > 0)
-            return;
+        if (_physics.GetEntitiesIntersectingBody(spirit, (int) CollisionGroup.Impassable).Count == 0)
+        {
+            // refresh=true retains a longer pre-existing manifestation rather than shortening it.
+            _status.TryAddStatusEffect<CorporealComponent>(spirit, Corporeal, duration, true);
+        }
 
-        // refresh=true retains a longer pre-existing manifestation rather than shortening it.
-        _status.TryAddStatusEffect<CorporealComponent>(spirit, Corporeal, duration, true);
+        return true;
     }
 
     /// <summary>
@@ -359,8 +361,8 @@ public sealed partial class RevenantCounterplaySystem : EntitySystem
                 continue;
 
             state.CheckWardAfter = now + WardInterval;
-            if (HasWard(uid))
-                Suppress((uid, state), WardSuppression);
+            if (HasWard(uid) && Suppress((uid, state), WardSuppression))
+                continue;
 
             RefreshPassiveAura(uid, state);
         }

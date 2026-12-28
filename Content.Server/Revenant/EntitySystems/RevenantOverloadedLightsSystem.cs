@@ -20,8 +20,8 @@ public sealed class RevenantOverloadedLightsSystem : SharedRevenantOverloadedLig
         //SS220-revenant-update begin
         if (component.Target == null || TerminatingOrDeleted(component.Target.Value) ||
             !TryComp<PointLightComponent>(lights, out var point) || !point.Enabled)
-            return;
         //SS220-revenant-update end
+            return;
 
         var lxform = Transform(lights);
         var txform = Transform(component.Target.Value);
