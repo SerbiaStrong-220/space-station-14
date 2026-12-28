@@ -97,7 +97,7 @@ public sealed partial class VampireSystem
                 continue;
             }
 
-            _effects.TryAddStatusEffectDuration(other.Owner, MesmerizedEffect, HypnosisDuration);
+        _effects.TryUpdateStatusEffectDuration(other.Owner, MesmerizedEffect, HypnosisDuration);
             affected = true;
         }
 
