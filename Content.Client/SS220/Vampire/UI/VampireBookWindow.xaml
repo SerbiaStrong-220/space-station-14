@@ -8,8 +8,8 @@
                            SetSize="768 480">
   <LayoutContainer Name="Contents" SetSize="768 480" MouseFilter="Pass">
     <TextureRect Name="BookBackground" SetSize="768 480" Stretch="Scale" MouseFilter="Ignore"/>
-    <book:VampireBookNumber Name="BloodNumber" SetSize="72 30" MouseFilter="Pass"/>
-    <book:VampireBookNumber Name="CapacityNumber" SetSize="72 30" MouseFilter="Pass"/>
+    <book:VampireBookNumber Name="ExperienceNumber" SetSize="72 30" MouseFilter="Pass"/>
+    <book:VampireBookNumber Name="RequiredExperienceNumber" SetSize="72 30" MouseFilter="Pass"/>
     <book:VampireBookNumber Name="KnowledgeNumber" SetSize="24 30" MouseFilter="Pass"/>
     <TextureRect Name="RankStamp" SetSize="222 45" Stretch="Scale" MouseFilter="Pass"/>
     <TextureRect Name="FirstGhoul" SetSize="21 30" Stretch="Scale" MouseFilter="Pass"/>

@@ -71,7 +71,8 @@ public sealed partial class VampireSystem
         switch (args.Ability)
         {
             case VampireAbility.Book:
-                _ui.TryToggleUi(ent.Owner, VampireBookKey.Book, ent.Owner);
+                if (!TryToggleBook(ent))
+                    return;
                 break;
 
             case VampireAbility.Feed:

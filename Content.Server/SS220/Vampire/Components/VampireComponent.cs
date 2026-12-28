@@ -2,6 +2,7 @@
 
 using Content.Server.Body.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.FixedPoint;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.SS220.Vampire;
 using Content.Shared.SS220.Vampire.UI;
@@ -30,8 +31,34 @@ public sealed partial class VampireComponent : Component
     /// </summary>
     public VampireBookState? LastBookState;
 
+    /// <summary>
+    /// A synchronous server-authorized Book action is opening or closing the UI.
+    /// </summary>
+    public bool OpeningBook;
+
     [DataField]
     public float Blood = 300;
+
+    /// <summary>
+    /// Experience towards the next Knowledge point. Only the server can award experience.
+    /// </summary>
+    [ViewVariables]
+    public int Experience;
+
+    [ViewVariables]
+    public int Knowledge;
+
+    /// <summary>
+    /// Actual player blood drawn that has not yet reached another 50-unit experience threshold.
+    /// </summary>
+    [ViewVariables]
+    public FixedPoint2 ExperienceBloodRemainder;
+
+    /// <summary>
+    /// Data-only identity samples, keyed by their source body. Never networked.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<EntityUid, VampireDnaSample> StoredDna = [];
 
     [DataField]
     public Dictionary<VampireAbility, EntityUid> Actions = [];
@@ -58,13 +85,16 @@ public sealed partial class VampireComponent : Component
     public TimeSpan NextSip;
 
     /// <summary>
-    /// A consciously restarted low-blood feeding attempt permits one more sip only.
+    /// The victim's mind at the beginning of the current feed, if it had one.
     /// </summary>
     [ViewVariables]
-    public bool DangerousSip;
+    public EntityUid? PreyMind;
 
+    /// <summary>
+    /// Useful blood received from the same player during this uninterrupted feed.
+    /// </summary>
     [ViewVariables]
-    public EntityUid? WarnedPrey;
+    public FixedPoint2 ContinuousFeedBlood;
 
     [ViewVariables]
     public int AlertLevel = -1;

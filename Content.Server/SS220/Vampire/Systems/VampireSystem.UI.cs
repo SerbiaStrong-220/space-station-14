@@ -37,12 +37,28 @@ public sealed partial class VampireSystem
             _actions.SetToggled(action, false);
     }
 
+    private bool TryToggleBook(Entity<VampireComponent> ent)
+    {
+        var wasOpen = _ui.IsUiOpen(ent.Owner, VampireBookKey.Book, ent.Owner);
+        ent.Comp.OpeningBook = true;
+        try
+        {
+            return _ui.TryToggleUi(ent.Owner, VampireBookKey.Book, ent.Owner) &&
+                   _ui.IsUiOpen(ent.Owner, VampireBookKey.Book, ent.Owner) != wasOpen;
+        }
+        finally
+        {
+            ent.Comp.OpeningBook = false;
+        }
+    }
+
     private static void OnBookInput(Entity<VampireComponent> ent, ref BoundUserInterfaceMessageAttempt args)
     {
-        if (args.UiKey is VampireBookKey.Book && args.Actor != ent.Owner)
-        {
+        if (args.UiKey is not VampireBookKey.Book)
+            return;
+
+        if (args.Actor != ent.Owner || (args.Message is OpenBoundInterfaceMessage && !ent.Comp.OpeningBook))
             args.Cancel();
-        }
     }
 
     private void OnBookRequest(Entity<VampireComponent> ent, ref VampireBookRequest args)
@@ -83,9 +99,9 @@ public sealed partial class VampireSystem
         var canHypnotize = alive && hypnosisCooldown == 0 && vampire.Blood >= HypnosisCost;
 
         var view = new VampireBookState(
-            (int) vampire.Blood,
-            (int) Capacity,
-            vampire.InHunger,
+            vampire.Experience,
+            NeophyteExperienceRequired,
+            vampire.Knowledge,
             vampire.Prey != null,
             feedCooldown,
             canFeed,

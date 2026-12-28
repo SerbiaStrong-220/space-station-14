@@ -3,8 +3,8 @@
 - type: entity
   parent: BaseAction
   id: ActionVampireBook
-  name: Phylactery
-  description: "Check your blood reserve, hunger and abilities."
+  name: Paths of Cain
+  description: "View your experience, Knowledge, and paths."
   components:
   - type: Action
     icon:
@@ -13,6 +13,7 @@
     iconOn:
       sprite: /Textures/SS220/Interface/Actions/vampire.rsi
       state: openbook_select
+    useDelay: 5
   - type: InstantAction
     event: !type:VampireUseActionEvent
       ability: Book

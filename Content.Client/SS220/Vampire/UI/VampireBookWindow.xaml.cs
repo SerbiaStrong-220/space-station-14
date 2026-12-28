@@ -28,12 +28,12 @@ public sealed partial class VampireBookWindow : BaseWindow
         BookBackground.Texture = sprites.Frame0(new SpriteSpecifier.Rsi(BoardPath, "rpg_book_1"));
         RankStamp.Texture = sprites.Frame0(new SpriteSpecifier.Rsi(RankPath, "book_neofit"));
         KnowledgeNumber.SetValue(0);
-        KnowledgeNumber.ToolTip = Loc.GetString("vampire-book-knowledge-locked");
+        KnowledgeNumber.ToolTip = Loc.GetString("vampire-book-path-locked");
         RankStamp.ToolTip = Loc.GetString("vampire-book-neophyte");
 
         // Positions are defined in the original 256x160 illustration and scaled together.
-        Place(BloodNumber, 12, 12);
-        Place(CapacityNumber, 43, 12);
+        Place(ExperienceNumber, 12, 12);
+        Place(RequiredExperienceNumber, 43, 12);
         Place(KnowledgeNumber, 71, 12);
         Place(RankStamp, 91, 10);
 
@@ -71,29 +71,20 @@ public sealed partial class VampireBookWindow : BaseWindow
 
     public void UpdateBook(VampireBookState state)
     {
-        BloodNumber.SetValue(state.Blood);
-        CapacityNumber.SetValue(state.Capacity);
+        ExperienceNumber.SetValue(state.Experience);
+        RequiredExperienceNumber.SetValue(state.RequiredExperience);
+        KnowledgeNumber.SetValue(state.Knowledge);
 
-        var blood = Loc.GetString("vampire-book-blood", ("blood", state.Blood), ("capacity", state.Capacity));
-        var hunger = GetHungerText(state);
-        var drain = Loc.GetString("vampire-book-drain");
-        var bloodHint = $"{blood}\n{hunger}\n{drain}";
-        BloodNumber.ToolTip = bloodHint;
-        CapacityNumber.ToolTip = bloodHint;
+        var experience = Loc.GetString("vampire-book-experience", ("experience", state.Experience), ("required", state.RequiredExperience));
+        ExperienceNumber.ToolTip = experience;
+        RequiredExperienceNumber.ToolTip = experience;
+        KnowledgeNumber.ToolTip = Loc.GetString("vampire-book-knowledge", ("knowledge", state.Knowledge));
 
         // Innate abilities stay on the actual action bar. Their current status is available on the rank tooltip.
         var rank = Loc.GetString("vampire-book-neophyte");
         var feed = Loc.GetString("vampire-book-feed");
         var hypnosis = Loc.GetString("vampire-book-hypnosis");
         RankStamp.ToolTip = $"{rank}\n{feed}: {GetFeedText(state)}\n{hypnosis}: {GetHypnosisText(state)}";
-    }
-
-    private static string GetHungerText(VampireBookState state)
-    {
-        if (state.Blood <= 0)
-            return Loc.GetString("vampire-book-hunger-empty");
-
-        return Loc.GetString(state.Hungry ? "vampire-book-hunger-low" : "vampire-book-hunger-normal");
     }
 
     private static string GetFeedText(VampireBookState state)

@@ -18,9 +18,9 @@ public sealed class VampireBookDataMessage(VampireBookState view) : BoundUserInt
 /// </summary>
 [Serializable, NetSerializable]
 public readonly record struct VampireBookState(
-    int Blood,
-    int Capacity,
-    bool Hungry,
+    int Experience,
+    int RequiredExperience,
+    int Knowledge,
     bool Feeding,
     int FeedCooldown,
     bool CanFeed,
