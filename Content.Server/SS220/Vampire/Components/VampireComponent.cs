@@ -4,6 +4,7 @@ using Content.Server.Body.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.SS220.Vampire;
+using Content.Shared.SS220.Vampire.UI;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
@@ -23,6 +24,11 @@ public sealed partial class VampireComponent : Component
 
     [ViewVariables]
     public bool Revoked;
+
+    /// <summary>
+    /// Last snapshot sent to the owner during the current book session.
+    /// </summary>
+    public VampireBookState? LastBookState;
 
     [DataField]
     public float Blood = 300;

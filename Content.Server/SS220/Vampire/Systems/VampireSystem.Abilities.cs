@@ -8,7 +8,7 @@ using Content.Shared.Speech;
 using Content.Shared.SS220.Vampire;
 using Content.Shared.SS220.Vampire.Events;
 using Content.Shared.SS220.Vampire.UI;
-using Content.Shared.StatusEffectNew.Components;
+using Content.Shared.StatusEffectNew;
 using Content.Shared.Stunnable;
 using Robust.Shared.Prototypes;
 
@@ -24,44 +24,54 @@ public sealed partial class VampireSystem
 
     private void InitializeAbilities()
     {
-        SubscribeLocalEvent<StatusEffectContainerComponent, SpeakAttemptEvent>(OnSpeakWhenMesmerized);
-        SubscribeLocalEvent<StatusEffectContainerComponent, EmoteAttemptEvent>(OnEmoteWhenMesmerized);
+        SubscribeLocalEvent<VampireMesmerizedStatusEffectComponent, StatusEffectAppliedEvent>(OnMesmerized);
+        SubscribeLocalEvent<VampireMesmerizedStatusEffectComponent, StatusEffectRemovedEvent>(OnMesmerizedRemoved);
+        SubscribeLocalEvent<VampireMesmerizedComponent, SpeakAttemptEvent>(OnSpeakWhenMesmerized);
+        SubscribeLocalEvent<VampireMesmerizedComponent, EmoteAttemptEvent>(OnEmoteWhenMesmerized);
         SubscribeLocalEvent<VampireComponent, VampireUseActionEvent>(OnUse);
     }
 
-    private void OnSpeakWhenMesmerized(Entity<StatusEffectContainerComponent> ent, ref SpeakAttemptEvent args)
+    private void OnMesmerized(Entity<VampireMesmerizedStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        if (_effects.TryGetStatusEffect(ent.Owner, MesmerizedEffect, out _))
-        {
-            args.Cancel();
-        }
+        EnsureComp<VampireMesmerizedComponent>(args.Target);
     }
 
-    private void OnEmoteWhenMesmerized(Entity<StatusEffectContainerComponent> ent, ref EmoteAttemptEvent args)
+    private void OnMesmerizedRemoved(Entity<VampireMesmerizedStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        if (_effects.TryGetStatusEffect(ent.Owner, MesmerizedEffect, out _))
-        {
-            args.Cancel();
-        }
+        RemComp<VampireMesmerizedComponent>(args.Target);
+    }
+
+    private static void OnSpeakWhenMesmerized(Entity<VampireMesmerizedComponent> ent, ref SpeakAttemptEvent args)
+    {
+        args.Cancel();
+    }
+
+    private static void OnEmoteWhenMesmerized(Entity<VampireMesmerizedComponent> ent, ref EmoteAttemptEvent args)
+    {
+        args.Cancel();
     }
 
     private void OnUse(Entity<VampireComponent> ent, ref VampireUseActionEvent args)
     {
-        if (args.Handled || args.Performer != ent.Owner || !_mobs.IsAlive(ent))
+        if (args.Handled || args.Performer != ent.Owner)
+            return;
+
+        if (!_mobs.IsAlive(ent))
             return;
 
         if (!ent.Comp.Actions.TryGetValue(args.Ability, out var granted) || granted != args.Action.Owner)
             return;
 
-        if (!TryComp<ActionComponent>(granted, out var action) ||
-            !action.Enabled || action.Cooldown?.End > _timing.CurTime)
+        if (!TryComp<ActionComponent>(granted, out var action))
+            return;
+
+        if (!action.Enabled || action.Cooldown?.End > _timing.CurTime)
             return;
 
         switch (args.Ability)
         {
             case VampireAbility.Book:
                 _ui.TryToggleUi(ent.Owner, VampireBookKey.Book, ent.Owner);
-                RefreshBook(ent);
                 break;
 
             case VampireAbility.Feed:
@@ -90,20 +100,19 @@ public sealed partial class VampireSystem
 
         foreach (var other in _lookup.GetEntitiesInRange<MobStateComponent>(Transform(ent).Coordinates, HypnosisRange))
         {
-            if (other.Owner == ent.Owner ||
-                !_mobs.IsAlive(other.Owner) ||
-                HasComp<VampireComponent>(other.Owner))
-            {
+            if (other.Owner == ent.Owner || HasComp<VampireComponent>(other.Owner))
                 continue;
-            }
 
-            if (!_interaction.InRangeUnobstructed(ent.Owner, other.Owner, HypnosisRange) ||
-                !_stun.TryUpdateParalyzeDuration(other.Owner, HypnosisDuration))
-            {
+            if (!_mobs.IsAlive(other.Owner, other.Comp))
                 continue;
-            }
 
-            _effects.TryAddStatusEffectDuration(other.Owner, MesmerizedEffect, HypnosisDuration);
+            if (!_interaction.InRangeUnobstructed(ent.Owner, other.Owner, HypnosisRange))
+                continue;
+
+            if (!_stun.TryUpdateParalyzeDuration(other.Owner, HypnosisDuration))
+                continue;
+
+            _effects.TryUpdateStatusEffectDuration(other.Owner, MesmerizedEffect, HypnosisDuration);
             affected = true;
         }
 

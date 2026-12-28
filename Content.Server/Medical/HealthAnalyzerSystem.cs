@@ -23,7 +23,7 @@ using Robust.Shared.Timing;
 using Content.Server.Body.Systems;
 using Content.Shared.SS220.LimitationRevive;
 using Content.Shared.Forensics.Components;
-using Content.Shared.SS220.Vampire.Events;
+using Content.Shared.SS220.Medical.Events;
 
 namespace Content.Server.Medical;
 
@@ -268,15 +268,15 @@ public sealed class HealthAnalyzerSystem : EntitySystem
         }
         //SS220 Redwings DnaScan - end
 
+        //SS220-vampire-antagonist begin
+        var scan = new MedicalStatusOverrideEvent();
+        RaiseLocalEvent(entity, ref scan);
+        //SS220-vampire-antagonist end
+
         // ss220 add health analyzer start
         var scannedName = HasComp<MetaDataComponent>(target)
             ? Identity.Name(target.Value, EntityManager)
             : Loc.GetString("health-analyzer-window-entity-unknown-text");
-
-        //SS220-vampire-antagonist begin
-        var scan = new VampireScanEvent();
-        RaiseLocalEvent(entity, ref scan);
-        //SS220-vampire-antagonist end
 
         if (TryComp<HealthAnalyzerComponent>(healthAnalyzer, out var healthAnalyzerComp))
         {
@@ -291,7 +291,7 @@ public sealed class HealthAnalyzerSystem : EntitySystem
                 unrevivable,
                 counterDeath,
                 dna,
-                scan.Lifeless); //SS220-vampire-antagonist
+                scan.ReportsDead);
         }
         // ss220 add health analyzer end
 
@@ -305,6 +305,6 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             counterDeath, //SS220 LimitationRevive
             healthAnalyzerComp?.CanPrint ?? false, // SS220-health-analyzer-report
             dna // SS220 Redwings DnaScan
-        ) { ReportsDead = scan.Lifeless }; //SS220-vampire-antagonist
+        ) { ReportsDead = scan.ReportsDead }; //SS220-vampire-antagonist
     }
 }

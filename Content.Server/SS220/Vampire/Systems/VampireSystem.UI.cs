@@ -19,20 +19,22 @@ public sealed partial class VampireSystem
 
     private void OnBookOpened(Entity<VampireComponent> ent, ref BoundUIOpenedEvent args)
     {
-        if (args.UiKey is VampireBookKey.Book && args.Actor == ent.Owner &&
-            ent.Comp.Actions.TryGetValue(VampireAbility.Book, out var action))
-        {
+        if (args.UiKey is not VampireBookKey.Book || args.Actor != ent.Owner)
+            return;
+
+        ent.Comp.LastBookState = null;
+        if (ent.Comp.Actions.TryGetValue(VampireAbility.Book, out var action))
             _actions.SetToggled(action, true);
-        }
     }
 
     private void OnBookClosed(Entity<VampireComponent> ent, ref BoundUIClosedEvent args)
     {
-        if (args.UiKey is VampireBookKey.Book && args.Actor == ent.Owner &&
-            ent.Comp.Actions.TryGetValue(VampireAbility.Book, out var action))
-        {
+        if (args.UiKey is not VampireBookKey.Book || args.Actor != ent.Owner)
+            return;
+
+        ent.Comp.LastBookState = null;
+        if (ent.Comp.Actions.TryGetValue(VampireAbility.Book, out var action))
             _actions.SetToggled(action, false);
-        }
     }
 
     private static void OnBookInput(Entity<VampireComponent> ent, ref BoundUserInterfaceMessageAttempt args)
@@ -45,10 +47,10 @@ public sealed partial class VampireSystem
 
     private void OnBookRequest(Entity<VampireComponent> ent, ref VampireBookRequest args)
     {
-        if (args.Actor == ent.Owner && _mobs.IsAlive(ent))
-        {
-            RefreshBook(ent);
-        }
+        if (args.Actor != ent.Owner || !_mobs.IsAlive(ent))
+            return;
+
+        RefreshBook(ent, initialRequest: true);
     }
 
     private int CooldownSeconds(Entity<VampireComponent> ent, VampireAbility ability)
@@ -63,17 +65,22 @@ public sealed partial class VampireSystem
         return Math.Max(0, (int) Math.Ceiling(remaining.TotalSeconds));
     }
 
-    private void RefreshBook(Entity<VampireComponent> ent)
+    private void RefreshBook(Entity<VampireComponent> ent, bool initialRequest = false)
     {
         if (!_ui.IsUiOpen(ent.Owner, VampireBookKey.Book, ent.Owner))
             return;
 
         var vampire = ent.Comp;
+        // The owner sends a request after creating the client window. Do not mark the
+        // initial snapshot as delivered before the window is ready to receive it.
+        if (!initialRequest && vampire.LastBookState == null)
+            return;
+
         var feedCooldown = CooldownSeconds(ent, VampireAbility.Feed);
         var hypnosisCooldown = CooldownSeconds(ent, VampireAbility.Hypnosis);
-        var canFeed = feedCooldown == 0 && _mobs.IsAlive(ent) && CanBeginFeed(ent);
-        var canHypnotize = hypnosisCooldown == 0 &&
-            vampire.Blood >= HypnosisCost && _mobs.IsAlive(ent);
+        var alive = _mobs.IsAlive(ent);
+        var canFeed = alive && feedCooldown == 0 && CanBeginFeed(ent);
+        var canHypnotize = alive && hypnosisCooldown == 0 && vampire.Blood >= HypnosisCost;
 
         var view = new VampireBookState(
             (int) vampire.Blood,
@@ -85,6 +92,10 @@ public sealed partial class VampireSystem
             hypnosisCooldown,
             canHypnotize);
 
+        if (vampire.LastBookState == view)
+            return;
+
+        vampire.LastBookState = view;
         // A replicated BUI state would expose this ledger to all observers of the entity.
         _ui.ServerSendUiMessage(ent.Owner, VampireBookKey.Book, new VampireBookDataMessage(view), ent.Owner);
     }

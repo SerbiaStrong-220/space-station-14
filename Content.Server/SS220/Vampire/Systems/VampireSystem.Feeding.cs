@@ -10,6 +10,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Drunk;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.SS220.Grab;
 using Content.Shared.SS220.Ipc;
@@ -44,7 +45,7 @@ public sealed partial class VampireSystem
     private static readonly EntProtoId SeeingRainbowEffect = "StatusEffectSeeingRainbow";
 
     private static readonly ProtoId<ReagentPrototype>[] EdibleBlood =
-        ["Blood", "BlueBlood", "CopperBlood", "AmmoniaBlood", "ZombieBlood"];
+        ["Blood", "CopperBlood", "AmmoniaBlood", "SulfurBlood", "InsectBlood", "ZombieBlood"];
 
     private static readonly TimeSpan SipInterval = TimeSpan.FromSeconds(3.5);
     private static readonly TimeSpan FeedCooldown = TimeSpan.FromSeconds(10);
@@ -76,22 +77,17 @@ public sealed partial class VampireSystem
 
         if (_hands.TryGetActiveItem(ent.Owner, out var item))
         {
-            var drank = TryDrinkBloodpack(ent, item.Value) ||
-                (_solutions.TryGetDrainableSolution(item.Value, out var solution, out var contents) &&
-                    TryDrinkSolution(ent, solution.Value, contents, ContainerDrinkVolume));
-
-            if (drank)
+            if (TryDrinkStoredBlood(ent, item.Value))
             {
-                RefreshBlood(ent);
                 EndFeedCooldown(ent);
                 return true;
             }
         }
 
-        if (ent.Comp.Blood >= Capacity ||
-            !TryComp<GrabberComponent>(ent, out var grabber) ||
-            grabber.Grabbing is not { } prey ||
-            !CanSip(ent, prey))
+        if (ent.Comp.Blood >= Capacity)
+            return false;
+
+        if (!TryGetFeedTarget(ent, out var prey))
             return false;
 
         var bloodLevel = _bloodstream.GetBloodLevel(prey);
@@ -202,12 +198,13 @@ public sealed partial class VampireSystem
         if (ent.Comp.Blood >= Capacity)
             return false;
 
-        if (_hands.TryGetActiveItem(ent.Owner, out var item) &&
-            Capacity - ent.Comp.Blood >= MinimumDrinkVolume * StoredBloodEfficiency)
+        var availableCapacity = Capacity - ent.Comp.Blood;
+        if (availableCapacity >= MinimumDrinkVolume * StoredBloodEfficiency &&
+            _hands.TryGetActiveItem(ent.Owner, out var item))
         {
             var storedVolume = GetBloodpackVolume(item.Value);
 
-            if (storedVolume > 0 && storedVolume * StoredBloodEfficiency <= Capacity - ent.Comp.Blood)
+            if (storedVolume > 0 && storedVolume * StoredBloodEfficiency <= availableCapacity)
                 return true;
 
             if (_solutions.TryGetDrainableSolution(item.Value, out _, out var contents) &&
@@ -215,9 +212,20 @@ public sealed partial class VampireSystem
                 return true;
         }
 
-        return TryComp<GrabberComponent>(ent, out var grabber) &&
-            grabber.Grabbing is { } prey &&
-            CanSip(ent, prey);
+        return TryGetFeedTarget(ent, out _);
+    }
+
+    private bool TryGetFeedTarget(Entity<VampireComponent> ent, out EntityUid prey)
+    {
+        prey = default;
+        if (!TryComp<GrabberComponent>(ent, out var grabber) || grabber.Grabbing is not { } target)
+            return false;
+
+        if (!CanSip(ent, target, grabber))
+            return false;
+
+        prey = target;
+        return true;
     }
 
     private static bool IsEdibleBlood(string reagentPrototype)
@@ -247,11 +255,13 @@ public sealed partial class VampireSystem
     /// </summary>
     private float GetBloodpackVolume(EntityUid item)
     {
-        if (!_tags.HasTag(item, BloodpackTag) ||
-            !TryComp<StackComponent>(item, out var stack) ||
-            _stacks.GetCount((item, stack)) <= 0 ||
-            !TryComp<ExtractableComponent>(item, out var extract) ||
-            extract.JuiceSolution == null)
+        if (!_tags.HasTag(item, BloodpackTag) || !TryComp<StackComponent>(item, out var stack))
+            return 0f;
+
+        if (_stacks.GetCount((item, stack)) <= 0)
+            return 0f;
+
+        if (!TryComp<ExtractableComponent>(item, out var extract) || extract.JuiceSolution == null)
             return 0f;
 
         double amount = 0;
@@ -272,32 +282,59 @@ public sealed partial class VampireSystem
         var amount = GetBloodpackVolume(item) * StoredBloodEfficiency;
 
         // A stack charge is indivisible: do not consume a whole pack for a partial gain.
-        if (amount <= 0 || amount > Capacity - ent.Comp.Blood || !_stacks.TryUse(item, 1))
+        if (amount <= 0 || amount > Capacity - ent.Comp.Blood)
+            return false;
+
+        if (!_stacks.TryUse(item, 1))
             return false;
 
         ent.Comp.Blood += amount;
         return true;
     }
 
-    private bool CanSip(Entity<VampireComponent> ent, EntityUid prey)
+    private bool TryDrinkStoredBlood(Entity<VampireComponent> ent, EntityUid item)
     {
-        if (prey == ent.Owner || TerminatingOrDeleted(ent.Owner) || TerminatingOrDeleted(prey) ||
-            !_mobs.IsAlive(ent) || !_mobs.IsAlive(prey))
+        if (TryDrinkBloodpack(ent, item))
+            return true;
+
+        if (!_solutions.TryGetDrainableSolution(item, out var solution, out var contents))
+            return false;
+
+        return TryDrinkSolution(ent, solution.Value, contents, ContainerDrinkVolume);
+    }
+
+    private bool CanSip(Entity<VampireComponent> ent, EntityUid prey, GrabberComponent? grabber = null)
+    {
+        if (prey == ent.Owner || TerminatingOrDeleted(ent.Owner) || TerminatingOrDeleted(prey))
+            return false;
+
+        if (!_mobs.IsAlive(ent) || !_mobs.IsAlive(prey))
+            return false;
+
+        if (!Resolve(ent.Owner, ref grabber, false) || grabber.Grabbing != prey)
+            return false;
+
+        if (!TryComp<BloodstreamComponent>(prey, out var stream) || HasComp<IpcComponent>(prey))
+            return false;
+
+        TryComp<HumanoidProfileComponent>(prey, out var profile);
+        if (profile == null && !IsMonkey(prey))
+            return false;
+
+        // Diona and slime still cause their intentional adverse feeding reaction. Other
+        // bodies must actually have eligible blood, not a food or chemical substitute.
+        if (!RejectsBlood(profile?.Species) && !HasEdibleBlood(stream.BloodReferenceSolution))
             return false;
 
         if (!CanFeedOnMind(ent.Owner) || !CanFeedOnMind(prey))
             return false;
 
-        if (!HasComp<BloodstreamComponent>(prey) || HasComp<IpcComponent>(prey))
-            return false;
+        return _interaction.InRangeUnobstructed(ent.Owner, prey, SipRange);
+    }
 
-        if (!TryComp<GrabberComponent>(ent, out var grabber) || grabber.Grabbing != prey)
-            return false;
-
-        if (!_interaction.InRangeUnobstructed(ent.Owner, prey, SipRange))
-            return false;
-
-        return HasComp<HumanoidProfileComponent>(prey) || IsMonkey(prey);
+    private static bool RejectsBlood(ProtoId<SpeciesPrototype>? species)
+    {
+        return species == SlimePerson || species == Diona;
     }
 
     /// <summary>
@@ -315,8 +352,10 @@ public sealed partial class VampireSystem
         if (TryComp<SSDIndicatorComponent>(body, out var ssd) && ssd.IsSSD)
             return false;
 
-        return _players.TryGetSessionById(user, out var session) &&
-            session.Status == SessionStatus.InGame && session.AttachedEntity == body;
+        if (!_players.TryGetSessionById(user, out var session))
+            return false;
+
+        return session.Status == SessionStatus.InGame && session.AttachedEntity == body;
     }
 
     private bool IsMonkey(EntityUid uid)
@@ -333,10 +372,12 @@ public sealed partial class VampireSystem
         return false;
     }
 
-    private float DrawBlood(EntityUid prey, float maximum, bool dangerous)
+    private float DrawBlood(EntityUid prey, float maximum, bool dangerous, bool rejectsBlood)
     {
-        if (!TryComp<BloodstreamComponent>(prey, out var stream) ||
-            !_solutions.TryGetSolution(prey, stream.BloodSolutionName, out var solution, out var blood))
+        if (!TryComp<BloodstreamComponent>(prey, out var stream))
+            return 0f;
+
+        if (!_solutions.TryGetSolution(prey, stream.BloodSolutionName, out var solution, out var blood))
             return 0f;
 
         // Snapshot because removing a reagent mutates the solution while the sip is processed.
@@ -346,9 +387,10 @@ public sealed partial class VampireSystem
         foreach (var reagent in blood.Contents.ToArray())
         {
             if (removed >= maximum)
-            {
                 break;
-            }
+
+            if (!rejectsBlood && !IsEdibleBlood(reagent.Reagent.Prototype))
+                continue;
 
             var reference = stream.BloodReferenceSolution.GetTotalPrototypeQuantity(reagent.Reagent.Prototype);
 
@@ -417,7 +459,10 @@ public sealed partial class VampireSystem
             return;
         }
 
-        var actual = DrawBlood(prey, Math.Min(SipVolume, Capacity - ent.Comp.Blood), ent.Comp.DangerousSip);
+        TryComp<HumanoidProfileComponent>(prey, out var profile);
+        var species = profile?.Species;
+        var rejectsBlood = RejectsBlood(species);
+        var actual = DrawBlood(prey, Math.Min(SipVolume, Capacity - ent.Comp.Blood), ent.Comp.DangerousSip, rejectsBlood);
 
         if (actual <= 0)
         {
@@ -425,10 +470,7 @@ public sealed partial class VampireSystem
             return;
         }
 
-        TryComp<HumanoidProfileComponent>(prey, out var profile);
-        var species = profile?.Species;
-
-        if (species != SlimePerson && species != Diona)
+        if (!rejectsBlood)
         {
             ent.Comp.Blood += actual;
         }
@@ -443,12 +485,12 @@ public sealed partial class VampireSystem
             _effects.TryAddStatusEffectDuration(ent.Owner, SeeingRainbowEffect, BloodReactionDuration);
         }
 
-        if (species == SlimePerson || species == Diona)
+        if (rejectsBlood)
         {
             ent.Comp.CoughUntil = _timing.CurTime + BloodReactionDuration;
         }
 
-        var feedback = species == SlimePerson || species == Diona
+        var feedback = rejectsBlood
             ? Loc.GetString("vampire-feed-rejected")
             : Loc.GetString("vampire-feed-success", ("amount", actual));
 
@@ -463,7 +505,8 @@ public sealed partial class VampireSystem
             return;
         }
 
-        if (ent.Comp.DangerousSip || actual < SipVolume || ent.Comp.Blood >= Capacity || !_mobs.IsAlive(prey))
+        var feedingFinished = ent.Comp.DangerousSip || actual < SipVolume || ent.Comp.Blood >= Capacity;
+        if (feedingFinished || !_mobs.IsAlive(prey))
         {
             StopFeeding(ent);
             return;

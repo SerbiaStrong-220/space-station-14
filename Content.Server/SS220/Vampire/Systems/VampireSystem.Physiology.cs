@@ -76,9 +76,7 @@ public sealed partial class VampireSystem
         while (query.MoveNext(out var uid, out var vampire))
         {
             if (_mobs.IsDead(uid))
-            {
                 continue;
-            }
 
             Entity<VampireComponent> ent = (uid, vampire);
 
@@ -100,9 +98,7 @@ public sealed partial class VampireSystem
             }
 
             if (now < vampire.NextTick)
-            {
                 continue;
-            }
 
             vampire.NextTick += BloodDrainInterval;
 
@@ -139,21 +135,23 @@ public sealed partial class VampireSystem
         if (ent.Comp.Blood < RegenerationCost || !TryComp<DamageableComponent>(ent, out var damageable))
             return;
 
-        var healing = new DamageSpecifier();
-
-        foreach (var (type, damage) in _damage.GetPositiveDamage((ent.Owner, damageable)).DamageDict)
-        {
-            if (damage > 0 && !UnhealableDamage.Contains(type))
-            {
-                healing.DamageDict[type] = -FixedPoint2.Min(damage, RegenerationRate);
-            }
-        }
-
         var healed = RegenerateBloodstream(ent.Owner);
 
-        if (!healing.Empty)
+        // The native total is cached; healthy vampires do not need either damage dictionary.
+        if (_damage.GetTotalDamage((ent.Owner, damageable)) > 0)
         {
-            healed |= _damage.TryChangeDamage((ent, damageable), healing, ignoreResistances: true, interruptsDoAfters: false);
+            DamageSpecifier? healing = null;
+            foreach (var (type, damage) in _damage.GetPositiveDamage((ent.Owner, damageable)).DamageDict)
+            {
+                if (UnhealableDamage.Contains(type))
+                    continue;
+
+                healing ??= new DamageSpecifier();
+                healing.DamageDict[type] = -FixedPoint2.Min(damage, RegenerationRate);
+            }
+
+            if (healing != null)
+                healed |= _damage.TryChangeDamage((ent, damageable), healing, ignoreResistances: true, interruptsDoAfters: false);
         }
 
         if (healed)

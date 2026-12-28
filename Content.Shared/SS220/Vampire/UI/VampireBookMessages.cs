@@ -17,7 +17,7 @@ public sealed class VampireBookDataMessage(VampireBookState view) : BoundUserInt
 /// The owner's private resource and action status; never replicated as entity state.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed record VampireBookState(
+public readonly record struct VampireBookState(
     int Blood,
     int Capacity,
     bool Hungry,

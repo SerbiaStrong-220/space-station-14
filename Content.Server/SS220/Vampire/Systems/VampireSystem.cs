@@ -146,10 +146,11 @@ public sealed partial class VampireSystem : EntitySystem
 
     private void Give(Entity<VampireComponent> ent, VampireAbility ability, EntProtoId prototype)
     {
-        if (!ent.Comp.Actions.ContainsKey(ability) && _actions.AddAction(ent, prototype.Id) is { } action)
-        {
+        if (ent.Comp.Actions.ContainsKey(ability))
+            return;
+
+        if (_actions.AddAction(ent, prototype.Id) is { } action)
             ent.Comp.Actions.Add(ability, action);
-        }
     }
 
     private void RefreshBlood(Entity<VampireComponent> ent)
