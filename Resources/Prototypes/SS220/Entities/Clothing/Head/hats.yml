@@ -1017,6 +1017,12 @@
     sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - HamsterWearable
+    - CorgiWearable
+    - Ian
 
 - type: entity
   parent: ClothingHeadHatWizardBase

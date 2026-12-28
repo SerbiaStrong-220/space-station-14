@@ -22,5 +22,5 @@ ent-ClothingUniformMagicianDress = платье волшебницы
     .desc = Наполняет вас магией и скоростью! Или не совсем...
 
 ent-ClothingUniformJumpskirtLawyerALTurtleneck = водолазка уважаемого юриста AL
-    .desc = Водозалка с юбкой, сшитые на заказ специально для юристов Avensis Legal.
+    .desc = Водолазка с юбкой, сшитые на заказ специально для юристов Avensis Legal.
     .suffix = AL, За время в игре
