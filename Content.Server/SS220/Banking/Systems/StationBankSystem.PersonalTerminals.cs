@@ -1,0 +1,531 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using Content.Server.Destructible;
+using Content.Server.Power.Components;
+using Content.Server.SS220.Banking.Components;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Database;
+using Content.Shared.PDA;
+using Content.Shared.SS220.Banking;
+using Content.Shared.UserInterface;
+using Robust.Shared.Containers;
+using Robust.Shared.Player;
+
+namespace Content.Server.SS220.Banking.Systems;
+
+public sealed partial class StationBankSystem
+{
+    public const string BankCardSlot = "bank-card";
+    private static readonly TimeSpan SessionIdle = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan SessionAuthentication = TimeSpan.FromMinutes(2);
+    [Dependency] private ItemSlotsSystem _bankSlots = default!;
+
+    private void InitializePersonalTerminals()
+    {
+        SubscribeLocalEvent<PersonalBankTerminalComponent, BoundUserInterfaceMessageAttempt>(OnPersonalOpenAttempt);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, OpenPersonalBankMessage>(OnOpenPdaBank);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, BoundUIOpenedEvent>(OnPersonalOpened);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, BoundUIClosedEvent>(OnPersonalClosed);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, PersonalBankRequest>(OnPersonalRequest);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, EntInsertedIntoContainerMessage>(OnBankCardInserted);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, EntRemovedFromContainerMessage>(OnBankCardRemoved);
+    }
+
+    private bool CanUseTerminal(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
+    {
+        if (TerminatingOrDeleted(terminal) || TerminatingOrDeleted(actor) || !HasComp<ActorComponent>(actor) ||
+            EntityManager.IsQueuedForDeletion(terminal) || EntityManager.IsQueuedForDeletion(actor))
+            return false;
+
+        if (terminal.Comp.Mode != PersonalBankMode.Pda &&
+            (!TryComp<ApcPowerReceiverComponent>(terminal, out var power) || !power.Powered || power.PowerDisabled ||
+             !Transform(terminal).Anchored || TryComp<DestructibleComponent>(terminal, out var damage) && damage.IsBroken))
+            return false;
+
+        return _actionBlocker.CanInteract(actor, terminal) && _interaction.InRangeAndAccessible(actor, terminal.Owner);
+    }
+
+    private bool TerminalBankOnline(EntityUid terminal)
+    {
+        return _station.GetOwningStation(terminal) is { } station && IsOnline(station);
+    }
+
+    private bool CanOpenPersonal(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
+    {
+        if (!CanUseTerminal(terminal, actor) || !TerminalBankOnline(terminal) || terminal.Comp.Mode == PersonalBankMode.Pda &&
+            !_ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, actor))
+            return false;
+
+        if (!TryComp<PersonalBankSessionComponent>(terminal, out var session) || session.Actor == actor)
+            return true;
+
+        return !SessionValid(terminal, session);
+    }
+
+    private void OnPersonalOpenAttempt(Entity<PersonalBankTerminalComponent> ent, ref BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.UiKey is not PersonalBankUiKey.Key || args.Message is not OpenBoundInterfaceMessage || CanOpenPersonal(ent, args.Actor))
+            return;
+
+        args.Cancel();
+        if (!TerminalBankOnline(ent))
+            _popup.PopupEntity(Loc.GetString("bank-offline"), ent, args.Actor);
+    }
+
+    private void OnOpenPdaBank(Entity<PersonalBankTerminalComponent> ent, ref OpenPersonalBankMessage args)
+    {
+        if (ent.Comp.Mode != PersonalBankMode.Pda || args.UiKey is not PdaUiKey.Key ||
+            !_ui.IsUiOpen(ent.Owner, PdaUiKey.Key, args.Actor))
+            return;
+
+        if (CanOpenPersonal(ent, args.Actor))
+            _ui.TryOpenUi(ent.Owner, PersonalBankUiKey.Key, args.Actor);
+        else if (!TerminalBankOnline(ent))
+            _popup.PopupEntity(Loc.GetString("bank-offline"), ent, args.Actor);
+    }
+
+    private void OnPersonalOpened(Entity<PersonalBankTerminalComponent> terminal, ref BoundUIOpenedEvent args)
+    {
+        if (args.UiKey is not PersonalBankUiKey.Key)
+            return;
+
+        if (!CanOpenPersonal(terminal, args.Actor) || !TryComp<ActorComponent>(args.Actor, out var actor))
+        {
+            if (!TerminalBankOnline(terminal))
+                _popup.PopupEntity(Loc.GetString("bank-offline"), terminal, args.Actor);
+            _ui.CloseUi(terminal.Owner, PersonalBankUiKey.Key, args.Actor);
+            return;
+        }
+
+        if (TryComp<PersonalBankSessionComponent>(terminal, out var existing))
+        {
+            if (existing.Actor == args.Actor && SessionValid(terminal, existing))
+            {
+                SendPersonalView(terminal, existing);
+                return;
+            }
+
+            if (existing.Actor == args.Actor)
+                RemComp<PersonalBankSessionComponent>(terminal);
+            else
+                ClosePersonalSession(terminal, existing);
+        }
+
+        var session = EnsureComp<PersonalBankSessionComponent>(terminal);
+        session.Actor = args.Actor;
+        session.User = actor.PlayerSession.UserId;
+        session.Station = _station.GetOwningStation(terminal.Owner);
+        session.Token = NewToken();
+        session.IdleUntil = _timing.CurTime + SessionIdle;
+        SendPersonalView(terminal, session);
+    }
+
+    private void OnPersonalClosed(Entity<PersonalBankTerminalComponent> ent, ref BoundUIClosedEvent args)
+    {
+        if (!TryComp<PersonalBankSessionComponent>(ent, out var session) || session.Actor != args.Actor)
+            return;
+
+        if (args.UiKey is PersonalBankUiKey.Key)
+            RemComp<PersonalBankSessionComponent>(ent);
+        else if (ent.Comp.Mode == PersonalBankMode.Pda && args.UiKey is PdaUiKey.Key)
+            ClosePersonalSession(ent, session);
+    }
+
+    private bool SessionValid(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
+    {
+        return _timing.CurTime < session.IdleUntil && TryComp<ActorComponent>(session.Actor, out var actor) &&
+               actor.PlayerSession.UserId == session.User && _ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, session.Actor) &&
+               session.Station == _station.GetOwningStation(terminal.Owner) && CanUseTerminal(terminal, session.Actor) &&
+               (terminal.Comp.Mode != PersonalBankMode.Pda || _ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, session.Actor));
+    }
+
+    private void ClosePersonalSession(EntityUid terminal, PersonalBankSessionComponent session)
+    {
+        if (TerminatingOrDeleted(terminal))
+            return;
+
+        RemComp<PersonalBankSessionComponent>(terminal);
+        _ui.CloseUi(terminal, PersonalBankUiKey.Key, session.Actor);
+    }
+
+    private void CloseOfflineSession(EntityUid terminal, PersonalBankSessionComponent session)
+    {
+        _popup.PopupEntity(Loc.GetString("bank-offline"), terminal, session.Actor);
+        ClosePersonalSession(terminal, session);
+    }
+
+    private EntityUid? GetInsertedCard(Entity<PersonalBankTerminalComponent> terminal)
+    {
+        return _bankSlots.GetItemOrNull(terminal, terminal.Comp.Mode == PersonalBankMode.Pda ? PdaComponent.PdaIdSlotId : BankCardSlot);
+    }
+
+    private static bool IsCardSlot(PersonalBankTerminalComponent component, string slot)
+    {
+        return slot == (component.Mode == PersonalBankMode.Pda ? PdaComponent.PdaIdSlotId : BankCardSlot);
+    }
+
+    private void OnBankCardInserted(Entity<PersonalBankTerminalComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (IsCardSlot(ent.Comp, args.Container.ID))
+            OnCardChanged(ent);
+    }
+
+    private void OnBankCardRemoved(Entity<PersonalBankTerminalComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (IsCardSlot(ent.Comp, args.Container.ID) && TryComp<PersonalBankSessionComponent>(ent, out var session))
+            ClosePersonalSession(ent, session);
+    }
+
+    private void OnCardChanged(Entity<PersonalBankTerminalComponent> terminal)
+    {
+        if (!TryComp<PersonalBankSessionComponent>(terminal, out var session))
+            return;
+
+        EndAuthentication(session);
+        session.Token = NewToken();
+        SendPersonalView(terminal, session);
+    }
+
+    private static void EndAuthentication(PersonalBankSessionComponent session)
+    {
+        session.AccountId = null;
+        session.Card = null;
+        session.AuthUntil = TimeSpan.Zero;
+        session.Offset = 0;
+        session.PrintOffset = 0;
+        session.PrintTotal = 0;
+    }
+
+    private BankAccount? ResolveAuthentication(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session, bool online)
+    {
+        if (session.AccountId == null)
+            return null;
+
+        if (online && session.Station is { } station && _timing.CurTime < session.AuthUntil &&
+            session.Card is { } card && GetInsertedCard(terminal) == card && TryResolveBankCard(station, card, out var account) &&
+            account.Id == session.AccountId)
+            return account;
+
+        EndAuthentication(session);
+        session.Token = NewToken();
+        return null;
+    }
+
+    private bool CanReplaceCard(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session,
+        EntityUid card, out Entity<StationBankLedgerComponent> ledger, out BankAccount account)
+    {
+        ledger = default;
+        account = default!;
+        if (terminal.Comp.Mode != PersonalBankMode.Atm || !_idCards.TryGetIdCard(card, out var id) || id.Owner != card ||
+            !TryResolveOwnAccount(session.Actor, session.User, out ledger, out _, out account) || ledger.Owner != session.Station)
+            return false;
+
+        // A lost card cannot be re-associated with a different account while it is still the active credential.
+        if (TryComp<BankCardComponent>(card, out var credential) && TryResolveBankCard(credential.Station, card, out var existing))
+            return existing == account;
+
+        return !account.Frozen;
+    }
+
+    private bool CanClaimCard(Entity<PersonalBankTerminalComponent> terminal, EntityUid card)
+    {
+        return terminal.Comp.Mode == PersonalBankMode.Atm && !TerminatingOrDeleted(card) &&
+               !EntityManager.IsQueuedForDeletion(card) && _idCards.TryGetIdCard(card, out var id) && id.Owner == card &&
+               (!TryComp<BankCardComponent>(card, out var credential) || !TryResolveBankCard(credential.Station, card, out _));
+    }
+
+    private void OnPersonalRequest(Entity<PersonalBankTerminalComponent> terminal, ref PersonalBankRequest args)
+    {
+        if (args.UiKey is not PersonalBankUiKey.Key || !TryComp<PersonalBankSessionComponent>(terminal, out var session) || session.Actor != args.Actor)
+            return;
+
+        if (!SessionValid(terminal, session))
+        {
+            ClosePersonalSession(terminal, session);
+            return;
+        }
+
+        var initialRefresh = args.Token == 0 && args.Action == PersonalBankAction.Refresh;
+        if ((!initialRefresh && args.Token != session.Token) || _timing.CurTime < session.NextRequest)
+            return;
+
+        session.NextRequest = _timing.CurTime + TimeSpan.FromSeconds(0.35);
+        session.IdleUntil = _timing.CurTime + SessionIdle;
+        session.Token = NewToken();
+        if (args.Pin is not { Length: <= 8 } || args.Target is not { Length: <= 16 } || args.Offset < 0)
+        {
+            SendPersonalView(terminal, session, "bank-invalid-operation");
+            return;
+        }
+
+        var status = ProcessPersonalRequest(terminal, session, args);
+        if (status == "bank-offline")
+        {
+            CloseOfflineSession(terminal, session);
+            return;
+        }
+
+        SendPersonalView(terminal, session, status);
+        if (IsRejectedStatus(status) && _timing.CurTime >= session.NextRejectedAudit)
+        {
+            session.NextRejectedAudit = _timing.CurTime + TimeSpan.FromSeconds(1);
+            _adminLog.Add(LogType.Action, LogImpact.Low,
+                $"Bank request {args.Action} rejected ({status}) for {ToPrettyString(session.Actor):actor} at {ToPrettyString(terminal):terminal}");
+        }
+
+        if (session.Station is not { } station)
+            return;
+
+        if (status is "bank-report-printed" or "bank-print-more" || status == "bank-operation-success" &&
+            args.Action is PersonalBankAction.Deposit or PersonalBankAction.Withdraw or PersonalBankAction.Transfer or
+                PersonalBankAction.Pay or PersonalBankAction.ReplaceCard or PersonalBankAction.ClaimAccount)
+            RefreshStationConsoles(station, exceptConsole: terminal.Owner, exceptActor: session.Actor);
+    }
+
+    private static bool IsRejectedStatus(string status)
+    {
+        return !string.IsNullOrEmpty(status) && status is not ("bank-operation-success" or "bank-report-printed" or
+            "bank-print-more" or "bank-invoice-created" or "bank-invoice-cleared" or "bank-operation-wait");
+    }
+
+    private string ProcessPersonalRequest(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session, PersonalBankRequest args)
+    {
+        switch (args.Action)
+        {
+            case PersonalBankAction.Refresh:
+                return "";
+            case PersonalBankAction.Logout:
+                EndAuthentication(session);
+                return "";
+            case PersonalBankAction.Eject when terminal.Comp.Mode != PersonalBankMode.Pda:
+                EndAuthentication(session);
+                if (!_bankSlots.TryEject(terminal, BankCardSlot, session.Actor, out var item))
+                    return "bank-card-required";
+
+                _hands.PickupOrDrop(session.Actor, item.Value, suppressPickupSound: true);
+                return "";
+        }
+
+        if (session.Station is not { } station || !IsOnline(station) || !TryComp<StationBankLedgerComponent>(station, out var component))
+        {
+            EndAuthentication(session);
+            return "bank-offline";
+        }
+
+        var ledger = (station, component);
+        if (args.Action is PersonalBankAction.Login or PersonalBankAction.ReplaceCard or PersonalBankAction.ClaimAccount)
+            return Authenticate(terminal, session, args, ledger);
+
+        var account = ResolveAuthentication(terminal, session, true);
+        if (account == null)
+            return "bank-login-required";
+
+        if (args.Action == PersonalBankAction.History)
+        {
+            session.Offset = Math.Min(args.Offset, Math.Max(0, account.History.Count - 1));
+            return "";
+        }
+
+        if (args.Action == PersonalBankAction.Print && terminal.Comp.Mode == PersonalBankMode.Atm)
+            return PrintPersonalHistory(ledger, terminal, session, account);
+
+        if (account.Frozen)
+            return "bank-account-frozen";
+
+        return args.Action switch
+        {
+            PersonalBankAction.Transfer when terminal.Comp.Mode != PersonalBankMode.Payment =>
+                Transfer(ledger, terminal, session.Actor, account.Id, args.Target, args.Amount),
+            PersonalBankAction.Deposit when terminal.Comp.Mode == PersonalBankMode.Atm => Deposit(ledger, terminal, session.Actor, account),
+            PersonalBankAction.Withdraw when terminal.Comp.Mode == PersonalBankMode.Atm => Withdraw(ledger, terminal, session.Actor, account, args.Amount),
+            PersonalBankAction.SetInvoice when terminal.Comp.Mode == PersonalBankMode.Payment => SetInvoice(ledger, terminal, session, account, args.Target, args.Amount),
+            PersonalBankAction.ClearInvoice when terminal.Comp.Mode == PersonalBankMode.Payment && terminal.Comp.InvoiceCreator == account.Id => ClearInvoice(terminal.Comp),
+            PersonalBankAction.Pay when terminal.Comp.Mode == PersonalBankMode.Payment => PayInvoice(ledger, terminal, session.Actor, account),
+            _ => "bank-invalid-operation"
+        };
+    }
+
+    private string Authenticate(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session,
+        PersonalBankRequest args, Entity<StationBankLedgerComponent> ledger)
+    {
+        EndAuthentication(session);
+        if (GetInsertedCard(terminal) is not { } card)
+            return "bank-card-required";
+
+        var now = _timing.CurTime;
+        if (now < session.AuthLockedUntil)
+            return "bank-session-pin-locked";
+
+        if (now < terminal.Comp.NextAuthenticationAttempt)
+            return "bank-operation-wait";
+
+        // The physical endpoint has one user at a time; the short cooldown must survive reopening.
+        terminal.Comp.NextAuthenticationAttempt = now + TimeSpan.FromSeconds(1);
+        BankAccount account;
+        switch (args.Action)
+        {
+            case PersonalBankAction.ReplaceCard:
+                if (!CanReplaceCard(terminal, session, card, out _, out account))
+                    return FailAuthentication(session, "bank-card-replacement-denied");
+                break;
+            case PersonalBankAction.ClaimAccount:
+                if (!CanClaimCard(terminal, card) || !ledger.Comp.Accounts.TryGetValue(args.Target, out account!) ||
+                    account.Kind != BankAccountKind.Personal || account.Automatic || account.ActiveCard != null || account.Frozen)
+                    return FailAuthentication(session, "bank-claim-denied");
+                break;
+            default:
+                if (!TryResolveBankCard(ledger.Owner, card, out account))
+                    return FailAuthentication(session, "bank-card-invalid");
+                break;
+        }
+
+        var result = VerifyPin(account, args.Pin);
+        if (result is "bank-pin-invalid" or "bank-pin-locked")
+            return FailAuthentication(session, result);
+
+        if (result != "bank-operation-success")
+            return result;
+
+        if (args.Action is PersonalBankAction.ReplaceCard or PersonalBankAction.ClaimAccount)
+        {
+            BindCard(ledger, account, card);
+            Audit(ledger, terminal, session.Actor, BankOperation.CardReplacement, account);
+        }
+
+        session.FailedAuthAttempts = 0;
+        session.Card = card;
+        session.AccountId = account.Id;
+        session.AuthUntil = now + SessionAuthentication;
+        return result;
+    }
+
+    private string FailAuthentication(PersonalBankSessionComponent session, string reason)
+    {
+        if (++session.FailedAuthAttempts < 5)
+            return reason;
+
+        session.FailedAuthAttempts = 0;
+        session.AuthLockedUntil = _timing.CurTime + TimeSpan.FromSeconds(30);
+        return reason == "bank-pin-locked" ? reason : "bank-session-pin-locked";
+    }
+
+    private void SendPersonalView(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session, string status = "", bool? bankOnline = null)
+    {
+        if (TerminatingOrDeleted(terminal) || !_ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, session.Actor))
+            return;
+
+        var online = bankOnline ?? (session.Station is { } station && IsOnline(station));
+        var account = ResolveAuthentication(terminal, session, online);
+        BankAccountView? view = account == null ? null : new BankAccountView(account.Id, account.Name, account.Kind, account.Balance, account.Frozen);
+        var history = new List<BankAuditView>(PageSize);
+        var invoiceName = "";
+        var invoiceId = "";
+        var invoiceAmount = 0;
+        if (online && session.Station is { } origin && TryComp<StationBankLedgerComponent>(origin, out var ledger))
+        {
+            if (account != null && terminal.Comp.Mode != PersonalBankMode.Payment)
+            {
+                var total = account.History.Count;
+                for (var i = session.Offset; i < total && history.Count < PageSize; i++)
+                    history.Add(ledger.Audit[account.History[total - i - 1]]);
+            }
+
+            if (terminal.Comp.Mode == PersonalBankMode.Payment && InvoiceActive(terminal.Comp, origin) &&
+                ledger.Accounts.TryGetValue(terminal.Comp.InvoiceTarget, out var recipient))
+            {
+                invoiceName = recipient.Name;
+                invoiceId = recipient.Id;
+                invoiceAmount = terminal.Comp.InvoiceAmount;
+            }
+        }
+
+        var card = GetInsertedCard(terminal);
+        var (recognized, replace, claim) = GetCardAvailability(terminal, session, card, online, account != null);
+        session.LastBalance = account?.Balance ?? 0;
+        session.LastHistoryCount = account?.History.Count ?? 0;
+        session.LastFrozen = account?.Frozen ?? false;
+        session.LastCardRecognized = recognized;
+        session.LastReplacementAllowed = replace;
+        session.LastClaimAllowed = claim;
+        _ui.ServerSendUiMessage(terminal.Owner, PersonalBankUiKey.Key,
+            new PersonalBankView(terminal.Comp.Mode, online, session.Token, card != null, recognized, replace,
+                claim, view, history.ToArray(),
+                session.Offset, account?.History.Count ?? 0, invoiceId, invoiceName, invoiceAmount,
+                session.PrintOffset < session.PrintTotal, online ? status : "bank-offline"), session.Actor);
+    }
+
+    private (bool Recognized, bool Replace, bool Claim) GetCardAvailability(Entity<PersonalBankTerminalComponent> terminal,
+        PersonalBankSessionComponent session, EntityUid? card, bool online, bool loggedIn)
+    {
+        if (!online || card is not { } inserted || session.Station is not { } station)
+            return (false, false, false);
+
+        var recognized = TryResolveBankCard(station, inserted, out _);
+        return (recognized, !loggedIn && CanReplaceCard(terminal, session, inserted, out _, out _),
+            !loggedIn && CanClaimCard(terminal, inserted));
+    }
+
+    private void MaintainPersonalSessions()
+    {
+        EntityUid? lastStation = null;
+        var online = false;
+        var sessions = EntityQueryEnumerator<PersonalBankSessionComponent, PersonalBankTerminalComponent>();
+        while (sessions.MoveNext(out var uid, out var session, out var terminal))
+        {
+            if (!SessionValid((uid, terminal), session))
+            {
+                ClosePersonalSession(uid, session);
+                continue;
+            }
+
+            if (session.Station != lastStation)
+            {
+                lastStation = session.Station;
+                online = lastStation is { } station && IsOnline(station);
+            }
+
+            if (!online)
+                CloseOfflineSession(uid, session);
+            else if (session.AccountId != null && _timing.CurTime >= session.AuthUntil)
+                SendPersonalView((uid, terminal), session, "bank-session-expired", true);
+        }
+    }
+
+    private void RefreshPersonalTerminals(EntityUid station, EntityUid? exceptConsole = null, EntityUid? exceptActor = null)
+    {
+        bool? online = null;
+        var sessions = EntityQueryEnumerator<PersonalBankSessionComponent, PersonalBankTerminalComponent>();
+        while (sessions.MoveNext(out var uid, out var session, out var terminal))
+        {
+            if (session.Station != station || uid == exceptConsole && session.Actor == exceptActor)
+                continue;
+
+            if (!SessionValid((uid, terminal), session))
+            {
+                ClosePersonalSession(uid, session);
+                continue;
+            }
+
+            online ??= IsOnline(station);
+            if (!online.Value)
+            {
+                CloseOfflineSession(uid, session);
+                continue;
+            }
+
+            // No private history reconstruction or network traffic for an unrelated account change.
+            if (session.AccountId == null)
+            {
+                var (recognized, replace, claim) = GetCardAvailability((uid, terminal), session, GetInsertedCard((uid, terminal)), true, false);
+                if (recognized != session.LastCardRecognized || replace != session.LastReplacementAllowed || claim != session.LastClaimAllowed)
+                    SendPersonalView((uid, terminal), session, bankOnline: true);
+                continue;
+            }
+
+            var account = ResolveAuthentication((uid, terminal), session, true);
+            if (account == null || account.Balance != session.LastBalance || account.History.Count != session.LastHistoryCount ||
+                account.Frozen != session.LastFrozen)
+                SendPersonalView((uid, terminal), session, bankOnline: true);
+        }
+    }
+}

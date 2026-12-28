@@ -8,6 +8,7 @@ using Content.Server.SS220.Banking.Components;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Database;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Banking;
 using Content.Shared.UserInterface;
@@ -179,11 +180,15 @@ public sealed partial class StationBankSystem
                 BankOperation.Unfreeze => SetFrozen(ledger, ent, args.Actor, args.Source, false),
                 BankOperation.Print => PrintAudit(ledger, ent, args.Actor, session),
                 BankOperation.Redeem => RedeemCertificate(ledger, ent, args.Actor, args.Source, args.Certificate),
+                BankOperation.RevokeCard => RevokeManualCard(ledger, ent, args.Actor, args.Source),
                 _ => status
             };
         }
 
         SendPage(ent, args.Actor, session, ledger, status);
+        if (IsRejectedStatus(status))
+            _adminLog.Add(LogType.Action, LogImpact.Low,
+                $"Bank management request {args.Operation} rejected ({status}) for {ToPrettyString(args.Actor):actor} at {ToPrettyString(ent):terminal}");
 
         if (status is "bank-operation-success" or "bank-report-printed")
             RefreshStationConsoles(station, exceptConsole: ent, exceptActor: args.Actor);
@@ -286,5 +291,7 @@ public sealed partial class StationBankSystem
                 SendPage(console, actor, session, visibleLedger);
             }
         }
+
+        RefreshPersonalTerminals(station, exceptConsole, exceptActor);
     }
 }

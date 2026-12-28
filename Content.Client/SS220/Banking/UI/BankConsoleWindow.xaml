@@ -44,6 +44,7 @@
                     <Button Name="FreezeButton" Text="{Loc bank-freeze}" HorizontalExpand="True"/>
                     <Button Name="UnfreezeButton" Text="{Loc bank-unfreeze}" HorizontalExpand="True"/>
                     <Button Name="RedeemButton" Text="{Loc bank-redeem}" ToolTip="{Loc bank-redeem-hint}" HorizontalExpand="True"/>
+                    <Button Name="RevokeCardButton" Text="{Loc bank-revoke-card}" ToolTip="{Loc bank-revoke-card-hint}" HorizontalExpand="True"/>
                 </BoxContainer>
             </BoxContainer>
             <BoxContainer Orientation="Vertical" SeparationOverride="10">

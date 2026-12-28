@@ -26,7 +26,16 @@ public enum BankOperation : byte
     Freeze,
     Unfreeze,
     Print,
-    Redeem
+    Redeem,
+    Deposit,
+    Withdraw,
+    Payment,
+    Salary,
+    Funding,
+    CardReplacement,
+    PayrollSkipped,
+    Administration,
+    RevokeCard
 }
 
 [Serializable, NetSerializable]

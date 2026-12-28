@@ -17,7 +17,6 @@
   - GroupSpeciesBreathTool
   - CAPSiutstorage #SS220-Cutlass-Update
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobHeadOfPersonnel
@@ -37,7 +36,6 @@
   #- HoPJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 # Silicons
 - type: roleLoadout
@@ -72,7 +70,6 @@
   - Trinkets
   #- PassengerJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobBartender
@@ -89,7 +86,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - BartenderJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobServiceWorker
@@ -104,7 +100,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ServiceWorkerJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobChef
@@ -123,7 +118,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ChefJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobLibrarian
@@ -139,7 +133,6 @@
   #- LibrarianJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobLawyer
@@ -160,7 +153,6 @@
   #- LawyerJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobChaplain
@@ -181,7 +173,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ChaplainJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobJanitor
@@ -204,7 +195,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - JanitorJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
   - JanitorEquipment #SS220-JREquipmentUpdate
   - JanitorPDA #SS220-JRNewThings
 
@@ -226,7 +216,6 @@
   - BotanistBelt #SS220 druid loadout
   - BotanistNeck #SS220 druid loadout
   - BotanistShoes #SS220 druid loadout
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobClown
@@ -248,7 +237,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - ClownJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobMime
@@ -270,7 +258,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- MimeJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobMusician
@@ -291,7 +278,6 @@
   - Instruments
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 # Cargo
 - type: roleLoadout
@@ -313,7 +299,6 @@
   #- QuartermasterJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobCargoTechnician
@@ -332,7 +317,6 @@
   - CargoInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- CargoTechnicianJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobSalvageSpecialist
@@ -353,7 +337,6 @@
   #- SalvageSpecialistJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 # Engineering
 - type: roleLoadout
@@ -376,7 +359,6 @@
   #- ChiefEngineerJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobTechnicalAssistant
@@ -390,7 +372,6 @@
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- TechnicalAssistantJobTrinkets
   - GroupSpeciesBreathTool
-  - CivilianCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobStationEngineer
@@ -410,7 +391,6 @@
   #- StationEngineerJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobAtmosphericTechnician
@@ -428,7 +408,6 @@
   #- AtmosphericTechnicianJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 # Science
 - type: roleLoadout
@@ -453,7 +432,6 @@
   #- ResearchDirectorJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobScientist
@@ -476,7 +454,6 @@
   #- ScientistJobTrinkets
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobResearchAssistant
@@ -491,7 +468,6 @@
   - ScienceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ResearchAssistantJobTrinkets
   - GroupSpeciesBreathTool
-  - CivilianCash #SS220-Cash-personal
 
 # Security
 - type: roleLoadout
@@ -514,7 +490,6 @@
   - GroupSpeciesBreathToolSecurity
   - SecurityHoSSiutstorage #SS220-OfficerCutlass
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
@@ -536,7 +511,6 @@
   - WardenJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
@@ -560,7 +534,6 @@
   - SecurityJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
@@ -580,7 +553,6 @@
   - DetectiveJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
@@ -594,7 +566,6 @@
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- SecurityCadetJobTrinkets
   - GroupSpeciesBreathToolSecurity
-  - CivilianCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 # Wildcards
@@ -613,7 +584,6 @@
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- ReporterJobTrinkets
   - GroupSpeciesBreathTool
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: JobPsychologist
@@ -630,7 +600,6 @@
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   #- PsychologistJobTrinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 # These loadouts are used for non-crew spawns, like off-station antags and event mobs
 # They will be used without player configuration, thus they will only ever apply what is forced by MinLimit

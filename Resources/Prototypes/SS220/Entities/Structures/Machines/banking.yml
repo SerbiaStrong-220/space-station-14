@@ -105,3 +105,110 @@
         type: BankConsoleBoundUserInterface
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
+
+- type: entity
+  abstract: true
+  id: BaseBankCustomerTerminal
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 80
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemSlots
+    slots:
+      bank-card:
+        name: bank-card-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        whitelist:
+          components: [IdCard]
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      bank-card: !type:ContainerSlot {}
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers: [machine_parts, machine_board, bank-card]
+  - type: ActivatableUI
+    key: enum.PersonalBankUiKey.Key
+    blockSpectators: true
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.PersonalBankUiKey.Key:
+        type: PersonalBankBoundUserInterface
+  - type: Repairable
+    doAfterDelay: 8
+    fuelCost: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: BankAtm
+  parent: BaseBankCustomerTerminal
+  name: bank ATM
+  description: Withdraw and deposit station credits.
+  components:
+  - type: PersonalBankTerminal
+    mode: Atm
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_atm.rsi
+    layers:
+    - state: base
+    - state: screen
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Machine
+    board: BankAtmCircuitboard
+
+- type: entity
+  id: BankPaymentTerminal
+  parent: BaseBankCustomerTerminal
+  name: payment terminal
+  description: An electronic point-of-sale terminal.
+  components:
+  - type: PersonalBankTerminal
+    mode: Payment
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_payment.rsi
+    layers:
+    - state: base
+    - state: screen
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Machine
+    board: BankPaymentTerminalCircuitboard
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.31,-0.23,0.31,0.23"
+        density: 100
+        mask: [MachineMask]
+        layer: [MachineLayer]

@@ -1,0 +1,58 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: bankPayroll
+  id: Standard
+  reserve: 500000
+  grants:
+    STATION: 10000
+    COMMAND: 2000
+    ENGINEERING: 1000
+    MEDICAL: 1000
+    SCIENCE: 1000
+    SECURITY: 1000
+    CIVILIAN: 1000
+    CARGO: 0
+  cargoPermille: 1
+  cargoJobs: [CargoTechnician, SalvageSpecialist]
+  salaries:
+    Captain: 900
+    HeadOfSecurity: 750
+    HeadOfPersonnel: 750
+    ChiefEngineer: 750
+    ChiefMedicalOfficer: 750
+    ResearchDirector: 750
+    IAA: 600
+    BlueShield: 600
+    Magistrate: 750
+    Quartermaster: 600
+    MedicalDoctor: 300
+    Psychologist: 300
+    Paramedic: 450
+    Chemist: 540
+    MedicalIntern: 150
+    SeniorPhysician: 450
+    Brigmedic: 450
+    StationEngineer: 300
+    AtmosphericTechnician: 450
+    SeniorEngineer: 450
+    TechnicalAssistant: 150
+    Scientist: 350
+    SeniorResearcher: 450
+    ResearchAssistant: 150
+    SecurityOfficer: 360
+    Detective: 360
+    Warden: 600
+    SeniorOfficer: 450
+    SecurityPilot: 360
+    SecurityCadet: 150
+    SeniorService: 240
+    Bartender: 120
+    Chef: 150
+    Botanist: 120
+    Janitor: 120
+    Librarian: 120
+    Chaplain: 150
+    Mime: 60
+    Clown: 60
+    ServiceWorker: 60
+    Passenger: 0

@@ -1,4 +1,5 @@
 using Content.Server.Mind;
+using Content.Server.SS220.Banking.Systems;
 using Content.Server.Roles;
 using Content.Server.Roles.Jobs;
 using Content.Shared.CharacterInfo;
@@ -10,12 +11,13 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Server.CharacterInfo;
 
-public sealed class CharacterInfoSystem : EntitySystem
+public sealed partial class CharacterInfoSystem : EntitySystem //SS220-personal-banking
 {
     [Dependency] private readonly JobSystem _jobs = default!;
     [Dependency] private readonly MindSystem _minds = default!;
     [Dependency] private readonly RoleSystem _roles = default!;
     [Dependency] private readonly SharedObjectivesSystem _objectives = default!;
+    [Dependency] private StationBankSystem _banking = default!; //SS220-personal-banking
 
     public override void Initialize()
     {
@@ -49,6 +51,10 @@ public sealed class CharacterInfoSystem : EntitySystem
             briefing = _roles.MindGetBriefing(mindId);
         }
 
+        //SS220-personal-banking begin
+        if (_banking.GetPersonalBankBriefing(entity, args.SenderSession.UserId) is { } banking)
+            briefing = string.IsNullOrEmpty(briefing) ? banking : briefing + "\n\n" + banking;
+        //SS220-personal-banking end
         RaiseNetworkEvent(new CharacterInfoEvent(GetNetEntity(entity), jobTitle, objectives, briefing), args.SenderSession);
     }
 

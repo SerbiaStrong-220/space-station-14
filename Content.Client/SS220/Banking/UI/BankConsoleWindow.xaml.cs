@@ -61,6 +61,7 @@ public sealed partial class BankConsoleWindow : FancyWindow
         UnfreezeButton.OnPressed += _ => Operate(BankOperation.Unfreeze, SourceAccount.Text);
         PrintButton.OnPressed += _ => Operate(BankOperation.Print);
         RedeemButton.OnPressed += _ => Operate(BankOperation.Redeem, SourceAccount.Text);
+        RevokeCardButton.OnPressed += _ => Operate(BankOperation.RevokeCard, SourceAccount.Text);
         CreateButton.OnPressed += _ =>
         {
             Operate(BankOperation.Create, NewId.Text, NewName.Text, pin: _pin);
@@ -114,9 +115,9 @@ public sealed partial class BankConsoleWindow : FancyWindow
     {
         _online = online;
         ConnectionStatus.Text = Loc.GetString(online ? "bank-online" : "bank-offline");
-        ConnectionStatus.FontColorOverride = online ? Color.LimeGreen : Color.OrangeRed;
+        ConnectionStatus.FontColorOverride = online ? Color.White : Color.OrangeRed;
         TransferButton.Disabled = FreezeButton.Disabled = UnfreezeButton.Disabled = !online;
-        CreateButton.Disabled = PrintButton.Disabled = RedeemButton.Disabled = !online;
+        CreateButton.Disabled = PrintButton.Disabled = RedeemButton.Disabled = RevokeCardButton.Disabled = !online;
     }
 
     public void SetView(BankPageMessage view)

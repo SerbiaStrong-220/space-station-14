@@ -1,0 +1,260 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using System.Globalization;
+using System.Security.Cryptography;
+using Content.Server.Access.Systems;
+using Content.Server.GameTicking;
+using Content.Server.Roles.Jobs;
+using Content.Server.SS220.Banking.Components;
+using Content.Shared.Database;
+using Content.Shared.GameTicking;
+using Content.Shared.Mind;
+using Content.Shared.Roles;
+using Content.Shared.SS220.Banking;
+using Content.Shared.Station.Components;
+using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
+
+namespace Content.Server.SS220.Banking.Systems;
+
+public sealed partial class StationBankSystem
+{
+    public const int PinDigits = 5;
+    private static readonly ProtoId<BankPayrollPrototype> PayrollPrototype = "Standard";
+    private static readonly TimeSpan PayrollInterval = TimeSpan.FromMinutes(15);
+
+    [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private JobSystem _jobs = default!;
+    [Dependency] private IdCardSystem _idCards = default!;
+
+    private void InitializePersonalAccounts()
+    {
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnEmployeeSpawn);
+        SubscribeLocalEvent<GameRunLevelChangedEvent>(OnPayrollRoundStarted);
+    }
+
+    private void OnPayrollRoundStarted(GameRunLevelChangedEvent ev)
+    {
+        if (ev.New != GameRunLevel.InRound)
+            return;
+
+        // The real round begins after spawning the initial crew. Every employee shares this first payday.
+        var anchor = _timing.CurTime + PayrollInterval;
+        var ledgers = AllEntityQuery<StationBankLedgerComponent>();
+        while (ledgers.MoveNext(out var ledger))
+            ledger.NextPayroll = anchor;
+
+        var employees = AllEntityQuery<PersonalBankAccountComponent>();
+        while (employees.MoveNext(out var employee))
+        {
+            if (!employee.EmploymentEnded)
+                employee.FirstPay = anchor;
+        }
+    }
+
+    private void InitializeFunding(Entity<StationBankLedgerComponent> ledger)
+    {
+        var config = _prototypes.Index(PayrollPrototype);
+        ledger.Comp.PayrollReserve = Math.Clamp(config.Reserve, 0, MaxBalance);
+        ledger.Comp.CargoPermille = Math.Clamp(config.CargoPermille, 0, 1000);
+        ledger.Comp.NextPayroll = _timing.CurTime + PayrollInterval;
+        SystemAudit(ledger, BankOperation.Funding, "NT", "PAYROLL", ledger.Comp.PayrollReserve);
+        foreach (var (id, value) in config.Grants)
+        {
+            if (!ledger.Comp.Accounts.TryGetValue(id, out var account) || account.Kind == BankAccountKind.Personal)
+                continue;
+
+            account.Balance = Math.Clamp(value, 0, MaxBalance);
+            if (account.Balance > 0)
+                SystemAudit(ledger, BankOperation.Funding, "NT", account.Id, account.Balance, target: account);
+        }
+    }
+
+    private void OnEmployeeSpawn(PlayerSpawnCompleteEvent ev)
+    {
+        if (ev.JobId is null || !_minds.TryGetMind(ev.Mob, out var mindId, out var mind) || mind.UserId != ev.Player.UserId)
+            return;
+
+        if (!_jobs.MindTryGetJobId(mindId, out var job) || job is not { } jobId || jobId.Id != ev.JobId ||
+            !HasComp<StationDataComponent>(ev.Station) || TerminatingOrDeleted(ev.Station))
+            return;
+
+        if (TryComp<PersonalBankAccountComponent>(mindId, out _))
+            return;
+
+        // The job is authoritative, and a new character must not retain an earlier employee's salary stream.
+        var old = AllEntityQuery<PersonalBankAccountComponent>();
+        while (old.MoveNext(out var employee))
+        {
+            if (employee.User == ev.Player.UserId)
+                employee.EmploymentEnded = true;
+        }
+
+        var ledger = EnsureLedger(ev.Station);
+        if (ledger.Comp.Accounts.Count >= MaxAccounts)
+            return;
+
+        var id = GenerateAccountNumber();
+        if (id == null)
+            return;
+
+        var pin = RandomNumberGenerator.GetInt32(0, 100000).ToString("D5", CultureInfo.InvariantCulture);
+        var name = ev.Profile.Name;
+        if (name.Length > 64)
+            name = name[..64];
+
+        var account = NewPersonalAccount(id, name, pin, automatic: true);
+        ledger.Comp.Accounts.Add(id, account);
+        var employeeAccount = AddComp<PersonalBankAccountComponent>(mindId);
+        employeeAccount.Station = ev.Station;
+        employeeAccount.AccountId = id;
+        employeeAccount.Pin = pin;
+        employeeAccount.User = ev.Player.UserId;
+        // Joining just before payday must not yield a complete wage or support respawn farming.
+        employeeAccount.FirstPay = _ticker.RunLevel == GameRunLevel.InRound
+            ? _timing.CurTime + PayrollInterval
+            : ledger.Comp.NextPayroll;
+        if (_idCards.TryFindIdCard(ev.Mob, out var card))
+            BindCard(ledger, account, card);
+
+        Audit(ledger, ev.Station, ev.Mob, BankOperation.Create, account);
+    }
+
+    private string? GenerateAccountNumber()
+    {
+        for (var attempt = 0; attempt < 64; attempt++)
+        {
+            var id = RandomNumberGenerator.GetInt32(0, 10000000).ToString("D7", CultureInfo.InvariantCulture);
+            var ledgers = AllEntityQuery<StationBankLedgerComponent>();
+            var exists = false;
+            while (ledgers.MoveNext(out var ledger))
+            {
+                if (!ledger.Accounts.ContainsKey(id))
+                    continue;
+
+                exists = true;
+                break;
+            }
+
+            if (!exists)
+                return id;
+        }
+
+        return null;
+    }
+
+    private static BankAccount NewPersonalAccount(string id, string name, string pin, bool automatic = false)
+    {
+        var salt = RandomNumberGenerator.GetBytes(16);
+        var hash = Rfc2898DeriveBytes.Pbkdf2(pin, salt, 10000, HashAlgorithmName.SHA256, 32);
+        return new BankAccount(id, name, BankAccountKind.Personal, hash, salt, automatic);
+    }
+
+    /// <summary>
+    /// Only the currently attached body of the original account owner can retrieve its memorized credentials.
+    /// </summary>
+    public string? GetPersonalBankBriefing(EntityUid actor, NetUserId user)
+    {
+        if (!TryResolveOwnAccount(actor, user, out _, out var employee, out _))
+            return null;
+
+        return Loc.GetString("bank-personal-memory", ("account", employee.AccountId), ("pin", employee.Pin));
+    }
+
+    private bool TryResolveOwnAccount(EntityUid actor, NetUserId user, out Entity<StationBankLedgerComponent> ledger,
+        out PersonalBankAccountComponent employee, out BankAccount account)
+    {
+        ledger = default;
+        employee = default!;
+        account = default!;
+        if (!_minds.TryGetMind(actor, out var mindId, out var mind) || mind.OwnedEntity != actor || mind.UserId != user ||
+            !TryComp<PersonalBankAccountComponent>(mindId, out var personal) || personal.User != user ||
+            !TryComp<StationBankLedgerComponent>(personal.Station, out var component) ||
+            !component.Accounts.TryGetValue(personal.AccountId, out var resolved))
+            return false;
+
+        employee = personal;
+        account = resolved;
+        ledger = (personal.Station, component);
+        return true;
+    }
+
+    private void BindCard(Entity<StationBankLedgerComponent> ledger, BankAccount account, EntityUid card)
+    {
+        var credential = EnsureComp<BankCardComponent>(card);
+        credential.Station = ledger.Owner;
+        credential.AccountId = account.Id;
+        account.ActiveCard = card;
+    }
+
+    private bool TryResolveBankCard(EntityUid station, EntityUid card, out BankAccount account)
+    {
+        account = default!;
+        return !TerminatingOrDeleted(card) && !EntityManager.IsQueuedForDeletion(card) &&
+               _idCards.TryGetIdCard(card, out var id) && id.Owner == card &&
+               TryComp<BankCardComponent>(card, out var credential) && credential.Station == station &&
+               TryComp<StationBankLedgerComponent>(station, out var ledger) &&
+               ledger.Accounts.TryGetValue(credential.AccountId, out account!) && account.ActiveCard == card;
+    }
+
+    private string RevokeManualCard(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor, string id)
+    {
+        if (!ledger.Comp.Accounts.TryGetValue(id, out var account) || account.Kind != BankAccountKind.Personal || account.Automatic)
+            return "bank-claim-denied";
+
+        if (account.ActiveCard == null)
+            return "bank-no-change";
+
+        account.ActiveCard = null;
+        Audit(ledger, terminal, actor, BankOperation.RevokeCard, account);
+        return "bank-operation-success";
+    }
+
+    private string VerifyPin(BankAccount account, string pin)
+    {
+        if (!ValidPin(pin) || account.Automatic && pin.Length != PinDigits || account.PinHash == null || account.PinSalt == null)
+            return "bank-pin-invalid";
+
+        var now = _timing.CurTime;
+        if (now < account.PinLockedUntil)
+            return "bank-pin-locked";
+
+        if (now < account.NextPinAttempt)
+            return "bank-operation-wait";
+
+        account.NextPinAttempt = now + TimeSpan.FromSeconds(1);
+        var hash = Rfc2898DeriveBytes.Pbkdf2(pin, account.PinSalt, 10000, HashAlgorithmName.SHA256, 32);
+        if (CryptographicOperations.FixedTimeEquals(hash, account.PinHash))
+        {
+            account.FailedPins = 0;
+            return "bank-operation-success";
+        }
+
+        if (++account.FailedPins < 5)
+            return "bank-pin-invalid";
+
+        account.FailedPins = 0;
+        account.PinLockedUntil = now + TimeSpan.FromMinutes(2);
+        return "bank-pin-locked";
+    }
+
+    private static void AppendAudit(Entity<StationBankLedgerComponent> ledger, BankAuditView entry, BankAccount? source, BankAccount? target)
+    {
+        var index = ledger.Comp.Audit.Count;
+        ledger.Comp.Audit.Add(entry);
+        source?.History.Add(index);
+        if (target != source)
+            target?.History.Add(index);
+    }
+
+    private void SystemAudit(Entity<StationBankLedgerComponent> ledger, BankOperation operation, string sourceId,
+        string targetId, int amount, BankAccount? source = null, BankAccount? target = null, string? operatorName = null)
+    {
+        var actor = operatorName ?? Loc.GetString("bank-nt-source");
+        var entry = new BankAuditView(ledger.Comp.Audit.Count + 1, _ticker.RoundDuration(), operation, actor,
+            Loc.GetString("bank-system-terminal"), sourceId, targetId, amount);
+        AppendAudit(ledger, entry, source, target);
+        _adminLog.Add(LogType.Action, LogImpact.Medium,
+            $"Bank {ToPrettyString(ledger):station} {operation} by {actor}: {sourceId} -> {targetId}, amount {amount}");
+    }
+}

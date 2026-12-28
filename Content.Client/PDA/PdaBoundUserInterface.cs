@@ -2,6 +2,7 @@ using Content.Client.CartridgeLoader;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.PDA;
+using Content.Shared.SS220.Banking;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -71,6 +72,8 @@ namespace Content.Client.PDA
             {
                 SendMessage(new PdaLockUplinkMessage());
             };
+
+            _menu.BankButton.OnPressed += _ => SendMessage(new OpenPersonalBankMessage()); //SS220-personal-banking
 
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;

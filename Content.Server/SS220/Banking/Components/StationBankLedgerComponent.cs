@@ -2,6 +2,8 @@
 
 using Content.Server.SS220.Banking.Systems;
 using Content.Shared.SS220.Banking;
+using Content.Shared.Roles;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Banking.Components;
 
@@ -13,19 +15,30 @@ public sealed partial class StationBankLedgerComponent : Component
 {
     public Dictionary<string, BankAccount> Accounts = new(StringComparer.OrdinalIgnoreCase);
     public List<BankAuditView> Audit = [];
+    public int PayrollReserve;
+    public TimeSpan NextPayroll;
+    public bool PayrollPaused;
+    public int PayrollMultiplierPercent = 100;
+    public int CargoPermille;
+    public Dictionary<ProtoId<JobPrototype>, int> SalaryOverrides = new();
 }
 
 /// <summary>
 /// Server-only account record; its history references entries in the station ledger.
 /// </summary>
-public sealed class BankAccount(string id, string name, BankAccountKind kind, byte[]? pinHash = null, byte[]? pinSalt = null)
+public sealed class BankAccount(string id, string name, BankAccountKind kind, byte[]? pinHash = null, byte[]? pinSalt = null, bool automatic = false)
 {
     public readonly string Id = id;
     public readonly string Name = name;
     public readonly BankAccountKind Kind = kind;
+    public readonly bool Automatic = automatic;
     public readonly byte[]? PinHash = pinHash;
     public readonly byte[]? PinSalt = pinSalt;
     public readonly List<int> History = [];
     public int Balance;
     public bool Frozen;
+    public EntityUid? ActiveCard;
+    public int FailedPins;
+    public TimeSpan PinLockedUntil;
+    public TimeSpan NextPinAttempt;
 }

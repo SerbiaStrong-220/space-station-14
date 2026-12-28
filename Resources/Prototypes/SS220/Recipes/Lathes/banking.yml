@@ -10,8 +10,20 @@
   parent: [BaseCircuitboardRecipe, BaseGeneralComputerRecipeCategory]
   result: BankAccountsComputerCircuitboard
 
+- type: latheRecipe
+  id: BankAtmCircuitboard
+  parent: [BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory]
+  result: BankAtmCircuitboard
+
+- type: latheRecipe
+  id: BankPaymentTerminalCircuitboard
+  parent: [BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory]
+  result: BankPaymentTerminalCircuitboard
+
 - type: latheRecipePack
   id: BankingBoardsStatic
   recipes:
   - BankServerMachineCircuitboard
   - BankAccountsComputerCircuitboard
+  - BankAtmCircuitboard
+  - BankPaymentTerminalCircuitboard

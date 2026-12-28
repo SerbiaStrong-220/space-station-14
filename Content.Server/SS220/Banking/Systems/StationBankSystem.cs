@@ -36,6 +36,8 @@ public sealed partial class StationBankSystem : EntitySystem
     {
         InitializeConsole();
         InitializeServers();
+        InitializePersonalAccounts();
+        InitializePersonalTerminals();
     }
 
     /// <summary>
@@ -86,6 +88,7 @@ public sealed partial class StationBankSystem : EntitySystem
             ledger.Accounts.Add(id, new BankAccount(id, name, BankAccountKind.Department));
         }
 
+        InitializeFunding((station, ledger));
         return (station, ledger);
     }
 
@@ -147,9 +150,7 @@ public sealed partial class StationBankSystem : EntitySystem
         if (ledger.Comp.Accounts.Count >= MaxAccounts)
             return "bank-account-limit";
 
-        var salt = RandomNumberGenerator.GetBytes(16);
-        var hash = Rfc2898DeriveBytes.Pbkdf2(pin, salt, 10_000, HashAlgorithmName.SHA256, 32);
-        var account = new BankAccount(id.ToUpperInvariant(), name, BankAccountKind.Personal, hash, salt);
+        var account = NewPersonalAccount(id.ToUpperInvariant(), name, pin);
 
         ledger.Comp.Accounts.Add(account.Id, account);
         Audit(ledger, terminal, actor, BankOperation.Create, account);
@@ -158,7 +159,7 @@ public sealed partial class StationBankSystem : EntitySystem
     }
 
     private string Transfer(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor,
-        string sourceId, string targetId, int amount)
+        string sourceId, string targetId, int amount, BankOperation operation = BankOperation.Transfer)
     {
         if (amount <= 0 || amount > MaxBalance)
             return "bank-invalid-amount";
@@ -181,7 +182,7 @@ public sealed partial class StationBankSystem : EntitySystem
 
         source.Balance -= amount;
         target.Balance += amount;
-        Audit(ledger, terminal, actor, BankOperation.Transfer, source, target, amount);
+        Audit(ledger, terminal, actor, operation, source, target, amount);
 
         return "bank-operation-success";
     }
@@ -210,9 +211,7 @@ public sealed partial class StationBankSystem : EntitySystem
             Identity.Name(actor, EntityManager), $"{MetaData(terminal).EntityName} ({terminal})",
             source?.Id ?? reference ?? "", target?.Id ?? "", amount);
 
-        ledger.Comp.Audit.Add(entry);
-        source?.History.Add(index);
-        target?.History.Add(index);
+        AppendAudit(ledger, entry, source, target);
         _adminLog.Add(LogType.Action, LogImpact.Medium,
             $"{ToPrettyString(actor):actor} performed bank operation {operation} on {ToPrettyString(ledger):station} at {ToPrettyString(terminal):terminal}: {entry.Source} -> {entry.Target}, amount {amount}");
     }
