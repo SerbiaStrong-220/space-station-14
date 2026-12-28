@@ -6,12 +6,10 @@ using Content.Server.Shuttles.Events;
 
 namespace Content.Server.Pinpointer;
 
-//SS220-pinpointer-optimization begin
-public sealed partial class PinpointerSystem : SharedPinpointerSystem
+public sealed class PinpointerSystem : SharedPinpointerSystem
 {
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
-    //SS220-pinpointer-optimization end
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
 
     private EntityQuery<TransformComponent> _xformQuery;
 

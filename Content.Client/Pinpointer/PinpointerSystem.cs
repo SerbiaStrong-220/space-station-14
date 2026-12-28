@@ -4,12 +4,10 @@ using Robust.Client.Graphics;
 
 namespace Content.Client.Pinpointer;
 
-//SS220-pinpointer-optimization begin
-public sealed partial class PinpointerSystem : SharedPinpointerSystem
+public sealed class PinpointerSystem : SharedPinpointerSystem
 {
-    [Dependency] private IEyeManager _eyeManager = default!;
-    [Dependency] private SpriteSystem _sprite = default!;
-    //SS220-pinpointer-optimization end
+    [Dependency] private readonly IEyeManager _eyeManager = default!;
+    [Dependency] private readonly SpriteSystem _sprite = default!;
 
     public override void Update(float frameTime)
     {

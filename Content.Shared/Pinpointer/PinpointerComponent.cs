@@ -67,7 +67,7 @@ public sealed partial class PinpointerComponent : Component
     public bool HasTarget => DistanceToTarget != Distance.Unknown;
 
     //ss220 add pinpointer ui start
-    //SS220-pinpointer-optimization: target lists are sent exclusively through BUI state.
+    // target lists are sent exclusively through BUI state.
     [DataField]
     [AutoNetworkedField]
     [Access(Other = AccessPermissions.ReadWriteExecute)]
