@@ -9,6 +9,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Forensics;
+using Content.Shared.Toggleable;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -122,13 +123,14 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         sample.Comp.StorageMicroFibers.Clear();
         sample.Comp.SourceName = string.Empty;
         sample.Comp.Used = false;
+        _appearance.SetData(sample, ToggleableVisuals.Enabled, false);
         ent.Comp.PendingDescription = string.Empty;
 
         var prototype = MetaData(sample).EntityPrototype;
         if (prototype != null)
             _metadata.SetEntityName(sample, prototype.Name);
 
-        // The machine must release the swab even if the operator can no longer pick it up.
+        // The machine must release the capsule even if the operator can no longer pick it up.
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, null, out var item))
         {
             SendResults(ent);

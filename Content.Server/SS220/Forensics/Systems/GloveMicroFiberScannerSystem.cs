@@ -2,10 +2,12 @@
 
 using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
+using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Item;
 using Content.Shared.SS220.Forensics;
 using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
@@ -19,8 +21,10 @@ namespace Content.Server.SS220.Forensics.Systems;
 public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiberScannerSystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
     [Dependency] private GloveMicroFiberSwabSystem _swabs = default!;
+    [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private StorageMicroFiberSystem _storageMicroFiber = default!;
@@ -30,6 +34,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         base.Initialize();
 
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
+        SubscribeLocalEvent<GloveMicroFiberScannerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GotUnequippedHandEvent>(OnUnequipped);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
@@ -45,12 +50,27 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
             args.Cancelled = true;
     }
 
+    private void OnInserted(Entity<GloveMicroFiberScannerComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID != ent.Comp.SampleSlot)
+            return;
+
+        SetCapsulePrefix(ent, "loaded");
+    }
+
     private void OnRemoved(Entity<GloveMicroFiberScannerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != ent.Comp.SampleSlot)
             return;
 
         CancelScan(ent);
+        SetCapsulePrefix(ent, null);
+    }
+
+    private void SetCapsulePrefix(EntityUid scanner, string? prefix)
+    {
+        _item.SetHeldPrefix(scanner, prefix);
+        _clothing.SetEquippedPrefix(scanner, prefix);
     }
 
     private void OnUnequipped(Entity<GloveMicroFiberScannerComponent> ent, ref GotUnequippedHandEvent args)
@@ -187,6 +207,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         swab.Comp.GloveMicroFibers = traces;
         swab.Comp.StorageMicroFibers = storageMicroFibers;
         swab.Comp.Used = true;
+        _appearance.SetData(swab, ToggleableVisuals.Enabled, true);
         swab.Comp.SourceName = Identity.Name(target, EntityManager);
         _metadata.SetEntityName(item.Value, Loc.GetString("glove-micro-fiber-swab-label", ("source", swab.Comp.SourceName)));
         Hands.PickupOrDrop(args.User, item.Value);

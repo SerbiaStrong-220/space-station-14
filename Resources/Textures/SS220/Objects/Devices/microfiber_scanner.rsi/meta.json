@@ -50,6 +50,18 @@
     {
       "name": "equipped-BELT",
       "directions": 4
+    },
+    {
+      "name": "loaded-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "loaded-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "loaded-equipped-BELT",
+      "directions": 4
     }
   ]
 }
