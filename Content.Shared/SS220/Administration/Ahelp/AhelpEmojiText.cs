@@ -96,7 +96,9 @@ public static class AhelpEmojiText
         return result.Append(text, start, text.Length - start).ToString();
     }
 
-    private static bool TryResolveEmoji(Match match, IPrototypeManager prototypes,
+    private static bool TryResolveEmoji(
+        Match match,
+        IPrototypeManager prototypes,
         [NotNullWhen(true)] out AhelpEmojiPrototype? emoji)
     {
         if (match.Groups["shortcode"] is { Success: true } code)
