@@ -12,3 +12,10 @@ ent-RedWingsPilotIDCard = ID карта пилота "Красных Крыль�
 
 ent-MastercardIPC = Мастер-карта КПБ
     .desc = Карта доступа к сервисной панели КПБ. Произведена компанией Xion Industrial.
+
+ent-LawyerALIDCard = ID карта юриста AL
+    .desc = { ent-IDCardStandard.desc }
+    .suffix = AL, За время в игре
+ent-ALRepresentativeIDCard = ID карта представителя AL
+    .desc = { ent-IDCardStandard.desc }
+    .suffix = AL, За время в игре
