@@ -122,6 +122,9 @@ public sealed partial class StationBankSystem
             return;
         }
 
+        if (terminal.Comp.Mode == PersonalBankMode.Payment)
+            _bankPowerCell.SetDrawEnabled(terminal.Owner, true);
+
         if (TryComp<PersonalBankSessionComponent>(terminal, out var existing))
         {
             if (existing.Actor == args.Actor && SessionValid(terminal, existing))
@@ -148,6 +151,10 @@ public sealed partial class StationBankSystem
 
     private void OnPersonalClosed(Entity<PersonalBankTerminalComponent> ent, ref BoundUIClosedEvent args)
     {
+        if (args.UiKey is PersonalBankUiKey.Key && ent.Comp.Mode == PersonalBankMode.Payment &&
+            !_ui.IsUiOpen(ent.Owner, PersonalBankUiKey.Key))
+            _bankPowerCell.SetDrawEnabled(ent.Owner, false);
+
         if (!TryComp<PersonalBankSessionComponent>(ent, out var session) || session.Actor != args.Actor)
             return;
 

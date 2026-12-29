@@ -1,7 +1,7 @@
 - type: guideEntry
   id: SS220SpaceLaw
   name: guide-entry-ss220-spacelaw
-  priority: 1
+  priority: 3
   text: "/ServerInfo/SS220/Guidebook/Security/SpaceLaw.xml"
   children:
   - SS220LethalForce

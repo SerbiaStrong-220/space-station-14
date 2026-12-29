@@ -5,7 +5,6 @@
   children:
   - Service
   - Cargo
-  - SS220Economy #SS220-station-economy-guide
   - Medical
   - Science
   - Engineering

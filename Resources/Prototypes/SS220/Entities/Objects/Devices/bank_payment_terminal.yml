@@ -2,7 +2,7 @@
 
 - type: entity
   id: BankPaymentTerminal
-  parent: BaseHandheldComputer
+  parent: [BaseItem, PowerCellSlotSmallItem]
   name: payment terminal
   description: A portable electronic point-of-sale terminal.
   components:
@@ -31,6 +31,7 @@
           Neither: { visible: true }
           Empty: { visible: false }
   - type: PowerCellDraw
+    enabled: false
     drawRate: 1
   - type: ItemSlots
     slots:
@@ -40,10 +41,6 @@
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot {}
-  - type: ActivatableUI
-    key: enum.PersonalBankUiKey.Key
-    blockSpectators: true
-    singleUser: true
   - type: UserInterface
     interfaces:
       enum.PersonalBankUiKey.Key:

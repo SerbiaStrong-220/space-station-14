@@ -3,4 +3,5 @@
 - type: guideEntry
   id: SS220Economy
   name: guide-entry-ss220-economy
+  priority: 1
   text: "/ServerInfo/SS220/Guidebook/Service/Economy.xml"
