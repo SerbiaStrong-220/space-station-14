@@ -63,10 +63,17 @@ public sealed partial class StationBankSystem
         var employees = AllEntityQuery<PersonalBankAccountComponent, MindComponent>();
         while (employees.MoveNext(out var mindId, out var employee, out var mind))
         {
-            if (employee.Station != ledger.Owner || employee.EmploymentEnded || now < employee.FirstPay ||
-                !IsActiveEmployee(mindId, mind, employee) || !_jobs.MindTryGetJobId(mindId, out var currentJob) ||
-                currentJob is not { } job || !seenUsers.Add(employee.User) ||
-                !ledger.Comp.Accounts.TryGetValue(employee.AccountId, out var account) || account.Frozen)
+            if (employee.Station != ledger.Owner || employee.EmploymentEnded || now < employee.FirstPay)
+                continue;
+
+            if (!IsActiveEmployee(mindId, mind, employee) || !_jobs.MindTryGetJobId(mindId, out var currentJob) ||
+                currentJob is not { } job)
+                continue;
+
+            if (IsSyntheticBankingActor(mind.OwnedEntity!.Value, job))
+                continue;
+
+            if (!seenUsers.Add(employee.User) || !ledger.Comp.Accounts.TryGetValue(employee.AccountId, out var account) || account.Frozen)
                 continue;
 
             // Pay the current authoritative mind job. An edited physical ID title cannot change salary.

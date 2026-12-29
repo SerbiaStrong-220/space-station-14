@@ -22,6 +22,8 @@
     IAA: 600
     BlueShield: 600
     Magistrate: 750
+    NanoTrasenRepresentative: 900
+    Lawyer: 300
     Quartermaster: 600
     MedicalDoctor: 300
     Psychologist: 300
@@ -49,8 +51,16 @@
     Botanist: 120
     Janitor: 120
     Librarian: 120
+    Reporter: 120
+    Musician: 120
+    Boxer: 120
+    Zookeeper: 150
     Chaplain: 150
     Mime: 60
     Clown: 60
     ServiceWorker: 60
     Passenger: 0
+    Borg: 0
+    StationAi: 0
+    Visitor: 0
+    Prisoner: 0

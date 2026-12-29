@@ -10,6 +10,8 @@ using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
+using Content.Shared.Silicons.Borgs.Components;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.SS220.Banking;
 using Content.Shared.Station.Components;
 using Robust.Shared.Network;
@@ -96,6 +98,9 @@ public sealed partial class StationBankSystem
                 employee.EmploymentEnded = true;
         }
 
+        if (IsSyntheticBankingActor(ev.Mob, jobId))
+            return;
+
         var ledger = EnsureLedger(ev.Station);
         if (ledger.Comp.Accounts.Count >= MaxAccounts)
             return;
@@ -125,6 +130,15 @@ public sealed partial class StationBankSystem
 
         Audit(ledger, ev.Station, ev.Mob, BankOperation.Create, account);
         GrantStartingAssets(ledger, ev.Player.UserId, jobId, account);
+    }
+
+    private bool IsSyntheticBankingActor(EntityUid actor, ProtoId<JobPrototype>? job)
+    {
+        return job?.Id is "Borg" or "StationAi" ||
+               HasComp<BorgChassisComponent>(actor) ||
+               HasComp<StationAiCoreComponent>(actor) ||
+               HasComp<StationAiHeldComponent>(actor) ||
+               HasComp<StationAiCustomizationComponent>(actor);
     }
 
     private void GrantStartingAssets(Entity<StationBankLedgerComponent> ledger, NetUserId user, ProtoId<JobPrototype> job, BankAccount account)
@@ -208,9 +222,17 @@ public sealed partial class StationBankSystem
         ledger = default;
         employee = default!;
         account = default!;
-        if (!_minds.TryGetMind(actor, out var mindId, out var mind) || mind.OwnedEntity != actor || mind.UserId != user ||
-            !TryComp<PersonalBankAccountComponent>(mindId, out var personal) || personal.User != user ||
-            !TryComp<StationBankLedgerComponent>(personal.Station, out var component) ||
+        if (!_minds.TryGetMind(actor, out var mindId, out var mind) || mind.OwnedEntity != actor || mind.UserId != user)
+            return false;
+
+        if (!TryComp<PersonalBankAccountComponent>(mindId, out var personal) || personal.User != user)
+            return false;
+
+        _jobs.MindTryGetJobId(mindId, out var job);
+        if (IsSyntheticBankingActor(actor, job))
+            return false;
+
+        if (!TryComp<StationBankLedgerComponent>(personal.Station, out var component) ||
             !component.Accounts.TryGetValue(personal.AccountId, out var resolved))
             return false;
 
