@@ -15,7 +15,7 @@ bank-offline = Банковский сервер недоступен. Все о
 bank-refresh = Обновить
 bank-tab-main = Главное меню
 bank-tab-create = Создание счёта
-bank-tab-audit = Распечатка логов
+bank-tab-audit = Журнал операций
 bank-search = Поиск по номеру или имени
 bank-find = Найти
 bank-all-accounts = Все счета
@@ -36,10 +36,10 @@ bank-account-number = Номер счёта
 bank-id-placeholder = 4–16 латинских букв или цифр
 bank-account-name = Имя владельца
 bank-name-placeholder = Имя владельца счёта
-bank-pin = PIN-код (4–8 цифр)
+bank-pin = PIN-код
 bank-clear = Очистить
 bank-create = Создать счёт
-bank-audit-description = Журнал всех операций. Распечатка текущей страницы включает сводку по счетам.
+bank-audit-description = Отчёт по счетам и операциям банка.
 bank-print = Распечатать страницу журнала
 
 bank-account-station = Общий счёт станции
@@ -56,9 +56,11 @@ bank-operation-freeze = Заморозка
 bank-operation-unfreeze = Разморозка
 bank-operation-print = Печать
 bank-audit-entry = №{ $number } | { $time } | { $operation } | { $actor } | { $terminal } | { $source } → { $target } | { $amount }
-bank-paper-heading = Банковский отчёт: { $station }
-bank-paper-range = Операции { $start }–{ $end } из { $total }
-bank-paper-summary = { $kind }: счетов { $count }, общий баланс { $balance }, заморожено { $frozen }.
+bank-paper-heading = [color=#28486a]НАНОТРЕЙЗЕН | БАНКОВСКАЯ СЛУЖБА[/color]
+    ОТЧЁТ ПО СЧЕТАМ
+    Станция: { $station }
+bank-paper-range = Записи № { $start }–{ $end } из { $total }
+bank-paper-summary = { $kind }: { $count } сч. / { $balance } кр. / заблокировано: { $frozen }
 
 bank-operation-success = Операция успешно завершена.
 bank-invalid-account = Проверьте номер, имя владельца и PIN-код.
@@ -78,7 +80,8 @@ bank-redeem = Погасить сертификат
 bank-operation-redeem = Погашение сертификата
 bank-certificate-missing = Возьмите банковский сертификат в активную руку.
 bank-certificate-invalid = Сертификат недействителен или уже погашен.
-bank-paper-account = { $id } | { $name } | баланс { $balance } | { $state }
+bank-paper-account = { $name }
+    Счёт { $id }    { $balance } кр.    { $state }
 bank-table-id = Номер
 bank-table-name = Владелец
 bank-table-kind = Тип
@@ -87,3 +90,36 @@ bank-table-status = Состояние
 bank-account-balance-value = { $balance }
 bank-console-denied = Нет доступа к терминалу или он не готов к работе.
 bank-redeem-hint = Возьмите сертификат в активную руку и укажите счёт для зачисления.
+
+bank-paper-balances = [color=#28486a]СВОДКА ПО СЧЕТАМ[/color]
+bank-paper-accounts = [color=#28486a]СОСТОЯНИЕ СЧЕТОВ[/color]
+bank-paper-operations = [color=#28486a]ЖУРНАЛ ОПЕРАЦИЙ[/color]
+bank-paper-entry = №{ $number }   { $time }   { $operation }
+    Отправитель: { $source }
+    Получатель: { $target }
+    Сумма: { $amount } кр.
+    { $actor }, { $terminal }
+
+bank-paper-cash = Наличные
+bank-paper-certificate = Сертификат
+bank-central-command = Центральное командование
+
+bank-server-unanchored = Сервер необходимо закрепить на полу.
+bank-server-no-power = Сервер не получает электропитание.
+bank-server-broken = Сервер повреждён.
+bank-server-no-station = Сервер находится вне сети станции.
+bank-server-connected = Сервер подключён к банковской сети станции.
+
+ent-PaperBankReceipt = банковский чек
+    .desc = Подтверждение выполненной оплаты.
+bank-payment-receipt = [color=#28486a]НАНОТРЕЙЗЕН[/color]
+    БАНКОВСКИЙ ЧЕК №{ $number }
+    { $station }
+    Время: { $time }
+
+    Плательщик: { $payer }
+    Получатель: { $recipient }
+    Счёт: { $account }
+
+    ИТОГО: { $amount } кр.
+    ОПЛАЧЕНО

@@ -5,6 +5,7 @@ using Content.Server.Power.Components;
 using Content.Server.SS220.Banking.Components;
 using Content.Server.Station.Systems;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Examine;
 using Content.Shared.Power;
 using Content.Shared.SS220.Banking;
 using Robust.Shared.Map;
@@ -16,12 +17,33 @@ public sealed partial class StationBankSystem
     private void InitializeServers()
     {
         SubscribeLocalEvent<BankServerComponent, MapInitEvent>(OnServerMapInit);
+        SubscribeLocalEvent<BankServerComponent, ExaminedEvent>(OnServerExamined);
         SubscribeLocalEvent<BankServerComponent, PowerChangedEvent>(OnServerPower);
         SubscribeLocalEvent<BankServerComponent, AnchorStateChangedEvent>(OnServerAnchor);
         SubscribeLocalEvent<BankServerComponent, DamageChangedEvent>(OnServerDamage, after: [typeof(DestructibleSystem)]);
         SubscribeLocalEvent<BankServerComponent, ComponentShutdown>(OnServerShutdown);
         SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
         SubscribeLocalEvent<StationGridRemovedEvent>(OnStationGridRemoved);
+    }
+
+    private void OnServerExamined(Entity<BankServerComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        string status;
+        if (!Transform(ent).Anchored)
+            status = "bank-server-unanchored";
+        else if (!TryComp<ApcPowerReceiverComponent>(ent, out var power) || !power.Powered || power.PowerDisabled)
+            status = "bank-server-no-power";
+        else if (TryComp<DestructibleComponent>(ent, out var damage) && damage.IsBroken)
+            status = "bank-server-broken";
+        else if (_station.GetOwningStation(ent.Owner) == null)
+            status = "bank-server-no-station";
+        else
+            status = "bank-server-connected";
+
+        args.PushMarkup(Loc.GetString(status));
     }
 
     private void OnServerMapInit(Entity<BankServerComponent> ent, ref MapInitEvent args) => UpdateServer(ent);

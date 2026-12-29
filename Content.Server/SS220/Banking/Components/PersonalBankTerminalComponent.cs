@@ -48,6 +48,7 @@ public sealed partial class PersonalBankSessionComponent : Component
     public int LastBalance;
     public int LastHistoryCount;
     public bool LastFrozen;
+    public bool LastOnline;
     public bool LastCardRecognized;
     public bool LastReplacementAllowed;
     public bool LastClaimAllowed;

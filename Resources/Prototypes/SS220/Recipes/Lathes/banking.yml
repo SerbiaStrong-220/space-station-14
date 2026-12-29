@@ -16,9 +16,13 @@
   result: BankAtmCircuitboard
 
 - type: latheRecipe
-  id: BankPaymentTerminalCircuitboard
-  parent: [BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory]
-  result: BankPaymentTerminalCircuitboard
+  id: BankPaymentTerminal
+  result: BankPaymentTerminalEmpty
+  completetime: 2
+  materials:
+    Steel: 300
+    Plastic: 100
+    Glass: 100
 
 - type: latheRecipePack
   id: BankingBoardsStatic
@@ -26,4 +30,8 @@
   - BankServerMachineCircuitboard
   - BankAccountsComputerCircuitboard
   - BankAtmCircuitboard
-  - BankPaymentTerminalCircuitboard
+
+- type: latheRecipePack
+  id: BankingDevicesStatic
+  recipes:
+  - BankPaymentTerminal

@@ -53,9 +53,9 @@ public sealed partial class StationBankSystem : EntitySystem
             return false;
 
         var servers = EntityQueryEnumerator<BankServerComponent, ApcPowerReceiverComponent, TransformComponent, DestructibleComponent>();
-        while (servers.MoveNext(out var uid, out _, out var power, out var transform, out var damage))
+        while (servers.MoveNext(out var uid, out var server, out var power, out var transform, out var damage))
         {
-            if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+            if (server.LifeStage >= ComponentLifeStage.Stopping || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
                 continue;
 
             if (!IsOperational(power, transform, damage))
@@ -125,7 +125,7 @@ public sealed partial class StationBankSystem : EntitySystem
 
     private static bool ValidPin(string pin)
     {
-        if (pin.Length is < 4 or > 8)
+        if (pin.Length != BankingCredentials.PinDigits)
             return false;
 
         foreach (var ch in pin)
@@ -208,7 +208,7 @@ public sealed partial class StationBankSystem : EntitySystem
     {
         var index = ledger.Comp.Audit.Count;
         var entry = new BankAuditView(index + 1, _ticker.RoundDuration(), operation,
-            Identity.Name(actor, EntityManager), $"{MetaData(terminal).EntityName} ({terminal})",
+            Identity.Name(actor, EntityManager), MetaData(terminal).EntityName,
             source?.Id ?? reference ?? "", target?.Id ?? "", amount);
 
         AppendAudit(ledger, entry, source, target);

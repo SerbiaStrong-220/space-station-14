@@ -118,13 +118,31 @@ public sealed partial class StationBankSystem
         if (pageRequest && _timing.CurTime < session.NextPageRequest)
             return false;
 
-        if (_station.GetOwningStation(ent.Owner) == session.Station &&
-            _ui.IsUiOpen(ent.Owner, BankingUiKey.Key, actor) && CanUse(ent, actor))
-            return true;
+        if (_ui.IsUiOpen(ent.Owner, BankingUiKey.Key, actor) && CanUse(ent, actor))
+        {
+            if (!UpdateConsoleStation(session, _station.GetOwningStation(ent.Owner)))
+                return true;
+
+            SendPage(ent, actor, session);
+            return false;
+        }
 
         _ui.CloseUi(ent.Owner, BankingUiKey.Key, actor);
         ent.Comp.Sessions.Remove(actor);
         return false;
+    }
+
+    private static bool UpdateConsoleStation(BankConsoleSession session, EntityUid? station)
+    {
+        if (session.Station == station)
+            return false;
+
+        session.Station = station;
+        session.Token = NewToken();
+        session.Page = BankPage.Accounts;
+        session.Offset = 0;
+        session.Filter = "";
+        return true;
     }
 
     private void OnPage(Entity<BankConsoleComponent> ent, ref BankPageRequest args)
@@ -170,7 +188,7 @@ public sealed partial class StationBankSystem
         var status = "bank-invalid-operation";
 
         // Limit all client-controlled strings before lookup or expensive cryptography.
-        if (args.Source is { Length: <= 16 } && args.Target is { Length: <= 64 } && args.Pin is { Length: <= 8 })
+        if (args.Source is { Length: <= 16 } && args.Target is { Length: <= 64 } && args.Pin is { Length: <= BankingCredentials.PinDigits })
         {
             status = args.Operation switch
             {
@@ -287,7 +305,8 @@ public sealed partial class StationBankSystem
                     checkedAvailability = true;
                 }
 
-                var visibleLedger = session.Station == station && owningStation == station ? ledger : null;
+                UpdateConsoleStation(session, owningStation);
+                var visibleLedger = owningStation == station ? ledger : null;
                 SendPage(console, actor, session, visibleLedger);
             }
         }

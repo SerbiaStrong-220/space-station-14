@@ -32,15 +32,3 @@
       Steel: 2
       Cable: 2
       Glass: 1
-
-- type: entity
-  id: BankPaymentTerminalCircuitboard
-  parent: BaseMachineCircuitboard
-  name: payment terminal board
-  components:
-  - type: MachineBoard
-    prototype: BankPaymentTerminal
-    stackRequirements:
-      Steel: 1
-      Cable: 1
-      Glass: 1

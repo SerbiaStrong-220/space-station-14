@@ -38,7 +38,7 @@ public sealed partial class StationBankSystem
 
             account.Balance += amount;
             Audit(ledger, terminal, actor, BankOperation.Redeem, target: account, amount: amount,
-                reference: uid.ToString());
+                reference: Loc.GetString("bank-paper-certificate"));
             status = "bank-operation-success";
             return true;
         });

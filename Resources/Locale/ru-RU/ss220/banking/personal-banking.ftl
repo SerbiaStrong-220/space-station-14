@@ -1,11 +1,9 @@
 ent-BankAtm = банкомат НТ
     .desc = Терминал для оплаты, снятия и внесения кредитов. Требует банковскую карту и PIN-код.
 ent-BankPaymentTerminal = терминал безналичной оплаты
-    .desc = Устройство для выставления счетов и оплаты услуг банковской картой.
+    .desc = Переносной терминал для выставления счетов и оплаты банковской картой.
 ent-BankAtmCircuitboard = плата банкомата
     .desc = Печатная плата банкомата.
-ent-BankPaymentTerminalCircuitboard = плата терминала оплаты
-    .desc = Печатная плата безналичного терминала.
 bank-personal-title = Личный кабинет
 bank-atm-title = Банкомат НаноТрейзен
 bank-payment-title = Терминал оплаты
@@ -13,7 +11,6 @@ bank-pda-title = Личный кабинет НТ
 bank-pda-button = Банк
 bank-personal-memory = Ваш банковский счёт: { $account }
     PIN-код: { $pin }
-    Никому не сообщайте PIN-код. Для доступа к счёту требуется связанная с ним ID-карта.
 bank-personal-awaiting = Подключение к банковской системе…
 bank-personal-offline = Банк недоступен
 bank-card-slot = ID-карта
@@ -21,10 +18,7 @@ bank-card-inserted = Карта вставлена
 bank-card-empty = Карта не вставлена
 bank-eject-card = Извлечь карту
 bank-logout = Выйти
-bank-pin-flexible = PIN-код (4–8 цифр)
 bank-login = Войти
-bank-login-hint = Введите PIN-код карты: пять цифр для личного счёта, 4–8 для дополнительного. Личный счёт и PIN указаны в памяти персонажа (С).
-bank-insert-card-hint = Вставьте ID-карту в устройство. В КПК используется карта из его штатного слота.
 bank-replace-card = Привязать новую карту
 bank-replace-card-hint = Вставьте свободную ID-карту и введите PIN своего счёта. Прежняя карта потеряет банковский доступ.
 bank-card-required = Вставьте ID-карту.
@@ -38,7 +32,7 @@ bank-personal-account-number = Счёт: { $id }
 bank-personal-balance = { $amount } кр.
 bank-cash-heading = Наличные
 bank-deposit-held = Внести из руки
-bank-deposit-hint = Держите настоящую стопку кредитов или банковский сертификат в активной руке.
+bank-deposit-hint = Поднесите наличные или банковский сертификат.
 bank-withdraw = Снять
 bank-cash-required = Возьмите наличные или сертификат в активную руку.
 bank-cash-invalid = Устройство не принимает эти деньги.
@@ -48,9 +42,13 @@ bank-print-continue = Продолжить печать
 bank-print-more = Напечатана часть большого отчёта. Нажмите «Продолжить печать».
 bank-personal-history-row = { $time } | { $operation }
     { $source } → { $target } | { $amount } кр.
-bank-personal-paper-heading = Выписка по счёту { $id }, { $name }
-    Остаток: { $balance } кредитов.
-bank-personal-paper-progress = Напечатано операций: { $printed } из { $total }.
+bank-personal-paper-heading = [color=#28486a]НАНОТРЕЙЗЕН | БАНКОВСКАЯ СЛУЖБА[/color]
+    ВЫПИСКА ПО СЧЁТУ
+    Станция: { $station }
+    Владелец: { $name }
+    Счёт: { $id }
+    Остаток: { $balance } кр.
+bank-personal-paper-progress = Записи: { $printed } из { $total }
 bank-invoice-heading = Счёт к оплате
 bank-invoice-summary = Получатель: { $name } ({ $id })
     К оплате: { $amount } кредитов.
@@ -60,7 +58,7 @@ bank-merchant-heading = Выставить счёт клиенту
 bank-invoice-recipient-placeholder = Счёт получателя (пусто – ваш счёт)
 bank-create-invoice = Выставить
 bank-clear-invoice = Отменить
-bank-invoice-created = Счёт выставлен на пять минут. Извлеките карту и передайте терминал клиенту.
+bank-invoice-created = Счёт выставлен. Извлеките карту.
 bank-invoice-cleared = Счёт отменён.
 bank-invoice-busy = Уже выставлен действующий счёт другого сотрудника.
 bank-operation-deposit = Внесение наличных
@@ -75,7 +73,6 @@ bank-nt-source = НаноТрейзен
 bank-system-terminal = Банковский сервер
 bank-admin-invalid-station = Укажите существующую станцию.
 bank-admin-uninitialized = Реестр станции ещё не создан.
-bank-claim-hint = Для дополнительного счёта введите его номер и PIN-код. Карта должна быть свободна.
 bank-claim-account = Привязать счёт
 bank-claim-denied = Дополнительный счёт не найден, уже привязан к действующей карте или недоступен.
 bank-session-pin-locked = Слишком много попыток в этом сеансе. Подождите 30 секунд.
@@ -83,5 +80,6 @@ bank-revoke-card = Отозвать карту
 bank-revoke-card-hint = Отозвать действующую карту дополнительного счёта. Автоматически выданный личный счёт не затрагивается.
 bank-operation-revokecard = Отзыв карты
 bank-card-unrecognized = Карта не привязана к этому банку
-bank-unrecognized-hint = Для свободной ID-карты используйте привязку дополнительного счёта или замену своей карты через банкомат.
 bank-invoice-destination-denied = Можно выставить платёж на свой счёт или на счёт отдела, которым вы уполномочены управлять.
+ent-BankPaymentTerminalEmpty = { ent-BankPaymentTerminal }
+    .desc = { ent-BankPaymentTerminal.desc }

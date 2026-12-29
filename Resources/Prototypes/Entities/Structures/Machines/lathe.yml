@@ -149,6 +149,7 @@
     - ServiceStatic
     - PowerCellsStatic
     - ElectronicsStatic
+    - BankingDevicesStatic #SS220-station-economy-banking
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic

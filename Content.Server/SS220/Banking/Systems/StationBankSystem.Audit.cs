@@ -5,6 +5,8 @@ using Content.Server.SS220.Banking.Components;
 using Content.Shared.Paper;
 using Content.Shared.SS220.Banking;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Utility;
 
 namespace Content.Server.SS220.Banking.Systems;
@@ -13,7 +15,12 @@ public sealed partial class StationBankSystem
 {
     private static readonly EntProtoId ReportPrototype = "PaperBankAuditReport";
 
+    private static readonly EntProtoId ReceiptPrototype = "PaperBankReceipt";
+    private static readonly SoundSpecifier ReportPrintSound = new SoundPathSpecifier("/Audio/Machines/printer.ogg");
+    private static readonly SoundSpecifier ReceiptPrintSound = new SoundPathSpecifier("/Audio/Machines/short_print_and_rip.ogg");
+
     [Dependency] private PaperSystem _paper = default!;
+    [Dependency] private SharedAudioSystem _bankAudio = default!;
 
     private string PrintAudit(Entity<StationBankLedgerComponent> ledger, Entity<BankConsoleComponent> terminal, EntityUid actor,
         BankConsoleSession session)
@@ -33,6 +40,8 @@ public sealed partial class StationBankSystem
         text.AppendLine(Loc.GetString("bank-paper-range", ("start", Math.Min((long) session.Offset + 1, total)),
             ("end", last), ("total", total)));
 
+        text.AppendLine();
+        text.AppendLine(Loc.GetString("bank-paper-balances"));
         var kinds = Enum.GetValues<BankAccountKind>();
         var summaries = new (long Balance, int Count, int Frozen)[kinds.Length];
 
@@ -60,6 +69,8 @@ public sealed partial class StationBankSystem
             relevantAccounts.Add(entry.Target);
         }
 
+        text.AppendLine();
+        text.AppendLine(Loc.GetString("bank-paper-accounts"));
         foreach (var account in ledger.Comp.Accounts.Values)
         {
             if (account.Kind == BankAccountKind.Personal && !relevantAccounts.Contains(account.Id))
@@ -70,22 +81,40 @@ public sealed partial class StationBankSystem
         }
 
         text.AppendLine();
+        text.AppendLine(Loc.GetString("bank-paper-operations"));
 
         for (var i = session.Offset; i < last; i++)
         {
             var entry = ledger.Comp.Audit[i];
-            text.AppendLine(Loc.GetString("bank-audit-entry",
-                ("number", entry.Number), ("time", entry.Time.ToString(@"hh\:mm\:ss")),
-                ("operation", Loc.GetString($"bank-operation-{entry.Operation.ToString().ToLowerInvariant()}")),
-                ("actor", Escape(entry.Actor)), ("terminal", Escape(entry.Terminal)),
-                ("source", entry.Source), ("target", entry.Target), ("amount", entry.Amount)));
+            text.AppendLine(FormatPaperEntry(entry));
+            text.AppendLine();
         }
 
-        var paper = Spawn(ReportPrototype, Transform(terminal).Coordinates);
-        _paper.SetContent(paper, text.ToString());
+        PrintPaper(ReportPrototype, terminal, text.ToString(), ReportPrintSound);
         Audit(ledger, terminal, actor, BankOperation.Print);
 
         return "bank-report-printed";
+    }
+
+    private void PrintPaper(EntProtoId prototype, EntityUid terminal, string content, SoundSpecifier sound)
+    {
+        var paper = SpawnNextToOrDrop(prototype, terminal);
+        _paper.SetContent(paper, content);
+        _bankAudio.PlayPvs(sound, terminal);
+    }
+
+    private string FormatPaperEntry(BankAuditView entry)
+    {
+        return Loc.GetString("bank-paper-entry",
+            ("number", entry.Number), ("time", entry.Time.ToString(@"hh\:mm\:ss")),
+            ("operation", Loc.GetString($"bank-operation-{entry.Operation.ToString().ToLowerInvariant()}")),
+            ("actor", Escape(entry.Actor)), ("terminal", Escape(entry.Terminal)),
+            ("source", DisplayReference(entry.Source)), ("target", DisplayReference(entry.Target)), ("amount", entry.Amount));
+    }
+
+    private static string DisplayReference(string value)
+    {
+        return value.Length == 0 ? "-" : Escape(value);
     }
 
     private static string Escape(string value)

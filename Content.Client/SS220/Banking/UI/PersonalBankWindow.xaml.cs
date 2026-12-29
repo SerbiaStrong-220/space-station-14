@@ -15,8 +15,6 @@ namespace Content.Client.SS220.Banking.UI;
 public sealed partial class PersonalBankWindow : FancyWindow
 {
     private const int PageSize = 20;
-    private const int MinPinLength = 4;
-    private const int MaxPinLength = 8;
     private int _token;
     private int _offset;
     private bool _canEnterPin;
@@ -61,11 +59,11 @@ public sealed partial class PersonalBankWindow : FancyWindow
         var button = new Button { Text = value, MinWidth = 72, MinHeight = 42 };
         button.OnPressed += _ =>
         {
-            if (!_canEnterPin || _pin.Length >= MaxPinLength)
+            if (!_canEnterPin || _pin.Length >= BankingCredentials.PinDigits)
                 return;
 
             _pin += value;
-            PinDisplay.Text = new string('*', _pin.Length);
+            PinDisplay.Text = new string('*', _pin.Length).PadRight(BankingCredentials.PinDigits, '_');
             UpdateAuthButtons();
         };
         PinPad.AddChild(button);
@@ -87,7 +85,7 @@ public sealed partial class PersonalBankWindow : FancyWindow
 
     private void UpdateAuthButtons()
     {
-        var ready = _canEnterPin && _pin.Length >= MinPinLength;
+        var ready = _canEnterPin && _pin.Length == BankingCredentials.PinDigits;
         Login.Disabled = !ready || !_canLogin;
         Replace.Disabled = !ready || !_canReplace;
         Claim.Disabled = !ready || !_canClaim;
@@ -96,13 +94,13 @@ public sealed partial class PersonalBankWindow : FancyWindow
     private void ResetPin()
     {
         _pin = "";
-        PinDisplay.Text = "";
+        PinDisplay.Text = "____";
         Login.Disabled = Replace.Disabled = Claim.Disabled = true;
     }
 
     private void Authenticate(PersonalBankAction action)
     {
-        if (!_canEnterPin || _pin.Length < MinPinLength)
+        if (!_canEnterPin || _pin.Length != BankingCredentials.PinDigits)
             return;
 
         Request(action, pin: _pin, target: action == PersonalBankAction.ClaimAccount ? ManualAccount.Text.Trim() : "");
@@ -138,8 +136,8 @@ public sealed partial class PersonalBankWindow : FancyWindow
         });
         Connection.Text = Loc.GetString(view.Online ? "bank-online" : "bank-personal-offline");
         Connection.FontColorOverride = view.Online ? Color.White : Color.OrangeRed;
-        SetLabel(Status, string.IsNullOrEmpty(view.Status) ? "" : Loc.GetString(view.Status));
-        CardStatus.Text = Loc.GetString(view.CardRecognized ? "bank-card-inserted" : view.CardInserted ? "bank-card-unrecognized" : "bank-card-empty");
+        SetLabel(Status, string.IsNullOrEmpty(view.Status) || view.Status == "bank-offline" ? "" : Loc.GetString(view.Status));
+        CardStatus.Text = Loc.GetString(view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-inserted" : view.CardInserted ? "bank-card-unrecognized" : "bank-card-empty");
         Eject.Visible = view.Mode != PersonalBankMode.Pda;
         Eject.Disabled = !view.CardInserted;
         var loggedIn = view.Account is not null;
@@ -152,9 +150,8 @@ public sealed partial class PersonalBankWindow : FancyWindow
         _canLogin = view.CardRecognized;
         _canReplace = view.ReplacementAllowed;
         _canClaim = view.ManualClaimAllowed;
-        SetLabel(LoginInstructions, Loc.GetString(view.CardRecognized ? "bank-login-hint" : view.CardInserted ? "bank-unrecognized-hint" : "bank-insert-card-hint"));
         UpdateLoginControls(view.Online && !loggedIn && (_canLogin || _canReplace || _canClaim));
-        InvoicePanel.Visible = view.Mode == PersonalBankMode.Payment;
+        InvoicePanel.Visible = view.Online && view.Mode == PersonalBankMode.Payment;
         SetLabel(InvoiceSummary, view.InvoiceAmount > 0
             ? Loc.GetString("bank-invoice-summary", ("name", view.InvoiceName), ("id", view.InvoiceId), ("amount", view.InvoiceAmount))
             : Loc.GetString("bank-invoice-missing"));

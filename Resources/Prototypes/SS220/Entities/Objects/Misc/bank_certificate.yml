@@ -14,10 +14,10 @@
   - type: Sprite
     sprite: Objects/Misc/bureaucracy.rsi
     layers:
-    - state: paper
-      color: "#d8edc2"
-    - state: paper_words
-    - state: paper_stamp-trader
+    - state: acquisition_form
+      color: "#e5f3fa"
+    - state: acquisition_form_words
+    - state: acquisition_form_header
   - type: Tag
     tags:
     - EnvelopeWhitelist

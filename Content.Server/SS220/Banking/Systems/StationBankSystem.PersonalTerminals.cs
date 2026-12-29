@@ -6,6 +6,7 @@ using Content.Server.SS220.Banking.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Database;
 using Content.Shared.PDA;
+using Content.Shared.PowerCell;
 using Content.Shared.SS220.Banking;
 using Content.Shared.UserInterface;
 using Robust.Shared.Containers;
@@ -19,6 +20,8 @@ public sealed partial class StationBankSystem
     private static readonly TimeSpan SessionIdle = TimeSpan.FromSeconds(60);
     private static readonly TimeSpan SessionAuthentication = TimeSpan.FromMinutes(2);
     [Dependency] private ItemSlotsSystem _bankSlots = default!;
+    [Dependency] private PowerCellSystem _bankPowerCell = default!;
+    [Dependency] private SharedContainerSystem _bankContainers = default!;
 
     private void InitializePersonalTerminals()
     {
@@ -37,22 +40,45 @@ public sealed partial class StationBankSystem
             EntityManager.IsQueuedForDeletion(terminal) || EntityManager.IsQueuedForDeletion(actor))
             return false;
 
-        if (terminal.Comp.Mode != PersonalBankMode.Pda &&
+        if (terminal.Comp.Mode == PersonalBankMode.Atm &&
             (!TryComp<ApcPowerReceiverComponent>(terminal, out var power) || !power.Powered || power.PowerDisabled ||
              !Transform(terminal).Anchored || TryComp<DestructibleComponent>(terminal, out var damage) && damage.IsBroken))
+            return false;
+
+        if (terminal.Comp.Mode == PersonalBankMode.Payment && !_bankPowerCell.HasCharge(terminal.Owner, 1))
             return false;
 
         return _actionBlocker.CanInteract(actor, terminal) && _interaction.InRangeAndAccessible(actor, terminal.Owner);
     }
 
-    private bool TerminalBankOnline(EntityUid terminal)
+    private EntityUid? ResolveTerminalStation(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
     {
-        return _station.GetOwningStation(terminal) is { } station && IsOnline(station);
+        if (terminal.Comp.Mode == PersonalBankMode.Atm)
+            return _station.GetOwningStation(terminal.Owner);
+
+        // A portable device follows its actual container owner's grid, not a remote account's home station.
+        var location = _bankContainers.TryGetOuterContainer(terminal, Transform(terminal), out var outer)
+            ? outer.Owner
+            : terminal.Owner;
+        var station = _station.GetOwningStation(location);
+        return station == _station.GetOwningStation(actor) ? station : null;
+    }
+
+    private bool UpdatePersonalStation(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
+    {
+        var station = ResolveTerminalStation(terminal, session.Actor);
+        if (session.Station == station)
+            return false;
+
+        EndAuthentication(session);
+        session.Station = station;
+        session.Token = NewToken();
+        return true;
     }
 
     private bool CanOpenPersonal(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
     {
-        if (!CanUseTerminal(terminal, actor) || !TerminalBankOnline(terminal) || terminal.Comp.Mode == PersonalBankMode.Pda &&
+        if (!CanUseTerminal(terminal, actor) || terminal.Comp.Mode == PersonalBankMode.Pda &&
             !_ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, actor))
             return false;
 
@@ -68,8 +94,6 @@ public sealed partial class StationBankSystem
             return;
 
         args.Cancel();
-        if (!TerminalBankOnline(ent))
-            _popup.PopupEntity(Loc.GetString("bank-offline"), ent, args.Actor);
     }
 
     private void OnOpenPdaBank(Entity<PersonalBankTerminalComponent> ent, ref OpenPersonalBankMessage args)
@@ -80,8 +104,6 @@ public sealed partial class StationBankSystem
 
         if (CanOpenPersonal(ent, args.Actor))
             _ui.TryOpenUi(ent.Owner, PersonalBankUiKey.Key, args.Actor);
-        else if (!TerminalBankOnline(ent))
-            _popup.PopupEntity(Loc.GetString("bank-offline"), ent, args.Actor);
     }
 
     private void OnPersonalOpened(Entity<PersonalBankTerminalComponent> terminal, ref BoundUIOpenedEvent args)
@@ -91,8 +113,6 @@ public sealed partial class StationBankSystem
 
         if (!CanOpenPersonal(terminal, args.Actor) || !TryComp<ActorComponent>(args.Actor, out var actor))
         {
-            if (!TerminalBankOnline(terminal))
-                _popup.PopupEntity(Loc.GetString("bank-offline"), terminal, args.Actor);
             _ui.CloseUi(terminal.Owner, PersonalBankUiKey.Key, args.Actor);
             return;
         }
@@ -101,6 +121,7 @@ public sealed partial class StationBankSystem
         {
             if (existing.Actor == args.Actor && SessionValid(terminal, existing))
             {
+                UpdatePersonalStation(terminal, existing);
                 SendPersonalView(terminal, existing);
                 return;
             }
@@ -114,7 +135,7 @@ public sealed partial class StationBankSystem
         var session = EnsureComp<PersonalBankSessionComponent>(terminal);
         session.Actor = args.Actor;
         session.User = actor.PlayerSession.UserId;
-        session.Station = _station.GetOwningStation(terminal.Owner);
+        session.Station = ResolveTerminalStation(terminal, args.Actor);
         session.Token = NewToken();
         session.IdleUntil = _timing.CurTime + SessionIdle;
         SendPersonalView(terminal, session);
@@ -133,9 +154,9 @@ public sealed partial class StationBankSystem
 
     private bool SessionValid(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
     {
-        return _timing.CurTime < session.IdleUntil && TryComp<ActorComponent>(session.Actor, out var actor) &&
+        return (!session.LastOnline || _timing.CurTime < session.IdleUntil) && TryComp<ActorComponent>(session.Actor, out var actor) &&
                actor.PlayerSession.UserId == session.User && _ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, session.Actor) &&
-               session.Station == _station.GetOwningStation(terminal.Owner) && CanUseTerminal(terminal, session.Actor) &&
+               CanUseTerminal(terminal, session.Actor) &&
                (terminal.Comp.Mode != PersonalBankMode.Pda || _ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, session.Actor));
     }
 
@@ -146,12 +167,6 @@ public sealed partial class StationBankSystem
 
         RemComp<PersonalBankSessionComponent>(terminal);
         _ui.CloseUi(terminal, PersonalBankUiKey.Key, session.Actor);
-    }
-
-    private void CloseOfflineSession(EntityUid terminal, PersonalBankSessionComponent session)
-    {
-        _popup.PopupEntity(Loc.GetString("bank-offline"), terminal, session.Actor);
-        ClosePersonalSession(terminal, session);
     }
 
     private EntityUid? GetInsertedCard(Entity<PersonalBankTerminalComponent> terminal)
@@ -182,6 +197,7 @@ public sealed partial class StationBankSystem
             return;
 
         EndAuthentication(session);
+        UpdatePersonalStation(terminal, session);
         session.Token = NewToken();
         SendPersonalView(terminal, session);
     }
@@ -245,6 +261,12 @@ public sealed partial class StationBankSystem
             return;
         }
 
+        if (UpdatePersonalStation(terminal, session))
+        {
+            SendPersonalView(terminal, session);
+            return;
+        }
+
         var initialRefresh = args.Token == 0 && args.Action == PersonalBankAction.Refresh;
         if ((!initialRefresh && args.Token != session.Token) || _timing.CurTime < session.NextRequest)
             return;
@@ -252,19 +274,13 @@ public sealed partial class StationBankSystem
         session.NextRequest = _timing.CurTime + TimeSpan.FromSeconds(0.35);
         session.IdleUntil = _timing.CurTime + SessionIdle;
         session.Token = NewToken();
-        if (args.Pin is not { Length: <= 8 } || args.Target is not { Length: <= 16 } || args.Offset < 0)
+        if (args.Pin is not { Length: <= BankingCredentials.PinDigits } || args.Target is not { Length: <= 16 } || args.Offset < 0)
         {
             SendPersonalView(terminal, session, "bank-invalid-operation");
             return;
         }
 
         var status = ProcessPersonalRequest(terminal, session, args);
-        if (status == "bank-offline")
-        {
-            CloseOfflineSession(terminal, session);
-            return;
-        }
-
         SendPersonalView(terminal, session, status);
         if (IsRejectedStatus(status) && _timing.CurTime >= session.NextRejectedAudit)
         {
@@ -415,6 +431,10 @@ public sealed partial class StationBankSystem
             return;
 
         var online = bankOnline ?? (session.Station is { } station && IsOnline(station));
+        if (online && !session.LastOnline)
+            session.IdleUntil = _timing.CurTime + SessionIdle;
+
+        session.LastOnline = online;
         var account = ResolveAuthentication(terminal, session, online);
         BankAccountView? view = account == null ? null : new BankAccountView(account.Id, account.Name, account.Kind, account.Balance, account.Frozen);
         var history = new List<BankAuditView>(PageSize);
@@ -478,15 +498,16 @@ public sealed partial class StationBankSystem
                 continue;
             }
 
+            var changedStation = UpdatePersonalStation((uid, terminal), session);
             if (session.Station != lastStation)
             {
                 lastStation = session.Station;
                 online = lastStation is { } station && IsOnline(station);
             }
 
-            if (!online)
-                CloseOfflineSession(uid, session);
-            else if (session.AccountId != null && _timing.CurTime >= session.AuthUntil)
+            if (changedStation || online != session.LastOnline)
+                SendPersonalView((uid, terminal), session, bankOnline: online);
+            else if (online && session.AccountId != null && _timing.CurTime >= session.AuthUntil)
                 SendPersonalView((uid, terminal), session, "bank-session-expired", true);
         }
     }
@@ -507,11 +528,20 @@ public sealed partial class StationBankSystem
             }
 
             online ??= IsOnline(station);
-            if (!online.Value)
+            if (UpdatePersonalStation((uid, terminal), session))
             {
-                CloseOfflineSession(uid, session);
+                SendPersonalView((uid, terminal), session);
                 continue;
             }
+
+            if (online.Value != session.LastOnline)
+            {
+                SendPersonalView((uid, terminal), session, bankOnline: online.Value);
+                continue;
+            }
+
+            if (!online.Value)
+                continue;
 
             // No private history reconstruction or network traffic for an unrelated account change.
             if (session.AccountId == null)

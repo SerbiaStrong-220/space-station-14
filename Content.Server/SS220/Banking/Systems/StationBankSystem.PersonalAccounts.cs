@@ -19,7 +19,6 @@ namespace Content.Server.SS220.Banking.Systems;
 
 public sealed partial class StationBankSystem
 {
-    public const int PinDigits = 5;
     private static readonly ProtoId<BankPayrollPrototype> PayrollPrototype = "Standard";
     private static readonly TimeSpan PayrollInterval = TimeSpan.FromMinutes(15);
 
@@ -98,7 +97,7 @@ public sealed partial class StationBankSystem
         if (id == null)
             return;
 
-        var pin = RandomNumberGenerator.GetInt32(0, 100000).ToString("D5", CultureInfo.InvariantCulture);
+        var pin = RandomNumberGenerator.GetInt32(0, 10000).ToString("D4", CultureInfo.InvariantCulture);
         var name = ev.Profile.Name;
         if (name.Length > 64)
             name = name[..64];
@@ -212,7 +211,7 @@ public sealed partial class StationBankSystem
 
     private string VerifyPin(BankAccount account, string pin)
     {
-        if (!ValidPin(pin) || account.Automatic && pin.Length != PinDigits || account.PinHash == null || account.PinSalt == null)
+        if (!ValidPin(pin) || account.PinHash == null || account.PinSalt == null)
             return "bank-pin-invalid";
 
         var now = _timing.CurTime;
@@ -250,11 +249,17 @@ public sealed partial class StationBankSystem
     private void SystemAudit(Entity<StationBankLedgerComponent> ledger, BankOperation operation, string sourceId,
         string targetId, int amount, BankAccount? source = null, BankAccount? target = null, string? operatorName = null)
     {
-        var actor = operatorName ?? Loc.GetString("bank-nt-source");
+        var actor = Loc.GetString(operatorName == null ? "bank-nt-source" : "bank-central-command");
+        var sourceLabel = operation == BankOperation.Administration
+            ? Loc.GetString("bank-operation-administration")
+            : sourceId;
+        var targetLabel = operation == BankOperation.Administration
+            ? (_prototypes.TryIndex<JobPrototype>(targetId, out var job) ? Loc.GetString(job.Name) : "")
+            : targetId;
         var entry = new BankAuditView(ledger.Comp.Audit.Count + 1, _ticker.RoundDuration(), operation, actor,
-            Loc.GetString("bank-system-terminal"), sourceId, targetId, amount);
+            Loc.GetString("bank-system-terminal"), sourceLabel, targetLabel, operation == BankOperation.Administration ? 0 : amount);
         AppendAudit(ledger, entry, source, target);
         _adminLog.Add(LogType.Action, LogImpact.Medium,
-            $"Bank {ToPrettyString(ledger):station} {operation} by {actor}: {sourceId} -> {targetId}, amount {amount}");
+            $"Bank {ToPrettyString(ledger):station} {operation} by {operatorName ?? actor}: {sourceId} -> {targetId}, amount {amount}");
     }
 }

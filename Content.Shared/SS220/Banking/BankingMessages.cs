@@ -4,6 +4,11 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.Banking;
 
+public static class BankingCredentials
+{
+    public const int PinDigits = 4;
+}
+
 [Serializable, NetSerializable]
 public enum BankingUiKey : byte
 {

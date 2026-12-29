@@ -23,9 +23,8 @@
         </BoxContainer>
         <ScrollContainer Name="LoginScroll" VerticalExpand="True" HScrollEnabled="False">
             <BoxContainer Orientation="Vertical" SeparationOverride="8" HorizontalExpand="True">
-                <RichTextLabel Name="LoginInstructions"/>
                 <BoxContainer SeparationOverride="8" HorizontalAlignment="Center">
-                    <Label Text="{Loc bank-pin-flexible}"/>
+                    <Label Text="{Loc bank-pin}"/>
                     <Label Name="PinDisplay" SetWidth="110" StyleClasses="LabelHeading"/>
                     <Button Name="ClearPin" Text="{Loc bank-clear}"/>
                 </BoxContainer>
@@ -33,7 +32,6 @@
                 <Button Name="Login" Text="{Loc bank-login}" HorizontalExpand="True"/>
                 <Button Name="Replace" Text="{Loc bank-replace-card}" ToolTip="{Loc bank-replace-card-hint}" Visible="False"/>
                 <BoxContainer Name="ManualClaimPanel" Orientation="Vertical" SeparationOverride="5" Visible="False">
-                    <RichTextLabel Text="{Loc bank-claim-hint}"/>
                     <BoxContainer SeparationOverride="5">
                         <LineEdit Name="ManualAccount" PlaceHolder="{Loc bank-account-number}" HorizontalExpand="True"/>
                         <Button Name="Claim" Text="{Loc bank-claim-account}"/>

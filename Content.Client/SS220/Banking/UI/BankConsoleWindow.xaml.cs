@@ -75,11 +75,12 @@ public sealed partial class BankConsoleWindow : FancyWindow
             var button = new Button { Text = digit, MinWidth = 48, MinHeight = 38 };
             button.OnPressed += _ =>
             {
-                if (_pin.Length >= 8)
+                if (_pin.Length >= BankingCredentials.PinDigits)
                     return;
 
                 _pin += digit;
-                PinDisplay.Text = new string('*', _pin.Length);
+                PinDisplay.Text = new string('*', _pin.Length).PadRight(BankingCredentials.PinDigits, '_');
+                CreateButton.Disabled = !_online || _pin.Length != BankingCredentials.PinDigits;
             };
             PinPad.AddChild(button);
         }
@@ -90,7 +91,8 @@ public sealed partial class BankConsoleWindow : FancyWindow
     private void ResetPin()
     {
         _pin = "";
-        PinDisplay.Text = "";
+        PinDisplay.Text = "____";
+        CreateButton.Disabled = true;
     }
 
     private void Navigate(int delta) => Request(_page, Math.Max(0, _offset + delta), _filter);
@@ -117,7 +119,8 @@ public sealed partial class BankConsoleWindow : FancyWindow
         ConnectionStatus.Text = Loc.GetString(online ? "bank-online" : "bank-offline");
         ConnectionStatus.FontColorOverride = online ? Color.White : Color.OrangeRed;
         TransferButton.Disabled = FreezeButton.Disabled = UnfreezeButton.Disabled = !online;
-        CreateButton.Disabled = PrintButton.Disabled = RedeemButton.Disabled = RevokeCardButton.Disabled = !online;
+        CreateButton.Disabled = !online || _pin.Length != BankingCredentials.PinDigits;
+        PrintButton.Disabled = RedeemButton.Disabled = RevokeCardButton.Disabled = !online;
     }
 
     public void SetView(BankPageMessage view)

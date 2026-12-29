@@ -108,7 +108,7 @@
 
 - type: entity
   abstract: true
-  id: BaseBankCustomerTerminal
+  id: BaseBankAtm
   parent: [BaseMachinePowered, ConstructibleMachine]
   components:
   - type: ApcPowerReceiver
@@ -168,47 +168,27 @@
 
 - type: entity
   id: BankAtm
-  parent: BaseBankCustomerTerminal
+  parent: BaseBankAtm
   name: bank ATM
   description: Withdraw and deposit station credits.
   components:
   - type: PersonalBankTerminal
     mode: Atm
   - type: Sprite
-    sprite: SS220/Structures/Machines/bank_atm.rsi
+    sprite: SS220/Structures/Machines/atm.rsi
+    snapCardinals: true
     layers:
-    - state: base
-    - state: screen
+    - state: "off"
+    - state: "on"
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       shader: unshaded
       visible: false
   - type: Machine
     board: BankAtmCircuitboard
-
-- type: entity
-  id: BankPaymentTerminal
-  parent: BaseBankCustomerTerminal
-  name: payment terminal
-  description: An electronic point-of-sale terminal.
-  components:
-  - type: PersonalBankTerminal
-    mode: Payment
-  - type: Sprite
-    sprite: SS220/Structures/Machines/bank_payment.rsi
-    layers:
-    - state: base
-    - state: screen
-      map: ["enum.PowerDeviceVisualLayers.Powered"]
-      shader: unshaded
-      visible: false
-  - type: Machine
-    board: BankPaymentTerminalCircuitboard
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.31,-0.23,0.31,0.23"
-        density: 100
-        mask: [MachineMask]
-        layer: [MachineLayer]
+  - type: ApcPowerReceiver
+    powerLoad: 200
+    priority: Low
+  - type: ActivatableUIRequiresPower
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard

@@ -41,7 +41,7 @@ public sealed partial class StationBankSystem
             return "bank-cash-invalid";
 
         account.Balance += amount;
-        Audit(ledger, terminal, actor, BankOperation.Deposit, target: account, amount: amount, reference: "CASH");
+        Audit(ledger, terminal, actor, BankOperation.Deposit, target: account, amount: amount, reference: Loc.GetString("bank-paper-cash"));
         return "bank-operation-success";
     }
 
@@ -161,9 +161,21 @@ public sealed partial class StationBankSystem
         if (!InvoiceActive(terminal.Comp, ledger.Owner))
             return "bank-invoice-missing";
 
-        var result = Transfer(ledger, terminal, actor, payer.Id, terminal.Comp.InvoiceTarget, terminal.Comp.InvoiceAmount, BankOperation.Payment);
-        if (result == "bank-operation-success")
-            ClearInvoice(terminal.Comp);
+        var destination = terminal.Comp.InvoiceTarget;
+        var amount = terminal.Comp.InvoiceAmount;
+        var result = Transfer(ledger, terminal, actor, payer.Id, destination, amount, BankOperation.Payment);
+        if (result != "bank-operation-success")
+            return result;
+
+        // The invoice is consumed before printing; a receipt cannot authorize a second payment.
+        ClearInvoice(terminal.Comp);
+        var recipient = ledger.Comp.Accounts[destination];
+        var entry = ledger.Comp.Audit[^1];
+        var receipt = Loc.GetString("bank-payment-receipt",
+            ("station", Escape(MetaData(ledger).EntityName)), ("number", entry.Number),
+            ("time", entry.Time.ToString(@"hh\:mm\:ss")), ("payer", Escape(payer.Id)),
+            ("recipient", Escape(recipient.Name)), ("account", Escape(recipient.Id)), ("amount", amount));
+        PrintPaper(ReceiptPrototype, terminal, receipt, ReceiptPrintSound);
         return result;
     }
 
@@ -185,24 +197,24 @@ public sealed partial class StationBankSystem
         for (var sheet = 0; sheet < MaxSheetsPerPrint; sheet++)
         {
             var text = new StringBuilder();
-            text.AppendLine(Loc.GetString("bank-personal-paper-heading", ("name", Escape(account.Name)), ("id", account.Id), ("balance", account.Balance)));
+            text.AppendLine(Loc.GetString("bank-personal-paper-heading", ("station", Escape(MetaData(ledger).EntityName)),
+                ("name", Escape(account.Name)), ("id", account.Id), ("balance", account.Balance)));
+            text.AppendLine();
+            text.AppendLine(Loc.GetString("bank-paper-operations"));
             while (session.PrintOffset < session.PrintTotal)
             {
                 var entry = ledger.Comp.Audit[account.History[session.PrintOffset]];
-                var line = Loc.GetString("bank-audit-entry", ("number", entry.Number),
-                    ("time", entry.Time.ToString(@"hh\:mm\:ss")), ("operation", Loc.GetString($"bank-operation-{entry.Operation.ToString().ToLowerInvariant()}")),
-                    ("actor", Escape(entry.Actor)), ("terminal", Escape(entry.Terminal)), ("source", Escape(entry.Source)),
-                    ("target", Escape(entry.Target)), ("amount", entry.Amount));
-                if (text.Length + line.Length > PrintSheetCharacters)
+                var line = FormatPaperEntry(entry);
+                if (text.Length + line.Length + 4 > PrintSheetCharacters)
                     break;
 
                 text.AppendLine(line);
+                text.AppendLine();
                 session.PrintOffset++;
             }
 
             text.AppendLine(Loc.GetString("bank-personal-paper-progress", ("printed", session.PrintOffset), ("total", session.PrintTotal)));
-            var paper = Spawn(ReportPrototype, Transform(terminal).Coordinates);
-            _paper.SetContent(paper, text.ToString());
+            PrintPaper(ReportPrototype, terminal, text.ToString(), ReportPrintSound);
             if (session.PrintOffset >= session.PrintTotal)
                 break;
         }
