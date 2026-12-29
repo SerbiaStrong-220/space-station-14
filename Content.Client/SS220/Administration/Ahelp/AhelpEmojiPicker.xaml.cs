@@ -27,7 +27,8 @@ public sealed partial class AhelpEmojiPicker : Popup
                      .OrderBy(emoji => emoji.ID, StringComparer.OrdinalIgnoreCase))
         {
             var button = new AhelpEmojiButton(emoji, _resources);
-            button.OnPressed += _ => EmojiSelected?.Invoke(emoji.Shortcode);
+            var shortcode = emoji.Shortcode;
+            button.OnPressed += _ => EmojiSelected?.Invoke(shortcode);
             EmojiGrid.AddChild(button);
         }
     }
