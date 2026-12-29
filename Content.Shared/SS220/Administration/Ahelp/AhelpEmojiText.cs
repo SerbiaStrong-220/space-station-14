@@ -101,7 +101,8 @@ public static class AhelpEmojiText
         IPrototypeManager prototypes,
         [NotNullWhen(true)] out AhelpEmojiPrototype? emoji)
     {
-        if (match.Groups["shortcode"] is { Success: true } code)
+        var code = match.Groups["shortcode"];
+        if (code.Success)
             return prototypes.TryIndex(code.Value, out emoji);
 
         // Discord names are not unique. Resolve native Discord tokens by their snowflake ID.
