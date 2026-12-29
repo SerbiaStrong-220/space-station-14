@@ -27,7 +27,6 @@ public enum PersonalBankAction : byte
     Eject,
     Logout,
     Transfer,
-    Deposit,
     Withdraw,
     History,
     Print,
@@ -55,7 +54,7 @@ public sealed class PersonalBankRequest(int token, PersonalBankAction action, st
 [Serializable, NetSerializable]
 public sealed class PersonalBankView(PersonalBankMode mode, bool online, int token, bool cardInserted, bool cardRecognized, bool replacementAllowed, bool manualClaimAllowed,
     BankAccountView? account, BankAuditView[] history, int offset, int historyCount, string invoiceId, string invoiceName,
-    int invoiceAmount, bool printMore, string status) : BoundUserInterfaceMessage
+    int invoiceAmount, bool canCancelInvoice, bool printMore, string status) : BoundUserInterfaceMessage
 {
     public readonly PersonalBankMode Mode = mode;
     public readonly bool Online = online;
@@ -71,6 +70,7 @@ public sealed class PersonalBankView(PersonalBankMode mode, bool online, int tok
     public readonly string InvoiceId = invoiceId;
     public readonly string InvoiceName = invoiceName;
     public readonly int InvoiceAmount = invoiceAmount;
+    public readonly bool CanCancelInvoice = canCancelInvoice;
     public readonly bool PrintMore = printMore;
     public readonly string Status = status;
 }

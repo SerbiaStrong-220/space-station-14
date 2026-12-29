@@ -86,6 +86,8 @@ public sealed partial class BankConsoleWindow : FancyWindow
         }
 
         SetOnline(false);
+        ConnectionStatus.Text = Loc.GetString("bank-personal-awaiting");
+        ConnectionStatus.FontColorOverride = Color.White;
     }
 
     private void ResetPin()
@@ -116,7 +118,7 @@ public sealed partial class BankConsoleWindow : FancyWindow
     private void SetOnline(bool online)
     {
         _online = online;
-        ConnectionStatus.Text = Loc.GetString(online ? "bank-online" : "bank-offline");
+        ConnectionStatus.Text = Loc.GetString(online ? "bank-online" : "bank-offline-short");
         ConnectionStatus.FontColorOverride = online ? Color.White : Color.OrangeRed;
         TransferButton.Disabled = FreezeButton.Disabled = UnfreezeButton.Disabled = !online;
         CreateButton.Disabled = !online || _pin.Length != BankingCredentials.PinDigits;
@@ -127,7 +129,7 @@ public sealed partial class BankConsoleWindow : FancyWindow
     {
         _token = view.Token;
         SetOnline(view.Online);
-        OperationStatus.Text = string.IsNullOrEmpty(view.Status) ? "" : Loc.GetString(view.Status);
+        OperationStatus.Text = string.IsNullOrEmpty(view.Status) || view.Status == "bank-offline" ? "" : Loc.GetString(view.Status);
 
         if (view.Page != _page || Tabs.CurrentTab == 1)
             return;

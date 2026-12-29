@@ -39,12 +39,8 @@ public sealed partial class StationBankSystem
         foreach (var account in ledger.Accounts.Values)
         {
             if (account.Kind != BankAccountKind.Personal)
-                text.AppendLine($"{account.Id}: {account.Balance} ({Loc.GetString(account.Frozen ? "bank-frozen" : "bank-active")})");
+                text.AppendLine($"{account.Id}: {GetAccountBalance((station, ledger), account)} ({Loc.GetString(account.Frozen ? "bank-frozen" : "bank-active")})");
         }
-
-        if (TryComp<Content.Shared.Cargo.Components.StationBankAccountComponent>(station, out var cargo) &&
-            _cargo.TryGetAccount((station, cargo), CargoBudget, out var funds))
-            text.AppendLine($"CARGO-PROCUREMENT: {funds}");
 
         foreach (var (job, rate) in config.Salaries)
             text.AppendLine($"{job.Id}: {ledger.SalaryOverrides.GetValueOrDefault(job, rate)}");
@@ -99,14 +95,11 @@ public sealed partial class StationBankSystem
             return false;
 
         var ledger = EnsureLedger(station);
-        if (!TryGetBudget(ledger, target, out var account, out var current))
+        if (!TryGetBudget(ledger, target, out var account, out _))
             return false;
 
-        var result = (long) current + delta;
-        if (result is < 0 or > MaxBalance)
+        if (!TryAdjustAccountBalance(ledger, account, delta))
             return false;
-
-        SetBudget(ledger, account, (int) result);
         SystemAudit(ledger, BankOperation.Funding, delta > 0 ? "NT" : target, delta > 0 ? target : "NT", Math.Abs(delta),
             source: delta < 0 ? account : null, target: delta > 0 ? account : null, operatorName: operatorName + ": " + reason);
         RefreshStationConsoles(station);
@@ -115,23 +108,23 @@ public sealed partial class StationBankSystem
 
     public bool TryTransferOperatingBudget(EntityUid station, string source, string target, int amount, string operatorName, string reason)
     {
-        if (amount <= 0 || source.Equals(target, StringComparison.OrdinalIgnoreCase) || !IsOnline(station))
+        if (amount <= 0 || amount > MaxBalance || source.Equals(target, StringComparison.OrdinalIgnoreCase) || !IsOnline(station))
             return false;
 
         var ledger = EnsureLedger(station);
         if (!TryGetBudget(ledger, source, out var sourceAccount, out var sourceBalance) ||
             !TryGetBudget(ledger, target, out var targetAccount, out var targetBalance) ||
-            amount > sourceBalance || amount > MaxBalance - targetBalance)
+            amount > sourceBalance || targetBalance > MaxBalance - (long) amount)
             return false;
 
-        SetBudget(ledger, sourceAccount, sourceBalance - amount);
-        SetBudget(ledger, targetAccount, targetBalance + amount);
+        if (!TryMoveAccountFunds(ledger, sourceAccount, targetAccount, sourceBalance, targetBalance, amount))
+            return false;
         SystemAudit(ledger, BankOperation.Transfer, source, target, amount, sourceAccount, targetAccount, operatorName + ": " + reason);
         RefreshStationConsoles(station);
         return true;
     }
 
-    private static bool TryGetBudget(Entity<StationBankLedgerComponent> ledger, string id, out BankAccount? account, out int balance)
+    private bool TryGetBudget(Entity<StationBankLedgerComponent> ledger, string id, out BankAccount? account, out int balance)
     {
         account = null;
         balance = ledger.Comp.PayrollReserve;
@@ -141,15 +134,6 @@ public sealed partial class StationBankSystem
         if (!ledger.Comp.Accounts.TryGetValue(id, out account) || account.Frozen || account.Kind == BankAccountKind.Personal)
             return false;
 
-        balance = account.Balance;
-        return true;
-    }
-
-    private static void SetBudget(Entity<StationBankLedgerComponent> ledger, BankAccount? account, int value)
-    {
-        if (account == null)
-            ledger.Comp.PayrollReserve = value;
-        else
-            account.Balance = value;
+        return TryGetAccountBalance(ledger, account, out balance);
     }
 }

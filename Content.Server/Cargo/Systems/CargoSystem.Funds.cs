@@ -1,9 +1,12 @@
 using System.Linq;
 using Content.Shared.Cargo.Components;
+using Content.Shared.Cargo.Prototypes;
+using Robust.Shared.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
 using Content.Shared.IdentityManagement;
+using Content.Shared.SS220.Banking;
 using Content.Shared.UserInterface;
 
 namespace Content.Server.Cargo.Systems;
@@ -46,7 +49,40 @@ public sealed partial class CargoSystem
         }
 
         ent.Comp.NextAccountActionTime = Timing.CurTime + ent.Comp.AccountActionDelay;
-        UpdateBankAccount((station, bank), -args.Amount,  ent.Comp.Account, dirty: false);
+        //SS220-station-economy-integration begin
+        if (!CanUseStationBankFunds(station, args.Actor, ent.Comp.Account, args.Account, args.Amount))
+        {
+            PlayDenySound(ent, ent.Comp);
+            return;
+        }
+
+        if (!TryGetAccount((station, bank), ent.Comp.Account, out var sourceBalance) || sourceBalance < args.Amount)
+            return;
+
+        if (args.Account is { } target)
+        {
+            if (!TryGetAccount((station, bank), target, out var balance) || (long) balance + args.Amount > int.MaxValue)
+                return;
+
+            UpdateBankAccount((station, bank), args.Amount,
+                new Dictionary<ProtoId<CargoAccountPrototype>, double>
+                {
+                    [ent.Comp.Account] = -1,
+                    [target] = 1
+                });
+        }
+        else
+        {
+            UpdateBankAccount((station, bank), -args.Amount, ent.Comp.Account);
+            if (!TryDispenseStationCash(ent, args.Amount))
+            {
+                UpdateBankAccount((station, bank), args.Amount, ent.Comp.Account);
+                ConsolePopup(args.Actor, Loc.GetString("bank-invalid-operation"));
+                PlayDenySound(ent, ent.Comp);
+                return;
+            }
+        }
+        //SS220-station-economy-integration end
         _audio.PlayPvs(ApproveSound, ent);
 
         var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(ent, args.Actor);
@@ -55,8 +91,10 @@ public sealed partial class CargoSystem
         var ourAccount = _protoMan.Index(ent.Comp.Account);
         if (args.Account == null)
         {
-            var stackPrototype = _protoMan.Index(ent.Comp.CashType);
-            _stack.SpawnAtPosition(args.Amount, stackPrototype, Transform(ent).Coordinates);
+            //SS220-station-economy-integration begin
+            RecordNativeBudgetOperation(station, ent, args.Actor, BankOperation.Withdraw, args.Amount,
+                source: ent.Comp.Account, targetLabel: Loc.GetString("bank-paper-cash"));
+            //SS220-station-economy-integration end
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
@@ -71,7 +109,10 @@ public sealed partial class CargoSystem
         else
         {
             var otherAccount = _protoMan.Index(args.Account.Value);
-            UpdateBankAccount((station, bank), args.Amount, args.Account.Value);
+            //SS220-station-economy-integration begin
+            RecordNativeBudgetOperation(station, ent, args.Actor, BankOperation.Transfer, args.Amount,
+                source: ent.Comp.Account, target: args.Account.Value);
+            //SS220-station-economy-integration end
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
@@ -116,11 +157,14 @@ public sealed partial class CargoSystem
         var differs = false;
         foreach (var (account, percent) in args.Percents)
         {
-            if (percent != (int) Math.Round(bank.RevenueDistribution[account] * 100))
-            {
+            //SS220-station-economy-integration begin
+            if (percent is < 0 or > 100 || !_allowPrimaryAccountAllocation && account == bank.PrimaryAccount ||
+                !bank.RevenueDistribution.TryGetValue(account, out var previous))
+                return;
+
+            if (percent != (int) Math.Round(previous * 100))
                 differs = true;
-                break;
-            }
+            //SS220-station-economy-integration end
         }
         differs = differs || args.PrimaryCut != bank.PrimaryCut || args.LockboxCut != bank.LockboxCut;
 

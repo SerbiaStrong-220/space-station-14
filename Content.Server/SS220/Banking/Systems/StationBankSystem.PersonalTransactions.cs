@@ -2,12 +2,12 @@
 
 using System.Text;
 using Content.Server.SS220.Banking.Components;
+using Content.Server.SS220.Economy.CashStacks;
 using Content.Server.Stack;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Access;
 using Content.Shared.SS220.Banking;
 using Content.Shared.Stacks;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Banking.Systems;
@@ -18,10 +18,11 @@ public sealed partial class StationBankSystem
     private const int PrintSheetCharacters = 18000;
     private const int MaxSheetsPerPrint = 8;
     [Dependency] private StackSystem _bankStacks = default!;
+    [Dependency] private CashStackSystem _cashStacks = default!;
 
-    private string Deposit(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor, BankAccount account)
+    private string Deposit(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor, BankAccount account, EntityUid used)
     {
-        if (!_hands.TryGetActiveItem(actor, out var item) || TerminatingOrDeleted(item.Value) || EntityManager.IsQueuedForDeletion(item.Value) ||
+        if (!_hands.TryGetActiveItem(actor, out var item) || item != used || TerminatingOrDeleted(item.Value) || EntityManager.IsQueuedForDeletion(item.Value) ||
             !_actionBlocker.CanUseHeldEntity(actor, item.Value))
             return "bank-cash-required";
 
@@ -52,43 +53,11 @@ public sealed partial class StationBankSystem
         if (amount > account.Balance)
             return "bank-insufficient-funds";
 
-        var coordinates = Transform(terminal).Coordinates;
-        if (!coordinates.IsValid(EntityManager) || Transform(terminal).MapID == MapId.Nullspace)
-            return "bank-invalid-operation";
-
-        // Reserve funds before spawning. A partial failed payout is removed and the debit rolled back.
+        // Reserve funds before dispensing; the shared payout service cleans up a failed partial issue.
         account.Balance -= amount;
-        var issued = new List<EntityUid>();
-        try
+        if (!_cashStacks.TryPay(amount, Transform(terminal).Coordinates))
         {
-            if (amount > BankCertificateSystem.PhysicalCashLimit)
-            {
-                issued = _certificates.Issue(amount, coordinates);
-                if (issued.Count == 0)
-                {
-                    account.Balance += amount;
-                    return "bank-invalid-operation";
-                }
-            }
-            else
-            {
-                var remaining = amount;
-                var max = Math.Clamp(_prototypes.Index(RealCredits).MaxCount ?? 1000, 1, 1000);
-                while (remaining > 0)
-                {
-                    var size = Math.Min(remaining, max);
-                    issued.Add(_bankStacks.SpawnAtPosition(size, RealCredits, coordinates));
-                    remaining -= size;
-                }
-            }
-        }
-        catch (Exception exception)
-        {
-            foreach (var item in issued)
-                QueueDel(item);
-
             account.Balance += amount;
-            Log.Error($"Bank withdrawal failed at {ToPrettyString(terminal)}: {exception}");
             return "bank-invalid-operation";
         }
 
@@ -107,7 +76,7 @@ public sealed partial class StationBankSystem
         if (amount <= 0 || amount > MaxBalance)
             return "bank-invalid-amount";
 
-        if (InvoiceActive(terminal.Comp, ledger.Owner) && terminal.Comp.InvoiceCreator != creator.Id)
+        if (InvoiceActive(terminal.Comp, ledger.Owner))
             return "bank-invoice-busy";
 
         if (string.IsNullOrEmpty(destination))
@@ -176,6 +145,7 @@ public sealed partial class StationBankSystem
             ("time", entry.Time.ToString(@"hh\:mm\:ss")), ("payer", Escape(payer.Id)),
             ("recipient", Escape(recipient.Name)), ("account", Escape(recipient.Id)), ("amount", amount));
         PrintPaper(ReceiptPrototype, terminal, receipt, ReceiptPrintSound);
+        _bankAudio.PlayPvs(PaymentSuccessSound, terminal);
         return result;
     }
 
@@ -214,7 +184,7 @@ public sealed partial class StationBankSystem
             }
 
             text.AppendLine(Loc.GetString("bank-personal-paper-progress", ("printed", session.PrintOffset), ("total", session.PrintTotal)));
-            PrintPaper(ReportPrototype, terminal, text.ToString(), ReportPrintSound);
+            PrintPaper(ReportPrototype, terminal, text.ToString(), sheet == 0 ? ReportPrintSound : null);
             if (session.PrintOffset >= session.PrintTotal)
                 break;
         }

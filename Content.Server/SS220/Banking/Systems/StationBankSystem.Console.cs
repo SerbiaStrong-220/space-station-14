@@ -5,6 +5,7 @@ using Content.Server.Destructible;
 using Content.Server.Power.Components;
 using Content.Server.Popups;
 using Content.Server.SS220.Banking.Components;
+using Content.Shared.Examine;
 using Content.Shared.Access;
 using Content.Shared.Access.Systems;
 using Content.Shared.ActionBlocker;
@@ -30,6 +31,7 @@ public sealed partial class StationBankSystem
     private void InitializeConsole()
     {
         SubscribeLocalEvent<BankConsoleComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
+        SubscribeLocalEvent<BankConsoleComponent, ExaminedEvent>(OnBankConsoleExamined);
         SubscribeLocalEvent<BankConsoleComponent, BoundUserInterfaceMessageAttempt>(OnMessageAttempt);
         SubscribeLocalEvent<BankConsoleComponent, BoundUIOpenedEvent>(OnOpened);
         SubscribeLocalEvent<BankConsoleComponent, BoundUIClosedEvent>(OnClosed);
@@ -64,6 +66,21 @@ public sealed partial class StationBankSystem
         return _actionBlocker.CanInteract(actor, console) && _interaction.InRangeUnobstructed(actor, console);
     }
 
+    private void OnBankConsoleExamined(Entity<BankConsoleComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange)
+            return;
+
+        if (_station.GetOwningStation(ent.Owner) is not { } station)
+        {
+            args.PushText(Loc.GetString("bank-console-no-station"));
+            return;
+        }
+
+        args.PushText(Loc.GetString("bank-console-station", ("station", MetaData(station).EntityName)));
+        args.PushText(Loc.GetString(IsOnline(station) ? "bank-online" : "bank-offline-short"));
+    }
+
     private void OnOpenAttempt(Entity<BankConsoleComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
         if (args.Cancelled || CanUse(ent, args.User))
@@ -94,11 +111,13 @@ public sealed partial class StationBankSystem
             return;
         }
 
-        ent.Comp.Sessions[args.Actor] = new BankConsoleSession
+        var session = new BankConsoleSession
         {
             Station = _station.GetOwningStation(ent.Owner),
             Token = NewToken()
         };
+        ent.Comp.Sessions[args.Actor] = session;
+        SendPage(ent, args.Actor, session);
     }
 
     private void OnClosed(Entity<BankConsoleComponent> ent, ref BoundUIClosedEvent args)
@@ -245,7 +264,7 @@ public sealed partial class StationBankSystem
                         continue;
 
                     if (total >= session.Offset && accounts.Count < PageSize)
-                        accounts.Add(new BankAccountView(account.Id, account.Name, account.Kind, account.Balance, account.Frozen));
+                        accounts.Add(CreateAccountView(ledger, account));
 
                     total++;
                 }
@@ -255,8 +274,7 @@ public sealed partial class StationBankSystem
                 if (!ledger.Comp.Accounts.TryGetValue(session.Filter, out var accountHistory))
                     break;
 
-                accounts.Add(new BankAccountView(accountHistory.Id, accountHistory.Name, accountHistory.Kind,
-                    accountHistory.Balance, accountHistory.Frozen));
+                accounts.Add(CreateAccountView(ledger, accountHistory));
                 total = accountHistory.History.Count;
                 for (var i = session.Offset; i < total && audit.Count < PageSize; i++)
                     audit.Add(ledger.Comp.Audit[accountHistory.History[total - i - 1]]);

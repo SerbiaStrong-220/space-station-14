@@ -60,7 +60,7 @@ public sealed partial class StationBankSystem
         SystemAudit(ledger, BankOperation.Funding, "NT", "PAYROLL", ledger.Comp.PayrollReserve);
         foreach (var (id, value) in config.Grants)
         {
-            if (!ledger.Comp.Accounts.TryGetValue(id, out var account) || account.Kind == BankAccountKind.Personal)
+            if (!ledger.Comp.Accounts.TryGetValue(id, out var account) || account.Kind == BankAccountKind.Personal || account.NativeAccount != null)
                 continue;
 
             account.Balance = Math.Clamp(value, 0, MaxBalance);

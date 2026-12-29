@@ -32,6 +32,7 @@ public sealed partial class StationBankSystem
         SubscribeLocalEvent<PersonalBankTerminalComponent, PersonalBankRequest>(OnPersonalRequest);
         SubscribeLocalEvent<PersonalBankTerminalComponent, EntInsertedIntoContainerMessage>(OnBankCardInserted);
         SubscribeLocalEvent<PersonalBankTerminalComponent, EntRemovedFromContainerMessage>(OnBankCardRemoved);
+        InitializeBankInteractions();
     }
 
     private bool CanUseTerminal(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
@@ -293,7 +294,7 @@ public sealed partial class StationBankSystem
             return;
 
         if (status is "bank-report-printed" or "bank-print-more" || status == "bank-operation-success" &&
-            args.Action is PersonalBankAction.Deposit or PersonalBankAction.Withdraw or PersonalBankAction.Transfer or
+            args.Action is PersonalBankAction.Withdraw or PersonalBankAction.Transfer or
                 PersonalBankAction.Pay or PersonalBankAction.ReplaceCard or PersonalBankAction.ClaimAccount)
             RefreshStationConsoles(station, exceptConsole: terminal.Owner, exceptActor: session.Actor);
     }
@@ -352,7 +353,6 @@ public sealed partial class StationBankSystem
         {
             PersonalBankAction.Transfer when terminal.Comp.Mode != PersonalBankMode.Payment =>
                 Transfer(ledger, terminal, session.Actor, account.Id, args.Target, args.Amount),
-            PersonalBankAction.Deposit when terminal.Comp.Mode == PersonalBankMode.Atm => Deposit(ledger, terminal, session.Actor, account),
             PersonalBankAction.Withdraw when terminal.Comp.Mode == PersonalBankMode.Atm => Withdraw(ledger, terminal, session.Actor, account, args.Amount),
             PersonalBankAction.SetInvoice when terminal.Comp.Mode == PersonalBankMode.Payment => SetInvoice(ledger, terminal, session, account, args.Target, args.Amount),
             PersonalBankAction.ClearInvoice when terminal.Comp.Mode == PersonalBankMode.Payment && terminal.Comp.InvoiceCreator == account.Id => ClearInvoice(terminal.Comp),
@@ -464,6 +464,7 @@ public sealed partial class StationBankSystem
         session.LastBalance = account?.Balance ?? 0;
         session.LastHistoryCount = account?.History.Count ?? 0;
         session.LastFrozen = account?.Frozen ?? false;
+        session.LastInvoiceAmount = invoiceAmount;
         session.LastCardRecognized = recognized;
         session.LastReplacementAllowed = replace;
         session.LastClaimAllowed = claim;
@@ -471,6 +472,7 @@ public sealed partial class StationBankSystem
             new PersonalBankView(terminal.Comp.Mode, online, session.Token, card != null, recognized, replace,
                 claim, view, history.ToArray(),
                 session.Offset, account?.History.Count ?? 0, invoiceId, invoiceName, invoiceAmount,
+                invoiceAmount > 0 && account?.Id == terminal.Comp.InvoiceCreator,
                 session.PrintOffset < session.PrintTotal, online ? status : "bank-offline"), session.Actor);
     }
 
@@ -509,6 +511,8 @@ public sealed partial class StationBankSystem
                 SendPersonalView((uid, terminal), session, bankOnline: online);
             else if (online && session.AccountId != null && _timing.CurTime >= session.AuthUntil)
                 SendPersonalView((uid, terminal), session, "bank-session-expired", true);
+            else if (online && session.LastInvoiceAmount > 0 && lastStation is { } invoiceStation && !InvoiceActive(terminal, invoiceStation))
+                SendPersonalView((uid, terminal), session, bankOnline: true);
         }
     }
 

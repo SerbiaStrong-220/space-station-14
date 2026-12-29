@@ -58,8 +58,7 @@
             <BoxContainer Name="CashPanel" Orientation="Vertical" SeparationOverride="5">
                 <Label Text="{Loc bank-cash-heading}" StyleClasses="LabelHeading"/>
                 <BoxContainer SeparationOverride="6">
-                    <Button Name="Deposit" Text="{Loc bank-deposit-held}" ToolTip="{Loc bank-deposit-hint}" HorizontalExpand="True"/>
-                    <LineEdit Name="WithdrawAmount" PlaceHolder="{Loc bank-amount}" SetWidth="110"/>
+                    <LineEdit Name="WithdrawAmount" PlaceHolder="{Loc bank-amount}" HorizontalExpand="True"/>
                     <Button Name="Withdraw" Text="{Loc bank-withdraw}"/>
                 </BoxContainer>
             </BoxContainer>

@@ -30,13 +30,23 @@ public sealed partial class StationBankSystem
         // The certificate service reserves the physical entity before invoking its single-use credit callback.
         _certificates.TryRedeemCertificate(uid, amount =>
         {
-            if (account.Balance > MaxBalance - amount)
+            if (!TryGetAccountBalance(ledger, account, out var balance))
+            {
+                status = "bank-account-missing";
+                return false;
+            }
+
+            if (balance > MaxBalance - amount)
             {
                 status = "bank-balance-limit";
                 return false;
             }
 
-            account.Balance += amount;
+            if (!TryAdjustAccountBalance(ledger, account, amount))
+            {
+                status = "bank-invalid-operation";
+                return false;
+            }
             Audit(ledger, terminal, actor, BankOperation.Redeem, target: account, amount: amount,
                 reference: Loc.GetString("bank-paper-certificate"));
             status = "bank-operation-success";

@@ -30,7 +30,6 @@
           Empty: { visible: false }
   - type: PowerCellDraw
     drawRate: 1
-    useCharge: 2
   - type: ItemSlots
     slots:
       cell_slot:
@@ -38,6 +37,8 @@
         startingItem: PowerCellSmall
       bank-card:
         name: bank-card-slot
+        insertOnInteract: false
+        priority: 2
         insertSound: /Audio/Machines/id_insert.ogg
         ejectSound: /Audio/Machines/id_swipe.ogg
         swap: false
@@ -71,6 +72,8 @@
         name: power-cell-slot-component-slot-name-default
       bank-card:
         name: bank-card-slot
+        insertOnInteract: false
+        priority: 2
         insertSound: /Audio/Machines/id_insert.ogg
         ejectSound: /Audio/Machines/id_swipe.ogg
         swap: false

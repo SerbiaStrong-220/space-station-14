@@ -3,8 +3,6 @@
 using Content.Server.Cargo.Systems;
 using Content.Server.GameTicking;
 using Content.Server.SS220.Banking.Components;
-using Content.Shared.Cargo.Components;
-using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -17,7 +15,6 @@ namespace Content.Server.SS220.Banking.Systems;
 
 public sealed partial class StationBankSystem
 {
-    private static readonly ProtoId<CargoAccountPrototype> CargoBudget = "Cargo";
     [Dependency] private CargoSystem _cargo = default!;
     private TimeSpan _nextBankMaintenance;
 
@@ -30,6 +27,7 @@ public sealed partial class StationBankSystem
 
         _nextBankMaintenance = now + TimeSpan.FromSeconds(1);
         MaintainPersonalSessions();
+        RefreshNativeBalances();
         if (_ticker.RunLevel != GameRunLevel.InRound)
             return;
 
@@ -58,8 +56,8 @@ public sealed partial class StationBankSystem
         var normal = new List<PayrollEntry>();
         var cargo = new List<PayrollEntry>();
         var cargoBudget = 0;
-        var hasCargo = TryComp<StationBankAccountComponent>(ledger, out var cargoBank) &&
-                       _cargo.TryGetAccount((ledger.Owner, cargoBank), CargoBudget, out cargoBudget);
+        ledger.Comp.Accounts.TryGetValue("CARGO", out var cargoAccount);
+        var hasCargo = cargoAccount is { Frozen: false } && TryGetAccountBalance(ledger, cargoAccount, out cargoBudget);
         cargoBudget = Math.Max(0, cargoBudget);
         var seenUsers = new HashSet<Robust.Shared.Network.NetUserId>();
         var employees = AllEntityQuery<PersonalBankAccountComponent, MindComponent>();
@@ -80,18 +78,18 @@ public sealed partial class StationBankSystem
             if (amount <= 0)
                 continue;
 
-            (isCargo ? cargo : normal).Add(new PayrollEntry(account, amount));
+            (isCargo ? cargo : normal).Add(new PayrollEntry(account, mind.OwnedEntity!.Value, amount));
         }
 
         // The entire batch is computed from each source's original balance. Insufficient funds are shared proportionally.
         var normalTotal = AllocatePayroll(normal, ledger.Comp.PayrollReserve);
         var cargoTotal = AllocatePayroll(cargo, cargoBudget);
-        if (cargoTotal > 0 && (!hasCargo || !_cargo.TryAdjustBankAccount((ledger.Owner, cargoBank), CargoBudget, -cargoTotal)))
+        if (cargoTotal > 0 && (!hasCargo || !TryAdjustAccountBalance(ledger, cargoAccount, -cargoTotal)))
             cargo.Clear();
 
         ledger.Comp.PayrollReserve -= normalTotal;
         CreditPayroll(ledger, normal, "PAYROLL");
-        CreditPayroll(ledger, cargo, "CARGO-PROCUREMENT");
+        CreditPayroll(ledger, cargo, "CARGO", cargoAccount);
         RefreshStationConsoles(ledger.Owner);
     }
 
@@ -126,7 +124,7 @@ public sealed partial class StationBankSystem
         return distributed;
     }
 
-    private void CreditPayroll(Entity<StationBankLedgerComponent> ledger, List<PayrollEntry> entries, string source)
+    private void CreditPayroll(Entity<StationBankLedgerComponent> ledger, List<PayrollEntry> entries, string source, BankAccount? sourceAccount = null)
     {
         foreach (var entry in entries)
         {
@@ -134,13 +132,15 @@ public sealed partial class StationBankSystem
                 continue;
 
             entry.Account.Balance += entry.Amount;
-            SystemAudit(ledger, BankOperation.Salary, source, entry.Account.Id, entry.Amount, target: entry.Account);
+            SystemAudit(ledger, BankOperation.Salary, source, entry.Account.Id, entry.Amount, source: sourceAccount, target: entry.Account);
+            _popup.PopupEntity(Loc.GetString("bank-salary-paid", ("amount", entry.Amount)), entry.Body, entry.Body);
         }
     }
 
-    private sealed class PayrollEntry(BankAccount account, int amount)
+    private sealed class PayrollEntry(BankAccount account, EntityUid body, int amount)
     {
         public readonly BankAccount Account = account;
+        public readonly EntityUid Body = body;
         public int Amount = amount;
     }
 }

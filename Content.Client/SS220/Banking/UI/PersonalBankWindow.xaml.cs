@@ -41,7 +41,6 @@ public sealed partial class PersonalBankWindow : FancyWindow
         Replace.OnPressed += _ => Authenticate(PersonalBankAction.ReplaceCard);
         Claim.OnPressed += _ => Authenticate(PersonalBankAction.ClaimAccount);
         Transfer.OnPressed += _ => RequestAmount(PersonalBankAction.Transfer, TransferAmount, Recipient.Text);
-        Deposit.OnPressed += _ => Request(PersonalBankAction.Deposit);
         Withdraw.OnPressed += _ => RequestAmount(PersonalBankAction.Withdraw, WithdrawAmount);
         Print.OnPressed += _ => Request(PersonalBankAction.Print);
         Previous.OnPressed += _ => Request(PersonalBankAction.History, offset: Math.Max(0, _offset - PageSize));
@@ -170,9 +169,10 @@ public sealed partial class PersonalBankWindow : FancyWindow
         TransferPanel.Visible = view.Mode != PersonalBankMode.Payment;
         Transfer.Disabled = !canTransact;
         CashPanel.Visible = view.Mode == PersonalBankMode.Atm;
-        Deposit.Disabled = Withdraw.Disabled = !canTransact;
+        Withdraw.Disabled = !canTransact;
         MerchantPanel.Visible = view.Mode == PersonalBankMode.Payment;
-        SetInvoice.Disabled = CancelInvoice.Disabled = !canTransact;
+        SetInvoice.Disabled = !canTransact || view.InvoiceAmount > 0;
+        CancelInvoice.Disabled = !canTransact || !view.CanCancelInvoice;
         HistoryPanel.Visible = view.Mode != PersonalBankMode.Payment;
         Print.Visible = view.Mode == PersonalBankMode.Atm;
         Print.Text = Loc.GetString(view.PrintMore ? "bank-print-continue" : "bank-personal-print");

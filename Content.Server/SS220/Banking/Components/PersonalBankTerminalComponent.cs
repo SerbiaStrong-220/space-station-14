@@ -19,6 +19,7 @@ public sealed partial class PersonalBankTerminalComponent : Component
     public int InvoiceAmount;
     public TimeSpan InvoiceExpiry;
     public TimeSpan NextPrint;
+    public TimeSpan NextPhysicalInteraction;
     /// <summary>
     /// Endpoint authentication cooldown survives closing a session or ejecting a card.
     /// </summary>
@@ -49,6 +50,7 @@ public sealed partial class PersonalBankSessionComponent : Component
     public int LastHistoryCount;
     public bool LastFrozen;
     public bool LastOnline;
+    public int LastInvoiceAmount;
     public bool LastCardRecognized;
     public bool LastReplacementAllowed;
     public bool LastClaimAllowed;

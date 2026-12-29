@@ -2,6 +2,7 @@
 
 using Content.Server.SS220.Banking.Systems;
 using Content.Shared.SS220.Banking;
+using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -18,6 +19,7 @@ public sealed partial class StationBankLedgerComponent : Component
     public int PayrollReserve;
     public TimeSpan NextPayroll;
     public bool PayrollPaused;
+    public bool BankingInstalled;
     public int PayrollMultiplierPercent = 100;
     public int CargoPermille;
     public Dictionary<ProtoId<JobPrototype>, int> SalaryOverrides = new();
@@ -26,15 +28,19 @@ public sealed partial class StationBankLedgerComponent : Component
 /// <summary>
 /// Server-only account record; its history references entries in the station ledger.
 /// </summary>
-public sealed class BankAccount(string id, string name, BankAccountKind kind, byte[]? pinHash = null, byte[]? pinSalt = null, bool automatic = false)
+public sealed class BankAccount(string id, string name, BankAccountKind kind, byte[]? pinHash = null, byte[]? pinSalt = null, bool automatic = false, ProtoId<CargoAccountPrototype>? nativeAccount = null)
 {
     public readonly string Id = id;
     public readonly string Name = name;
     public readonly BankAccountKind Kind = kind;
     public readonly bool Automatic = automatic;
+    public readonly ProtoId<CargoAccountPrototype>? NativeAccount = nativeAccount;
     public readonly byte[]? PinHash = pinHash;
     public readonly byte[]? PinSalt = pinSalt;
     public readonly List<int> History = [];
+    /// <summary>
+    /// Local funds only. A linked supply account always reads its balance from the native cargo component.
+    /// </summary>
     public int Balance;
     public bool Frozen;
     public EntityUid? ActiveCard;

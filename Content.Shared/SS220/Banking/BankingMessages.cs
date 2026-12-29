@@ -40,7 +40,8 @@ public enum BankOperation : byte
     CardReplacement,
     PayrollSkipped,
     Administration,
-    RevokeCard
+    RevokeCard,
+    Purchase
 }
 
 [Serializable, NetSerializable]

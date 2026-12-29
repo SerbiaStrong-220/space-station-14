@@ -22,8 +22,7 @@ public sealed partial class StationBankSystem : EntitySystem
     public const int PageSize = 20;
     public const int MaxAccounts = 512;
     public const int MaxBalance = 1_000_000_000;
-    private static readonly ProtoId<DepartmentPrototype>[] Departments =
-        ["Command", "Engineering", "Medical", "Science", "Security", "Cargo", "Civilian"];
+    private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
 
     [Dependency] private StationSystem _station = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -34,6 +33,7 @@ public sealed partial class StationBankSystem : EntitySystem
 
     public override void Initialize()
     {
+        InitializeNativeAccounts();
         InitializeConsole();
         InitializeServers();
         InitializePersonalAccounts();
@@ -76,18 +76,16 @@ public sealed partial class StationBankSystem : EntitySystem
     private Entity<StationBankLedgerComponent> EnsureLedger(EntityUid station)
     {
         if (TryComp<StationBankLedgerComponent>(station, out var existing))
+        {
+            EnsureNativeAccountLinks((station, existing));
             return (station, existing);
+        }
 
         var ledger = AddComp<StationBankLedgerComponent>(station);
         ledger.Accounts.Add("STATION", new BankAccount("STATION", Loc.GetString("bank-account-station"), BankAccountKind.Station));
 
-        foreach (var department in Departments)
-        {
-            var id = department.Id.ToUpperInvariant();
-            var name = Loc.GetString(_prototypes.Index(department).Name);
-            ledger.Accounts.Add(id, new BankAccount(id, name, BankAccountKind.Department));
-        }
-
+        ledger.Accounts.Add("COMMAND", new BankAccount("COMMAND", Loc.GetString(_prototypes.Index(CommandDepartment).Name), BankAccountKind.Department));
+        EnsureNativeAccountLinks((station, ledger));
         InitializeFunding((station, ledger));
         return (station, ledger);
     }
@@ -144,7 +142,7 @@ public sealed partial class StationBankSystem : EntitySystem
         if (!ValidId(id) || !ValidName(name) || !ValidPin(pin))
             return "bank-invalid-account";
 
-        if (ledger.Comp.Accounts.ContainsKey(id))
+        if (IsReservedAccountId(id) || ledger.Comp.Accounts.ContainsKey(id))
             return "bank-duplicate-account";
 
         if (ledger.Comp.Accounts.Count >= MaxAccounts)
@@ -174,14 +172,18 @@ public sealed partial class StationBankSystem : EntitySystem
         if (source.Frozen || target.Frozen)
             return "bank-account-frozen";
 
-        if (source.Balance < amount)
+        if (!TryGetAccountBalance(ledger, source, out var sourceBalance) || !TryGetAccountBalance(ledger, target, out var targetBalance))
+            return "bank-account-missing";
+
+        if (sourceBalance < amount)
             return "bank-insufficient-funds";
 
-        if (target.Balance > MaxBalance - amount)
+        if (targetBalance > MaxBalance - amount)
             return "bank-balance-limit";
 
-        source.Balance -= amount;
-        target.Balance += amount;
+        if (!TryMoveAccountFunds(ledger, source, target, sourceBalance, targetBalance, amount))
+            return "bank-invalid-operation";
+
         Audit(ledger, terminal, actor, operation, source, target, amount);
 
         return "bank-operation-success";
@@ -204,12 +206,12 @@ public sealed partial class StationBankSystem : EntitySystem
 
     private void Audit(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor,
         BankOperation operation, BankAccount? source = null, BankAccount? target = null, int amount = 0,
-        string? reference = null)
+        string? reference = null, string? targetReference = null)
     {
         var index = ledger.Comp.Audit.Count;
         var entry = new BankAuditView(index + 1, _ticker.RoundDuration(), operation,
             Identity.Name(actor, EntityManager), MetaData(terminal).EntityName,
-            source?.Id ?? reference ?? "", target?.Id ?? "", amount);
+            source?.Id ?? reference ?? "", target?.Id ?? targetReference ?? "", amount);
 
         AppendAudit(ledger, entry, source, target);
         _adminLog.Add(LogType.Action, LogImpact.Medium,

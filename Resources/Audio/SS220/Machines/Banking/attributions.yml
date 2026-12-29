@@ -1,0 +1,4 @@
+- files: ["cashregister.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Contributed by ArcaneMusic and /tg/station contributors; converted to mono for SS220 positional audio"
+  source: "https://github.com/tgstation/tgstation/blob/cdf16d8e4bec6521d684ac7b8d7dd0b2f3ac2329/sound/effects/cashregister.ogg"

@@ -8,6 +8,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Power;
 using Content.Shared.SS220.Banking;
+using Content.Shared.Station.Components;
 using Robust.Shared.Map;
 
 namespace Content.Server.SS220.Banking.Systems;
@@ -38,10 +39,13 @@ public sealed partial class StationBankSystem
             status = "bank-server-no-power";
         else if (TryComp<DestructibleComponent>(ent, out var damage) && damage.IsBroken)
             status = "bank-server-broken";
-        else if (_station.GetOwningStation(ent.Owner) == null)
+        else if (_station.GetOwningStation(ent.Owner) is not { } station || !IsOnline(station))
             status = "bank-server-no-station";
         else
-            status = "bank-server-connected";
+        {
+            args.PushText(Loc.GetString("bank-server-connected-station", ("station", MetaData(station).EntityName)));
+            return;
+        }
 
         args.PushMarkup(Loc.GetString(status));
     }
@@ -58,6 +62,7 @@ public sealed partial class StationBankSystem
 
     private void UpdateServer(Entity<BankServerComponent> server)
     {
+        RegisterBankInstallation(server);
         if (TryComp<ApcPowerReceiverComponent>(server, out var power) &&
             TryComp(server, out TransformComponent? transform) &&
             TryComp<DestructibleComponent>(server, out var damage))
@@ -83,7 +88,32 @@ public sealed partial class StationBankSystem
             RefreshStationConsoles(station);
     }
 
-    private void OnStationGridAdded(StationGridAddedEvent args) => RefreshStationConsoles(args.Station, args.GridId);
+    private void RegisterBankInstallation(EntityUid server)
+    {
+        if (TerminatingOrDeleted(server) || !Transform(server).Anchored || _station.GetOwningStation(server) is not { } station)
+            return;
+
+        if (TerminatingOrDeleted(station) || !HasComp<StationDataComponent>(station))
+            return;
+
+        if (TryComp<StationBankLedgerComponent>(station, out var ledger) && ledger.BankingInstalled)
+            return;
+
+        // Once installed, the bank cannot be bypassed by removing the last physical server.
+        EnsureLedger(station).Comp.BankingInstalled = true;
+    }
+
+    private void OnStationGridAdded(StationGridAddedEvent args)
+    {
+        var servers = EntityQueryEnumerator<BankServerComponent, TransformComponent>();
+        while (servers.MoveNext(out var uid, out _, out var transform))
+        {
+            if (transform.GridUid == args.GridId && transform.Anchored)
+                RegisterBankInstallation(uid);
+        }
+
+        RefreshStationConsoles(args.Station, args.GridId);
+    }
 
     private void OnStationGridRemoved(StationGridRemovedEvent args) => RefreshStationConsoles(args.Station, args.GridId);
 }

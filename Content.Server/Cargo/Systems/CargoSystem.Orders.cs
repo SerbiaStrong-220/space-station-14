@@ -6,6 +6,7 @@ using Content.Server.SS220.Banking.Systems;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
+using Content.Shared.SS220.Banking;
 using Content.Shared.Cargo.Events;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Database;
@@ -44,40 +45,73 @@ namespace Content.Server.Cargo.Systems
 
         private void OnInteractUsingCash(EntityUid uid, CargoOrderConsoleComponent component, ref InteractUsingEvent args)
         {
+            //SS220-station-economy-integration begin
+            if (args.Handled || TerminatingOrDeleted(args.Used) || EntityManager.IsQueuedForDeletion(args.Used))
+                return;
+            //SS220-station-economy-integration end
+
             var price = _pricing.GetPrice(args.Used);
 
-            if (price == 0)
+            if (!double.IsFinite(price) || price < 1 || price > int.MaxValue) //SS220-station-economy-integration
                 return;
 
-            var stationUid = _station.GetOwningStation(args.Used);
+            var stationUid = _station.GetOwningStation(uid); //SS220-station-economy-integration
 
             if (!TryComp(stationUid, out StationBankAccountComponent? bank))
                 return;
 
+            //SS220-station-economy-integration begin
+            if (!CanUseStationBankFunds(stationUid.Value, args.User, null, component.Account, (int) price) ||
+                !TryGetAccount((stationUid.Value, bank), component.Account, out var balance) || (long) balance + (int) price > int.MaxValue)
+            {
+                PlayDenySound(uid, component);
+                args.Handled = true;
+                return;
+            }
+            //SS220-station-economy-integration end
+
             _audio.PlayPvs(ApproveSound, uid);
             UpdateBankAccount((stationUid.Value, bank), (int) price, component.Account);
             QueueDel(args.Used);
+            //SS220-station-economy-integration begin
+            RecordNativeBudgetOperation(stationUid.Value, uid, args.User, BankOperation.Deposit, (int) price,
+                target: component.Account, sourceLabel: Loc.GetString("bank-paper-cash"));
+            //SS220-station-economy-integration end
             args.Handled = true;
         }
 
         // SS220-cash-certificate begin
         private void OnInteractUsingCertificate(EntityUid uid, CargoOrderConsoleComponent component, ref InteractUsingEvent args)
         {
-            if (args.Handled || _station.GetOwningStation(args.Used) is not { } stationUid ||
+            if (args.Handled || _station.GetOwningStation(uid) is not { } stationUid ||
                 !TryComp<StationBankAccountComponent>(stationUid, out var bank))
                 return;
 
             var account = component.Account;
+            if (!TryComp<BankCertificateComponent>(args.Used, out var certificate))
+                return;
+
+            if (!CanUseStationBankFunds(stationUid, args.User, null, account, certificate.Amount))
+            {
+                PlayDenySound(uid, component);
+                args.Handled = true;
+                return;
+            }
+
+            var creditedAmount = 0;
             if (!_certificates.TryRedeemCertificate(args.Used, amount =>
                 {
                     if (!bank.Accounts.TryGetValue(account, out var balance) || (long) balance + amount > int.MaxValue)
                         return false;
 
                     UpdateBankAccount((stationUid, bank), amount, account);
+                    creditedAmount = amount;
                     return true;
                 }))
                 return;
 
+            RecordNativeBudgetOperation(stationUid, uid, args.User, BankOperation.Redeem, creditedAmount,
+                target: account, sourceLabel: Loc.GetString("bank-paper-certificate"));
             _audio.PlayPvs(ApproveSound, uid);
             args.Handled = true;
         }
@@ -205,6 +239,14 @@ namespace Content.Server.Cargo.Systems
                 return;
             }
 
+            //SS220-station-economy-integration begin
+            if (!CanUseStationBankFunds(station.Value, args.Actor, order.Account))
+            {
+                PlayDenySound(uid, component);
+                return;
+            }
+            //SS220-station-economy-integration end
+
             // Invalid order
             if (!_protoMan.Resolve(order.Product, out var product))
             {
@@ -289,6 +331,10 @@ namespace Content.Server.Cargo.Systems
 
             orderDatabase.Orders[component.Account].Remove(order);
             UpdateBankAccount((station.Value, bank), -cost, order.Account);
+            //SS220-station-economy-integration begin
+            RecordNativeBudgetOperation(station.Value, uid, args.Actor, BankOperation.Purchase, cost,
+                source: order.Account, targetLabel: Loc.GetString(product.Name));
+            //SS220-station-economy-integration end
             UpdateOrders(station.Value);
         }
 

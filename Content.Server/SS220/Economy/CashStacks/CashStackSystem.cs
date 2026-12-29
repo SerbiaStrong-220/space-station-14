@@ -42,11 +42,30 @@ public sealed partial class CashStackSystem : EntitySystem
         if (amount <= 0 || !coordinates.IsValid(EntityManager) || _transform.ToMapCoordinates(coordinates).MapId == MapId.Nullspace)
             return false;
 
-        if (amount > BankCertificateSystem.PhysicalCashLimit)
-            return _certificates.Issue(amount, coordinates, splitForPirateMarket).Count != 0;
+        var issued = new List<EntityUid>();
+        try
+        {
+            if (amount > BankCertificateSystem.PhysicalCashLimit)
+                return _certificates.Issue(amount, coordinates, splitForPirateMarket).Count != 0;
 
-        _stacks.SpawnMultipleAtPosition(Credit, amount, coordinates);
-        return true;
+            var maxCount = Math.Clamp(_stacks.GetMaxCount(Credit), 1, 1000);
+            while (amount > 0)
+            {
+                var count = Math.Min(amount, maxCount);
+                issued.Add(_stacks.SpawnAtPosition(count, Credit, coordinates));
+                amount -= count;
+            }
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            foreach (var item in issued)
+                QueueDel(item);
+
+            Log.Error($"Cash payout at {coordinates} failed: {exception}");
+            return false;
+        }
     }
 
     private void OnStackMapInit(Entity<CashStackNormalizerComponent> cash, ref MapInitEvent args)

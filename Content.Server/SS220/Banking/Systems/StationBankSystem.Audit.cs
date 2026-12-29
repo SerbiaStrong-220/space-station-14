@@ -48,7 +48,7 @@ public sealed partial class StationBankSystem
         foreach (var account in ledger.Comp.Accounts.Values)
         {
             ref var summary = ref summaries[(int) account.Kind];
-            summary.Balance += account.Balance;
+            summary.Balance += GetAccountBalance(ledger, account);
             summary.Count++;
             if (account.Frozen)
                 summary.Frozen++;
@@ -77,7 +77,7 @@ public sealed partial class StationBankSystem
                 continue;
 
             text.AppendLine(Loc.GetString("bank-paper-account", ("id", account.Id), ("name", Escape(account.Name)),
-                ("balance", account.Balance), ("state", Loc.GetString(account.Frozen ? "bank-frozen" : "bank-active"))));
+                ("balance", GetAccountBalance(ledger, account)), ("state", Loc.GetString(account.Frozen ? "bank-frozen" : "bank-active"))));
         }
 
         text.AppendLine();
@@ -96,11 +96,12 @@ public sealed partial class StationBankSystem
         return "bank-report-printed";
     }
 
-    private void PrintPaper(EntProtoId prototype, EntityUid terminal, string content, SoundSpecifier sound)
+    private void PrintPaper(EntProtoId prototype, EntityUid terminal, string content, SoundSpecifier? sound)
     {
         var paper = SpawnNextToOrDrop(prototype, terminal);
         _paper.SetContent(paper, content);
-        _bankAudio.PlayPvs(sound, terminal);
+        if (sound != null)
+            _bankAudio.PlayPvs(sound, terminal);
     }
 
     private string FormatPaperEntry(BankAuditView entry)

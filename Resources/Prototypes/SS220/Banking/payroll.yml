@@ -6,12 +6,6 @@
   grants:
     STATION: 10000
     COMMAND: 2000
-    ENGINEERING: 1000
-    MEDICAL: 1000
-    SCIENCE: 1000
-    SECURITY: 1000
-    CIVILIAN: 1000
-    CARGO: 0
   cargoPermille: 1
   cargoJobs: [CargoTechnician, SalvageSpecialist]
   salaries:
