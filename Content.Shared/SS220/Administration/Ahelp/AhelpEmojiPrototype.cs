@@ -12,12 +12,15 @@ public sealed partial class AhelpEmojiPrototype : IPrototype
     [IdDataField]
     public string ID { get; private set; } = default!;
 
+    /// <summary>Discord emoji name used in messages sent through the webhook.</summary>
     [DataField(required: true)]
     public string Name = default!;
 
+    /// <summary>Discord emoji ID used to distinguish emoji with the same name.</summary>
     [DataField(required: true)]
     public string DiscordId = default!;
 
+    /// <summary>Image shown in the AHelp picker and chat.</summary>
     [DataField(required: true)]
     public ResPath Texture;
 
