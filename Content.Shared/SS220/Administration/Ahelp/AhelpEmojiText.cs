@@ -63,8 +63,11 @@ public static class AhelpEmojiText
         return text[..end] + suffix;
     }
 
-    private static string Replace(string text, IPrototypeManager prototypes,
-        Func<AhelpEmojiPrototype, string> replacement, int maxReplacements = int.MaxValue)
+    private static string Replace(
+        string text,
+        IPrototypeManager prototypes,
+        Func<AhelpEmojiPrototype, string> replacement,
+        int maxReplacements = int.MaxValue)
     {
         var match = EmojiTokens.Match(text);
         var start = 0;
