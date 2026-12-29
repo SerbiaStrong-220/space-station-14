@@ -1397,6 +1397,7 @@
 # Terrain
 - type: tile
   id: FloorAsphalt
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asphalt
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/Planet/Concrete/asphalt.png
@@ -1421,6 +1422,7 @@
 
 - type: tile
   id: FloorGrass
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-planet-grass-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/grass.png
@@ -1434,6 +1436,7 @@
 
 - type: tile
   id: FloorGrassJungle
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-jungle-grass-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/grassjungle.png
@@ -1447,6 +1450,7 @@
 
 - type: tile
   id: FloorGrassDark
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-dark-grass-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/grassdark.png
@@ -1465,6 +1469,7 @@
 
 - type: tile
   id: FloorGrassLight
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-light-grass-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/grasslight.png
@@ -1483,6 +1488,7 @@
 
 - type: tile
   id: FloorDirt
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-dirt-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/dirt.png
@@ -1503,6 +1509,7 @@
 
 - type: tile
   id: FloorAsteroidSandBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-sand-borderless
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/Asteroid/asteroid.png
@@ -1546,6 +1553,7 @@
 
 - type: tile
   id: FloorAsteroidSandDugBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-sand-borderless
   sprite: /Textures/Tiles/Asteroid/asteroid_dug.png
   baseTurf: Space
@@ -1573,6 +1581,7 @@
 
 - type: tile
   id: FloorAsteroidSandRedBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-sand-borderless
   sprite: /Textures/Tiles/Asteroid/asteroid_red.png
   variants: 13
@@ -1627,6 +1636,7 @@
 
 - type: tile
   id: FloorAsteroidIronsandBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-ironsand-borderless
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/Asteroid/ironsand.png
@@ -1672,6 +1682,7 @@
 
 - type: tile
   id: FloorAsteroidSandUnvariantizedBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-sand-borderless
   sprite: /Textures/Tiles/Asteroid/asteroid0.png
   baseTurf: Space
@@ -1699,6 +1710,7 @@
 
 - type: tile
   id: FloorAsteroidIronsandUnvariantizedBorderless
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-asteroid-ironsand-borderless
   sprite: /Textures/Tiles/Asteroid/ironsand0.png
   baseTurf: Space
@@ -1726,6 +1738,7 @@
 # Caves
 - type: tile
   id: FloorCave
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-cave
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/cave.png
@@ -1746,6 +1759,7 @@
 
 - type: tile
   id: FloorCaveDrought
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-cave-drought
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/cavedrought.png
@@ -1859,6 +1873,7 @@
 
 - type: tile
   id: FloorChromite
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-chromite
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/chromite.png
@@ -1930,6 +1945,7 @@
 
 - type: tile
   id: FloorMowedAstroGrass
+  indestructible: false # SS220-natural-terrain-rcd
   parent: [ BaseStationTile, FloorGrass ]
   name: tiles-mowed-astro-grass
   tags: [ tile-tag-nature-astro ] # SS220 Tiles Resprite
@@ -1939,6 +1955,7 @@
 
 - type: tile
   id: FloorJungleAstroGrass
+  indestructible: false # SS220-natural-terrain-rcd
   parent: [ BaseStationTile, FloorGrassJungle ]
   name: tiles-jungle-astro-grass
   tags: [ tile-tag-nature-astro ] # SS220 Tiles Resprite
@@ -1949,6 +1966,7 @@
 - type: tile
   parent: FloorGrassDark
   id: FloorDarkAstroGrass
+  indestructible: false # SS220-natural-terrain-rcd
   name: tiles-dark-astro-grass
   baseTurf: Plating
   isSubfloor: false
@@ -1958,6 +1976,7 @@
 - type: tile
   parent: FloorGrassLight
   id: FloorLightAstroGrass
+  indestructible: false # SS220-natural-terrain-rcd
   name: tiles-light-astro-grass
   baseTurf: Plating
   isSubfloor: false
@@ -1988,6 +2007,7 @@
 # Asteroid Sand
 - type: tile
   id: FloorAstroAsteroidSand
+  indestructible: false # SS220-natural-terrain-rcd
   parent: [ BaseStationTile, FloorAsteroidSand ]
   name: tiles-astro-asteroid-sand
   isSubfloor: false
@@ -1997,6 +2017,7 @@
 
 - type: tile
   id: FloorAstroAsteroidSandBorderless
+  indestructible: false # SS220-natural-terrain-rcd
   parent: [ BaseStationTile, FloorAsteroidSandBorderless ]
   name: tiles-astro-asteroid-sand-borderless
   isSubfloor: false
@@ -2016,6 +2037,7 @@
 
 - type: tile
   id: FloorAstroIronsand
+  indestructible: false # SS220-natural-terrain-rcd
   name: tiles-astro-ironsand
   parent: FloorAsteroidIronsand
   baseTurf: Plating
@@ -2026,6 +2048,7 @@
 
 - type: tile
   id: FloorAstroIronsandBorderless
+  indestructible: false # SS220-natural-terrain-rcd
   name: tiles-astro-ironsand-borderless
   parent: FloorAsteroidIronsandBorderless
   baseTurf: Plating

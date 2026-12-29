@@ -1,5 +1,6 @@
 - type: tile
   id: CP14FloorGrass
+  indestructible: true
   name: cp14-tiles-grass
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/Grass/grass.png
@@ -31,6 +32,7 @@
 
 - type: tile
   id: CP14FloorGrassAstro
+  indestructible: false
   parent: CP14FloorGrass
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -39,6 +41,7 @@
 
 - type: tile
   id: CP14FloorGrassLight
+  indestructible: true
   name: cp14-tiles-grass-light
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/GrassLight/grass.png
@@ -70,6 +73,7 @@
 
 - type: tile
   id: CP14FloorGrassLightAstro
+  indestructible: false
   parent: CP14FloorGrassLight
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -78,6 +82,7 @@
 
 - type: tile
   id: CP14FloorGrassTall
+  indestructible: true
   name: cp14-tiles-grass-tall
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/GrassTall/grass.png
@@ -109,6 +114,7 @@
 
 - type: tile
   id: CP14FloorGrassTallAstro
+  indestructible: false
   parent: CP14FloorGrassTall
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -117,6 +123,7 @@
 
 - type: tile
   id: CP14Cavedrought
+  indestructible: true
   name: cp14-cavedrought
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/Dirt/cavedrought.png
@@ -157,6 +164,7 @@
 
 - type: tile
   id: CP14CavedroughtAstro
+  indestructible: false
   parent: CP14Cavedrought
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -165,6 +173,7 @@
 
 - type: tile
   id: CP14Sand
+  indestructible: true
   name: cp14-csand
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/Sand/sand.png
@@ -194,6 +203,7 @@
 
 - type: tile
   id: CP14SandAstro
+  indestructible: false
   parent: CP14Sand
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -202,6 +212,7 @@
 
 - type: tile
   id: CP14Snow
+  indestructible: true
   name: cp14-snow
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/Snow/snow.png
@@ -233,6 +244,7 @@
 
 - type: tile
   id: CP14SnowAstro
+  indestructible: false
   parent: CP14Snow
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -241,6 +253,7 @@
 
 - type: tile
   id: CP14SnowDeep
+  indestructible: true
   name: cp14-snow-deep
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/SnowDeep/snow.png
@@ -272,6 +285,7 @@
 
 - type: tile
   id: CP14SnowDeepAstro
+  indestructible: false
   parent: CP14SnowDeep
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -280,6 +294,7 @@
 
 - type: tile
   id: CP14SnowDeepDeep
+  indestructible: true
   name: cp14-snow-deep-deep
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/SnowDeepDeep/snow.png
@@ -311,6 +326,7 @@
 
 - type: tile
   id: CP14SnowDeepDeepAstro
+  indestructible: false
   parent: CP14SnowDeepDeep
   tags: [ tile-tag-nature-astro ]
   baseTurf: Plating
@@ -337,6 +353,7 @@
 
 - type: tile
   id: CP14Cave
+  indestructible: true
   name: cp14-cave
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/cp14/cave.png

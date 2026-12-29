@@ -39,6 +39,7 @@
 
 - type: tile
   id: FloorLowDesert
+  indestructible: true # SS220-natural-terrain-rcd
   name: tiles-low-desert-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   sprite: /Textures/Tiles/Planet/Desert/low_desert.png
