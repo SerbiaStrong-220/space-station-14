@@ -151,6 +151,11 @@
       - state: plain-inhand-left
       right:
       - state: plain-inhand-right
+  #SS220-human-meat-grilling begin
+  - type: Grillable
+    timeToCook: 30
+    cookingResult: FoodMeatCooked
+  #SS220-human-meat-grilling end
 
 - type: entity
   parent: FoodMeatBase
