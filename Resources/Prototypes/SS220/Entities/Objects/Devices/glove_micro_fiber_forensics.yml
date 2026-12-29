@@ -4,7 +4,7 @@
   parent: [BaseItem, BaseSecurityContraband]
   id: GloveMicroFiberScanner
   name: microfiber scanner
-  description: A portable scanner that collects surface microfibers or an item's own sample and dispenses a swab. Use it in hand to open its mode menu.
+  description: Load an empty swab to collect surface microfibers or an item's own sample. Use the scanner in hand to switch modes.
   components:
   # ToDo_SS220 find sprites: Scanner world, in-hand and belt sprites currently reuse the appraisal tool.
   - type: Sprite
@@ -19,6 +19,18 @@
     slots:
     - Belt
   - type: GloveMicroFiberScanner
+  - type: ItemSlots
+    slots:
+      sampleSlot:
+        name: glove-micro-fiber-scanner-slot-name
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - GloveMicroFiberSwab
+  - type: ContainerContainer
+    containers:
+      sampleSlot: !type:ContainerSlot
   - type: ActivatableUI
     inHandsOnly: true
     key: enum.GloveMicroFiberScannerUiKey.Key
@@ -36,7 +48,7 @@
   parent: BaseItem
   id: GloveMicroFiberSwab
   name: microfiber sample swab
-  description: A physical carrier for a microfiber sample. Insert a collected sample into a microfiber analyzer.
+  description: A reusable swab for a microfiber scanner. The analyzer can clean it or record the sample before returning it.
   components:
   # ToDo_SS220 find sprites: Dedicated microfiber sample swab sprite; currently uses a medical swab.
   - type: Sprite
@@ -63,13 +75,22 @@
   components:
   - type: Transform
     anchored: true
-  # ToDo_SS220 find sprites: Dedicated microfiber analyzer sprite; currently uses a medical diagnoser.
+    noRot: false
+  - type: Rotatable
   - type: Sprite
-    sprite: Structures/Machines/diagnoser.rsi
+    sprite: SS220/Structures/Machines/microfiber_analyzer.rsi
     layers:
     - state: icon
-    - state: unlit
+    - state: idle
       shader: unshaded
+      map: ["screen"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MicroFiberAnalyzerVisuals.Analyzing:
+        screen:
+          False: { state: idle }
+          True: { state: analyzing }
   - type: MicroFiberAnalyzer
   - type: Machine
     board: MicroFiberAnalyzerMachineCircuitboard
@@ -80,6 +101,7 @@
     slots:
       sampleSlot:
         name: micro-fiber-analyzer-slot-name
+        ejectOnBreak: true
         whitelist:
           tags:
           - GloveMicroFiberSwab

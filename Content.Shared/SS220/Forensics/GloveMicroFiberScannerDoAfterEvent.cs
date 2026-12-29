@@ -17,6 +17,12 @@ public sealed partial class GloveMicroFiberScannerDoAfterEvent : DoAfterEvent
     [DataField]
     public GloveMicroFiberScannerMode Mode;
 
+    /// <summary>
+    /// Blank swab loaded at the start of the scan.
+    /// </summary>
+    [DataField]
+    public NetEntity Swab;
+
     public override DoAfterEvent Clone()
     {
         return (GloveMicroFiberScannerDoAfterEvent)MemberwiseClone();

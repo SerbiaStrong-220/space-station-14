@@ -23,6 +23,7 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         _window.Eject.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingSwab));
         _window.PrinterButton.OnPressed += _ => Print();
         _window.Analyze.OnPressed += _ => Analyze();
+        _window.ClearSwab.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingSwab, clear: true));
         _window.SaveDescription.OnPressed += _ => SaveDescription();
         SendMessage(new MicroFiberAnalyzerRequestResultsMessage());
     }

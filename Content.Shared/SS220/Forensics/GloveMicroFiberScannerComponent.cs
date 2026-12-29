@@ -2,7 +2,6 @@
 
 using Content.Shared.DoAfter;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.Forensics;
@@ -41,8 +40,8 @@ public sealed partial class GloveMicroFiberScannerComponent : Component
     public TimeSpan ScanDelay = TimeSpan.FromSeconds(3);
 
     /// <summary>
-    /// Physical sample produced when scanning completes.
+    /// Slot holding the blank swab during collection.
     /// </summary>
     [DataField]
-    public EntProtoId SwabPrototype = "GloveMicroFiberSwab";
+    public string SampleSlot = "sampleSlot";
 }

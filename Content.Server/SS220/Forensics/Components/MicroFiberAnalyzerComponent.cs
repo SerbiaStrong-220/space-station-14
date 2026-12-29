@@ -35,7 +35,12 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public string SampleSlot = "sampleSlot";
 
     /// <summary>
-    /// How long an analysis takes before consuming the inserted sample and recording its results.
+    /// Distinguishes successive uses of the same physical swab in this analyzer.
+    /// </summary>
+    public uint Insertion;
+
+    /// <summary>
+    /// How long it takes to record a sample and return the empty swab.
     /// </summary>
     [DataField]
     public TimeSpan AnalysisDuration = TimeSpan.FromSeconds(5);
@@ -44,6 +49,11 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     /// The physical swab whose analysis is currently running, if any.
     /// </summary>
     public EntityUid? AnalyzingSwab;
+
+    /// <summary>
+    /// Operator to return the swab to if still at the analyzer.
+    /// </summary>
+    public EntityUid? Analyst;
 
     /// <summary>
     /// When the current analysis started.

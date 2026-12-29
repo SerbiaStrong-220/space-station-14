@@ -2,6 +2,7 @@
 <DefaultWindow xmlns="https://spacestation14.io"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                xmlns:forensics="clr-namespace:Content.Client.SS220.Forensics"
                Title="{Loc 'micro-fiber-analyzer-interface-title'}"
                MinSize="608 480"
@@ -99,6 +100,9 @@
                         <Label Name="StatusLabel" />
                         <Button Name="Analyze" Access="Public" Disabled="True" HorizontalExpand="True"
                                 Text="{Loc 'micro-fiber-analyzer-interface-analyze'}" />
+                        <controls:ConfirmButton Name="ClearSwab" Access="Public" Visible="False" HorizontalExpand="True"
+                                                Text="{Loc 'micro-fiber-analyzer-interface-clear'}"
+                                                ConfirmationText="{Loc 'micro-fiber-analyzer-interface-confirm-clear'}" />
                         <ProgressBar Name="AnalysisProgress" Access="Public" Visible="False" MinValue="0" MaxValue="1"
                                      MinHeight="20" HorizontalExpand="True" />
                         <forensics:MicroFiberAnalyzerComparisonControl Name="ComparisonPanel" Access="Public" Visible="False" />

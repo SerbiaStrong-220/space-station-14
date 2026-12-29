@@ -138,6 +138,21 @@ public sealed class MicroFiberAnalyzerHistoryEntry
 }
 
 /// <summary>
+/// Identifies one insertion, so a delayed request cannot erase a new sample on a reused swab.
+/// </summary>
+[Serializable, NetSerializable]
+public readonly record struct MicroFiberSwabId(NetEntity Entity, uint Insertion);
+
+/// <summary>
+/// Public display state of the analyzer. Sample contents stay in the private interface.
+/// </summary>
+[Serializable, NetSerializable]
+public enum MicroFiberAnalyzerVisuals : byte
+{
+    Analyzing,
+}
+
+/// <summary>
 /// Private completed analyses and the pending sample's status, sent only to users of the interface.
 /// </summary>
 [Serializable, NetSerializable]
@@ -196,7 +211,7 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     /// <summary>
     /// The physical swab targeted by pending analysis and description requests.
     /// </summary>
-    public required NetEntity? PendingSwab { get; init; }
+    public required MicroFiberSwabId? PendingSwab { get; init; }
 
     /// <summary>
     /// The scanned item's name on the inserted sample, without revealing its unanalyzed material evidence.
@@ -233,12 +248,17 @@ public sealed class MicroFiberAnalyzerRequestResultsMessage : BoundUserInterface
 /// Requests removal of the swab from the analyzer into the user's hands.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerEjectMessage(NetEntity? swab) : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerEjectMessage(MicroFiberSwabId? swab, bool clear = false) : BoundUserInterfaceMessage
 {
     /// <summary>
     /// The swab shown when the user requested ejection.
     /// </summary>
-    public readonly NetEntity? Swab = swab;
+    public readonly MicroFiberSwabId? Swab = swab;
+
+    /// <summary>
+    /// Discard the pending sample without analyzing it before returning the swab.
+    /// </summary>
+    public readonly bool Clear = clear;
 }
 
 /// <summary>
@@ -255,9 +275,9 @@ public sealed class MicroFiberAnalyzerAnalyzeMessage : BoundUserInterfaceMessage
     /// <summary>
     /// The expected physical sample, preventing a delayed request from analyzing a replacement swab.
     /// </summary>
-    public readonly NetEntity? Swab;
+    public readonly MicroFiberSwabId? Swab;
 
-    public MicroFiberAnalyzerAnalyzeMessage(string description, NetEntity? swab)
+    public MicroFiberAnalyzerAnalyzeMessage(string description, MicroFiberSwabId? swab)
     {
         Description = description;
         Swab = swab;
@@ -283,9 +303,9 @@ public sealed class MicroFiberAnalyzerSetDescriptionMessage : BoundUserInterface
     /// <summary>
     /// The expected physical sample when editing a pending description.
     /// </summary>
-    public readonly NetEntity? Swab;
+    public readonly MicroFiberSwabId? Swab;
 
-    public MicroFiberAnalyzerSetDescriptionMessage(int? sampleId, string description, NetEntity? swab = null)
+    public MicroFiberAnalyzerSetDescriptionMessage(int? sampleId, string description, MicroFiberSwabId? swab = null)
     {
         SampleId = sampleId;
         Description = description;

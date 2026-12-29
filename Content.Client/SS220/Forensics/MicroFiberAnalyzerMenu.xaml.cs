@@ -36,7 +36,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     /// <summary>
     /// The physical swab targeted by actions on the pending sample.
     /// </summary>
-    public NetEntity? PendingSwab => _results?.PendingSwab;
+    public MicroFiberSwabId? PendingSwab => _results?.PendingSwab;
 
     /// <summary>
     /// Whether archive comparison is displayed instead of an individual sample.
@@ -80,6 +80,9 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         var previousSelection = SelectedSampleId;
         UpdateAnalysisInterruption(previous, state);
         SelectLatestCompletedSample(previous, state);
+
+        if (previous?.PendingSwab != state.PendingSwab)
+            ResetClearConfirmation();
 
         Eject.Disabled = !state.HasSwab;
         Eject.Visible = state.HasSwab;
@@ -257,6 +260,18 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             .ToString(CultureInfo.InvariantCulture);
         Analyze.Visible = !IsComparing && stored == null;
         Analyze.Disabled = !CanAnalyzeSample(state, stored);
+        ClearSwab.Visible = Analyze.Visible && !Analyze.Disabled;
+        if (!ClearSwab.Visible)
+            ResetClearConfirmation();
+    }
+
+    private void ResetClearConfirmation()
+    {
+        if (!ClearSwab.IsConfirming)
+            return;
+
+        ClearSwab.IsConfirming = false;
+        ClearSwab.Text = Loc.GetString("micro-fiber-analyzer-interface-clear");
     }
 
     private static bool HasNoGloveTraces(MicroFiberAnalyzerHistoryEntry? stored)

@@ -6,6 +6,7 @@ using Content.Server.Popups;
 using Content.Server.SS220.Forensics.Components;
 using Content.Server.SS220.Photocopier;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Forensics;
 using Robust.Server.GameObjects;
@@ -21,6 +22,10 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 {
+    [Dependency] private GloveMicroFiberSwabSystem _swabs = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -105,9 +110,41 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             sourceName: sample.Comp.SourceName,
             storageMicroFibers: [.. sample.Comp.StorageMicroFibers],
             analyzedAt: _gameTicker.RoundDuration()));
+        var analyst = ent.Comp.Analyst;
         ResetAnalysis(ent);
-        // Removing the swab publishes the completed history through OnRemoved.
-        Del(sample.Owner);
+        ClearAndReturnSwab(ent, sample, analyst);
+    }
+
+    private void ClearAndReturnSwab(Entity<MicroFiberAnalyzerComponent> ent,
+        Entity<GloveMicroFiberSwabComponent> sample, EntityUid? user)
+    {
+        sample.Comp.GloveMicroFibers.Clear();
+        sample.Comp.StorageMicroFibers.Clear();
+        sample.Comp.SourceName = string.Empty;
+        sample.Comp.Used = false;
+        ent.Comp.PendingDescription = string.Empty;
+
+        var prototype = MetaData(sample).EntityPrototype;
+        if (prototype != null)
+            _metadata.SetEntityName(sample, prototype.Name);
+
+        // The machine must release the swab even if the operator can no longer pick it up.
+        if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, null, out var item))
+        {
+            SendResults(ent);
+            return;
+        }
+
+        if (user == null || TerminatingOrDeleted(user.Value))
+            return;
+
+        if (!_ui.IsUiOpen(ent.Owner, MicroFiberAnalyzerUiKey.Key, user.Value))
+            return;
+
+        if (!_interaction.InRangeAndAccessible(user.Value, ent.Owner))
+            return;
+
+        _hands.PickupOrDrop(user.Value, item.Value, suppressPickupSound: true);
     }
 
     private void CancelPendingAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
@@ -122,6 +159,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (args.Container.ID != ent.Comp.SampleSlot)
             return;
 
+        ent.Comp.Insertion++;
         ent.Comp.PendingDescription = string.Empty;
         SendResults(ent);
     }
@@ -141,6 +179,8 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private void ResetAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
         ent.Comp.AnalyzingSwab = null;
+        ent.Comp.Analyst = null;
+        _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, false);
         ent.Comp.AnalysisStartedAt = TimeSpan.Zero;
         ent.Comp.AnalysisFinishAt = TimeSpan.Zero;
     }
@@ -177,10 +217,19 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (!_itemSlots.TryGetSlot(ent, ent.Comp.SampleSlot, out var slot))
+        if (!TryGetRequestedSample(ent, args.Swab, out var sample, requireUsed: args.Clear))
             return;
 
-        if (slot.Item == null || args.Swab == null || GetNetEntity(slot.Item.Value) != args.Swab.Value)
+        if (args.Clear)
+        {
+            if (ent.Comp.AnalyzingSwab != null)
+                return;
+
+            ClearAndReturnSwab(ent, sample, args.Actor);
+            return;
+        }
+
+        if (!_itemSlots.TryGetSlot(ent, ent.Comp.SampleSlot, out var slot))
             return;
 
         if (!_itemSlots.TryEjectToHands(ent, slot, args.Actor))
@@ -203,6 +252,8 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         ent.Comp.PendingDescription = args.Description;
         ent.Comp.AnalyzingSwab = sample.Owner;
+        ent.Comp.Analyst = args.Actor;
+        _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, true);
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
         ent.Comp.AnalysisFinishAt = _timing.CurTime + ent.Comp.AnalysisDuration;
         SendResults(ent);
@@ -239,7 +290,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void SetPendingDescription(
         Entity<MicroFiberAnalyzerComponent> ent,
-        NetEntity? requestedSwab,
+        MicroFiberSwabId? requestedSwab,
         string description)
     {
         if (!TryGetRequestedSample(ent, requestedSwab, out _))
@@ -262,39 +313,27 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private bool TryGetRequestedSample(
         Entity<MicroFiberAnalyzerComponent> ent,
-        NetEntity? requestedSwab,
-        out Entity<GloveMicroFiberSwabComponent> sample)
+        MicroFiberSwabId? requestedSwab,
+        out Entity<GloveMicroFiberSwabComponent> sample,
+        bool requireUsed = true)
     {
+        sample = default;
+        if (requestedSwab == null || requestedSwab.Value.Insertion != ent.Comp.Insertion)
+            return false;
+
         if (!TryGetSample(ent, out sample))
             return false;
 
-        if (!sample.Comp.Used)
+        if (requireUsed && !sample.Comp.Used)
             return false;
 
-        if (requestedSwab == null)
-            return false;
-
-        return requestedSwab.Value == GetNetEntity(sample.Owner);
+        return requestedSwab.Value.Entity == GetNetEntity(sample.Owner);
     }
 
     private bool TryGetSample(Entity<MicroFiberAnalyzerComponent> ent,
         out Entity<GloveMicroFiberSwabComponent> sample)
     {
-        sample = default;
-        if (!_itemSlots.TryGetSlot(ent, ent.Comp.SampleSlot, out var slot))
-            return false;
-
-        if (slot.Item == null)
-            return false;
-
-        if (TerminatingOrDeleted(slot.Item.Value))
-            return false;
-
-        if (!TryComp<GloveMicroFiberSwabComponent>(slot.Item.Value, out var swab))
-            return false;
-
-        sample = (slot.Item.Value, swab);
-        return true;
+        return _swabs.TryGetSwab(ent.Owner, ent.Comp.SampleSlot, out sample);
     }
 
     private bool CanAccess(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor)
@@ -338,7 +377,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             AnalysisStartedAt = ent.Comp.AnalysisStartedAt,
             AnalysisFinishAt = ent.Comp.AnalysisFinishAt,
             PendingDescription = ent.Comp.PendingDescription,
-            PendingSwab = hasSwab ? GetNetEntity(sample.Owner) : null,
+            PendingSwab = hasSwab ? new MicroFiberSwabId(GetNetEntity(sample.Owner), ent.Comp.Insertion) : null,
             PrinterStatus = ent.Comp.PrinterStatus,
             AnalyzerId = ent.Owner.Id,
             PendingSourceName = hasSwab ? sample.Comp.SourceName : string.Empty,

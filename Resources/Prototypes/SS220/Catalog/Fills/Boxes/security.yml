@@ -16,3 +16,22 @@
     layers:
     - state: box_security
     - state: recorder
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxGloveMicroFiberSwab
+  name: microfiber swab box
+  description: A box of reusable swabs for the microfiber scanner.
+  components:
+  - type: Item
+    shape:
+    - 0,0,1,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: GloveMicroFiberSwab
+        amount: 9
+  - type: Sprite
+    layers:
+    - state: box_security
+    - state: swab
