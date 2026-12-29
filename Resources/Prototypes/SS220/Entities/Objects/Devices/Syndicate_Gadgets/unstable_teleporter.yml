@@ -1,0 +1,54 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [BaseItem, BaseSyndicateContraband]
+  id: UnstableTeleporter
+  name: experimental Syndicate teleporter
+  description: A reverse-engineered hand teleporter with unreliable safety systems.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Devices/unstable_teleporter.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: UnstableTeleporter
+  - type: UseDelay
+    delay: 0.5
+  - type: LimitedCharges
+    maxCharges: 4
+  - type: TeleportSound
+    departureSound:
+      path: /Audio/Effects/teleport_departure.ogg
+    arrivalSound:
+      path: /Audio/Effects/teleport_arrival.ogg
+  - type: SpawnBeforeTeleport
+    spawnPrototype: EffectUnstableTeleport
+  - type: SpawnAfterTeleport
+    spawnPrototype: EffectUnstableTeleport
+
+- type: entity
+  id: EffectUnstableTeleport
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Tag
+    tags: [HideContextMenu]
+  - type: TimedDespawn
+    lifetime: 0.88 # fast_tp becomes transparent after 11 frames at 0.08 s
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - shader: UnstableTeleportRed
+      sprite: SS220/Effects/CultYogg/fast_tp.rsi
+      state: fast_tp
+      loop: false
+  - type: TeleportSparksVisuals
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#ff2020"
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: sparks
+      params:
+        volume: -5
