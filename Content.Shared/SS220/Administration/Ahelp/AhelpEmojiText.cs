@@ -66,16 +66,31 @@ public static class AhelpEmojiText
     private static string Replace(string text, IPrototypeManager prototypes,
         Func<AhelpEmojiPrototype, string> replacement, int maxReplacements = int.MaxValue)
     {
+        var match = EmojiTokens.Match(text);
+        var start = 0;
         var replacements = 0;
-        return EmojiTokens.Replace(text, match =>
-        {
-            if (replacements >= maxReplacements ||
-                !TryResolveEmoji(match, prototypes, out var emoji))
-                return match.Value;
+        System.Text.StringBuilder? result = null;
 
+        while (match.Success && replacements < maxReplacements)
+        {
+            if (!TryResolveEmoji(match, prototypes, out var emoji))
+            {
+                match = EmojiTokens.Match(text, match.Index + match.Length - 1);
+                continue;
+            }
+
+            result ??= new System.Text.StringBuilder(text.Length);
+            result.Append(text, start, match.Index - start);
+            result.Append(replacement(emoji));
+            start = match.Index + match.Length;
             replacements++;
-            return replacement(emoji);
-        });
+            match = match.NextMatch();
+        }
+
+        if (result == null)
+            return text;
+
+        return result.Append(text, start, text.Length - start).ToString();
     }
 
     private static bool TryResolveEmoji(Match match, IPrototypeManager prototypes,
