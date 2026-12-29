@@ -22,12 +22,15 @@ public sealed partial class BwoinkPanel
         typeof(AhelpEmojiTag),
     ];
 
+    [Dependency] private IGameTiming _emojiTiming = default!;
+
     private AhelpEmojiPicker? _emojiPicker;
-    private readonly IGameTiming _emojiTiming = IoCManager.Resolve<IGameTiming>();
     private uint? _emojiPickerClosedFrame;
 
     private void InitializeEmojis()
     {
+        IoCManager.InjectDependencies(this);
+
         EmojiButton.Mode = BaseButton.ActionMode.Press;
         EmojiButton.OnPressed += _ =>
         {
