@@ -95,26 +95,6 @@ public abstract partial class SharedLanguageSystem : EntitySystem
     }
 
     /// <summary>
-    /// Replaces languages granted by encryption keys. They allow the entity to understand but not speak them.
-    /// </summary>
-    internal void SetEncryptionKeyLanguages(Entity<LanguageComponent> ent, IEnumerable<ProtoId<LanguagePrototype>> languageIds)
-    {
-        var languages = new HashSet<ProtoId<LanguagePrototype>>();
-        foreach (var languageId in languageIds)
-        {
-            if (_language.TryGetLanguageById(languageId, out _))
-                languages.Add(languageId);
-        }
-
-        if (ent.Comp.EncryptionKeyLanguages.SetEquals(languages))
-            return;
-
-        ent.Comp.EncryptionKeyLanguages.Clear();
-        ent.Comp.EncryptionKeyLanguages.UnionWith(languages);
-        Dirty(ent);
-    }
-
-    /// <summary>
     /// Clears <see cref="LanguageComponent.AvailableLanguages"/> and <see cref="LanguageComponent.EncryptionKeyLanguages"/>
     /// </summary>
     public void ClearLanguages(Entity<LanguageComponent> ent)

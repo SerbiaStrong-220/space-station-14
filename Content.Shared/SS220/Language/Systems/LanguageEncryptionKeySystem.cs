@@ -13,7 +13,7 @@ namespace Content.Shared.SS220.Language.Systems;
 
 public sealed partial class LanguageEncryptionKeySystem : EntitySystem
 {
-    [Dependency] private SharedLanguageSystem _language = default!;
+    [Dependency] private LanguageManager _languageManager = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private InventorySystem _inventory = default!;
 
@@ -99,7 +99,27 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
             CollectKeyLanguages(item, languages);
         }
 
-        _language.SetEncryptionKeyLanguages((wearer, langComp), languages);
+        SetEncryptionKeyLanguages((wearer, langComp), languages);
+    }
+
+    /// <summary>
+    /// Replaces languages granted by encryption keys. They allow the entity to understand but not speak them.
+    /// </summary>
+    private void SetEncryptionKeyLanguages(Entity<LanguageComponent> ent, IEnumerable<ProtoId<LanguagePrototype>> languageIds)
+    {
+        HashSet<ProtoId<LanguagePrototype>> languages = [];
+        foreach (var languageId in languageIds)
+        {
+            if (_languageManager.TryGetLanguageById(languageId, out _))
+                languages.Add(languageId);
+        }
+
+        if (ent.Comp.EncryptionKeyLanguages.SetEquals(languages))
+            return;
+
+        ent.Comp.EncryptionKeyLanguages.Clear();
+        ent.Comp.EncryptionKeyLanguages.UnionWith(languages);
+        Dirty(ent);
     }
 
     private void CollectKeyLanguages(EntityUid holderUid, HashSet<ProtoId<LanguagePrototype>> languages)

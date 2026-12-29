@@ -33,6 +33,7 @@ public sealed partial class LanguageComponent : Component
     /// <summary>
     ///  Languages granted by encryption keys. The Entity can understand them but cannot speak.
     /// </summary>
+    [Access(typeof(SharedLanguageSystem), typeof(LanguageEncryptionKeySystem), Other = AccessPermissions.Read)]
     [DataField, AutoNetworkedField]
     public HashSet<ProtoId<LanguagePrototype>> EncryptionKeyLanguages = [];
 
