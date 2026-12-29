@@ -4,8 +4,10 @@ using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
+using Content.Shared.Hands;
 using Content.Shared.IdentityManagement;
 using Content.Shared.SS220.Forensics;
+using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 
@@ -16,6 +18,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiberScannerSystem
 {
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
     [Dependency] private GloveMicroFiberSwabSystem _swabs = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
@@ -28,6 +31,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
 
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, EntRemovedFromContainerMessage>(OnRemoved);
+        SubscribeLocalEvent<GloveMicroFiberScannerComponent, GotUnequippedHandEvent>(OnUnequipped);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GloveMicroFiberScannerDoAfterEvent>(OnDoAfter);
     }
@@ -46,8 +50,32 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         if (args.Container.ID != ent.Comp.SampleSlot)
             return;
 
-        if (DoAfter.IsRunning(ent.Comp.ActiveScan))
-            DoAfter.Cancel(ent.Comp.ActiveScan);
+        CancelScan(ent);
+    }
+
+    private void OnUnequipped(Entity<GloveMicroFiberScannerComponent> ent, ref GotUnequippedHandEvent args)
+    {
+        if (ent.Comp.ActiveScan?.Uid != args.User)
+            return;
+
+        CancelScan(ent);
+    }
+
+    private void CancelScan(Entity<GloveMicroFiberScannerComponent> ent)
+    {
+        var scan = ent.Comp.ActiveScan;
+        if (scan == null)
+            return;
+
+        SetActiveScan(ent, null);
+        if (DoAfter.IsRunning(scan))
+            DoAfter.Cancel(scan);
+    }
+
+    private void SetActiveScan(Entity<GloveMicroFiberScannerComponent> ent, DoAfterId? scan)
+    {
+        ent.Comp.ActiveScan = scan;
+        _appearance.SetData(ent, ToggleableVisuals.Enabled, scan != null);
     }
 
     private void OnUtilityVerb(Entity<GloveMicroFiberScannerComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
@@ -101,7 +129,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
             return;
 
         if (DoAfter.IsRunning(id))
-            ent.Comp.ActiveScan = id;
+            SetActiveScan(ent, id);
     }
 
     private bool CanScanTarget(Entity<GloveMicroFiberScannerComponent> ent, EntityUid target)
@@ -123,7 +151,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
     private void OnDoAfter(Entity<GloveMicroFiberScannerComponent> ent, ref GloveMicroFiberScannerDoAfterEvent args)
     {
         if (ent.Comp.ActiveScan == args.DoAfter.Id)
-            ent.Comp.ActiveScan = null;
+            SetActiveScan(ent, null);
 
         if (args.Handled || args.Cancelled)
             return;

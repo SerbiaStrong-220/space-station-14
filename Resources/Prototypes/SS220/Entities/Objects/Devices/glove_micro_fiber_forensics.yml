@@ -6,15 +6,37 @@
   name: microfiber scanner
   description: Load an empty swab to collect surface microfibers or an item's own sample. Use the scanner in hand to switch modes.
   components:
-  # ToDo_SS220 find sprites: Scanner world, in-hand and belt sprites currently reuse the appraisal tool.
   - type: Sprite
-    sprite: Objects/Tools/appraisal-tool.rsi
-    state: icon
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
+    layers:
+    - state: icon
+    - state: swab
+      map: [swab]
+      visible: false
+    - state: scanning
+      map: [scanning]
+      visible: false
+  - type: Appearance
+  - type: ItemMapper
+    containerWhitelist: [sampleSlot]
+    spriteLayers: [swab]
+    mapLayers:
+      swab:
+        whitelist:
+          tags:
+          - GloveMicroFiberSwab
+  - type: ToggleableVisuals
+    spriteLayer: scanning
+    inhandVisuals:
+      left:
+      - state: scanning-inhand-left
+      right:
+      - state: scanning-inhand-right
   - type: Item
-    sprite: Objects/Tools/appraisal-tool.rsi
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
     size: Small
   - type: Clothing
-    sprite: Objects/Tools/appraisal-tool.rsi
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
     quickEquip: false
     slots:
     - Belt
