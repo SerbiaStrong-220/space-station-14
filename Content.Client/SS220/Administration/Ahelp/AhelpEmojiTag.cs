@@ -19,6 +19,7 @@ public sealed partial class AhelpEmojiTag : IMarkupTagHandler
 
     public string Name => AhelpEmojiText.MarkupTag;
 
+    /// <inheritdoc/>
     public bool TryCreateControl(MarkupNode node, [NotNullWhen(true)] out Control? control)
     {
         control = null;
