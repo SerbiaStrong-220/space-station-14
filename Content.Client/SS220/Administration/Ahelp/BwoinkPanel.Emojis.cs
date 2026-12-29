@@ -38,10 +38,13 @@ public sealed partial class BwoinkPanel
             if (_emojiPickerClosedFrame == _emojiTiming.CurFrame)
                 return;
 
-            if (_emojiPicker is { Visible: true })
+            if (_emojiPicker != null && _emojiPicker.Visible)
+            {
                 _emojiPicker.Close();
-            else
-                OpenEmojiPicker();
+                return;
+            }
+
+            OpenEmojiPicker();
         };
     }
 
