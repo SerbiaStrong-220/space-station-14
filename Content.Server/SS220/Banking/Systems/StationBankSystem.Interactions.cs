@@ -1,15 +1,17 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.SS220.Banking.Components;
-using Content.Shared.Access.Components;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.PDA;
 using Content.Shared.SS220.Banking;
+using Content.Shared.Verbs;
 using Content.Shared.Stacks;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Player;
 
 namespace Content.Server.SS220.Banking.Systems;
 
@@ -25,6 +27,7 @@ public sealed partial class StationBankSystem
     {
         SubscribeLocalEvent<PersonalBankTerminalComponent, InteractUsingEvent>(OnBankInteractUsing, before: [typeof(ItemSlotsSystem)]);
         SubscribeLocalEvent<PersonalBankTerminalComponent, ExaminedEvent>(OnBankTerminalExamined);
+        SubscribeLocalEvent<PersonalBankTerminalComponent, GetVerbsEvent<InteractionVerb>>(OnPaymentManagementVerb);
     }
 
     private void OnBankInteractUsing(Entity<PersonalBankTerminalComponent> terminal, ref InteractUsingEvent args)
@@ -35,7 +38,7 @@ public sealed partial class StationBankSystem
         var usingCash = terminal.Comp.Mode == PersonalBankMode.Atm &&
             (HasComp<CashComponent>(args.Used) || HasComp<BankCertificateComponent>(args.Used) ||
              TryComp<StackComponent>(args.Used, out var stack) && stack.StackTypeId == FakeCredits);
-        var usingCard = terminal.Comp.Mode == PersonalBankMode.Payment && HasComp<IdCardComponent>(args.Used);
+        var usingCard = terminal.Comp.Mode == PersonalBankMode.Payment && _idCards.TryGetIdCard(args.Used, out _);
         if (!usingCash && !usingCard)
             return;
 
@@ -94,72 +97,144 @@ public sealed partial class StationBankSystem
             ShowBankInteractionResult(terminal, actor, status);
     }
 
-    private void TapPaymentCard(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid card)
+    private bool TryGetHeldPaymentCard(EntityUid actor, EntityUid item, out EntityUid card)
     {
-        if (GetInsertedCard(terminal) != null)
-        {
-            ShowBankInteractionResult(terminal, actor, "bank-terminal-card-occupied");
-            return;
-        }
+        card = default;
+        if (_hands.GetActiveItem(actor) != item || TerminatingOrDeleted(item) || EntityManager.IsQueuedForDeletion(item) ||
+            !_actionBlocker.CanUseHeldEntity(actor, item) || !_idCards.TryGetIdCard(item, out var identity))
+            return false;
+
+        card = identity.Owner;
+        if (card != item && _bankSlots.GetItemOrNull(item, PdaComponent.PdaIdSlotId) != card)
+            return false;
+
+        return !TerminatingOrDeleted(card) && !EntityManager.IsQueuedForDeletion(card);
+    }
+
+    private EntityUid? GetPresentedPaymentCard(PersonalBankSessionComponent session)
+    {
+        if (session.PresentedItem is not { } item || !TryGetHeldPaymentCard(session.Actor, item, out var card) ||
+            card != session.PresentedCard)
+            return null;
+
+        return card;
+    }
+
+    private bool TryResolvePaymentContext(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid item,
+        out Entity<StationBankLedgerComponent> ledger, out BankAccount account, out EntityUid card)
+    {
+        ledger = default;
+        account = default!;
+        card = default;
+        if (!CanUseTerminal(terminal, actor) || !TryGetHeldPaymentCard(actor, item, out card))
+            return false;
 
         if (TryComp<PersonalBankSessionComponent>(terminal, out var session) && session.Actor != actor && SessionValid(terminal, session))
         {
             ShowBankInteractionResult(terminal, actor, "bank-terminal-busy");
-            return;
+            return false;
         }
 
         if (ResolveTerminalStation(terminal, actor) is not { } station || !IsOnline(station) ||
             !TryComp<StationBankLedgerComponent>(station, out var component))
         {
             ShowBankInteractionResult(terminal, actor, "bank-offline-short");
-            return;
+            return false;
         }
 
-        // Without an active invoice the card opens the seller's normal authenticated interface.
-        // Tapping the invoice creator's card also opens the management path, never a self-initiated debit.
-        if (!InvoiceActive(terminal.Comp, station))
-        {
-            InsertPaymentCard(terminal, actor);
-            return;
-        }
-
-        if (!TryResolveBankCard(station, card, out var payer))
+        if (!TryResolveBankCard(station, card, out account))
         {
             ShowBankInteractionResult(terminal, actor, "bank-card-invalid");
-            return;
+            return false;
         }
 
-        if (payer.Id == terminal.Comp.InvoiceCreator || terminal.Comp.InvoiceAmount >= ContactlessLimit)
+        ledger = (station, component);
+        return true;
+    }
+
+    private void TapPaymentCard(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid item)
+    {
+        if (!TryResolvePaymentContext(terminal, actor, item, out var ledger, out var payer, out var card))
+            return;
+
+        if (!InvoiceActive(terminal.Comp, ledger.Owner))
         {
-            InsertPaymentCard(terminal, actor);
+            OpenPresentedPayment(terminal, actor, item, card, ledger.Owner, null);
             return;
         }
 
-        // Explicit physical use of the card is the payment intent. This path never logs the payer in.
-        // Invoice fields are locked until paid or explicitly cancelled, and PayInvoice clears them once.
-        var status = PayInvoice((station, component), terminal, actor, payer);
+        // The invoice creator may also be a customer of a department: compare the actual recipient,
+        // never the creator, and use the explicitly requested merchant verb for invoice management.
+        if (payer.Id == terminal.Comp.InvoiceTarget)
+        {
+            ShowBankInteractionResult(terminal, actor, "bank-same-account");
+            return;
+        }
+
+        if (terminal.Comp.InvoiceAmount >= ContactlessLimit)
+        {
+            OpenPresentedPayment(terminal, actor, item, card, ledger.Owner, terminal.Comp.InvoiceSerial);
+            return;
+        }
+
+        // The exact held card is checked above. A low-value tap authorizes this invoice only and never logs in.
+        var status = PayInvoice(ledger, terminal, actor, payer);
         if (status == "bank-operation-success")
         {
-            _popup.PopupEntity(Loc.GetString("bank-tap-paid"), terminal, actor);
-            RefreshStationConsoles(station);
             if (TryComp<PersonalBankSessionComponent>(terminal, out var open) && open.Actor == actor)
-                SendPersonalView(terminal, open, status);
+                ClosePersonalSession(terminal, open);
+
+            _popup.PopupEntity(Loc.GetString("bank-tap-paid"), terminal, actor);
+            RefreshStationConsoles(ledger.Owner);
         }
         else
             ShowBankInteractionResult(terminal, actor, status);
     }
 
-    private void InsertPaymentCard(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor)
+    private void OnPaymentManagementVerb(Entity<PersonalBankTerminalComponent> terminal, ref GetVerbsEvent<InteractionVerb> args)
     {
-        if (!_bankSlots.TryGetSlot(terminal, BankCardSlot, out var slot) ||
-            !_bankSlots.TryInsertFromHand(terminal, slot, actor))
-        {
-            ShowBankInteractionResult(terminal, actor, "bank-card-invalid");
+        if (terminal.Comp.Mode != PersonalBankMode.Payment || !args.CanAccess || !args.CanInteract ||
+            args.Using is not { } item || !TryGetHeldPaymentCard(args.User, item, out _))
             return;
+
+        var actor = args.User;
+        args.Verbs.Add(new InteractionVerb
+        {
+            Text = Loc.GetString("bank-pos-manage-verb"),
+            Act = () =>
+            {
+                if (TryResolvePaymentContext(terminal, actor, item, out var ledger, out _, out var card))
+                    OpenPresentedPayment(terminal, actor, item, card, ledger.Owner, null);
+            }
+        });
+    }
+
+    private void OpenPresentedPayment(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid item,
+        EntityUid card, EntityUid station, long? invoiceSerial)
+    {
+        if (!TryComp<ActorComponent>(actor, out var actorComponent))
+            return;
+
+        if (TryComp<PersonalBankSessionComponent>(terminal, out var old))
+        {
+            if (old.Actor != actor && SessionValid(terminal, old))
+                return;
+
+            ClosePersonalSession(terminal, old);
         }
 
-        if (CanOpenPersonal(terminal, actor))
-            _ui.TryOpenUi(terminal.Owner, PersonalBankUiKey.Key, actor);
+        var session = EnsureComp<PersonalBankSessionComponent>(terminal);
+        session.Actor = actor;
+        session.User = actorComponent.PlayerSession.UserId;
+        session.Station = station;
+        session.PresentedItem = item;
+        session.PresentedCard = card;
+        session.PaymentInvoiceSerial = invoiceSerial;
+        session.Token = NewToken();
+        session.IdleUntil = _timing.CurTime + SessionIdle;
+
+        if (!_ui.TryOpenUi(terminal.Owner, PersonalBankUiKey.Key, actor) && !_ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, actor))
+            RemComp<PersonalBankSessionComponent>(terminal);
     }
 
     private void ShowBankInteractionResult(EntityUid terminal, EntityUid actor, string status)

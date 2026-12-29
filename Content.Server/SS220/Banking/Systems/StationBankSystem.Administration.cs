@@ -36,6 +36,7 @@ public sealed partial class StationBankSystem
         var text = new StringBuilder();
         text.AppendLine($"{station}: {Name(station)} | {Loc.GetString(IsOnline(station) ? "bank-online" : "bank-offline")}");
         text.AppendLine($"PAYROLL: {ledger.PayrollReserve}; paused={ledger.PayrollPaused}; multiplier={ledger.PayrollMultiplierPercent}%; cargo={ledger.CargoPermille}/1000; next={Math.Max(0, (ledger.NextPayroll - _timing.CurTime).TotalSeconds):F0}s");
+        text.AppendLine($"Opening assets: remaining={ledger.StartingAssetsRemaining}; protected payroll={ledger.StartingAssetsPayrollFloor}");
         foreach (var account in ledger.Accounts.Values)
         {
             if (account.Kind != BankAccountKind.Personal)

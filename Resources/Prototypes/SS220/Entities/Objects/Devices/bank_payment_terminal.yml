@@ -8,6 +8,8 @@
   components:
   - type: PersonalBankTerminal
     mode: Payment
+  - type: GuideHelp
+    guides: [SS220Economy]
   - type: Item
     size: Small
   - type: Sprite
@@ -35,19 +37,9 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellSmall
-      bank-card:
-        name: bank-card-slot
-        insertOnInteract: false
-        priority: 2
-        insertSound: /Audio/Machines/id_insert.ogg
-        ejectSound: /Audio/Machines/id_swipe.ogg
-        swap: false
-        whitelist:
-          components: [IdCard]
   - type: ContainerContainer
     containers:
       cell_slot: !type:ContainerSlot {}
-      bank-card: !type:ContainerSlot {}
   - type: ActivatableUI
     key: enum.PersonalBankUiKey.Key
     blockSpectators: true
@@ -70,12 +62,3 @@
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-      bank-card:
-        name: bank-card-slot
-        insertOnInteract: false
-        priority: 2
-        insertSound: /Audio/Machines/id_insert.ogg
-        ejectSound: /Audio/Machines/id_swipe.ogg
-        swap: false
-        whitelist:
-          components: [IdCard]

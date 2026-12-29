@@ -136,8 +136,10 @@ public sealed partial class PersonalBankWindow : FancyWindow
         Connection.Text = Loc.GetString(view.Online ? "bank-online" : "bank-personal-offline");
         Connection.FontColorOverride = view.Online ? Color.White : Color.OrangeRed;
         SetLabel(Status, string.IsNullOrEmpty(view.Status) || view.Status == "bank-offline" ? "" : Loc.GetString(view.Status));
-        CardStatus.Text = Loc.GetString(view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-inserted" : view.CardInserted ? "bank-card-unrecognized" : "bank-card-empty");
-        Eject.Visible = view.Mode != PersonalBankMode.Pda;
+        CardStatus.Text = Loc.GetString(view.Mode == PersonalBankMode.Payment
+            ? view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-presented" : "bank-card-tap-required"
+            : view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-inserted" : view.CardInserted ? "bank-card-unrecognized" : "bank-card-empty");
+        Eject.Visible = view.Mode == PersonalBankMode.Atm;
         Eject.Disabled = !view.CardInserted;
         var loggedIn = view.Account is not null;
         var canTransact = view.Online && view.Account is { Frozen: false };
@@ -154,7 +156,8 @@ public sealed partial class PersonalBankWindow : FancyWindow
         SetLabel(InvoiceSummary, view.InvoiceAmount > 0
             ? Loc.GetString("bank-invoice-summary", ("name", view.InvoiceName), ("id", view.InvoiceId), ("amount", view.InvoiceAmount))
             : Loc.GetString("bank-invoice-missing"));
-        Pay.Disabled = !canTransact || view.InvoiceAmount <= 0 || view.Account?.Id == view.InvoiceId;
+        Pay.Visible = view.PaymentConfirmation;
+        Pay.Disabled = !canTransact || !view.PaymentConfirmation || view.InvoiceAmount <= 0 || view.Account?.Id == view.InvoiceId;
         if (view.Account is not { } account)
         {
             OwnerName.Text = AccountNumber.Text = Balance.Text = AccountState.Text = "";
@@ -170,7 +173,7 @@ public sealed partial class PersonalBankWindow : FancyWindow
         Transfer.Disabled = !canTransact;
         CashPanel.Visible = view.Mode == PersonalBankMode.Atm;
         Withdraw.Disabled = !canTransact;
-        MerchantPanel.Visible = view.Mode == PersonalBankMode.Payment;
+        MerchantPanel.Visible = view.Mode == PersonalBankMode.Payment && !view.PaymentConfirmation;
         SetInvoice.Disabled = !canTransact || view.InvoiceAmount > 0;
         CancelInvoice.Disabled = !canTransact || !view.CanCancelInvoice;
         HistoryPanel.Visible = view.Mode != PersonalBankMode.Payment;

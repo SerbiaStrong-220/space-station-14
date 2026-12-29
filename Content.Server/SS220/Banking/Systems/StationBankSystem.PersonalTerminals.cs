@@ -83,6 +83,10 @@ public sealed partial class StationBankSystem
             !_ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, actor))
             return false;
 
+        if (terminal.Comp.Mode == PersonalBankMode.Payment)
+            return TryComp<PersonalBankSessionComponent>(terminal, out var presented) && presented.Actor == actor &&
+                   GetPresentedPaymentCard(presented) != null;
+
         if (!TryComp<PersonalBankSessionComponent>(terminal, out var session) || session.Actor == actor)
             return true;
 
@@ -155,10 +159,26 @@ public sealed partial class StationBankSystem
 
     private bool SessionValid(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
     {
-        return (!session.LastOnline || _timing.CurTime < session.IdleUntil) && TryComp<ActorComponent>(session.Actor, out var actor) &&
-               actor.PlayerSession.UserId == session.User && _ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, session.Actor) &&
-               CanUseTerminal(terminal, session.Actor) &&
-               (terminal.Comp.Mode != PersonalBankMode.Pda || _ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, session.Actor));
+        if ((session.LastOnline && _timing.CurTime >= session.IdleUntil) || !TryComp<ActorComponent>(session.Actor, out var actor) ||
+            actor.PlayerSession.UserId != session.User || !_ui.IsUiOpen(terminal.Owner, PersonalBankUiKey.Key, session.Actor) ||
+            !CanUseTerminal(terminal, session.Actor))
+            return false;
+
+        if (terminal.Comp.Mode == PersonalBankMode.Payment)
+        {
+            if (GetPresentedPaymentCard(session) == null)
+                return false;
+
+            return session.PaymentInvoiceSerial == null || PaymentInvoiceValid(terminal, session);
+        }
+
+        return terminal.Comp.Mode != PersonalBankMode.Pda || _ui.IsUiOpen(terminal.Owner, PdaUiKey.Key, session.Actor);
+    }
+
+    private bool PaymentInvoiceValid(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
+    {
+        return session.PaymentInvoiceSerial == terminal.Comp.InvoiceSerial && session.Station is { } station &&
+               InvoiceActive(terminal.Comp, station);
     }
 
     private void ClosePersonalSession(EntityUid terminal, PersonalBankSessionComponent session)
@@ -170,14 +190,24 @@ public sealed partial class StationBankSystem
         _ui.CloseUi(terminal, PersonalBankUiKey.Key, session.Actor);
     }
 
-    private EntityUid? GetInsertedCard(Entity<PersonalBankTerminalComponent> terminal)
+    private EntityUid? GetSessionCard(Entity<PersonalBankTerminalComponent> terminal, PersonalBankSessionComponent session)
     {
-        return _bankSlots.GetItemOrNull(terminal, terminal.Comp.Mode == PersonalBankMode.Pda ? PdaComponent.PdaIdSlotId : BankCardSlot);
+        return terminal.Comp.Mode switch
+        {
+            PersonalBankMode.Payment => GetPresentedPaymentCard(session),
+            PersonalBankMode.Pda => _bankSlots.GetItemOrNull(terminal, PdaComponent.PdaIdSlotId),
+            _ => _bankSlots.GetItemOrNull(terminal, BankCardSlot)
+        };
     }
 
     private static bool IsCardSlot(PersonalBankTerminalComponent component, string slot)
     {
-        return slot == (component.Mode == PersonalBankMode.Pda ? PdaComponent.PdaIdSlotId : BankCardSlot);
+        return component.Mode switch
+        {
+            PersonalBankMode.Atm => slot == BankCardSlot,
+            PersonalBankMode.Pda => slot == PdaComponent.PdaIdSlotId,
+            _ => false
+        };
     }
 
     private void OnBankCardInserted(Entity<PersonalBankTerminalComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -219,7 +249,7 @@ public sealed partial class StationBankSystem
             return null;
 
         if (online && session.Station is { } station && _timing.CurTime < session.AuthUntil &&
-            session.Card is { } card && GetInsertedCard(terminal) == card && TryResolveBankCard(station, card, out var account) &&
+            session.Card is { } card && GetSessionCard(terminal, session) == card && TryResolveBankCard(station, card, out var account) &&
             account.Id == session.AccountId)
             return account;
 
@@ -282,6 +312,21 @@ public sealed partial class StationBankSystem
         }
 
         var status = ProcessPersonalRequest(terminal, session, args);
+        if (terminal.Comp.Mode == PersonalBankMode.Payment &&
+            (args.Action == PersonalBankAction.Logout || status == "bank-invoice-created" ||
+             args.Action == PersonalBankAction.Pay && status == "bank-operation-success"))
+        {
+            if (!string.IsNullOrEmpty(status))
+                _popup.PopupEntity(Loc.GetString(status), terminal, session.Actor);
+
+            var sessionStation = session.Station;
+            ClosePersonalSession(terminal, session);
+            if (sessionStation is { } paymentStation)
+                RefreshStationConsoles(paymentStation);
+
+            return;
+        }
+
         SendPersonalView(terminal, session, status);
         if (IsRejectedStatus(status) && _timing.CurTime >= session.NextRejectedAudit)
         {
@@ -314,7 +359,7 @@ public sealed partial class StationBankSystem
             case PersonalBankAction.Logout:
                 EndAuthentication(session);
                 return "";
-            case PersonalBankAction.Eject when terminal.Comp.Mode != PersonalBankMode.Pda:
+            case PersonalBankAction.Eject when terminal.Comp.Mode == PersonalBankMode.Atm:
                 EndAuthentication(session);
                 if (!_bankSlots.TryEject(terminal, BankCardSlot, session.Actor, out var item))
                     return "bank-card-required";
@@ -354,9 +399,9 @@ public sealed partial class StationBankSystem
             PersonalBankAction.Transfer when terminal.Comp.Mode != PersonalBankMode.Payment =>
                 Transfer(ledger, terminal, session.Actor, account.Id, args.Target, args.Amount),
             PersonalBankAction.Withdraw when terminal.Comp.Mode == PersonalBankMode.Atm => Withdraw(ledger, terminal, session.Actor, account, args.Amount),
-            PersonalBankAction.SetInvoice when terminal.Comp.Mode == PersonalBankMode.Payment => SetInvoice(ledger, terminal, session, account, args.Target, args.Amount),
-            PersonalBankAction.ClearInvoice when terminal.Comp.Mode == PersonalBankMode.Payment && terminal.Comp.InvoiceCreator == account.Id => ClearInvoice(terminal.Comp),
-            PersonalBankAction.Pay when terminal.Comp.Mode == PersonalBankMode.Payment => PayInvoice(ledger, terminal, session.Actor, account),
+            PersonalBankAction.SetInvoice when terminal.Comp.Mode == PersonalBankMode.Payment && session.PaymentInvoiceSerial == null => SetInvoice(ledger, terminal, session, account, args.Target, args.Amount),
+            PersonalBankAction.ClearInvoice when terminal.Comp.Mode == PersonalBankMode.Payment && session.PaymentInvoiceSerial == null && terminal.Comp.InvoiceCreator == account.Id => ClearInvoice(terminal.Comp),
+            PersonalBankAction.Pay when terminal.Comp.Mode == PersonalBankMode.Payment && PaymentInvoiceValid(terminal, session) => PayInvoice(ledger, terminal, session.Actor, account),
             _ => "bank-invalid-operation"
         };
     }
@@ -365,8 +410,8 @@ public sealed partial class StationBankSystem
         PersonalBankRequest args, Entity<StationBankLedgerComponent> ledger)
     {
         EndAuthentication(session);
-        if (GetInsertedCard(terminal) is not { } card)
-            return "bank-card-required";
+        if (GetSessionCard(terminal, session) is not { } card)
+            return terminal.Comp.Mode == PersonalBankMode.Payment ? "bank-card-tap-required" : "bank-card-required";
 
         var now = _timing.CurTime;
         if (now < session.AuthLockedUntil)
@@ -459,7 +504,7 @@ public sealed partial class StationBankSystem
             }
         }
 
-        var card = GetInsertedCard(terminal);
+        var card = GetSessionCard(terminal, session);
         var (recognized, replace, claim) = GetCardAvailability(terminal, session, card, online, account != null);
         session.LastBalance = account?.Balance ?? 0;
         session.LastHistoryCount = account?.History.Count ?? 0;
@@ -472,8 +517,8 @@ public sealed partial class StationBankSystem
             new PersonalBankView(terminal.Comp.Mode, online, session.Token, card != null, recognized, replace,
                 claim, view, history.ToArray(),
                 session.Offset, account?.History.Count ?? 0, invoiceId, invoiceName, invoiceAmount,
-                invoiceAmount > 0 && account?.Id == terminal.Comp.InvoiceCreator,
-                session.PrintOffset < session.PrintTotal, online ? status : "bank-offline"), session.Actor);
+                invoiceAmount > 0 && session.PaymentInvoiceSerial == null && account?.Id == terminal.Comp.InvoiceCreator,
+                session.PaymentInvoiceSerial != null, session.PrintOffset < session.PrintTotal, online ? status : "bank-offline"), session.Actor);
     }
 
     private (bool Recognized, bool Replace, bool Claim) GetCardAvailability(Entity<PersonalBankTerminalComponent> terminal,
@@ -550,7 +595,7 @@ public sealed partial class StationBankSystem
             // No private history reconstruction or network traffic for an unrelated account change.
             if (session.AccountId == null)
             {
-                var (recognized, replace, claim) = GetCardAvailability((uid, terminal), session, GetInsertedCard((uid, terminal)), true, false);
+                var (recognized, replace, claim) = GetCardAvailability((uid, terminal), session, GetSessionCard((uid, terminal), session), true, false);
                 if (recognized != session.LastCardRecognized || replace != session.LastReplacementAllowed || claim != session.LastClaimAllowed)
                     SendPersonalView((uid, terminal), session, bankOnline: true);
                 continue;

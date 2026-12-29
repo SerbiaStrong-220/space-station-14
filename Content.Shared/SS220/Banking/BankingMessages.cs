@@ -41,7 +41,8 @@ public enum BankOperation : byte
     PayrollSkipped,
     Administration,
     RevokeCard,
-    Purchase
+    Purchase,
+    StartingAssets
 }
 
 [Serializable, NetSerializable]

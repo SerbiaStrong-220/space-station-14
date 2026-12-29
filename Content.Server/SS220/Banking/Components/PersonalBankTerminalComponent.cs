@@ -18,6 +18,7 @@ public sealed partial class PersonalBankTerminalComponent : Component
     public string InvoiceCreator = "";
     public int InvoiceAmount;
     public TimeSpan InvoiceExpiry;
+    public long InvoiceSerial;
     public TimeSpan NextPrint;
     public TimeSpan NextPhysicalInteraction;
     /// <summary>
@@ -36,6 +37,10 @@ public sealed partial class PersonalBankSessionComponent : Component
     public NetUserId User;
     public EntityUid? Station;
     public EntityUid? Card;
+    // EFTPOS uses a held ID card or PDA, never a physical terminal card slot.
+    public EntityUid? PresentedItem;
+    public EntityUid? PresentedCard;
+    public long? PaymentInvoiceSerial;
     public string? AccountId;
     public int Token;
     public TimeSpan IdleUntil;

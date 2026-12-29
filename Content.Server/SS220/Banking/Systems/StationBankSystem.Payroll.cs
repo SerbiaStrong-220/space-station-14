@@ -70,10 +70,8 @@ public sealed partial class StationBankSystem
                 continue;
 
             // Pay the current authoritative mind job. An edited physical ID title cannot change salary.
-            var isCargo = config.CargoJobs.Contains(job) && !ledger.Comp.SalaryOverrides.ContainsKey(job);
-            var nominal = isCargo
-                ? (long) cargoBudget * ledger.Comp.CargoPermille / 1000
-                : ledger.Comp.SalaryOverrides.GetValueOrDefault(job, config.Salaries.GetValueOrDefault(job));
+            var isCargo = UsesCargoSalary(ledger.Comp, config, job);
+            var nominal = GetBaseSalary(ledger.Comp, config, job, isCargo, cargoBudget);
             var amount = (int) Math.Clamp(nominal * ledger.Comp.PayrollMultiplierPercent / 100, 0, MaxBalance - account.Balance);
             if (amount <= 0)
                 continue;
@@ -91,6 +89,19 @@ public sealed partial class StationBankSystem
         CreditPayroll(ledger, normal, "PAYROLL");
         CreditPayroll(ledger, cargo, "CARGO", cargoAccount);
         RefreshStationConsoles(ledger.Owner);
+    }
+
+    private static bool UsesCargoSalary(StationBankLedgerComponent ledger, BankPayrollPrototype config, ProtoId<JobPrototype> job)
+    {
+        return config.CargoJobs.Contains(job) && !ledger.SalaryOverrides.ContainsKey(job);
+    }
+
+    private static long GetBaseSalary(StationBankLedgerComponent ledger, BankPayrollPrototype config,
+        ProtoId<JobPrototype> job, bool isCargo, int cargoBudget)
+    {
+        return isCargo
+            ? (long) cargoBudget * ledger.CargoPermille / 1000
+            : ledger.SalaryOverrides.GetValueOrDefault(job, config.Salaries.GetValueOrDefault(job));
     }
 
     private bool IsActiveEmployee(EntityUid mindId, MindComponent mind, PersonalBankAccountComponent employee)

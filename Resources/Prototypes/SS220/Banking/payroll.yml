@@ -3,6 +3,10 @@
 - type: bankPayroll
   id: Standard
   reserve: 500000
+  startingAssetsPercent: 100
+  startingAssetsVariationPercent: 20
+  startingAssetsCargoMinimum: 100
+  startingAssetsBudgetPercent: 10
   grants:
     STATION: 10000
     COMMAND: 2000

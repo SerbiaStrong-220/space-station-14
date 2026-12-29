@@ -92,6 +92,7 @@ public sealed partial class StationBankSystem
         terminal.Comp.InvoiceStation = ledger.Owner;
         terminal.Comp.InvoiceAmount = amount;
         terminal.Comp.InvoiceExpiry = _timing.CurTime + TimeSpan.FromMinutes(5);
+        terminal.Comp.InvoiceSerial++;
         return "bank-invoice-created";
     }
 
@@ -121,6 +122,7 @@ public sealed partial class StationBankSystem
         terminal.InvoiceStation = null;
         terminal.InvoiceAmount = 0;
         terminal.InvoiceExpiry = TimeSpan.Zero;
+        terminal.InvoiceSerial++;
         return "bank-invoice-cleared";
     }
 

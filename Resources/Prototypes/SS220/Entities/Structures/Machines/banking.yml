@@ -7,6 +7,8 @@
   description: Processes accounts and transactions for the station.
   components:
   - type: BankServer
+  - type: GuideHelp
+    guides: [SS220Economy]
   - type: Sprite
     sprite: SS220/Structures/Machines/bank_server.rsi
     snapCardinals: true
@@ -59,6 +61,8 @@
   description: An authorized station banking management terminal.
   components:
   - type: BankConsole
+  - type: GuideHelp
+    guides: [SS220Economy]
   - type: Sprite
     sprite: SS220/Structures/Machines/bank_console.rsi
     snapCardinals: true
@@ -174,6 +178,8 @@
   components:
   - type: PersonalBankTerminal
     mode: Atm
+  - type: GuideHelp
+    guides: [SS220Economy]
   - type: Sprite
     sprite: SS220/Structures/Machines/atm.rsi
     snapCardinals: true

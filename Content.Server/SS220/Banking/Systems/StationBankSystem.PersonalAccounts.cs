@@ -21,6 +21,7 @@ public sealed partial class StationBankSystem
 {
     private static readonly ProtoId<BankPayrollPrototype> PayrollPrototype = "Standard";
     private static readonly TimeSpan PayrollInterval = TimeSpan.FromMinutes(15);
+    private readonly HashSet<NetUserId> _startingAssetsClaimed = [];
 
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private JobSystem _jobs = default!;
@@ -30,7 +31,10 @@ public sealed partial class StationBankSystem
     {
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnEmployeeSpawn);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnPayrollRoundStarted);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnStartingAssetsRoundRestart);
     }
+
+    private void OnStartingAssetsRoundRestart(RoundRestartCleanupEvent ev) => _startingAssetsClaimed.Clear();
 
     private void OnPayrollRoundStarted(GameRunLevelChangedEvent ev)
     {
@@ -55,6 +59,9 @@ public sealed partial class StationBankSystem
     {
         var config = _prototypes.Index(PayrollPrototype);
         ledger.Comp.PayrollReserve = Math.Clamp(config.Reserve, 0, MaxBalance);
+        var openingBudget = (int) ((long) ledger.Comp.PayrollReserve * Math.Clamp(config.StartingAssetsBudgetPercent, 0, 50) / 100);
+        ledger.Comp.StartingAssetsRemaining = openingBudget;
+        ledger.Comp.StartingAssetsPayrollFloor = openingBudget;
         ledger.Comp.CargoPermille = Math.Clamp(config.CargoPermille, 0, 1000);
         ledger.Comp.NextPayroll = _timing.CurTime + PayrollInterval;
         SystemAudit(ledger, BankOperation.Funding, "NT", "PAYROLL", ledger.Comp.PayrollReserve);
@@ -117,6 +124,41 @@ public sealed partial class StationBankSystem
             BindCard(ledger, account, card);
 
         Audit(ledger, ev.Station, ev.Mob, BankOperation.Create, account);
+        GrantStartingAssets(ledger, ev.Player.UserId, jobId, account);
+    }
+
+    private void GrantStartingAssets(Entity<StationBankLedgerComponent> ledger, NetUserId user, ProtoId<JobPrototype> job, BankAccount account)
+    {
+        // A round-wide user marker also covers new minds, transfers to another station, and a zero grant.
+        if (!_startingAssetsClaimed.Add(user))
+            return;
+
+        var available = Math.Min(ledger.Comp.StartingAssetsRemaining,
+            Math.Max(0, ledger.Comp.PayrollReserve - ledger.Comp.StartingAssetsPayrollFloor));
+        if (available <= 0)
+            return;
+
+        var config = _prototypes.Index(PayrollPrototype);
+        var isCargo = UsesCargoSalary(ledger.Comp, config, job);
+        var cargoBudget = ledger.Comp.Accounts.TryGetValue("CARGO", out var cargo)
+            ? Math.Max(0, GetAccountBalance(ledger, cargo))
+            : 0;
+        var nominal = GetBaseSalary(ledger.Comp, config, job, isCargo, cargoBudget);
+        if (isCargo)
+            nominal = Math.Max(nominal, Math.Clamp(config.StartingAssetsCargoMinimum, 0, MaxBalance));
+
+        var percent = Math.Clamp(config.StartingAssetsPercent, 0, 500);
+        var variation = Math.Clamp(config.StartingAssetsVariationPercent, 0, 100);
+        var randomPercent = 100 + RandomNumberGenerator.GetInt32(-variation, variation + 1);
+        var amount = (int) Math.Clamp((Math.Clamp(nominal, 0, MaxBalance) * percent * randomPercent + 5000) / 10000,
+            0, Math.Min(available, MaxBalance - account.Balance));
+        if (amount <= 0)
+            return;
+
+        ledger.Comp.StartingAssetsRemaining -= amount;
+        ledger.Comp.PayrollReserve -= amount;
+        account.Balance += amount;
+        SystemAudit(ledger, BankOperation.StartingAssets, "PAYROLL", account.Id, amount, target: account);
     }
 
     private string? GenerateAccountNumber()

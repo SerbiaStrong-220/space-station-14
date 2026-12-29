@@ -16,6 +16,27 @@ public sealed partial class BankPayrollPrototype : IPrototype
     [DataField] public Dictionary<string, int> Grants = new();
     [DataField] public Dictionary<ProtoId<JobPrototype>, int> Salaries = new();
     [DataField] public HashSet<ProtoId<JobPrototype>> CargoJobs = new();
+
+    /// <summary>
+    /// Opening assets as a percentage of one base salary, before random variation.
+    /// </summary>
+    [DataField] public int StartingAssetsPercent = 100;
+
+    /// <summary>
+    /// Symmetric random percentage applied to opening assets, including both endpoints.
+    /// </summary>
+    [DataField] public int StartingAssetsVariationPercent = 20;
+
+    /// <summary>
+    /// Minimum base used for opening assets of employees funded by the variable cargo wage.
+    /// </summary>
+    [DataField] public int StartingAssetsCargoMinimum = 100;
+
+    /// <summary>
+    /// Maximum share of the initial payroll fund available for opening assets; protects the same share for wages.
+    /// </summary>
+    [DataField] public int StartingAssetsBudgetPercent = 10;
+
     /// <summary>
     /// Thousandths of the current available cargo budget per employee, before multiplier.
     /// </summary>

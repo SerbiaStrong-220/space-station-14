@@ -9,6 +9,8 @@
   components:
   - type: BankCertificate
     amount: 0
+  - type: GuideHelp
+    guides: [SS220Economy]
   - type: Item
     size: Tiny
   - type: Sprite

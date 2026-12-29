@@ -17,6 +17,8 @@ public sealed partial class StationBankLedgerComponent : Component
     public Dictionary<string, BankAccount> Accounts = new(StringComparer.OrdinalIgnoreCase);
     public List<BankAuditView> Audit = [];
     public int PayrollReserve;
+    public int StartingAssetsRemaining;
+    public int StartingAssetsPayrollFloor;
     public TimeSpan NextPayroll;
     public bool PayrollPaused;
     public bool BankingInstalled;
