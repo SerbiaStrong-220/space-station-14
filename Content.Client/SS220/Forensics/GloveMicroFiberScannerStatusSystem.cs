@@ -8,7 +8,7 @@ namespace Content.Client.SS220.Forensics;
 /// <summary>
 /// Adds the selected collection mode to the held scanner's HUD.
 /// </summary>
-public sealed class GloveMicroFiberScannerStatusSystem : EntitySystem
+public sealed partial class GloveMicroFiberScannerStatusSystem : SharedGloveMicroFiberScannerSystem
 {
     public override void Initialize()
     {

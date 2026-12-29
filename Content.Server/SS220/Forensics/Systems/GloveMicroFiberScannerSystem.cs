@@ -1,11 +1,9 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.Forensics;
-using Content.Server.Popups;
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.DoAfter;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction;
+using Content.Shared.IdentityManagement;
 using Content.Shared.SS220.Forensics;
 using Content.Shared.Verbs;
 
@@ -14,34 +12,18 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// <summary>
 /// Collects deposited material evidence or an item's own material reference into a new physical sample.
 /// </summary>
-public sealed class GloveMicroFiberScannerSystem : EntitySystem
+public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiberScannerSystem
 {
-    [Dependency] private readonly SharedDoAfterSystem _doAfter = default!;
-    [Dependency] private readonly GloveMicroFiberSystem _gloveMicroFiber = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly MetaDataSystem _metadata = default!;
-    [Dependency] private readonly StorageMicroFiberSystem _storageMicroFiber = default!;
-    [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private StorageMicroFiberSystem _storageMicroFiber = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GloveMicroFiberScannerComponent, AfterInteractEvent>(OnAfterInteract);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, GloveMicroFiberScannerDoAfterEvent>(OnDoAfter);
-    }
-
-    private void OnAfterInteract(Entity<GloveMicroFiberScannerComponent> ent, ref AfterInteractEvent args)
-    {
-        if (args.Handled || !args.CanReach)
-            return;
-
-        if (args.Target == null)
-            return;
-
-        // A handled interaction deposits contact evidence; scanning must not contaminate the target.
-        StartScan(ent, args.User, args.Target.Value);
     }
 
     private void OnUtilityVerb(Entity<GloveMicroFiberScannerComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
@@ -61,11 +43,14 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
         });
     }
 
-    private void StartScan(Entity<GloveMicroFiberScannerComponent> ent, EntityUid user, EntityUid target)
+    protected override void StartScan(Entity<GloveMicroFiberScannerComponent> ent, EntityUid user, EntityUid target)
     {
+        if (DoAfter.IsRunning(ent.Comp.ActiveScan))
+            return;
+
         if (!CanScanTarget(ent, target))
         {
-            _popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-no-own-sample"), ent, user);
+            Popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-no-own-sample"), ent, user);
             return;
         }
 
@@ -73,7 +58,7 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
         {
             Mode = ent.Comp.Mode,
         };
-        if (!_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.ScanDelay,
+        if (!DoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.ScanDelay,
             doAfterEvent, ent, target: target, used: ent)
         {
             BreakOnMove = true,
@@ -81,8 +66,11 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
             NeedHand = true,
             DuplicateCondition = DuplicateConditions.SameTool,
             CancelDuplicate = false,
-        }))
+        }, out var id))
             return;
+
+        if (DoAfter.IsRunning(id))
+            ent.Comp.ActiveScan = id;
     }
 
     private bool CanScanTarget(Entity<GloveMicroFiberScannerComponent> ent, EntityUid target)
@@ -95,7 +83,7 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
 
     private bool HasOwnSample(EntityUid target)
     {
-        if (_gloveMicroFiber.TryGetCode(target, out _))
+        if (_gloveMicroFiber.TryGetTrace(target, out _))
             return true;
 
         return _storageMicroFiber.TryGetTrace(target, out _);
@@ -103,6 +91,9 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
 
     private void OnDoAfter(Entity<GloveMicroFiberScannerComponent> ent, ref GloveMicroFiberScannerDoAfterEvent args)
     {
+        if (ent.Comp.ActiveScan == args.DoAfter.Id)
+            ent.Comp.ActiveScan = null;
+
         if (args.Handled || args.Cancelled)
             return;
 
@@ -115,13 +106,13 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
 
         if (args.Mode != ent.Comp.Mode)
         {
-            _popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-mode-changed"), ent, args.User);
+            Popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-mode-changed"), ent, args.User);
             return;
         }
 
         if (!TryGetSample(target, args.Mode, out var traces, out var storageMicroFibers))
         {
-            _popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-no-own-sample"), ent, args.User);
+            Popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-no-own-sample"), ent, args.User);
             return;
         }
 
@@ -136,9 +127,9 @@ public sealed class GloveMicroFiberScannerSystem : EntitySystem
         sample.GloveMicroFibers = traces;
         sample.StorageMicroFibers = storageMicroFibers;
         sample.Used = true;
-        sample.SourceName = MetaData(target).EntityName;
+        sample.SourceName = Identity.Name(target, EntityManager);
         _metadata.SetEntityName(swab, Loc.GetString("glove-micro-fiber-swab-label", ("source", sample.SourceName)));
-        _hands.PickupOrDrop(args.User, swab, checkActionBlocker: false);
+        Hands.PickupOrDrop(args.User, swab, checkActionBlocker: false);
         args.Handled = true;
     }
 

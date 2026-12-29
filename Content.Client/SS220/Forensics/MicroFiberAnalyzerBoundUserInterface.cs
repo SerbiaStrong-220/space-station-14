@@ -20,7 +20,7 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<MicroFiberAnalyzerMenu>();
-        _window.Eject.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage());
+        _window.Eject.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingSwab));
         _window.PrinterButton.OnPressed += _ => Print();
         _window.Analyze.OnPressed += _ => Analyze();
         _window.SaveDescription.OnPressed += _ => SaveDescription();
@@ -94,9 +94,14 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         if (_window == null)
             return;
 
-        if (message is not MicroFiberAnalyzerResultsMessage results)
-            return;
-
-        _window.UpdateResults(results);
+        switch (message)
+        {
+            case MicroFiberAnalyzerResultsMessage results:
+                _window.UpdateResults(results);
+                break;
+            case MicroFiberAnalyzerPrinterMessage printer:
+                _window.UpdatePrinter(printer.Status, printer.PrintReadyAt);
+                break;
+        }
     }
 }

@@ -210,6 +210,18 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
 }
 
 /// <summary>
+/// Updates printer availability without retransmitting private sample history.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MicroFiberAnalyzerPrinterMessage(
+    MicroFiberAnalyzerPrinterStatus status,
+    TimeSpan printReadyAt) : BoundUserInterfaceMessage
+{
+    public readonly MicroFiberAnalyzerPrinterStatus Status = status;
+    public readonly TimeSpan PrintReadyAt = printReadyAt;
+}
+
+/// <summary>
 /// Requests the currently inserted sample's results after opening the analyzer.
 /// </summary>
 [Serializable, NetSerializable]
@@ -221,8 +233,12 @@ public sealed class MicroFiberAnalyzerRequestResultsMessage : BoundUserInterface
 /// Requests removal of the swab from the analyzer into the user's hands.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerEjectMessage : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerEjectMessage(NetEntity? swab) : BoundUserInterfaceMessage
 {
+    /// <summary>
+    /// The swab shown when the user requested ejection.
+    /// </summary>
+    public readonly NetEntity? Swab = swab;
 }
 
 /// <summary>

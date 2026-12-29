@@ -1,8 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.ActionBlocker;
+using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 
 namespace Content.Shared.SS220.Forensics;
@@ -10,18 +12,34 @@ namespace Content.Shared.SS220.Forensics;
 /// <summary>
 /// Predicts the scanner's mode switch and displays its current collection mode.
 /// </summary>
-public sealed class SharedGloveMicroFiberScannerSystem : EntitySystem
+public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
 {
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly ActionBlockerSystem _blocker = default!;
+    [Dependency] protected SharedPopupSystem Popup = default!;
+    [Dependency] protected SharedHandsSystem Hands = default!;
+    [Dependency] protected SharedDoAfterSystem DoAfter = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
+        SubscribeLocalEvent<GloveMicroFiberScannerComponent, BeforeRangedInteractEvent>(OnBeforeRangedInteract);
         SubscribeLocalEvent<GloveMicroFiberScannerComponent, ExaminedEvent>(OnExamined);
         SubscribeAllEvent<GloveMicroFiberScannerSetModeEvent>(OnSetMode);
+    }
+
+    private void OnBeforeRangedInteract(Entity<GloveMicroFiberScannerComponent> ent, ref BeforeRangedInteractEvent args)
+    {
+        if (args.Handled || !args.CanReach || args.Target == null)
+            return;
+
+        // Consume the click before the target handles it and deposits the operator's contact evidence.
+        args.Handled = true;
+        StartScan(ent, args.User, args.Target.Value);
+    }
+
+    protected virtual void StartScan(Entity<GloveMicroFiberScannerComponent> ent, EntityUid user, EntityUid target)
+    {
     }
 
     private void OnSetMode(GloveMicroFiberScannerSetModeEvent msg, EntitySessionEventArgs args)
@@ -39,7 +57,7 @@ public sealed class SharedGloveMicroFiberScannerSystem : EntitySystem
         if (!TryComp<GloveMicroFiberScannerComponent>(scanner.Value, out var component))
             return;
 
-        if (!_hands.IsHolding(user.Value, scanner))
+        if (!Hands.IsHolding(user.Value, scanner))
             return;
 
         if (!_blocker.CanInteract(user.Value, scanner))
@@ -56,9 +74,12 @@ public sealed class SharedGloveMicroFiberScannerSystem : EntitySystem
         if (ent.Comp.Mode == mode)
             return;
 
+        if (DoAfter.IsRunning(ent.Comp.ActiveScan))
+            DoAfter.Cancel(ent.Comp.ActiveScan);
+
         ent.Comp.Mode = mode;
         Dirty(ent);
-        _popup.PopupClient(Loc.GetString("glove-micro-fiber-scanner-mode-selected", ("mode", GetModeName(mode))),
+        Popup.PopupClient(Loc.GetString("glove-micro-fiber-scanner-mode-selected", ("mode", GetModeName(mode))),
             ent, user);
     }
 

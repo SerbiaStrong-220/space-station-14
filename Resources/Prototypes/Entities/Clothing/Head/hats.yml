@@ -333,7 +333,7 @@
     - CorgiWearable
 
 - type: entity
-  parent: ClothingHeadHatStorageBase # SS220
+  parent: ClothingHeadHatStorageBase #SS220-microfibers
   id: ClothingHeadHatChef
   name: chef's hat
   description: A hat used by chefs to keep their hair out of your food. Judging by the food in the mess, they don't work.
@@ -1183,7 +1183,7 @@
     sprite: Clothing/Head/Hats/hetman_hat.rsi
 
 - type: entity
-  parent: ClothingHeadHatStorageBase # SS220
+  parent: ClothingHeadHatStorageBase #SS220-microfibers
   id: ClothingHeadHatMagician
   name: magician's tophat
   description: A magician's top hat.

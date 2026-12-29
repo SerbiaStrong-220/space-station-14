@@ -166,7 +166,7 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
         return FirstSampleId != SecondSampleId;
     }
 
-    private string GetStatusKey()
+    private LocId GetStatusKey()
     {
         if (FirstSampleId == null || SecondSampleId == null)
             return "micro-fiber-analyzer-interface-compare-not-enough";

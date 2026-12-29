@@ -90,7 +90,7 @@
                                            FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.MutedText}"
                                            HorizontalExpand="True"
                                            Text="{Loc 'micro-fiber-analyzer-interface-current-sample'}" />
-                                    <Label Name="AnalysisTimeLabel" Visible="False" ClipText="True" MouseFilter="Stop"
+                                    <Label Name="AnalysisTimeLabel" Visible="False" MouseFilter="Stop"
                                            StyleClasses="LabelSubText"
                                            FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.MutedText}" />
                                 </BoxContainer>

@@ -16,9 +16,11 @@ namespace Content.Client.SS220.Forensics;
 [GenerateTypedNameReferences]
 public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     private bool _hasSample;
+    private int? _displayedSampleId;
+    private MicroFiberAnalyzerPrinterStatus _printerStatus;
     private TimeSpan _printReadyAt;
     private MicroFiberAnalyzerResultsMessage? _results;
     private bool _descriptionLoaded;
@@ -56,7 +58,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
         AnalyzerNumberLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-number", ("number", "—"));
-        UpdatePrinterConnection();
+        UpdatePrinter(MicroFiberAnalyzerPrinterStatus.Disconnected, TimeSpan.Zero);
         History.OnSampleSelected += SelectSample;
         DescriptionEdit.IsValid = text => text.Length <= MicroFiberAnalyzerUi.MaxDescriptionLength;
         DescriptionEdit.OnTextChanged += _ =>
@@ -86,10 +88,15 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             ("number", state.AnalyzerId));
         AnalyzerNumberLabel.ToolTip = Loc.GetString("micro-fiber-analyzer-interface-number-tooltip",
             ("number", state.AnalyzerId));
-        UpdatePrinterConnection();
-        _printReadyAt = state.PrintReadyAt;
-        History.UpdateHistory(state.History);
-        ComparisonPanel.UpdateHistory(state.History);
+        UpdatePrinter(state.PrinterStatus, state.PrintReadyAt);
+
+        // Results are appended. Editing a description does not change selectors or comparison data.
+        if (previous == null || previous.History.Count != state.History.Count)
+        {
+            History.UpdateHistory(state.History);
+            ComparisonPanel.UpdateHistory(state.History);
+        }
+
         var resetDescription = ShouldResetDescription(previousSelection, previous, state);
         RefreshResults(resetDescription: resetDescription);
     }
@@ -179,8 +186,6 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 
     private void RefreshResults(bool resetDescription = false)
     {
-        TracesContainer.RemoveAllChildren();
-        StorageMicroFibersContainer.RemoveAllChildren();
         if (_results == null)
             return;
 
@@ -291,6 +296,10 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         }
 
         StatusLabel.Text = string.Empty;
+        if (IsComparing || _displayedSampleId == stored.Id)
+            return;
+
+        _displayedSampleId = stored.Id;
         TracesContainer.ShowGloveSamples(stored.GloveMicroFibers);
         StorageMicroFibersContainer.ShowStorageSamples(stored.StorageMicroFibers,
             Loc.GetString("micro-fiber-analyzer-interface-empty-category"));
@@ -406,7 +415,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (!hasReport)
             return false;
 
-        if (_results.PrinterStatus != MicroFiberAnalyzerPrinterStatus.Ready)
+        if (_printerStatus != MicroFiberAnalyzerPrinterStatus.Ready)
             return false;
 
         if (_timing.CurTime < _printReadyAt)
@@ -415,13 +424,18 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         return true;
     }
 
-    private void UpdatePrinterConnection()
+    /// <summary>
+    /// Updates the copier indicator and cooldown independently of the selected sample.
+    /// </summary>
+    public void UpdatePrinter(MicroFiberAnalyzerPrinterStatus status, TimeSpan printReadyAt)
     {
-        var status = _results?.PrinterStatus ?? MicroFiberAnalyzerPrinterStatus.Disconnected;
+        _printerStatus = status;
+        _printReadyAt = printReadyAt;
+        UpdatePrinterState();
         PrinterStatusIcon.ModulateSelfOverride = status == MicroFiberAnalyzerPrinterStatus.Disconnected
             ? Palettes.Red.Base
             : Palettes.Green.Base;
-        var tooltip = status switch
+        LocId tooltip = status switch
         {
             MicroFiberAnalyzerPrinterStatus.Ready => "micro-fiber-analyzer-interface-printer-ready",
             MicroFiberAnalyzerPrinterStatus.Unavailable =>

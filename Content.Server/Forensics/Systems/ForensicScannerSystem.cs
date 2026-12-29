@@ -6,6 +6,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Forensics;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Paper;
 using Content.Shared.Verbs;
@@ -97,7 +98,7 @@ namespace Content.Server.Forensics
                     scanner.SolutionDNAs = new();
                 }
 
-                scanner.LastScannedName = MetaData(args.Args.Target.Value).EntityName;
+                scanner.LastScannedName = Identity.Name(args.Args.Target.Value, EntityManager); //SS220-microfibers
             }
 
             OpenUserInterface(args.Args.User, (uid, scanner));

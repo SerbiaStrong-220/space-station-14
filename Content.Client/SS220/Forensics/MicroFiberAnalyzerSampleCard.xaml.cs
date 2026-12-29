@@ -16,7 +16,7 @@ namespace Content.Client.SS220.Forensics;
 [GenerateTypedNameReferences]
 public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
 {
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
 
     private MicroFiberAnalyzerSampleCard()
     {

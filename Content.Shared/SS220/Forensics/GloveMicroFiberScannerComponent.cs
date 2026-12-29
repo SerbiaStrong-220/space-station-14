@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.DoAfter;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -27,6 +28,11 @@ public sealed partial class GloveMicroFiberScannerComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public GloveMicroFiberScannerMode Mode;
+
+    /// <summary>
+    /// Server-side scan to cancel as soon as the collection mode changes.
+    /// </summary>
+    public DoAfterId? ActiveScan;
 
     /// <summary>
     /// Time required to scan a target.

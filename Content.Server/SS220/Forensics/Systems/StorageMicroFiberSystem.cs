@@ -2,6 +2,8 @@
 
 using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
+using Content.Shared.Clothing.Components;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.SS220.Forensics;
@@ -14,10 +16,10 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// <summary>
 /// Records individual material profiles transferred from clothing and storage onto contained items.
 /// </summary>
-public sealed class StorageMicroFiberSystem : EntitySystem
+public sealed partial class StorageMicroFiberSystem : EntitySystem
 {
-    [Dependency] private readonly InventorySystem _inventory = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -58,10 +60,11 @@ public sealed class StorageMicroFiberSystem : EntitySystem
         if (TryComp<GloveMicroFiberComponent>(ent, out var gloves) && !gloves.Enabled)
             return false;
 
-        var metadata = MetaData(ent);
-        var prototype = metadata.EntityPrototype;
-        EntProtoId? prototypeId = prototype == null ? (EntProtoId?)null : new EntProtoId(prototype.ID);
-        trace = new StorageMicroFiberTrace(EnsureCode(ent.Comp), prototypeId, metadata.EntityName);
+        EntProtoId? prototypeId = MetaData(ent).EntityPrototype?.ID;
+        if (TryComp<ChameleonClothingComponent>(ent, out var chameleon) && chameleon.Default != null)
+            prototypeId = chameleon.Default;
+
+        trace = new StorageMicroFiberTrace(EnsureCode(ent.Comp), prototypeId, Identity.Name(ent, EntityManager));
         return true;
     }
 

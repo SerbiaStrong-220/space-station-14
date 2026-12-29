@@ -4,6 +4,7 @@ using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Paper;
 using Content.Shared.SS220.Photocopier;
+using Content.Shared.SS220.Photocopier.Forms;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Photocopier;
@@ -13,35 +14,34 @@ public sealed partial class PhotocopierSystem
     /// <summary>
     /// Whether the copier can accept a report into its normal printing queue.
     /// </summary>
-    /// <param name="uid">The copier receiving the report.</param>
-    /// <param name="component">The copier component, if already resolved.</param>
-    public bool CanPrintReport(EntityUid uid, PhotocopierComponent? component = null)
+    /// <param name="ent">The copier receiving the report.</param>
+    public bool CanPrintReport(Entity<PhotocopierComponent?> ent)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        if (TerminatingOrDeleted(uid))
+        if (TerminatingOrDeleted(ent))
             return false;
 
-        if (!component.Initialized)
+        if (!ent.Comp.Initialized)
             return false;
 
-        if (!TryComp<ApcPowerReceiverComponent>(uid, out var receiver))
+        if (!TryComp<ApcPowerReceiverComponent>(ent, out var receiver))
             return false;
 
-        if (!this.IsPowered(uid, EntityManager, receiver))
+        if (!this.IsPowered(ent, EntityManager, receiver))
             return false;
 
-        if (component.State != PhotocopierState.Idle)
+        if (ent.Comp.State != PhotocopierState.Idle)
             return false;
 
-        if (component.CopiesQueued > 0)
+        if (ent.Comp.CopiesQueued > 0)
             return false;
 
-        if (component.DocumentsToCopy.Count > 0)
+        if (ent.Comp.DocumentsToCopy.Count > 0)
             return false;
 
-        if (!TryGetTonerCartridge(component, out var toner))
+        if (!TryGetTonerCartridge(ent.Comp, out var toner))
             return false;
 
         return toner.Charges > 0;
@@ -50,18 +50,16 @@ public sealed partial class PhotocopierSystem
     /// <summary>
     /// Queues one report for printing at the copier, with the normal delay, sound and toner consumption.
     /// </summary>
-    /// <param name="uid">The copier receiving the report.</param>
+    /// <param name="ent">The copier receiving the report.</param>
     /// <param name="prototype">The paper prototype used for the printed report.</param>
     /// <param name="title">The printed paper's name.</param>
     /// <param name="content">The report content, with user text already escaped for paper formatting.</param>
-    /// <param name="component">The copier component, if already resolved.</param>
-    public bool TryQueueReport(EntityUid uid, EntProtoId prototype, string title, string content,
-        PhotocopierComponent? component = null)
+    public bool TryQueueReport(Entity<PhotocopierComponent?> ent, EntProtoId prototype, string title, string content)
     {
-        if (!Resolve(uid, ref component))
+        if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        if (!CanPrintReport(uid, component))
+        if (!CanPrintReport(ent))
             return false;
 
         if (!_prototypeManager.TryIndex(prototype, out var reportPrototype))
@@ -70,22 +68,17 @@ public sealed partial class PhotocopierSystem
         if (!reportPrototype.TryGetComponent<PaperComponent>(out _, EntityManager.ComponentFactory))
             return false;
 
-        Dictionary<Type, IPhotocopiedComponentData> data = [];
-        data.Add(typeof(PaperComponent), new PaperPhotocopiedData { Content = content });
-        var metadata = new PhotocopyableMetaData
+        var form = new Form(title, content, prototypeId: prototype.Id);
+        FormToDataToCopy(form, out var data, out var metadata);
+        QueueDocument(ent.Comp, new PrintableDocumentData(data, metadata));
+        if (!StartPrinting(ent, ent.Comp, PhotocopierState.Printing, 1))
         {
-            PrototypeId = prototype.Id,
-            EntityName = title,
-        };
-        QueueDocument(component, new PrintableDocumentData(data, metadata));
-        if (!StartPrinting(uid, component, PhotocopierState.Printing, 1))
-        {
-            ResetState(uid, component);
+            ResetState(ent, ent.Comp);
             return false;
         }
 
-        UpdateUserInterface(uid, component);
-        TryUpdateVisualState(uid, component);
+        UpdateUserInterface(ent, ent.Comp);
+        TryUpdateVisualState(ent, ent.Comp);
         return true;
     }
 }
