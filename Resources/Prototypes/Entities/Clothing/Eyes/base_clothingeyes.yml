@@ -3,7 +3,7 @@
   parent: Clothing
   id: ClothingEyesBase
   components:
-  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita 
+  - type: EmitSoundOnLand ##new sound_drop effect, add MIXnikita
     sound:
       path: /Audio/SS220/Effects/Drop/clothing_glass.ogg
       params:
@@ -15,6 +15,14 @@
   - type: Item
     size: Small
     storedRotation: -90
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: GlassesPickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: GlassesDrop
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   parent: [ClothingEyesBase, BaseFoldable]

@@ -93,3 +93,13 @@
   license: "CC-BY-3.0"
   copyright: "Created by Quantum_ (Feat Z.W.E.I.) for SS220"
   source: "https://github.com/SerbiaStrong-220"
+
+- files: ["double-u.ogg"]
+  license: "Custom"
+  copyright: "Double U by QAntum. Track-specific license not documented."
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/813"
+
+- files: ["neon.ogg"]
+  license: "Custom"
+  copyright: "Neon by QAntum. Track-specific license not documented."
+  source: "https://github.com/SerbiaStrong-220/space-station-14/pull/813"

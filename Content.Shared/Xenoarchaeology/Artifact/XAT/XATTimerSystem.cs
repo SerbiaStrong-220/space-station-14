@@ -39,7 +39,7 @@ public sealed class XATTimerSystem : BaseQueryUpdateXATSystem<XATTimerComponent>
     /// <inheritdoc />
     protected override void UpdateXAT(Entity<XenoArtifactComponent> artifact, Entity<XATTimerComponent, XenoArtifactNodeComponent> node, float frameTime)
     {
-        if (Timing.CurTime > node.Comp1.NextActivation)
+        if (Timing.CurTime >= node.Comp1.NextActivation) //SS220-artifact-timer
             Trigger(artifact, node);
     }
 

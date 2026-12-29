@@ -32,6 +32,14 @@
   - type: Tag
     tags:
     - WhitelistChameleon
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Cloth/cloth_pickup1.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Cloth/cloth_drop1.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 #Alternate / slim basic armor vest, allowed for security and bartenders
 - type: entity
@@ -424,9 +432,9 @@
   description: An blue armored suit that provides good protection.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusblue.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusblue.rsi #SS220-wizard-clothing-resprite
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -435,9 +443,9 @@
   description: A red armored suit that provides good protection.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusred.rsi #SS220-wizard-clothing-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    sprite: SS220/Clothing/OuterClothing/Armor/magusred.rsi #SS220-wizard-clothing-resprite
 
 - type: entity
   parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowSuitStorageClothing ]

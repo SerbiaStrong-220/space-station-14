@@ -32,6 +32,14 @@
     - Recyclable
     - WhitelistChameleon
   - type: ProtectedFromStepTriggers
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Shoes/sneakers_pickup.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Shoes/sneakers_drop.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   abstract: true
