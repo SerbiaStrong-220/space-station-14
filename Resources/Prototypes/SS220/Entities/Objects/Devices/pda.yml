@@ -741,19 +741,13 @@
     - MedTekCartridge
 
 - type: entity
-  parent: BasePDA
+  parent: NanoTrasenRepresentativePDA
   id: ALRepresentativePDA
   name: AL Representative PDA
   description: Honorary PDA of an honorary representative of Avensis Legal.
   components:
   - type: Pda
     id: ALRepresentativeIDCard
-    penSlot:
-      startingItem: CentCommNewPen
-      priority: -1
-      whitelist:
-        tags:
-        - Write
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -761,6 +755,8 @@
         pda-stamp-avensis-alt
   - type: PdaBorderColor
     borderColor: "#3e8875"
+    accentHColor: null
+    accentVColor: null
   - type: Sprite
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
@@ -776,23 +772,9 @@
       visible: false
   - type: Icon
     state: pda-stamp-avensis-alt
-  - type: CartridgeLoader
-    preinstalled:
-    - CrewManifestCartridge
-    - NotekeeperCartridge
-    - NanoTaskCartridge
-    - NewsReaderCartridge
-    - WantedListCartridge
-    - MessengerCartridgeClient
-  - type: Tag
-    tags:
-    - WhitelistPdaIdPainter
-    - DoorBumpOpener
-    - WhitelistChameleon
-    - WhitelistChameleonPDA
 
 - type: entity
-  parent: BasePDA
+  parent: LawyerPDA
   id: LawyerALPDA
   name: lawyer AL PDA
   description: A special series of PDAs for a special breed of lawyers Avensis Legal.
@@ -812,6 +794,8 @@
        pda-stamp-avensis
   - type: PdaBorderColor
     borderColor: "#5e321c"
+    accentHColor: null
+    accentVColor: null
   - type: Sprite
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
@@ -827,9 +811,3 @@
       visible: false
   - type: Icon
     state: pda-stamp-avensis
-  - type: Tag
-    tags:
-    - WhitelistPdaIdPainter
-    - DoorBumpOpener
-    - WhitelistChameleon
-    - WhitelistChameleonPDA
