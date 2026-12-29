@@ -70,6 +70,7 @@
   description: A dormant cyborg chassis. Something in its wiring is very wrong.
   components:
   - type: GhostRole
+    category: Antagonist
     name: malfai-factory-shell-name
     description: malfai-factory-shell-desc
     rules: ghost-role-information-silicon-rules

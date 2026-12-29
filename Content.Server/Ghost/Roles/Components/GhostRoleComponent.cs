@@ -1,6 +1,7 @@
 using Content.Server.Ghost.Roles.Raffles;
 using Content.Server.Mind.Commands;
 using Content.Shared.Roles;
+using Content.Shared.SS220.GhostRoles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Ghost.Roles.Components;
@@ -14,6 +15,14 @@ public sealed partial class GhostRoleComponent : Component
     [DataField("description")] private string _roleDescription = "Unknown";
 
     [DataField("rules")] private string _roleRules = "ghost-role-component-default-rules";
+
+    //SS220-ghost-role-categories begin
+    /// <summary>
+    /// Optional category override. Antagonist affiliation always takes precedence.
+    /// </summary>
+    [DataField, Access(typeof(GhostRoleSystem), Other = AccessPermissions.ReadWriteExecute)]
+    public GhostRoleCategory? Category;
+    //SS220-ghost-role-categories end
 
     /// <summary>
     /// Whether the <see cref="MakeSentientCommand"/> should run on the mob.

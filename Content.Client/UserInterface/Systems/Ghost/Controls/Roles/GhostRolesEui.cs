@@ -5,6 +5,7 @@ using Content.Shared.Eui;
 using Content.Shared.Ghost.Roles;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
+using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
 {
@@ -14,6 +15,10 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
         private readonly GhostRolesWindow _window;
         private GhostRoleRulesWindow? _windowRules = null;
         private uint _windowRulesId = 0;
+        //SS220-ghost-role-categories begin
+        private GhostRoleInfo[] _roles = [];
+        private string? _windowRulesText;
+        //SS220-ghost-role-categories end
 
         public GhostRolesEui()
         {
@@ -21,15 +26,14 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
 
             _window.OnRoleRequestButtonClicked += info =>
             {
-                _windowRules?.Close();
-
                 if (info.Kind == GhostRoleKind.RaffleJoined)
                 {
+                    _windowRules?.Close(); //SS220-ghost-role-categories
                     SendMessage(new LeaveGhostRoleRaffleMessage(info.Identifier));
                     return;
                 }
 
-                _windowRules = new GhostRoleRulesWindow(info.Rules, _ =>
+                OpenRulesWindow(info, _ => //SS220-ghost-role-categories
                 {
                     SendMessage(new RequestGhostRoleMessage(info.Identifier));
 
@@ -38,13 +42,12 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                     if (info.Kind != GhostRoleKind.FirstComeFirstServe)
                         _windowRules?.Close();
                 });
-                _windowRulesId = info.Identifier;
-                _windowRules.OnClose += () =>
-                {
-                    _windowRules = null;
-                };
-                _windowRules.OpenCentered();
             };
+
+            //SS220-ghost-role-categories begin
+            _window.OnRoleRules += info => OpenRulesWindow(info);
+            _window.OnFilterChanged += RefreshRoles;
+            //SS220-ghost-role-categories end
 
             _window.OnRoleFollow += info =>
             {
@@ -56,6 +59,18 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                 SendMessage(new CloseEuiMessage());
             };
         }
+
+        //SS220-ghost-role-categories begin
+        private void OpenRulesWindow(GhostRoleInfo info, Action<BaseButton.ButtonEventArgs>? requestAction = null)
+        {
+            _windowRules?.Close();
+            _windowRules = new GhostRoleRulesWindow(info.Rules, requestAction);
+            _windowRulesId = info.Identifier;
+            _windowRulesText = info.Rules;
+            _windowRules.OnClose += () => _windowRules = null;
+            _windowRules.OpenCentered();
+        }
+        //SS220-ghost-role-categories end
 
         // ss220 add verb for ghost role start
         // public override void Opened()
@@ -99,6 +114,19 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                 _window.OpenCentered();
             // ss220 add verb for ghost role end
 
+            //SS220-ghost-role-categories begin
+            _roles = ghostState.GhostRoles;
+            RefreshRoles();
+            _window.PruneCollapsibleBoxesStates(_roles);
+
+            // Close the rules window if its role disappeared or acquired different rules.
+            if (_roles.All(role => role.Identifier != _windowRulesId || role.Rules != _windowRulesText))
+                _windowRules?.Close();
+        }
+
+        private void RefreshRoles()
+        {
+            //SS220-ghost-role-categories end
             // We must save BodyVisible state, so all Collapsible boxes will not close
             // on adding new ghost role.
             // Save the current state of each Collapsible box being visible or not
@@ -113,34 +141,46 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
             var requirementsManager = IoCManager.Resolve<JobRequirementsManager>();
 
             // Grouping roles
-            var groupedRoles = ghostState.GhostRoles.GroupBy(
-                role => (
+            //SS220-ghost-role-categories begin
+            var search = _window.SearchQuery;
+            var category = _window.SelectedCategory;
+            var groupedRoles = _roles
+                .Where(role => category == null || role.Category == category)
+                .Where(role => MatchesSearch(role, search))
+                .GroupBy(role => (
+                    role.Category,
                     role.Name,
                     role.Description,
-                    //  Check the prototypes for role requirements and bans
-                    requirementsManager.IsAllowed(role.RolePrototypes.Item1, role.RolePrototypes.Item2, null, out var reason),
-                    reason));
+                    HasAccess: requirementsManager.IsAllowed(role.RolePrototypes.Item1, role.RolePrototypes.Item2, null, out var reason),
+                    Reason: reason?.ToMarkup()));
+            //SS220-ghost-role-categories end
 
             // Add a new entry for each role group
             foreach (var group in groupedRoles)
             {
-                var reason = group.Key.reason;
+                var reason = group.Key.Reason; //SS220-ghost-role-categories
                 var name = group.Key.Name;
                 var description = group.Key.Description;
-                var prototypesAllowed = group.Key.Item3;
+                var prototypesAllowed = group.Key.HasAccess; //SS220-ghost-role-categories
 
                 // Adding a new role
-                _window.AddEntry(name, description, prototypesAllowed, reason, group, spriteSystem);
+                _window.AddEntry(group.Key.Category, name, description, prototypesAllowed, reason, group, spriteSystem); //SS220-ghost-role-categories
             }
             // SS220 fix for merging role list end
 
             // Restore the Collapsible box state if it is saved
             _window.RestoreCollapsibleBoxesStates();
-
-            // Close the rules window if it is no longer needed
-            var closeRulesWindow = ghostState.GhostRoles.All(role => role.Identifier != _windowRulesId);
-            if (closeRulesWindow)
-                _windowRules?.Close();
         }
+
+        //SS220-ghost-role-categories begin
+        private static bool MatchesSearch(GhostRoleInfo role, string search)
+        {
+            if (search.Length == 0)
+                return true;
+
+            return role.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                role.Description.Contains(search, StringComparison.OrdinalIgnoreCase);
+        }
+        //SS220-ghost-role-categories end
     }
 }

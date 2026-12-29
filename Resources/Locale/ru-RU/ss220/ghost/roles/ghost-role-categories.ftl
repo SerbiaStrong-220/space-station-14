@@ -1,0 +1,11 @@
+ghost-roles-window-category-all = Все
+ghost-roles-window-category-pet = Питомцы
+ghost-roles-window-category-antagonist = Антагонисты
+ghost-roles-window-category-silicon = Кремниевые
+ghost-roles-window-category-free-agent = Свободные агенты
+ghost-roles-window-category-familiar = Фамильяры
+ghost-roles-window-category-other = Прочие
+ghost-roles-window-search = Поиск по названию и описанию
+ghost-roles-window-no-matching-roles = Нет подходящих ролей призраков.
+ghost-roles-window-rules-button = Правила
+ghost-roles-window-rules-title = Правила роли

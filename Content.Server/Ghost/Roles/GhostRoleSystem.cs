@@ -43,6 +43,7 @@ using Content.Shared.Roles.Components;
 using Content.Server.SS220.Language;
 using Content.Shared.SS220.Language.Components;
 using Content.Shared.Zombies;
+using Content.Shared.SS220.GhostRoles;
 
 namespace Content.Server.Ghost.Roles;
 
@@ -530,7 +531,7 @@ public sealed class GhostRoleSystem : EntitySystem
         if (!_ghostRoles.TryGetValue(identifier, out var roleEnt))
             return;
 
-        TryPrototypes(roleEnt, out var antags, out var jobs);
+        TryPrototypes(roleEnt, out var antags, out var jobs, out _); //SS220-ghost-role-categories
 
         // Check role bans
         if (_ban.IsRoleBanned(player, antags) || _ban.IsRoleBanned(player, jobs))
@@ -566,16 +567,21 @@ public sealed class GhostRoleSystem : EntitySystem
     private bool TryPrototypes(
         Entity<GhostRoleComponent> roleEnt,
         out List<ProtoId<AntagPrototype>> antags,
-        out List<ProtoId<JobPrototype>> jobs)
+        //SS220-ghost-role-categories begin
+        out List<ProtoId<JobPrototype>> jobs,
+        out ProtoId<RoleTypePrototype>? roleType)
+        //SS220-ghost-role-categories end
     {
         antags = [];
         jobs = [];
+        roleType = null; //SS220-ghost-role-categories
 
         // If there is a mind already, check its mind roles.
         // Not sure if this can ever actually happen.
         if (TryComp<MindContainerComponent>(roleEnt, out var mindCont)
             && TryComp<MindComponent>(mindCont.Mind, out var mind))
         {
+            roleType = mind.RoleType; //SS220-ghost-role-categories
             foreach (var role in mind.MindRoleContainer.ContainedEntities)
             {
                 if(!TryComp<MindRoleComponent>(role, out var comp))
@@ -602,6 +608,7 @@ public sealed class GhostRoleSystem : EntitySystem
                 || !indexed.TryGetComponent<MindRoleComponent>(out var comp, _ent.ComponentFactory))
                 continue;
             var roleComp = (MindRoleComponent)comp;
+            roleType = roleComp.RoleType ?? roleType; //SS220-ghost-role-categories
 
             if (roleComp.JobPrototype is not null)
                 jobs.Add(roleComp.JobPrototype.Value);
@@ -739,7 +746,10 @@ public sealed class GhostRoleSystem : EntitySystem
                 ? _timing.CurTime.Add(raffle.Countdown)
                 : TimeSpan.MinValue;
 
-            TryPrototypes((uid, role), out var antags, out var jobs);
+            //SS220-ghost-role-categories begin
+            TryPrototypes((uid, role), out var antags, out var jobs, out var roleType);
+            var category = GetGhostRoleCategory(role, roleType, antags.Count > 0);
+            //SS220-ghost-role-categories end
 
             roles.Add(new GhostRoleInfo
             {
@@ -747,6 +757,7 @@ public sealed class GhostRoleSystem : EntitySystem
                 Name = role.RoleName,
                 Description = role.RoleDescription,
                 Rules = role.RoleRules,
+                Category = category, //SS220-ghost-role-categories
                 RolePrototypes = (jobs, antags),
                 Kind = kind,
                 RafflePlayerCount = rafflePlayerCount,
@@ -756,6 +767,24 @@ public sealed class GhostRoleSystem : EntitySystem
 
         return roles.ToArray();
     }
+
+    //SS220-ghost-role-categories begin
+    private GhostRoleCategory GetGhostRoleCategory(GhostRoleComponent role, ProtoId<RoleTypePrototype>? roleType, bool hasAntag)
+    {
+        var inferred = hasAntag ? GhostRoleCategory.Antagonist : GhostRoleCategory.Other;
+        if (roleType is { } id && _prototype.TryIndex(id, out var prototype))
+        {
+            if (prototype.GhostRoleCategory != GhostRoleCategory.Other)
+                inferred = prototype.GhostRoleCategory;
+        }
+
+        // Antagonist affiliation takes precedence over inherited pet or silicon categories.
+        if (inferred == GhostRoleCategory.Antagonist)
+            return inferred;
+
+        return role.Category ?? inferred;
+    }
+    //SS220-ghost-role-categories end
 
     private void OnPlayerAttached(PlayerAttachedEvent message)
     {
@@ -1024,6 +1053,7 @@ public sealed class GhostRoleSystem : EntitySystem
         ghostrolecomp.RoleName = verbText;
         ghostrolecomp.RoleDescription = prototype.Description;
         ghostrolecomp.RoleRules = prototype.Rules;
+        ghostrolecomp.Category = prototype.Category; //SS220-ghost-role-categories
 
         // Dirty(ghostrolecomp);
 

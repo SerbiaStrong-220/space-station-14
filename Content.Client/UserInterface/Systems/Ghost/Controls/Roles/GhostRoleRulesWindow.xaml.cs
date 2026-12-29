@@ -15,9 +15,19 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
         [Dependency] private readonly IConfigurationManager _cfg = IoCManager.Resolve<IConfigurationManager>();
         private float _timer;
 
-        public GhostRoleRulesWindow(string rules, Action<BaseButton.ButtonEventArgs> requestAction)
+        public GhostRoleRulesWindow(string rules, Action<BaseButton.ButtonEventArgs>? requestAction = null) //SS220-ghost-role-categories
         {
             RobustXamlLoader.Load(this);
+
+            //SS220-ghost-role-categories begin
+            if (requestAction == null)
+            {
+                TopBanner.SetMessage(FormattedMessage.FromMarkupPermissive(rules));
+                Title = Loc.GetString("ghost-roles-window-rules-title");
+                RequestButton.Visible = false;
+                return;
+            }
+            //SS220-ghost-role-categories end
             var ghostRoleTime = _cfg.GetCVar(CCVars.GhostRoleTime);
             _timer = ghostRoleTime;
 
@@ -27,6 +37,13 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                 TopBanner.SetMessage(FormattedMessage.FromMarkupPermissive(rules + "\n" + Loc.GetString("ghost-roles-window-rules-footer", ("time", ghostRoleTime))));
                 RequestButton.Disabled = true;
             }
+            //SS220-ghost-role-categories begin
+            else
+            {
+                TopBanner.SetMessage(FormattedMessage.FromMarkupPermissive(rules));
+                RequestButton.Disabled = false;
+            }
+            //SS220-ghost-role-categories end
 
             RequestButton.OnPressed += requestAction;
         }
@@ -35,6 +52,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
+            if (!RequestButton.Visible) return; //SS220-ghost-role-categories
             if (!RequestButton.Disabled) return;
             if (_timer > 0.0)
             {

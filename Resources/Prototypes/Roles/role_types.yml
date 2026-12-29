@@ -14,36 +14,42 @@
 
 - type: roleType
   id: SoloAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-solo-antagonist-name
   color: '#d82000'
   symbol: "🗡"
 
 - type: roleType
   id: TeamAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-team-antagonist-name
   color: '#d82000'
   symbol: "⚔"
 
 - type: roleType
   id: FreeAgent
+  ghostRoleCategory: FreeAgent #SS220-ghost-role-categories
   name: role-type-free-agent-name
   color: '#ffff00'
   symbol: "☯"
 
 - type: roleType
   id: Familiar
+  ghostRoleCategory: Familiar #SS220-ghost-role-categories
   name: role-type-familiar-name
   color: '#6495ed'
   symbol: "🗡" # Should never be antag, but just in case.
 
 - type: roleType
   id: Silicon
+  ghostRoleCategory: Silicon #SS220-ghost-role-categories
   name: role-type-silicon-name
   color: '#6495ed'
   symbol: "🗡" # Should never be antag, but just in case.
 
 - type: roleType
   id: SiliconAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-silicon-antagonist-name
   color: '#c832e6'
   symbol: "⛞"

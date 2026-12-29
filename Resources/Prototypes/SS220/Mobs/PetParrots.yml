@@ -38,6 +38,7 @@
     - CannotSuicide
     - DoorBumpOpener
   - type: GhostRole
+    category: Pet
     prob: 1
     name: ghost-role-information-kesha-name
     description: ghost-role-information-kesha-description
@@ -78,6 +79,7 @@
     tags:
     - Command
   - type: GhostRole
+    category: Pet
     prob: 1
     name: ghost-role-information-boss-name
     description: ghost-role-information-boss-description

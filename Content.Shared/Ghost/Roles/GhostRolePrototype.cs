@@ -1,3 +1,4 @@
+using Content.Shared.SS220.GhostRoles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Ghost.Roles;
@@ -42,4 +43,12 @@ public sealed partial class GhostRolePrototype : IPrototype
     /// </summary>
     [DataField(required: true)]
     public string Rules = default!;
+
+    //SS220-ghost-role-categories begin
+    /// <summary>
+    /// Optional category override for this selectable ghost role. Antagonist affiliation takes precedence.
+    /// </summary>
+    [DataField]
+    public GhostRoleCategory? Category;
+    //SS220-ghost-role-categories end
 }

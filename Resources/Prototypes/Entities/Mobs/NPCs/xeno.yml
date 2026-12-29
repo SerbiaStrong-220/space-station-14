@@ -96,6 +96,7 @@
     - id: FoodMeatXeno
       amount: 5
   - type: GhostRole
+    category: Antagonist #SS220-ghost-role-categories
     allowMovement: true
     allowSpeech: true
     makeSentient: true

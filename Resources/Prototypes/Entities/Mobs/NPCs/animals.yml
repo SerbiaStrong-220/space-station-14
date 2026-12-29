@@ -500,6 +500,7 @@
   description: This is the adorable by-product of multiple attempts at genetically mixing mothpeople with cockroaches.
   components:
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -1328,6 +1329,7 @@
     - DoorBumpOpener
     - FootstepSound
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     prob: 0.25
     name: ghost-role-information-kangaroo-name
     description: ghost-role-information-kangaroo-description
@@ -1876,6 +1878,7 @@
       canSpeak: false
 #SS220 Animalistic Languages end
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -2150,6 +2153,7 @@
   id: MobMouseCancer
   components:
   - type: GhostRole
+    category: FreeAgent #SS220-ghost-role-categories
     name: ghost-role-information-cancer-mouse-name
     description: ghost-role-information-cancer-mouse-description
     rules: ghost-role-information-freeagent-rules
@@ -3754,6 +3758,7 @@
   description: A cute, fluffy, robust hamster.
   components:
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     makeSentient: true
     allowSpeech: true
     allowMovement: true

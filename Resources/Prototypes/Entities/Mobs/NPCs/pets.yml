@@ -1323,6 +1323,7 @@
   - type: MobPrice
     price: 3000 # it is a truly valuable creature
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     name: ghost-role-information-smile-name
     description: ghost-role-information-smile-description
     rules: ghost-role-information-nonantagonist-rules
@@ -1339,6 +1340,7 @@
   description: A prominent representative of monkeys with unlimited access to alcohol.
   components:
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     prob: 1
     makeSentient: true
     allowSpeech: true
@@ -1395,6 +1397,7 @@
   components:
   #ss220 tropico available for ghost role start
   - type: GhostRole
+    category: Pet
     prob: 1
     makeSentient: true
     allowSpeech: true

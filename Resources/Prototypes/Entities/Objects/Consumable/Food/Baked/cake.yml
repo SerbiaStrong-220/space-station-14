@@ -1102,6 +1102,7 @@
     slots:
     - HEAD
   - type: GhostRole
+    category: Pet #SS220-ghost-role-categories
     prob: 1
     name: ghost-role-information-Cak-name
     allowMovement: true

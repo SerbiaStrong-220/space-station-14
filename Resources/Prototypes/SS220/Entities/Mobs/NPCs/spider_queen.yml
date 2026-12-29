@@ -691,6 +691,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -707,6 +708,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -723,6 +725,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -739,6 +742,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -755,6 +759,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -771,6 +776,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: true
     allowMovement: true
