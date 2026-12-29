@@ -87,18 +87,16 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         var languages = new HashSet<ProtoId<LanguagePrototype>>();
         CollectKeyLanguages(wearer, languages);
 
-        if (_inventory.TryGetContainerSlotEnumerator(wearer, out var slots))
+        var slots = _inventory.GetSlotEnumerator(wearer);
+        while (slots.NextItem(out var item, out var slot))
         {
-            while (slots.NextItem(out var item, out var slot))
-            {
-                if (!TryComp<HeadsetComponent>(item, out var headset) ||
-                    !slot.SlotFlags.HasFlag(headset.RequiredSlot))
-                {
-                    continue;
-                }
+            if (!TryComp<HeadsetComponent>(item, out var headset))
+                continue;
 
-                CollectKeyLanguages(item, languages);
-            }
+            if (!slot.SlotFlags.HasFlag(headset.RequiredSlot))
+                continue;
+
+            CollectKeyLanguages(item, languages);
         }
 
         _language.SetEncryptionKeyLanguages((wearer, langComp), languages);
