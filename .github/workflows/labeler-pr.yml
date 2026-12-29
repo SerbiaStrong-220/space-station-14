@@ -1,14 +1,39 @@
-﻿name: "Labels: PR"
+name: "Labels: PR"
 
 on:
-- pull_request_target
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, unlabeled]
+
+permissions: {}
+
+# actions/labeler replaces the entire label set. Serialize runs for this PR and
+# finish file labeling before either metadata labeler can write its labels.
+concurrency:
+  group: pr-labels-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   labeler:
-    if: github.actor != 'IanComradeBot'
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
     - uses: actions/labeler@v5
+      if: github.actor != 'IanComradeBot'
+
+  size:
+    needs: labeler
+    if: ${{ !cancelled() }}
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/labeler-size.yml
+
+  ai-generated:
+    needs: labeler
+    if: ${{ !cancelled() }}
+    permissions:
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/labeler-ai-generated.yml

@@ -1,0 +1,8 @@
+﻿- type: soundCollection
+  id: GenericDevicePickup
+  files:
+  - /Audio/SS220/Items/GenericDevice/generic_device_pickup1.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_pickup2.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_pickup3.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_pickup4.ogg
+  - /Audio/SS220/Items/GenericDevice/generic_device_pickup5.ogg

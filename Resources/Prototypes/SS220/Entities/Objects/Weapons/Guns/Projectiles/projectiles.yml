@@ -475,7 +475,7 @@
     impactEffect: BulletImpactEffectBlaster
     damage:
       types:
-        Heat: 14
+        Heat: 15
         Piercing: 5
     soundHit:
       collection: WeakHit
@@ -490,7 +490,7 @@
   - type: Projectile
     damage:
       types:
-        Heat: 14
+        Heat: 16
   - type: Fixtures
     fixtures:
       projectile:
@@ -558,7 +558,7 @@
   - type: Sprite
     sprite: SS220/Objects/Weapons/Guns/Projectiles/redprojectile.rsi
     layers:
-    - state: redlaser
+    - state: red_plasma
       shader: unshaded
   - type: Projectile
     impactEffect: BulletImpactEffectBlaster

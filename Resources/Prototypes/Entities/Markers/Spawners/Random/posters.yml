@@ -70,6 +70,7 @@
     - id: PosterJRDestroyersOfTheWorld
     - id: PosterJRTragicAccident
     #SS220-JRPosters end
+    - id: PosterAvenirDead #SS220-AvenirPosters
 
 - type: entityTable
   id: LegitPosterTable
@@ -133,6 +134,7 @@
     - id: PosterJRSpaceJunk
     - id: PosterJRCarpLivesImportant
     #SS220-JRPosters end
+    - id: PosterAvenirWork #SS220-AvenirPosters
 
 - type: entity
   parent: MarkerBase

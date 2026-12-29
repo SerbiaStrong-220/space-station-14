@@ -156,8 +156,13 @@
   - Survival
   - SurvivalVox #SS220-Survival-Loadout
   - Gloves #SS220-IAA-Loadouts
+#SS220-avensis-legal begin
+  - LawyerShoes
+  - LawyerPDA
+#SS220-avensis-legal end
   - Trinkets
   #- LawyerJobTrinkets
+  - LawyerJobTrinketsAL #SS220-avensis-legal
   - GroupSpeciesBreathTool
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal
@@ -257,6 +262,7 @@
   - GroupTankHarness
   - MimeHead
   - MimeMask
+  - MimeNeck #SS220-mime-harlequin
   - MimeJumpsuit
   - MimeBackpack
   - MimeOuterClothing
@@ -514,6 +520,7 @@
   - SecurityHoSSiutstorage #SS220-OfficerCutlass
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
+  - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
   id: JobWarden
@@ -535,6 +542,7 @@
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - SeniorStaffCash #SS220-Cash-personal
+  - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
   id: JobSecurityOfficer
@@ -558,6 +566,7 @@
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal
+  - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
   id: JobDetective
@@ -577,6 +586,7 @@
   - GroupSpeciesBreathToolSecurity
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
   - WorkerCash #SS220-Cash-personal
+  - SecurityBadge #SS220-taperecorder-bodycam
 
 - type: roleLoadout
   id: JobSecurityCadet
@@ -590,6 +600,7 @@
   #- SecurityCadetJobTrinkets
   - GroupSpeciesBreathToolSecurity
   - CivilianCash #SS220-Cash-personal
+  - SecurityBadge #SS220-taperecorder-bodycam
 
 # Wildcards
 - type: roleLoadout
@@ -706,4 +717,7 @@
 - type: roleLoadout
   id: RoleSurvivalSpaceNinja
   groups:
-  - GroupEVATank
+  #SS220-NinjaTankReturn begin
+  - GroupPocketTankDouble
+  - SurvivalExtended
+  #SS220-NinjaTankReturn end

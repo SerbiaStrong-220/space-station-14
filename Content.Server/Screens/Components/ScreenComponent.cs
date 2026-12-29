@@ -20,6 +20,7 @@ public sealed class ScreenMasks
 /// </summary>
 public sealed class ShuttleTimerMasks
 {
+    public const string Paused = "ss220:shuttle-timer-paused"; //SS220-emergency-shuttle-departure-control
     public static readonly string ShuttleTime = Loc.GetString("shuttle-timer-shuttle-time");
     public static readonly string DestTime = Loc.GetString("shuttle-timer-dest-time");
     public static readonly string SourceTime = Loc.GetString("shuttle-timer-source-time");

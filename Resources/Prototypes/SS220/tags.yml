@@ -408,10 +408,17 @@
   id: MiGoBuildingBlocker
 
 - type: Tag
-  id: WeaponShotgunDoubleBarreled
+  id: CassetteTapeLargeCapacity
 
 - type: Tag
+  id: WeaponShotgunDoubleBarreled
+
+#Cult equipment: items with this tag forcibly removed from cultist on deconversion
+- type: Tag
   id: YoggEquipment
+
+- type: Tag
+  id: Organ
 
 - type: Tag
   id: GloveMicroFiberSwab

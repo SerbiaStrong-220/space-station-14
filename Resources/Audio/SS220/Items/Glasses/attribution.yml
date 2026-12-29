@@ -1,0 +1,10 @@
+- files:
+  - glasses_drop1.ogg
+  - glasses_drop2.ogg
+  - glasses_drop3.ogg
+  - glasses_pickup1.ogg
+  - glasses_pickup2.ogg
+  - glasses_pickup3.ogg
+  license: "CC-BY-SA"
+  copyright: "made by grungussuss"
+  source: "https://github.com/ss220club/BandaStation/commit/04d955dcb8a102a7e40a5e6fcd6317a51862eb6e"

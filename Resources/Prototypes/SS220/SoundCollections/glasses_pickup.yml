@@ -1,0 +1,6 @@
+﻿- type: soundCollection
+  id: GlassesPickup
+  files:
+  - /Audio/SS220/Items/Glasses/glasses_pickup1.ogg
+  - /Audio/SS220/Items/Glasses/glasses_pickup2.ogg
+  - /Audio/SS220/Items/Glasses/glasses_pickup3.ogg

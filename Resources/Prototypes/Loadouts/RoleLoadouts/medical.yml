@@ -15,7 +15,7 @@
   - ChiefMedicalOfficerOuterClothing
   - ChiefMedicalOfficerNeck
   - ChiefMedicalOfficerShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
@@ -38,7 +38,7 @@
   - MedicalDoctorOuterClothing
   - MedicalShoes
   - MedicalDoctorPDA
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
@@ -59,7 +59,7 @@
   - MedicalInternJumpsuit
   - MedicalsGloves #SS220 gloves-for-med
   - MedicalBackpack
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
@@ -80,7 +80,7 @@
   - ChemistBackpack
   - ChemistOuterClothing
   - MedicalShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets
@@ -103,7 +103,7 @@
   - MedicalBackpack
   - ParamedicOuterClothing
   - ParamedicShoes
-  - Glasses
+  - MedicalEyewear #SS220-medical-cybervisor
   - SurvivalMedical
   - SurvivalVox #SS220-Survival-Loadout
   - Trinkets

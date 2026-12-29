@@ -7,6 +7,9 @@
     - !type:DepartmentTimeRequirement
       department: Command
       time: 180000 # 50h
+    - !type:AgeRequirement
+      requiredAge: 31
+      ignoreSpecies: [ Ipc ]
     - !type:SpeciesRequirement
       species:
       - Human
@@ -54,9 +57,6 @@
 
 - type: startingGear
   id: NanoTrasenRepresentativeGear
-  equipment:
-    shoes: ClothingShoesBootsLaceup
-    id: NanoTrasenRepresentativePDA
   inhand:
     - BriefcaseMagistrateFilled
   storage:

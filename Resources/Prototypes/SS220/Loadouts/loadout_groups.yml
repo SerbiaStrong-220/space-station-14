@@ -21,7 +21,6 @@
 - type: loadoutGroup
   id: CAPHeadset
   name: loadout-group-cap-headset
-  minLimit: 1
   loadouts:
   - CaptainHeadset
   - CaptainHeadsetAlt
@@ -31,7 +30,6 @@
 - type: loadoutGroup
   id: HoPHeadset
   name: loadout-group-hop-headset
-  minLimit: 1
   loadouts:
   - HoPHeadset
   - HoPHeadsetAlt
@@ -41,7 +39,6 @@
 - type: loadoutGroup
   id: ChiefEngineerHeadset
   name: loadout-group-chief-engineer-headset
-  minLimit: 1
   loadouts:
   - ChiefEngineerHeadset
   - ChiefEngineerHeadsetAlt
@@ -51,7 +48,6 @@
 - type: loadoutGroup
   id: ChiefMedicalOfficerHeadset
   name: loadout-group-chief-medical-officer-headset
-  minLimit: 1
   loadouts:
   - ChiefMedicalOfficerHeadset
   - ChiefMedicalOfficerHeadsetAlt
@@ -59,9 +55,8 @@
 
   # Квартирмейстер (Начало)
 - type: loadoutGroup
-  id: QuartermasterHeadset 
+  id: QuartermasterHeadset
   name: loadout-group-quartermaster-headset
-  minLimit: 1
   loadouts:
   - QuartermasterHeadset
   - QuartermasterHeadsetAlt
@@ -71,7 +66,6 @@
 - type: loadoutGroup
   id: ResearchDirectorHeadset
   name: loadout-group-research-director-headset
-  minLimit: 1
   loadouts:
   - ResearchDirectorHeadset
   - ResearchDirectorHeadsetAlt
@@ -89,6 +83,8 @@
   - NanoTrasenRepresentativeCap
   - NanoTrasenRepresentativeTophat
   - NanoTrasenOfficerBeret
+  - AvensisLegalRepresentativeBeret
+  - LawyerALHat
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeEyes
@@ -102,11 +98,21 @@
   - MagistrateMonocle
 
 - type: loadoutGroup
+  id: NanoTrasenRepresentativeNeck
+  name: loadout-group-ntr-neck
+  minLimit: 0
+  loadouts:
+  - NanoTrasenRepresentativeShoulderMantle
+  - AvensisLegalRepresentativeScarf
+  - ALPin
+
+- type: loadoutGroup
   id: NanoTrasenRepresentativeJumpsuit
   name: loadout-group-ntr-jumpsuit
-  minLimit: 1
   loadouts:
   - JumpsuitNTR
+  - LawyerALJumpskirt
+  - LawyerALJumpsuit
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeBackpacks
@@ -127,14 +133,16 @@
   name: loadout-group-ntr-outerclothing
   minLimit: 0
   loadouts:
+  - NanoTrasenRepresentativeJacket
   - NanoTrasenRepresentativeTrench
   - NanoTrasenRepresentativeFormalCoat
   - NanoTrasenRepresentativeFormalDress
+  - AvensisLegalRepresentativeCoat
+  - LawyerALCoat
 
 - type: loadoutGroup
   id: NanoTrasenRepresentativeHeadset
   name: loadout-group-ntr-headset
-  minLimit: 1
   loadouts:
   - NanoTrasenRepresentativeHeadset
   - NanoTrasenRepresentativeHeadsetAlt
@@ -146,6 +154,24 @@
   - GlovesWhite
   - GlovesGray
   - GlovesBlack
+
+- type: loadoutGroup
+  id: NanoTrasenRepresentativeShoes
+  name: loadout-group-ntr-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerShoes
+  - LawyerALShoes
+
+- type: loadoutGroup
+  id: NanoTrasenRepresentativePDA
+  name: loadout-group-ntr-pda
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - NanoTrasenRepresentativePDA
+  - AvensisLegalRepresentativePDA
 
   # Магистрат
 - type: loadoutGroup
@@ -184,7 +210,6 @@
 - type: loadoutGroup
   id: MagistrateHeadset
   name: loadout-group-magistrate-headset
-  minLimit: 1
   loadouts:
   - MagistrateHeadset
   - MagistrateHeadsetAlt
@@ -252,7 +277,6 @@
 - type: loadoutGroup
   id: IAAHeadset
   name: loadout-group-iaa-headset
-  minLimit: 1
   loadouts:
   - IAAHeadset
   - IAAHeadsetAlt
@@ -265,6 +289,7 @@
   minLimit: 0
   loadouts:
   - OuterClothingJujutsuShlepa
+  - LawyerALCoat
 
 - type: loadoutGroup
   id: LawyerHead
@@ -273,11 +298,11 @@
   loadouts:
   - BeretIAA
   - DevilHorns
+  - LawyerALHat
 
 - type: loadoutGroup
   id: LawyerHeadset
   name: loadout-group-lawyer-headset
-  minLimit: 1
   loadouts:
   - LawHeadset
   - LawHeadsetAlt
@@ -285,12 +310,37 @@
 - type: loadoutGroup
   id: LawyerBackpack
   name: loadout-group-lawyer-backpack
-  minLimit: 1
   loadouts:
   - CommonBackpack
   - CommonSatchel
   - CommonDuffel
   - IAABackpackLeather
+
+- type: loadoutGroup
+  id: LawyerShoes
+  name: loadout-group-lawyer-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerShoes
+  - LawyerALShoes
+
+- type: loadoutGroup
+  id: LawyerPDA
+  name: loadout-group-lawyer-pda
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LawyerPDA
+  - LawyerALPDA
+
+- type: loadoutGroup
+  id: LawyerJobTrinketsAL
+  name: loadout-group-lawyer-jobtrinkets
+  minLimit: 0
+  loadouts:
+  - ALFolder
+  - ALFolderAlt
   # Адвокат (Конец)
 
   # Офицер "Синий Щит" (Начало)
@@ -415,6 +465,13 @@
   minLimit: 0
   loadouts:
   - GlovesSecTactical
+
+- type: loadoutGroup
+  id: SecurityBadge
+  name: loadout-group-security-badge
+  hidden: true
+  loadouts:
+  - SecurityBadge
   # Офицер СБ (Конец)
 
   # Инструктор СБ (Начало)
@@ -438,6 +495,7 @@
   - PilotCapCap
   - PilotBeret
   - HelmetTacSec
+  - SecBeretBlack
 
 - type: loadoutGroup
   id: SecurityPilotOuterClothing
@@ -915,6 +973,13 @@
   loadouts:
   - MimeWhiteShoes
   - MoryakShoes
+
+- type: loadoutGroup
+  id: MimeNeck
+  name: loadout-group-mime-neck
+  minLimit: 0
+  loadouts:
+  - HarlequinNeck
   # Мим (Конец)
 
  # Уборщик (Начало)
