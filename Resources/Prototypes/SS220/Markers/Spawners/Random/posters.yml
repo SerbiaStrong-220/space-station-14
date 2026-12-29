@@ -66,6 +66,11 @@
       - PosterJRAnnualReport
       - PosterJRSpaceJunk
       - PosterJRCarpLivesImportant
+      - PosterALAvensisLegalYourLegalAlly
+      - PosterALAvensisLegalFirstClassSilk
+      - PosterALAvensisLegalPromotionalPoster
+      - PosterALAvensisLegalPromotionalPosterAlt
+      - PosterAvenirWork
     chance: 1
 
 - type: entity
@@ -150,4 +155,9 @@
       - PosterContrabandExoChomp
       - PosterJRDestroyersOfTheWorld
       - PosterJRTragicAccident
+      - PosterALAvensisLegalDoubleAgents
+      - PosterALAvensisLegalRareSuits
+      - PosterALAvensisLegalDisgraceOfTheSector
+      - PosterALAvensisLegalShellCompany
+      - PosterAvenirDead
     chance: 1
