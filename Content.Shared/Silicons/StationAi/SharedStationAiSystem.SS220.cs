@@ -6,6 +6,9 @@ namespace Content.Shared.Silicons.StationAi;
 
 public abstract partial class SharedStationAiSystem
 {
+    /// <summary>
+    /// Tries to get the AI's active remote eye, excluding holograms and deleted entities.
+    /// </summary>
     public bool TryGetRemoteEye(EntityUid ai, [NotNullWhen(true)] out EntityUid? eye)
     {
         eye = null;

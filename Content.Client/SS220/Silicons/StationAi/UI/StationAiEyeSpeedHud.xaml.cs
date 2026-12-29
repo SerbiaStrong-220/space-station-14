@@ -22,6 +22,9 @@ public sealed partial class StationAiEyeSpeedHud : LayoutContainer
         SpeedSlider.SpeedSelected += speed => SpeedSelected?.Invoke(speed);
     }
 
+    /// <summary>
+    /// Configures the speed range and presets using the AI settings and the eye's default speed.
+    /// </summary>
     public void Configure(StationAiEyeSpeedComponent settings, float standardSpeed)
     {
         SpeedSlider.MinValue = settings.MinSpeed;
@@ -31,12 +34,18 @@ public sealed partial class StationAiEyeSpeedHud : LayoutContainer
         BindPreset(MinimumButton, settings.MinSpeed);
     }
 
+    /// <summary>
+    /// Synchronizes the displayed speed without interrupting a slider drag.
+    /// </summary>
     public void SetSpeed(float speed)
     {
         if (!SpeedSlider.Grabbed && SpeedSlider.Value != speed)
             SpeedSlider.Value = speed;
     }
 
+    /// <summary>
+    /// Positions the speed slider and presets relative to the eye's bounds in viewport UI coordinates.
+    /// </summary>
     public void SetEyeBounds(Vector2 origin, float width, float height)
     {
         SpeedSlider.SetEyeWidth(width);

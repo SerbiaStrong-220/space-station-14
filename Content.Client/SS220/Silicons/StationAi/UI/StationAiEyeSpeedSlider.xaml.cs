@@ -48,6 +48,9 @@ public sealed partial class StationAiEyeSpeedSlider : Slider
         OnReleased += _ => SpeedSelected?.Invoke(Value);
     }
 
+    /// <summary>
+    /// Highlights the given speed on the scale, or hides the highlight when the value is null.
+    /// </summary>
     public void SetHighlightedSpeed(float? speed)
     {
         if (speed is not { } highlightedSpeed)
@@ -65,6 +68,9 @@ public sealed partial class StationAiEyeSpeedSlider : Slider
         _foregroundPanel.Visible = true;
     }
 
+    /// <summary>
+    /// Adjusts the slider to the eye's projected width in UI units while keeping the end ticks aligned.
+    /// </summary>
     public void SetEyeWidth(float width)
     {
         var pointerWidth = _grabber.MinWidth;
