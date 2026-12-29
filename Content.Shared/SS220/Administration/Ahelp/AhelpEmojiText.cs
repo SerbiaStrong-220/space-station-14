@@ -18,13 +18,15 @@ public static class AhelpEmojiText
         @"<:[A-Za-z0-9_]+:(?<discordId>[0-9]+)>|:(?<shortcode>[A-Za-z0-9_]+):",
         RegexOptions.CultureInvariant);
 
+    /// <summary>Escapes text and separates adjacent AHelp emoji so the game can wrap them.</summary>
     public static string ForGame(string text, IPrototypeManager prototypes)
     {
         return Replace(
             FormattedMessage.EscapeText(text),
             prototypes,
             static emoji => $"[{MarkupTag}=\"{FormattedMessage.EscapeStringParameter(emoji.ID)}\"][/{MarkupTag}]",
-            MaxEmojisPerMessage);
+            MaxEmojisPerMessage,
+            separateEmojis: true);
     }
 
     /// <summary>Accounts for expanded Discord markup and never truncates a custom emoji token.</summary>
@@ -33,6 +35,7 @@ public static class AhelpEmojiText
         return TruncateDiscord(Replace(text, prototypes, static emoji => emoji.DiscordMarkup), maxLength);
     }
 
+    /// <summary>Shortens Discord text without splitting an emoji token or a UTF-16 surrogate pair.</summary>
     public static string TruncateDiscord(string text, int maxLength, string suffix = Truncated)
     {
         if (maxLength < 0)
@@ -67,7 +70,8 @@ public static class AhelpEmojiText
         string text,
         IPrototypeManager prototypes,
         Func<AhelpEmojiPrototype, string> replacement,
-        int maxReplacements = int.MaxValue)
+        int maxReplacements = int.MaxValue,
+        bool separateEmojis = false)
     {
         var match = EmojiTokens.Match(text);
         var start = 0;
@@ -83,6 +87,9 @@ public static class AhelpEmojiText
             }
 
             result ??= new System.Text.StringBuilder(text.Length);
+            if (separateEmojis && replacements > 0 && match.Index == start)
+                result.Append(' ');
+
             result.Append(text, start, match.Index - start);
             result.Append(replacement(emoji));
             start = match.Index + match.Length;

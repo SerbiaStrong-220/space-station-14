@@ -22,7 +22,7 @@ public sealed partial class AhelpEmojiPrototype : IPrototype
 
     /// <summary>Image shown in the AHelp picker and chat.</summary>
     [DataField(required: true)]
-    public ResPath Texture;
+    public SpriteSpecifier Texture = default!;
 
     public string Shortcode => $":{ID}:";
     public string DiscordMarkup => $"<:{Name}:{DiscordId}>";

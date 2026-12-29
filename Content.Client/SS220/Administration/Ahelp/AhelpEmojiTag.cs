@@ -3,7 +3,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.SS220.Administration.Ahelp;
-using Robust.Client.ResourceManagement;
+using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.RichText;
@@ -15,7 +15,7 @@ namespace Content.Client.SS220.Administration.Ahelp;
 public sealed partial class AhelpEmojiTag : IMarkupTagHandler
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private IResourceCache _resources = default!;
+    [Dependency] private IEntitySystemManager _systems = default!;
 
     public string Name => AhelpEmojiText.MarkupTag;
 
@@ -29,7 +29,7 @@ public sealed partial class AhelpEmojiTag : IMarkupTagHandler
 
         control = new TextureRect
         {
-            Texture = _resources.GetResource<TextureResource>(emoji.Texture).Texture,
+            Texture = _systems.GetEntitySystem<SpriteSystem>().Frame0(emoji.Texture),
             SetSize = new Vector2(24, 24),
             Stretch = TextureRect.StretchMode.KeepAspectCentered,
             ToolTip = emoji.Shortcode,
