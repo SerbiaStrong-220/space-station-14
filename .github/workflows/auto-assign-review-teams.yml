@@ -39,7 +39,6 @@ jobs:
           const labelTeamMap = {
             'Changes: C#': 'review-code',
             'Changes: Loc': 'review-code',
-            'Changes: Localization': 'review-code',
             'Changes: Shaders': 'review-code',
             'Changes: UI': 'review-code',
             'Changes: Sprites': 'review-sprite',
@@ -92,9 +91,9 @@ jobs:
           const priority = pr => {
             const labels = new Set(pr.labels.map(label => label.name));
             if (labels.has('P0: Critical')) return 0;
-            if (labels.has('P1: High') || labels.has('Priority 1 (High)')) return 1;
-            if (labels.has('P2: Normal') || labels.has('Priority 2 (Medium)')) return 2;
-            if (labels.has('P3: Low') || labels.has('Pritority 3 (Low)')) return 3;
+            if (labels.has('P1: High')) return 1;
+            if (labels.has('P2: Normal')) return 2;
+            if (labels.has('P3: Low')) return 3;
             return 2;
           };
           pullRequests.sort((a, b) => priority(a) - priority(b) || a.number - b.number);
@@ -104,7 +103,7 @@ jobs:
 
             const labels = pr.labels.map(label => label.name);
             const teams = new Set(labels.map(label => labelTeamMap[label]).filter(Boolean));
-            if (labels.includes('Changes: Proto') || labels.includes('Changes: Prototypes')) {
+            if (labels.includes('Changes: Proto')) {
               const hasCode = labels.some(label => codeAffectingLabels.includes(label));
               // Prototype-only changes (including their localization) do not need code review.
               if (!hasCode) teams.delete('review-code');

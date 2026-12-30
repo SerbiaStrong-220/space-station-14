@@ -23,9 +23,8 @@ jobs:
               ...context.repo,
               pull_number: context.issue.number,
             });
-            // Remove outdated size labels, including names used before the migration.
-            const sizeLabels = ['Size: XS', 'Size: S', 'Size: M', 'Size: L', 'Size: XL',
-              'V: Small', 'V: Medium', 'V: Large', 'V: Huge', 'Huge'];
+            // Remove outdated size labels.
+            const sizeLabels = ['Size: XS', 'Size: S', 'Size: M', 'Size: L', 'Size: XL'];
             const changedLines = pullRequest.additions + pullRequest.deletions;
 
             const sizeLabel =
