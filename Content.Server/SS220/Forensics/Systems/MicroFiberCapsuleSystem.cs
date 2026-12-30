@@ -1,11 +1,14 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.SS220.Forensics.Components;
+using Content.Shared.Clothing.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.SS220.Forensics;
+using Content.Shared.SS220.HiddenDescription;
 using Content.Shared.Toggleable;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Forensics.Systems;
 
@@ -56,6 +59,23 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
     }
 
     /// <summary>
+    /// Captures the public name and appearance shared by capsule labels, analysis history and printed reports.
+    /// </summary>
+    public (string Name, EntProtoId? Prototype) GetSourceAppearance(EntityUid source)
+    {
+        // Hidden names are applied to metadata on the client. A shared sample has no individual viewer.
+        if (TryComp<HiddenDescriptionComponent>(source, out var hidden) &&
+            hidden.HiddenName != null && hidden.NameEntries.Count > 0)
+            return (Loc.GetString(hidden.HiddenName), null);
+
+        var name = Identity.Name(source, EntityManager);
+        if (TryComp<ChameleonClothingComponent>(source, out var chameleon) && chameleon.Default != null)
+            return (name, chameleon.Default);
+
+        return (name, MetaData(source).EntityPrototype?.ID);
+    }
+
+    /// <summary>
     /// Stores the scanner's snapshot in an empty capsule and updates its public label and fill indicator.
     /// </summary>
     public bool TryFill(Entity<MicroFiberCapsuleComponent?> ent, EntityUid target,
@@ -69,7 +89,7 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
 
         ent.Comp.GloveMicroFibers = gloves;
         ent.Comp.StorageMicroFibers = storage;
-        ent.Comp.SourceName = Identity.Name(target, EntityManager);
+        ent.Comp.SourceName = GetSourceAppearance(target).Name;
         ent.Comp.Used = true;
         _appearance.SetData(ent, ToggleableVisuals.Enabled, true);
         _metadata.SetEntityName(ent, Loc.GetString("micro-fiber-capsule-label",

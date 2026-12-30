@@ -3,13 +3,10 @@
 using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
-using Content.Shared.Clothing.Components;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.SS220.Forensics;
 using Robust.Shared.Containers;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server.SS220.Forensics.Systems;
@@ -20,6 +17,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 public sealed partial class StorageMicroFiberSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
@@ -61,11 +59,8 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
         if (TryComp<GloveMicroFiberComponent>(ent, out var gloves) && !gloves.Enabled)
             return false;
 
-        EntProtoId? prototypeId = MetaData(ent).EntityPrototype?.ID;
-        if (TryComp<ChameleonClothingComponent>(ent, out var chameleon) && chameleon.Default != null)
-            prototypeId = chameleon.Default;
-
-        trace = new StorageMicroFiberTrace(EnsureCode(ent.Comp), prototypeId, Identity.Name(ent, EntityManager));
+        var (name, prototype) = _capsules.GetSourceAppearance(ent.Owner);
+        trace = new StorageMicroFiberTrace(EnsureCode(ent.Comp), prototype, name);
         return true;
     }
 

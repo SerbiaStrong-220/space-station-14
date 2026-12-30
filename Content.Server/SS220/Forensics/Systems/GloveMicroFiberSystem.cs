@@ -1,9 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Server.SS220.Forensics.Components;
-using Content.Shared.Clothing.Components;
 using Content.Shared.SS220.Forensics;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
 namespace Content.Server.SS220.Forensics.Systems;
@@ -13,6 +11,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class GloveMicroFiberSystem : EntitySystem
 {
+    [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
@@ -38,7 +37,7 @@ public sealed partial class GloveMicroFiberSystem : EntitySystem
     }
 
     /// <summary>
-    /// Obtains a glove's permanent identity and a snapshot of its prototype for contact evidence or a physical sample.
+    /// Captures the permanent code and public appearance of the gloves at contact or collection.
     /// </summary>
     public bool TryGetTrace(Entity<GloveMicroFiberComponent?> ent, out GloveMicroFiberTrace trace)
     {
@@ -49,11 +48,8 @@ public sealed partial class GloveMicroFiberSystem : EntitySystem
         if (!ent.Comp.Enabled)
             return false;
 
-        EntProtoId? prototypeId = MetaData(ent).EntityPrototype?.ID;
-        if (TryComp<ChameleonClothingComponent>(ent, out var chameleon) && chameleon.Default != null)
-            prototypeId = chameleon.Default;
-
-        trace = new GloveMicroFiberTrace(EnsureCode(ent.Comp), prototypeId);
+        var (name, prototype) = _capsules.GetSourceAppearance(ent.Owner);
+        trace = new GloveMicroFiberTrace(EnsureCode(ent.Comp), prototype, name);
         return true;
     }
 

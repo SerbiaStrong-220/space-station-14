@@ -19,7 +19,7 @@ public partial record struct StorageMicroFiberTrace
     public string Code;
 
     /// <summary>
-    /// The source prototype when the sample was taken, if the item had a prototype.
+    /// The public appearance at contact, omitted when the prototype would identify a hidden item.
     /// </summary>
     [DataField]
     public EntProtoId? Prototype;
@@ -29,6 +29,13 @@ public partial record struct StorageMicroFiberTrace
     /// </summary>
     [DataField]
     public string SourceName;
+
+    /// <summary>
+    /// Name used by the analyzer and printer, including for older samples without a recorded name.
+    /// </summary>
+    public readonly string DisplayName => string.IsNullOrEmpty(SourceName)
+        ? Loc.GetString("micro-fiber-analyzer-interface-unknown-item")
+        : SourceName;
 
     public StorageMicroFiberTrace(string code, EntProtoId? prototype, string sourceName = "")
     {

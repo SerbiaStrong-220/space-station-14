@@ -25,15 +25,14 @@ public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
     }
 
     /// <summary>
-    /// Creates a numbered glove sample card using the glove prototype's name and image when available.
+    /// Creates a numbered glove sample card using its recorded name and optional image.
     /// </summary>
     public MicroFiberAnalyzerSampleCard(GloveMicroFiberTrace sample, int number) : this()
     {
         SampleNumber.Text = Loc.GetString("micro-fiber-analyzer-interface-glove-sample-number",
             ("number", number));
-        var itemName = ShowSampleAppearance(sample.Prototype)
-            ?? Loc.GetString("micro-fiber-analyzer-interface-unknown-type");
-        SetSampleText(itemName, sample.Code);
+        ShowSampleAppearance(sample.Prototype);
+        SetSampleText(sample.DisplayName, sample.Code);
     }
 
     /// <summary>
@@ -43,22 +42,17 @@ public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
     {
         SampleNumber.Text = Loc.GetString("micro-fiber-analyzer-interface-storage-sample-number",
             ("number", number));
-        var itemName = ShowSampleAppearance(sample.Prototype)
-            ?? Loc.GetString("micro-fiber-analyzer-interface-unknown-item");
-        if (!string.IsNullOrEmpty(sample.SourceName))
-            itemName = sample.SourceName;
-
-        SetSampleText(itemName, sample.Code);
+        ShowSampleAppearance(sample.Prototype);
+        SetSampleText(sample.DisplayName, sample.Code);
     }
 
-    private string? ShowSampleAppearance(EntProtoId? prototypeId)
+    private void ShowSampleAppearance(EntProtoId? prototypeId)
     {
         if (!_prototype.TryIndex(prototypeId, out var prototype))
-            return null;
+            return;
 
         SampleImage.SetPrototype(prototype.ID);
         SampleImage.Visible = true;
-        return prototype.Name;
     }
 
     private void SetSampleText(string itemName, string code)

@@ -316,11 +316,8 @@ public sealed partial class MicroFiberAnalyzerSystem
         for (var i = 0; i < traces.Count; i++)
         {
             var trace = traces[i];
-            var name = _prototype.TryIndex(trace.Prototype, out var prototype)
-                ? prototype.Name
-                : Loc.GetString("micro-fiber-analyzer-interface-unknown-type");
             text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-trace",
-                ("number", i + 1), ("type", FormattedMessage.EscapeText(name)),
+                ("number", i + 1), ("type", FormattedMessage.EscapeText(trace.DisplayName)),
                 ("code", FormattedMessage.EscapeText(trace.Code))));
             text.AppendLine();
         }
@@ -340,7 +337,7 @@ public sealed partial class MicroFiberAnalyzerSystem
         {
             var trace = traces[i];
             text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-storage-micro-fiber",
-                ("number", i + 1), ("type", FormattedMessage.EscapeText(GetStorageMicroFiberName(trace))),
+                ("number", i + 1), ("type", FormattedMessage.EscapeText(trace.DisplayName)),
                 ("code", FormattedMessage.EscapeText(trace.Code))));
             text.AppendLine();
         }
@@ -355,17 +352,6 @@ public sealed partial class MicroFiberAnalyzerSystem
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-description",
             ("description", FormattedMessage.EscapeText(description))));
         text.AppendLine();
-    }
-
-    private string GetStorageMicroFiberName(StorageMicroFiberTrace trace)
-    {
-        if (!string.IsNullOrEmpty(trace.SourceName))
-            return trace.SourceName;
-
-        if (_prototype.TryIndex(trace.Prototype, out var prototype))
-            return prototype.Name;
-
-        return Loc.GetString("micro-fiber-analyzer-interface-unknown-item");
     }
 
     private bool TryGetPrintSample(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor,
