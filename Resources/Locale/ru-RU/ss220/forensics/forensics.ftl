@@ -68,6 +68,11 @@ micro-fiber-analyzer-interface-history-empty = История пуста.
 micro-fiber-analyzer-interface-history-sample = Образец { $identifier }
 micro-fiber-analyzer-interface-source-heading = { $source }
 micro-fiber-analyzer-interface-analyzed-at = Время анализа: { $time }
+micro-fiber-analyzer-print-description-changed = Печать отменена. Описание образца изменилось. Проверьте запись.
+micro-fiber-analyzer-interface-printer-conflict = Перед печатью выберите,
+    какое описание сохранить.
+micro-fiber-analyzer-interface-printer-unsaved = Перед печатью сохраните
+    описание образца.
 micro-fiber-analyzer-interface-printer-ready = Копир готов к печати.
 micro-fiber-analyzer-interface-printer-busy = Копир печатает документ.
 micro-fiber-analyzer-interface-printer-cooldown = Подождите перед отправкой

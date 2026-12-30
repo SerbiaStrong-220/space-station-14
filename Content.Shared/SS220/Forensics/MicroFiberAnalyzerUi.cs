@@ -91,6 +91,11 @@ public sealed class MicroFiberAnalyzerHistoryEntry
     public readonly uint DescriptionRevision;
 
     /// <summary>
+    /// Identifies the version of this record used to prepare a report.
+    /// </summary>
+    public MicroFiberSampleRevision Revision => new(Id, DescriptionRevision);
+
+    /// <summary>
     /// The round, analyzer UID and local history number identifying this completed analysis.
     /// </summary>
     public readonly string Identifier;
@@ -134,6 +139,12 @@ public sealed class MicroFiberAnalyzerHistoryEntry
             descriptionRevision: DescriptionRevision + 1);
     }
 }
+
+/// <summary>
+/// A single accepted edit in the analyzer's ordered history updates.
+/// </summary>
+[Serializable, NetSerializable]
+public readonly record struct MicroFiberDescriptionUpdate(int SampleId, string Description);
 
 /// <summary>
 /// Identifies one insertion, so a delayed request cannot erase a new sample on a reused capsule.
@@ -194,9 +205,24 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required TimeSpan PrintCooldown { get; init; }
 
     /// <summary>
-    /// This analyzer's stored samples, sent only to authorized users of the interface.
+    /// Increments on each append or description edit, so missing updates can be detected.
     /// </summary>
-    public required List<MicroFiberAnalyzerHistoryEntry> History { get; init; }
+    public required uint HistoryRevision { get; init; }
+
+    /// <summary>
+    /// Full archive on opening or resynchronization. Routine updates omit it.
+    /// </summary>
+    public List<MicroFiberAnalyzerHistoryEntry>? History { get; init; }
+
+    /// <summary>
+    /// A single newly completed analysis, sent with the resulting capsule state.
+    /// </summary>
+    public MicroFiberAnalyzerHistoryEntry? AddedSample { get; init; }
+
+    /// <summary>
+    /// An edit to an existing record, without resending the immutable traces.
+    /// </summary>
+    public MicroFiberDescriptionUpdate? DescriptionUpdate { get; init; }
 
     /// <summary>
     /// Whether the analyzer is processing the physically inserted capsule.
@@ -242,7 +268,7 @@ public sealed class MicroFiberAnalyzerPrinterMessage(
 }
 
 /// <summary>
-/// Requests the currently inserted sample's results after opening the analyzer.
+/// Requests a full snapshot on opening the analyzer or after missing a history update.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class MicroFiberAnalyzerRequestResultsMessage : BoundUserInterfaceMessage
@@ -289,41 +315,28 @@ public sealed class MicroFiberAnalyzerSetDescriptionMessage(int sampleId, uint e
 }
 
 /// <summary>
-/// Requests a paper report of a completed analysis belonging to this analyzer.
+/// Identifies a stored sample and the description version the operator reviewed.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerPrintMessage : BoundUserInterfaceMessage
-{
-    /// <summary>
-    /// The stored sample to print. Requests without a stored sample ID are rejected.
-    /// </summary>
-    public readonly int? SampleId;
+public readonly record struct MicroFiberSampleRevision(int SampleId, uint DescriptionRevision);
 
-    public MicroFiberAnalyzerPrintMessage(int? sampleId = null)
-    {
-        SampleId = sampleId;
-    }
+/// <summary>
+/// Requests a paper report of a completed analysis at the specified revision.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MicroFiberAnalyzerPrintMessage(MicroFiberSampleRevision sample) : BoundUserInterfaceMessage
+{
+    public readonly MicroFiberSampleRevision Sample = sample;
 }
 
 /// <summary>
-/// Requests a separate comparison report of two completed samples belonging to this analyzer.
+/// Requests a comparison report only if both samples still have the reviewed descriptions.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerPrintComparisonMessage : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerPrintComparisonMessage(
+    MicroFiberSampleRevision first,
+    MicroFiberSampleRevision second) : BoundUserInterfaceMessage
 {
-    /// <summary>
-    /// The first stored sample to compare.
-    /// </summary>
-    public readonly int FirstSampleId;
-
-    /// <summary>
-    /// The second stored sample to compare; it must differ from the first.
-    /// </summary>
-    public readonly int SecondSampleId;
-
-    public MicroFiberAnalyzerPrintComparisonMessage(int firstSampleId, int secondSampleId)
-    {
-        FirstSampleId = firstSampleId;
-        SecondSampleId = secondSampleId;
-    }
+    public readonly MicroFiberSampleRevision First = first;
+    public readonly MicroFiberSampleRevision Second = second;
 }

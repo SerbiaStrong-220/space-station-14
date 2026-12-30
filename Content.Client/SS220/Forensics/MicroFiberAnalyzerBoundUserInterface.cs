@@ -11,6 +11,7 @@ namespace Content.Client.SS220.Forensics;
 public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
 {
     private MicroFiberAnalyzerMenu? _window;
+    private bool _awaitingSnapshot;
 
     public MicroFiberAnalyzerBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
@@ -27,6 +28,7 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
             SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingCapsule, clear: true));
         _window.SaveDescription.OnPressed += _ => SaveDescription();
         // Keep the request after the interaction that opens the UI in the same prediction tick.
+        _awaitingSnapshot = true;
         SendPredictedMessage(new MicroFiberAnalyzerRequestResultsMessage());
     }
 
@@ -77,20 +79,18 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
             return;
 
         _window.StartPrintCooldown();
-        SendMessage(new MicroFiberAnalyzerPrintMessage(_window.SelectedSampleId));
+        var sample = new MicroFiberSampleRevision(_window.SelectedSampleId.Value, _window.DescriptionRevision);
+        SendMessage(new MicroFiberAnalyzerPrintMessage(sample));
     }
 
     private void PrintComparison(MicroFiberAnalyzerMenu window)
     {
-        if (window.ComparisonFirstSampleId == null)
-            return;
-
-        if (window.ComparisonSecondSampleId == null)
+        if (window.ComparisonFirst == null || window.ComparisonSecond == null)
             return;
 
         window.StartPrintCooldown();
         SendMessage(new MicroFiberAnalyzerPrintComparisonMessage(
-            window.ComparisonFirstSampleId.Value, window.ComparisonSecondSampleId.Value));
+            window.ComparisonFirst.Value, window.ComparisonSecond.Value));
     }
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
@@ -102,7 +102,13 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         switch (message)
         {
             case MicroFiberAnalyzerResultsMessage results:
-                _window.UpdateResults(results);
+                if (_awaitingSnapshot && results.History == null)
+                    break;
+
+                _awaitingSnapshot = !_window.TryUpdateResults(results);
+                if (_awaitingSnapshot)
+                    SendMessage(new MicroFiberAnalyzerRequestResultsMessage());
+
                 break;
             case MicroFiberAnalyzerPrinterMessage printer:
                 _window.UpdatePrinter(printer.Status, printer.PrintReadyAt);

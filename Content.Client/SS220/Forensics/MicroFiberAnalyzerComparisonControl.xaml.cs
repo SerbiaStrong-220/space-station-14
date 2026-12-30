@@ -29,10 +29,20 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
     /// <summary>
     /// Whether the selected records have a completed comparison.
     /// </summary>
-    public bool HasResult { get; private set; }
+    public bool HasResult => FirstRevision != null && SecondRevision != null;
 
     /// <summary>
-    /// Raised when the comparison completes or its result is invalidated by a selection change.
+    /// First record revision captured when the operator ran the comparison.
+    /// </summary>
+    public MicroFiberSampleRevision? FirstRevision { get; private set; }
+
+    /// <summary>
+    /// Second record revision captured when the operator ran the comparison.
+    /// </summary>
+    public MicroFiberSampleRevision? SecondRevision { get; private set; }
+
+    /// <summary>
+    /// Raised when the comparison completes or a selection or description change invalidates it.
     /// </summary>
     public event Action? OnResultChanged;
 
@@ -54,8 +64,15 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
     public void UpdateHistory(List<MicroFiberAnalyzerHistoryEntry> history)
     {
         _history = history;
-        var previousFirst = FirstSampleId;
-        var previousSecond = SecondSampleId;
+        if (HasResult && (!IsCurrent(FirstRevision) || !IsCurrent(SecondRevision)))
+        {
+            ClearComparison();
+            UpdateView();
+        }
+
+        if (ComparisonFirst.ItemCount == history.Count)
+            return;
+
         ComparisonFirst.Clear();
         ComparisonSecond.Clear();
         ComparisonFirst.Disabled = history.Count == 0;
@@ -77,10 +94,15 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
         if (SecondSampleId != null)
             ComparisonSecond.SelectId(SecondSampleId.Value);
 
-        if (previousFirst != FirstSampleId || previousSecond != SecondSampleId)
-            ClearComparison();
-
         UpdateView();
+    }
+
+    private bool IsCurrent(MicroFiberSampleRevision? revision)
+    {
+        if (revision == null || !HasSample(revision.Value.SampleId))
+            return false;
+
+        return _history[revision.Value.SampleId - 1].Revision == revision.Value;
     }
 
     private void RestoreSelection()
@@ -114,7 +136,7 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
         if (id == null)
             return false;
 
-        return _history.Exists(sample => sample.Id == id.Value);
+        return id.Value > 0 && id.Value <= _history.Count;
     }
 
     private void SelectSample(int id, bool first)
@@ -140,7 +162,8 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
     private void ClearComparison()
     {
         var hadResult = HasResult;
-        HasResult = false;
+        FirstRevision = null;
+        SecondRevision = null;
         ComparisonProfilesContainer.RemoveAllChildren();
         ComparisonStorageMicroFibersContainer.RemoveAllChildren();
         if (hadResult)
@@ -191,14 +214,14 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
         if (FirstSampleId == SecondSampleId)
             return;
 
-        var first = _history.Find(sample => sample.Id == FirstSampleId.Value);
-        var second = _history.Find(sample => sample.Id == SecondSampleId.Value);
-        if (first == null || second == null)
-            return;
+        var first = _history[FirstSampleId.Value - 1];
+        var second = _history[SecondSampleId.Value - 1];
 
         var gloveMatches = MicroFiberComparison.FindGloveMatches(first.GloveMicroFibers, second.GloveMicroFibers);
         var storageMatches = MicroFiberComparison.FindStorageMatches(first.StorageMicroFibers,
             second.StorageMicroFibers);
+        FirstRevision = first.Revision;
+        SecondRevision = second.Revision;
         DisplayResults(gloveMatches, storageMatches);
     }
 
@@ -213,7 +236,6 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
             Loc.GetString("micro-fiber-analyzer-interface-compare-no-profiles"));
         ComparisonStorageMicroFibersContainer.ShowStorageSamples(storageMatches,
             Loc.GetString("micro-fiber-analyzer-interface-compare-no-storage-micro-fibers"));
-        HasResult = true;
         UpdateView();
         OnResultChanged?.Invoke();
     }

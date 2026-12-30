@@ -20,6 +20,16 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public readonly List<MicroFiberAnalyzerHistoryEntry> History = [];
 
     /// <summary>
+    /// Monotonic version of the archive, including edits to existing descriptions.
+    /// </summary>
+    public uint HistoryRevision;
+
+    /// <summary>
+    /// Completed sample to include in the next capsule refresh, whether ejection succeeds or fails.
+    /// </summary>
+    public MicroFiberAnalyzerHistoryEntry? PendingHistoryEntry;
+
+    /// <summary>
     /// The copier linked to the analyzer's report output port, if any.
     /// </summary>
     public EntityUid? LinkedPhotocopier;

@@ -105,11 +105,14 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     {
         var id = ent.Comp.History.Count + 1;
         var identifier = $"{_gameTicker.RoundId}-{ent.Owner.Id}-{id}";
-        ent.Comp.History.Add(new MicroFiberAnalyzerHistoryEntry(id, [.. capsule.Comp.GloveMicroFibers],
+        var sample = new MicroFiberAnalyzerHistoryEntry(id, [.. capsule.Comp.GloveMicroFibers],
             identifier: identifier,
             sourceName: capsule.Comp.SourceName,
             storageMicroFibers: [.. capsule.Comp.StorageMicroFibers],
-            analyzedAt: _gameTicker.RoundDuration()));
+            analyzedAt: _gameTicker.RoundDuration());
+        ent.Comp.History.Add(sample);
+        ent.Comp.HistoryRevision++;
+        ent.Comp.PendingHistoryEntry = sample;
         var analyst = ent.Comp.Analyst;
         ResetAnalysis(ent);
         _audio.PlayPvs(ent.Comp.SoundComplete, ent);
@@ -172,7 +175,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private void RefreshCapsuleState(Entity<MicroFiberAnalyzerComponent> ent)
     {
         _appearance.SetData(ent, MicroFiberAnalyzerVisuals.State, GetVisualState(ent));
-        SendResults(ent);
+        var added = ent.Comp.PendingHistoryEntry;
+        ent.Comp.PendingHistoryEntry = null;
+        SendResults(ent, added);
     }
 
     private MicroFiberAnalyzerState GetVisualState(Entity<MicroFiberAnalyzerComponent> ent)
@@ -222,7 +227,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         ent.Comp.LinkedPhotocopier ??= FindLinkedPhotocopier(ent);
         UpdatePrinterStatus(ent);
-        _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent), args.Actor);
+        _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent, snapshot: true), args.Actor);
     }
 
     private void OnEject(Entity<MicroFiberAnalyzerComponent> ent, ref MicroFiberAnalyzerEjectMessage args)
@@ -293,7 +298,8 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             return;
 
         ent.Comp.History[index] = stored.WithDescription(args.Description);
-        SendResults(ent);
+        ent.Comp.HistoryRevision++;
+        SendResults(ent, edit: new MicroFiberDescriptionUpdate(args.SampleId, args.Description));
     }
 
     private bool TryGetRequestedCapsule(
@@ -333,7 +339,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         return _interaction.InRangeAndAccessible(actor, ent.Owner, range);
     }
 
-    private void SendResults(Entity<MicroFiberAnalyzerComponent> ent)
+    private void SendResults(Entity<MicroFiberAnalyzerComponent> ent,
+        MicroFiberAnalyzerHistoryEntry? added = null,
+        MicroFiberDescriptionUpdate? edit = null)
     {
         MicroFiberAnalyzerResultsMessage? results = null;
         foreach (var actor in _ui.GetActors(ent.Owner, MicroFiberAnalyzerUiKey.Key))
@@ -341,14 +349,16 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             if (!CanAccess(ent, actor))
                 continue;
 
-            results ??= GetResults(ent);
+            results ??= GetResults(ent, added: added, edit: edit);
             _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, results, actor);
         }
     }
 
-    private MicroFiberAnalyzerResultsMessage GetResults(Entity<MicroFiberAnalyzerComponent> ent)
+    private MicroFiberAnalyzerResultsMessage GetResults(Entity<MicroFiberAnalyzerComponent> ent,
+        bool snapshot = false,
+        MicroFiberAnalyzerHistoryEntry? added = null,
+        MicroFiberDescriptionUpdate? edit = null)
     {
-        List<MicroFiberAnalyzerHistoryEntry> history = [.. ent.Comp.History];
         var hasCapsule = TryGetCapsule(ent, out var capsule);
         var used = hasCapsule && capsule.Comp.Used;
         return new MicroFiberAnalyzerResultsMessage
@@ -357,7 +367,10 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             Used = used,
             PrintReadyAt = ent.Comp.PrintReadyAt,
             PrintCooldown = ent.Comp.PrintCooldown,
-            History = history,
+            HistoryRevision = ent.Comp.HistoryRevision,
+            History = snapshot ? [.. ent.Comp.History] : null,
+            AddedSample = added,
+            DescriptionUpdate = edit,
             IsAnalyzing = ent.Comp.AnalyzingCapsule != null,
             AnalysisStartedAt = ent.Comp.AnalysisStartedAt,
             AnalysisFinishAt = ent.Comp.AnalysisFinishAt,

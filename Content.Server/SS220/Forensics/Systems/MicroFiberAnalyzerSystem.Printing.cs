@@ -151,7 +151,7 @@ public sealed partial class MicroFiberAnalyzerSystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (!TryGetPrintSample(ent, args.SampleId, out var sample))
+        if (!TryGetPrintSample(ent, args.Actor, args.Sample, out var sample))
             return;
 
         if (!TryGetReportPrinter(ent, args.Actor, out var printer))
@@ -168,13 +168,13 @@ public sealed partial class MicroFiberAnalyzerSystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (args.FirstSampleId == args.SecondSampleId)
+        if (args.First.SampleId == args.Second.SampleId)
             return;
 
-        if (!TryGetPrintSample(ent, args.FirstSampleId, out var first))
+        if (!TryGetPrintSample(ent, args.Actor, args.First, out var first))
             return;
 
-        if (!TryGetPrintSample(ent, args.SecondSampleId, out var second))
+        if (!TryGetPrintSample(ent, args.Actor, args.Second, out var second))
             return;
 
         if (!TryGetReportPrinter(ent, args.Actor, out var printer))
@@ -368,18 +368,19 @@ public sealed partial class MicroFiberAnalyzerSystem
         return Loc.GetString("micro-fiber-analyzer-interface-unknown-item");
     }
 
-    private bool TryGetPrintSample(Entity<MicroFiberAnalyzerComponent> ent, int? sampleId,
-        out MicroFiberAnalyzerHistoryEntry sample)
+    private bool TryGetPrintSample(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor,
+        MicroFiberSampleRevision requested, out MicroFiberAnalyzerHistoryEntry sample)
     {
         sample = null!;
-        if (sampleId == null)
+        if (requested.SampleId <= 0 || requested.SampleId > ent.Comp.History.Count)
             return false;
 
-        var stored = ent.Comp.History.Find(entry => entry.Id == sampleId.Value);
-        if (stored == null)
-            return false;
+        sample = ent.Comp.History[requested.SampleId - 1];
+        if (sample.DescriptionRevision == requested.DescriptionRevision)
+            return true;
 
-        sample = stored;
-        return true;
+        _popup.PopupEntity(Loc.GetString("micro-fiber-analyzer-print-description-changed"), ent, actor);
+        _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent), actor);
+        return false;
     }
 }

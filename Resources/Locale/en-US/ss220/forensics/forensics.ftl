@@ -68,6 +68,11 @@ micro-fiber-analyzer-interface-history-empty = History is empty.
 micro-fiber-analyzer-interface-history-sample = Sample { $identifier }
 micro-fiber-analyzer-interface-source-heading = { $source }
 micro-fiber-analyzer-interface-analyzed-at = Analysis time: { $time }
+micro-fiber-analyzer-print-description-changed = Printing cancelled. A sample description changed. Review the record.
+micro-fiber-analyzer-interface-printer-conflict = Resolve the description conflict
+    before printing.
+micro-fiber-analyzer-interface-printer-unsaved = Save the sample description
+    before printing.
 micro-fiber-analyzer-interface-printer-ready = The copier is ready to print.
 micro-fiber-analyzer-interface-printer-busy = The copier is printing a document.
 micro-fiber-analyzer-interface-printer-cooldown = Wait before sending

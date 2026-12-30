@@ -18,6 +18,7 @@ namespace Content.Client.SS220.Forensics;
 public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
 {
     private readonly Dictionary<int, Button> _historyButtons = [];
+    private Button? _selectedButton;
 
     /// <summary>
     /// Raised when a stored sample or the pending capsule is selected.
@@ -37,12 +38,17 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
     }
 
     /// <summary>
-    /// Rebuilds the stored sample list, showing the newest samples first.
+    /// Adds only new records to the top of the append-only archive.
     /// </summary>
     public void UpdateHistory(List<MicroFiberAnalyzerHistoryEntry> history)
     {
-        HistoryEntries.RemoveAllChildren();
-        _historyButtons.Clear();
+        if (history.Count < _historyButtons.Count)
+        {
+            HistoryEntries.RemoveAllChildren();
+            _historyButtons.Clear();
+            _selectedButton = null;
+        }
+
         HistoryEmpty.Visible = history.Count == 0;
         HistoryCount.Text = history.Count.ToString(CultureInfo.InvariantCulture);
         CompareHistory.Disabled = history.Count < 2;
@@ -52,9 +58,11 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
         if (CompareHistory.Disabled)
             CompareHistory.Pressed = false;
 
-        for (var i = history.Count - 1; i >= 0; i--)
+        var previousCount = _historyButtons.Count;
+        for (var i = history.Count - 1; i >= previousCount; i--)
         {
             var sample = history[i];
+            var id = sample.Id;
             var button = new HistorySampleButton
             {
                 Text = MicroFiberAnalyzerUi.GetSampleName(sample),
@@ -63,9 +71,11 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
                 ToggleMode = true,
                 HorizontalExpand = true,
             };
-            button.OnPressed += _ => OnSampleSelected?.Invoke(sample.Id);
-            _historyButtons.Add(sample.Id, button);
+            button.OnPressed += _ => OnSampleSelected?.Invoke(id);
+            _historyButtons.Add(id, button);
             HistoryEntries.AddChild(button);
+            if (previousCount != 0)
+                button.SetPositionInParent(history.Count - 1 - i);
         }
     }
 
@@ -79,10 +89,16 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
         CurrentSample.ModulateSelfOverride = CurrentSample.Pressed
             ? MicroFiberAnalyzerColors.Accent
             : Palettes.Cyan.Base;
-        foreach (var (id, button) in _historyButtons)
-        {
-            button.Pressed = !CompareHistory.Pressed && selectedSampleId == id;
-        }
+
+        var selected = !CompareHistory.Pressed && selectedSampleId != null
+            ? _historyButtons.GetValueOrDefault(selectedSampleId.Value)
+            : null;
+        if (_selectedButton != null && _selectedButton != selected)
+            _selectedButton.Pressed = false;
+
+        _selectedButton = selected;
+        if (_selectedButton != null)
+            _selectedButton.Pressed = true;
     }
 
     private sealed class HistorySampleButton : Button

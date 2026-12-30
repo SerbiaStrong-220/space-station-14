@@ -20,7 +20,9 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 {
     [Dependency] private IGameTiming _timing = default!;
 
-    private bool _hasSample;
+    private readonly List<MicroFiberAnalyzerHistoryEntry> _history = [];
+    private bool _descriptionConflict;
+    private bool _descriptionChanged;
     private int? _displayedSampleId;
     private PhotocopierReportStatus _printerStatus;
     private TimeSpan _printReadyAt;
@@ -51,14 +53,14 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     public bool IsComparing => History.CompareHistory.Pressed;
 
     /// <summary>
-    /// The first archive record selected for comparison.
+    /// First record and description revision used in the displayed comparison.
     /// </summary>
-    public int? ComparisonFirstSampleId => ComparisonPanel.FirstSampleId;
+    public MicroFiberSampleRevision? ComparisonFirst => ComparisonPanel.FirstRevision;
 
     /// <summary>
-    /// The second archive record selected for comparison.
+    /// Second record and description revision used in the displayed comparison.
     /// </summary>
-    public int? ComparisonSecondSampleId => ComparisonPanel.SecondSampleId;
+    public MicroFiberSampleRevision? ComparisonSecond => ComparisonPanel.SecondRevision;
 
     public MicroFiberAnalyzerMenu()
     {
@@ -81,14 +83,20 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     }
 
     /// <summary>
-    /// Updates physical analysis and history while preserving edits to the selected description.
+    /// Applies a snapshot or an ordered update. A missing change requires a fresh snapshot.
     /// </summary>
-    public void UpdateResults(MicroFiberAnalyzerResultsMessage state)
+    public bool TryUpdateResults(MicroFiberAnalyzerResultsMessage state)
     {
         var previous = _results;
+        var previousCount = _history.Count;
+        if (!TryUpdateHistory(state))
+            return false;
+
         var previousSelection = SelectedSampleId;
-        UpdateAnalysisInterruption(previous, state);
-        SelectLatestCompletedSample(previous, state);
+        var added = _history.Count > previousCount;
+        UpdateAnalysisInterruption(previous, state, added);
+        if (SelectedSampleId == null && added && (previous != null || !state.HasCapsule))
+            SelectedSampleId = _history[^1].Id;
 
         if (previous?.PendingCapsule != state.PendingCapsule)
             ResetClearConfirmation();
@@ -102,18 +110,54 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             ("number", state.AnalyzerId));
         UpdatePrinter(state.PrinterStatus, state.PrintReadyAt);
 
-        // Results are appended. Editing a description does not change selectors or comparison data.
-        if (previous == null || previous.History.Count != state.History.Count)
-        {
-            History.UpdateHistory(state.History);
-            ComparisonPanel.UpdateHistory(state.History);
-        }
+        if (state.History != null || added)
+            History.UpdateHistory(_history);
 
         RefreshResults(resetDescription: previousSelection != SelectedSampleId);
+        return true;
+    }
+
+    private bool TryUpdateHistory(MicroFiberAnalyzerResultsMessage state)
+    {
+        if (state.History != null)
+        {
+            _history.Clear();
+            _history.AddRange(state.History);
+            return true;
+        }
+
+        if (_results == null)
+            return false;
+
+        if (state.HistoryRevision == _results.HistoryRevision)
+            return true;
+
+        if (state.HistoryRevision != _results.HistoryRevision + 1)
+            return false;
+
+        if (state.AddedSample != null)
+        {
+            if (state.AddedSample.Id != _history.Count + 1)
+                return false;
+
+            _history.Add(state.AddedSample);
+            return true;
+        }
+
+        if (state.DescriptionUpdate == null)
+            return false;
+
+        var edit = state.DescriptionUpdate.Value;
+        if (edit.SampleId <= 0 || edit.SampleId > _history.Count)
+            return false;
+
+        var index = edit.SampleId - 1;
+        _history[index] = _history[index].WithDescription(edit.Description);
+        return true;
     }
 
     private void UpdateAnalysisInterruption(MicroFiberAnalyzerResultsMessage? previous,
-        MicroFiberAnalyzerResultsMessage current)
+        MicroFiberAnalyzerResultsMessage current, bool added)
     {
         if (current.IsAnalyzing)
         {
@@ -125,41 +169,13 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             return;
 
         if (previous.IsAnalyzing)
-            _analysisInterrupted = current.History.Count <= previous.History.Count;
+            _analysisInterrupted = !added;
 
         if (!current.HasCapsule)
             return;
 
         if (previous.PendingCapsule != current.PendingCapsule)
             _analysisInterrupted = false;
-    }
-
-    private void SelectLatestCompletedSample(MicroFiberAnalyzerResultsMessage? previous,
-        MicroFiberAnalyzerResultsMessage current)
-    {
-        if (!ShouldSelectLatestCompletedSample(previous, current))
-            return;
-
-        SelectedSampleId = current.History[^1].Id;
-    }
-
-    private bool ShouldSelectLatestCompletedSample(
-        MicroFiberAnalyzerResultsMessage? previous,
-        MicroFiberAnalyzerResultsMessage current)
-    {
-        if (SelectedSampleId != null)
-            return false;
-
-        if (current.History.Count == 0)
-            return false;
-
-        if (previous == null)
-            return !current.HasCapsule;
-
-        if (current.History.Count <= previous.History.Count)
-            return false;
-
-        return true;
     }
 
     private void SelectSample(int? id)
@@ -175,7 +191,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (_results == null)
             return;
 
-        var stored = FindSelectedHistoryEntry(_results.History);
+        var stored = FindSelectedHistoryEntry();
         var missingSelection = SelectedSampleId != null && stored == null;
         if (missingSelection)
             SelectedSampleId = null;
@@ -184,19 +200,20 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         UpdateSampleHeader(_results, stored);
         UpdateSampleControls(_results, stored);
         UpdateDescription(stored, resetDescription || missingSelection);
-        UpdatePrinterState();
         UpdateAnalysisProgress();
         ComparisonPanel.Visible = IsComparing;
+        if (IsComparing)
+            ComparisonPanel.UpdateHistory(_history);
+
         DisplaySampleResults(_results, stored);
     }
 
-    private MicroFiberAnalyzerHistoryEntry? FindSelectedHistoryEntry(
-        List<MicroFiberAnalyzerHistoryEntry> history)
+    private MicroFiberAnalyzerHistoryEntry? FindSelectedHistoryEntry()
     {
-        if (SelectedSampleId == null)
+        if (SelectedSampleId == null || SelectedSampleId <= 0 || SelectedSampleId > _history.Count)
             return null;
 
-        return history.Find(sample => sample.Id == SelectedSampleId.Value);
+        return _history[SelectedSampleId.Value - 1];
     }
 
     private void UpdateSampleHeader(MicroFiberAnalyzerResultsMessage state,
@@ -233,7 +250,6 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private void UpdateSampleControls(MicroFiberAnalyzerResultsMessage state,
         MicroFiberAnalyzerHistoryEntry? stored)
     {
-        _hasSample = stored != null;
         ResultsDetails.Visible = !IsComparing && stored != null;
         DescriptionPanel.Visible = ResultsDetails.Visible;
         StatusLabel.Visible = !IsComparing && stored == null;
@@ -348,11 +364,13 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private void UpdateDescriptionState()
     {
         var editable = !IsComparing && _latestEntry != null;
-        var conflict = _latestEntry != null && DescriptionRevision != _latestEntry.DescriptionRevision;
-        DescriptionConflict.Visible = conflict;
-        ConflictLabel.ToolTip = conflict ? _latestEntry?.Description : null;
+        _descriptionConflict = _latestEntry != null && DescriptionRevision != _latestEntry.DescriptionRevision;
+        _descriptionChanged = _latestEntry != null && DescriptionEdit.Text != _latestEntry.Description;
+        DescriptionConflict.Visible = _descriptionConflict;
+        ConflictLabel.ToolTip = _descriptionConflict ? _latestEntry?.Description : null;
         DescriptionEdit.Editable = editable;
-        SaveDescription.Disabled = !editable || conflict || DescriptionEdit.Text == _descriptionBase?.Description;
+        SaveDescription.Disabled = !editable || _descriptionConflict || !_descriptionChanged;
+        UpdatePrinterState();
     }
 
     private string GetAnalysisTimeText(MicroFiberAnalyzerHistoryEntry sample)
@@ -379,9 +397,14 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 
     private void UpdatePrinterState()
     {
-        var hasReport = IsComparing ? ComparisonPanel.HasResult : _hasSample;
+        var hasReport = IsComparing ? ComparisonPanel.HasResult : _latestEntry != null;
+        var includesDraft = !IsComparing ||
+            SelectedSampleId == ComparisonFirst?.SampleId ||
+            SelectedSampleId == ComparisonSecond?.SampleId;
+        var blocked = includesDraft && (_descriptionConflict || _descriptionChanged);
         var coolingDown = _timing.CurTime < _printReadyAt;
-        PrinterButton.Disabled = !hasReport || coolingDown || _printerStatus != PhotocopierReportStatus.Ready;
+        PrinterButton.Disabled = !hasReport || blocked || coolingDown ||
+            _printerStatus != PhotocopierReportStatus.Ready;
 
         LocId tooltip = _printerStatus switch
         {
@@ -390,6 +413,9 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             PhotocopierReportStatus.OutOfToner => "micro-fiber-analyzer-interface-printer-no-toner",
             PhotocopierReportStatus.Ready when coolingDown => "micro-fiber-analyzer-interface-printer-cooldown",
             PhotocopierReportStatus.Ready when !hasReport => "micro-fiber-analyzer-interface-printer-no-report",
+            PhotocopierReportStatus.Ready when blocked && _descriptionConflict =>
+                "micro-fiber-analyzer-interface-printer-conflict",
+            PhotocopierReportStatus.Ready when blocked => "micro-fiber-analyzer-interface-printer-unsaved",
             PhotocopierReportStatus.Ready => "micro-fiber-analyzer-interface-printer-ready",
             _ => "micro-fiber-analyzer-interface-printer-disconnected",
         };
