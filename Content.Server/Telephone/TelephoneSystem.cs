@@ -234,15 +234,20 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem //SS220-ai-h
             var source = telephone.Comp.Muted ? linked : telephone;
             var receiver = telephone.Comp.Muted ? telephone : linked;
 
-            // Broadcasts retain their owner even after the control lockout expires.
-            if (!_holopadQuery.TryComp(source, out var pad) || pad.ControlLockoutOwner != null ||
-                !_holopadQuery.HasComp(receiver))
+            if (!_holopadQuery.TryComp(source, out var pad))
                 continue;
 
-            if (_aiCoreQuery.TryComp(source, out var core) &&
-                core.KeepHolopadProjectionAlive && !core.Remote && Exists(core.RemoteEntity) &&
-                _stationAi.TryGetHeld((source.Owner, core), out var ai) &&
-                _actorQuery.HasComp(ai))
+            // Broadcasts retain their owner even after the control lockout expires.
+            if (pad.ControlLockoutOwner != null || !_holopadQuery.HasComp(receiver))
+                continue;
+
+            if (!_aiCoreQuery.TryComp(source, out var core) || !core.KeepHolopadProjectionAlive)
+                continue;
+
+            if (core.Remote || !Exists(core.RemoteEntity))
+                continue;
+
+            if (_stationAi.TryGetHeld((source.Owner, core), out var ai) && _actorQuery.HasComp(ai))
                 return true;
         }
 
