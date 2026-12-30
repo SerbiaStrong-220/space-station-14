@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
+  "copyright": "Original box and in-hand sprites made with Codex for SS220 at the request of SkaldetSkaeg (GitHub). Visual reference: Goonstation evidence box, https://github.com/goonstation/goonstation/blob/4fc940cd8ef26a9f9c669d0a5fd9ab81c91e2670/icons/obj/items/storage.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

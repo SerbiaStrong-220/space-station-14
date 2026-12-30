@@ -13,4 +13,4 @@ ent-MicroFiberComparisonReportPaper = microfiber comparison report
 ent-BoxMicroFiberCapsule = microfiber capsule box
     .desc = A box of nine empty, reusable capsules for the microfiber scanner.
 ent-MicroFiberAnalysisKit = microfiber analysis kit
-    .desc = A detective's case containing a microfiber analyzer board, a handheld scanner and a box of nine reusable capsules.
+    .desc = A box with red tape containing a microfiber analyzer board, a handheld scanner and a pack of nine reusable capsules.

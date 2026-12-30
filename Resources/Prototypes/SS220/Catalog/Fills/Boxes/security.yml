@@ -38,12 +38,16 @@
       state: box-label
 
 - type: entity
-  parent: [BriefcaseBrown, BaseSecurityContraband]
+  parent: [BriefcaseBase, BaseSecurityContraband]
   id: MicroFiberAnalysisKit
   name: microfiber analysis kit
-  description: A detective's case containing a microfiber analyzer board, a handheld scanner and a box of nine reusable capsules.
+  description: A box with red tape containing a microfiber analyzer board, a handheld scanner and a pack of nine reusable capsules.
   components:
+  - type: Sprite
+    sprite: SS220/Objects/Storage/microfiber_kit.rsi
+    state: icon
   - type: Item
+    sprite: SS220/Objects/Storage/microfiber_kit.rsi
     size: Large
   - type: Storage
     maxItemSize: Large
