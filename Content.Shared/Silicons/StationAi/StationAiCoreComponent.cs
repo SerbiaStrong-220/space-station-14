@@ -20,6 +20,14 @@ public sealed partial class StationAiCoreComponent : Component
     [DataField, AutoNetworkedField]
     public bool Remote = true;
 
+    //SS220-ai-holopad-timeout begin
+    /// <summary>
+    /// Keeps local holopad projections active during silence while a player controls the AI.
+    /// </summary>
+    [DataField]
+    public bool KeepHolopadProjectionAlive;
+    //SS220-ai-holopad-timeout end
+
     /// <summary>
     /// The invisible eye entity being used to look around.
     /// </summary>

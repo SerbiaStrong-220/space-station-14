@@ -329,6 +329,7 @@
     batteryRechargeRate: 1000
     batteryRechargeEfficiency: 0 # Setting to zero until the light flickering issue associated with dynamic power loads is fixed
   - type: StationAiCore
+    keepHolopadProjectionAlive: true #SS220-ai-holopad-timeout
   - type: StationAiVision
   - type: InteractionOutline
   - type: Sprite
