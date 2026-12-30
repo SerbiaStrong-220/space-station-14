@@ -118,7 +118,8 @@
   - type: CriminalRecordsConsole220
   - type: PowerMonitoringConsole
   - type: AtmosAlertsComputer
-  - type: RoboticsConsole #SS220_TODO:Добавить множественный приём DeviceNetwork
+  - type: RoboticsConsole
+    allowBorgControl: false #SS220-ai-robotics
   - type: ResearchConsole
   - type: ResearchClient
   - type: TechnologyDatabase
@@ -131,6 +132,10 @@
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: CrewMonitor
+    #SS220-ai-robotics begin
+    additionalBroadcastFrequencyIds:
+    - RoboticsConsole
+    #SS220-ai-robotics end
     transmitFrequencyId: ShuttleTimer
   - type: StationMap #SS220 Station Ai Actions
   - type: RadarConsole

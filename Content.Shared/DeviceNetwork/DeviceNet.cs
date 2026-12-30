@@ -1,4 +1,5 @@
 using Robust.Shared.Random;
+using Robust.Shared.Utility;
 using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Shared.DeviceNetwork;
@@ -58,6 +59,11 @@ public sealed class DeviceNet
             Devices[device.Address] = device;
         }
 
+        //SS220-ai-robotics begin
+        foreach (var additional in device.AdditionalBroadcastFrequencies)
+            ListeningDevices.GetOrNew(additional).Add(device);
+        //SS220-ai-robotics end
+
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
@@ -84,6 +90,18 @@ public sealed class DeviceNet
         if (device.Address == null || !Devices.Remove(device.Address))
             return false;
 
+        //SS220-ai-robotics begin
+        foreach (var additional in device.AdditionalBroadcastFrequencies)
+        {
+            if (!ListeningDevices.TryGetValue(additional, out var subscribers))
+                continue;
+
+            subscribers.Remove(device);
+            if (subscribers.Count == 0)
+                ListeningDevices.Remove(additional);
+        }
+        //SS220-ai-robotics end
+
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
@@ -98,7 +116,7 @@ public sealed class DeviceNet
         {
             receiveAll.Remove(device);
             if (receiveAll.Count == 0)
-                ListeningDevices.Remove(freq);
+                ReceiveAllDevices.Remove(freq); //SS220-ai-robotics
         }
 
         return true;
@@ -149,7 +167,10 @@ public sealed class DeviceNet
 
         if (device.ReceiveFrequency is uint freq)
         {
-            if (ListeningDevices.TryGetValue(freq, out var listening))
+            //SS220-ai-robotics begin
+            if (Array.IndexOf(device.AdditionalBroadcastFrequencies, freq) < 0 &&
+                ListeningDevices.TryGetValue(freq, out var listening))
+            //SS220-ai-robotics end
             {
                 listening.Remove(device);
                 if (listening.Count == 0)
@@ -160,7 +181,7 @@ public sealed class DeviceNet
             {
                 receiveAll.Remove(device);
                 if (receiveAll.Count == 0)
-                    ListeningDevices.Remove(freq);
+                    ReceiveAllDevices.Remove(freq); //SS220-ai-robotics
             }
         }
 
