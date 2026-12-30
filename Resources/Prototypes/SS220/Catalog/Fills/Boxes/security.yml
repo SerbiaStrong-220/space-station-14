@@ -34,4 +34,5 @@
   - type: Sprite
     layers:
     - state: box_security
-    - state: vials
+    - sprite: SS220/Objects/Devices/microfiber_capsule.rsi
+      state: box-label
