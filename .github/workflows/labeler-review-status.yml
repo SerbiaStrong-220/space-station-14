@@ -1,0 +1,63 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+name: "Labels: Review status"
+
+on:
+  workflow_call:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    if: github.actor != 'IanComradeBot'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Update review status
+      uses: actions/github-script@v8
+      with:
+        script: |
+          const action = context.payload.action;
+          const reviewEvents = ['opened', 'reopened', 'ready_for_review', 'review_requested', 'synchronize', 'converted_to_draft'];
+          if (!reviewEvents.includes(action)) return;
+
+          const { data: pr } = await github.rest.pulls.get({
+            ...context.repo, pull_number: context.issue.number
+          });
+          if (pr.state !== 'open') return;
+
+          const labels = new Set(pr.labels.map(label => label.name));
+          const needsReview = 'S: Needs Review';
+          const ready = 'S: Ready to Merge';
+          const awaiting = 'S: Awaiting Changes';
+          const issue = { ...context.repo, issue_number: pr.number };
+
+          async function removeLabel(name) {
+            if (!labels.has(name)) return;
+            try {
+              await github.rest.issues.removeLabel({ ...issue, name });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            labels.delete(name);
+          }
+
+          if (pr.draft) {
+            await removeLabel(ready);
+            await removeLabel(needsReview);
+            return;
+          }
+
+          // A new revision needs review even when the previous one was ready.
+          if (action === 'synchronize') {
+            if (!labels.has(ready)) return;
+            if (context.payload.after !== pr.head.sha) return;
+            await removeLabel(ready);
+          }
+
+          // Do not infer completion of requested changes, or override a maintainer's
+          // explicit ready status. Holds and priorities are independent.
+          if (labels.has(ready) || labels.has(awaiting) || labels.has(needsReview)) return;
+
+          await github.rest.issues.addLabels({ ...issue, labels: [needsReview] });

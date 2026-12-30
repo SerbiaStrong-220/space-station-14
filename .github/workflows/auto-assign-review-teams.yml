@@ -52,7 +52,7 @@ jobs:
             owner, repo, state: 'open', sort: 'created', direction: 'asc', per_page: 100
           });
           // Only pending individual review requests contribute to the load.
-          // Weights: Small=1, Medium=2, Large=4, Huge=8; at most one pending Huge.
+          // Weights: XS/S=1, M=2, L=4, XL=8; at most one pending XL.
           const workload = new Map();
           const teamMembers = new Map();
           const getLoad = login => {
@@ -69,8 +69,8 @@ jobs:
               Object.assign(pr, details);
               const changedLines = pr.additions + pr.deletions;
               pr.reviewSize = {
-                huge: changedLines > 10000,
-                weight: changedLines <= 100 ? 1 : changedLines <= 1000 ? 2 : changedLines <= 10000 ? 4 : 8
+                huge: changedLines >= 5000,
+                weight: changedLines < 100 ? 1 : changedLines < 1000 ? 2 : changedLines < 5000 ? 4 : 8
               };
             } catch (error) {
               core.warning(`#${pr.number}: failed to load PR details; deferred: ${error.message}`);
@@ -78,7 +78,7 @@ jobs:
             }
             if (pr.state !== 'open') continue;
             // Keep the reviewers from pulls.list loaded conservatively if details are unavailable.
-            // An unknown size must not allow assigning a second Huge PR to the same reviewer.
+            // An unknown size must not allow assigning a second XL PR to the same reviewer.
             const reviewSize = pr.reviewSize ?? { huge: true, weight: 8 };
             for (const reviewer of pr.requested_reviewers) {
               const load = getLoad(reviewer.login);
@@ -86,6 +86,17 @@ jobs:
               if (reviewSize.huge) load.huge++;
             }
           }
+
+          // Prioritize explicitly tagged PRs without changing existing review requests.
+          const priority = pr => {
+            const labels = new Set(pr.labels.map(label => label.name));
+            if (labels.has('P0: Critical')) return 0;
+            if (labels.has('P1: High') || labels.has('Priority 1 (High)')) return 1;
+            if (labels.has('P2: Normal') || labels.has('Priority 2 (Medium)')) return 2;
+            if (labels.has('P3: Low') || labels.has('Pritority 3 (Low)')) return 3;
+            return 2;
+          };
+          pullRequests.sort((a, b) => priority(a) - priority(b) || a.number - b.number);
 
           for (const pr of pullRequests) {
             if (pr.draft || pr.state !== 'open' || pr.reviewSize === null) continue;
@@ -104,7 +115,7 @@ jobs:
             const pendingTeams = [];
             for (const team of teams) {
               // Do not bypass the cap by requesting a team: GitHub could then
-              // auto-assign someone who already has a Huge PR.
+              // auto-assign someone who already has an XL PR.
               if (pr.requested_teams.some(requested => requested.slug === team)) {
                 core.info(`#${pr.number}: ${team} already has a team review request; leaving it unchanged.`);
                 continue;
