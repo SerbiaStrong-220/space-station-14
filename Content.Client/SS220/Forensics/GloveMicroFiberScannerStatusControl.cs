@@ -10,13 +10,13 @@ using Robust.Shared.Timing;
 namespace Content.Client.SS220.Forensics;
 
 /// <summary>
-/// Displays the held scanner's collection mode and whether it has a swab loaded.
+/// Displays the held scanner's collection mode and whether it has a capsule loaded.
 /// </summary>
 public sealed class GloveMicroFiberScannerStatusControl : Control
 {
     private readonly Entity<GloveMicroFiberScannerComponent> _scanner;
     private readonly ItemSlot _slot;
-    private readonly Label _swabLabel = new() { StyleClasses = { StyleClass.ItemStatus } };
+    private readonly Label _capsuleLabel = new() { StyleClasses = { StyleClass.ItemStatus } };
     private GloveMicroFiberScannerMode _displayedMode;
     private bool _loaded;
 
@@ -45,7 +45,7 @@ public sealed class GloveMicroFiberScannerStatusControl : Control
             StyleClasses = { StyleClass.ItemStatus },
         };
         contents.AddChild(ModeLabel);
-        contents.AddChild(_swabLabel);
+        contents.AddChild(_capsuleLabel);
         AddChild(contents);
         UpdateStatus();
     }
@@ -66,7 +66,7 @@ public sealed class GloveMicroFiberScannerStatusControl : Control
     private void UpdateStatus()
     {
         _loaded = _slot.HasItem;
-        _swabLabel.Text = Loc.GetString(_loaded
+        _capsuleLabel.Text = Loc.GetString(_loaded
             ? "glove-micro-fiber-scanner-loaded"
             : "glove-micro-fiber-scanner-empty");
         _displayedMode = _scanner.Comp.Mode;

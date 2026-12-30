@@ -29,29 +29,29 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public MicroFiberAnalyzerPrinterStatus PrinterStatus;
 
     /// <summary>
-    /// The slot accepting a glove-micro-fiber swab.
+    /// The slot accepting a microfiber sample capsule.
     /// </summary>
     [DataField]
     public string SampleSlot = "sampleSlot";
 
     /// <summary>
-    /// Distinguishes successive uses of the same physical swab in this analyzer.
+    /// Distinguishes successive uses of the same physical capsule in this analyzer.
     /// </summary>
     public uint Insertion;
 
     /// <summary>
-    /// How long it takes to record a sample and return the empty swab.
+    /// How long it takes to record a sample and return the empty capsule.
     /// </summary>
     [DataField]
     public TimeSpan AnalysisDuration = TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// The physical swab whose analysis is currently running, if any.
+    /// The physical capsule whose analysis is currently running, if any.
     /// </summary>
-    public EntityUid? AnalyzingSwab;
+    public EntityUid? AnalyzingCapsule;
 
     /// <summary>
-    /// Operator to return the swab to if still at the analyzer.
+    /// Operator to return the capsule to if still at the analyzer.
     /// </summary>
     public EntityUid? Analyst;
 

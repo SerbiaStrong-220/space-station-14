@@ -18,13 +18,13 @@ glove-micro-fiber-scanner-no-own-sample = Scan refused: the object has no indivi
 glove-micro-fiber-scanner-mode-changed = Scan interrupted: the scanner mode changed.
 glove-micro-fiber-scanner-slot-name = Empty capsule
 glove-micro-fiber-scanner-eject = Eject capsule
-glove-micro-fiber-scanner-load-swab = Insert an empty sample capsule into the scanner.
+glove-micro-fiber-scanner-load-capsule = Insert an empty sample capsule into the scanner.
 glove-micro-fiber-scanner-loaded = Capsule loaded
 glove-micro-fiber-scanner-empty = No capsule
-glove-micro-fiber-swab-unused = This capsule is empty. Insert it into a microfiber scanner.
-glove-micro-fiber-swab-used = This capsule contains a collected sample. Insert it into a microfiber analyzer to examine the sample.
-glove-micro-fiber-swab-label = microfiber sample: { $source }
-glove-micro-fiber-swab-source = Sample source: { $source }
+glove-micro-fiber-capsule-unused = This capsule is empty. Insert it into a microfiber scanner.
+glove-micro-fiber-capsule-used = This capsule contains a collected sample. Insert it into a microfiber analyzer to examine the sample.
+glove-micro-fiber-capsule-label = microfiber sample: { $source }
+glove-micro-fiber-capsule-source = Sample source: { $source }
 micro-fiber-analyzer-slot-name = Microfiber sample
 micro-fiber-analyzer-interface-title = Microfiber Analyzer
 micro-fiber-analyzer-interface-number = № { $number }
@@ -98,8 +98,8 @@ micro-fiber-analyzer-report-description = [head=3]Sample Description[/head]
 micro-fiber-analyzer-report-footer = [italic]This document was generated automatically by a microfiber analyzer.[/italic]
 
     { "[italic]Space for the detective's signature and stamp[/italic]" }
-micro-fiber-analyzer-interface-no-swab = Insert a capsule containing a sample.
-micro-fiber-analyzer-interface-unused-swab = The inserted capsule is empty.
+micro-fiber-analyzer-interface-no-capsule = Insert a capsule containing a sample.
+micro-fiber-analyzer-interface-unused-capsule = The inserted capsule is empty.
 micro-fiber-analyzer-interface-traces = Glove samples
 micro-fiber-analyzer-interface-no-traces = No glove samples found.
 micro-fiber-analyzer-interface-storage-micro-fibers = Storage samples

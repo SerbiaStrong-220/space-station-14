@@ -1,6 +1,6 @@
 ent-GloveMicroFiberScanner = microfiber scanner
     .desc = Load an empty capsule to collect surface microfibers or an item's own sample. Use the scanner in hand to switch modes.
-ent-GloveMicroFiberSwab = microfiber sample capsule
+ent-GloveMicroFiberCapsule = microfiber sample capsule
     .desc = A reusable capsule for a microfiber scanner. The analyzer can clean it or record the sample before returning it.
 ent-MicroFiberAnalyzer = microfiber analyzer
     .desc = A machine that identifies gloves, clothing and equipment in a microfiber sample. Shows item pictures and individual sample codes.
@@ -10,5 +10,5 @@ ent-MicroFiberReportPaper = microfiber analysis report
     .desc = An official NanoTrasen Security form containing a report generated automatically by a microfiber analyzer.
 ent-MicroFiberComparisonReportPaper = microfiber comparison report
     .desc = A separate NanoTrasen Security form comparing two analyzed microfiber samples.
-ent-BoxGloveMicroFiberSwab = microfiber capsule box
+ent-BoxGloveMicroFiberCapsule = microfiber capsule box
     .desc = A box of reusable capsules for the microfiber scanner.

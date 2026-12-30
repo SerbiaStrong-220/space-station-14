@@ -197,7 +197,7 @@
     - id: ForensicScanner
     #SS220-microfibers begin
     - id: MicroFiberAnalyzerMachineCircuitboard
-    - id: BoxGloveMicroFiberSwab
+    - id: BoxGloveMicroFiberCapsule
     #SS220-microfibers end
     - id: LogProbeCartridge
     - id: BoxForensicPad

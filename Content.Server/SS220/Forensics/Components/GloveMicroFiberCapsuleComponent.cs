@@ -8,10 +8,10 @@ namespace Content.Server.SS220.Forensics.Components;
 /// Stores a single collected material sample, independent of the source's later state.
 /// </summary>
 [RegisterComponent]
-public sealed partial class GloveMicroFiberSwabComponent : Component
+public sealed partial class GloveMicroFiberCapsuleComponent : Component
 {
     /// <summary>
-    /// Whether this swab contains a collected sample, including a sample without identifiable material evidence.
+    /// Whether this capsule contains a collected sample, including a sample without identifiable material evidence.
     /// </summary>
     [DataField]
     public bool Used;

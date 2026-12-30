@@ -13,7 +13,7 @@ namespace Content.Client.SS220.Forensics;
 /// </summary>
 public sealed class GloveMicroFiberScannerBoundUserInterface : BoundUserInterface
 {
-    private static readonly EntProtoId SurfaceModeIcon = "GloveMicroFiberSwab";
+    private static readonly EntProtoId SurfaceModeIcon = "GloveMicroFiberCapsule";
     private static readonly EntProtoId OwnModeIcon = "ClothingHandsGlovesColorBlack";
     private static readonly Color SelectedOptionColor = Palettes.Green.Element.WithAlpha(128);
     private static readonly Color SelectedOptionHoverColor = Palettes.Green.HoveredElement.WithAlpha(128);

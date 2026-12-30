@@ -10,8 +10,8 @@
     sprite: SS220/Objects/Devices/microfiber_scanner.rsi
     layers:
     - state: icon
-    - state: swab
-      map: [swab]
+    - state: capsule
+      map: [capsule]
       visible: false
     - state: scanning
       map: [scanning]
@@ -19,12 +19,12 @@
   - type: Appearance
   - type: ItemMapper
     containerWhitelist: [sampleSlot]
-    spriteLayers: [swab]
+    spriteLayers: [capsule]
     mapLayers:
-      swab:
+      capsule:
         whitelist:
           tags:
-          - GloveMicroFiberSwab
+          - GloveMicroFiberCapsule
   - type: ToggleableVisuals
     spriteLayer: scanning
     inhandVisuals:
@@ -50,7 +50,7 @@
         ejectOnBreak: true
         whitelist:
           tags:
-          - GloveMicroFiberSwab
+          - GloveMicroFiberCapsule
   - type: ContainerContainer
     containers:
       sampleSlot: !type:ContainerSlot
@@ -69,7 +69,7 @@
 
 - type: entity
   parent: BaseItem
-  id: GloveMicroFiberSwab
+  id: GloveMicroFiberCapsule
   name: microfiber sample capsule
   description: A reusable capsule for a microfiber scanner. The analyzer can clean it or record the sample before returning it.
   components:
@@ -91,11 +91,11 @@
   - type: Item
     sprite: SS220/Objects/Devices/microfiber_capsule.rsi
     size: Tiny
-  - type: GloveMicroFiberSwab
+  - type: GloveMicroFiberCapsule
   - type: UnPlaceable
   - type: Tag
     tags:
-    - GloveMicroFiberSwab
+    - GloveMicroFiberCapsule
   - type: GuideHelp
     guides:
     - Forensics
@@ -139,7 +139,7 @@
         ejectOnBreak: true
         whitelist:
           tags:
-          - GloveMicroFiberSwab
+          - GloveMicroFiberCapsule
   - type: ContainerContainer
     containers:
       sampleSlot: !type:ContainerSlot

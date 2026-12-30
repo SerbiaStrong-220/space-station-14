@@ -12,7 +12,7 @@ using Robust.Client.UserInterface.XAML;
 namespace Content.Client.SS220.Forensics;
 
 /// <summary>
-/// Displays stored analyzer samples and the pending swab selector.
+/// Displays stored analyzer samples and the pending capsule selector.
 /// </summary>
 [GenerateTypedNameReferences]
 public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
@@ -20,13 +20,13 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
     private readonly Dictionary<int, Button> _historyButtons = [];
 
     /// <summary>
-    /// Raised when a stored sample or the pending swab is selected.
-    /// A null ID selects the pending swab.
+    /// Raised when a stored sample or the pending capsule is selected.
+    /// A null ID selects the pending capsule.
     /// </summary>
     public event Action<int?>? OnSampleSelected;
 
     /// <summary>
-    /// Initializes the history list and pending swab selector.
+    /// Initializes the history list and pending capsule selector.
     /// </summary>
     public MicroFiberAnalyzerHistoryControl()
     {
@@ -70,11 +70,11 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
     }
 
     /// <summary>
-    /// Updates the selected sample highlight and pending swab visibility.
+    /// Updates the selected sample highlight and pending capsule visibility.
     /// </summary>
-    public void UpdateSelection(int? selectedSampleId, bool hasSwab)
+    public void UpdateSelection(int? selectedSampleId, bool hasCapsule)
     {
-        PendingSamplePanel.Visible = hasSwab;
+        PendingSamplePanel.Visible = hasCapsule;
         CurrentSample.Pressed = !CompareHistory.Pressed && selectedSampleId == null;
         CurrentSample.ModulateSelfOverride = CurrentSample.Pressed
             ? MicroFiberAnalyzerColors.Accent

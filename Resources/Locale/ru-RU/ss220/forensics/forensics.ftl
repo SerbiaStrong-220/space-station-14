@@ -18,13 +18,13 @@ glove-micro-fiber-scanner-no-own-sample = Сканирование отклон�
 glove-micro-fiber-scanner-mode-changed = Сканирование прервано: режим сканера изменён.
 glove-micro-fiber-scanner-slot-name = Пустая капсула
 glove-micro-fiber-scanner-eject = Извлечь капсулу
-glove-micro-fiber-scanner-load-swab = Вставьте в сканер пустую капсулу для проб.
+glove-micro-fiber-scanner-load-capsule = Вставьте в сканер пустую капсулу для проб.
 glove-micro-fiber-scanner-loaded = Капсула вставлена
 glove-micro-fiber-scanner-empty = Нет капсулы
-glove-micro-fiber-swab-unused = Капсула пуста. Вставьте её в сканер микроволокон.
-glove-micro-fiber-swab-used = В капсуле есть проба. Вставьте капсулу в анализатор микроволокон.
-glove-micro-fiber-swab-label = проба микроволокон: { $source }
-glove-micro-fiber-swab-source = Источник пробы: { $source }
+glove-micro-fiber-capsule-unused = Капсула пуста. Вставьте её в сканер микроволокон.
+glove-micro-fiber-capsule-used = В капсуле есть проба. Вставьте капсулу в анализатор микроволокон.
+glove-micro-fiber-capsule-label = проба микроволокон: { $source }
+glove-micro-fiber-capsule-source = Источник пробы: { $source }
 micro-fiber-analyzer-slot-name = Проба микроволокон
 micro-fiber-analyzer-interface-title = Анализатор микроволокон
 micro-fiber-analyzer-interface-number = № { $number }
@@ -98,8 +98,8 @@ micro-fiber-analyzer-report-description = [head=3]Описание образц�
 micro-fiber-analyzer-report-footer = [italic]Документ сформирован автоматически анализатором микроволокон.[/italic]
 
     { "[italic]Место для подписи и печати детектива[/italic]" }
-micro-fiber-analyzer-interface-no-swab = Вставьте капсулу с пробой.
-micro-fiber-analyzer-interface-unused-swab = Вставленная капсула пуста.
+micro-fiber-analyzer-interface-no-capsule = Вставьте капсулу с пробой.
+micro-fiber-analyzer-interface-unused-capsule = Вставленная капсула пуста.
 micro-fiber-analyzer-interface-traces = Образцы перчаток
 micro-fiber-analyzer-interface-no-traces = Образцы перчаток не обнаружены.
 micro-fiber-analyzer-interface-storage-micro-fibers = Образцы хранилищ

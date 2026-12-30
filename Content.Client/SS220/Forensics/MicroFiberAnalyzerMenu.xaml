@@ -100,7 +100,8 @@
                         <Label Name="StatusLabel" />
                         <Button Name="Analyze" Access="Public" Disabled="True" HorizontalExpand="True"
                                 Text="{Loc 'micro-fiber-analyzer-interface-analyze'}" />
-                        <controls:ConfirmButton Name="ClearSwab" Access="Public" Visible="False" HorizontalExpand="True"
+                        <controls:ConfirmButton Name="ClearCapsule" Access="Public" Visible="False"
+                                                HorizontalExpand="True"
                                                 Text="{Loc 'micro-fiber-analyzer-interface-clear'}"
                                                 ConfirmationText="{Loc 'micro-fiber-analyzer-interface-confirm-clear'}" />
                         <ProgressBar Name="AnalysisProgress" Access="Public" Visible="False" MinValue="0" MaxValue="1"

@@ -20,10 +20,11 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
     {
         base.Open();
         _window = this.CreateWindow<MicroFiberAnalyzerMenu>();
-        _window.Eject.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingSwab));
+        _window.Eject.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingCapsule));
         _window.PrinterButton.OnPressed += _ => Print();
         _window.Analyze.OnPressed += _ => Analyze();
-        _window.ClearSwab.OnPressed += _ => SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingSwab, clear: true));
+        _window.ClearCapsule.OnPressed += _ =>
+            SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingCapsule, clear: true));
         _window.SaveDescription.OnPressed += _ => SaveDescription();
         SendMessage(new MicroFiberAnalyzerRequestResultsMessage());
     }
@@ -39,7 +40,7 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         if (_window.SelectedSampleId != null)
             return;
 
-        SendMessage(new MicroFiberAnalyzerAnalyzeMessage(_window.DescriptionEdit.Text, _window.PendingSwab));
+        SendMessage(new MicroFiberAnalyzerAnalyzeMessage(_window.DescriptionEdit.Text, _window.PendingCapsule));
     }
 
     private void SaveDescription()
@@ -50,9 +51,9 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         if (_window.SaveDescription.Disabled)
             return;
 
-        var swab = _window.SelectedSampleId == null ? _window.PendingSwab : null;
+        var capsule = _window.SelectedSampleId == null ? _window.PendingCapsule : null;
         SendMessage(new MicroFiberAnalyzerSetDescriptionMessage(
-            _window.SelectedSampleId, _window.DescriptionEdit.Text, swab));
+            _window.SelectedSampleId, _window.DescriptionEdit.Text, capsule));
     }
 
     private void Print()

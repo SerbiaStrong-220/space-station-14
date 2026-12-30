@@ -23,7 +23,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 {
-    [Dependency] private GloveMicroFiberSwabSystem _swabs = default!;
+    [Dependency] private GloveMicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -78,16 +78,16 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void UpdateAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
-        if (ent.Comp.AnalyzingSwab == null)
+        if (ent.Comp.AnalyzingCapsule == null)
             return;
 
-        if (!TryGetSample(ent, out var sample))
+        if (!TryGetCapsule(ent, out var capsule))
         {
             CancelPendingAnalysis(ent);
             return;
         }
 
-        if (sample.Owner != ent.Comp.AnalyzingSwab.Value || !sample.Comp.Used)
+        if (capsule.Owner != ent.Comp.AnalyzingCapsule.Value || !capsule.Comp.Used)
         {
             CancelPendingAnalysis(ent);
             return;
@@ -96,39 +96,39 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (_timing.CurTime < ent.Comp.AnalysisFinishAt)
             return;
 
-        CompleteAnalysis(ent, sample);
+        CompleteAnalysis(ent, capsule);
     }
 
     private void CompleteAnalysis(
         Entity<MicroFiberAnalyzerComponent> ent,
-        Entity<GloveMicroFiberSwabComponent> sample)
+        Entity<GloveMicroFiberCapsuleComponent> capsule)
     {
         var id = ent.Comp.History.Count + 1;
         var identifier = $"{_gameTicker.RoundId}-{ent.Owner.Id}-{id}";
-        ent.Comp.History.Add(new MicroFiberAnalyzerHistoryEntry(id, [.. sample.Comp.GloveMicroFibers],
+        ent.Comp.History.Add(new MicroFiberAnalyzerHistoryEntry(id, [.. capsule.Comp.GloveMicroFibers],
             description: ent.Comp.PendingDescription,
             identifier: identifier,
-            sourceName: sample.Comp.SourceName,
-            storageMicroFibers: [.. sample.Comp.StorageMicroFibers],
+            sourceName: capsule.Comp.SourceName,
+            storageMicroFibers: [.. capsule.Comp.StorageMicroFibers],
             analyzedAt: _gameTicker.RoundDuration()));
         var analyst = ent.Comp.Analyst;
         ResetAnalysis(ent);
-        ClearAndReturnSwab(ent, sample, analyst);
+        ClearAndReturnCapsule(ent, capsule, analyst);
     }
 
-    private void ClearAndReturnSwab(Entity<MicroFiberAnalyzerComponent> ent,
-        Entity<GloveMicroFiberSwabComponent> sample, EntityUid? user)
+    private void ClearAndReturnCapsule(Entity<MicroFiberAnalyzerComponent> ent,
+        Entity<GloveMicroFiberCapsuleComponent> capsule, EntityUid? user)
     {
-        sample.Comp.GloveMicroFibers.Clear();
-        sample.Comp.StorageMicroFibers.Clear();
-        sample.Comp.SourceName = string.Empty;
-        sample.Comp.Used = false;
-        _appearance.SetData(sample, ToggleableVisuals.Enabled, false);
+        capsule.Comp.GloveMicroFibers.Clear();
+        capsule.Comp.StorageMicroFibers.Clear();
+        capsule.Comp.SourceName = string.Empty;
+        capsule.Comp.Used = false;
+        _appearance.SetData(capsule, ToggleableVisuals.Enabled, false);
         ent.Comp.PendingDescription = string.Empty;
 
-        var prototype = MetaData(sample).EntityPrototype;
+        var prototype = MetaData(capsule).EntityPrototype;
         if (prototype != null)
-            _metadata.SetEntityName(sample, prototype.Name);
+            _metadata.SetEntityName(capsule, prototype.Name);
 
         // The machine must release the capsule even if the operator can no longer pick it up.
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, null, out var item))
@@ -171,7 +171,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (args.Container.ID != ent.Comp.SampleSlot)
             return;
 
-        if (ent.Comp.AnalyzingSwab == args.Entity)
+        if (ent.Comp.AnalyzingCapsule == args.Entity)
             CancelAnalysis(ent);
 
         ent.Comp.PendingDescription = string.Empty;
@@ -180,7 +180,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void ResetAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
-        ent.Comp.AnalyzingSwab = null;
+        ent.Comp.AnalyzingCapsule = null;
         ent.Comp.Analyst = null;
         _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, false);
         ent.Comp.AnalysisStartedAt = TimeSpan.Zero;
@@ -219,15 +219,15 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (!TryGetRequestedSample(ent, args.Swab, out var sample, requireUsed: args.Clear))
+        if (!TryGetRequestedCapsule(ent, args.Capsule, out var capsule, requireUsed: args.Clear))
             return;
 
         if (args.Clear)
         {
-            if (ent.Comp.AnalyzingSwab != null)
+            if (ent.Comp.AnalyzingCapsule != null)
                 return;
 
-            ClearAndReturnSwab(ent, sample, args.Actor);
+            ClearAndReturnCapsule(ent, capsule, args.Actor);
             return;
         }
 
@@ -246,14 +246,14 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!IsDescriptionValid(args.Description))
             return;
 
-        if (ent.Comp.AnalyzingSwab != null)
+        if (ent.Comp.AnalyzingCapsule != null)
             return;
 
-        if (!TryGetRequestedSample(ent, args.Swab, out var sample))
+        if (!TryGetRequestedCapsule(ent, args.Capsule, out var capsule))
             return;
 
         ent.Comp.PendingDescription = args.Description;
-        ent.Comp.AnalyzingSwab = sample.Owner;
+        ent.Comp.AnalyzingCapsule = capsule.Owner;
         ent.Comp.Analyst = args.Actor;
         _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, true);
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
@@ -272,7 +272,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         if (args.SampleId == null)
         {
-            SetPendingDescription(ent, args.Swab, args.Description);
+            SetPendingDescription(ent, args.Capsule, args.Description);
             return;
         }
 
@@ -292,10 +292,10 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void SetPendingDescription(
         Entity<MicroFiberAnalyzerComponent> ent,
-        MicroFiberSwabId? requestedSwab,
+        MicroFiberCapsuleId? requestedCapsule,
         string description)
     {
-        if (!TryGetRequestedSample(ent, requestedSwab, out _))
+        if (!TryGetRequestedCapsule(ent, requestedCapsule, out _))
             return;
 
         ent.Comp.PendingDescription = description;
@@ -313,29 +313,29 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         SendResults(ent);
     }
 
-    private bool TryGetRequestedSample(
+    private bool TryGetRequestedCapsule(
         Entity<MicroFiberAnalyzerComponent> ent,
-        MicroFiberSwabId? requestedSwab,
-        out Entity<GloveMicroFiberSwabComponent> sample,
+        MicroFiberCapsuleId? requestedCapsule,
+        out Entity<GloveMicroFiberCapsuleComponent> capsule,
         bool requireUsed = true)
     {
-        sample = default;
-        if (requestedSwab == null || requestedSwab.Value.Insertion != ent.Comp.Insertion)
+        capsule = default;
+        if (requestedCapsule == null || requestedCapsule.Value.Insertion != ent.Comp.Insertion)
             return false;
 
-        if (!TryGetSample(ent, out sample))
+        if (!TryGetCapsule(ent, out capsule))
             return false;
 
-        if (requireUsed && !sample.Comp.Used)
+        if (requireUsed && !capsule.Comp.Used)
             return false;
 
-        return requestedSwab.Value.Entity == GetNetEntity(sample.Owner);
+        return requestedCapsule.Value.Entity == GetNetEntity(capsule.Owner);
     }
 
-    private bool TryGetSample(Entity<MicroFiberAnalyzerComponent> ent,
-        out Entity<GloveMicroFiberSwabComponent> sample)
+    private bool TryGetCapsule(Entity<MicroFiberAnalyzerComponent> ent,
+        out Entity<GloveMicroFiberCapsuleComponent> capsule)
     {
-        return _swabs.TryGetSwab(ent.Owner, ent.Comp.SampleSlot, out sample);
+        return _capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out capsule);
     }
 
     private bool CanAccess(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor)
@@ -366,23 +366,25 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private MicroFiberAnalyzerResultsMessage GetResults(Entity<MicroFiberAnalyzerComponent> ent)
     {
         List<MicroFiberAnalyzerHistoryEntry> history = [.. ent.Comp.History];
-        var hasSwab = TryGetSample(ent, out var sample);
-        var used = hasSwab && sample.Comp.Used;
+        var hasCapsule = TryGetCapsule(ent, out var capsule);
+        var used = hasCapsule && capsule.Comp.Used;
         return new MicroFiberAnalyzerResultsMessage
         {
-            HasSwab = hasSwab,
+            HasCapsule = hasCapsule,
             Used = used,
             PrintReadyAt = ent.Comp.PrintReadyAt,
             PrintCooldown = ent.Comp.PrintCooldown,
             History = history,
-            IsAnalyzing = ent.Comp.AnalyzingSwab != null,
+            IsAnalyzing = ent.Comp.AnalyzingCapsule != null,
             AnalysisStartedAt = ent.Comp.AnalysisStartedAt,
             AnalysisFinishAt = ent.Comp.AnalysisFinishAt,
             PendingDescription = ent.Comp.PendingDescription,
-            PendingSwab = hasSwab ? new MicroFiberSwabId(GetNetEntity(sample.Owner), ent.Comp.Insertion) : null,
+            PendingCapsule = hasCapsule
+                ? new MicroFiberCapsuleId(GetNetEntity(capsule.Owner), ent.Comp.Insertion)
+                : null,
             PrinterStatus = ent.Comp.PrinterStatus,
             AnalyzerId = ent.Owner.Id,
-            PendingSourceName = hasSwab ? sample.Comp.SourceName : string.Empty,
+            PendingSourceName = hasCapsule ? capsule.Comp.SourceName : string.Empty,
         };
     }
 }

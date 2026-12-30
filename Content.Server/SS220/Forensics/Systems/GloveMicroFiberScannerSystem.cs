@@ -23,7 +23,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
-    [Dependency] private GloveMicroFiberSwabSystem _swabs = default!;
+    [Dependency] private GloveMicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
@@ -46,7 +46,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         if (args.Cancelled || args.SlotEntity != ent.Owner || args.Slot.ID != ent.Comp.SampleSlot)
             return;
 
-        if (!TryComp<GloveMicroFiberSwabComponent>(args.Item, out var swab) || swab.Used)
+        if (!TryComp<GloveMicroFiberCapsuleComponent>(args.Item, out var capsule) || capsule.Used)
             args.Cancelled = true;
     }
 
@@ -120,9 +120,9 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         if (DoAfter.IsRunning(ent.Comp.ActiveScan))
             return;
 
-        if (!_swabs.TryGetSwab(ent.Owner, ent.Comp.SampleSlot, out var swab) || swab.Comp.Used)
+        if (!_capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out var capsule) || capsule.Comp.Used)
         {
-            Popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-load-swab"), ent, user);
+            Popup.PopupEntity(Loc.GetString("glove-micro-fiber-scanner-load-capsule"), ent, user);
             return;
         }
 
@@ -135,7 +135,7 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         var doAfterEvent = new GloveMicroFiberScannerDoAfterEvent
         {
             Mode = ent.Comp.Mode,
-            Swab = GetNetEntity(swab),
+            Capsule = GetNetEntity(capsule),
         };
         if (!DoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.ScanDelay,
             doAfterEvent, ent, target: target, used: ent)
@@ -189,10 +189,10 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
             return;
         }
 
-        if (!_swabs.TryGetSwab(ent.Owner, ent.Comp.SampleSlot, out var swab))
+        if (!_capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out var capsule))
             return;
 
-        if (swab.Comp.Used || GetNetEntity(swab) != args.Swab)
+        if (capsule.Comp.Used || GetNetEntity(capsule) != args.Capsule)
             return;
 
         if (!TryGetSample(target, args.Mode, out var traces, out var storageMicroFibers))
@@ -204,12 +204,13 @@ public sealed partial class GloveMicroFiberScannerSystem : SharedGloveMicroFiber
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, args.User, out var item))
             return;
 
-        swab.Comp.GloveMicroFibers = traces;
-        swab.Comp.StorageMicroFibers = storageMicroFibers;
-        swab.Comp.Used = true;
-        _appearance.SetData(swab, ToggleableVisuals.Enabled, true);
-        swab.Comp.SourceName = Identity.Name(target, EntityManager);
-        _metadata.SetEntityName(item.Value, Loc.GetString("glove-micro-fiber-swab-label", ("source", swab.Comp.SourceName)));
+        capsule.Comp.GloveMicroFibers = traces;
+        capsule.Comp.StorageMicroFibers = storageMicroFibers;
+        capsule.Comp.Used = true;
+        _appearance.SetData(capsule, ToggleableVisuals.Enabled, true);
+        capsule.Comp.SourceName = Identity.Name(target, EntityManager);
+        _metadata.SetEntityName(item.Value, Loc.GetString("glove-micro-fiber-capsule-label",
+            ("source", capsule.Comp.SourceName)));
         Hands.PickupOrDrop(args.User, item.Value);
         args.Handled = true;
     }

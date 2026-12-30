@@ -40,7 +40,7 @@ public sealed partial class GloveMicroFiberScannerComponent : Component
     public TimeSpan ScanDelay = TimeSpan.FromSeconds(3);
 
     /// <summary>
-    /// Slot holding the blank swab during collection.
+    /// Slot holding the empty capsule during collection.
     /// </summary>
     [DataField]
     public string SampleSlot = "sampleSlot";

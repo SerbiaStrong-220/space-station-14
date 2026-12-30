@@ -144,8 +144,8 @@
 
 - type: latheRecipe
   parent: BaseToolRecipe
-  id: GloveMicroFiberSwab
-  result: GloveMicroFiberSwab
+  id: GloveMicroFiberCapsule
+  result: GloveMicroFiberCapsule
   completetime: 4
   materials:
     Glass: 100

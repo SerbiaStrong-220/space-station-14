@@ -29,14 +29,14 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private bool _analysisInterrupted;
 
     /// <summary>
-    /// The stored sample currently displayed, or null when viewing the physical swab.
+    /// The stored sample currently displayed, or null when viewing the physical capsule.
     /// </summary>
     public int? SelectedSampleId { get; private set; }
 
     /// <summary>
-    /// The physical swab targeted by actions on the pending sample.
+    /// The physical capsule targeted by actions on the pending sample.
     /// </summary>
-    public MicroFiberSwabId? PendingSwab => _results?.PendingSwab;
+    public MicroFiberCapsuleId? PendingCapsule => _results?.PendingCapsule;
 
     /// <summary>
     /// Whether archive comparison is displayed instead of an individual sample.
@@ -81,11 +81,11 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         UpdateAnalysisInterruption(previous, state);
         SelectLatestCompletedSample(previous, state);
 
-        if (previous?.PendingSwab != state.PendingSwab)
+        if (previous?.PendingCapsule != state.PendingCapsule)
             ResetClearConfirmation();
 
-        Eject.Disabled = !state.HasSwab;
-        Eject.Visible = state.HasSwab;
+        Eject.Disabled = !state.HasCapsule;
+        Eject.Visible = state.HasCapsule;
         _results = state;
         AnalyzerNumberLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-number",
             ("number", state.AnalyzerId));
@@ -126,7 +126,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (previous == null)
             return false;
 
-        return previous.PendingSwab != current.PendingSwab;
+        return previous.PendingCapsule != current.PendingCapsule;
     }
 
     private void UpdateAnalysisInterruption(MicroFiberAnalyzerResultsMessage? previous,
@@ -144,10 +144,10 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (previous.IsAnalyzing)
             _analysisInterrupted = current.History.Count <= previous.History.Count;
 
-        if (!current.HasSwab)
+        if (!current.HasCapsule)
             return;
 
-        if (previous.PendingSwab != current.PendingSwab)
+        if (previous.PendingCapsule != current.PendingCapsule)
             _analysisInterrupted = false;
     }
 
@@ -171,7 +171,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             return false;
 
         if (previous == null)
-            return !current.HasSwab;
+            return !current.HasCapsule;
 
         if (current.History.Count <= previous.History.Count)
             return false;
@@ -197,7 +197,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (missingSelection)
             SelectedSampleId = null;
 
-        History.UpdateSelection(SelectedSampleId, _results.HasSwab);
+        History.UpdateSelection(SelectedSampleId, _results.HasCapsule);
         UpdateSampleHeader(_results, stored);
         UpdateSampleControls(_results, stored);
         UpdateDescription(stored?.Description ?? _results.PendingDescription, reset: resetDescription || missingSelection);
@@ -244,7 +244,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (stored != null)
             return true;
 
-        return state.HasSwab;
+        return state.HasCapsule;
     }
 
     private void UpdateSampleControls(MicroFiberAnalyzerResultsMessage state,
@@ -260,18 +260,18 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             .ToString(CultureInfo.InvariantCulture);
         Analyze.Visible = !IsComparing && stored == null;
         Analyze.Disabled = !CanAnalyzeSample(state, stored);
-        ClearSwab.Visible = Analyze.Visible && !Analyze.Disabled;
-        if (!ClearSwab.Visible)
+        ClearCapsule.Visible = Analyze.Visible && !Analyze.Disabled;
+        if (!ClearCapsule.Visible)
             ResetClearConfirmation();
     }
 
     private void ResetClearConfirmation()
     {
-        if (!ClearSwab.IsConfirming)
+        if (!ClearCapsule.IsConfirming)
             return;
 
-        ClearSwab.IsConfirming = false;
-        ClearSwab.Text = Loc.GetString("micro-fiber-analyzer-interface-clear");
+        ClearCapsule.IsConfirming = false;
+        ClearCapsule.Text = Loc.GetString("micro-fiber-analyzer-interface-clear");
     }
 
     private static bool HasNoGloveTraces(MicroFiberAnalyzerHistoryEntry? stored)
@@ -289,7 +289,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (stored != null)
             return false;
 
-        if (!state.HasSwab)
+        if (!state.HasCapsule)
             return false;
 
         if (!state.Used)
@@ -334,15 +334,15 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             return;
         }
 
-        if (!state.HasSwab)
+        if (!state.HasCapsule)
         {
-            StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-no-swab");
+            StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-no-capsule");
             return;
         }
 
         if (!state.Used)
         {
-            StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-unused-swab");
+            StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-unused-capsule");
             return;
         }
 

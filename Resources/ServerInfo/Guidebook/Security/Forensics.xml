@@ -69,8 +69,8 @@
 
   <Box>
     <GuideEntityEmbed Entity="GloveMicroFiberScanner"/>
-    <GuideEntityEmbed Entity="BoxGloveMicroFiberSwab"/>
-    <GuideEntityEmbed Entity="GloveMicroFiberSwab"/>
+    <GuideEntityEmbed Entity="BoxGloveMicroFiberCapsule"/>
+    <GuideEntityEmbed Entity="GloveMicroFiberCapsule"/>
     <GuideEntityEmbed Entity="MicroFiberAnalyzerMachineCircuitboard"/>
     <GuideEntityEmbed Entity="MicroFiberAnalyzer"/>
   </Box>

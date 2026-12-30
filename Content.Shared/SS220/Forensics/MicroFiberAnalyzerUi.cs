@@ -50,7 +50,7 @@ public static class MicroFiberAnalyzerUi
 }
 
 /// <summary>
-/// The interface used to examine a swab inserted into the microfiber analyzer.
+/// The interface used to examine a capsule inserted into the microfiber analyzer.
 /// </summary>
 [Serializable, NetSerializable]
 public enum MicroFiberAnalyzerUiKey : byte
@@ -138,10 +138,10 @@ public sealed class MicroFiberAnalyzerHistoryEntry
 }
 
 /// <summary>
-/// Identifies one insertion, so a delayed request cannot erase a new sample on a reused swab.
+/// Identifies one insertion, so a delayed request cannot erase a new sample on a reused capsule.
 /// </summary>
 [Serializable, NetSerializable]
-public readonly record struct MicroFiberSwabId(NetEntity Entity, uint Insertion);
+public readonly record struct MicroFiberCapsuleId(NetEntity Entity, uint Insertion);
 
 /// <summary>
 /// Public display state of the analyzer. Sample contents stay in the private interface.
@@ -164,14 +164,14 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required int AnalyzerId { get; init; }
 
     /// <summary>
-    /// Whether the inserted swab contains a collected sample, including a sample without traces.
+    /// Whether the inserted capsule contains a collected sample, including a sample without traces.
     /// </summary>
     public required bool Used { get; init; }
 
     /// <summary>
-    /// Whether a swab is physically inserted and can be ejected.
+    /// Whether a capsule is physically inserted and can be ejected.
     /// </summary>
-    public required bool HasSwab { get; init; }
+    public required bool HasCapsule { get; init; }
 
     /// <summary>
     /// When the printer can produce another report.
@@ -189,7 +189,7 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required List<MicroFiberAnalyzerHistoryEntry> History { get; init; }
 
     /// <summary>
-    /// Whether the analyzer is processing the physically inserted swab.
+    /// Whether the analyzer is processing the physically inserted capsule.
     /// </summary>
     public required bool IsAnalyzing { get; init; }
 
@@ -199,7 +199,7 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required TimeSpan AnalysisStartedAt { get; init; }
 
     /// <summary>
-    /// When the current analysis will finish if the swab stays inserted.
+    /// When the current analysis will finish if the capsule stays inserted.
     /// </summary>
     public required TimeSpan AnalysisFinishAt { get; init; }
 
@@ -209,9 +209,9 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required string PendingDescription { get; init; }
 
     /// <summary>
-    /// The physical swab targeted by pending analysis and description requests.
+    /// The physical capsule targeted by pending analysis and description requests.
     /// </summary>
-    public required MicroFiberSwabId? PendingSwab { get; init; }
+    public required MicroFiberCapsuleId? PendingCapsule { get; init; }
 
     /// <summary>
     /// The scanned item's name on the inserted sample, without revealing its unanalyzed material evidence.
@@ -245,18 +245,19 @@ public sealed class MicroFiberAnalyzerRequestResultsMessage : BoundUserInterface
 }
 
 /// <summary>
-/// Requests removal of the swab from the analyzer into the user's hands.
+/// Requests removal of the capsule from the analyzer into the user's hands.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerEjectMessage(MicroFiberSwabId? swab, bool clear = false) : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerEjectMessage(MicroFiberCapsuleId? capsule, bool clear = false)
+    : BoundUserInterfaceMessage
 {
     /// <summary>
-    /// The swab shown when the user requested ejection.
+    /// The capsule shown when the user requested ejection.
     /// </summary>
-    public readonly MicroFiberSwabId? Swab = swab;
+    public readonly MicroFiberCapsuleId? Capsule = capsule;
 
     /// <summary>
-    /// Discard the pending sample without analyzing it before returning the swab.
+    /// Discard the pending sample without analyzing it before returning the capsule.
     /// </summary>
     public readonly bool Clear = clear;
 }
@@ -273,14 +274,14 @@ public sealed class MicroFiberAnalyzerAnalyzeMessage : BoundUserInterfaceMessage
     public readonly string Description;
 
     /// <summary>
-    /// The expected physical sample, preventing a delayed request from analyzing a replacement swab.
+    /// The expected capsule, so a delayed request cannot analyze a different sample.
     /// </summary>
-    public readonly MicroFiberSwabId? Swab;
+    public readonly MicroFiberCapsuleId? Capsule;
 
-    public MicroFiberAnalyzerAnalyzeMessage(string description, MicroFiberSwabId? swab)
+    public MicroFiberAnalyzerAnalyzeMessage(string description, MicroFiberCapsuleId? capsule)
     {
         Description = description;
-        Swab = swab;
+        Capsule = capsule;
     }
 }
 
@@ -301,15 +302,18 @@ public sealed class MicroFiberAnalyzerSetDescriptionMessage : BoundUserInterface
     public readonly string Description;
 
     /// <summary>
-    /// The expected physical sample when editing a pending description.
+    /// The expected capsule when editing a pending description.
     /// </summary>
-    public readonly MicroFiberSwabId? Swab;
+    public readonly MicroFiberCapsuleId? Capsule;
 
-    public MicroFiberAnalyzerSetDescriptionMessage(int? sampleId, string description, MicroFiberSwabId? swab = null)
+    public MicroFiberAnalyzerSetDescriptionMessage(
+        int? sampleId,
+        string description,
+        MicroFiberCapsuleId? capsule = null)
     {
         SampleId = sampleId;
         Description = description;
-        Swab = swab;
+        Capsule = capsule;
     }
 }
 
