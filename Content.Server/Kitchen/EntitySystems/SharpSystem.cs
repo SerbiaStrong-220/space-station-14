@@ -118,6 +118,11 @@ public sealed class SharpSystem : EntitySystem
 
         component.Butchering.Remove(args.Args.Target.Value);
 
+        //SS220-microfibers begin
+        if (EntityManager.IsQueuedForDeletion(args.Args.Target.Value))
+            return;
+        //SS220-microfibers end
+
         var spawnEntities = EntitySpawnCollection.GetSpawns(butcher.SpawnedEntities, _robustRandom);
         var coords = _transform.GetMapCoordinates(args.Args.Target.Value);
         EntityUid popupEnt = default!;
