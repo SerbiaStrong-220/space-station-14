@@ -26,7 +26,8 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         _window.ClearCapsule.OnPressed += _ =>
             SendMessage(new MicroFiberAnalyzerEjectMessage(_window.PendingCapsule, clear: true));
         _window.SaveDescription.OnPressed += _ => SaveDescription();
-        SendMessage(new MicroFiberAnalyzerRequestResultsMessage());
+        // Keep the request after the interaction that opens the UI in the same prediction tick.
+        SendPredictedMessage(new MicroFiberAnalyzerRequestResultsMessage());
     }
 
     private void Analyze()
