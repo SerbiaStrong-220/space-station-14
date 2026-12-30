@@ -51,9 +51,18 @@ jobs:
 
           // A new revision needs review even when the previous one was ready.
           if (action === 'synchronize') {
-            if (!labels.has(ready)) return;
             if (context.payload.after !== pr.head.sha) return;
-            await removeLabel(ready);
+            if (labels.has(ready)) {
+              // Preserve an explicit Ready label set after the synchronized revision
+              // arrived while this run was waiting in the per-PR queue.
+              const synchronizedAt = Date.parse(context.payload.pull_request.updated_at);
+              const events = await github.paginate(github.rest.issues.listEvents, { ...issue, per_page: 100 });
+              const labeled = events.filter(event => event.event === 'labeled' && event.label?.name === ready)
+                .reduce((latest, event) => Math.max(latest, Date.parse(event.created_at) || 0), 0);
+              if (Number.isFinite(synchronizedAt) && labeled > synchronizedAt) return;
+
+              await removeLabel(ready);
+            }
           }
 
           // Do not infer completion of requested changes, or override a maintainer's

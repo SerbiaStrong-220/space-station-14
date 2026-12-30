@@ -30,13 +30,8 @@
     - '!Resources/Prototypes/Maps/**/*.yml'
     - '!Resources/Prototypes/SS220/Maps/**/*.yml'
 
-"Changes: C#":
-- changed-files:
-  - any-glob-to-any-file: '**/*.cs'
-
-"Changes: No C#":
-- changed-files:
-  - all-globs-to-all-files: '!**/*.cs'
+# C# and No C# are handled in labeler-pr.yml: a negative label requires
+# a complete file list and both paths of any rename.
 
 "Changes: Audio":
 - changed-files:

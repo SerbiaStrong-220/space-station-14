@@ -9,14 +9,20 @@ permissions: {}
 # actions/labeler replaces the entire label set. Serialize runs for this PR and
 # finish file labeling before metadata labelers can write their labels.
 concurrency:
-  group: pr-labels-${{ github.event.pull_request.number }}
+  # Skipped label events must not take a place in the real PR queue.
+  group: >-
+    ${{ github.event.action == 'labeled' && !contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required"]'), github.event.label.name) && format('pr-labels-skipped-{0}', github.run_id) || format('pr-labels-{0}', github.event.pull_request.number) }}
+  # GitHub's default queue cancels pending runs, even with cancel-in-progress=false.
+  queue: max
   cancel-in-progress: false
 
 jobs:
   labeler:
-    if: github.event.action != 'labeled' || github.event.label.name == 'CL: Not Required'
+    if: >-
+      github.event.action != 'labeled' || contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required"]'), github.event.label.name)
     permissions:
       contents: read
+      issues: write
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
@@ -24,6 +30,64 @@ jobs:
       if: github.actor != 'IanComradeBot'
       with:
         sync-labels: true
+
+    - name: Label C# changes using the complete file list
+      if: ${{ !cancelled() && github.actor != 'IanComradeBot' }}
+      uses: actions/github-script@v8
+      with:
+        script: |
+          const params = { ...context.repo, pull_number: context.issue.number };
+          const issue = { ...context.repo, issue_number: context.issue.number };
+          const code = 'Changes: C#';
+          const noCode = 'Changes: No C#';
+          const { data: before } = await github.rest.pulls.get(params);
+          if (before.state !== 'open') return;
+
+          async function removeLabel(name) {
+            try {
+              await github.rest.issues.removeLabel({ ...issue, name });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+          }
+
+          let files;
+          let after;
+          try {
+            files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
+            ({ data: after } = await github.rest.pulls.get(params));
+          } catch (error) {
+            // Do not retain a negative assertion when the file list is unavailable.
+            await removeLabel(noCode);
+            throw error;
+          }
+
+          if (after.state !== 'open') return;
+
+          const labels = new Set(after.labels.map(label => label.name));
+          const stable = before.head.sha === after.head.sha && before.base.sha === after.base.sha
+            && before.changed_files === after.changed_files;
+          const hasAllPaths = files.every(file => typeof file.filename === 'string'
+            && (file.status !== 'renamed' || typeof file.previous_filename === 'string'));
+          const complete = stable && hasAllPaths && Number.isInteger(after.changed_files)
+            && files.length === after.changed_files
+            && new Set(files.map(file => file.filename)).size === files.length;
+          const hasCode = stable && files.some(file =>
+            /\.cs$/i.test(file.filename) || /\.cs$/i.test(file.previous_filename ?? ''));
+
+          if (!complete || hasCode) {
+            if (labels.has(noCode)) await removeLabel(noCode);
+            // Even a partial, stable listing can prove the presence of C#.
+            if (hasCode && !labels.has(code))
+              await github.rest.issues.addLabels({ ...issue, labels: [code] });
+            if (!complete)
+              core.warning('Incomplete or outdated file list; Changes: No C# was not applied.');
+            return;
+          }
+
+          if (labels.has(code)) await removeLabel(code);
+          if (!labels.has(noCode))
+            await github.rest.issues.addLabels({ ...issue, labels: [noCode] });
 
   size:
     needs: labeler
@@ -61,6 +125,7 @@ jobs:
     needs: labeler
     if: ${{ !cancelled() && needs.labeler.result != 'skipped' }}
     permissions:
+      contents: read
       issues: write
       pull-requests: write
     uses: ./.github/workflows/labeler-changelog.yml

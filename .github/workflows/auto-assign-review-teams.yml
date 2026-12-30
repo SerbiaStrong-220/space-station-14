@@ -38,6 +38,7 @@ jobs:
           const { owner, repo } = context.repo;
           const labelTeamMap = {
             'Changes: C#': 'review-code',
+            'Changes: Loc': 'review-code',
             'Changes: Localization': 'review-code',
             'Changes: Shaders': 'review-code',
             'Changes: UI': 'review-code',
@@ -103,7 +104,7 @@ jobs:
 
             const labels = pr.labels.map(label => label.name);
             const teams = new Set(labels.map(label => labelTeamMap[label]).filter(Boolean));
-            if (labels.includes('Changes: Prototypes')) {
+            if (labels.includes('Changes: Proto') || labels.includes('Changes: Prototypes')) {
               const hasCode = labels.some(label => codeAffectingLabels.includes(label));
               // Prototype-only changes (including their localization) do not need code review.
               if (!hasCode) teams.delete('review-code');
