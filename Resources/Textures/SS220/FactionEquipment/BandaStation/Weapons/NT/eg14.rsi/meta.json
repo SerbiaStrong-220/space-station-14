@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "BandaStation contributors; original sprites from https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/modular_bandastation/weapon/icons/ranged/energy.dmi, https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/modular_bandastation/weapon/icons/ranged/inhands/energy/lefthand.dmi, https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/modular_bandastation/weapon/icons/ranged/inhands/energy/righthand.dmi. DMI frames extracted and repacked for SS220 (no redrawing).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "laser-mag-0"
+    },
+    {
+      "name": "laser-mag-1"
+    },
+    {
+      "name": "disabler-mag-0"
+    },
+    {
+      "name": "disabler-mag-1"
+    }
+  ]
+}
