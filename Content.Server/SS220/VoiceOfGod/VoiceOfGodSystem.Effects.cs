@@ -101,7 +101,7 @@ public sealed partial class VoiceOfGodSystem
         var healing = new DamageSpecifier();
         foreach (var (type, amount) in wounds.DamageDict)
         {
-            var healed = FixedPoint2.Min(amount, budget * ((double) amount.Value / remaining.Value));
+            var healed = FixedPoint2.Min(amount, budget * ((double)amount.Value / remaining.Value));
             healing.DamageDict[type] = -healed;
             budget -= healed;
             remaining -= amount;
