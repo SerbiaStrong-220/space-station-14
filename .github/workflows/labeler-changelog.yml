@@ -1,0 +1,122 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+name: "Labels: Changelog"
+
+on:
+  workflow_call:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    if: github.actor != 'IanComradeBot'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Validate changelog
+      uses: actions/github-script@v8
+      with:
+        script: |
+          const { data: pr } = await github.rest.pulls.get({
+            ...context.repo, pull_number: context.issue.number
+          });
+          if (pr.state !== 'open') return;
+
+          const valid = 'CL: Valid';
+          const invalid = 'CL: Invalid';
+          const exempt = 'CL: Not Required';
+          const labels = new Set(pr.labels.map(label => label.name));
+          const definitions = [
+            [valid, '2DA44E', 'Список изменений соответствует формату публикации.'],
+            [invalid, 'CF222E', 'Список изменений отсутствует или содержит ошибки формата.'],
+            [exempt, '6E7781', 'Мейнтейнер разрешил отсутствие списка изменений.']
+          ];
+
+          // Create missing labels without modifying manually chosen colors or descriptions.
+          for (const [name, color, description] of definitions) {
+            const params = { ...context.repo, name };
+            try {
+              await github.rest.issues.getLabel(params);
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              try {
+                await github.rest.issues.createLabel({ ...params, color, description });
+              } catch (error) {
+                if (error.status !== 422) throw error;
+                await github.rest.issues.getLabel(params);
+              }
+            }
+          }
+
+          const missing = 'Missing :cl: or 🆑 marker.';
+
+          function validate(body) {
+            // Match the preprocessing in ToolsSS220/DiscordChangelog/index.js.
+            const text = (body ?? '')
+              .replaceAll(/<!--CLIgnore-->[\s\S]*?<!--\/CLIgnore-->/gm, '')
+              .replaceAll(/<!--[\s\S]*?-->|<!--[\s\S]*/gm, '')
+              .trim();
+            const marker = /:cl:|🆑/u.exec(text);
+            if (!marker) return missing;
+
+            // The publisher uses the first marker, so it must start a real line.
+            const lineStart = text.lastIndexOf('\n', marker.index - 1) + 1;
+            const prefix = text.slice(0, lineStart);
+            const fences = prefix.match(/^\s*```|^\s*~~~/gm) ?? [];
+            if (fences.length % 2 !== 0 || text.slice(lineStart, marker.index).trim())
+              return 'The changelog marker must start a dedicated line outside a code block.';
+
+            const lines = text.slice(marker.index).split(/\r?\n/);
+            lines.shift(); // Marker line may include the author.
+            let entryCount = 0;
+            let ended = false;
+            for (const rawLine of lines) {
+              const line = rawLine.trim();
+              if (!line) continue;
+
+              if (line === '/:cl:') {
+                if (ended) return 'Repeated closing changelog marker.';
+                ended = true;
+                continue;
+              }
+
+              if (ended) {
+                // The Discord parser still finds bullet entries after the closing marker.
+                if (/-\s*\w+:/.test(line)) return 'Unexpected entry after the closing marker.';
+                continue;
+              }
+
+              if (!/^-\s*(add|remove|tweak|fix):\s*\S/.test(line))
+                return 'Each changelog line must be a non-empty add, remove, tweak or fix bullet.';
+              entryCount++;
+            }
+
+            return entryCount > 0 ? null : 'No changelog entries.';
+          }
+
+          // Only a maintainer-applied label permits a missing changelog.
+          // An author cannot exempt their own PR through text in its description.
+          const problem = validate(pr.body);
+          let desired = valid;
+          if (problem === missing && labels.has(exempt)) {
+            desired = exempt;
+          } else if (problem) {
+            desired = invalid;
+          }
+          const issue = { ...context.repo, issue_number: pr.number };
+
+          for (const name of [valid, invalid, exempt]) {
+            if (name === desired || !labels.has(name)) continue;
+            try {
+              await github.rest.issues.removeLabel({ ...issue, name });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+          }
+
+          if (!labels.has(desired))
+            await github.rest.issues.addLabels({ ...issue, labels: [desired] });
+
+          if (desired === invalid) core.warning(problem);
+          else core.info(`Changelog status: ${desired}`);

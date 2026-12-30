@@ -15,7 +15,7 @@
 - changed-files:
   - any-glob-to-any-file: '**/*.xaml*'
 
-"Changes: Localization":
+"Changes: Loc":
 - changed-files:
   - any-glob-to-any-file: 'Resources/Locale/**/*.ftl'
 
@@ -23,7 +23,7 @@
 - changed-files:
   - any-glob-to-any-file: '**/*.swsl'
 
-"Changes: Prototypes":
+"Changes: Proto":
 - changed-files:
   - all-globs-to-any-file:
     - "Resources/Prototypes/**/*.yml"
