@@ -92,6 +92,23 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public TimeSpan PrintReadyAt;
 
     /// <summary>
+    /// Sound played while this analyzer is processing a sample.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? SoundAnalysis;
+
+    /// <summary>
+    /// Active audio stream owned by the current analysis.
+    /// </summary>
+    public EntityUid? AnalysisStream;
+
+    /// <summary>
+    /// One-shot signal played after an analysis is saved to history.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? SoundComplete;
+
+    /// <summary>
     /// Sound played when removing the sample interrupts its analysis.
     /// </summary>
     [DataField]

@@ -42,6 +42,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         InitializePrinting();
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<MicroFiberAnalyzerComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
@@ -57,6 +58,11 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     {
         ent.Comp.LinkedPhotocopier = FindLinkedPhotocopier(ent);
         RefreshCapsuleState(ent);
+    }
+
+    private void OnShutdown(Entity<MicroFiberAnalyzerComponent> ent, ref ComponentShutdown args)
+    {
+        ResetAnalysis(ent);
     }
 
     public override void Update(float frameTime)
@@ -106,6 +112,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             analyzedAt: _gameTicker.RoundDuration()));
         var analyst = ent.Comp.Analyst;
         ResetAnalysis(ent);
+        _audio.PlayPvs(ent.Comp.SoundComplete, ent);
         ClearAndReturnCapsule(ent, capsule, analyst);
     }
 
@@ -153,6 +160,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (args.Container.ID != ent.Comp.SampleSlot)
             return;
 
+        if (TerminatingOrDeleted(ent))
+            return;
+
         if (ent.Comp.AnalyzingCapsule == args.Entity)
             CancelAnalysis(ent);
 
@@ -181,6 +191,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void ResetAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
+        ent.Comp.AnalysisStream = _audio.Stop(ent.Comp.AnalysisStream);
         ent.Comp.AnalyzingCapsule = null;
         ent.Comp.Analyst = null;
         ent.Comp.AnalysisStartedAt = TimeSpan.Zero;
@@ -253,6 +264,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         ent.Comp.Analyst = args.Actor;
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
         ent.Comp.AnalysisFinishAt = _timing.CurTime + ent.Comp.AnalysisDuration;
+        ent.Comp.AnalysisStream = _audio.PlayPvs(ent.Comp.SoundAnalysis, ent)?.Entity;
         RefreshCapsuleState(ent);
     }
 

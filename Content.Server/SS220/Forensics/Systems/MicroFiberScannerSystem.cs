@@ -8,8 +8,8 @@ using Content.Shared.DoAfter;
 using Content.Shared.Hands;
 using Content.Shared.Item;
 using Content.Shared.SS220.Forensics;
-using Content.Shared.Toggleable;
 using Content.Shared.Verbs;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Server.SS220.Forensics.Systems;
@@ -19,7 +19,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSystem
 {
-    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
     [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
@@ -31,6 +31,8 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
     {
         base.Initialize();
 
+        SubscribeLocalEvent<MicroFiberScannerComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<DoAfterComponent, ComponentRemove>(OnDoAfterRemove);
         SubscribeLocalEvent<MicroFiberScannerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<MicroFiberScannerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<MicroFiberScannerComponent, GotUnequippedHandEvent>(OnUnequipped);
@@ -41,6 +43,33 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
     protected override bool CanInsertCapsule(EntityUid item)
     {
         return TryComp<MicroFiberCapsuleComponent>(item, out var capsule) && !capsule.Used;
+    }
+
+    private void OnShutdown(Entity<MicroFiberScannerComponent> ent, ref ComponentShutdown args)
+    {
+        CancelScan(ent);
+    }
+
+    private void OnDoAfterRemove(Entity<DoAfterComponent> ent, ref ComponentRemove args)
+    {
+        // Removing the user's DoAfterComponent does not raise cancellation events.
+        foreach (var action in ent.Comp.DoAfters.Values)
+        {
+            if (action.Args.Event is not MicroFiberScannerDoAfterEvent)
+                continue;
+
+            if (action.Args.EventTarget == null)
+                continue;
+
+            var scanner = action.Args.EventTarget.Value;
+            if (!TryComp<MicroFiberScannerComponent>(scanner, out var component))
+                continue;
+
+            if (component.ActiveScan != action.Id)
+                continue;
+
+            SetActiveScan((scanner, component), null);
+        }
     }
 
     private void OnInserted(Entity<MicroFiberScannerComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -88,7 +117,9 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
     private void SetActiveScan(Entity<MicroFiberScannerComponent> ent, DoAfterId? scan)
     {
         ent.Comp.ActiveScan = scan;
-        _appearance.SetData(ent, ToggleableVisuals.Enabled, scan != null);
+        ent.Comp.ScanStream = scan == null
+            ? _audio.Stop(ent.Comp.ScanStream)
+            : _audio.PlayPvs(ent.Comp.SoundScan, ent)?.Entity;
     }
 
     private void OnUtilityVerb(Entity<MicroFiberScannerComponent> ent, ref GetVerbsEvent<UtilityVerb> args)

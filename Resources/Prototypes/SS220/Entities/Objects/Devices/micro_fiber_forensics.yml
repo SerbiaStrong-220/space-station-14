@@ -13,9 +13,6 @@
     - state: capsule
       map: [capsule]
       visible: false
-    - state: scanning
-      map: [scanning]
-      visible: false
   - type: Appearance
   - type: ItemMapper
     containerWhitelist: [sampleSlot]
@@ -25,8 +22,6 @@
         whitelist:
           tags:
           - MicroFiberCapsule
-  - type: ToggleableVisuals
-    spriteLayer: scanning
   - type: Item
     sprite: SS220/Objects/Devices/microfiber_scanner.rsi
     size: Small
@@ -36,6 +31,12 @@
     slots:
     - Belt
   - type: MicroFiberScanner
+    soundScan:
+      path: /Audio/SS220/Items/Devices/MicroFiberScanner/scanning.ogg
+      params:
+        loop: true
+        volume: -6
+        maxDistance: 5
   - type: ItemSlots
     slots:
       sampleSlot:
@@ -140,6 +141,16 @@
           Loaded: { state: loaded }
           Analyzing: { state: analyzing }
   - type: MicroFiberAnalyzer
+    soundAnalysis:
+      path: /Audio/SS220/Machines/MicroFiberAnalyzer/analyzing.ogg
+      params:
+        loop: true
+        maxDistance: 5
+    soundComplete:
+      path: /Audio/Machines/scan_finish.ogg
+      params:
+        volume: -16
+        maxDistance: 5
   - type: Machine
     board: MicroFiberAnalyzerMachineCircuitboard
   - type: DeviceLinkSource

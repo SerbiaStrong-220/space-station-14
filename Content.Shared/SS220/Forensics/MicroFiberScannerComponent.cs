@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.DoAfter;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -32,6 +33,17 @@ public sealed partial class MicroFiberScannerComponent : Component
     /// Server-side scan to cancel as soon as the collection mode changes.
     /// </summary>
     public DoAfterId? ActiveScan;
+
+    /// <summary>
+    /// Sound played while the scanner collects a sample.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier? SoundScan;
+
+    /// <summary>
+    /// Server-side audio stream owned by the active scan.
+    /// </summary>
+    public EntityUid? ScanStream;
 
     /// <summary>
     /// Time required to scan a target.
