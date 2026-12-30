@@ -23,7 +23,7 @@
 - type: ShlepaRewardGroup
   id: BigShlopa
   name: Большой Шлёпа
-  roundstartTokens: 6
+  roundstartTokens: 8
   requiredRole: BigShlopa
   rewards:
     ClothingSponsorMaidSuit: 1
@@ -40,7 +40,7 @@
 - type: ShlepaRewardGroup
   id: HugeShlopa
   name: Огромный Шлёпа
-  roundstartTokens: 7
+  roundstartTokens: 11
   requiredRole: HugeShlopa
   rewards:
     ClothingSponsorWaltuhOuterShirt: 1
@@ -71,7 +71,7 @@
 - type: ShlepaRewardGroup
   id: GoldenShlopa
   name: Золотой Шлёпа
-  roundstartTokens: 8
+  roundstartTokens: 14
   requiredRole: GoldenShlopa
   rewards:
     ClothingSponsorGoldClownSuit: 1
@@ -83,7 +83,7 @@
 - type: ShlepaRewardGroup
   id: CriticalMassShlopa
   name: Шлёпа Критической Массы
-  roundstartTokens: 9
+  roundstartTokens: 17
   requiredRole: CriticalMassShlopa
   rewards:
     SponsorElWycc: 1

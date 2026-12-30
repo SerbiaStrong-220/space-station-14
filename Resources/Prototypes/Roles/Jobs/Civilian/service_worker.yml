@@ -4,8 +4,10 @@
   description: job-description-serviceworker
   playTimeTracker: JobServiceWorker
   requirements:
-    - !type:OverallPlaytimeRequirement
-      time: 1h # SS220-RoleTime 2
+  #SS220-revert-job-playtime begin
+  - !type:OverallPlaytimeRequirement
+    time: 1h
+  #SS220-revert-job-playtime end
   startingGear: ServiceWorkerGear
   experienceDefinition: ServiceWorkerRoleExperience # SS220-experience
   icon: "JobIconServiceWorker"
