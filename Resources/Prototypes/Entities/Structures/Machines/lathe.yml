@@ -149,7 +149,7 @@
     - ServiceStatic
     - PowerCellsStatic
     - ElectronicsStatic
-    - BankingDevicesStatic #SS220-station-economy-banking
+    - BankingDevicesStatic #SS220-station-economy
   - type: EmagLatheRecipes
     emagStaticPacks:
     - SecurityAmmoStatic
@@ -286,7 +286,7 @@
     - CargoBoardsStatic
     - MedicalBoardsStatic
     - EngineeringBoardsStatic
-    - BankingBoardsStatic #SS220-station-economy-banking
+    - BankingBoardsStatic #SS220-station-economy
     dynamicPacks:
     - EngineeringBoards
     - CargoBoards

@@ -90,7 +90,22 @@ public sealed partial class StationBankSystem
 
     private void RegisterBankInstallation(EntityUid server)
     {
-        if (TerminatingOrDeleted(server) || !Transform(server).Anchored || _station.GetOwningStation(server) is not { } station)
+        if (TerminatingOrDeleted(server) || EntityManager.IsQueuedForDeletion(server))
+            return;
+
+        if (!TryComp<ApcPowerReceiverComponent>(server, out var power))
+            return;
+
+        if (!TryComp(server, out TransformComponent? transform))
+            return;
+
+        if (!TryComp<DestructibleComponent>(server, out var damage))
+            return;
+
+        if (!IsOperational(power, transform, damage))
+            return;
+
+        if (_station.GetOwningStation(server, transform) is not { } station)
             return;
 
         if (TerminatingOrDeleted(station) || !HasComp<StationDataComponent>(station))
@@ -99,7 +114,7 @@ public sealed partial class StationBankSystem
         if (TryComp<StationBankLedgerComponent>(station, out var ledger) && ledger.BankingInstalled)
             return;
 
-        // Once installed, the bank cannot be bypassed by removing the last physical server.
+        // A legacy station is only enrolled by a working server. Once installed, removing the last server cannot bypass an outage.
         EnsureLedger(station).Comp.BankingInstalled = true;
     }
 

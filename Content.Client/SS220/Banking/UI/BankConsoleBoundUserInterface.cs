@@ -9,7 +9,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.SS220.Banking.UI;
 
 [UsedImplicitly]
-public sealed class BankConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
+public sealed partial class BankConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     [Dependency] private IPlayerManager _player = default!;
     private BankConsoleWindow? _window;

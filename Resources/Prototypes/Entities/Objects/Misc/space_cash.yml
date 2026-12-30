@@ -5,7 +5,7 @@
   description: You gotta have money.
   components:
   - type: Cash
-  - type: CashStackNormalizer #SS220-cash-stack-limit
+  - type: CashStackNormalizer #SS220-station-economy
   - type: Item
     shape:
     - 0,0,1,0
@@ -145,24 +145,24 @@
     count: 10000
 
 - type: entity
-  parent: BankCertificate # SS220-cash-certificate
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash20000
   suffix: 20000
   components:
-  # SS220-cash-certificate begin
+  # SS220-station-economy begin
   - type: BankCertificate
     amount: 20000
-  # SS220-cash-certificate end
+  # SS220-station-economy end
 
 - type: entity
-  parent: BankCertificate # SS220-cash-certificate
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash30000
   suffix: 30000
   components:
-  # SS220-cash-certificate begin
+  # SS220-station-economy begin
   - type: BankCertificate
     amount: 30000
-  # SS220-cash-certificate end
+  # SS220-station-economy end
 
 #SS220-loxotron begin
 - type: entity
@@ -183,11 +183,11 @@
 #SS220-loxotron end
 
 - type: entity
-  parent: BankCertificate # SS220-cash-certificate
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash1000000
   suffix: 1000000
   components:
-  # SS220-cash-certificate begin
+  # SS220-station-economy begin
   - type: BankCertificate
     amount: 1000000
-  # SS220-cash-certificate end
+  # SS220-station-economy end

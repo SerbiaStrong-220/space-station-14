@@ -21,6 +21,7 @@ public sealed partial class StationBankSystem : EntitySystem
 {
     public const int PageSize = 20;
     public const int MaxAccounts = 512;
+    private const int MaxManualAccounts = 128;
     public const int MaxBalance = 1_000_000_000;
     private static readonly ProtoId<DepartmentPrototype> CommandDepartment = "Command";
 
@@ -55,7 +56,7 @@ public sealed partial class StationBankSystem : EntitySystem
         var servers = EntityQueryEnumerator<BankServerComponent, ApcPowerReceiverComponent, TransformComponent, DestructibleComponent>();
         while (servers.MoveNext(out var uid, out var server, out var power, out var transform, out var damage))
         {
-            if (server.LifeStage >= ComponentLifeStage.Stopping || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+            if (server.LifeStage >= ComponentLifeStage.Stopping || !IsBankEntityAvailable(uid))
                 continue;
 
             if (!IsOperational(power, transform, damage))
@@ -70,7 +71,28 @@ public sealed partial class StationBankSystem : EntitySystem
 
     private static bool IsOperational(ApcPowerReceiverComponent power, TransformComponent transform, DestructibleComponent damage)
     {
-        return power.Powered && !power.PowerDisabled && transform.Anchored && !damage.IsBroken;
+        if (!power.Powered || power.PowerDisabled)
+            return false;
+
+        return transform.Anchored && !damage.IsBroken;
+    }
+
+    private bool IsBankEntityAvailable(EntityUid uid)
+    {
+        return !TerminatingOrDeleted(uid) && !EntityManager.IsQueuedForDeletion(uid);
+    }
+
+    private bool TryGetOnlineLedger(EntityUid? station, out Entity<StationBankLedgerComponent> ledger)
+    {
+        ledger = default;
+        if (station is not { } uid || !IsOnline(uid))
+            return false;
+
+        if (!TryComp<StationBankLedgerComponent>(uid, out var component))
+            return false;
+
+        ledger = (uid, component);
+        return true;
     }
 
     private Entity<StationBankLedgerComponent> EnsureLedger(EntityUid station)
@@ -139,13 +161,16 @@ public sealed partial class StationBankSystem : EntitySystem
         string id, string name, string pin)
     {
         name = name.Trim();
-        if (!ValidId(id) || !ValidName(name) || !ValidPin(pin))
+        if (!ValidId(id) || !ValidName(name))
+            return "bank-invalid-account";
+
+        if (!ValidPin(pin))
             return "bank-invalid-account";
 
         if (IsReservedAccountId(id) || ledger.Comp.Accounts.ContainsKey(id))
             return "bank-duplicate-account";
 
-        if (ledger.Comp.Accounts.Count >= MaxAccounts)
+        if (ledger.Comp.Accounts.Count >= MaxAccounts || !HasManualAccountCapacity(ledger.Comp))
             return "bank-account-limit";
 
         var account = NewPersonalAccount(id.ToUpperInvariant(), name, pin);
@@ -154,6 +179,21 @@ public sealed partial class StationBankSystem : EntitySystem
         Audit(ledger, terminal, actor, BankOperation.Create, account);
 
         return "bank-operation-success";
+    }
+
+    private static bool HasManualAccountCapacity(StationBankLedgerComponent ledger)
+    {
+        var manualCount = 0;
+        foreach (var account in ledger.Accounts.Values)
+        {
+            if (account.Kind != BankAccountKind.Personal || account.Automatic)
+                continue;
+
+            if (++manualCount >= MaxManualAccounts)
+                return false;
+        }
+
+        return true;
     }
 
     private string Transfer(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor,

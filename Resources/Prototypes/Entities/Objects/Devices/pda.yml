@@ -97,10 +97,10 @@
       whitelist:
         components:
           - Cartridge
-  #SS220-personal-banking begin
+  #SS220-station-economy begin
   - type: PersonalBankTerminal
     mode: Pda
-  #SS220-personal-banking end
+  #SS220-station-economy end
   - type: ActivatableUI
     key: enum.PdaUiKey.Key
     singleUser: true
@@ -108,10 +108,10 @@
     interfaces:
       enum.PdaUiKey.Key:
         type: PdaBoundUserInterface
-      #SS220-personal-banking begin
+      #SS220-station-economy begin
       enum.PersonalBankUiKey.Key:
         type: PersonalBankBoundUserInterface
-      #SS220-personal-banking end
+      #SS220-station-economy end
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
       enum.RingerUiKey.Key:

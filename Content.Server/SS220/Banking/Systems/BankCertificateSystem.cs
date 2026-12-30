@@ -17,7 +17,7 @@ public sealed partial class BankCertificateSystem : EntitySystem
 
     private static readonly EntProtoId CertificatePrototype = "BankCertificate";
     public const int PhysicalCashLimit = 10_000;
-    public const int MaximumFaceValue = 1_000_000_000;
+    public const int MaximumFaceValue = StationBankSystem.MaxBalance;
 
     public override void Initialize()
     {
@@ -73,9 +73,16 @@ public sealed partial class BankCertificateSystem : EntitySystem
     /// </summary>
     public bool TryRedeemCertificate(EntityUid certificate, Func<int, bool> credit)
     {
-        if (TerminatingOrDeleted(certificate) || EntityManager.IsQueuedForDeletion(certificate) ||
-            !TryComp<BankCertificateComponent>(certificate, out var component) || component.Redeemed ||
-            component.Amount <= 0 || component.Amount > MaximumFaceValue)
+        if (TerminatingOrDeleted(certificate) || EntityManager.IsQueuedForDeletion(certificate))
+            return false;
+
+        if (!TryComp<BankCertificateComponent>(certificate, out var component))
+            return false;
+
+        if (component.Counterfeit || component.Redeemed)
+            return false;
+
+        if (component.Amount is <= 0 or > MaximumFaceValue)
             return false;
 
         // Lock before the credit callback, including reentrant attempts. An exception stays fail-closed.
@@ -103,8 +110,17 @@ public sealed partial class BankCertificateSystem : EntitySystem
     private void OnMapInit(Entity<BankCertificateComponent> certificate, ref MapInitEvent args)
     {
         // Static denominations already carry their face value in the prototype.
-        if (certificate.Comp.Amount > 0 && !certificate.Comp.Redeemed)
-            LogIssue(certificate.Owner, certificate.Comp.Amount);
+        if (certificate.Comp.Amount <= 0 || certificate.Comp.Redeemed)
+            return;
+
+        if (certificate.Comp.Counterfeit)
+        {
+            _adminLog.Add(LogType.Action, LogImpact.Low,
+                $"Counterfeit bank certificate {ToPrettyString(certificate):certificate} created with face value {certificate.Comp.Amount}");
+            return;
+        }
+
+        LogIssue(certificate.Owner, certificate.Comp.Amount);
     }
 
     private void LogIssue(EntityUid uid, int amount)

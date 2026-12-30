@@ -42,7 +42,8 @@ public enum BankOperation : byte
     Administration,
     RevokeCard,
     Purchase,
-    StartingAssets
+    StartingAssets,
+    NativeRevenueRejected
 }
 
 [Serializable, NetSerializable]
@@ -61,11 +62,13 @@ public readonly record struct BankAuditView(int Number, TimeSpan Time, BankOpera
     string Source, string Target, int Amount);
 
 [Serializable, NetSerializable]
-public sealed class BankPageRequest(BankPage page, int offset, string filter = "") : BoundUserInterfaceMessage
+public sealed class BankPageRequest(BankPage page, int offset, string filter = "", long requestId = 0, long stationContextVersion = 0) : BoundUserInterfaceMessage
 {
     public readonly BankPage Page = page;
     public readonly int Offset = offset;
     public readonly string Filter = filter;
+    public readonly long RequestId = requestId;
+    public readonly long StationContextVersion = stationContextVersion;
 }
 
 [Serializable, NetSerializable]
@@ -83,7 +86,7 @@ public sealed class BankOperationRequest(int token, BankOperation operation, str
 
 [Serializable, NetSerializable]
 public sealed class BankPageMessage(bool online, int token, BankPage page, int offset, int total,
-    BankAccountView[] accounts, BankAuditView[] audit, string status) : BoundUserInterfaceMessage
+    BankAccountView[] accounts, BankAuditView[] audit, string status, long stationContextVersion = 1, long acceptedPageRequest = 0) : BoundUserInterfaceMessage
 {
     public readonly bool Online = online;
     public readonly int Token = token;
@@ -93,6 +96,8 @@ public sealed class BankPageMessage(bool online, int token, BankPage page, int o
     public readonly BankAccountView[] Accounts = accounts;
     public readonly BankAuditView[] Audit = audit;
     public readonly string Status = status;
+    public readonly long StationContextVersion = stationContextVersion;
+    public readonly long AcceptedPageRequest = acceptedPageRequest;
 }
 
 [Serializable, NetSerializable]

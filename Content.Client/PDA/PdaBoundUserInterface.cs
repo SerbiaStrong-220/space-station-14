@@ -73,7 +73,7 @@ namespace Content.Client.PDA
                 SendMessage(new PdaLockUplinkMessage());
             };
 
-            _menu.BankButton.OnPressed += _ => SendMessage(new OpenPersonalBankMessage()); //SS220-personal-banking
+            _menu.BankButton.OnPressed += _ => SendMessage(new OpenPersonalBankMessage()); //SS220-station-economy
 
             _menu.OnProgramItemPressed += ActivateCartridge;
             _menu.OnInstallButtonPressed += InstallCartridge;

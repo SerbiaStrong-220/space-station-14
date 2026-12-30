@@ -24,13 +24,20 @@ public sealed partial class StationBankLedgerComponent : Component
     public bool BankingInstalled;
     public int PayrollMultiplierPercent = 100;
     public int CargoPermille;
-    public Dictionary<ProtoId<JobPrototype>, int> SalaryOverrides = new();
+    public Dictionary<ProtoId<JobPrototype>, int> SalaryOverrides = [];
 }
 
 /// <summary>
 /// Server-only account record; its history references entries in the station ledger.
 /// </summary>
-public sealed class BankAccount(string id, string name, BankAccountKind kind, byte[]? pinHash = null, byte[]? pinSalt = null, bool automatic = false, ProtoId<CargoAccountPrototype>? nativeAccount = null)
+public sealed class BankAccount(
+    string id,
+    string name,
+    BankAccountKind kind,
+    byte[]? pinHash = null,
+    byte[]? pinSalt = null,
+    bool automatic = false,
+    ProtoId<CargoAccountPrototype>? nativeAccount = null)
 {
     public readonly string Id = id;
     public readonly string Name = name;

@@ -16,6 +16,8 @@ public sealed class BankConsoleSession
 {
     public EntityUid? Station;
     public int Token;
+    public long StationContextVersion = 1;
+    public long AcceptedPageRequest;
     public BankPage Page;
     public int Offset;
     public string Filter = "";

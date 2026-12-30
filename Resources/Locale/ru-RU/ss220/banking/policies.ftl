@@ -1,0 +1,11 @@
+bank-native-revenue = Штатные доходы
+bank-policy-rate = Изменение ставки
+bank-policy-reset-rate = Восстановление штатной ставки
+bank-policy-multiplier = Коэффициент зарплаты
+bank-policy-cargo-permille = Доля зарплаты снабжения
+bank-policy-pause = Состояние выплат
+bank-policy-job-rate = { $job }: { $rate } кр.
+bank-policy-percent = { $value }%
+bank-policy-permille = { $value }‰
+bank-policy-paused = Выплаты приостановлены
+bank-policy-resumed = Выплаты возобновлены

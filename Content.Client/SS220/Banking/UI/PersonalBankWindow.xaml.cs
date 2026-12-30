@@ -8,6 +8,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Utility;
+using Robust.Shared.Timing;
 
 namespace Content.Client.SS220.Banking.UI;
 
@@ -15,6 +16,8 @@ namespace Content.Client.SS220.Banking.UI;
 public sealed partial class PersonalBankWindow : FancyWindow
 {
     private const int PageSize = 20;
+    private const float RequestCooldown = 0.4f;
+    private const float ResponseTimeout = 2f;
     private int _token;
     private int _offset;
     private bool _canEnterPin;
@@ -22,6 +25,9 @@ public sealed partial class PersonalBankWindow : FancyWindow
     private bool _canReplace;
     private bool _canClaim;
     private string _pin = "";
+    private int? _pendingToken;
+    private bool _pendingAuthentication;
+    private float _requestWait;
     public event Action<PersonalBankRequest>? OnRequest;
 
     public PersonalBankWindow()
@@ -58,7 +64,7 @@ public sealed partial class PersonalBankWindow : FancyWindow
         var button = new Button { Text = value, MinWidth = 72, MinHeight = 42 };
         button.OnPressed += _ =>
         {
-            if (!_canEnterPin || _pin.Length >= BankingCredentials.PinDigits)
+            if (!_canEnterPin || _pendingAuthentication || _pin.Length >= BankingCredentials.PinDigits)
                 return;
 
             _pin += value;
@@ -84,7 +90,7 @@ public sealed partial class PersonalBankWindow : FancyWindow
 
     private void UpdateAuthButtons()
     {
-        var ready = _canEnterPin && _pin.Length == BankingCredentials.PinDigits;
+        var ready = _canEnterPin && _pin.Length == BankingCredentials.PinDigits && _requestWait <= 0;
         Login.Disabled = !ready || !_canLogin;
         Replace.Disabled = !ready || !_canReplace;
         Claim.Disabled = !ready || !_canClaim;
@@ -103,7 +109,6 @@ public sealed partial class PersonalBankWindow : FancyWindow
             return;
 
         Request(action, pin: _pin, target: action == PersonalBankAction.ClaimAccount ? ManualAccount.Text.Trim() : "");
-        ResetPin();
     }
 
     private void RequestAmount(PersonalBankAction action, LineEdit input, string target = "")
@@ -119,12 +124,58 @@ public sealed partial class PersonalBankWindow : FancyWindow
 
     private void Request(PersonalBankAction action, string pin = "", string target = "", int amount = 0, int offset = 0)
     {
-        if (_token != 0)
-            OnRequest?.Invoke(new PersonalBankRequest(_token, action, pin, target, amount, offset));
+        if (_token == 0)
+            return;
+
+        if (_requestWait > 0)
+        {
+            SetLabel(Status, Loc.GetString("bank-operation-wait"));
+            return;
+        }
+
+        SetLabel(Status, "");
+        _pendingToken = _token;
+        _pendingAuthentication = action is PersonalBankAction.Login or PersonalBankAction.ReplaceCard or PersonalBankAction.ClaimAccount;
+        _requestWait = ResponseTimeout;
+        UpdateAuthButtons();
+        OnRequest?.Invoke(new PersonalBankRequest(_token, action, pin, target, amount, offset));
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        if (_requestWait <= 0)
+            return;
+
+        _requestWait = Math.Max(0, _requestWait - args.DeltaSeconds);
+        if (_requestWait > 0)
+            return;
+
+        // The server may reject a throttled request without an acknowledgement. Keep entered PIN for retry.
+        if (_pendingToken != null)
+        {
+            _pendingToken = null;
+            _pendingAuthentication = false;
+            SetLabel(Status, Loc.GetString("bank-operation-wait"));
+        }
+
+        UpdateAuthButtons();
     }
 
     public void SetView(PersonalBankView view)
     {
+        if (_token == 0)
+            _requestWait = RequestCooldown;
+
+        if (_pendingToken is { } pendingToken && pendingToken != view.Token)
+        {
+            _pendingToken = null;
+            _requestWait = RequestCooldown;
+            if (_pendingAuthentication)
+                ResetPin();
+            _pendingAuthentication = false;
+        }
+
         _token = view.Token;
         _offset = view.Offset;
         Title = Loc.GetString(view.Mode switch
@@ -135,7 +186,10 @@ public sealed partial class PersonalBankWindow : FancyWindow
         });
         Connection.Text = Loc.GetString(view.Online ? "bank-online" : "bank-personal-offline");
         Connection.FontColorOverride = view.Online ? Color.White : Color.OrangeRed;
-        SetLabel(Status, string.IsNullOrEmpty(view.Status) || view.Status == "bank-offline" ? "" : Loc.GetString(view.Status));
+        if (!view.Online)
+            SetLabel(Status, "");
+        else if (!string.IsNullOrEmpty(view.Status))
+            SetLabel(Status, Loc.GetString(view.Status));
         CardStatus.Text = Loc.GetString(view.Mode == PersonalBankMode.Payment
             ? view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-presented" : "bank-card-tap-required"
             : view.CardRecognized || !view.Online && view.CardInserted ? "bank-card-inserted" : view.CardInserted ? "bank-card-unrecognized" : "bank-card-empty");

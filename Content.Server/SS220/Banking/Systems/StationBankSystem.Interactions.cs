@@ -18,6 +18,7 @@ namespace Content.Server.SS220.Banking.Systems;
 public sealed partial class StationBankSystem
 {
     private const int ContactlessLimit = 500;
+    private const float PaymentCharge = 1;
     private static readonly ProtoId<StackPrototype> FakeCredits = "FakeCredit";
     private static readonly SoundSpecifier PaymentSuccessSound = new SoundPathSpecifier("/Audio/SS220/Machines/Banking/cashregister.ogg");
     private static readonly SoundSpecifier DepositSuccessSound = new SoundPathSpecifier("/Audio/Effects/Cargo/ping.ogg");
@@ -35,21 +36,20 @@ public sealed partial class StationBankSystem
         if (args.Handled)
             return;
 
-        var usingCash = terminal.Comp.Mode == PersonalBankMode.Atm &&
-            (HasComp<CashComponent>(args.Used) || HasComp<BankCertificateComponent>(args.Used) ||
-             TryComp<StackComponent>(args.Used, out var stack) && stack.StackTypeId == FakeCredits);
+        var usingCash = terminal.Comp.Mode == PersonalBankMode.Atm && IsBankCashItem(args.Used);
         var usingCard = terminal.Comp.Mode == PersonalBankMode.Payment && _idCards.TryGetIdCard(args.Used, out _);
         if (!usingCash && !usingCard)
             return;
 
         args.Handled = true;
-        if (!CanUseTerminal(terminal, args.User) || _hands.GetActiveItem(args.User) != args.Used ||
-            TerminatingOrDeleted(args.Used) || EntityManager.IsQueuedForDeletion(args.Used) ||
-            !_actionBlocker.CanUseHeldEntity(args.User, args.Used))
-            return;
-
         var now = _timing.CurTime;
         if (now < terminal.Comp.NextPhysicalInteraction)
+            return;
+
+        if (_hands.GetActiveItem(args.User) != args.Used || !IsBankEntityAvailable(args.Used))
+            return;
+
+        if (!_actionBlocker.CanUseHeldEntity(args.User, args.Used))
             return;
 
         terminal.Comp.NextPhysicalInteraction = now + TimeSpan.FromSeconds(0.5);
@@ -59,19 +59,40 @@ public sealed partial class StationBankSystem
             TapPaymentCard(terminal, args.User, args.Used);
     }
 
+    private bool IsBankCashItem(EntityUid item)
+    {
+        if (HasComp<CashComponent>(item) || HasComp<BankCertificateComponent>(item))
+            return true;
+
+        return TryComp<StackComponent>(item, out var stack) && stack.StackTypeId == FakeCredits;
+    }
+
     private void DepositFromInteraction(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid item)
     {
-        if (ResolveTerminalStation(terminal, actor) is not { } station || !IsOnline(station) ||
-            !TryComp<StationBankLedgerComponent>(station, out var component))
+        if (!TryComp<PersonalBankSessionComponent>(terminal, out var session) || session.Actor != actor)
         {
-            ShowBankInteractionResult(terminal, actor, "bank-offline-short");
+            if (CanUseTerminal(terminal, actor))
+                ShowBankInteractionResult(terminal, actor, "bank-login-required");
             return;
         }
 
-        if (!TryComp<PersonalBankSessionComponent>(terminal, out var session) || session.Actor != actor ||
-            !SessionValid(terminal, session) || UpdatePersonalStation(terminal, session))
+        if (!SessionValid(terminal, session))
+        {
+            ClosePersonalSession(terminal, session);
+            return;
+        }
+
+        if (UpdatePersonalStation(terminal, session))
         {
             ShowBankInteractionResult(terminal, actor, "bank-login-required");
+            SendPersonalView(terminal, session);
+            return;
+        }
+
+        if (!TryGetOnlineLedger(session.Station, out var ledger))
+        {
+            ShowBankInteractionResult(terminal, actor, "bank-offline-short");
+            SendPersonalView(terminal, session);
             return;
         }
 
@@ -83,7 +104,7 @@ public sealed partial class StationBankSystem
             return;
         }
 
-        var status = Deposit((station, component), terminal, actor, account, item);
+        var status = Deposit(ledger, terminal, actor, account, item);
         session.Token = NewToken();
         session.IdleUntil = _timing.CurTime + SessionIdle;
         SendPersonalView(terminal, session, status);
@@ -91,7 +112,7 @@ public sealed partial class StationBankSystem
         {
             _bankAudio.PlayPvs(DepositSuccessSound, terminal);
             _popup.PopupEntity(Loc.GetString("bank-deposit-complete"), terminal, actor);
-            RefreshStationConsoles(station, exceptConsole: terminal.Owner, exceptActor: actor);
+            QueueStationRefresh(ledger.Owner);
         }
         else
             ShowBankInteractionResult(terminal, actor, status);
@@ -100,24 +121,25 @@ public sealed partial class StationBankSystem
     private bool TryGetHeldPaymentCard(EntityUid actor, EntityUid item, out EntityUid card)
     {
         card = default;
-        if (_hands.GetActiveItem(actor) != item || TerminatingOrDeleted(item) || EntityManager.IsQueuedForDeletion(item) ||
-            !_actionBlocker.CanUseHeldEntity(actor, item) || !_idCards.TryGetIdCard(item, out var identity))
+        if (_hands.GetActiveItem(actor) != item || !IsBankEntityAvailable(item))
+            return false;
+
+        if (!_actionBlocker.CanUseHeldEntity(actor, item) || !_idCards.TryGetIdCard(item, out var identity))
             return false;
 
         card = identity.Owner;
         if (card != item && _bankSlots.GetItemOrNull(item, PdaComponent.PdaIdSlotId) != card)
             return false;
 
-        return !TerminatingOrDeleted(card) && !EntityManager.IsQueuedForDeletion(card);
+        return IsBankEntityAvailable(card);
     }
 
     private EntityUid? GetPresentedPaymentCard(PersonalBankSessionComponent session)
     {
-        if (session.PresentedItem is not { } item || !TryGetHeldPaymentCard(session.Actor, item, out var card) ||
-            card != session.PresentedCard)
+        if (session.PresentedItem is not { } item || !TryGetHeldPaymentCard(session.Actor, item, out var card))
             return null;
 
-        return card;
+        return card == session.PresentedCard ? card : null;
     }
 
     private bool TryResolvePaymentContext(Entity<PersonalBankTerminalComponent> terminal, EntityUid actor, EntityUid item,
@@ -126,29 +148,30 @@ public sealed partial class StationBankSystem
         ledger = default;
         account = default!;
         card = default;
-        if (!CanUseTerminal(terminal, actor) || !TryGetHeldPaymentCard(actor, item, out card))
+        if (!TryGetHeldPaymentCard(actor, item, out card) || !CanUseTerminal(terminal, actor))
             return false;
 
-        if (TryComp<PersonalBankSessionComponent>(terminal, out var session) && session.Actor != actor && SessionValid(terminal, session))
+        if (TryComp<PersonalBankSessionComponent>(terminal, out var session) && session.Actor != actor)
         {
-            ShowBankInteractionResult(terminal, actor, "bank-terminal-busy");
-            return false;
+            if (SessionValid(terminal, session))
+            {
+                ShowBankInteractionResult(terminal, actor, "bank-terminal-busy");
+                return false;
+            }
         }
 
-        if (ResolveTerminalStation(terminal, actor) is not { } station || !IsOnline(station) ||
-            !TryComp<StationBankLedgerComponent>(station, out var component))
+        if (!TryGetOnlineLedger(ResolveTerminalStation(terminal, actor), out ledger))
         {
             ShowBankInteractionResult(terminal, actor, "bank-offline-short");
             return false;
         }
 
-        if (!TryResolveBankCard(station, card, out account))
+        if (!TryResolveBankCard(ledger.Owner, card, out account))
         {
             ShowBankInteractionResult(terminal, actor, "bank-card-invalid");
             return false;
         }
 
-        ledger = (station, component);
         return true;
     }
 
@@ -185,7 +208,7 @@ public sealed partial class StationBankSystem
                 ClosePersonalSession(terminal, open);
 
             _popup.PopupEntity(Loc.GetString("bank-tap-paid"), terminal, actor);
-            RefreshStationConsoles(ledger.Owner);
+            QueueStationRefresh(ledger.Owner);
         }
         else
             ShowBankInteractionResult(terminal, actor, status);
@@ -193,8 +216,13 @@ public sealed partial class StationBankSystem
 
     private void OnPaymentManagementVerb(Entity<PersonalBankTerminalComponent> terminal, ref GetVerbsEvent<InteractionVerb> args)
     {
-        if (terminal.Comp.Mode != PersonalBankMode.Payment || !args.CanAccess || !args.CanInteract ||
-            args.Using is not { } item || !TryGetHeldPaymentCard(args.User, item, out _))
+        if (terminal.Comp.Mode != PersonalBankMode.Payment)
+            return;
+
+        if (!args.CanAccess || !args.CanInteract)
+            return;
+
+        if (args.Using is not { } item || !TryGetHeldPaymentCard(args.User, item, out _))
             return;
 
         var actor = args.User;
@@ -254,10 +282,13 @@ public sealed partial class StationBankSystem
             return;
         }
 
-        if (terminal.Comp.Mode != PersonalBankMode.Payment || ResolveTerminalStation(terminal, args.Examiner) is not { } station ||
-            !InvoiceActive(terminal.Comp, station) || !_bankPowerCell.HasCharge(terminal.Owner, 1) || !IsOnline(station) ||
-            !TryComp<StationBankLedgerComponent>(station, out var ledger) ||
-            !ledger.Accounts.TryGetValue(terminal.Comp.InvoiceTarget, out var recipient))
+        if (terminal.Comp.Mode != PersonalBankMode.Payment || !_bankPowerCell.HasCharge(terminal.Owner, PaymentCharge))
+            return;
+
+        if (ResolveTerminalStation(terminal, args.Examiner) is not { } station || !InvoiceActive(terminal.Comp, station))
+            return;
+
+        if (!TryGetOnlineLedger(station, out var ledger) || !ledger.Comp.Accounts.TryGetValue(terminal.Comp.InvoiceTarget, out var recipient))
             return;
 
         args.PushText(Loc.GetString("bank-pos-examine-invoice", ("name", recipient.Name), ("amount", terminal.Comp.InvoiceAmount)));

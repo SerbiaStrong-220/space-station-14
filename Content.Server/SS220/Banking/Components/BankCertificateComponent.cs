@@ -13,6 +13,12 @@ public sealed partial class BankCertificateComponent : Component
     [DataField(required: true)]
     public int Amount;
 
+    /// <summary>
+    /// A cosmetic counterfeit with the same displayed face value, but no redeemable funds.
+    /// </summary>
+    [DataField]
+    public bool Counterfeit;
+
     [DataField]
     public bool Redeemed;
 }

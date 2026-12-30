@@ -22,15 +22,22 @@ public sealed partial class StationBankSystem
 
     private string Deposit(Entity<StationBankLedgerComponent> ledger, EntityUid terminal, EntityUid actor, BankAccount account, EntityUid used)
     {
-        if (!_hands.TryGetActiveItem(actor, out var item) || item != used || TerminatingOrDeleted(item.Value) || EntityManager.IsQueuedForDeletion(item.Value) ||
-            !_actionBlocker.CanUseHeldEntity(actor, item.Value))
+        if (_hands.GetActiveItem(actor) != used || !IsBankEntityAvailable(used))
             return "bank-cash-required";
 
-        if (HasComp<BankCertificateComponent>(item.Value))
-            return RedeemCertificate(ledger, terminal, actor, account.Id, GetNetEntity(item.Value));
+        if (!_actionBlocker.CanUseHeldEntity(actor, used))
+            return "bank-cash-required";
 
-        if (!HasComp<CashComponent>(item.Value) || !TryComp<StackComponent>(item.Value, out var stack) ||
-            stack.Unlimited || stack.StackTypeId != RealCredits || stack.Count <= 0 || stack.Count > _bankStacks.GetMaxCount(stack))
+        if (HasComp<BankCertificateComponent>(used))
+            return RedeemCertificate(ledger, terminal, actor, account.Id, GetNetEntity(used));
+
+        if (!HasComp<CashComponent>(used) || !TryComp<StackComponent>(used, out var stack))
+            return "bank-cash-invalid";
+
+        if (stack.Unlimited || stack.StackTypeId != RealCredits)
+            return "bank-cash-invalid";
+
+        if (stack.Count <= 0 || stack.Count > _bankStacks.GetMaxCount(stack))
             return "bank-cash-invalid";
 
         var amount = stack.Count;
@@ -38,7 +45,7 @@ public sealed partial class StationBankSystem
             return "bank-balance-limit";
 
         // The entire physical stack must be consumed by the native stack system before crediting it.
-        if (!_bankStacks.TryUse((item.Value, stack), amount))
+        if (!_bankStacks.TryUse((used, stack), amount))
             return "bank-cash-invalid";
 
         account.Balance += amount;
@@ -67,7 +74,10 @@ public sealed partial class StationBankSystem
 
     private bool InvoiceActive(PersonalBankTerminalComponent terminal, EntityUid station)
     {
-        return terminal.InvoiceAmount > 0 && terminal.InvoiceStation == station && _timing.CurTime < terminal.InvoiceExpiry;
+        if (terminal.InvoiceAmount <= 0 || terminal.InvoiceStation != station)
+            return false;
+
+        return _timing.CurTime < terminal.InvoiceExpiry;
     }
 
     private string SetInvoice(Entity<StationBankLedgerComponent> ledger, Entity<PersonalBankTerminalComponent> terminal,
@@ -84,8 +94,14 @@ public sealed partial class StationBankSystem
         if (!ledger.Comp.Accounts.TryGetValue(destination, out var recipient) || recipient.Frozen)
             return "bank-account-missing";
 
-        if (recipient != creator && (recipient.Kind == BankAccountKind.Personal || session.Card is not { } card || !CanInvoiceDepartment(card, recipient.Id)))
-            return "bank-invoice-destination-denied";
+        if (recipient != creator)
+        {
+            if (recipient.Kind == BankAccountKind.Personal || session.Card is not { } card)
+                return "bank-invoice-destination-denied";
+
+            if (!CanInvoiceDepartment(card, recipient.Id))
+                return "bank-invoice-destination-denied";
+        }
 
         terminal.Comp.InvoiceTarget = recipient.Id;
         terminal.Comp.InvoiceCreator = creator.Id;
@@ -133,6 +149,13 @@ public sealed partial class StationBankSystem
             return "bank-invoice-missing";
 
         var destination = terminal.Comp.InvoiceTarget;
+        if (payer.Id == destination)
+            return "bank-same-account";
+
+        // The card and exact invoice have been validated by the tap or confirmation handler.
+        if (!_bankPowerCell.TryUseCharge(terminal.Owner, PaymentCharge))
+            return "power-cell-insufficient";
+
         var amount = terminal.Comp.InvoiceAmount;
         var result = Transfer(ledger, terminal, actor, payer.Id, destination, amount, BankOperation.Payment);
         if (result != "bank-operation-success")

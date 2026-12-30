@@ -11,34 +11,48 @@ namespace Content.Shared.SS220.Banking;
 [Prototype]
 public sealed partial class BankPayrollPrototype : IPrototype
 {
-    [IdDataField] public string ID { get; private set; } = default!;
-    [DataField] public int Reserve = 500000;
-    [DataField] public Dictionary<string, int> Grants = new();
-    [DataField] public Dictionary<ProtoId<JobPrototype>, int> Salaries = new();
-    [DataField] public HashSet<ProtoId<JobPrototype>> CargoJobs = new();
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField]
+    public int Reserve = 500000;
+
+    [DataField]
+    public Dictionary<string, int> Grants = [];
+
+    [DataField]
+    public Dictionary<ProtoId<JobPrototype>, int> Salaries = [];
+
+    [DataField]
+    public HashSet<ProtoId<JobPrototype>> CargoJobs = [];
 
     /// <summary>
     /// Opening assets as a percentage of one base salary, before random variation.
     /// </summary>
-    [DataField] public int StartingAssetsPercent = 100;
+    [DataField]
+    public int StartingAssetsPercent = 100;
 
     /// <summary>
     /// Symmetric random percentage applied to opening assets, including both endpoints.
     /// </summary>
-    [DataField] public int StartingAssetsVariationPercent = 20;
+    [DataField]
+    public int StartingAssetsVariationPercent = 20;
 
     /// <summary>
     /// Minimum base used for opening assets of employees funded by the variable cargo wage.
     /// </summary>
-    [DataField] public int StartingAssetsCargoMinimum = 100;
+    [DataField]
+    public int StartingAssetsCargoMinimum = 100;
 
     /// <summary>
     /// Maximum share of the initial payroll fund available for opening assets; protects the same share for wages.
     /// </summary>
-    [DataField] public int StartingAssetsBudgetPercent = 10;
+    [DataField]
+    public int StartingAssetsBudgetPercent = 10;
 
     /// <summary>
     /// Thousandths of the current available cargo budget per employee, before multiplier.
     /// </summary>
-    [DataField] public int CargoPermille = 1;
+    [DataField]
+    public int CargoPermille = 1;
 }

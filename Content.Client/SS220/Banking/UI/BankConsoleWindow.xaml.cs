@@ -8,6 +8,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Utility;
+using Robust.Shared.Timing;
 
 namespace Content.Client.SS220.Banking.UI;
 
@@ -15,12 +16,23 @@ namespace Content.Client.SS220.Banking.UI;
 public sealed partial class BankConsoleWindow : FancyWindow
 {
     private const int PageSize = 20;
+    private const float PageRetryInterval = 0.3f;
+    private const float OperationResponseTimeout = 2f;
+    private const float OperationCooldown = 0.55f;
     private BankPage _page;
     private string _filter = "";
     private int _offset;
     private int _token;
     private bool _online;
     private string _pin = "";
+    private long _stationContextVersion;
+    private long _nextPageRequest;
+    private long _acceptedPageRequest;
+    private BankPageRequest? _pendingPage;
+    private float _pageRetry;
+    private float _operationWait;
+    private int? _pendingOperationToken;
+    private bool _pendingCreate;
 
     public event Action<BoundUserInterfaceMessage>? OnRequest;
 
@@ -39,7 +51,13 @@ public sealed partial class BankConsoleWindow : FancyWindow
                 Request(BankPage.Accounts, 0, Search.Text);
         };
 
-        RefreshButton.OnPressed += _ => Request(_page, _offset, _filter);
+        RefreshButton.OnPressed += _ =>
+        {
+            if (_pendingPage is { } pending)
+                Request(pending.Page, pending.Offset, pending.Filter);
+            else
+                Request(_page, _offset, _filter);
+        };
         SearchButton.OnPressed += _ => Request(BankPage.Accounts, 0, Search.Text);
         Search.OnTextEntered += _ => Request(BankPage.Accounts, 0, Search.Text);
         BackButton.OnPressed += _ => Request(BankPage.Accounts, 0, Search.Text);
@@ -65,7 +83,6 @@ public sealed partial class BankConsoleWindow : FancyWindow
         CreateButton.OnPressed += _ =>
         {
             Operate(BankOperation.Create, NewId.Text, NewName.Text, pin: _pin);
-            ResetPin();
         };
         ClearPin.OnPressed += _ => ResetPin();
 
@@ -75,12 +92,12 @@ public sealed partial class BankConsoleWindow : FancyWindow
             var button = new Button { Text = digit, MinWidth = 48, MinHeight = 38 };
             button.OnPressed += _ =>
             {
-                if (_pin.Length >= BankingCredentials.PinDigits)
+                if (_pendingOperationToken != null || _pin.Length >= BankingCredentials.PinDigits)
                     return;
 
                 _pin += digit;
                 PinDisplay.Text = new string('*', _pin.Length).PadRight(BankingCredentials.PinDigits, '_');
-                CreateButton.Disabled = !_online || _pin.Length != BankingCredentials.PinDigits;
+                UpdateOperationButtons();
             };
             PinPad.AddChild(button);
         }
@@ -97,21 +114,80 @@ public sealed partial class BankConsoleWindow : FancyWindow
         CreateButton.Disabled = true;
     }
 
-    private void Navigate(int delta) => Request(_page, Math.Max(0, _offset + delta), _filter);
+    private void Navigate(int delta)
+    {
+        var page = _pendingPage?.Page ?? _page;
+        var offset = _pendingPage?.Offset ?? _offset;
+        var filter = _pendingPage?.Filter ?? _filter;
+        Request(page, (int) Math.Clamp((long) offset + delta, 0, int.MaxValue), filter);
+    }
 
     private void Request(BankPage page, int offset, string filter)
     {
-        _page = page;
-        _offset = offset;
-        _filter = filter;
-        OnRequest?.Invoke(new BankPageRequest(page, offset, filter));
+        if (filter.Length > 64)
+        {
+            OperationStatus.Text = Loc.GetString("bank-invalid-operation");
+            return;
+        }
+
+        if (_stationContextVersion == 0)
+            return;
+
+        // Coalesce rapid navigation to the newest desired page. Only read requests are retried.
+        _pendingPage = new BankPageRequest(page, offset, filter, ++_nextPageRequest, _stationContextVersion);
+        UpdateOperationButtons();
+        SendPendingPage();
+    }
+
+    private void SendPendingPage()
+    {
+        if (_pendingPage == null || _pageRetry > 0)
+            return;
+
+        _pageRetry = PageRetryInterval;
+        OnRequest?.Invoke(_pendingPage);
+    }
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+        _pageRetry = Math.Max(0, _pageRetry - args.DeltaSeconds);
+        SendPendingPage();
+
+        if (_operationWait <= 0)
+            return;
+
+        _operationWait = Math.Max(0, _operationWait - args.DeltaSeconds);
+        if (_operationWait > 0)
+            return;
+
+        // Never repeat a mutating operation; retain the entered PIN on an unacknowledged request.
+        if (_pendingOperationToken != null)
+        {
+            _pendingOperationToken = null;
+            _pendingCreate = false;
+            OperationStatus.Text = Loc.GetString("bank-operation-wait");
+        }
+
+        UpdateOperationButtons();
     }
 
     private void Operate(BankOperation operation, string source = "", string target = "", int amount = 0, string pin = "")
     {
-        if (!_online || _token == 0)
+        if (!_online || _token == 0 || _pendingPage != null)
             return;
 
+        if (_operationWait > 0 || _pendingOperationToken != null)
+        {
+            OperationStatus.Text = Loc.GetString("bank-operation-wait");
+            return;
+        }
+
+        OperationStatus.Text = "";
+        _pendingOperationToken = _token;
+        _pendingCreate = operation == BankOperation.Create;
+        _operationWait = OperationResponseTimeout;
+        UpdateOperationButtons();
         OnRequest?.Invoke(new BankOperationRequest(_token, operation, source, target, amount, pin));
     }
 
@@ -120,21 +196,90 @@ public sealed partial class BankConsoleWindow : FancyWindow
         _online = online;
         ConnectionStatus.Text = Loc.GetString(online ? "bank-online" : "bank-offline-short");
         ConnectionStatus.FontColorOverride = online ? Color.White : Color.OrangeRed;
-        TransferButton.Disabled = FreezeButton.Disabled = UnfreezeButton.Disabled = !online;
-        CreateButton.Disabled = !online || _pin.Length != BankingCredentials.PinDigits;
-        PrintButton.Disabled = RedeemButton.Disabled = RevokeCardButton.Disabled = !online;
+        UpdateOperationButtons();
+    }
+
+    private void UpdateOperationButtons()
+    {
+        var canOperate = _online && _pendingPage == null && _pendingOperationToken == null && _operationWait <= 0;
+        TransferButton.Disabled = FreezeButton.Disabled = UnfreezeButton.Disabled = !canOperate;
+        CreateButton.Disabled = !canOperate || _pin.Length != BankingCredentials.PinDigits;
+        PrintButton.Disabled = RedeemButton.Disabled = RevokeCardButton.Disabled = !canOperate;
+    }
+
+    private void ResetStationContext(long contextVersion)
+    {
+        _stationContextVersion = contextVersion;
+        _acceptedPageRequest = 0;
+        _pendingPage = null;
+        _pendingOperationToken = null;
+        _pendingCreate = false;
+        _operationWait = 0;
+        _pageRetry = 0;
+        _page = BankPage.Accounts;
+        _offset = 0;
+        _filter = "";
+        Search.Text = SourceAccount.Text = TargetAccount.Text = TransferAmount.Text = "";
+        NewId.Text = NewName.Text = "";
+        AccountRows.RemoveAllChildren();
+        AuditRows.RemoveAllChildren();
+        AccountRange.Text = AuditRange.Text = "";
+        ResetPin();
     }
 
     public void SetView(BankPageMessage view)
     {
-        _token = view.Token;
-        SetOnline(view.Online);
-        OperationStatus.Text = string.IsNullOrEmpty(view.Status) || view.Status == "bank-offline" ? "" : Loc.GetString(view.Status);
-
-        if (view.Page != _page || Tabs.CurrentTab == 1)
+        if (view.StationContextVersion < _stationContextVersion)
             return;
 
+        var contextChanged = view.StationContextVersion != _stationContextVersion;
+        if (contextChanged)
+            ResetStationContext(view.StationContextVersion);
+
+        if (view.AcceptedPageRequest < _acceptedPageRequest)
+            return;
+
+        if (_pendingOperationToken is { } pendingToken && pendingToken != view.Token)
+        {
+            _pendingOperationToken = null;
+            _operationWait = OperationCooldown;
+            if (_pendingCreate)
+                ResetPin();
+            _pendingCreate = false;
+        }
+
+        _token = view.Token;
+        SetOnline(view.Online);
+        if (contextChanged || !view.Online)
+            OperationStatus.Text = "";
+        else if (!string.IsNullOrEmpty(view.Status))
+            OperationStatus.Text = Loc.GetString(view.Status);
+
+        if (contextChanged && Tabs.CurrentTab == 2)
+        {
+            Request(BankPage.Audit, 0, "");
+            return;
+        }
+
+        if (_pendingPage is { } pending)
+        {
+            if (view.AcceptedPageRequest != pending.RequestId || view.Page != pending.Page)
+                return;
+
+            _filter = pending.Filter;
+            _pendingPage = null;
+            UpdateOperationButtons();
+        }
+
+        _acceptedPageRequest = view.AcceptedPageRequest;
+        _page = view.Page;
         _offset = view.Offset;
+        if (Tabs.CurrentTab == 1)
+            return;
+
+        if ((Tabs.CurrentTab == 2) != (view.Page == BankPage.Audit))
+            return;
+
         var range = Loc.GetString("bank-page-range",
             ("start", Math.Min((long) view.Offset + 1, view.Total)),
             ("end", Math.Min((long) view.Offset + PageSize, view.Total)), ("total", view.Total));

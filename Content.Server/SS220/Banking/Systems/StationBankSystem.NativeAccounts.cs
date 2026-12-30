@@ -4,6 +4,7 @@ using Content.Server.SS220.Banking.Components;
 using Content.Server.SS220.Banking.Events;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
+using Content.Shared.Database;
 using Content.Shared.SS220.Banking;
 using Robust.Shared.Prototypes;
 
@@ -22,6 +23,7 @@ public sealed partial class StationBankSystem
     ];
 
     private readonly HashSet<EntityUid> _nativeBalanceChanges = [];
+    private readonly Dictionary<(EntityUid Station, ProtoId<CargoAccountPrototype> Account), long> _rejectedNativeRevenue = [];
 
     private static bool IsReservedAccountId(string id)
     {
@@ -43,7 +45,47 @@ public sealed partial class StationBankSystem
         SubscribeLocalEvent<BankBalanceUpdatedEvent>(OnNativeBalanceUpdated);
         SubscribeLocalEvent<StationBankLedgerComponent, NativeBudgetUseAttemptEvent>(OnNativeBudgetUseAttempt);
         SubscribeLocalEvent<StationBankLedgerComponent, NativeBudgetOperationCompletedEvent>(OnNativeBudgetOperationCompleted);
+        SubscribeLocalEvent<StationBankLedgerComponent, NativeBankBalanceLimitEvent>(OnNativeBankBalanceLimit);
+        SubscribeLocalEvent<StationBankLedgerComponent, NativeBankRevenueRejectedEvent>(OnNativeBankRevenueRejected);
         SubscribeLocalEvent<StationBankAccountComponent, ComponentStartup>(OnNativeAccountStartup);
+    }
+
+    private void OnNativeBankBalanceLimit(Entity<StationBankLedgerComponent> ledger, ref NativeBankBalanceLimitEvent args)
+    {
+        if (ledger.Comp.BankingInstalled)
+            args.MaximumBalance = MaxBalance;
+    }
+
+    private void OnNativeBankRevenueRejected(Entity<StationBankLedgerComponent> ledger, ref NativeBankRevenueRejectedEvent args)
+    {
+        if (!ledger.Comp.BankingInstalled || args.Amount <= 0)
+            return;
+
+        args.Handled = true;
+        var key = (ledger.Owner, args.Account);
+        var previous = _rejectedNativeRevenue.GetValueOrDefault(key);
+        _rejectedNativeRevenue[key] = previous > long.MaxValue - args.Amount ? long.MaxValue : previous + args.Amount;
+        _nativeBalanceChanges.Add(ledger.Owner);
+    }
+
+    private void FlushRejectedNativeRevenue()
+    {
+        foreach (var ((station, accountId), amount) in _rejectedNativeRevenue)
+        {
+            if (TerminatingOrDeleted(station) || !TryComp<StationBankLedgerComponent>(station, out var ledger))
+                continue;
+
+            var bank = (station, ledger);
+            var account = FindLinkedAccount(bank, accountId);
+            var rejected = (int) Math.Min(amount, int.MaxValue);
+            SystemAudit(bank, BankOperation.NativeRevenueRejected, Loc.GetString("bank-native-revenue"),
+                account?.Id ?? accountId.Id, rejected, target: account);
+            if (amount > int.MaxValue)
+                _adminLog.Add(LogType.Action, LogImpact.Medium,
+                    $"Native bank account {accountId} on {ToPrettyString(station)} rejected {amount} credits in this batch (ledger amount capped at {int.MaxValue}).");
+        }
+
+        _rejectedNativeRevenue.Clear();
     }
 
     private void OnNativeBudgetUseAttempt(Entity<StationBankLedgerComponent> ledger, ref NativeBudgetUseAttemptEvent args)
@@ -130,13 +172,14 @@ public sealed partial class StationBankSystem
 
     private void RefreshNativeBalances()
     {
+        FlushRejectedNativeRevenue();
         foreach (var station in _nativeBalanceChanges)
         {
             if (TerminatingOrDeleted(station) || !TryComp<StationBankLedgerComponent>(station, out var ledger))
                 continue;
 
             EnsureNativeAccountLinks((station, ledger));
-            RefreshStationConsoles(station);
+            QueueStationRefresh(station);
         }
 
         _nativeBalanceChanges.Clear();
@@ -215,9 +258,8 @@ public sealed partial class StationBankSystem
         if (nativeSource is { } from && nativeTarget is { } to)
         {
             // The native API applies the entire distribution before dirtying and emitting its balance event.
-            _cargo.UpdateBankAccount((ledger.Owner, native), amount,
-                new Dictionary<ProtoId<CargoAccountPrototype>, double> { [from] = -1, [to] = 1 });
-            return true;
+            return _cargo.TryApplyBankDeltas((ledger.Owner, native),
+                new Dictionary<ProtoId<CargoAccountPrototype>, long> { [from] = -amount, [to] = amount });
         }
 
         if (nativeSource is { } debit)

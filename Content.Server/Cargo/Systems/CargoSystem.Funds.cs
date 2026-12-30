@@ -49,7 +49,7 @@ public sealed partial class CargoSystem
         }
 
         ent.Comp.NextAccountActionTime = Timing.CurTime + ent.Comp.AccountActionDelay;
-        //SS220-station-economy-integration begin
+        //SS220-station-economy begin
         if (!CanUseStationBankFunds(station, args.Actor, ent.Comp.Account, args.Account, args.Amount))
         {
             PlayDenySound(ent, ent.Comp);
@@ -64,25 +64,30 @@ public sealed partial class CargoSystem
             if (!TryGetAccount((station, bank), target, out var balance) || (long) balance + args.Amount > int.MaxValue)
                 return;
 
-            UpdateBankAccount((station, bank), args.Amount,
-                new Dictionary<ProtoId<CargoAccountPrototype>, double>
-                {
-                    [ent.Comp.Account] = -1,
-                    [target] = 1
-                });
+            var deltas = new Dictionary<ProtoId<CargoAccountPrototype>, long>
+            {
+                [ent.Comp.Account] = -args.Amount,
+                [target] = args.Amount,
+            };
+            if (!TryApplyBankDeltas((station, bank), deltas))
+                return;
         }
         else
         {
-            UpdateBankAccount((station, bank), -args.Amount, ent.Comp.Account);
+            if (!TryAdjustBankAccount((station, bank), ent.Comp.Account, -args.Amount))
+                return;
+
             if (!TryDispenseStationCash(ent, args.Amount))
             {
-                UpdateBankAccount((station, bank), args.Amount, ent.Comp.Account);
+                if (!TryRestoreBankBalanceAfterFailedPayout((station, bank), ent.Comp.Account, sourceBalance, args.Amount))
+                    Log.Error($"Failed to restore {args.Amount} credits after an unsuccessful native cash payout on {ToPrettyString(station)}.");
+
                 ConsolePopup(args.Actor, Loc.GetString("bank-invalid-operation"));
                 PlayDenySound(ent, ent.Comp);
                 return;
             }
         }
-        //SS220-station-economy-integration end
+        //SS220-station-economy end
         _audio.PlayPvs(ApproveSound, ent);
 
         var tryGetIdentityShortInfoEvent = new TryGetIdentityShortInfoEvent(ent, args.Actor);
@@ -91,10 +96,10 @@ public sealed partial class CargoSystem
         var ourAccount = _protoMan.Index(ent.Comp.Account);
         if (args.Account == null)
         {
-            //SS220-station-economy-integration begin
+            //SS220-station-economy begin
             RecordNativeBudgetOperation(station, ent, args.Actor, BankOperation.Withdraw, args.Amount,
                 source: ent.Comp.Account, targetLabel: Loc.GetString("bank-paper-cash"));
-            //SS220-station-economy-integration end
+            //SS220-station-economy end
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
@@ -109,10 +114,10 @@ public sealed partial class CargoSystem
         else
         {
             var otherAccount = _protoMan.Index(args.Account.Value);
-            //SS220-station-economy-integration begin
+            //SS220-station-economy begin
             RecordNativeBudgetOperation(station, ent, args.Actor, BankOperation.Transfer, args.Amount,
                 source: ent.Comp.Account, target: args.Account.Value);
-            //SS220-station-economy-integration end
+            //SS220-station-economy end
 
             if (!_emag.CheckFlag(ent, EmagType.Interaction))
             {
@@ -157,14 +162,19 @@ public sealed partial class CargoSystem
         var differs = false;
         foreach (var (account, percent) in args.Percents)
         {
-            //SS220-station-economy-integration begin
-            if (percent is < 0 or > 100 || !_allowPrimaryAccountAllocation && account == bank.PrimaryAccount ||
-                !bank.RevenueDistribution.TryGetValue(account, out var previous))
+            //SS220-station-economy begin
+            if (percent is < 0 or > 100)
                 return;
 
-            if (percent != (int) Math.Round(previous * 100))
+            if (!_allowPrimaryAccountAllocation && account == bank.PrimaryAccount)
+                return;
+
+            if (!bank.RevenueDistribution.TryGetValue(account, out var previous))
+                return;
+            //SS220-station-economy end
+
+            if (percent != (int) Math.Round(previous * 100)) //SS220-station-economy
                 differs = true;
-            //SS220-station-economy-integration end
         }
         differs = differs || args.PrimaryCut != bank.PrimaryCut || args.LockboxCut != bank.LockboxCut;
 

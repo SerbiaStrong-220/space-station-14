@@ -103,7 +103,7 @@ public sealed partial class StationBankSystem
             return false;
         SystemAudit(ledger, BankOperation.Funding, delta > 0 ? "NT" : target, delta > 0 ? target : "NT", Math.Abs(delta),
             source: delta < 0 ? account : null, target: delta > 0 ? account : null, operatorName: operatorName + ": " + reason);
-        RefreshStationConsoles(station);
+        QueueStationRefresh(station);
         return true;
     }
 
@@ -121,7 +121,7 @@ public sealed partial class StationBankSystem
         if (!TryMoveAccountFunds(ledger, sourceAccount, targetAccount, sourceBalance, targetBalance, amount))
             return false;
         SystemAudit(ledger, BankOperation.Transfer, source, target, amount, sourceAccount, targetAccount, operatorName + ": " + reason);
-        RefreshStationConsoles(station);
+        QueueStationRefresh(station);
         return true;
     }
 

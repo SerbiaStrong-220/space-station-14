@@ -28,6 +28,7 @@ public sealed partial class StationBankSystem
         _nextBankMaintenance = now + TimeSpan.FromSeconds(1);
         MaintainPersonalSessions();
         RefreshNativeBalances();
+        FlushStationRefreshes();
         if (_ticker.RunLevel != GameRunLevel.InRound)
             return;
 
@@ -95,7 +96,7 @@ public sealed partial class StationBankSystem
         ledger.Comp.PayrollReserve -= normalTotal;
         CreditPayroll(ledger, normal, "PAYROLL");
         CreditPayroll(ledger, cargo, "CARGO", cargoAccount);
-        RefreshStationConsoles(ledger.Owner);
+        QueueStationRefresh(ledger.Owner);
     }
 
     private static bool UsesCargoSalary(StationBankLedgerComponent ledger, BankPayrollPrototype config, ProtoId<JobPrototype> job)
@@ -133,11 +134,24 @@ public sealed partial class StationBankSystem
             return (int) total;
 
         var distributed = 0;
+        var remainders = new List<(PayrollEntry Entry, long Remainder)>(entries.Count);
         foreach (var entry in entries)
         {
-            entry.Amount = (int) ((long) entry.Amount * budget / total);
+            var weighted = (long) entry.Amount * budget;
+            entry.Amount = (int) (weighted / total);
             distributed += entry.Amount;
+            remainders.Add((entry, weighted % total));
         }
+
+        // The integer remainder is smaller than the employee count. Distribute it to the largest
+        // fractional shares so a depleted reserve cannot retain a permanently unpaid balance.
+        remainders.Sort((left, right) =>
+        {
+            var order = right.Remainder.CompareTo(left.Remainder);
+            return order != 0 ? order : StringComparer.Ordinal.Compare(left.Entry.Account.Id, right.Entry.Account.Id);
+        });
+        for (var i = 0; distributed < budget && i < remainders.Count; i++, distributed++)
+            remainders[i].Entry.Amount++;
 
         return distributed;
     }

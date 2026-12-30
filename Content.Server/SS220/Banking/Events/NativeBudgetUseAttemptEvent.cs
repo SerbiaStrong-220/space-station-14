@@ -9,8 +9,9 @@ namespace Content.Server.SS220.Banking.Events;
 /// <summary>
 /// Checks player-driven use of native station procurement accounts without coupling automatic revenue to bank power.
 /// </summary>
-public sealed class NativeBudgetUseAttemptEvent(ProtoId<CargoAccountPrototype>? source, ProtoId<CargoAccountPrototype>? target = null,
-    int creditAmount = 0) : EntityEventArgs
+[ByRefEvent]
+public struct NativeBudgetUseAttemptEvent(ProtoId<CargoAccountPrototype>? source, ProtoId<CargoAccountPrototype>? target = null,
+    int creditAmount = 0)
 {
     public readonly ProtoId<CargoAccountPrototype>? Source = source;
     public readonly ProtoId<CargoAccountPrototype>? Target = target;
@@ -21,10 +22,11 @@ public sealed class NativeBudgetUseAttemptEvent(ProtoId<CargoAccountPrototype>? 
 /// <summary>
 /// A successfully committed player interaction with the native budget service; never raised for passive income.
 /// </summary>
-public sealed class NativeBudgetOperationCompletedEvent(
+[ByRefEvent]
+public readonly struct NativeBudgetOperationCompletedEvent(
     EntityUid actor, EntityUid terminal, BankOperation operation, int amount,
     ProtoId<CargoAccountPrototype>? source, ProtoId<CargoAccountPrototype>? target,
-    string? sourceLabel, string? targetLabel) : EntityEventArgs
+    string? sourceLabel, string? targetLabel)
 {
     public readonly EntityUid Actor = actor;
     public readonly EntityUid Terminal = terminal;

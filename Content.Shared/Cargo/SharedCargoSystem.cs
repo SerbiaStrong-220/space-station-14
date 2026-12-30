@@ -1,6 +1,7 @@
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.HijackBeacon;
+using Content.Shared.SS220.Banking;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -34,8 +35,12 @@ public abstract class SharedCargoSystem : EntitySystem
         {
             foreach (var (account, cash) in comp.Accounts)
             {
-                comp.Accounts[account] = cash - args.Fine;
-                args.Total += args.Fine;
+                //SS220-station-economy begin
+                // Fines may create native debt, but cannot wrap an exhausted balance back to credit.
+                var fine = Math.Min(Math.Max(0L, args.Fine), (long) cash - int.MinValue);
+                comp.Accounts[account] = (int) (cash - fine);
+                args.Total = (int) Math.Min(int.MaxValue, (long) args.Total + fine);
+                //SS220-station-economy end
             }
 
             var ev = new BankBalanceUpdatedEvent(uid, comp.Accounts);
@@ -127,10 +132,16 @@ public abstract class SharedCargoSystem : EntitySystem
 
         var accounts = station.Comp.Accounts;
 
-        if (!accounts.ContainsKey(accountPrototypeId) && !createAccount)
+        //SS220-station-economy begin
+        if (!accounts.TryGetValue(accountPrototypeId, out var current) && !createAccount)
             return false;
 
-        accounts[accountPrototypeId] += money;
+        var result = (long) current + money;
+        if (result < int.MinValue || result > int.MaxValue || money > 0 && result > GetBankBalanceLimit(station))
+            return false;
+
+        accounts[accountPrototypeId] = (int) result;
+        //SS220-station-economy end
         var ev = new BankBalanceUpdatedEvent(station, station.Comp.Accounts);
         RaiseLocalEvent(station, ref ev, true);
 
@@ -162,8 +173,13 @@ public abstract class SharedCargoSystem : EntitySystem
 
         var accounts = station.Comp.Accounts;
 
-        if (!accounts.ContainsKey(accountPrototypeId) && !createAccount)
+        //SS220-station-economy begin
+        if (!accounts.TryGetValue(accountPrototypeId, out var current) && !createAccount)
             return false;
+
+        if (money > current && money > GetBankBalanceLimit(station))
+            return false;
+        //SS220-station-economy end
 
         accounts[accountPrototypeId] = money;
         var ev = new BankBalanceUpdatedEvent(station, station.Comp.Accounts);
@@ -206,20 +222,166 @@ public abstract class SharedCargoSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return;
 
-        foreach (var (account, percent) in accountDistribution)
+        //SS220-station-economy begin
+        var deltas = new Dictionary<ProtoId<CargoAccountPrototype>, long>();
+        if (!TryAccumulateBankDeltas(deltas, balanceAdded, accountDistribution))
         {
-            var accountBalancedAdded = (int)Math.Round(percent * balanceAdded);
-            ent.Comp.Accounts[account] += accountBalancedAdded;
+            Log.Warning($"Invalid native bank distribution on {ToPrettyString(ent)} for {balanceAdded} credits.");
+            return;
         }
+
+        // Automatic positive revenue is permitted even if the bank is offline. Deposit as much as fits;
+        // report the uncredited portion explicitly. Mixed debit/credit transfers must remain all-or-nothing.
+        if (balanceAdded > 0 && IsPositiveBankRevenue(deltas))
+        {
+            var limit = GetBankBalanceLimit(ent);
+            List<(ProtoId<CargoAccountPrototype> Account, long Amount)>? rejected = null;
+            foreach (var (account, delta) in deltas)
+            {
+                if (!ent.Comp.Accounts.TryGetValue(account, out var current))
+                {
+                    Log.Warning($"Unknown native bank account {account} on {ToPrettyString(ent)}.");
+                    return;
+                }
+
+                var accepted = Math.Min(delta, Math.Max(0L, (long) limit - current));
+                if (accepted == delta)
+                    continue;
+
+                (rejected ??= []).Add((account, delta - accepted));
+            }
+
+            if (rejected != null)
+            {
+                foreach (var (account, amount) in rejected)
+                    deltas[account] -= amount;
+            }
+
+            if (!TryApplyBankDeltas(ent, deltas, dirty))
+                return;
+
+            if (rejected != null)
+            {
+                foreach (var (account, amount) in rejected)
+                {
+                    var rejectedEvent = new NativeBankRevenueRejectedEvent(account, amount);
+                    RaiseLocalEvent(ent, ref rejectedEvent);
+                    if (!rejectedEvent.Handled)
+                        Log.Warning($"Native bank account {account} on {ToPrettyString(ent)} reached its limit; {amount} credits were not credited.");
+                }
+            }
+
+            return;
+        }
+
+        if (!TryApplyBankDeltas(ent, deltas, dirty))
+            Log.Warning($"Rejected native bank transaction on {ToPrettyString(ent)} for {balanceAdded} credits.");
+        //SS220-station-economy end
+    }
+
+    //SS220-station-economy begin
+    private static bool IsPositiveBankRevenue(Dictionary<ProtoId<CargoAccountPrototype>, long> deltas)
+    {
+        foreach (var delta in deltas.Values)
+        {
+            if (delta < 0)
+                return false;
+        }
+
+        return true;
+    }
+
+    protected int GetBankBalanceLimit(EntityUid station)
+    {
+        var ev = new NativeBankBalanceLimitEvent(int.MaxValue);
+        RaiseLocalEvent(station, ref ev);
+        return ev.MaximumBalance;
+    }
+
+    /// <summary>
+    /// Adds one native distribution to a batch using the original per-account rounding rules.
+    /// The caller discards the batch if any distribution fails validation.
+    /// </summary>
+    protected static bool TryAccumulateBankDeltas(Dictionary<ProtoId<CargoAccountPrototype>, long> deltas,
+        int amount, Dictionary<ProtoId<CargoAccountPrototype>, double> distribution)
+    {
+        foreach (var (account, percent) in distribution)
+        {
+            var rounded = Math.Round(percent * amount);
+            if (!double.IsFinite(rounded) || rounded < int.MinValue || rounded > int.MaxValue)
+                return false;
+
+            var delta = (long) rounded;
+            var previous = deltas.GetValueOrDefault(account);
+            if (delta > 0 && previous > long.MaxValue - delta || delta < 0 && previous < long.MinValue - delta)
+                return false;
+
+            deltas[account] = previous + delta;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Validates every account in a batch before changing any balances. Never silently clips a transfer or sale.
+    /// Balances which already exceed the current limit may be reduced but not increased.
+    /// </summary>
+    public bool TryApplyBankDeltas(Entity<StationBankAccountComponent?> ent,
+        IReadOnlyDictionary<ProtoId<CargoAccountPrototype>, long> deltas, bool dirty = true)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        var limit = GetBankBalanceLimit(ent);
+        var changed = false;
+        foreach (var (account, delta) in deltas)
+        {
+            if (!ent.Comp.Accounts.TryGetValue(account, out var current))
+                return false;
+
+            if (delta < (long) int.MinValue - current || delta > (long) int.MaxValue - current)
+                return false;
+
+            if (delta > 0 && (long) current + delta > limit)
+                return false;
+
+            changed |= delta != 0;
+        }
+
+        if (!changed)
+            return true;
+
+        foreach (var (account, delta) in deltas)
+            ent.Comp.Accounts[account] = (int) (ent.Comp.Accounts[account] + delta);
 
         var ev = new BankBalanceUpdatedEvent(ent, ent.Comp.Accounts);
         RaiseLocalEvent(ent, ref ev, true);
 
-        if (!dirty)
-            return;
+        if (dirty)
+            Dirty(ent);
 
-        Dirty(ent);
+        return true;
     }
+    /// <summary>
+    /// Rolls back a failed physical payout only if no intervening account mutation occurred.
+    /// The original balance may exceed today's bank limit if it predates installation.
+    /// </summary>
+    protected bool TryRestoreBankBalanceAfterFailedPayout(Entity<StationBankAccountComponent?> station,
+        ProtoId<CargoAccountPrototype> account, int originalBalance, int reservedAmount)
+    {
+        if (reservedAmount <= 0 || !Resolve(station, ref station.Comp))
+            return false;
+
+        if (!station.Comp.Accounts.TryGetValue(account, out var current) || current != (long) originalBalance - reservedAmount)
+            return false;
+
+        station.Comp.Accounts[account] = originalBalance;
+        var ev = new BankBalanceUpdatedEvent(station, station.Comp.Accounts);
+        RaiseLocalEvent(station, ref ev, true);
+        Dirty(station);
+        return true;
+    }
+    //SS220-station-economy end
 
     // SS220 Cargomoney command begin
     public void SetBankAccountBalance(
@@ -228,14 +390,8 @@ public abstract class SharedCargoSystem : EntitySystem
         ProtoId<CargoAccountPrototype> account,
         bool dirty = true)
     {
-        if (!Resolve(ent, ref ent.Comp))
-            return;
-
-        if (!ent.Comp.Accounts.ContainsKey(account))
-            return;
-
-        ent.Comp.Accounts[account] = 0;
-        UpdateBankAccount(ent, balance, account, dirty);
+        if (!TrySetBankAccount(ent, account, balance, dirty: dirty))
+            Log.Warning($"Rejected native account balance {balance} for {account} on {ToPrettyString(ent)}.");
     }
     // SS220 Cargomoney command end
 }

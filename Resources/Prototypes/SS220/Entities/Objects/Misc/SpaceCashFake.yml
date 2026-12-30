@@ -59,13 +59,11 @@
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
   price: 0.2
 
-# for shitspawn
+# Counterfeit certificate for the lobbying bundle, not redeemable cash.
 - type: entity
-  parent: SpaceCashFake
+  parent: BankCertificate
   id: SpaceCashFake50000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_1000
-  - type: Stack
-    count: 50000
+  - type: BankCertificate
+    amount: 50000
+    counterfeit: true

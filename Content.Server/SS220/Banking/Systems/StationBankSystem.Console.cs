@@ -28,6 +28,8 @@ public sealed partial class StationBankSystem
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private PopupSystem _popup = default!;
 
+    private readonly HashSet<EntityUid> _stationRefreshes = [];
+
     private void InitializeConsole()
     {
         SubscribeLocalEvent<BankConsoleComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt);
@@ -128,15 +130,8 @@ public sealed partial class StationBankSystem
 
     private static int NewToken() => RandomNumberGenerator.GetInt32(1, int.MaxValue);
 
-    private bool TryGetSession(Entity<BankConsoleComponent> ent, EntityUid actor, out BankConsoleSession session,
-        bool pageRequest = false)
+    private bool ValidateConsoleSession(Entity<BankConsoleComponent> ent, EntityUid actor, BankConsoleSession session)
     {
-        if (!ent.Comp.Sessions.TryGetValue(actor, out session!))
-            return false;
-
-        if (pageRequest && _timing.CurTime < session.NextPageRequest)
-            return false;
-
         if (_ui.IsUiOpen(ent.Owner, BankingUiKey.Key, actor) && CanUse(ent, actor))
         {
             if (!UpdateConsoleStation(session, _station.GetOwningStation(ent.Owner)))
@@ -158,6 +153,8 @@ public sealed partial class StationBankSystem
 
         session.Station = station;
         session.Token = NewToken();
+        session.StationContextVersion++;
+        session.AcceptedPageRequest = 0;
         session.Page = BankPage.Accounts;
         session.Offset = 0;
         session.Filter = "";
@@ -166,36 +163,50 @@ public sealed partial class StationBankSystem
 
     private void OnPage(Entity<BankConsoleComponent> ent, ref BankPageRequest args)
     {
-        if (!TryGetSession(ent, args.Actor, out var session, pageRequest: true))
+        if (args.UiKey is not BankingUiKey.Key || !ent.Comp.Sessions.TryGetValue(args.Actor, out var session))
+            return;
+
+        if (_timing.CurTime < session.NextPageRequest)
             return;
 
         session.NextPageRequest = _timing.CurTime + TimeSpan.FromSeconds(0.15);
-        if (!Enum.IsDefined(args.Page) || args.Offset < 0 || args.Filter == null || args.Filter.Length > 64)
+        if (!Enum.IsDefined(args.Page) || args.Offset < 0 || args.Filter is not { Length: <= 64 })
             return;
+
+        if (args.RequestId < session.AcceptedPageRequest || args.RequestId < 0)
+            return;
+
+        if (!ValidateConsoleSession(ent, args.Actor, session))
+            return;
+
+        // The initial request may be sent before the client receives the session context.
+        if (args.StationContextVersion != 0 && args.StationContextVersion != session.StationContextVersion)
+        {
+            SendPage(ent, args.Actor, session);
+            return;
+        }
 
         session.Page = args.Page;
         session.Offset = args.Offset;
         session.Filter = args.Filter;
+        session.AcceptedPageRequest = args.RequestId;
 
         SendPage(ent, args.Actor, session);
     }
 
     private void OnOperation(Entity<BankConsoleComponent> ent, ref BankOperationRequest args)
     {
-        if (!TryGetSession(ent, args.Actor, out var session))
+        if (args.UiKey is not BankingUiKey.Key || !ent.Comp.Sessions.TryGetValue(args.Actor, out var session))
             return;
 
-        if (session.Token != args.Token)
+        if (session.Token != args.Token || _timing.CurTime < session.NextOperation)
             return;
 
-        if (_timing.CurTime < session.NextOperation)
-        {
-            SendPage(ent, args.Actor, session, "bank-operation-wait");
+        session.NextOperation = _timing.CurTime + TimeSpan.FromSeconds(0.5);
+        if (!ValidateConsoleSession(ent, args.Actor, session))
             return;
-        }
 
         session.Token = NewToken();
-        session.NextOperation = _timing.CurTime + TimeSpan.FromSeconds(0.5);
 
         if (session.Station is not { } station || !IsOnline(station))
         {
@@ -228,7 +239,7 @@ public sealed partial class StationBankSystem
                 $"Bank management request {args.Operation} rejected ({status}) for {ToPrettyString(args.Actor):actor} at {ToPrettyString(ent):terminal}");
 
         if (status is "bank-operation-success" or "bank-report-printed")
-            RefreshStationConsoles(station, exceptConsole: ent, exceptActor: args.Actor);
+            QueueStationRefresh(station);
     }
 
     private void SendPage(EntityUid console, EntityUid actor, BankConsoleSession session, string status = "")
@@ -246,7 +257,8 @@ public sealed partial class StationBankSystem
         if (resolvedLedger is not { } ledger)
         {
             _ui.ServerSendUiMessage(console, BankingUiKey.Key,
-                new BankPageMessage(false, session.Token, session.Page, 0, 0, [], [], "bank-offline"), actor);
+                new BankPageMessage(false, session.Token, session.Page, 0, 0, [], [], "bank-offline",
+                    session.StationContextVersion, session.AcceptedPageRequest), actor);
             return;
         }
 
@@ -289,7 +301,24 @@ public sealed partial class StationBankSystem
         }
 
         _ui.ServerSendUiMessage(console, BankingUiKey.Key,
-            new BankPageMessage(true, session.Token, session.Page, session.Offset, total, accounts.ToArray(), audit.ToArray(), status), actor);
+            new BankPageMessage(true, session.Token, session.Page, session.Offset, total, accounts.ToArray(), audit.ToArray(), status,
+                session.StationContextVersion, session.AcceptedPageRequest), actor);
+    }
+
+    private void QueueStationRefresh(EntityUid station)
+    {
+        _stationRefreshes.Add(station);
+    }
+
+    private void FlushStationRefreshes()
+    {
+        foreach (var station in _stationRefreshes)
+        {
+            if (!TerminatingOrDeleted(station))
+                RefreshStationConsoles(station);
+        }
+
+        _stationRefreshes.Clear();
     }
 
     private void RefreshStationConsoles(EntityUid station, EntityUid? changedGrid = null,

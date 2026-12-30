@@ -314,12 +314,22 @@ public sealed partial class StationBankSystem
         string targetId, int amount, BankAccount? source = null, BankAccount? target = null, string? operatorName = null)
     {
         var actor = Loc.GetString(operatorName == null ? "bank-nt-source" : "bank-central-command");
-        var sourceLabel = operation == BankOperation.Administration
-            ? Loc.GetString("bank-operation-administration")
-            : sourceId;
-        var targetLabel = operation == BankOperation.Administration
-            ? (_prototypes.TryIndex<JobPrototype>(targetId, out var job) ? Loc.GetString(job.Name) : "")
-            : targetId;
+        var sourceLabel = sourceId;
+        var targetLabel = targetId;
+        if (operation == BankOperation.Administration)
+        {
+            sourceLabel = Loc.GetString($"bank-policy-{sourceId}");
+            var jobName = _prototypes.TryIndex<JobPrototype>(targetId, out var job) ? Loc.GetString(job.Name) : "";
+            targetLabel = sourceId switch
+            {
+                "rate" => Loc.GetString("bank-policy-job-rate", ("job", jobName), ("rate", amount)),
+                "reset-rate" => jobName,
+                "multiplier" => Loc.GetString("bank-policy-percent", ("value", amount)),
+                "cargo-permille" => Loc.GetString("bank-policy-permille", ("value", amount)),
+                "pause" => Loc.GetString(amount == 1 ? "bank-policy-paused" : "bank-policy-resumed"),
+                _ => ""
+            };
+        }
         var entry = new BankAuditView(ledger.Comp.Audit.Count + 1, _ticker.RoundDuration(), operation, actor,
             Loc.GetString("bank-system-terminal"), sourceLabel, targetLabel, operation == BankOperation.Administration ? 0 : amount);
         AppendAudit(ledger, entry, source, target);

@@ -34,7 +34,7 @@ public sealed partial class CargoSystem
         ProtoId<CargoAccountPrototype>? target = null, int creditAmount = 0)
     {
         var attempt = new NativeBudgetUseAttemptEvent(source, target, creditAmount);
-        RaiseLocalEvent(station, attempt);
+        RaiseLocalEvent(station, ref attempt);
         if (attempt.Rejection is not { } reason)
             return true;
 
@@ -46,7 +46,8 @@ public sealed partial class CargoSystem
         int amount, ProtoId<CargoAccountPrototype>? source = null, ProtoId<CargoAccountPrototype>? target = null,
         string? sourceLabel = null, string? targetLabel = null)
     {
-        RaiseLocalEvent(station, new NativeBudgetOperationCompletedEvent(actor, terminal, operation, amount, source, target,
-            sourceLabel, targetLabel));
+        var ev = new NativeBudgetOperationCompletedEvent(actor, terminal, operation, amount, source, target,
+            sourceLabel, targetLabel);
+        RaiseLocalEvent(station, ref ev);
     }
 }
