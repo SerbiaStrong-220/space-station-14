@@ -25,3 +25,11 @@
     - EnvelopeWhitelist
   - type: StaticPrice
     price: 0
+
+- type: entity
+  parent: BankCertificate
+  id: BankCertificate25000
+  suffix: 25000
+  components:
+  - type: BankCertificate
+    amount: 25000

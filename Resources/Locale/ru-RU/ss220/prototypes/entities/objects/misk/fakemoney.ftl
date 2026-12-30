@@ -8,3 +8,10 @@ ent-SpaceCashFake50000 = { ent-BankCertificate }
 ent-FakeCredit = { ent-SpaceCashFake }
     .name = { ent-SpaceCashFake }
     .desc = { ent-SpaceCashFake.desc }
+
+ent-SpaceCashFake1000 = { ent-SpaceCashFake }
+    .suffix = 1000, фейк
+    .desc = { ent-SpaceCashFake.desc }
+ent-BankCertificateFake45000 = { ent-BankCertificate }
+    .suffix = 45000, фейк
+    .desc = { ent-BankCertificate.desc }

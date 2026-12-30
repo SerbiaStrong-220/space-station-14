@@ -6,6 +6,10 @@
   description: You gotta have money.
   components:
   - type: CashStackNormalizer
+  - type: Item
+    shape:
+    - 0,0,1,0
+    storedOffset: 0,-2
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -22,7 +26,9 @@
     - cash_100
     - cash_500
     - cash_1000
-    - cash_1000000
+    layerFunction: Threshold
+  - type: StackLayerThreshold
+    thresholds: [10, 100, 500, 1000]
   - type: Sprite
     sprite: Objects/Economy/cash.rsi
     state: cash
@@ -57,7 +63,7 @@
   unit: materials-unit-bill
   stackEntity: SpaceCashFake
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
-  price: 0.2
+  price: 0
 
 # Counterfeit certificate for the lobbying bundle, not redeemable cash.
 - type: entity
@@ -67,3 +73,22 @@
   - type: BankCertificate
     amount: 50000
     counterfeit: true
+
+- type: entity
+  parent: SpaceCashFake
+  id: SpaceCashFake1000
+  suffix: 1000, Fake
+  components:
+  - type: Icon
+    sprite: Objects/Economy/cash.rsi
+    state: cash_1000
+  - type: Stack
+    count: 1000
+
+- type: entity
+  parent: SpaceCashFake50000
+  id: BankCertificateFake45000
+  suffix: 45000, Fake
+  components:
+  - type: BankCertificate
+    amount: 45000

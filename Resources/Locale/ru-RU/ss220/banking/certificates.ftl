@@ -6,3 +6,7 @@ ent-SpaceCash50000 = { ent-BankCertificate }
     .desc = { ent-BankCertificate.desc }
 ent-SpaceCash100000 = { ent-BankCertificate }
     .desc = { ent-BankCertificate.desc }
+
+ent-BankCertificate25000 = { ent-BankCertificate }
+    .suffix = 25000
+    .desc = { ent-BankCertificate.desc }
