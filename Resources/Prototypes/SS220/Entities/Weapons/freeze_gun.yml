@@ -44,7 +44,7 @@
     requiredKnowledges:
     - ScienceKnowledge
   - type: FreezeGun
-    freezeDurationSeconds: 5
+    freezeDuration: 5
   - type: UserInterface
     interfaces:
       enum.FreezeGunUiKey.Key:
@@ -82,17 +82,3 @@
     forceSound: true
   - type: TimedDespawn
     lifetime: 1.0
-
-- type: entity
-  id: SS220FreezeGunIceVisual
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: FreezeGunIceVisual
-  - type: Sprite
-    drawdepth: Overlays
-    noRot: true
-    sprite: SS220/Effects/freeze_ice.rsi
-    state: ice
-  - type: Tag
-    tags:
-    - HideContextMenu

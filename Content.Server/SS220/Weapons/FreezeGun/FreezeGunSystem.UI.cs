@@ -62,12 +62,7 @@ public sealed partial class FreezeGunSystem
             return;
 
         if (!CanConfigure(gun, args.Actor))
-        {
             _ui.CloseUi(gun.Owner, FreezeGunUiKey.Key, args.Actor);
-            return;
-        }
-
-        UpdateUi(gun);
     }
 
     private void OnSetDuration(Entity<FreezeGunComponent> gun, ref FreezeGunSetDurationMessage args)
@@ -83,18 +78,10 @@ public sealed partial class FreezeGunSystem
             || args.DurationSeconds > FreezeGunComponent.MaxDurationSeconds)
         {
             _popup.PopupEntity(Loc.GetString("freeze-gun-invalid-duration"), gun, args.Actor);
-            UpdateUi(gun);
             return;
         }
 
-        gun.Comp.FreezeDurationSeconds = args.DurationSeconds;
+        gun.Comp.FreezeDuration = TimeSpan.FromSeconds(args.DurationSeconds);
         Dirty(gun);
-        UpdateUi(gun);
-    }
-
-    private void UpdateUi(Entity<FreezeGunComponent> gun)
-    {
-        _ui.SetUiState(gun.Owner, FreezeGunUiKey.Key,
-            new FreezeGunBoundUserInterfaceState(gun.Comp.FreezeDurationSeconds));
     }
 }

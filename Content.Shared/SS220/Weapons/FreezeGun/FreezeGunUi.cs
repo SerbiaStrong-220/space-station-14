@@ -11,12 +11,6 @@ public enum FreezeGunUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class FreezeGunBoundUserInterfaceState(int durationSeconds) : BoundUserInterfaceState
-{
-    public readonly int DurationSeconds = durationSeconds;
-}
-
-[Serializable, NetSerializable]
 public sealed class FreezeGunSetDurationMessage(int durationSeconds) : BoundUserInterfaceMessage
 {
     public readonly int DurationSeconds = durationSeconds;

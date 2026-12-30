@@ -12,6 +12,9 @@ public sealed partial class FreezeGunWindow : DefaultWindow
 {
     public event Action<int>? OnSave;
 
+    private int? _savedSeconds;
+    private int? _pendingSeconds;
+
     public FreezeGunWindow()
     {
         RobustXamlLoader.Load(this);
@@ -23,7 +26,14 @@ public sealed partial class FreezeGunWindow : DefaultWindow
 
     public void SetDuration(int seconds)
     {
-        DurationInput.Text = seconds.ToString();
+        // Preserve edits made while an earlier save was in flight.
+        if (_savedSeconds == null || _pendingSeconds == null && DurationInput.Text == _savedSeconds.ToString())
+            DurationInput.Text = seconds.ToString();
+
+        _savedSeconds = seconds;
+        if (_pendingSeconds == seconds)
+            _pendingSeconds = null;
+
         DurationInput.Editable = true;
         SavedDurationLabel.Text = Loc.GetString("freeze-gun-ui-saved-duration", ("seconds", seconds));
         UpdateSaveButton();
@@ -38,12 +48,17 @@ public sealed partial class FreezeGunWindow : DefaultWindow
 
     private void UpdateSaveButton()
     {
-        SaveButton.Disabled = !DurationInput.Editable || !TryGetDuration(out _);
+        SaveButton.Disabled = !DurationInput.Editable || !TryGetDuration(out var seconds)
+            || seconds == _savedSeconds || seconds == _pendingSeconds;
     }
 
     private void SaveDuration()
     {
-        if (DurationInput.Editable && TryGetDuration(out var seconds))
-            OnSave?.Invoke(seconds);
+        if (SaveButton.Disabled || !TryGetDuration(out var seconds))
+            return;
+
+        _pendingSeconds = seconds;
+        UpdateSaveButton();
+        OnSave?.Invoke(seconds);
     }
 }

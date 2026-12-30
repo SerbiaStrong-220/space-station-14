@@ -2,13 +2,14 @@
 
 using Robust.Shared.GameStates;
 
-namespace Content.Shared.SS220.Weapons.FreezeGun;
+namespace Content.Shared.SS220.Frozen;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentPause]
-public sealed partial class FreezeGunFrozenComponent : Component
+public sealed partial class FrozenComponent : Component
 {
     [AutoPausedField]
     public TimeSpan EndTime;
 
+    /// <summary>Client-side ice shell attached to this entity.</summary>
     public EntityUid? IceVisual;
 }

@@ -3,10 +3,10 @@
 using System.Numerics;
 using Robust.Shared.GameStates;
 
-namespace Content.Shared.SS220.Weapons.FreezeGun;
+namespace Content.Shared.SS220.Frozen;
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class FreezeGunIceVisualComponent : Component
+public sealed partial class FrozenIceVisualComponent : Component
 {
     /// <summary>The transparent opening of the RSI, in world units at scale 1.</summary>
     [DataField]

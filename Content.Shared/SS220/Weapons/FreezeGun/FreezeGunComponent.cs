@@ -5,12 +5,12 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.SS220.Weapons.FreezeGun;
 
 [RegisterComponent]
-[NetworkedComponent, AutoGenerateComponentState]
+[NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class FreezeGunComponent : Component
 {
     public const int MinDurationSeconds = 5;
     public const int MaxDurationSeconds = 30;
 
     [DataField, AutoNetworkedField]
-    public int FreezeDurationSeconds = 5;
+    public TimeSpan FreezeDuration = TimeSpan.FromSeconds(MinDurationSeconds);
 }

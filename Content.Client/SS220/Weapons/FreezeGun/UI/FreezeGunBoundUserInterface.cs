@@ -17,16 +17,13 @@ public sealed partial class FreezeGunBoundUserInterface(EntityUid owner, Enum ui
 
         _window = this.CreateWindow<FreezeGunWindow>();
         _window.OnSave += OnSave;
-        if (State is FreezeGunBoundUserInterfaceState state)
-            _window.SetDuration(state.DurationSeconds);
+        Reload();
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    public void Reload()
     {
-        base.UpdateState(state);
-
-        if (state is FreezeGunBoundUserInterfaceState gunState)
-            _window?.SetDuration(gunState.DurationSeconds);
+        if (EntMan.TryGetComponent(Owner, out FreezeGunComponent? gun))
+            _window?.SetDuration((int) gun.FreezeDuration.TotalSeconds);
     }
 
     private void OnSave(int seconds)

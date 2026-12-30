@@ -2,20 +2,25 @@
 
 using System.Numerics;
 using Content.Client.Clickable;
-using Content.Shared.SS220.Weapons.FreezeGun;
+using Content.Client.Sprite;
+using Content.Shared.SS220.Frozen;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Utility;
 using Robust.Shared.Graphics.RSI;
+using Robust.Shared.Map;
+using Robust.Shared.Prototypes;
 
-namespace Content.Client.SS220.Weapons.FreezeGun;
+namespace Content.Client.SS220.Frozen;
 
-public sealed partial class FreezeGunIceVisualSystem : EntitySystem
+public sealed partial class FrozenVisualSystem : SharedFrozenSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IClickMapManager _clickMaps = default!;
+
+    private static readonly EntProtoId IceVisualPrototype = "SS220FrozenIceVisual";
 
     // Cache each RSI direction using the existing CPU click maps.
     private readonly Dictionary<(RSI.State State, RsiDirection Direction), Box2?> _opaqueBounds = new();
@@ -26,40 +31,49 @@ public sealed partial class FreezeGunIceVisualSystem : EntitySystem
         _opaqueBounds.Clear();
     }
 
-    public override void FrameUpdate(float frameTime)
+    public override void Initialize()
     {
-        base.FrameUpdate(frameTime);
+        base.Initialize();
+        SubscribeLocalEvent<FrozenComponent, AppearanceChangeEvent>(OnAppearanceChanged,
+            after: [typeof(ScaleVisualsSystem)]);
+    }
 
-        var sprites = GetEntityQuery<SpriteComponent>();
-        var eyeRotation = _eye.CurrentEye.Rotation;
-        var query = EntityQueryEnumerator<FreezeGunIceVisualComponent, SpriteComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var ice, out var sprite, out var xform))
+    protected override void OnStartup(Entity<FrozenComponent> ent, ref ComponentStartup args)
+    {
+        base.OnStartup(ent, ref args);
+        ent.Comp.IceVisual = SpawnAttachedTo(IceVisualPrototype, new EntityCoordinates(ent.Owner, Vector2.Zero));
+        UpdateIce(ent);
+    }
+
+    protected override void OnShutdown(Entity<FrozenComponent> ent, ref ComponentShutdown args)
+    {
+        base.OnShutdown(ent, ref args);
+        PredictedQueueDel(ent.Comp.IceVisual);
+        ent.Comp.IceVisual = null;
+    }
+
+    private void OnAppearanceChanged(Entity<FrozenComponent> ent, ref AppearanceChangeEvent args)
+    {
+        UpdateIce(ent);
+    }
+
+    private void UpdateIce(Entity<FrozenComponent> ent)
+    {
+        if (ent.Comp.IceVisual is not { } uid || !TryComp<SpriteComponent>(uid, out var sprite))
+            return;
+
+        if (!TryComp<SpriteComponent>(ent.Owner, out var target) || !target.Visible ||
+            GetVisibleBounds(target, _transform.GetWorldRotation(ent.Owner), _eye.CurrentEye.Rotation) is not { } bounds)
         {
-            if (!sprites.TryGetComponent(xform.ParentUid, out var targetSprite) || !targetSprite.Visible)
-            {
-                _sprite.SetVisible((uid, sprite), false);
-                continue;
-            }
-
-            // The effect is a separate child, so it never contributes to the target's bounds.
-            var bounds = GetVisibleBounds(targetSprite, _transform.GetWorldRotation(xform.ParentUid), eyeRotation);
-            if (bounds is not { } visible)
-            {
-                _sprite.SetVisible((uid, sprite), false);
-                continue;
-            }
-
-            var size = visible.Size + new Vector2(ice.Padding * 2);
-            var spriteScale = size / ice.InnerSize;
-
-            _sprite.SetVisible((uid, sprite), true);
-
-            if (sprite.Scale != spriteScale)
-                _sprite.SetScale((uid, sprite), spriteScale);
-
-            if (sprite.Offset != visible.Center)
-                _sprite.SetOffset((uid, sprite), visible.Center);
+            _sprite.SetVisible((uid, sprite), false);
+            return;
         }
+
+        var ice = Comp<FrozenIceVisualComponent>(uid);
+        var size = bounds.Size + new Vector2(ice.Padding * 2);
+        _sprite.SetVisible((uid, sprite), true);
+        _sprite.SetScale((uid, sprite), size / ice.InnerSize);
+        _sprite.SetOffset((uid, sprite), bounds.Center);
     }
 
     private Box2? GetVisibleBounds(SpriteComponent sprite, Angle worldRotation, Angle eyeRotation)
