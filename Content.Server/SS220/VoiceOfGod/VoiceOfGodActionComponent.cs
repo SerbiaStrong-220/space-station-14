@@ -11,7 +11,7 @@ public sealed partial class VoiceOfGodActionComponent : Component
     public TimeSpan Cooldown = TimeSpan.FromMinutes(3);
 
     [DataField]
-    public Dictionary<string, VoiceOfGodCommand> Commands = new();
+    public Dictionary<string, VoiceOfGodCommand> Commands = [];
 
     [DataField]
     public float Range = 8f;
