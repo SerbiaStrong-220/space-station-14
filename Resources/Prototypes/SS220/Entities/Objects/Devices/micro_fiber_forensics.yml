@@ -121,6 +121,9 @@
     - state: idle
       shader: unshaded
       map: [screen]
+    - state: reader
+      shader: unshaded
+      map: [reader]
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -140,6 +143,11 @@
           EmptyCapsule: { state: idle }
           Loaded: { state: loaded }
           Analyzing: { state: analyzing }
+        reader:
+          Idle: { state: reader }
+          EmptyCapsule: { state: reader }
+          Loaded: { state: reader }
+          Analyzing: { state: reader-analyzing }
   - type: MicroFiberAnalyzer
     soundAnalysis:
       path: /Audio/SS220/Machines/MicroFiberAnalyzer/analyzing.ogg
