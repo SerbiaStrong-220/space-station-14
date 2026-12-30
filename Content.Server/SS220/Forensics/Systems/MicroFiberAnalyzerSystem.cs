@@ -19,11 +19,11 @@ using Robust.Shared.Timing;
 namespace Content.Server.SS220.Forensics.Systems;
 
 /// <summary>
-/// Analyzes physical glove-trace samples and retains private snapshots for later viewing and printing.
+/// Analyzes physical microfiber samples and retains private snapshots for later viewing and printing.
 /// </summary>
 public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 {
-    [Dependency] private GloveMicroFiberCapsuleSystem _capsules = default!;
+    [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -108,7 +108,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void CompleteAnalysis(
         Entity<MicroFiberAnalyzerComponent> ent,
-        Entity<GloveMicroFiberCapsuleComponent> capsule)
+        Entity<MicroFiberCapsuleComponent> capsule)
     {
         var id = ent.Comp.History.Count + 1;
         var identifier = $"{_gameTicker.RoundId}-{ent.Owner.Id}-{id}";
@@ -124,7 +124,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     }
 
     private void ClearAndReturnCapsule(Entity<MicroFiberAnalyzerComponent> ent,
-        Entity<GloveMicroFiberCapsuleComponent> capsule, EntityUid? user)
+        Entity<MicroFiberCapsuleComponent> capsule, EntityUid? user)
     {
         capsule.Comp.GloveMicroFibers.Clear();
         capsule.Comp.StorageMicroFibers.Clear();
@@ -341,7 +341,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private bool TryGetRequestedCapsule(
         Entity<MicroFiberAnalyzerComponent> ent,
         MicroFiberCapsuleId? requestedCapsule,
-        out Entity<GloveMicroFiberCapsuleComponent> capsule,
+        out Entity<MicroFiberCapsuleComponent> capsule,
         bool requireUsed = true)
     {
         capsule = default;
@@ -358,7 +358,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     }
 
     private bool TryGetCapsule(Entity<MicroFiberAnalyzerComponent> ent,
-        out Entity<GloveMicroFiberCapsuleComponent> capsule)
+        out Entity<MicroFiberCapsuleComponent> capsule)
     {
         return _capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out capsule);
     }

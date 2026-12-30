@@ -196,8 +196,8 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
         if (first == null || second == null)
             return;
 
-        var gloveMatches = GloveMicroFiberComparison.FindGloveMatches(first.GloveMicroFibers, second.GloveMicroFibers);
-        var storageMatches = GloveMicroFiberComparison.FindStorageMatches(first.StorageMicroFibers,
+        var gloveMatches = MicroFiberComparison.FindGloveMatches(first.GloveMicroFibers, second.GloveMicroFibers);
+        var storageMatches = MicroFiberComparison.FindStorageMatches(first.StorageMicroFibers,
             second.StorageMicroFibers);
         DisplayResults(gloveMatches, storageMatches);
     }

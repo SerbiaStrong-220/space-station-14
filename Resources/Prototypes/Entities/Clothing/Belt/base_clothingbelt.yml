@@ -43,10 +43,8 @@
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
-  #SS220-microfibers begin
-  - type: StorageMicroFiber
-  #SS220-microfibers end
   - type: DragDropContainerTransfer #ss220 add drag drop container
+  - type: StorageMicroFiber #SS220-microfibers
 
 - type: entity
   abstract: true

@@ -7,26 +7,26 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.SS220.Forensics;
 
 /// <summary>
-/// Selects which glove evidence the portable scanner collects.
+/// Selects surface traces or the scanned item's own microfiber sample.
 /// </summary>
 [Serializable, NetSerializable]
-public enum GloveMicroFiberScannerMode : byte
+public enum MicroFiberScannerMode : byte
 {
     SurfaceTraces,
     OwnSample,
 }
 
 /// <summary>
-/// A portable scanner that produces physical glove-trace samples for the analyzer.
+/// A portable scanner that produces physical microfiber samples for the analyzer.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
-public sealed partial class GloveMicroFiberScannerComponent : Component
+public sealed partial class MicroFiberScannerComponent : Component
 {
     /// <summary>
     /// Whether to collect deposited traces or the target's own identity.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public GloveMicroFiberScannerMode Mode;
+    public MicroFiberScannerMode Mode;
 
     /// <summary>
     /// Server-side scan to cancel as soon as the collection mode changes.

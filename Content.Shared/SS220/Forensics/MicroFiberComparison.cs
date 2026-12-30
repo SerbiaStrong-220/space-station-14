@@ -5,7 +5,7 @@ namespace Content.Shared.SS220.Forensics;
 /// <summary>
 /// Matches individual source codes for both the analyzer display and its printed comparison report.
 /// </summary>
-public static class GloveMicroFiberComparison
+public static class MicroFiberComparison
 {
     /// <summary>
     /// Returns one glove trace per shared ordinal code, retaining the first sample's order and appearance.

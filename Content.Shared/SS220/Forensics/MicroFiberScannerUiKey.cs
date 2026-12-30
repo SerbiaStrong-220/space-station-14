@@ -8,7 +8,7 @@ namespace Content.Shared.SS220.Forensics;
 /// The portable scanner's radial collection-mode selector.
 /// </summary>
 [Serializable, NetSerializable]
-public enum GloveMicroFiberScannerUiKey : byte
+public enum MicroFiberScannerUiKey : byte
 {
     Key,
 }

@@ -2,7 +2,7 @@
 
 - type: entity
   parent: [BaseItem, BaseSecurityContraband]
-  id: GloveMicroFiberScanner
+  id: MicroFiberScanner
   name: microfiber scanner
   description: Load an empty capsule to collect surface microfibers or an item's own sample. Use the scanner in hand to switch modes.
   components:
@@ -24,7 +24,7 @@
       capsule:
         whitelist:
           tags:
-          - GloveMicroFiberCapsule
+          - MicroFiberCapsule
   - type: ToggleableVisuals
     spriteLayer: scanning
   - type: Item
@@ -35,28 +35,28 @@
     quickEquip: false
     slots:
     - Belt
-  - type: GloveMicroFiberScanner
+  - type: MicroFiberScanner
   - type: ItemSlots
     slots:
       sampleSlot:
-        name: glove-micro-fiber-scanner-slot-name
-        ejectVerbText: glove-micro-fiber-scanner-eject
+        name: micro-fiber-scanner-slot-name
+        ejectVerbText: micro-fiber-scanner-eject
         swap: false
         ejectOnBreak: true
         whitelist:
           tags:
-          - GloveMicroFiberCapsule
+          - MicroFiberCapsule
   - type: ContainerContainer
     containers:
       sampleSlot: !type:ContainerSlot
   - type: ActivatableUI
     inHandsOnly: true
-    key: enum.GloveMicroFiberScannerUiKey.Key
-    verbText: glove-micro-fiber-scanner-mode-verb
+    key: enum.MicroFiberScannerUiKey.Key
+    verbText: micro-fiber-scanner-mode-verb
   - type: UserInterface
     interfaces:
-      enum.GloveMicroFiberScannerUiKey.Key:
-        type: GloveMicroFiberScannerBoundUserInterface
+      enum.MicroFiberScannerUiKey.Key:
+        type: MicroFiberScannerBoundUserInterface
   - type: UnPlaceable
   - type: GuideHelp
     guides:
@@ -64,7 +64,7 @@
 
 - type: entity
   parent: BaseItem
-  id: GloveMicroFiberCapsule
+  id: MicroFiberCapsule
   name: microfiber sample capsule
   description: A reusable capsule for a microfiber scanner. The analyzer can clean it or record the sample before returning it.
   components:
@@ -86,11 +86,11 @@
   - type: Item
     sprite: SS220/Objects/Devices/microfiber_capsule.rsi
     size: Tiny
-  - type: GloveMicroFiberCapsule
+  - type: MicroFiberCapsule
   - type: UnPlaceable
   - type: Tag
     tags:
-    - GloveMicroFiberCapsule
+    - MicroFiberCapsule
   - type: GuideHelp
     guides:
     - Forensics
@@ -152,7 +152,7 @@
         ejectOnBreak: true
         whitelist:
           tags:
-          - GloveMicroFiberCapsule
+          - MicroFiberCapsule
   - type: ContainerContainer
     containers:
       sampleSlot: !type:ContainerSlot

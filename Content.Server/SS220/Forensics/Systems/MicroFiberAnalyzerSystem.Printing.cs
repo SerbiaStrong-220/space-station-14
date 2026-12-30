@@ -226,8 +226,8 @@ public sealed partial class MicroFiberAnalyzerSystem
         AppendComparisonSample(text, first, 1);
         AppendComparisonSample(text, second, 2);
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-comparison-report-matches"));
-        var gloveMatches = GloveMicroFiberComparison.FindGloveMatches(first.GloveMicroFibers, second.GloveMicroFibers);
-        var storageMatches = GloveMicroFiberComparison.FindStorageMatches(first.StorageMicroFibers, second.StorageMicroFibers);
+        var gloveMatches = MicroFiberComparison.FindGloveMatches(first.GloveMicroFibers, second.GloveMicroFibers);
+        var storageMatches = MicroFiberComparison.FindStorageMatches(first.StorageMicroFibers, second.StorageMicroFibers);
         AppendGloveResults(text, gloveMatches,
             emptyKey: "micro-fiber-analyzer-interface-compare-no-profiles");
         AppendStorageResults(text, storageMatches,

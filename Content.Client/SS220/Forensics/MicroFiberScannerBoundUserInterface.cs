@@ -11,16 +11,16 @@ namespace Content.Client.SS220.Forensics;
 /// <summary>
 /// Selects the portable scanner's collection mode through the standard radial menu.
 /// </summary>
-public sealed class GloveMicroFiberScannerBoundUserInterface : BoundUserInterface
+public sealed class MicroFiberScannerBoundUserInterface : BoundUserInterface
 {
-    private static readonly EntProtoId SurfaceModeIcon = "GloveMicroFiberCapsule";
+    private static readonly EntProtoId SurfaceModeIcon = "MicroFiberCapsule";
     private static readonly EntProtoId OwnModeIcon = "ClothingHandsGlovesColorBlack";
     private static readonly Color SelectedOptionColor = Palettes.Green.Element.WithAlpha(128);
     private static readonly Color SelectedOptionHoverColor = Palettes.Green.HoveredElement.WithAlpha(128);
 
     private SimpleRadialMenu? _menu;
 
-    public GloveMicroFiberScannerBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
+    public MicroFiberScannerBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
 
@@ -28,26 +28,26 @@ public sealed class GloveMicroFiberScannerBoundUserInterface : BoundUserInterfac
     {
         base.Open();
 
-        if (!EntMan.TryGetComponent<GloveMicroFiberScannerComponent>(Owner, out var scanner))
+        if (!EntMan.TryGetComponent<MicroFiberScannerComponent>(Owner, out var scanner))
             return;
 
         _menu = this.CreateWindow<SimpleRadialMenu>();
         RadialMenuOptionBase[] options =
         [
-            CreateOption(GloveMicroFiberScannerMode.SurfaceTraces, SurfaceModeIcon,
-                "glove-micro-fiber-scanner-mode-surface", scanner.Mode),
-            CreateOption(GloveMicroFiberScannerMode.OwnSample, OwnModeIcon,
-                "glove-micro-fiber-scanner-mode-own", scanner.Mode),
+            CreateOption(MicroFiberScannerMode.SurfaceTraces, SurfaceModeIcon,
+                "micro-fiber-scanner-mode-surface", scanner.Mode),
+            CreateOption(MicroFiberScannerMode.OwnSample, OwnModeIcon,
+                "micro-fiber-scanner-mode-own", scanner.Mode),
         ];
         _menu.SetButtons(options);
         _menu.OpenOverMouseScreenPosition();
     }
 
-    private RadialMenuOptionBase CreateOption(GloveMicroFiberScannerMode mode, EntProtoId icon, LocId tooltip,
-        GloveMicroFiberScannerMode selectedMode)
+    private RadialMenuOptionBase CreateOption(MicroFiberScannerMode mode, EntProtoId icon, LocId tooltip,
+        MicroFiberScannerMode selectedMode)
     {
         var selected = mode == selectedMode;
-        return new RadialMenuActionOption<GloveMicroFiberScannerMode>(SelectMode, mode)
+        return new RadialMenuActionOption<MicroFiberScannerMode>(SelectMode, mode)
         {
             IconSpecifier = RadialMenuIconSpecifier.With(icon),
             ToolTip = Loc.GetString(tooltip),
@@ -56,8 +56,8 @@ public sealed class GloveMicroFiberScannerBoundUserInterface : BoundUserInterfac
         };
     }
 
-    private void SelectMode(GloveMicroFiberScannerMode mode)
+    private void SelectMode(MicroFiberScannerMode mode)
     {
-        EntMan.RaisePredictiveEvent(new GloveMicroFiberScannerSetModeEvent(EntMan.GetNetEntity(Owner), mode));
+        EntMan.RaisePredictiveEvent(new MicroFiberScannerSetModeEvent(EntMan.GetNetEntity(Owner), mode));
     }
 }

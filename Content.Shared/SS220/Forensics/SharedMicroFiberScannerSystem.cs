@@ -12,7 +12,7 @@ namespace Content.Shared.SS220.Forensics;
 /// <summary>
 /// Predicts the scanner's mode switch and displays its current collection mode.
 /// </summary>
-public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
+public abstract partial class SharedMicroFiberScannerSystem : EntitySystem
 {
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected SharedHandsSystem Hands = default!;
@@ -23,12 +23,12 @@ public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GloveMicroFiberScannerComponent, BeforeRangedInteractEvent>(OnBeforeRangedInteract);
-        SubscribeLocalEvent<GloveMicroFiberScannerComponent, ExaminedEvent>(OnExamined);
-        SubscribeAllEvent<GloveMicroFiberScannerSetModeEvent>(OnSetMode);
+        SubscribeLocalEvent<MicroFiberScannerComponent, BeforeRangedInteractEvent>(OnBeforeRangedInteract);
+        SubscribeLocalEvent<MicroFiberScannerComponent, ExaminedEvent>(OnExamined);
+        SubscribeAllEvent<MicroFiberScannerSetModeEvent>(OnSetMode);
     }
 
-    private void OnBeforeRangedInteract(Entity<GloveMicroFiberScannerComponent> ent, ref BeforeRangedInteractEvent args)
+    private void OnBeforeRangedInteract(Entity<MicroFiberScannerComponent> ent, ref BeforeRangedInteractEvent args)
     {
         if (args.Handled || !args.CanReach || args.Target == null)
             return;
@@ -38,13 +38,13 @@ public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
         StartScan(ent, args.User, args.Target.Value);
     }
 
-    protected virtual void StartScan(Entity<GloveMicroFiberScannerComponent> ent, EntityUid user, EntityUid target)
+    protected virtual void StartScan(Entity<MicroFiberScannerComponent> ent, EntityUid user, EntityUid target)
     {
     }
 
-    private void OnSetMode(GloveMicroFiberScannerSetModeEvent msg, EntitySessionEventArgs args)
+    private void OnSetMode(MicroFiberScannerSetModeEvent msg, EntitySessionEventArgs args)
     {
-        if (msg.Mode != GloveMicroFiberScannerMode.SurfaceTraces && msg.Mode != GloveMicroFiberScannerMode.OwnSample)
+        if (msg.Mode != MicroFiberScannerMode.SurfaceTraces && msg.Mode != MicroFiberScannerMode.OwnSample)
             return;
 
         var user = args.SenderSession.AttachedEntity;
@@ -54,7 +54,7 @@ public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
         if (!TryGetEntity(msg.Scanner, out var scanner))
             return;
 
-        if (!TryComp<GloveMicroFiberScannerComponent>(scanner.Value, out var component))
+        if (!TryComp<MicroFiberScannerComponent>(scanner.Value, out var component))
             return;
 
         if (!Hands.IsHolding(user.Value, scanner))
@@ -69,7 +69,7 @@ public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
         SetMode((scanner.Value, component), msg.Mode, user.Value);
     }
 
-    private void SetMode(Entity<GloveMicroFiberScannerComponent> ent, GloveMicroFiberScannerMode mode, EntityUid user)
+    private void SetMode(Entity<MicroFiberScannerComponent> ent, MicroFiberScannerMode mode, EntityUid user)
     {
         if (ent.Comp.Mode == mode)
             return;
@@ -79,23 +79,23 @@ public abstract partial class SharedGloveMicroFiberScannerSystem : EntitySystem
 
         ent.Comp.Mode = mode;
         Dirty(ent);
-        Popup.PopupClient(Loc.GetString("glove-micro-fiber-scanner-mode-selected", ("mode", GetModeName(mode))),
+        Popup.PopupClient(Loc.GetString("micro-fiber-scanner-mode-selected", ("mode", GetModeName(mode))),
             ent, user);
     }
 
-    private void OnExamined(Entity<GloveMicroFiberScannerComponent> ent, ref ExaminedEvent args)
+    private void OnExamined(Entity<MicroFiberScannerComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
             return;
 
-        args.PushText(Loc.GetString("glove-micro-fiber-scanner-mode-selected", ("mode", GetModeName(ent.Comp.Mode))));
-        args.PushText(Loc.GetString("glove-micro-fiber-scanner-switch-hint"));
+        args.PushText(Loc.GetString("micro-fiber-scanner-mode-selected", ("mode", GetModeName(ent.Comp.Mode))));
+        args.PushText(Loc.GetString("micro-fiber-scanner-switch-hint"));
     }
 
-    private string GetModeName(GloveMicroFiberScannerMode mode)
+    private string GetModeName(MicroFiberScannerMode mode)
     {
-        return Loc.GetString(mode == GloveMicroFiberScannerMode.SurfaceTraces
-            ? "glove-micro-fiber-scanner-mode-surface"
-            : "glove-micro-fiber-scanner-mode-own");
+        return Loc.GetString(mode == MicroFiberScannerMode.SurfaceTraces
+            ? "micro-fiber-scanner-mode-surface"
+            : "micro-fiber-scanner-mode-own");
     }
 }

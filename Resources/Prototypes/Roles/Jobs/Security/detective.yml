@@ -39,7 +39,7 @@
     - ForensicPad
     - ForensicScanner
     #SS220-microfibers begin
-    - GloveMicroFiberScanner
+    - MicroFiberScanner
     - Multitool
     #SS220-microfibers end
 

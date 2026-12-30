@@ -10,7 +10,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// <summary>
 /// Locates microfiber capsules in devices and describes their contents on examination.
 /// </summary>
-public sealed partial class GloveMicroFiberCapsuleSystem : EntitySystem
+public sealed partial class MicroFiberCapsuleSystem : EntitySystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
@@ -18,14 +18,14 @@ public sealed partial class GloveMicroFiberCapsuleSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GloveMicroFiberCapsuleComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<MicroFiberCapsuleComponent, ExaminedEvent>(OnExamined);
     }
 
     /// <summary>
     /// Finds the current capsule in a scanner or analyzer, excluding capsules being deleted.
     /// </summary>
     public bool TryGetCapsule(Entity<ItemSlotsComponent?> device, string slotId,
-        out Entity<GloveMicroFiberCapsuleComponent> capsule)
+        out Entity<MicroFiberCapsuleComponent> capsule)
     {
         capsule = default;
         if (!Resolve(device, ref device.Comp, false))
@@ -37,28 +37,28 @@ public sealed partial class GloveMicroFiberCapsuleSystem : EntitySystem
         if (slot.Item == null || TerminatingOrDeleted(slot.Item.Value))
             return false;
 
-        if (!TryComp<GloveMicroFiberCapsuleComponent>(slot.Item.Value, out var component))
+        if (!TryComp<MicroFiberCapsuleComponent>(slot.Item.Value, out var component))
             return false;
 
         capsule = (slot.Item.Value, component);
         return true;
     }
 
-    private void OnExamined(Entity<GloveMicroFiberCapsuleComponent> ent, ref ExaminedEvent args)
+    private void OnExamined(Entity<MicroFiberCapsuleComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
             return;
 
         args.PushText(Loc.GetString(ent.Comp.Used
-            ? "glove-micro-fiber-capsule-used"
-            : "glove-micro-fiber-capsule-unused"));
+            ? "micro-fiber-capsule-used"
+            : "micro-fiber-capsule-unused"));
         if (!ent.Comp.Used)
             return;
 
         if (string.IsNullOrEmpty(ent.Comp.SourceName))
             return;
 
-        args.PushText(Loc.GetString("glove-micro-fiber-capsule-source",
+        args.PushText(Loc.GetString("micro-fiber-capsule-source",
             ("source", FormattedMessage.EscapeText(ent.Comp.SourceName))));
     }
 }

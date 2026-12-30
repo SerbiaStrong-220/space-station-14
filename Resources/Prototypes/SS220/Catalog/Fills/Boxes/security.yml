@@ -19,9 +19,9 @@
 
 - type: entity
   parent: BoxCardboard
-  id: BoxGloveMicroFiberCapsule
+  id: BoxMicroFiberCapsule
   name: microfiber capsule box
-  description: A box of reusable capsules for the microfiber scanner.
+  description: A box of nine empty, reusable capsules for the microfiber scanner.
   components:
   - type: Item
     shape:
@@ -29,7 +29,7 @@
   - type: EntityTableContainerFill
     containers:
       storagebase:
-        id: GloveMicroFiberCapsule
+        id: MicroFiberCapsule
         amount: 9
   - type: Sprite
     layers:

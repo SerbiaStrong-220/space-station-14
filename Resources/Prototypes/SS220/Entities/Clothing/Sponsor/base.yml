@@ -108,7 +108,6 @@
   parent: ClothingSponsor
   id: UnsensoredClothingSponsorUniformBase
   components:
-  - type: StorageMicroFiber
   - type: Sprite
     state: icon
   - type: Clothing
@@ -129,6 +128,7 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 30
+  - type: StorageMicroFiber
 
 - type: entity
   abstract: true
@@ -147,7 +147,6 @@
   parent: ClothingSponsorOuterBase
   id: ClothingSponsorOuterStorageBase
   components:
-  - type: StorageMicroFiber
   - type: Storage
     grid:
     - 0,0,2,1
@@ -161,6 +160,7 @@
         type: StorageBoundUserInterface
   - type: StaticPrice
     price: 80
+  - type: StorageMicroFiber
 
 - type: entity
   abstract: true

@@ -9,7 +9,7 @@ namespace Content.Client.SS220.Forensics;
 /// <summary>
 /// Adds the selected collection mode to the held scanner's HUD.
 /// </summary>
-public sealed partial class GloveMicroFiberScannerStatusSystem : SharedGloveMicroFiberScannerSystem
+public sealed partial class MicroFiberScannerStatusSystem : SharedMicroFiberScannerSystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
 
@@ -17,12 +17,12 @@ public sealed partial class GloveMicroFiberScannerStatusSystem : SharedGloveMicr
     {
         base.Initialize();
 
-        Subs.ItemStatus<GloveMicroFiberScannerComponent>(ent =>
+        Subs.ItemStatus<MicroFiberScannerComponent>(ent =>
         {
             if (!_itemSlots.TryGetSlot(ent, ent.Comp.SampleSlot, out var slot))
                 return null;
 
-            return new GloveMicroFiberScannerStatusControl(ent, slot);
+            return new MicroFiberScannerStatusControl(ent, slot);
         });
     }
 }

@@ -8,7 +8,7 @@ namespace Content.Shared.SS220.Forensics;
 /// Requests a collection mode for a scanner held by the sending player's character.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class GloveMicroFiberScannerSetModeEvent : EntityEventArgs
+public sealed class MicroFiberScannerSetModeEvent : EntityEventArgs
 {
     /// <summary>
     /// The held scanner whose collection mode should change.
@@ -18,9 +18,9 @@ public sealed class GloveMicroFiberScannerSetModeEvent : EntityEventArgs
     /// <summary>
     /// The requested collection mode.
     /// </summary>
-    public readonly GloveMicroFiberScannerMode Mode;
+    public readonly MicroFiberScannerMode Mode;
 
-    public GloveMicroFiberScannerSetModeEvent(NetEntity scanner, GloveMicroFiberScannerMode mode)
+    public MicroFiberScannerSetModeEvent(NetEntity scanner, MicroFiberScannerMode mode)
     {
         Scanner = scanner;
         Mode = mode;

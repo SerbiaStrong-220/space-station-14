@@ -5,12 +5,12 @@
   recipes:
   - ClothingEyesHudSecurity
   - ForensicPad
-  - GloveMicroFiberCapsule #SS220-microfibers
   - Handcuffs
   - TargetClown
   - TargetHuman
   - TargetSyndicate
   - Zipties
+  - BoxMicroFiberCapsule #SS220-microfibers
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack

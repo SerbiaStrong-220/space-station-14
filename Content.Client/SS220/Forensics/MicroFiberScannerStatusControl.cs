@@ -12,12 +12,12 @@ namespace Content.Client.SS220.Forensics;
 /// <summary>
 /// Displays the held scanner's collection mode and whether it has a capsule loaded.
 /// </summary>
-public sealed class GloveMicroFiberScannerStatusControl : Control
+public sealed class MicroFiberScannerStatusControl : Control
 {
-    private readonly Entity<GloveMicroFiberScannerComponent> _scanner;
+    private readonly Entity<MicroFiberScannerComponent> _scanner;
     private readonly ItemSlot _slot;
     private readonly Label _capsuleLabel = new() { StyleClasses = { StyleClass.ItemStatus } };
-    private GloveMicroFiberScannerMode _displayedMode;
+    private MicroFiberScannerMode _displayedMode;
     private bool _loaded;
 
     /// <summary>
@@ -25,18 +25,18 @@ public sealed class GloveMicroFiberScannerStatusControl : Control
     /// </summary>
     public readonly Label ModeLabel;
 
-    public GloveMicroFiberScannerStatusControl(Entity<GloveMicroFiberScannerComponent> scanner, ItemSlot slot)
+    public MicroFiberScannerStatusControl(Entity<MicroFiberScannerComponent> scanner, ItemSlot slot)
     {
         _scanner = scanner;
         _slot = slot;
-        ToolTip = Loc.GetString("glove-micro-fiber-scanner-mode-tooltip") + "\n" +
-            Loc.GetString("glove-micro-fiber-scanner-switch-hint");
+        ToolTip = Loc.GetString("micro-fiber-scanner-mode-tooltip") + "\n" +
+            Loc.GetString("micro-fiber-scanner-switch-hint");
         MouseFilter = MouseFilterMode.Stop;
 
         var contents = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
         contents.AddChild(new Label
         {
-            Text = Loc.GetString("glove-micro-fiber-scanner-mode-label"),
+            Text = Loc.GetString("micro-fiber-scanner-mode-label"),
             StyleClasses = { StyleClass.ItemStatus },
         });
 
@@ -67,11 +67,11 @@ public sealed class GloveMicroFiberScannerStatusControl : Control
     {
         _loaded = _slot.HasItem;
         _capsuleLabel.Text = Loc.GetString(_loaded
-            ? "glove-micro-fiber-scanner-loaded"
-            : "glove-micro-fiber-scanner-empty");
+            ? "micro-fiber-scanner-loaded"
+            : "micro-fiber-scanner-empty");
         _displayedMode = _scanner.Comp.Mode;
-        ModeLabel.Text = Loc.GetString(_displayedMode == GloveMicroFiberScannerMode.SurfaceTraces
-            ? "glove-micro-fiber-scanner-mode-surface-short"
-            : "glove-micro-fiber-scanner-mode-own-short");
+        ModeLabel.Text = Loc.GetString(_displayedMode == MicroFiberScannerMode.SurfaceTraces
+            ? "micro-fiber-scanner-mode-surface-short"
+            : "micro-fiber-scanner-mode-own-short");
     }
 }

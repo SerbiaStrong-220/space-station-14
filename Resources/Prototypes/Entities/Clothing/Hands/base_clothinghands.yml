@@ -3,7 +3,6 @@
   parent: Clothing
   id: ClothingHandsBase
   components:
-  - type: GloveMicroFiber #SS220-microfibers
   - type: Sprite
     state: icon
   - type: Clothing
@@ -48,6 +47,7 @@
     sound:
       path: /Audio/SS220/Items/Gloves/glove_drop.ogg
   # SS220-place-and-pickup-sounds-3 end
+  - type: GloveMicroFiber #SS220-microfibers
 
 - type: entity
   abstract: true

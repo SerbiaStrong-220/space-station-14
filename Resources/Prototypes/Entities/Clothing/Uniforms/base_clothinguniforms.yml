@@ -3,7 +3,6 @@
   parent: Clothing
   id: UnsensoredClothingUniformBase
   components:
-  - type: StorageMicroFiber #SS220-microfibers
   - type: Sprite
     state: icon
   - type: Clothing
@@ -33,6 +32,7 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  - type: StorageMicroFiber #SS220-microfibers
 
 - type: entity
   abstract: true

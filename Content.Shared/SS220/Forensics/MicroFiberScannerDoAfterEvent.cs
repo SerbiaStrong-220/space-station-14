@@ -9,13 +9,13 @@ namespace Content.Shared.SS220.Forensics;
 /// Completes scanning in the mode selected when the scan began.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed partial class GloveMicroFiberScannerDoAfterEvent : DoAfterEvent
+public sealed partial class MicroFiberScannerDoAfterEvent : DoAfterEvent
 {
     /// <summary>
     /// Mode at the start of this scan.
     /// </summary>
     [DataField]
-    public GloveMicroFiberScannerMode Mode;
+    public MicroFiberScannerMode Mode;
 
     /// <summary>
     /// Empty capsule loaded at the start of the scan.
@@ -25,6 +25,6 @@ public sealed partial class GloveMicroFiberScannerDoAfterEvent : DoAfterEvent
 
     public override DoAfterEvent Clone()
     {
-        return (GloveMicroFiberScannerDoAfterEvent)MemberwiseClone();
+        return (MicroFiberScannerDoAfterEvent)MemberwiseClone();
     }
 }

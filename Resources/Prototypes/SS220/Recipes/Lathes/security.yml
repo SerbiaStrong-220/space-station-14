@@ -144,8 +144,9 @@
 
 - type: latheRecipe
   parent: BaseToolRecipe
-  id: GloveMicroFiberCapsule
-  result: GloveMicroFiberCapsule
+  id: BoxMicroFiberCapsule
+  result: BoxMicroFiberCapsule
   completetime: 4
+  applyMaterialDiscount: false
   materials:
-    Glass: 100
+    Glass: 900

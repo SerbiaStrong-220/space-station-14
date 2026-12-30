@@ -31,9 +31,7 @@
           tags:
           - CaptainSabre
   - type: Appearance
-  #SS220-microfibers begin
-  - type: StorageMicroFiber
-  #SS220-microfibers end
+  - type: StorageMicroFiber #SS220-microfibers
 
 - type: entity
   parent: ClothingBeltStorageBase

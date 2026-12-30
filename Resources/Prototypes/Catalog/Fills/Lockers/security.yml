@@ -195,10 +195,6 @@
     - id: FlippoEngravedLighter
     - id: FlashlightSeclite
     - id: ForensicScanner
-    #SS220-microfibers begin
-    - id: MicroFiberAnalyzerMachineCircuitboard
-    - id: BoxGloveMicroFiberCapsule
-    #SS220-microfibers end
     - id: LogProbeCartridge
     - id: BoxForensicPad
     - id: DrinkDetFlask
@@ -214,6 +210,10 @@
     - id: CassetteTapeLargeCapacity
       amount: 3
     # SS220-taperecorder-bodycam end
+    #SS220-microfibers begin
+    - id: MicroFiberAnalyzerMachineCircuitboard
+    - id: BoxMicroFiberCapsule
+    #SS220-microfibers end
 
 - type: entity
   id: ClosetBombFilled
