@@ -471,7 +471,7 @@
 
   # Мим
 - type: entity
-  parent: ClothingHeadBase
+  parent: ClothingHeadHatStorageBase
   id: ClothingHeadHatMimeHarlequin
   name: gothic harlequin's cap
   description: A tall cap, symbolizing success and recognition.
@@ -485,16 +485,6 @@
         offset: "0, 0.22"
   - type: Item
     storedRotation: 0
-  - type: Storage
-    grid:
-    - 0,0,0,0
-  - type: UserInterface
-    interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
-  - type: ContainerContainer
-    containers:
-      storagebase: !type:Container
 
 # Служба безопасности
 

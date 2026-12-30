@@ -6,7 +6,6 @@ using Content.Shared.Clothing.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
-using Content.Shared.IdentityManagement;
 using Content.Shared.Item;
 using Content.Shared.SS220.Forensics;
 using Content.Shared.Toggleable;
@@ -26,14 +25,12 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
     [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private StorageMicroFiberSystem _storageMicroFiber = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MicroFiberScannerComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
         SubscribeLocalEvent<MicroFiberScannerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<MicroFiberScannerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<MicroFiberScannerComponent, GotUnequippedHandEvent>(OnUnequipped);
@@ -41,13 +38,9 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
         SubscribeLocalEvent<MicroFiberScannerComponent, MicroFiberScannerDoAfterEvent>(OnDoAfter);
     }
 
-    private void OnInsertAttempt(Entity<MicroFiberScannerComponent> ent, ref ItemSlotInsertAttemptEvent args)
+    protected override bool CanInsertCapsule(EntityUid item)
     {
-        if (args.Cancelled || args.SlotEntity != ent.Owner || args.Slot.ID != ent.Comp.SampleSlot)
-            return;
-
-        if (!TryComp<MicroFiberCapsuleComponent>(args.Item, out var capsule) || capsule.Used)
-            args.Cancelled = true;
+        return TryComp<MicroFiberCapsuleComponent>(item, out var capsule) && !capsule.Used;
     }
 
     private void OnInserted(Entity<MicroFiberScannerComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -204,13 +197,9 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, args.User, out var item))
             return;
 
-        capsule.Comp.GloveMicroFibers = traces;
-        capsule.Comp.StorageMicroFibers = storageMicroFibers;
-        capsule.Comp.Used = true;
-        _appearance.SetData(capsule, ToggleableVisuals.Enabled, true);
-        capsule.Comp.SourceName = Identity.Name(target, EntityManager);
-        _metadata.SetEntityName(item.Value, Loc.GetString("micro-fiber-capsule-label",
-            ("source", capsule.Comp.SourceName)));
+        if (!_capsules.TryFill((capsule.Owner, capsule.Comp), target, traces, storageMicroFibers))
+            return;
+
         Hands.PickupOrDrop(args.User, item.Value);
         args.Handled = true;
     }

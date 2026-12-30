@@ -2,6 +2,7 @@
 
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
+using Content.Shared.DeviceLinking;
 using Content.Shared.Paper;
 using Content.Shared.SS220.Photocopier;
 using Content.Shared.SS220.Photocopier.Forms;
@@ -11,6 +12,18 @@ namespace Content.Server.SS220.Photocopier;
 
 public sealed partial class PhotocopierSystem
 {
+    private void NotifyLinkedSources(EntityUid uid)
+    {
+        if (!TryComp<DeviceLinkSinkComponent>(uid, out var sink))
+            return;
+
+        var ev = new PhotocopierStatusChangedEvent(uid);
+        foreach (var source in sink.LinkedSources)
+        {
+            RaiseLocalEvent(source, ref ev);
+        }
+    }
+
     /// <summary>
     /// Whether the copier can accept a report into its normal printing queue.
     /// </summary>
@@ -23,7 +36,7 @@ public sealed partial class PhotocopierSystem
         if (TerminatingOrDeleted(ent))
             return false;
 
-        if (!ent.Comp.Initialized)
+        if (ent.Comp.LifeStage is not (ComponentLifeStage.Starting or ComponentLifeStage.Running))
             return false;
 
         if (!TryComp<ApcPowerReceiverComponent>(ent, out var receiver))

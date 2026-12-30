@@ -23,15 +23,19 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private MicroFiberAnalyzerPrinterStatus _printerStatus;
     private TimeSpan _printReadyAt;
     private MicroFiberAnalyzerResultsMessage? _results;
-    private bool _descriptionLoaded;
-    private bool _descriptionDirty;
-    private string _descriptionSource = string.Empty;
+    private MicroFiberAnalyzerHistoryEntry? _descriptionBase;
+    private MicroFiberAnalyzerHistoryEntry? _latestEntry;
     private bool _analysisInterrupted;
 
     /// <summary>
     /// The stored sample currently displayed, or null when viewing the physical capsule.
     /// </summary>
     public int? SelectedSampleId { get; private set; }
+
+    /// <summary>
+    /// Version of the description the operator started editing.
+    /// </summary>
+    public uint DescriptionRevision => _descriptionBase?.DescriptionRevision ?? 0;
 
     /// <summary>
     /// The physical capsule targeted by actions on the pending sample.
@@ -61,9 +65,11 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         UpdatePrinter(MicroFiberAnalyzerPrinterStatus.Disconnected, TimeSpan.Zero);
         History.OnSampleSelected += SelectSample;
         DescriptionEdit.IsValid = text => text.Length <= MicroFiberAnalyzerUi.MaxDescriptionLength;
-        DescriptionEdit.OnTextChanged += _ =>
+        DescriptionEdit.OnTextChanged += _ => UpdateDescriptionState();
+        ReloadDescription.OnPressed += _ => UpdateDescription(_latestEntry, reset: true);
+        KeepDescription.OnPressed += _ =>
         {
-            _descriptionDirty = DescriptionEdit.Text != _descriptionSource;
+            _descriptionBase = _latestEntry;
             UpdateDescriptionState();
         };
         History.CompareHistory.OnPressed += _ => RefreshResults();
@@ -100,33 +106,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             ComparisonPanel.UpdateHistory(state.History);
         }
 
-        var resetDescription = ShouldResetDescription(previousSelection, previous, state);
-        RefreshResults(resetDescription: resetDescription);
-    }
-
-    private bool ShouldResetDescription(
-        int? previousSelection,
-        MicroFiberAnalyzerResultsMessage? previous,
-        MicroFiberAnalyzerResultsMessage current)
-    {
-        var pendingChanged = HasPendingSampleChanged(previous, current);
-        if (previousSelection != SelectedSampleId)
-            return true;
-
-        return pendingChanged;
-    }
-
-    private bool HasPendingSampleChanged(
-        MicroFiberAnalyzerResultsMessage? previous,
-        MicroFiberAnalyzerResultsMessage current)
-    {
-        if (SelectedSampleId != null)
-            return false;
-
-        if (previous == null)
-            return false;
-
-        return previous.PendingCapsule != current.PendingCapsule;
+        RefreshResults(resetDescription: previousSelection != SelectedSampleId);
     }
 
     private void UpdateAnalysisInterruption(MicroFiberAnalyzerResultsMessage? previous,
@@ -197,10 +177,10 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (missingSelection)
             SelectedSampleId = null;
 
-        History.UpdateSelection(SelectedSampleId, _results.HasCapsule);
+        History.UpdateSelection(SelectedSampleId, _results.Used);
         UpdateSampleHeader(_results, stored);
         UpdateSampleControls(_results, stored);
-        UpdateDescription(stored?.Description ?? _results.PendingDescription, reset: resetDescription || missingSelection);
+        UpdateDescription(stored, resetDescription || missingSelection);
         UpdatePrinterState();
         UpdateAnalysisProgress();
         ComparisonPanel.Visible = IsComparing;
@@ -244,7 +224,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (stored != null)
             return true;
 
-        return state.HasCapsule;
+        return state.Used;
     }
 
     private void UpdateSampleControls(MicroFiberAnalyzerResultsMessage state,
@@ -349,49 +329,27 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-ready");
     }
 
-    private void UpdateDescription(string description, bool reset)
+    private void UpdateDescription(MicroFiberAnalyzerHistoryEntry? stored, bool reset)
     {
-        if (ShouldReloadDescription(description, reset))
+        _latestEntry = stored;
+        var draft = DescriptionEdit.Text;
+        if (reset || stored == null || draft == _descriptionBase?.Description || draft == stored.Description)
         {
-            DescriptionEdit.Text = description;
-            _descriptionDirty = false;
+            _descriptionBase = stored;
+            DescriptionEdit.Text = stored?.Description ?? string.Empty;
         }
 
-        _descriptionLoaded = true;
-        _descriptionSource = description;
         UpdateDescriptionState();
-    }
-
-    private bool ShouldReloadDescription(string description, bool reset)
-    {
-        if (reset)
-            return true;
-
-        if (!_descriptionLoaded)
-            return true;
-
-        if (!_descriptionDirty)
-            return true;
-
-        return DescriptionEdit.Text == description;
     }
 
     private void UpdateDescriptionState()
     {
-        var editable = CanEditDescription();
+        var editable = !IsComparing && _latestEntry != null;
+        var conflict = _latestEntry != null && DescriptionRevision != _latestEntry.DescriptionRevision;
+        DescriptionConflict.Visible = conflict;
+        ConflictLabel.ToolTip = conflict ? _latestEntry?.Description : null;
         DescriptionEdit.Editable = editable;
-        SaveDescription.Disabled = !editable || !_descriptionDirty;
-    }
-
-    private bool CanEditDescription()
-    {
-        if (IsComparing)
-            return false;
-
-        if (_results == null)
-            return false;
-
-        return SelectedSampleId != null;
+        SaveDescription.Disabled = !editable || conflict || DescriptionEdit.Text == _descriptionBase?.Description;
     }
 
     private string GetAnalysisTimeText(MicroFiberAnalyzerHistoryEntry sample)

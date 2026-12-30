@@ -2,6 +2,7 @@
 
 using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
+using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Clothing.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
@@ -70,6 +71,9 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
 
     private void OnEntInserted(Entity<StorageMicroFiberComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
+        if (HasComp<ContainedSolutionComponent>(args.Entity))
+            return;
+
         if (!TryGetTrace((ent.Owner, ent.Comp), out var trace))
             return;
 

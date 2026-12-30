@@ -9,7 +9,6 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Forensics;
-using Content.Shared.Toggleable;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -25,7 +24,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 {
     [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
-    [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
@@ -37,9 +35,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
-
-    private static readonly TimeSpan PrinterCheckInterval = TimeSpan.FromMilliseconds(250);
-    private TimeSpan _nextPrinterCheck;
 
     public override void Initialize()
     {
@@ -68,18 +63,10 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var checkPrinter = _timing.CurTime >= _nextPrinterCheck;
-        if (checkPrinter)
-            _nextPrinterCheck = _timing.CurTime + PrinterCheckInterval;
-
         var query = EntityQueryEnumerator<MicroFiberAnalyzerComponent>();
         while (query.MoveNext(out var uid, out var component))
         {
-            Entity<MicroFiberAnalyzerComponent> ent = (uid, component);
-            if (checkPrinter && component.LinkedPhotocopier != null && _ui.IsUiOpen(uid, MicroFiberAnalyzerUiKey.Key))
-                UpdatePrinterStatus(ent);
-
-            UpdateAnalysis(ent);
+            UpdateAnalysis((uid, component));
         }
     }
 
@@ -113,7 +100,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         var id = ent.Comp.History.Count + 1;
         var identifier = $"{_gameTicker.RoundId}-{ent.Owner.Id}-{id}";
         ent.Comp.History.Add(new MicroFiberAnalyzerHistoryEntry(id, [.. capsule.Comp.GloveMicroFibers],
-            description: ent.Comp.PendingDescription,
             identifier: identifier,
             sourceName: capsule.Comp.SourceName,
             storageMicroFibers: [.. capsule.Comp.StorageMicroFibers],
@@ -126,16 +112,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private void ClearAndReturnCapsule(Entity<MicroFiberAnalyzerComponent> ent,
         Entity<MicroFiberCapsuleComponent> capsule, EntityUid? user)
     {
-        capsule.Comp.GloveMicroFibers.Clear();
-        capsule.Comp.StorageMicroFibers.Clear();
-        capsule.Comp.SourceName = string.Empty;
-        capsule.Comp.Used = false;
-        _appearance.SetData(capsule, ToggleableVisuals.Enabled, false);
-        ent.Comp.PendingDescription = string.Empty;
-
-        var prototype = MetaData(capsule).EntityPrototype;
-        if (prototype != null)
-            _metadata.SetEntityName(capsule, prototype.Name);
+        _capsules.Clear((capsule.Owner, capsule.Comp));
 
         // The machine must release the capsule even if the operator can no longer pick it up.
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, null, out var item))
@@ -159,7 +136,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     private void CancelPendingAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
         CancelAnalysis(ent);
-        ent.Comp.PendingDescription = string.Empty;
         RefreshCapsuleState(ent);
     }
 
@@ -169,7 +145,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             return;
 
         ent.Comp.Insertion++;
-        ent.Comp.PendingDescription = string.Empty;
         RefreshCapsuleState(ent);
     }
 
@@ -181,7 +156,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (ent.Comp.AnalyzingCapsule == args.Entity)
             CancelAnalysis(ent);
 
-        ent.Comp.PendingDescription = string.Empty;
         RefreshCapsuleState(ent);
     }
 
@@ -269,16 +243,12 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (!IsDescriptionValid(args.Description))
-            return;
-
         if (ent.Comp.AnalyzingCapsule != null)
             return;
 
         if (!TryGetRequestedCapsule(ent, args.Capsule, out var capsule))
             return;
 
-        ent.Comp.PendingDescription = args.Description;
         ent.Comp.AnalyzingCapsule = capsule.Owner;
         ent.Comp.Analyst = args.Actor;
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
@@ -292,49 +262,25 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
-        if (!IsDescriptionValid(args.Description))
+        if (args.Description == null || args.Description.Length > MicroFiberAnalyzerUi.MaxDescriptionLength)
             return;
 
-        if (args.SampleId == null)
+        if (args.SampleId <= 0 || args.SampleId > ent.Comp.History.Count)
+            return;
+
+        // Sample IDs are one-based and history is append-only.
+        var index = args.SampleId - 1;
+        var stored = ent.Comp.History[index];
+        if (stored.DescriptionRevision != args.ExpectedRevision)
         {
-            SetPendingDescription(ent, args.Capsule, args.Description);
+            _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent), args.Actor);
             return;
         }
 
-        SetStoredDescription(ent, args.SampleId.Value, args.Description);
-    }
-
-    private static bool IsDescriptionValid(string? description)
-    {
-        if (description == null)
-            return false;
-
-        if (description.Length > MicroFiberAnalyzerUi.MaxDescriptionLength)
-            return false;
-
-        return true;
-    }
-
-    private void SetPendingDescription(
-        Entity<MicroFiberAnalyzerComponent> ent,
-        MicroFiberCapsuleId? requestedCapsule,
-        string description)
-    {
-        if (!TryGetRequestedCapsule(ent, requestedCapsule, out _))
+        if (stored.Description == args.Description)
             return;
 
-        ent.Comp.PendingDescription = description;
-        SendResults(ent);
-    }
-
-    private void SetStoredDescription(Entity<MicroFiberAnalyzerComponent> ent, int sampleId, string description)
-    {
-        var index = ent.Comp.History.FindIndex(entry => entry.Id == sampleId);
-        if (index < 0)
-            return;
-
-        var stored = ent.Comp.History[index];
-        ent.Comp.History[index] = stored.WithDescription(description);
+        ent.Comp.History[index] = stored.WithDescription(args.Description);
         SendResults(ent);
     }
 
@@ -403,7 +349,6 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             IsAnalyzing = ent.Comp.AnalyzingCapsule != null,
             AnalysisStartedAt = ent.Comp.AnalysisStartedAt,
             AnalysisFinishAt = ent.Comp.AnalysisFinishAt,
-            PendingDescription = ent.Comp.PendingDescription,
             PendingCapsule = hasCapsule
                 ? new MicroFiberCapsuleId(GetNetEntity(capsule.Owner), ent.Comp.Insertion)
                 : null,

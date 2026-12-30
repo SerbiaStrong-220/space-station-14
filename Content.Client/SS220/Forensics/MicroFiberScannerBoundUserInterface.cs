@@ -58,6 +58,6 @@ public sealed class MicroFiberScannerBoundUserInterface : BoundUserInterface
 
     private void SelectMode(MicroFiberScannerMode mode)
     {
-        EntMan.RaisePredictiveEvent(new MicroFiberScannerSetModeEvent(EntMan.GetNetEntity(Owner), mode));
+        SendPredictedMessage(new MicroFiberScannerSetModeMessage(mode));
     }
 }

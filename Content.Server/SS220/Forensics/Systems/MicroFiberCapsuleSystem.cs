@@ -3,21 +3,26 @@
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
-using Robust.Shared.Utility;
+using Content.Shared.IdentityManagement;
+using Content.Shared.SS220.Forensics;
+using Content.Shared.Toggleable;
 
 namespace Content.Server.SS220.Forensics.Systems;
 
 /// <summary>
-/// Locates microfiber capsules in devices and describes their contents on examination.
+/// Manages reusable capsules, their evidence and the visible state shared with clients.
 /// </summary>
 public sealed partial class MicroFiberCapsuleSystem : EntitySystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
+        SubscribeLocalEvent<MicroFiberCapsuleComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MicroFiberCapsuleComponent, ExaminedEvent>(OnExamined);
     }
 
@@ -44,6 +49,52 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
         return true;
     }
 
+    private void OnMapInit(Entity<MicroFiberCapsuleComponent> ent, ref MapInitEvent args)
+    {
+        if (ent.Comp.Used)
+            _appearance.SetData(ent, ToggleableVisuals.Enabled, true);
+    }
+
+    /// <summary>
+    /// Stores the scanner's snapshot in an empty capsule and updates its public label and fill indicator.
+    /// </summary>
+    public bool TryFill(Entity<MicroFiberCapsuleComponent?> ent, EntityUid target,
+        List<GloveMicroFiberTrace> gloves, List<StorageMicroFiberTrace> storage)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return false;
+
+        if (ent.Comp.Used)
+            return false;
+
+        ent.Comp.GloveMicroFibers = gloves;
+        ent.Comp.StorageMicroFibers = storage;
+        ent.Comp.SourceName = Identity.Name(target, EntityManager);
+        ent.Comp.Used = true;
+        _appearance.SetData(ent, ToggleableVisuals.Enabled, true);
+        _metadata.SetEntityName(ent, Loc.GetString("micro-fiber-capsule-label",
+            ("source", ent.Comp.SourceName)));
+        return true;
+    }
+
+    /// <summary>
+    /// Clears the evidence on the capsule, leaving the analyzer's archived copy intact.
+    /// </summary>
+    public void Clear(Entity<MicroFiberCapsuleComponent?> ent)
+    {
+        if (!Resolve(ent, ref ent.Comp))
+            return;
+
+        ent.Comp.GloveMicroFibers.Clear();
+        ent.Comp.StorageMicroFibers.Clear();
+        ent.Comp.SourceName = string.Empty;
+        ent.Comp.Used = false;
+        _appearance.SetData(ent, ToggleableVisuals.Enabled, false);
+        var prototype = MetaData(ent).EntityPrototype;
+        if (prototype != null)
+            _metadata.SetEntityName(ent, prototype.Name);
+    }
+
     private void OnExamined(Entity<MicroFiberCapsuleComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
@@ -59,6 +110,6 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
             return;
 
         args.PushText(Loc.GetString("micro-fiber-capsule-source",
-            ("source", FormattedMessage.EscapeText(ent.Comp.SourceName))));
+            ("source", ent.Comp.SourceName)));
     }
 }

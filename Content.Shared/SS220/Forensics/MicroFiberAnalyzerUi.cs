@@ -96,6 +96,11 @@ public sealed class MicroFiberAnalyzerHistoryEntry
     public readonly string Description;
 
     /// <summary>
+    /// Incremented on each edit to prevent overwriting another operator's changes.
+    /// </summary>
+    public readonly uint DescriptionRevision;
+
+    /// <summary>
     /// The round, analyzer UID and local history number identifying this completed analysis.
     /// </summary>
     public readonly string Identifier;
@@ -112,7 +117,8 @@ public sealed class MicroFiberAnalyzerHistoryEntry
 
     public MicroFiberAnalyzerHistoryEntry(int id, List<GloveMicroFiberTrace> gloveMicroFibers,
         string description = "", string identifier = "", string sourceName = "",
-        List<StorageMicroFiberTrace>? storageMicroFibers = null, TimeSpan analyzedAt = default)
+        List<StorageMicroFiberTrace>? storageMicroFibers = null, TimeSpan analyzedAt = default,
+        uint descriptionRevision = 0)
     {
         Id = id;
         GloveMicroFibers = gloveMicroFibers;
@@ -121,6 +127,7 @@ public sealed class MicroFiberAnalyzerHistoryEntry
         Identifier = identifier;
         SourceName = sourceName;
         AnalyzedAt = analyzedAt;
+        DescriptionRevision = descriptionRevision;
     }
 
     /// <summary>
@@ -133,7 +140,8 @@ public sealed class MicroFiberAnalyzerHistoryEntry
             identifier: Identifier,
             sourceName: SourceName,
             storageMicroFibers: StorageMicroFibers,
-            analyzedAt: AnalyzedAt);
+            analyzedAt: AnalyzedAt,
+            descriptionRevision: DescriptionRevision + 1);
     }
 }
 
@@ -216,12 +224,7 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     public required TimeSpan AnalysisFinishAt { get; init; }
 
     /// <summary>
-    /// The description to attach to the pending sample when its analysis completes.
-    /// </summary>
-    public required string PendingDescription { get; init; }
-
-    /// <summary>
-    /// The physical capsule targeted by pending analysis and description requests.
+    /// The physical capsule targeted by analysis and ejection requests.
     /// </summary>
     public required MicroFiberCapsuleId? PendingCapsule { get; init; }
 
@@ -275,58 +278,24 @@ public sealed class MicroFiberAnalyzerEjectMessage(MicroFiberCapsuleId? capsule,
 }
 
 /// <summary>
-/// Starts processing the inserted sample, including the description currently entered by the user.
+/// Starts processing the specified insertion of a physical capsule.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerAnalyzeMessage : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerAnalyzeMessage(MicroFiberCapsuleId? capsule) : BoundUserInterfaceMessage
 {
-    /// <summary>
-    /// The description entered for the pending sample.
-    /// </summary>
-    public readonly string Description;
-
-    /// <summary>
-    /// The expected capsule, so a delayed request cannot analyze a different sample.
-    /// </summary>
-    public readonly MicroFiberCapsuleId? Capsule;
-
-    public MicroFiberAnalyzerAnalyzeMessage(string description, MicroFiberCapsuleId? capsule)
-    {
-        Description = description;
-        Capsule = capsule;
-    }
+    public readonly MicroFiberCapsuleId? Capsule = capsule;
 }
 
 /// <summary>
-/// Saves a description for a completed analysis or, when the ID is null, for the pending physical sample.
+/// Edits a completed analysis only if the stored description has not changed since editing began.
 /// </summary>
 [Serializable, NetSerializable]
-public sealed class MicroFiberAnalyzerSetDescriptionMessage : BoundUserInterfaceMessage
+public sealed class MicroFiberAnalyzerSetDescriptionMessage(int sampleId, uint expectedRevision, string description)
+    : BoundUserInterfaceMessage
 {
-    /// <summary>
-    /// The completed record to edit, or null to edit the pending physical sample.
-    /// </summary>
-    public readonly int? SampleId;
-
-    /// <summary>
-    /// The new description, including an empty string to clear it.
-    /// </summary>
-    public readonly string Description;
-
-    /// <summary>
-    /// The expected capsule when editing a pending description.
-    /// </summary>
-    public readonly MicroFiberCapsuleId? Capsule;
-
-    public MicroFiberAnalyzerSetDescriptionMessage(
-        int? sampleId,
-        string description,
-        MicroFiberCapsuleId? capsule = null)
-    {
-        SampleId = sampleId;
-        Description = description;
-        Capsule = capsule;
-    }
+    public readonly int SampleId = sampleId;
+    public readonly uint ExpectedRevision = expectedRevision;
+    public readonly string Description = description;
 }
 
 /// <summary>

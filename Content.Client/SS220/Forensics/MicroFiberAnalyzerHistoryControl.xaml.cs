@@ -70,11 +70,11 @@ public sealed partial class MicroFiberAnalyzerHistoryControl : BoxContainer
     }
 
     /// <summary>
-    /// Updates the selected sample highlight and pending capsule visibility.
+    /// Updates the selection and shows the pending sample only for a filled capsule.
     /// </summary>
-    public void UpdateSelection(int? selectedSampleId, bool hasCapsule)
+    public void UpdateSelection(int? selectedSampleId, bool hasSample)
     {
-        PendingSamplePanel.Visible = hasCapsule;
+        PendingSamplePanel.Visible = hasSample;
         CurrentSample.Pressed = !CompareHistory.Pressed && selectedSampleId == null;
         CurrentSample.ModulateSelfOverride = CurrentSample.Pressed
             ? MicroFiberAnalyzerColors.Accent

@@ -4,7 +4,7 @@ namespace Content.Server.SS220.Forensics.Components;
 
 /// <summary>
 /// Persistent identity of a pair of gloves, separate from removable evidence on its surface.
-/// This identity is sampled by the dedicated glove-micro-fiber scanner.
+/// The microfiber scanner can sample this identity independently of surface traces.
 /// </summary>
 [RegisterComponent]
 public sealed partial class GloveMicroFiberComponent : Component

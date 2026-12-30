@@ -68,11 +68,6 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public TimeSpan AnalysisFinishAt;
 
     /// <summary>
-    /// User-written description of the inserted sample, saved when its analysis finishes.
-    /// </summary>
-    public string PendingDescription = string.Empty;
-
-    /// <summary>
     /// The paper used for printed reports.
     /// </summary>
     [DataField]

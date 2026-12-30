@@ -42,6 +42,9 @@ public abstract partial class SharedDocumentHelperSystem : EntitySystem
         if (args.Cancelled)
             return;
 
+        if (!args.Paper.Comp.ParseDocumentTags)
+            return;
+
         args.TransformedContent = ParseTags(args.Paper, args.TransformedContent);
     }
 

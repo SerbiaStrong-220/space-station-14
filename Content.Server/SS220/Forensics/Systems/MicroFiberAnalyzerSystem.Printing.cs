@@ -2,6 +2,7 @@
 
 using System.Text;
 using Content.Server.SS220.Forensics.Components;
+using Content.Server.SS220.Photocopier;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.SS220.Forensics;
@@ -18,6 +19,7 @@ public sealed partial class MicroFiberAnalyzerSystem
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, LinkAttemptEvent>(OnLinkAttempt);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, NewLinkEvent>(OnNewLink);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<MicroFiberAnalyzerComponent, PhotocopierStatusChangedEvent>(OnPhotocopierStatusChanged);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerPrintMessage>(OnPrint);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerPrintComparisonMessage>(
             OnPrintComparison);
@@ -72,6 +74,13 @@ public sealed partial class MicroFiberAnalyzerSystem
         SendPrinterStatus(ent, GetPrinterStatus(ent));
     }
 
+    private void OnPhotocopierStatusChanged(Entity<MicroFiberAnalyzerComponent> ent,
+        ref PhotocopierStatusChangedEvent args)
+    {
+        if (args.Copier == ent.Comp.LinkedPhotocopier)
+            UpdatePrinterStatus(ent);
+    }
+
     private void UpdatePrinterStatus(Entity<MicroFiberAnalyzerComponent> ent)
     {
         var status = GetPrinterStatus(ent);
@@ -95,7 +104,10 @@ public sealed partial class MicroFiberAnalyzerSystem
 
     private EntityUid? FindLinkedPhotocopier(Entity<MicroFiberAnalyzerComponent> ent)
     {
-        foreach (var printer in _deviceLink.GetLinkedSinks((ent.Owner, null),
+        if (!TryComp<DeviceLinkSourceComponent>(ent.Owner, out var source))
+            return null;
+
+        foreach (var printer in _deviceLink.GetLinkedSinks((ent.Owner, source),
             MicroFiberAnalyzerUi.ReportSourcePort))
         {
             if (!IsLinkedPhotocopier(ent, printer))

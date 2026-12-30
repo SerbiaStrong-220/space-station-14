@@ -3,6 +3,7 @@
 using Content.Client.Items;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.SS220.Forensics;
+using Content.Shared.Toggleable;
 
 namespace Content.Client.SS220.Forensics;
 
@@ -12,6 +13,15 @@ namespace Content.Client.SS220.Forensics;
 public sealed partial class MicroFiberScannerStatusSystem : SharedMicroFiberScannerSystem
 {
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+
+    protected override bool CanInsertCapsule(EntityUid item)
+    {
+        if (!TryComp<AppearanceComponent>(item, out var appearance))
+            return false;
+
+        return !_appearance.TryGetData(item, ToggleableVisuals.Enabled, out bool used, appearance) || !used;
+    }
 
     public override void Initialize()
     {

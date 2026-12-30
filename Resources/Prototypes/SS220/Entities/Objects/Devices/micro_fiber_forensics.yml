@@ -99,7 +99,7 @@
   parent: [BaseMachine, ConstructibleMachine, BaseSecurityContraband]
   id: MicroFiberAnalyzer
   name: microfiber analyzer
-  description: A machine that identifies the glove types and pair codes in a collected microfiber sample.
+  description: A machine that identifies gloves, clothing and equipment by their individual microfiber codes.
   placement:
     mode: SnapgridCenter
   components:
@@ -172,8 +172,10 @@
   parent: PaperNtFormSec
   id: MicroFiberReportPaper
   name: microfiber analysis report
-  description: An official security department report identifying glove types and individual pair codes in an analyzed sample.
+  description: An official security department report listing the gloves, clothing and equipment identified in a microfiber sample.
   components:
+  - type: Paper
+    parseDocumentTags: false
   - type: GuideHelp
     guides:
     - Forensics
@@ -184,6 +186,8 @@
   name: microfiber comparison report
   description: An official security department document comparing individual codes in two analyzed microfiber samples.
   components:
+  - type: Paper
+    parseDocumentTags: false
   - type: GuideHelp
     guides:
     - Forensics

@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.ActionBlocker;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
@@ -25,7 +26,8 @@ public abstract partial class SharedMicroFiberScannerSystem : EntitySystem
 
         SubscribeLocalEvent<MicroFiberScannerComponent, BeforeRangedInteractEvent>(OnBeforeRangedInteract);
         SubscribeLocalEvent<MicroFiberScannerComponent, ExaminedEvent>(OnExamined);
-        SubscribeAllEvent<MicroFiberScannerSetModeEvent>(OnSetMode);
+        SubscribeLocalEvent<MicroFiberScannerComponent, ItemSlotInsertAttemptEvent>(OnInsertAttempt);
+        SubscribeLocalEvent<MicroFiberScannerComponent, MicroFiberScannerSetModeMessage>(OnSetMode);
     }
 
     private void OnBeforeRangedInteract(Entity<MicroFiberScannerComponent> ent, ref BeforeRangedInteractEvent args)
@@ -42,31 +44,35 @@ public abstract partial class SharedMicroFiberScannerSystem : EntitySystem
     {
     }
 
-    private void OnSetMode(MicroFiberScannerSetModeEvent msg, EntitySessionEventArgs args)
+    private void OnInsertAttempt(Entity<MicroFiberScannerComponent> ent, ref ItemSlotInsertAttemptEvent args)
     {
-        if (msg.Mode != MicroFiberScannerMode.SurfaceTraces && msg.Mode != MicroFiberScannerMode.OwnSample)
+        if (args.Cancelled || args.SlotEntity != ent.Owner || args.Slot.ID != ent.Comp.SampleSlot)
             return;
 
-        var user = args.SenderSession.AttachedEntity;
-        if (user == null)
+        if (!CanInsertCapsule(args.Item))
+            args.Cancelled = true;
+    }
+
+    /// <summary>
+    /// The server checks the sample itself. Clients predict using only the public fill indicator.
+    /// </summary>
+    protected abstract bool CanInsertCapsule(EntityUid item);
+
+    private void OnSetMode(Entity<MicroFiberScannerComponent> ent, ref MicroFiberScannerSetModeMessage args)
+    {
+        if (args.Mode != MicroFiberScannerMode.SurfaceTraces && args.Mode != MicroFiberScannerMode.OwnSample)
             return;
 
-        if (!TryGetEntity(msg.Scanner, out var scanner))
+        if (Hands.GetActiveItem(args.Actor) != ent.Owner)
             return;
 
-        if (!TryComp<MicroFiberScannerComponent>(scanner.Value, out var component))
+        if (!_blocker.CanInteract(args.Actor, ent.Owner))
             return;
 
-        if (!Hands.IsHolding(user.Value, scanner))
+        if (!_blocker.CanUseHeldEntity(args.Actor, ent.Owner))
             return;
 
-        if (!_blocker.CanInteract(user.Value, scanner))
-            return;
-
-        if (!_blocker.CanUseHeldEntity(user.Value, scanner.Value))
-            return;
-
-        SetMode((scanner.Value, component), msg.Mode, user.Value);
+        SetMode(ent, args.Mode, args.Actor);
     }
 
     private void SetMode(Entity<MicroFiberScannerComponent> ent, MicroFiberScannerMode mode, EntityUid user)

@@ -183,6 +183,14 @@
                                         <Button Name="SaveDescription" Access="Public" Disabled="True" MinHeight="28"
                                                 Text="{Loc 'micro-fiber-analyzer-interface-save-description'}" />
                                     </BoxContainer>
+                                    <BoxContainer Name="DescriptionConflict" Visible="False" SeparationOverride="6">
+                                        <Label Name="ConflictLabel" HorizontalExpand="True" ClipText="True" MouseFilter="Stop"
+                                               Text="{Loc 'micro-fiber-analyzer-interface-description-conflict'}" />
+                                        <Button Name="ReloadDescription"
+                                                Text="{Loc 'micro-fiber-analyzer-interface-description-reload'}" />
+                                        <Button Name="KeepDescription"
+                                                Text="{Loc 'micro-fiber-analyzer-interface-description-keep'}" />
+                                    </BoxContainer>
                                 </BoxContainer>
                             </PanelContainer>
                         </BoxContainer>

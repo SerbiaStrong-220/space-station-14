@@ -155,7 +155,7 @@ namespace Content.Server.Forensics
                 return true;
             }
 
-            _popupSystem.PopupEntity(Loc.GetString("forensic-pad-verb-no-sapmles"), ent, user);
+            _popupSystem.PopupEntity(Loc.GetString("forensic-pad-verb-no-samples"), ent, user);
             return false;
         }
         //SS220-microfibers end

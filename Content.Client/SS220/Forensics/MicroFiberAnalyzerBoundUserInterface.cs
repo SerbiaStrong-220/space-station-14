@@ -40,7 +40,7 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         if (_window.SelectedSampleId != null)
             return;
 
-        SendMessage(new MicroFiberAnalyzerAnalyzeMessage(_window.DescriptionEdit.Text, _window.PendingCapsule));
+        SendMessage(new MicroFiberAnalyzerAnalyzeMessage(_window.PendingCapsule));
     }
 
     private void SaveDescription()
@@ -51,9 +51,11 @@ public sealed class MicroFiberAnalyzerBoundUserInterface : BoundUserInterface
         if (_window.SaveDescription.Disabled)
             return;
 
-        var capsule = _window.SelectedSampleId == null ? _window.PendingCapsule : null;
+        if (_window.SelectedSampleId == null)
+            return;
+
         SendMessage(new MicroFiberAnalyzerSetDescriptionMessage(
-            _window.SelectedSampleId, _window.DescriptionEdit.Text, capsule));
+            _window.SelectedSampleId.Value, _window.DescriptionRevision, _window.DescriptionEdit.Text));
     }
 
     private void Print()
