@@ -90,6 +90,7 @@ public sealed class InteractionPopupSystem : EntitySystem
         var msg = ""; // Stores the text to be shown in the popup message
         SoundSpecifier? sfx = null; // Stores the filepath of the sound to be played
         LocId? perceivedByOthers; //SS220-NonTactile
+        bool preventContact; //SS220-NonTactile
 
         var predict = component.SuccessChance is 0 or 1
                       && component.InteractSuccessSpawn == null
@@ -114,6 +115,7 @@ public sealed class InteractionPopupSystem : EntitySystem
 
             sfx = ev.Sound;
             perceivedByOthers = ev.MessagePerceivedByOthers;
+            preventContact = ev.PreventContact;
             //SS220-NonTactile end
 
             if (component.InteractSuccessSpawn != null)
@@ -135,11 +137,17 @@ public sealed class InteractionPopupSystem : EntitySystem
 
             sfx = ev.Sound;
             perceivedByOthers = ev.MessagePerceivedByOthers;
+            preventContact = ev.PreventContact;
             //SS220-NonTactile end
 
             if (component.InteractFailureSpawn != null)
                 Spawn(component.InteractFailureSpawn, _transform.GetMapCoordinates(uid));
         }
+
+        //SS220-NonTactile begin
+        if (preventContact && args is InteractHandEvent handEvent)
+            handEvent.PreventContact = true;
+        //SS220-NonTactile end
 
         if (perceivedByOthers is { } others) //SS220-NonTactile
         {

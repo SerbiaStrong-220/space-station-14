@@ -19,6 +19,7 @@ public sealed partial class NonTactileSystem : EntitySystem
         args.Message = "hugging-failure-generic-non-tactile";
         args.Sound = null;
         args.MessagePerceivedByOthers = "hugging-failure-generic-non-tactile-others";
+        args.PreventContact = true;
     }
 
     private void OnInteractionFailure(Entity<NonTactileComponent> ent, ref InteractionFailureEvent args)
@@ -26,6 +27,7 @@ public sealed partial class NonTactileSystem : EntitySystem
         args.Message = "hugging-failure-generic-non-tactile";
         args.Sound = null;
         args.MessagePerceivedByOthers = "hugging-failure-generic-non-tactile-others";
+        args.PreventContact = true;
     }
 }
 

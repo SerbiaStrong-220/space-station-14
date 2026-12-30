@@ -14,6 +14,7 @@ public record struct InteractionFailureEvent(EntityUid User)
     public LocId? Message;
     public SoundSpecifier? Sound;
     public LocId? MessagePerceivedByOthers;
+    public bool PreventContact; //SS220-NonTactile
 }
 //SS220-NonTactile end
 
