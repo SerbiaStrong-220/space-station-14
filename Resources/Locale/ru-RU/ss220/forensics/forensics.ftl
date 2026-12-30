@@ -7,11 +7,17 @@ micro-fiber-scanner-mode-surface = сбор микроволокон
 micro-fiber-scanner-mode-own = образец предмета
 micro-fiber-scanner-mode-label = Режим
 micro-fiber-scanner-mode-verb = Выбрать режим
-micro-fiber-scanner-mode-tooltip = Микроволокна — образцы перчаток, одежды и снаряжения на поверхности предмета. Образец — собственный индивидуальный код выбранной пары перчаток или предмета; предмет без образца вызовет отказ.
+micro-fiber-scanner-mode-tooltip =
+    Микроволокна — следы перчаток, одежды
+    и снаряжения на поверхности предмета.
+
+    Образец — собственный код предмета.
+    Если кода нет, сканер не возьмёт пробу.
 micro-fiber-scanner-mode-surface-short = Микроволокна
 micro-fiber-scanner-mode-own-short = Образец
 micro-fiber-scanner-mode-selected = Режим сканера: { $mode }.
-micro-fiber-scanner-switch-hint = Используйте сканер в руке, чтобы открыть круговое меню выбора режима.
+micro-fiber-scanner-switch-hint = Используйте сканер в руке,
+    чтобы выбрать режим в круговом меню.
 micro-fiber-scanner-no-own-sample = Сканирование отклонено: у предмета нет собственного индивидуального образца.
 micro-fiber-scanner-mode-changed = Сканирование прервано: режим сканера изменён.
 micro-fiber-scanner-slot-name = Пустая капсула
@@ -55,15 +61,26 @@ micro-fiber-analyzer-interface-compare-storage-micro-fiber-count = Совпав�
 micro-fiber-analyzer-interface-compare-no-profiles = Совпадений по кодам образцов перчаток нет.
 micro-fiber-analyzer-interface-compare-no-storage-micro-fibers = Совпадений по кодам образцов хранилищ нет.
 micro-fiber-analyzer-interface-compare-note = Совпадение кода образца указывает на конкретную пару перчаток или экземпляр хранилища, но не устанавливает его владельца.
-micro-fiber-analyzer-interface-compare-not-enough = Для сравнения нужны два исследованных образца в истории.
+micro-fiber-analyzer-interface-compare-not-enough = Для сравнения нужны
+    две исследованные пробы в истории.
 micro-fiber-analyzer-interface-current-sample = Неисследованный образец
 micro-fiber-analyzer-interface-history-empty = История пуста.
 micro-fiber-analyzer-interface-history-sample = Образец { $identifier }
 micro-fiber-analyzer-interface-source-heading = { $source }
 micro-fiber-analyzer-interface-analyzed-at = Время анализа: { $time }
-micro-fiber-analyzer-interface-printer-ready = Копировальный аппарат подключён и готов к печати.
-micro-fiber-analyzer-interface-printer-unavailable = Копировальный аппарат подключён, но не готов: проверьте питание, тонер и очередь печати.
-micro-fiber-analyzer-interface-printer-disconnected = Нет связи с копировальным аппаратом. Попросите инженера подключить его к анализатору.
+micro-fiber-analyzer-interface-printer-ready = Копир готов к печати.
+micro-fiber-analyzer-interface-printer-busy = Копир печатает документ.
+micro-fiber-analyzer-interface-printer-cooldown = Подождите перед отправкой
+    следующего документа.
+micro-fiber-analyzer-interface-printer-no-report = Выберите пробу в истории
+    или сравните два образца.
+micro-fiber-analyzer-interface-printer-no-power = Копир без питания.
+    Проверьте подключение к электросети.
+micro-fiber-analyzer-interface-printer-no-toner = В копире нет тонера.
+    Вставьте картридж с тонером.
+micro-fiber-analyzer-interface-printer-disconnected = Копир не подключён.
+    Попросите инженера связать его
+    с анализатором.
 micro-fiber-analyzer-port-source-name = Отчёт анализа микроволокон
 micro-fiber-analyzer-port-source-description = Отправляет заключение в связанный копировальный аппарат.
 micro-fiber-analyzer-port-sink-name = Печать документов

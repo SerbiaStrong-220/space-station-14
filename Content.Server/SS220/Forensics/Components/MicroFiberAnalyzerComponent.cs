@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.SS220.Forensics;
+using Content.Shared.SS220.Photocopier;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
@@ -26,7 +27,7 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     /// <summary>
     /// Last printer availability sent to users of the private interface.
     /// </summary>
-    public MicroFiberAnalyzerPrinterStatus PrinterStatus;
+    public PhotocopierReportStatus PrinterStatus;
 
     /// <summary>
     /// The slot accepting a microfiber sample capsule.

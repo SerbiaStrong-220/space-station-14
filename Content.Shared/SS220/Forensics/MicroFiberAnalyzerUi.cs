@@ -2,6 +2,7 @@
 
 using System.Globalization;
 using Content.Shared.DeviceLinking;
+using Content.Shared.SS220.Photocopier;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -56,17 +57,6 @@ public static class MicroFiberAnalyzerUi
 public enum MicroFiberAnalyzerUiKey : byte
 {
     Key,
-}
-
-/// <summary>
-/// The linked copier's ability to receive a report from this analyzer.
-/// </summary>
-[Serializable, NetSerializable]
-public enum MicroFiberAnalyzerPrinterStatus : byte
-{
-    Disconnected,
-    Unavailable,
-    Ready,
 }
 
 /// <summary>
@@ -236,7 +226,7 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     /// <summary>
     /// Whether a valid linked copier is ready to print a report.
     /// </summary>
-    public required MicroFiberAnalyzerPrinterStatus PrinterStatus { get; init; }
+    public required PhotocopierReportStatus PrinterStatus { get; init; }
 }
 
 /// <summary>
@@ -244,10 +234,10 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
 /// </summary>
 [Serializable, NetSerializable]
 public sealed class MicroFiberAnalyzerPrinterMessage(
-    MicroFiberAnalyzerPrinterStatus status,
+    PhotocopierReportStatus status,
     TimeSpan printReadyAt) : BoundUserInterfaceMessage
 {
-    public readonly MicroFiberAnalyzerPrinterStatus Status = status;
+    public readonly PhotocopierReportStatus Status = status;
     public readonly TimeSpan PrintReadyAt = printReadyAt;
 }
 

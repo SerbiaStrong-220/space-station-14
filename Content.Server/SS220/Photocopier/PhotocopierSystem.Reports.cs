@@ -25,39 +25,33 @@ public sealed partial class PhotocopierSystem
     }
 
     /// <summary>
-    /// Whether the copier can accept a report into its normal printing queue.
+    /// Checks whether the copier can accept a report and explains why it cannot.
     /// </summary>
     /// <param name="ent">The copier receiving the report.</param>
-    public bool CanPrintReport(Entity<PhotocopierComponent?> ent)
+    public PhotocopierReportStatus GetReportStatus(Entity<PhotocopierComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp))
-            return false;
+            return PhotocopierReportStatus.Disconnected;
 
         if (TerminatingOrDeleted(ent))
-            return false;
+            return PhotocopierReportStatus.Disconnected;
 
         if (ent.Comp.LifeStage is not (ComponentLifeStage.Starting or ComponentLifeStage.Running))
-            return false;
+            return PhotocopierReportStatus.Disconnected;
 
         if (!TryComp<ApcPowerReceiverComponent>(ent, out var receiver))
-            return false;
+            return PhotocopierReportStatus.NoPower;
 
         if (!this.IsPowered(ent, EntityManager, receiver))
-            return false;
+            return PhotocopierReportStatus.NoPower;
 
-        if (ent.Comp.State != PhotocopierState.Idle)
-            return false;
+        if (ent.Comp.State != PhotocopierState.Idle || ent.Comp.CopiesQueued > 0 || ent.Comp.DocumentsToCopy.Count > 0)
+            return PhotocopierReportStatus.Busy;
 
-        if (ent.Comp.CopiesQueued > 0)
-            return false;
+        if (!TryGetTonerCartridge(ent.Comp, out var toner) || toner.Charges <= 0)
+            return PhotocopierReportStatus.OutOfToner;
 
-        if (ent.Comp.DocumentsToCopy.Count > 0)
-            return false;
-
-        if (!TryGetTonerCartridge(ent.Comp, out var toner))
-            return false;
-
-        return toner.Charges > 0;
+        return PhotocopierReportStatus.Ready;
     }
 
     /// <summary>
@@ -72,7 +66,7 @@ public sealed partial class PhotocopierSystem
         if (!Resolve(ent, ref ent.Comp))
             return false;
 
-        if (!CanPrintReport(ent))
+        if (GetReportStatus(ent) != PhotocopierReportStatus.Ready)
             return false;
 
         if (!_prototypeManager.TryIndex(prototype, out var reportPrototype))

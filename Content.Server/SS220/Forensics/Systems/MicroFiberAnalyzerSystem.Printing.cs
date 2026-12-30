@@ -88,7 +88,7 @@ public sealed partial class MicroFiberAnalyzerSystem
             SendPrinterStatus(ent, status);
     }
 
-    private void SendPrinterStatus(Entity<MicroFiberAnalyzerComponent> ent, MicroFiberAnalyzerPrinterStatus status)
+    private void SendPrinterStatus(Entity<MicroFiberAnalyzerComponent> ent, PhotocopierReportStatus status)
     {
         ent.Comp.PrinterStatus = status;
         MicroFiberAnalyzerPrinterMessage? message = null;
@@ -134,18 +134,16 @@ public sealed partial class MicroFiberAnalyzerSystem
             (MicroFiberAnalyzerUi.ReportSourcePort, MicroFiberAnalyzerUi.ReportSinkPort));
     }
 
-    private MicroFiberAnalyzerPrinterStatus GetPrinterStatus(Entity<MicroFiberAnalyzerComponent> ent)
+    private PhotocopierReportStatus GetPrinterStatus(Entity<MicroFiberAnalyzerComponent> ent)
     {
         if (ent.Comp.LinkedPhotocopier == null)
-            return MicroFiberAnalyzerPrinterStatus.Disconnected;
+            return PhotocopierReportStatus.Disconnected;
 
         var printer = ent.Comp.LinkedPhotocopier.Value;
         if (!IsLinkedPhotocopier(ent, printer))
-            return MicroFiberAnalyzerPrinterStatus.Disconnected;
+            return PhotocopierReportStatus.Disconnected;
 
-        return _photocopier.CanPrintReport(printer)
-            ? MicroFiberAnalyzerPrinterStatus.Ready
-            : MicroFiberAnalyzerPrinterStatus.Unavailable;
+        return _photocopier.GetReportStatus(printer);
     }
 
     private void OnPrint(Entity<MicroFiberAnalyzerComponent> ent, ref MicroFiberAnalyzerPrintMessage args)
@@ -198,7 +196,7 @@ public sealed partial class MicroFiberAnalyzerSystem
             return false;
         }
 
-        if (GetPrinterStatus(ent) != MicroFiberAnalyzerPrinterStatus.Ready)
+        if (GetPrinterStatus(ent) != PhotocopierReportStatus.Ready)
         {
             NotifyPrinterUnavailable(ent, actor);
             return false;

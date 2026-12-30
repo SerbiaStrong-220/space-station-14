@@ -7,11 +7,17 @@ micro-fiber-scanner-mode-surface = microfiber collection
 micro-fiber-scanner-mode-own = item sample
 micro-fiber-scanner-mode-label = Mode
 micro-fiber-scanner-mode-verb = Select mode
-micro-fiber-scanner-mode-tooltip = Microfibers collects samples of gloves, clothing and equipment from the object's surface. Sample reads the selected pair of gloves or item's own individual code; an object without a sample will be refused.
+micro-fiber-scanner-mode-tooltip =
+    Microfibers collects traces of gloves, clothing
+    and equipment from an item's surface.
+
+    Sample reads the item's own code.
+    Items without a code cannot be sampled.
 micro-fiber-scanner-mode-surface-short = Microfibers
 micro-fiber-scanner-mode-own-short = Sample
 micro-fiber-scanner-mode-selected = Scanner mode: { $mode }.
-micro-fiber-scanner-switch-hint = Use the scanner in hand to open its radial mode menu.
+micro-fiber-scanner-switch-hint = Use the scanner in hand to select
+    a mode from the radial menu.
 micro-fiber-scanner-no-own-sample = Scan refused: the object has no individual sample of its own.
 micro-fiber-scanner-mode-changed = Scan interrupted: the scanner mode changed.
 micro-fiber-scanner-slot-name = Empty capsule
@@ -55,15 +61,26 @@ micro-fiber-analyzer-interface-compare-storage-micro-fiber-count = Matching stor
 micro-fiber-analyzer-interface-compare-no-profiles = No matching glove sample codes.
 micro-fiber-analyzer-interface-compare-no-storage-micro-fibers = No matching storage sample codes.
 micro-fiber-analyzer-interface-compare-note = A matching sample code identifies a specific pair of gloves or individual storage item, but does not establish its owner.
-micro-fiber-analyzer-interface-compare-not-enough = Comparison requires two analyzed samples in the history.
+micro-fiber-analyzer-interface-compare-not-enough = You need two analyzed samples
+    in the history to compare them.
 micro-fiber-analyzer-interface-current-sample = Unexamined sample
 micro-fiber-analyzer-interface-history-empty = History is empty.
 micro-fiber-analyzer-interface-history-sample = Sample { $identifier }
 micro-fiber-analyzer-interface-source-heading = { $source }
 micro-fiber-analyzer-interface-analyzed-at = Analysis time: { $time }
-micro-fiber-analyzer-interface-printer-ready = The linked photocopier is ready to print.
-micro-fiber-analyzer-interface-printer-unavailable = The photocopier is linked but unavailable. Check power, toner and its print queue.
-micro-fiber-analyzer-interface-printer-disconnected = No photocopier is linked. Ask an engineer to connect one to the analyzer.
+micro-fiber-analyzer-interface-printer-ready = The copier is ready to print.
+micro-fiber-analyzer-interface-printer-busy = The copier is printing a document.
+micro-fiber-analyzer-interface-printer-cooldown = Wait before sending
+    the next document.
+micro-fiber-analyzer-interface-printer-no-report = Select a sample from the history
+    or compare two samples.
+micro-fiber-analyzer-interface-printer-no-power = The copier has no power.
+    Check its power connection.
+micro-fiber-analyzer-interface-printer-no-toner = The copier has no toner.
+    Insert a cartridge with toner.
+micro-fiber-analyzer-interface-printer-disconnected = No copier is linked.
+    Ask an engineer to link one
+    to the analyzer.
 micro-fiber-analyzer-port-source-name = Microfiber analysis report
 micro-fiber-analyzer-port-source-description = Sends the report to the linked photocopier.
 micro-fiber-analyzer-port-sink-name = Print documents
