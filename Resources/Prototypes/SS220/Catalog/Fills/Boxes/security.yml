@@ -36,3 +36,26 @@
     - state: box_security
     - sprite: SS220/Objects/Devices/microfiber_capsule.rsi
       state: box-label
+
+- type: entity
+  parent: [BriefcaseBrown, BaseSecurityContraband]
+  id: MicroFiberAnalysisKit
+  name: microfiber analysis kit
+  description: A detective's case containing a microfiber analyzer board, a handheld scanner and a box of nine reusable capsules.
+  components:
+  - type: Item
+    size: Large
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,3,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BoxMicroFiberCapsule
+        - id: MicroFiberScanner
+        - id: MicroFiberAnalyzerMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Forensics

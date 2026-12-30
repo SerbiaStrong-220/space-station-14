@@ -38,10 +38,6 @@
     - Flash
     - ForensicPad
     - ForensicScanner
-    #SS220-microfibers begin
-    - MicroFiberScanner
-    - Multitool
-    #SS220-microfibers end
 
 - type: chameleonOutfit
   id: DetectiveChameleonOutfit

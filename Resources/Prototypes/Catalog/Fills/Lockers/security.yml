@@ -210,10 +210,7 @@
     - id: CassetteTapeLargeCapacity
       amount: 3
     # SS220-taperecorder-bodycam end
-    #SS220-microfibers begin
-    - id: MicroFiberAnalyzerMachineCircuitboard
-    - id: BoxMicroFiberCapsule
-    #SS220-microfibers end
+    - id: MicroFiberAnalysisKit #SS220-microfibers
 
 - type: entity
   id: ClosetBombFilled

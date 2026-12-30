@@ -12,3 +12,5 @@ ent-MicroFiberComparisonReportPaper = microfiber comparison report
     .desc = A separate NanoTrasen Security form comparing two analyzed microfiber samples.
 ent-BoxMicroFiberCapsule = microfiber capsule box
     .desc = A box of nine empty, reusable capsules for the microfiber scanner.
+ent-MicroFiberAnalysisKit = microfiber analysis kit
+    .desc = A detective's case containing a microfiber analyzer board, a handheld scanner and a box of nine reusable capsules.
