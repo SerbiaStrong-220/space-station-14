@@ -89,6 +89,7 @@
   suffix: Secure
   components:
   - type: Lock
+  - type: StationAiWhitelist #SS220-station-ai-unlock
   - type: LockVisuals
   - type: AccessReader
   - type: Icon
