@@ -27,11 +27,6 @@
           - GloveMicroFiberCapsule
   - type: ToggleableVisuals
     spriteLayer: scanning
-    inhandVisuals:
-      left:
-      - state: scanning-inhand-left
-      right:
-      - state: scanning-inhand-right
   - type: Item
     sprite: SS220/Objects/Devices/microfiber_scanner.rsi
     size: Small
@@ -116,16 +111,34 @@
     sprite: SS220/Structures/Machines/microfiber_analyzer.rsi
     layers:
     - state: icon
+    - state: capsule
+      map: [capsule]
+      visible: false
+    - state: contents
+      map: [contents]
+      visible: false
     - state: idle
       shader: unshaded
-      map: ["screen"]
+      map: [screen]
   - type: Appearance
   - type: GenericVisualizer
     visuals:
-      enum.MicroFiberAnalyzerVisuals.Analyzing:
+      enum.MicroFiberAnalyzerVisuals.State:
+        capsule:
+          Idle: { visible: false }
+          EmptyCapsule: { visible: true }
+          Loaded: { visible: true }
+          Analyzing: { visible: true }
+        contents:
+          Idle: { visible: false }
+          EmptyCapsule: { visible: false }
+          Loaded: { visible: true }
+          Analyzing: { visible: true }
         screen:
-          False: { state: idle }
-          True: { state: analyzing }
+          Idle: { state: idle }
+          EmptyCapsule: { state: idle }
+          Loaded: { state: loaded }
+          Analyzing: { state: analyzing }
   - type: MicroFiberAnalyzer
   - type: Machine
     board: MicroFiberAnalyzerMachineCircuitboard

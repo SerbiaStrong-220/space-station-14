@@ -46,6 +46,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         base.Initialize();
 
         InitializePrinting();
+        SubscribeLocalEvent<MicroFiberAnalyzerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
@@ -55,6 +56,12 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerAnalyzeMessage>(OnAnalyze);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerSetDescriptionMessage>(
             OnSetDescription);
+    }
+
+    private void OnMapInit(Entity<MicroFiberAnalyzerComponent> ent, ref MapInitEvent args)
+    {
+        ent.Comp.LinkedPhotocopier = FindLinkedPhotocopier(ent);
+        RefreshCapsuleState(ent);
     }
 
     public override void Update(float frameTime)
@@ -133,7 +140,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         // The machine must release the capsule even if the operator can no longer pick it up.
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, null, out var item))
         {
-            SendResults(ent);
+            RefreshCapsuleState(ent);
             return;
         }
 
@@ -153,7 +160,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
     {
         CancelAnalysis(ent);
         ent.Comp.PendingDescription = string.Empty;
-        SendResults(ent);
+        RefreshCapsuleState(ent);
     }
 
     private void OnInserted(Entity<MicroFiberAnalyzerComponent> ent, ref EntInsertedIntoContainerMessage args)
@@ -163,7 +170,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         ent.Comp.Insertion++;
         ent.Comp.PendingDescription = string.Empty;
-        SendResults(ent);
+        RefreshCapsuleState(ent);
     }
 
     private void OnRemoved(Entity<MicroFiberAnalyzerComponent> ent, ref EntRemovedFromContainerMessage args)
@@ -175,14 +182,33 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             CancelAnalysis(ent);
 
         ent.Comp.PendingDescription = string.Empty;
+        RefreshCapsuleState(ent);
+    }
+
+    private void RefreshCapsuleState(Entity<MicroFiberAnalyzerComponent> ent)
+    {
+        _appearance.SetData(ent, MicroFiberAnalyzerVisuals.State, GetVisualState(ent));
         SendResults(ent);
+    }
+
+    private MicroFiberAnalyzerState GetVisualState(Entity<MicroFiberAnalyzerComponent> ent)
+    {
+        if (!TryGetCapsule(ent, out var capsule))
+            return MicroFiberAnalyzerState.Idle;
+
+        if (!capsule.Comp.Used)
+            return MicroFiberAnalyzerState.EmptyCapsule;
+
+        if (ent.Comp.AnalyzingCapsule == capsule.Owner)
+            return MicroFiberAnalyzerState.Analyzing;
+
+        return MicroFiberAnalyzerState.Loaded;
     }
 
     private void ResetAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
         ent.Comp.AnalyzingCapsule = null;
         ent.Comp.Analyst = null;
-        _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, false);
         ent.Comp.AnalysisStartedAt = TimeSpan.Zero;
         ent.Comp.AnalysisFinishAt = TimeSpan.Zero;
     }
@@ -255,10 +281,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         ent.Comp.PendingDescription = args.Description;
         ent.Comp.AnalyzingCapsule = capsule.Owner;
         ent.Comp.Analyst = args.Actor;
-        _appearance.SetData(ent, MicroFiberAnalyzerVisuals.Analyzing, true);
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
         ent.Comp.AnalysisFinishAt = _timing.CurTime + ent.Comp.AnalysisDuration;
-        SendResults(ent);
+        RefreshCapsuleState(ent);
     }
 
     private void OnSetDescription(Entity<MicroFiberAnalyzerComponent> ent,

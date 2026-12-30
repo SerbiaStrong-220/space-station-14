@@ -149,6 +149,18 @@ public readonly record struct MicroFiberCapsuleId(NetEntity Entity, uint Inserti
 [Serializable, NetSerializable]
 public enum MicroFiberAnalyzerVisuals : byte
 {
+    State,
+}
+
+/// <summary>
+/// Controls the screen and capsule layers without exposing any sample data.
+/// </summary>
+[Serializable, NetSerializable]
+public enum MicroFiberAnalyzerState : byte
+{
+    Idle,
+    EmptyCapsule,
+    Loaded,
     Analyzing,
 }
 

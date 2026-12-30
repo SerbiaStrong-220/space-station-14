@@ -15,18 +15,12 @@ public sealed partial class MicroFiberAnalyzerSystem
 {
     private void InitializePrinting()
     {
-        SubscribeLocalEvent<MicroFiberAnalyzerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, LinkAttemptEvent>(OnLinkAttempt);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, NewLinkEvent>(OnNewLink);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, PortDisconnectedEvent>(OnPortDisconnected);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerPrintMessage>(OnPrint);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MicroFiberAnalyzerPrintComparisonMessage>(
             OnPrintComparison);
-    }
-
-    private void OnMapInit(Entity<MicroFiberAnalyzerComponent> ent, ref MapInitEvent args)
-    {
-        ent.Comp.LinkedPhotocopier = FindLinkedPhotocopier(ent);
     }
 
     private void OnLinkAttempt(Entity<MicroFiberAnalyzerComponent> ent, ref LinkAttemptEvent args)
