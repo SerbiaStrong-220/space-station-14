@@ -29,6 +29,8 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private LocId? _printerTooltip;
     private MicroFiberAnalyzerResultsMessage? _results;
     private MicroFiberAnalyzerHistoryEntry? _descriptionBase;
+    private bool _descriptionSubmitted;
+    private MicroFiberSampleRevision? _confirmedRevision;
     private MicroFiberAnalyzerHistoryEntry? _latestEntry;
     private bool _analysisInterrupted;
 
@@ -348,8 +350,42 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         StatusLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-ready");
     }
 
+    /// <summary>
+    /// Records which version the operator submitted while the editor stays open for further changes.
+    /// </summary>
+    public MicroFiberAnalyzerSetDescriptionMessage? SubmitDescription()
+    {
+        if (SaveDescription.Disabled || _descriptionBase == null)
+            return null;
+
+        _descriptionSubmitted = true;
+        return new MicroFiberAnalyzerSetDescriptionMessage(
+            _descriptionBase.Id, DescriptionRevision, DescriptionEdit.Text);
+    }
+
+    /// <summary>
+    /// Remembers the accepted revision even if a gap in history requires a new snapshot.
+    /// </summary>
+    public void ConfirmDescription(int sampleId)
+    {
+        if (!_descriptionSubmitted || sampleId != SelectedSampleId)
+            return;
+
+        _confirmedRevision = new MicroFiberSampleRevision(sampleId, DescriptionRevision + 1);
+    }
+
     private void UpdateDescription(MicroFiberAnalyzerHistoryEntry? stored, bool reset)
     {
+        if (reset || stored?.Revision != _latestEntry?.Revision)
+        {
+            // Advance the editing base without replacing text typed after submission.
+            if (stored != null && stored.Revision == _confirmedRevision)
+                _descriptionBase = stored;
+
+            _descriptionSubmitted = false;
+            _confirmedRevision = null;
+        }
+
         _latestEntry = stored;
         var draft = DescriptionEdit.Text;
         if (reset || stored == null || draft == _descriptionBase?.Description || draft == stored.Description)

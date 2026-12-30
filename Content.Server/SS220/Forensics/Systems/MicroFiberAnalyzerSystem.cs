@@ -299,7 +299,8 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
         ent.Comp.History[index] = stored.WithDescription(args.Description);
         ent.Comp.HistoryRevision++;
-        SendResults(ent, edit: new MicroFiberDescriptionUpdate(args.SampleId, args.Description));
+        var edit = new MicroFiberDescriptionUpdate(args.SampleId, args.Description);
+        SendResults(ent, edit: edit, editor: args.Actor);
     }
 
     private bool TryGetRequestedCapsule(
@@ -341,13 +342,21 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void SendResults(Entity<MicroFiberAnalyzerComponent> ent,
         MicroFiberAnalyzerHistoryEntry? added = null,
-        MicroFiberDescriptionUpdate? edit = null)
+        MicroFiberDescriptionUpdate? edit = null,
+        EntityUid? editor = null)
     {
         MicroFiberAnalyzerResultsMessage? results = null;
         foreach (var actor in _ui.GetActors(ent.Owner, MicroFiberAnalyzerUiKey.Key))
         {
             if (!CanAccess(ent, actor))
                 continue;
+
+            if (actor == editor && edit != null)
+            {
+                var confirmation = GetResults(ent, edit: edit.Value with { OwnEdit = true });
+                _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, confirmation, actor);
+                continue;
+            }
 
             results ??= GetResults(ent, added: added, edit: edit);
             _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, results, actor);

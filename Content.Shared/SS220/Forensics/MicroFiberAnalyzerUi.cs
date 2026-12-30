@@ -141,10 +141,10 @@ public sealed class MicroFiberAnalyzerHistoryEntry
 }
 
 /// <summary>
-/// A single accepted edit in the analyzer's ordered history updates.
+/// A single accepted edit. Only the operator who saved it receives OwnEdit.
 /// </summary>
 [Serializable, NetSerializable]
-public readonly record struct MicroFiberDescriptionUpdate(int SampleId, string Description);
+public readonly record struct MicroFiberDescriptionUpdate(int SampleId, string Description, bool OwnEdit = false);
 
 /// <summary>
 /// Identifies one insertion, so a delayed request cannot erase a new sample on a reused capsule.
