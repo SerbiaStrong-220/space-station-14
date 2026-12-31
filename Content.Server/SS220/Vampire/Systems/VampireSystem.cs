@@ -13,6 +13,7 @@ using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Roles;
 using Content.Shared.SS220.Vampire;
+using Content.Shared.Zombies;
 using Content.Shared.SS220.Vampire.UI;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
@@ -126,20 +127,24 @@ public sealed partial class VampireSystem : EntitySystem
 
         _alerts.ClearAlert(ent.Owner, Phylactery);
 
-        if (ent.Comp.OriginalHunger is { } hunger && !HasComp<HungerComponent>(ent))
+        // Zombification deliberately removes these needs; revoking the curse must not restore them.
+        if (!HasComp<ZombieComponent>(ent))
         {
-            AddComp(ent.Owner, hunger);
-            _hunger.SetHunger(ent.Owner, ent.Comp.HungerBeforeCurse, hunger);
-        }
+            if (ent.Comp.OriginalHunger is { } hunger && !HasComp<HungerComponent>(ent))
+            {
+                AddComp(ent.Owner, hunger);
+                _hunger.SetHunger(ent.Owner, ent.Comp.HungerBeforeCurse, hunger);
+            }
 
-        if (ent.Comp.OriginalThirst is { } thirst && !HasComp<ThirstComponent>(ent))
-        {
-            AddComp(ent.Owner, thirst);
-        }
+            if (ent.Comp.OriginalThirst is { } thirst && !HasComp<ThirstComponent>(ent))
+            {
+                AddComp(ent.Owner, thirst);
+            }
 
-        if (ent.Comp.OriginalRespirator is { } respirator && !HasComp<RespiratorComponent>(ent))
-        {
-            AddComp(ent.Owner, respirator);
+            if (ent.Comp.OriginalRespirator is { } respirator && !HasComp<RespiratorComponent>(ent))
+            {
+                AddComp(ent.Owner, respirator);
+            }
         }
 
         _movement.RefreshMovementSpeedModifiers(ent);

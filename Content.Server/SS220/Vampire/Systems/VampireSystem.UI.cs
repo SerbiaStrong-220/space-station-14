@@ -66,6 +66,9 @@ public sealed partial class VampireSystem
         if (args.Actor != ent.Owner || !_mobs.IsAlive(ent))
             return;
 
+        if (ent.Comp.LastBookState != null)
+            return;
+
         RefreshBook(ent, initialRequest: true);
     }
 
