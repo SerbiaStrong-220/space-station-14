@@ -17,7 +17,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared.CombatMode.Pacification;
 
-public sealed class PacificationSystem : EntitySystem
+public sealed partial class PacificationSystem : EntitySystem //SS220-zombie-cloning
 {
     [Dependency] private readonly AlertsSystem _alertsSystem = default!;
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
@@ -25,6 +25,7 @@ public sealed class PacificationSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!; //ss220 add clone pacified comp to clone entity
+    [Dependency] private StatusEffectsSystem _cloningStatusEffects = default!; //SS220-zombie-cloning
 
     //SS220-zombie-infection-diagnosis begin
     /// <summary>
@@ -205,9 +206,8 @@ public sealed class PacificationSystem : EntitySystem
         if (!TryComp<PacifiedComponent>(entity, out var pacified))
             return null;
 
-        if (TryComp<StatusEffectsComponent>(entity, out var statuses) &&
-            statuses.ActiveEffects.TryGetValue("Pacified", out var state) &&
-            state.RelevantComponent == Factory.GetComponentName<PacifiedComponent>())
+        if (_cloningStatusEffects.GetStatusEffectOwnedComponent(entity, "Pacified") ==
+            Factory.GetComponentName<PacifiedComponent>())
         {
             return null;
         }
