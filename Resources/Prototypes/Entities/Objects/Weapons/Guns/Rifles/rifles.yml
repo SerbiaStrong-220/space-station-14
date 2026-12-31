@@ -80,22 +80,12 @@
         map: ["enum.GunVisualLayers.Base"]
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
-  #SS220 increase-automatic-rifles-spread begin
-  - type: GunWieldBonus
-    minAngle: -18
-    maxAngle: -24
-  #SS220 increase-automatic-rifles-spread end
   - type: Gun
    #ss220 gunmodes start
     availableModes:
       - FullAuto
       - SemiAuto
    #ss220 gunmodes end
-    fireRate: 5
-    #SS220 increase-automatic-rifles-spread begin
-    angleIncrease: 4
-    angleDecay: 14
-    #SS220 increase-automatic-rifles-spread end
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
   - type: ChamberMagazineAmmoProvider
@@ -187,11 +177,6 @@
         map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Rifles/lecter.rsi #ss220 lecter resprite
-  #SS220 increase-automatic-rifles-spread begin
-  - type: GunWieldBonus
-    minAngle: -19
-    maxAngle: -20
-  #SS220 increase-automatic-rifles-spread end
   - type: Gun
   #ss220 gunmodes start
     availableModes:
@@ -199,10 +184,6 @@
       - SemiAuto
       - Burst
   #ss220 gunmodes end
-    #SS220 increase-automatic-rifles-spread begin
-    angleIncrease: 2
-    angleDecay: 12
-    #SS220 increase-automatic-rifles-spread end
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
   - type: ItemSlots

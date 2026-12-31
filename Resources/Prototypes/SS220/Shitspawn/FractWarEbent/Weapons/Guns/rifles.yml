@@ -16,5 +16,10 @@
   id: WeaponRifleLecterFractWar
   suffix: Shitspawn, Ebent, FractWar
   components:
+  - type: GunWieldBonus
+    minAngle: -19
+    maxAngle: -20
   - type: Gun
+    angleDecay: 12
+    angleIncrease: 2
     fireRate: 6

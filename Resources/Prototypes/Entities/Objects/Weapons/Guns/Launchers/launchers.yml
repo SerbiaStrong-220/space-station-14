@@ -70,6 +70,7 @@
     - 0,0,4,2
   - type: AmmoCounter
   - type: Gun
+    fireRate: 1 # SS220 weapon-stat-rollback
     projectileSpeed: 25 # SS220 Bullet Speed
   # SS220 weapon overhaul begin
     soundGunshot:

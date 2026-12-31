@@ -15,6 +15,7 @@
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Battery/multiphase_energy_gun.rsi
   - type: Gun
+    projectileSpeed: 25
   - type: BatteryWeaponFireModes
     fireModes:
     - proto: BulletDisabler

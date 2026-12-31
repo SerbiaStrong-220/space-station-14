@@ -70,6 +70,7 @@
     minAngle: -20
     maxAngle: -20
   - type: Gun
+    projectileSpeed: 25
     selectedMode: FullAuto
     availableModes:
       - SemiAuto

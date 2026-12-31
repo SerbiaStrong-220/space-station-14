@@ -22,6 +22,7 @@
     minAngle: -2
     maxAngle: -13
   - type: Gun
+    fireRate: 7.5
     minAngle: 17
     maxAngle: 29
     shotsPerBurst: 6
