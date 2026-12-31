@@ -11,7 +11,7 @@
 - type: cargoProduct
   id: HydroponicsSeedsMedicinal
   icon:
-    sprite: SS220/Objects/Specific/Hydroponics/galaxythistle.rsi # SS220-port-botany-produce-resprites
+    sprite: Objects/Specific/Hydroponics/galaxythistle.rsi
     state: seed
   product: CrateHydroponicsSeedsMedicinal
   cost: 500
@@ -31,7 +31,7 @@
 - type: cargoProduct
   id: HydroponicsSeeds
   icon:
-    sprite: SS220/Objects/Specific/Hydroponics/apple.rsi # SS220-port-botany-produce-resprites
+    sprite: Objects/Specific/Hydroponics/apple.rsi
     state: seed
   product: CrateHydroponicsSeeds
   cost: 610
