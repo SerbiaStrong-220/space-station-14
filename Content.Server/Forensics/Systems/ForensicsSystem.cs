@@ -215,7 +215,7 @@ namespace Content.Server.Forensics
             if (args.Handled || !args.CanReach || args.Target == null)
                 return;
 
-            args.Handled = TryStartCleaning(cleanForensicsEntity, args.User, args.Target.Value);
+            args.Handled = TryHandleCleaning(cleanForensicsEntity, args.User, args.Target.Value); //SS220-microfibers
         }
 
         private void OnUtilityVerb(Entity<CleansForensicsComponent> entity, ref GetVerbsEvent<UtilityVerb> args)
@@ -229,7 +229,7 @@ namespace Content.Server.Forensics
 
             var verb = new UtilityVerb()
             {
-                Act = () => TryStartCleaning(entity, user, target),
+                Act = () => TryHandleCleaning(entity, user, target), //SS220-microfibers
                 Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/bubbles.svg.192dpi.png")),
                 Text = Loc.GetString("forensics-verb-text"),
                 Message = Loc.GetString("forensics-verb-message"),
@@ -246,8 +246,9 @@ namespace Content.Server.Forensics
         /// <param name="cleanForensicsEntity">The entity that is being used to clean the target.</param>
         /// <param name="user">The user that is using the cleanForensicsEntity.</param>
         /// <param name="target">The target of the forensics clean.</param>
-        /// <returns>True if cleaning started.</returns>
-        private bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target) //SS220-microfibers
+        /// <returns>True if cleaning handled the interaction, including cancellation by a repeated click.</returns>
+        private bool TryHandleCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity,
+            EntityUid user, EntityUid target) //SS220-microfibers
         {
             if (!TryComp<ForensicsComponent>(target, out var forensicsComp))
             {
@@ -275,10 +276,11 @@ namespace Content.Server.Forensics
                 DistanceThreshold = forensicsComp.CleanDistance,
             };
 
-            if (!_doAfterSystem.TryStartDoAfter(doAfterArgs))
-                return false;
+            if (_doAfterSystem.TryStartDoAfter(doAfterArgs))
+                _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning",
+                    ("target", Identity.Entity(target, EntityManager))), user, user);
 
-            _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning", ("target", Identity.Entity(target, EntityManager))), user, user);
+            // A second click cancels the cleaning DoAfter and must not also feed the target soap.
             return true;
             //SS220-microfibers end
         }
