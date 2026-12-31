@@ -21,7 +21,6 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Movement.Pulling.Components;
-using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.Nutrition.AnimalHusbandry;
 using Content.Shared.Nutrition.Components;
@@ -35,20 +34,16 @@ using Content.Shared.Traits.Assorted;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Zombies;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Zombies;
 
 public sealed partial class ZombieSystem
 {
-    [Dependency] private ISerializationManager _recoverySerialization = default!;
     [Dependency] private HungerSystem _recoveryHunger = default!;
     [Dependency] private HandOrganSystem _handOrgans = default!;
     [Dependency] private BodySystem _recoveryBody = default!;
     [Dependency] private ExtraHandsEquipmentSystem _recoveryExtraHands = default!;
-    [Dependency] private PacificationSystem _recoveryPacification = default!;
     [Dependency] private StatusEffectsSystem _recoveryStatusEffects = default!;
-    [Dependency] private PullingSystem _recoveryPulling = default!;
 
     private void InitializeRecoveryState()
     {
@@ -110,11 +105,11 @@ public sealed partial class ZombieSystem
         {
             recovery.PacificationWasStatusOwned =
                 _recoveryStatusEffects.IsComponentOwnedByStatusEffect<PacifiedComponent>(patient, "Pacified");
-            recovery.Components.Add(typeof(PacifiedComponent), _recoveryPacification.GetRecoveryConfiguration(pacification));
+            recovery.Components.Add(typeof(PacifiedComponent), _statePacification.GetRecoveryConfiguration(pacification));
         }
         Capture<PullerComponent>(patient, recovery);
         if (recovery.Components.TryGetValue(typeof(PullerComponent), out var puller))
-            _recoveryPulling.ClearRecoveryPull((PullerComponent) puller);
+            _statePulling.ClearRecoveryPull((PullerComponent) puller);
 
         Capture<HandsComponent>(patient, recovery);
         Capture<StaminaResistanceComponent>(patient, recovery);
@@ -147,7 +142,7 @@ public sealed partial class ZombieSystem
     private void Capture<T>(EntityUid patient, ZombieRecoveryComponent recovery) where T : Component
     {
         if (TryComp<T>(patient, out var component))
-            recovery.Components.Add(typeof(T), (Component) _recoverySerialization.CreateCopy(component, notNullableOverride: true));
+            recovery.Components.Add(typeof(T), (Component) _stateSerialization.CreateCopy(component, notNullableOverride: true));
     }
 
     private void RestoreRecoveryPacification(EntityUid patient, ZombieRecoveryComponent recovery)
