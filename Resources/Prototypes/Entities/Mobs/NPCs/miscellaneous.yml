@@ -83,7 +83,7 @@
   description: Looks like it's not you eating tomatoes today, it's the tomatoes eating you.
   components:
   - type: GhostRole
-    category: Familiar #SS220-ghost-role-categories
+    category: Other #SS220-ghost-role-categories
     prob: 0.05
     makeSentient: true
     allowSpeech: true

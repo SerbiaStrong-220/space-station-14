@@ -1,7 +1,7 @@
 <DefaultWindow xmlns="https://spacestation14.io"
             Title="{Loc 'ghost-roles-window-title'}"
             MinSize="490 400"
-            SetSize="650 500"> <!--SS220-ghost-role-categories-->
+            SetSize="1000 500"> <!--SS220-ghost-role-categories-->
     <!--SS220-ghost-role-categories begin-->
     <BoxContainer Orientation="Vertical" VerticalExpand="True">
         <LineEdit Name="SearchBar"
@@ -26,6 +26,7 @@
                     <!--SS220-ghost-role-categories begin-->
                 </BoxContainer>
             </BoxContainer>
+            <BoxContainer Orientation="Vertical"/>
             <BoxContainer Orientation="Vertical"/>
             <BoxContainer Orientation="Vertical"/>
             <BoxContainer Orientation="Vertical"/>

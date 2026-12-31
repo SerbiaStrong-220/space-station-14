@@ -569,23 +569,25 @@ public sealed class GhostRoleSystem : EntitySystem
         out List<ProtoId<AntagPrototype>> antags,
         //SS220-ghost-role-categories begin
         out List<ProtoId<JobPrototype>> jobs,
-        out ProtoId<RoleTypePrototype>? roleType)
+        out bool hasAntagRoleType)
         //SS220-ghost-role-categories end
     {
         antags = [];
         jobs = [];
-        roleType = null; //SS220-ghost-role-categories
+        hasAntagRoleType = false; //SS220-ghost-role-categories
 
         // If there is a mind already, check its mind roles.
         // Not sure if this can ever actually happen.
         if (TryComp<MindContainerComponent>(roleEnt, out var mindCont)
             && TryComp<MindComponent>(mindCont.Mind, out var mind))
         {
-            roleType = mind.RoleType; //SS220-ghost-role-categories
+            hasAntagRoleType = IsAntagonistRoleType(mind.RoleType); //SS220-ghost-role-categories
             foreach (var role in mind.MindRoleContainer.ContainedEntities)
             {
                 if(!TryComp<MindRoleComponent>(role, out var comp))
                     continue;
+
+                hasAntagRoleType |= IsAntagonistRoleType(comp.RoleType) || comp.AntagPrototype is not null; //SS220-ghost-role-categories
 
                 if (comp.JobPrototype is not null)
                     jobs.Add(comp.JobPrototype.Value);
@@ -608,7 +610,7 @@ public sealed class GhostRoleSystem : EntitySystem
                 || !indexed.TryGetComponent<MindRoleComponent>(out var comp, _ent.ComponentFactory))
                 continue;
             var roleComp = (MindRoleComponent)comp;
-            roleType = roleComp.RoleType ?? roleType; //SS220-ghost-role-categories
+            hasAntagRoleType |= IsAntagonistRoleType(roleComp.RoleType) || roleComp.AntagPrototype is not null; //SS220-ghost-role-categories
 
             if (roleComp.JobPrototype is not null)
                 jobs.Add(roleComp.JobPrototype.Value);
@@ -747,8 +749,8 @@ public sealed class GhostRoleSystem : EntitySystem
                 : TimeSpan.MinValue;
 
             //SS220-ghost-role-categories begin
-            TryPrototypes((uid, role), out var antags, out var jobs, out var roleType);
-            var category = GetGhostRoleCategory(role, roleType, antags.Count > 0);
+            TryPrototypes((uid, role), out var antags, out var jobs, out var hasAntagRoleType);
+            var category = GetGhostRoleCategory(role, jobs, hasAntagRoleType || antags.Count > 0);
             //SS220-ghost-role-categories end
 
             roles.Add(new GhostRoleInfo
@@ -769,20 +771,48 @@ public sealed class GhostRoleSystem : EntitySystem
     }
 
     //SS220-ghost-role-categories begin
-    private GhostRoleCategory GetGhostRoleCategory(GhostRoleComponent role, ProtoId<RoleTypePrototype>? roleType, bool hasAntag)
+    private static readonly ProtoId<DepartmentPrototype> CentralCommandDepartment = "CentralCommand";
+    private static readonly ProtoId<DepartmentPrototype> EmergencyResponseTeamDepartment = "EmergencyResponseTeam";
+
+    private bool IsAntagonistRoleType(ProtoId<RoleTypePrototype>? roleType)
     {
-        var inferred = hasAntag ? GhostRoleCategory.Antagonist : GhostRoleCategory.Other;
-        if (roleType is { } id && _prototype.TryIndex(id, out var prototype))
+        return roleType is { } id && _prototype.TryIndex(id, out var prototype)
+            && prototype.GhostRoleCategory == GhostRoleCategory.Antagonist;
+    }
+
+    private GhostRoleCategory GetGhostRoleCategory(GhostRoleComponent role, List<ProtoId<JobPrototype>> jobs, bool hasAntag)
+    {
+        // Antagonist affiliation takes precedence over inherited categories.
+        if (hasAntag)
+            return GhostRoleCategory.Antagonist;
+
+        if (role.Category is { } category)
+            return category;
+
+        if (jobs.Count == 0)
+            return GhostRoleCategory.Other;
+
+        var isCrew = false;
+        foreach (var department in _prototype.EnumeratePrototypes<DepartmentPrototype>())
         {
-            if (prototype.GhostRoleCategory != GhostRoleCategory.Other)
-                inferred = prototype.GhostRoleCategory;
+            var isCentralCommand = department.ID == CentralCommandDepartment.Id || department.ID == EmergencyResponseTeamDepartment.Id;
+            if (!isCentralCommand && department.EditorHidden)
+                continue;
+
+            foreach (var job in jobs)
+            {
+                if (!department.Roles.Contains(job))
+                    continue;
+
+                // Central Command also appears in the Command department; its own department wins.
+                if (isCentralCommand)
+                    return GhostRoleCategory.CentralCommand;
+
+                isCrew = true;
+            }
         }
 
-        // Antagonist affiliation takes precedence over inherited pet or silicon categories.
-        if (inferred == GhostRoleCategory.Antagonist)
-            return inferred;
-
-        return role.Category ?? inferred;
+        return isCrew ? GhostRoleCategory.Crew : GhostRoleCategory.Other;
     }
     //SS220-ghost-role-categories end
 

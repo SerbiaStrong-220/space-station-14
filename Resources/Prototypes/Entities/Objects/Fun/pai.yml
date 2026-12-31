@@ -39,7 +39,7 @@
   - type: PAI
   - type: BlockMovement
   - type: ToggleableGhostRole
-    category: Silicon #SS220-ghost-role-categories
+    category: Crew #SS220-ghost-role-categories
     examineTextMindPresent: pai-system-pai-installed
     examineTextMindSearching: pai-system-still-searching
     examineTextNoMind: pai-system-off
@@ -132,6 +132,7 @@
       shader: unshaded
       map: ["screen"]
   - type: ToggleableGhostRole
+    category: Antagonist #SS220-ghost-role-categories
     roleName: pai-system-role-name-syndicate
     roleDescription: pai-system-role-description-syndicate
     roleRules: ghost-role-information-familiar-rules
@@ -196,6 +197,7 @@
       shader: unshaded
       map: ["screen"]
   - type: ToggleableGhostRole
+    category: Crew #SS220-ghost-role-categories
     roleName: pai-system-role-name-potato
     roleDescription: pai-system-role-description-potato
     roleRules: ghost-role-information-familiar-rules

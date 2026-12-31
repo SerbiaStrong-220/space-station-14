@@ -5,7 +5,7 @@
   description: Strangely enough, this pig is actually a dog.
   components:
   - type: GhostRole
-    category: Pet
+    category: StationAnimal
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -565,7 +565,7 @@
       NTTS: mana
       Silero: Polina
   - type: GhostRole
-    category: Pet
+    category: StationAnimal
     allowMovement: true
     allowSpeech: true
     name: Мауси
@@ -705,7 +705,7 @@
         Cold: -0.025
         Caustic: -0.025
   - type: GhostRole
-    category: Pet
+    category: StationAnimal
     allowMovement: true
     allowSpeech: true
     name: ghost-role-information-gigagamlet-name
@@ -725,6 +725,7 @@
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: ricardohamlet
   - type: GhostRole
+    category: StationAnimal
     allowMovement: true
     allowSpeech: true
     name: ghost-role-information-gigohamles-name

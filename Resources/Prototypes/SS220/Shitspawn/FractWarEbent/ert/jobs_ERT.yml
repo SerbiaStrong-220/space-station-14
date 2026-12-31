@@ -299,6 +299,7 @@
   - type: Loadout
     prototypes: [ EbentSpecOpsCorpsmanGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Парамедик Специальных Операций
     job: SpecOpsCorpsman
@@ -427,6 +428,7 @@
   - type: Loadout
     prototypes: [ EbentSpecOpsTrooperGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Рядовой Специальных Операций
     job: SpecOpsFighter

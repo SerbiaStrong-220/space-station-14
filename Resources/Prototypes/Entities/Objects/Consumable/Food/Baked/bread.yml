@@ -986,7 +986,7 @@
   - type: Item
     size: Ginormous
   - type: GhostRole
-    category: Pet #SS220-ghost-role-categories
+    category: StationAnimal #SS220-ghost-role-categories
     prob: 1
     name: ghost-role-information-BreadDog-name
     allowMovement: true

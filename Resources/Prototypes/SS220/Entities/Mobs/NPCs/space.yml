@@ -111,6 +111,7 @@
     actions:
     - ActionGoal
   - type: GhostRole
+    category: Fauna
     makeSentient: true
     allowSpeech: false
     allowMovement: true
@@ -127,6 +128,7 @@
   description: It looks friendly. Why don't you give it a hug?
   components:
   - type: GhostRole
+    category: Fauna
     makeSentient: true
     allowSpeech: false
     allowMovement: true
@@ -144,6 +146,7 @@
   description: Long fangs and a glowing hood, and the alluring look begs to come closer.
   components:
     - type: GhostRole
+      category: Fauna
       makeSentient: true
       name: ghost-role-information-cobra-space-name
       description: ghost-role-information-cobra-space-description

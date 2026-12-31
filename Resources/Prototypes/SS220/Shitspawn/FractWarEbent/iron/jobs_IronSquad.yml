@@ -312,6 +312,7 @@
   - type: Loadout
     prototypes: [ EbentIronSquadCorpsmanGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Полевой медик Железного Отряда
   - type: GhostTakeoverAvailable
@@ -540,6 +541,7 @@
   - type: Loadout
     prototypes: [ EbentIronSquadTrooperGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Боец Железного Отряда
   - type: GhostTakeoverAvailable

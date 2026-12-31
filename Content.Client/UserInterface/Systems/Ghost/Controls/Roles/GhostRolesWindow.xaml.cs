@@ -24,11 +24,12 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
         private static readonly (GhostRoleCategory? Category, LocId Title)[] Categories =
         [
             (null, "ghost-roles-window-category-all"),
-            (GhostRoleCategory.Pet, "ghost-roles-window-category-pet"),
             (GhostRoleCategory.Antagonist, "ghost-roles-window-category-antagonist"),
-            (GhostRoleCategory.Silicon, "ghost-roles-window-category-silicon"),
-            (GhostRoleCategory.FreeAgent, "ghost-roles-window-category-free-agent"),
-            (GhostRoleCategory.Familiar, "ghost-roles-window-category-familiar"),
+            (GhostRoleCategory.Fauna, "ghost-roles-window-category-fauna"),
+            (GhostRoleCategory.StationAnimal, "ghost-roles-window-category-station-animal"),
+            (GhostRoleCategory.Crew, "ghost-roles-window-category-crew"),
+            (GhostRoleCategory.CentralCommand, "ghost-roles-window-category-central-command"),
+            (GhostRoleCategory.Event, "ghost-roles-window-category-event"),
             (GhostRoleCategory.Other, "ghost-roles-window-category-other"),
         ];
 

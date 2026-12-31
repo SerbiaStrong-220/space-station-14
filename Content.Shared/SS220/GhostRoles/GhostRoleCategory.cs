@@ -11,9 +11,10 @@ namespace Content.Shared.SS220.GhostRoles;
 public enum GhostRoleCategory
 {
     Other,
-    Pet,
     Antagonist,
-    Silicon,
-    FreeAgent,
-    Familiar,
+    Fauna,
+    StationAnimal,
+    Crew,
+    CentralCommand,
+    Event,
 }

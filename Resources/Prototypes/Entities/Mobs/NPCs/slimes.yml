@@ -122,6 +122,7 @@
     accent: slimes
   - type: GhostTakeoverAvailable
   - type: GhostRole
+    category: Fauna #SS220-ghost-role-categories
     makeSentient: true
     name: ghost-role-information-slimes-name
     description: ghost-role-information-slimes-description
@@ -172,6 +173,7 @@
       factions:
         - SimpleHostile
     - type: GhostRole
+      category: Fauna #SS220-ghost-role-categories
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
       mindRoles:
@@ -214,6 +216,7 @@
       factions:
         - SimpleHostile
     - type: GhostRole
+      category: Fauna #SS220-ghost-role-categories
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
       mindRoles:
@@ -255,6 +258,7 @@
       factions:
         - SimpleHostile
     - type: GhostRole
+      category: Fauna #SS220-ghost-role-categories
       description: ghost-role-information-angry-slimes-description
       rules: ghost-role-information-angry-slimes-rules
       mindRoles:
