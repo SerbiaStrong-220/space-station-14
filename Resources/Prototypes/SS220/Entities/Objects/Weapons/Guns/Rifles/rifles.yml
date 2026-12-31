@@ -24,3 +24,7 @@
     - SemiAuto
     soundGunshot:
       path: /Audio/SS220/Weapons/Guns/Gunshots/rifle_silencer_shot.ogg
+  - type: Construction
+    graph: Commando
+    node: commando
+    deconstructionTarget: null
