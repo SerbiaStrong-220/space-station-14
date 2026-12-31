@@ -10,6 +10,7 @@ using Content.Shared.SS220.Weapons.Ranged.Components;
 using Content.Shared.SS220.Weapons.Ranged.Systems;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 
 namespace Content.Server.SS220.Weapons.Ranged.Systems;
 
@@ -19,6 +20,7 @@ public sealed partial class GasWeaponSystem : SharedGasWeaponSystem
     [Dependency] private AtmosphereSystem _atmosphere = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -37,26 +39,37 @@ public sealed partial class GasWeaponSystem : SharedGasWeaponSystem
         if (args.Cancelled)
             return;
 
-        var available = CheckBudget(ent);
-        SetBudget(ent, available);
+        var available = CheckBudget(ent, out var status);
+        SetBudget(ent, available, status);
 
         if (available > 0)
             return;
 
         args.Cancel();
-        _popup.PopupEntity(Loc.GetString("gas-gun-fired-empty"), ent.Owner, args.User);
+        if (_timing.CurTime < ent.Comp.NextEmptyFeedback)
+            return;
+
+        ent.Comp.NextEmptyFeedback = _timing.CurTime + TimeSpan.FromSeconds(1);
+        _popup.PopupEntity(Loc.GetString(status == GasWeaponGasStatus.Contaminated
+            ? "gas-gun-fired-contaminated"
+            : "gas-gun-fired-empty"), ent.Owner, args.User);
     }
 
     protected override int GetAvailableShots(Entity<GasWeaponComponent> ent)
     {
-        return CheckBudget(ent);
+        return CheckBudget(ent, out _);
     }
 
-    private int CheckBudget(Entity<GasWeaponComponent> ent)
+    private int CheckBudget(Entity<GasWeaponComponent> ent, out GasWeaponGasStatus status)
     {
-        var wrongGas = 0f;
+        status = GasWeaponGasStatus.Empty;
         if (ent.Comp.GasUsage <= 0f)
+        {
+            status = GasWeaponGasStatus.Ready;
             return int.MaxValue;
+        }
+
+        var wrongGas = 0f;
 
         if (GetGas(ent) is not { } tank)
             return 0;
@@ -68,25 +81,38 @@ public sealed partial class GasWeaponSystem : SharedGasWeaponSystem
         }
 
         if (wrongGas > 0f)
+        {
+            status = GasWeaponGasStatus.Contaminated;
             return 0;
+        }
 
         var available = Math.Floor((double) (tank.Comp.Air.GetMoles(ent.Comp.GasType) / ent.Comp.GasUsage));
+        status = available > 0 ? GasWeaponGasStatus.Ready : GasWeaponGasStatus.Empty;
         return (int) Math.Min(available, int.MaxValue);
     }
 
-    private void SetBudget(Entity<GasWeaponComponent> ent, int budget)
+    private void SetBudget(Entity<GasWeaponComponent> ent, int budget, GasWeaponGasStatus status)
     {
-        if (ent.Comp.AvailableShots == budget)
-            return;
+        if (ent.Comp.AvailableShots != budget)
+        {
+            ent.Comp.AvailableShots = budget;
+            DirtyField(ent.Owner, ent.Comp, nameof(GasWeaponComponent.AvailableShots));
+        }
 
-        ent.Comp.AvailableShots = budget;
-        DirtyField(ent.Owner, ent.Comp, nameof(GasWeaponComponent.AvailableShots));
+        if (ent.Comp.GasStatus != status)
+        {
+            ent.Comp.GasStatus = status;
+            DirtyField(ent.Owner, ent.Comp, nameof(GasWeaponComponent.GasStatus));
+        }
     }
 
     private void Refresh(Entity<GasWeaponComponent> ent)
     {
-        if (!TerminatingOrDeleted(ent))
-            SetBudget(ent, CheckBudget(ent));
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        var budget = CheckBudget(ent, out var status);
+        SetBudget(ent, budget, status);
     }
 
     private void OnStartup(Entity<GasWeaponComponent> ent, ref ComponentStartup args)

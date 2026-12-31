@@ -986,10 +986,6 @@
   #SS220-plasma-weapon-gas end
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
-    slots: #SS220-plasma-weapon-gas
-    - Back
-    - suitStorage
-    - Belt
   - type: Gun
     fireRate: 1 #SS220-plasma-weapon-gas
     soundGunshot:

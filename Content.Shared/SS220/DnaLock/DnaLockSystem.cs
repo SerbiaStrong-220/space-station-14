@@ -252,6 +252,18 @@ public sealed partial class DnaLockSystem : EntitySystem
         return !string.IsNullOrEmpty(dna);
     }
 
+    /// <summary>
+    /// Checks the same authorization used by the item's interface for equivalent world actions.
+    /// </summary>
+    public bool CanUseInterface(EntityUid uid, EntityUid user, bool silentFail = true)
+    {
+        if (!TryComp<DnaLockableComponent>(uid, out var dnaLock))
+            return true;
+
+        var ent = (uid, dnaLock);
+        return !IsActionBlocked(ent, DnaLockBlockedActions.UserInterface) || CheckAccess(ent, user, silentFail);
+    }
+
     private bool IsAuthorized(Entity<DnaLockableComponent> ent, EntityUid user)
     {
         // Admin ghosts bypass the lock.

@@ -5,6 +5,7 @@ using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Cargo;
 using Content.Shared.Throwing;
 using Content.Shared.SS220.Weapons.Ranged;
+using Content.Shared.SS220.Weapons.Ranged.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -174,11 +175,15 @@ namespace Content.Server.Atmos.EntitySystems
         public void CheckStatus(Entity<GasTankComponent> ent)
         {
             CheckStatusInternal(ent);
-            if (!TerminatingOrDeleted(ent.Owner))
-            {
-                var ev = new GasWeaponTankUpdatedEvent();
-                RaiseLocalEvent(ent.Owner, ref ev);
-            }
+            if (TerminatingOrDeleted(ent.Owner))
+                return;
+
+            // Ordinary breathing tanks do not need gas-weapon update events.
+            if (!HasComp<GasWeaponComponent>(ent) && !HasComp<GasWeaponComponent>(Transform(ent).ParentUid))
+                return;
+
+            var ev = new GasWeaponTankUpdatedEvent();
+            RaiseLocalEvent(ent.Owner, ref ev);
         }
 
         private void CheckStatusInternal(Entity<GasTankComponent> ent)

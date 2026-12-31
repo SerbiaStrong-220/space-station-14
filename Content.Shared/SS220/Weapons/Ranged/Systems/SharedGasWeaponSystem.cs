@@ -7,6 +7,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.SS220.Weapons.Ranged.Components;
+using Content.Shared.SS220.DnaLock;
 using Content.Shared.Verbs;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Containers;
@@ -20,6 +21,7 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private DnaLockSystem _dnaLock = default!;
 
     public override void Initialize()
     {
@@ -34,9 +36,12 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
     private void OnExamined(Entity<GasWeaponComponent> ent, ref ExaminedEvent args)
     {
         args.PushMarkup(Loc.GetString("gas-gun-examine",
-            ("stateText", Loc.GetString(ent.Comp.AvailableShots > 0
-                ? "gas-gun-examine-ready"
-                : "gas-gun-examine-unready"))));
+            ("stateText", Loc.GetString(ent.Comp.GasStatus switch
+            {
+                GasWeaponGasStatus.Ready => "gas-gun-examine-ready",
+                GasWeaponGasStatus.Contaminated => "gas-gun-examine-contaminated",
+                _ => "gas-gun-examine-unready",
+            }))));
     }
 
     protected virtual void OnShootAttempt(Entity<GasWeaponComponent> ent, ref ShotAttemptedEvent args)
@@ -85,6 +90,9 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
             return;
 
         var user = args.User;
+        if (!_dnaLock.CanUseInterface(ent, user))
+            return;
+
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("gas-gun-flush-tank"),
@@ -98,6 +106,9 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
         if (TerminatingOrDeleted(ent) || !_actionBlocker.CanComplexInteract(user) ||
             !_actionBlocker.CanInteract(user, ent) || !_interaction.InRangeUnobstructed(user, ent.Owner) ||
             !ent.Comp.InternalTank || GetGas(ent) == null)
+            return;
+
+        if (!_dnaLock.CanUseInterface(ent, user))
             return;
 
         var doAfterArgs = new DoAfterArgs(EntityManager,
@@ -121,6 +132,9 @@ public abstract partial class SharedGasWeaponSystem : EntitySystem
             !_actionBlocker.CanInteract(args.User, ent) ||
             !_interaction.InRangeUnobstructed(args.User, ent.Owner) ||
             GetGas(ent) is not { } tank)
+            return;
+
+        if (!_dnaLock.CanUseInterface(ent, args.User))
             return;
 
         args.Handled = true;

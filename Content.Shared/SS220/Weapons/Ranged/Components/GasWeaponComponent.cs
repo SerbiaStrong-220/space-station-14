@@ -30,9 +30,24 @@ public sealed partial class GasWeaponComponent : Component
     [AutoNetworkedField]
     public int AvailableShots;
 
+    [AutoNetworkedField]
+    public GasWeaponGasStatus GasStatus;
+
+    /// <summary>
+    /// Server-side cooldown for repeated failure feedback.
+    /// </summary>
+    public TimeSpan NextEmptyFeedback;
+
     [DataField]
     public bool InternalTank;
 
     [DataField]
     public TimeSpan FlushTime;
+}
+
+public enum GasWeaponGasStatus : byte
+{
+    Empty,
+    Contaminated,
+    Ready,
 }
