@@ -70,11 +70,11 @@
     canRestock:
     - ChangInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_chinese
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -86,11 +86,11 @@
     canRestock:
     - ChefvendInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_chef
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -102,11 +102,11 @@
     canRestock:
     - CondimentInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_condiment
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -168,11 +168,11 @@
     canRestock:
     - DinnerwareInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_dinner
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -184,11 +184,11 @@
     canRestock:
     - DiscountDansInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_discount
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -200,11 +200,11 @@
     canRestock:
     - DonutInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_donuts
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -316,11 +316,11 @@
     canRestock:
     - PTechInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_ptech
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -372,11 +372,11 @@
     canRestock:
     - SalvageEquipmentInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_salvage
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -421,11 +421,11 @@
     - TankDispenserEVAInventory
     - TankDispenserEngineeringInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_tanks
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -453,11 +453,11 @@
     canRestock:
     - RoboticsInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_robotics
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -469,11 +469,11 @@
     canRestock:
     - HappyHonkDispenserInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_honk
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock

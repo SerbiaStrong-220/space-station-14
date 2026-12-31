@@ -7,10 +7,10 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
-        state: base
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
+      # SS220-port-vendor-restock-resprites begin
+      - sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
         state: refill_discount
+      # SS220-port-vendor-restock-resprites end
   - type: ConditionalSpawner
     prototypes:
       - VendingMachineRestockDiscountDans
@@ -31,10 +31,10 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
-        state: base
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
+      # SS220-port-vendor-restock-resprites begin
+      - sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
         state: refill_donuts
+      # SS220-port-vendor-restock-resprites end
   - type: ConditionalSpawner
     prototypes:
       - VendingMachineRestockDiscountDans
@@ -53,10 +53,10 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
-        state: base
-      - sprite: Objects/Specific/Service/vending_machine_restock.rsi
+      # SS220-port-vendor-restock-resprites begin
+      - sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
         state: refill_cola
+      # SS220-port-vendor-restock-resprites end
   - type: ConditionalSpawner
     prototypes:
       - VendingMachineRestockRobustSoftdrinks
