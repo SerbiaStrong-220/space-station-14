@@ -371,6 +371,23 @@
         - FloorSnow
       entities:
         - FloraTreeSnow
+    # SS220-icebox-flora begin
+    - !type:BiomeEntityLayer
+      threshold: 0.72
+      noise:
+        seed: 56
+        noiseType: OpenSimplex2
+        frequency: 0.8
+      allowedTiles:
+      - FloorSnow
+      entities:
+      - FloraFonarstolbe
+      - FloraVahrezjia
+      - FloraPodsneyzka
+      - FloraInozhakust
+      - FloraPlasmaFlower
+      - FloraDrakeBeet
+    # SS220-icebox-flora end
     # Rock formations
     - !type:BiomeEntityLayer
       allowedTiles:

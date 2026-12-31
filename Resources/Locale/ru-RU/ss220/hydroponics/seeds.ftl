@@ -24,3 +24,33 @@ seeds-ss220-wrose-name = Белая роза
 seeds-ss220-wrose-display-name = Белая роза
 seeds-ss220-meatwheat-name = мясопшеница
 seeds-ss220-meatwheat-display-name = стебли мясопшеницы
+
+ent-FonarstolbeSeeds = пакет семян (фонаростолб)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-fonarstolbe-name = фонаростолб
+seeds-ss220-fonarstolbe-display-name = фонаростолб
+
+ent-VahrezjiaSeeds = пакет семян (вахрежия)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-vahrezjia-name = вахрежия
+seeds-ss220-vahrezjia-display-name = вахрежия
+
+ent-PodsneyzkaSeeds = пакет семян (подснежка)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-podsneyzka-name = подснежка
+seeds-ss220-podsneyzka-display-name = подснежка
+
+ent-InozhakustSeeds = пакет семян (иножакуст)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-inozhakust-name = иножакуст
+seeds-ss220-inozhakust-display-name = иножакуст
+
+ent-PlasmaFlowerSeeds = пакет семян (плазмоцвет)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-plasmaflower-name = плазмоцвет
+seeds-ss220-plasmaflower-display-name = плазмоцвет
+
+ent-DrakeBeetSeeds = пакет семян (драконья свёкла)
+    .desc = Семена морозостойкого растения.
+seeds-ss220-drakebeet-name = драконья свёкла
+seeds-ss220-drakebeet-display-name = драконья свёкла
