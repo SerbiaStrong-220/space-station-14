@@ -1,6 +1,6 @@
 # © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-name: "Labels: AI-Generated"
+name: "Labels: AI-Assisted"
 
 # Called only after the file labeler completes, under its per-PR concurrency lock.
 on:
@@ -23,7 +23,7 @@ jobs:
             ...context.repo, pull_number: context.issue.number
           });
           const declared = /^\s*- \[[xX]\] При подготовке этого PR использовался ИИ\.\s*$/m.test(pr.body ?? '');
-          const label = 'AI-Generated';
+          const label = 'AI-Assisted';
           if (!declared || pr.labels.some(existing => existing.name === label)) return;
 
           const params = { ...context.repo, name: label };
