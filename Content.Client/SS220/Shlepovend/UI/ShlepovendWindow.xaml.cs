@@ -245,11 +245,18 @@ public sealed partial class ShlepovendWindow : FancyWindow
         ShlepovendItemButton? first = null;
         foreach (ShlepovendItemButton item in Catalog.Items.Children)
         {
+            if (!_prototype.TryIndex(item.RewardGroup, out var group) ||
+                !group.Rewards.ContainsKey(item.ItemPrototypeId))
+            {
+                item.Visible = false;
+                continue;
+            }
+
             item.Visible = MatchesCategory(item, _category)
                 && (_selectedTier == null || item.RewardGroup == _selectedTier)
                 && (!AvailableOnly.Pressed || CanBuy(item))
                 && (query.Length == 0 || item.ItemName.Contains(query, StringComparison.CurrentCultureIgnoreCase)
-                    || _prototype.Index(item.RewardGroup).Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+                    || group.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase));
             if (!item.Visible)
                 continue;
 
@@ -285,6 +292,10 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private void SelectItem(ShlepovendItemButton? item)
     {
+        if (item != null && (!_prototype.TryIndex(item.RewardGroup, out var currentGroup) ||
+            !currentGroup.Rewards.ContainsKey(item.ItemPrototypeId)))
+            item = null;
+
         if (item != null && item == _selected)
             return;
 
@@ -323,6 +334,10 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
     private bool CanBuy(ShlepovendItemButton item)
     {
+        if (!_prototype.TryIndex(item.RewardGroup, out var group) ||
+            !group.Rewards.TryGetValue(item.ItemPrototypeId, out var price) || price != item.Price)
+            return false;
+
         return item.HasAccess && item.Price <= _shlepovendSys.Tokens;
     }
 
@@ -350,8 +365,8 @@ public sealed partial class ShlepovendWindow : FancyWindow
     {
         foreach (ShlepovendItemButton item in Catalog.Items.Children)
         {
-            if (jobChanged)
-                item.UpdateAccess(_prototype.Index(item.RewardGroup), _shlepovendSys.Job);
+            if (jobChanged && _prototype.TryIndex(item.RewardGroup, out var group))
+                item.UpdateAccess(group, _shlepovendSys.Job);
 
             item.SetAvailable(CanBuy(item));
         }

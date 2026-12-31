@@ -205,16 +205,14 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             if (_disposed || !session.Channel.IsConnected || session.Status != SessionStatus.InGame)
                 return;
 
-            var previous = session.ContentData()?.SponsorInfo;
             _cachedSponsorInfo[session.UserId] = info;
             if (session.ContentData() is { } contentPlayerData)
                 contentPlayerData.SponsorInfo = info;
 
             _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
 
-            // State observers must also be notified on first response and revocation.
-            if (previous == null || info == null || !previous.Tiers.SequenceEqual(info.Tiers))
-                SponsorInfoUpdated?.Invoke(session);
+            // Observers revalidate the current preference even when the roles have not changed.
+            SponsorInfoUpdated?.Invoke(session);
         }
         finally
         {
