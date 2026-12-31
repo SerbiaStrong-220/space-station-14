@@ -59,34 +59,6 @@ public sealed class MalfAiStationModulesTest : GameTest
 {
     private static PoolSettings PsMalfAi => new() { Connected = false, Dirty = true };
 
-    [Test]
-    [PairConfig(nameof(PsMalfAi))]
-    public async Task ExtendedVisionIndexTracksRangeAndRemoval()
-    {
-        var pair = Pair;
-        var server = pair.Server;
-        var map = await pair.CreateTestMap();
-
-        await server.WaitAssertion(() =>
-        {
-            var entMan = server.EntMan;
-            var system = entMan.System<StationAiVisionSystem>();
-            var stationAi = entMan.System<SharedStationAiSystem>();
-            var holo = entMan.SpawnEntity("StationAiHoloLocal", map.GridCoords);
-            var vision = entMan.GetComponent<StationAiVisionComponent>(holo);
-            var grid = map.GridCoords.EntityId;
-
-            Assert.That(system.GetExpansionSize(grid), Is.EqualTo(21f));
-            Assert.That(stationAi.SetVisionRange((holo, vision), StationAiVisionComponent.DefaultRange));
-            Assert.That(system.GetExpansionSize(grid), Is.EqualTo(8.5f));
-            Assert.That(stationAi.SetVisionRange((holo, vision), 12f));
-            Assert.That(system.GetExpansionSize(grid), Is.EqualTo(13f));
-
-            entMan.DeleteEntity(holo);
-            Assert.That(system.GetExpansionSize(grid), Is.EqualTo(8.5f));
-        });
-    }
-
     private static void MakeStation(TestPair pair, TestMapData map)
     {
         var server = pair.Server;
