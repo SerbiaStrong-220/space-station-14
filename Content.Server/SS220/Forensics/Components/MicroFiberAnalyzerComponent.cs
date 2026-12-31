@@ -9,7 +9,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Server.SS220.Forensics.Components;
 
 /// <summary>
-/// Stores the microfiber analyzer's sample slot, analysis progress, linked copier and private sample history.
+/// Stores the microfiber analyzer's settings, linked copier and private sample history.
 /// </summary>
 [RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class MicroFiberAnalyzerComponent : Component
@@ -35,11 +35,6 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan SnapshotReadyAt;
-
-    /// <summary>
-    /// The single operator waiting for a full snapshot after the cooldown.
-    /// </summary>
-    public EntityUid? PendingSnapshotActor;
 
     /// <summary>
     /// Completed sample to include in the next capsule refresh, whether ejection succeeds or fails.
@@ -74,28 +69,6 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public TimeSpan AnalysisDuration = TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// The physical capsule whose analysis is currently running, if any.
-    /// </summary>
-    public EntityUid? AnalyzingCapsule;
-
-    /// <summary>
-    /// Operator to return the capsule to if still at the analyzer.
-    /// </summary>
-    public EntityUid? Analyst;
-
-    /// <summary>
-    /// When the current analysis started.
-    /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan AnalysisStartedAt;
-
-    /// <summary>
-    /// When the current analysis can finish.
-    /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
-    public TimeSpan AnalysisFinishAt;
-
-    /// <summary>
     /// The paper used for printed reports.
     /// </summary>
     [DataField]
@@ -124,11 +97,6 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     /// </summary>
     [DataField]
     public SoundSpecifier? SoundAnalysis;
-
-    /// <summary>
-    /// Active audio stream owned by the current analysis.
-    /// </summary>
-    public EntityUid? AnalysisStream;
 
     /// <summary>
     /// One-shot signal played after an analysis is saved to history.
