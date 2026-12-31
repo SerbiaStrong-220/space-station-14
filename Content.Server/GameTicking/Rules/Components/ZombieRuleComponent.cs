@@ -1,18 +1,13 @@
 using Content.Shared.Roles;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server.GameTicking.Rules.Components;
 
 [RegisterComponent, Access(typeof(ZombieRuleSystem))]
 public sealed partial class ZombieRuleComponent : Component
 {
-    /// <summary>
-    /// When the round will next check for round end.
-    /// </summary>
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    public TimeSpan? NextRoundEndCheck;
+    //SS220-zombie-outbreak-progression: the persistent progression rule owns the next round-end check.
 
     /// <summary>
     /// The amount of time between each check for the end of the round.

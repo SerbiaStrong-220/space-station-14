@@ -66,7 +66,7 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
         // This is just the general condition thing used for determining the win/lose text
         //SS220-zombie-outbreak-progression begin
         var population = GetOutbreakPopulation();
-        var fraction = population.HistoricalFraction;
+        var fraction = population.SnapshotFractionIncludingDead;
         //SS220-zombie-outbreak-progression end
 
         if (fraction <= 0)
@@ -117,17 +117,16 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
     {
         base.Started(uid, component, gameRule, args);
 
-        component.NextRoundEndCheck = _timing.CurTime + component.EndCheckDelay;
+        StartOutbreakProgression(component); //SS220-zombie-outbreak-progression
     }
 
-    protected override void ActiveTick(EntityUid uid, ZombieRuleComponent component, GameRuleComponent gameRule, float frameTime)
+    //SS220-zombie-outbreak-progression begin
+    public override void Update(float frameTime)
     {
-        base.ActiveTick(uid, component, gameRule, frameTime);
-        if (!component.NextRoundEndCheck.HasValue || component.NextRoundEndCheck > _timing.CurTime)
-            return;
-        component.NextRoundEndCheck = _timing.CurTime + component.EndCheckDelay;
-        CheckOutbreakProgression(uid, component); //SS220-zombie-outbreak-progression
+        base.Update(frameTime);
+        UpdateOutbreakProgression();
     }
+    //SS220-zombie-outbreak-progression end
 
     private void OnZombifySelf(EntityUid uid, IncurableZombieComponent component, ZombifySelfActionEvent args)
     {

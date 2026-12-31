@@ -1,6 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using System.Numerics;
 using Content.Server.Administration.Managers;
 using Content.Server.GameTicking.Events;
 using Content.Server.GameTicking.Rules.Components;
@@ -11,6 +10,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Humanoid;
+using Content.Shared.Interaction;
 using Content.Shared.Maps;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -22,6 +22,8 @@ using Content.Shared.Zombies;
 using Robust.Shared.Containers;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Maths;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
@@ -33,16 +35,21 @@ public sealed partial class ZombieRuleSystem
     [Dependency] private GhostRoleSystem _outbreakGhosts = default!;
     [Dependency] private TurfSystem _outbreakTurf = default!;
     [Dependency] private SharedContainerSystem _outbreakContainers = default!;
+    [Dependency] private SharedMapSystem _outbreakMap = default!;
+    [Dependency] private SharedTransformSystem _outbreakTransform = default!;
+    [Dependency] private SharedInteractionSystem _outbreakInteraction = default!;
 
+    private static readonly EntProtoId ProgressionRulePrototype = "ZombieOutbreakProgressionRule";
     private static readonly EntProtoId ReinforcementOfferPrototype = "ZombieOutbreakReinforcementOffer";
     private static readonly EntProtoId ReinforcementBodyPrototype = "MobHuman";
     private static readonly TimeSpan ReinforcementStart = TimeSpan.FromMinutes(45);
     private static readonly TimeSpan ReinforcementInterval = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan ReinforcementLifetime = TimeSpan.FromMinutes(2);
-    private static readonly Vector2[] ReinforcementOffsets = [Vector2.UnitX, -Vector2.UnitX, Vector2.UnitY, -Vector2.UnitY, Vector2.Zero];
+    private static readonly Vector2i[] ReinforcementOffsets = [new(1, 0), new(-1, 0), new(0, 1), new(0, -1), Vector2i.Zero];
     private const int ReinforcementLimit = 2;
     private const int PlayersPerActiveZombie = 20;
 
+    private EntityUid? _progressionRule;
     private TimeSpan _nextOutbreakCheck;
     private TimeSpan _nextReinforcementOffer;
     private int _announcedProgress;
@@ -52,23 +59,83 @@ public sealed partial class ZombieRuleSystem
     private void InitializeOutbreakProgression()
     {
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnOutbreakReset);
+        SubscribeLocalEvent<ZombieOutbreakProgressionRuleComponent, GameRuleEndedEvent>(OnProgressionEnded);
+        SubscribeLocalEvent<ZombieOutbreakProgressionRuleComponent, ComponentShutdown>(OnProgressionShutdown);
         SubscribeLocalEvent<ZombieOutbreakReinforcementComponent, TakeGhostRoleEvent>(OnTakeReinforcement);
     }
 
     private void OnOutbreakReset(RoundRestartCleanupEvent args)
     {
         ClearReinforcementOffer();
+        _progressionRule = null;
         _nextOutbreakCheck = TimeSpan.Zero;
         _nextReinforcementOffer = TimeSpan.Zero;
         _announcedProgress = 0;
         _reinforcementOffers = 0;
     }
 
-    protected override void Ended(EntityUid uid, ZombieRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
+    private void StartOutbreakProgression(ZombieRuleComponent source)
     {
-        base.Ended(uid, component, gameRule, args);
-        if (TryComp<ZombieOutbreakReinforcementComponent>(_reinforcementOffer, out var offer) && offer.Rule == uid)
+        if (_progressionRule is { } existing && !TerminatingOrDeleted(existing) &&
+            GameTicker.IsGameRuleActive(existing))
+            return;
+
+        // StationEvent ends after one second. Keep one independent round-wide progression rule,
+        // without repeating selection or changing the scheduler's event duration.
+        var uid = GameTicker.AddGameRule(ProgressionRulePrototype.Id);
+        var progression = Comp<ZombieOutbreakProgressionRuleComponent>(uid);
+        progression.EndCheckDelay = source.EndCheckDelay > TimeSpan.Zero ? source.EndCheckDelay : TimeSpan.FromSeconds(30);
+        progression.ZombieShuttleCallPercentage = source.ZombieShuttleCallPercentage;
+        progression.ReinforcementsEnabled = source.ReinforcementsEnabled;
+        _progressionRule = uid;
+        _nextOutbreakCheck = _timing.CurTime + progression.EndCheckDelay;
+        if (!GameTicker.StartGameRule(uid))
+        {
+            _progressionRule = null;
+            GameTicker.EndGameRule(uid);
+        }
+    }
+
+    private void OnProgressionEnded(Entity<ZombieOutbreakProgressionRuleComponent> ent, ref GameRuleEndedEvent args)
+    {
+        StopOutbreakProgression(ent.Owner);
+    }
+
+    private void OnProgressionShutdown(Entity<ZombieOutbreakProgressionRuleComponent> ent, ref ComponentShutdown args)
+    {
+        StopOutbreakProgression(ent.Owner);
+    }
+
+    private void StopOutbreakProgression(EntityUid uid)
+    {
+        if (_progressionRule != uid)
+            return;
+
+        _progressionRule = null;
+        ClearReinforcementOffer();
+    }
+
+    private void UpdateOutbreakProgression()
+    {
+        if (_progressionRule is not { } uid)
+            return;
+
+        if (GameTicker.RunLevel != GameRunLevel.InRound)
+        {
             ClearReinforcementOffer();
+            return;
+        }
+
+        if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || !GameTicker.IsGameRuleActive(uid))
+        {
+            StopOutbreakProgression(uid);
+            return;
+        }
+
+        if (_timing.CurTime < _nextOutbreakCheck || !TryComp<ZombieOutbreakProgressionRuleComponent>(uid, out var progression))
+            return;
+
+        CheckOutbreakProgression(uid, progression);
     }
 
     /// <summary>
@@ -81,12 +148,16 @@ public sealed partial class ZombieRuleSystem
         public readonly List<EntityUid> StationZombies = new();
         public int Zombies;
         public int DeadZombies;
+        public int LivingZombieBodies;
         public int StationHealthy;
         public int ActiveStationZombies;
 
         public float StationFraction => Fraction(StationZombies.Count, StationHealthy);
-        public float LivingFraction => Fraction(Zombies, Healthy.Count);
-        public float HistoricalFraction => Fraction(Zombies + DeadZombies, Healthy.Count);
+        /// <summary>Current mind-owned zombie bodies, including dead bodies; not an infection history.</summary>
+        public float SnapshotFractionIncludingDead => Fraction(Zombies + DeadZombies, Healthy.Count);
+
+        /// <summary>Native termination still counts living zombie bodies without a player mind.</summary>
+        public bool ShouldEndRound => Healthy.Count == 0 && LivingZombieBodies > 0;
 
         private static float Fraction(int zombies, int healthy)
             => zombies + healthy == 0 ? 0 : zombies / (float) (zombies + healthy);
@@ -106,20 +177,39 @@ public sealed partial class ZombieRuleSystem
                 stationGrids.Add(grid);
         }
 
+        // The native round-end check includes all living humanoid zombies, even if a player left
+        // their body. Keep that count separate from the fair, player-owned population ratios.
+        var livingZombies = EntityQueryEnumerator<ZombieComponent, HumanoidProfileComponent, MobStateComponent, TransformComponent>();
+        while (livingZombies.MoveNext(out var zombieUid, out _, out _, out var zombieMob, out var zombieXform))
+        {
+            if (zombieMob.CurrentState is not (MobState.Alive or MobState.Critical))
+                continue;
+
+            if (zombieXform.MapID == MapId.Nullspace || TerminatingOrDeleted(zombieUid) ||
+                EntityManager.IsQueuedForDeletion(zombieUid))
+                continue;
+
+            result.LivingZombieBodies++;
+        }
+
         var seen = new HashSet<EntityUid>();
         var query = EntityQueryEnumerator<HumanoidProfileComponent, MindContainerComponent, MobStateComponent, TransformComponent>();
         var zombieQuery = GetEntityQuery<ZombieComponent>();
         while (query.MoveNext(out var uid, out _, out var container, out var mob, out var xform))
         {
-            if (xform.MapID == MapId.Nullspace || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) ||
-                !_mindSystem.TryGetMind(uid, out var mindId, out var mind, container) ||
-                mind.OwnedEntity != uid || mind.UserId is not { } userId || !seen.Add(mindId))
+            if (xform.MapID == MapId.Nullspace || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+
+            if (!_mindSystem.TryGetMind(uid, out var mindId, out var mind, container))
+                continue;
+
+            if (mind.OwnedEntity != uid || mind.UserId is not { } userId || !seen.Add(mindId))
                 continue;
 
             var zombie = zombieQuery.HasComponent(uid);
             if (mob.CurrentState == MobState.Dead)
             {
-                // The historical round-end text retains dead zombie minds, but live progress does not.
+                // The round-end snapshot includes dead zombie minds, but live progress does not.
                 if (zombie)
                     result.DeadZombies++;
                 continue;
@@ -165,12 +255,9 @@ public sealed partial class ZombieRuleSystem
         return reached;
     }
 
-    private void CheckOutbreakProgression(EntityUid rule, ZombieRuleComponent component)
+    private void CheckOutbreakProgression(EntityUid rule, ZombieOutbreakProgressionRuleComponent component)
     {
-        if (GameTicker.RunLevel != GameRunLevel.InRound || _timing.CurTime < _nextOutbreakCheck)
-            return;
-
-        // Multiple simultaneous zombie rules share one round-wide scan and milestone state.
+        // Multiple simultaneous zombie sources share one round-wide scan and milestone state.
         _nextOutbreakCheck = _timing.CurTime + component.EndCheckDelay;
         var population = GetOutbreakPopulation();
         if (population.Healthy.Count == 1)
@@ -207,7 +294,7 @@ public sealed partial class ZombieRuleSystem
             _roundEnd.RequestRoundEnd(checkCooldown: false);
         }
 
-        if (population.LivingFraction >= 1)
+        if (population.ShouldEndRound)
         {
             ClearReinforcementOffer();
             _roundEnd.EndRound();
@@ -225,7 +312,7 @@ public sealed partial class ZombieRuleSystem
         => online >= PlayersPerActiveZombie && population.StationZombies.Count > 0 &&
            population.StationHealthy > 0 && population.ActiveStationZombies < online / PlayersPerActiveZombie;
 
-    private bool CanOfferReinforcement(EntityUid rule, ZombieRuleComponent component, OutbreakPopulation population)
+    private bool CanOfferReinforcement(EntityUid rule, ZombieOutbreakProgressionRuleComponent component, OutbreakPopulation population)
     {
         if (!component.ReinforcementsEnabled || GameTicker.RunLevel != GameRunLevel.InRound ||
             !GameTicker.IsGameRuleActive(rule) || _roundEnd.IsRoundEndRequested() ||
@@ -245,12 +332,22 @@ public sealed partial class ZombieRuleSystem
 
     private bool IsEligibleReinforcementGhost(ICommonSession player)
     {
-        if (player.Status != SessionStatus.InGame || player.ContentData() == null ||
-            player.AttachedEntity is not { } entity || !TryComp<GhostComponent>(entity, out var ghost) ||
-            ghost.CanReturnToBody || ghost.CanGhostInteract ||
-            !_mindSystem.TryGetMind(player, out _, out var mind) || mind.UserId != player.UserId ||
-            mind.OwnedEntity != entity || mind.IsVisitingEntity ||
-            _outbreakBans.GetJobBans(player.UserId) is { } jobs && (jobs.Contains("GhostRole") || jobs.Contains("Zombie")))
+        if (player.Status != SessionStatus.InGame || player.ContentData() == null)
+            return false;
+
+        if (player.AttachedEntity is not { } entity || !TryComp<GhostComponent>(entity, out var ghost))
+            return false;
+
+        if (ghost.CanReturnToBody || ghost.CanGhostInteract)
+            return false;
+
+        if (!_mindSystem.TryGetMind(player, out _, out var mind) || mind.UserId != player.UserId)
+            return false;
+
+        if (mind.OwnedEntity != entity || mind.IsVisitingEntity)
+            return false;
+
+        if (_outbreakBans.GetJobBans(player.UserId) is { } jobs && (jobs.Contains("GhostRole") || jobs.Contains("Zombie")))
             return false;
 
         List<ProtoId<AntagPrototype>> antags = ["Zombie"];
@@ -273,21 +370,23 @@ public sealed partial class ZombieRuleSystem
         return false;
     }
 
-    private void UpdateReinforcementOffer(EntityUid rule, ZombieRuleComponent component, OutbreakPopulation population)
+    private void UpdateReinforcementOffer(EntityUid rule, ZombieOutbreakProgressionRuleComponent component, OutbreakPopulation population)
     {
         var eligible = CanOfferReinforcement(rule, component, population);
         if (_reinforcementOffer is { } existing && !TerminatingOrDeleted(existing) && !EntityManager.IsQueuedForDeletion(existing))
         {
             if (TryComp<ZombieOutbreakReinforcementComponent>(existing, out var offer) &&
-                offer.Rule is { } owner && TryComp<ZombieRuleComponent>(owner, out var ownerRule) &&
+                offer.Rule is { } owner && TryComp<ZombieOutbreakProgressionRuleComponent>(owner, out var ownerRule) &&
                 CanOfferReinforcement(owner, ownerRule, population) && _timing.CurTime < offer.ExpiresAt)
                 return;
 
             ClearReinforcementOffer();
         }
 
-        if (!eligible || _reinforcementOffers >= ReinforcementLimit || _timing.CurTime < _nextReinforcementOffer ||
-            !HasEligibleReinforcementGhost() || !TryFindReinforcementPosition(population, null, out var position))
+        if (!eligible || _reinforcementOffers >= ReinforcementLimit || _timing.CurTime < _nextReinforcementOffer)
+            return;
+
+        if (!HasEligibleReinforcementGhost() || !TryFindReinforcementPosition(population, null, out var position))
             return;
 
         var uid = Spawn(ReinforcementOfferPrototype, position);
@@ -318,19 +417,37 @@ public sealed partial class ZombieRuleSystem
         foreach (var uid in population.StationZombies)
         {
             var xform = Transform(uid);
-            if (_outbreakContainers.IsEntityInContainer(uid) || xform.GridUid is not { } grid ||
-                requiredGrid is { } targetGrid && grid != targetGrid)
+            if (_outbreakContainers.IsEntityOrParentInContainer(uid) || xform.GridUid is not { } grid)
                 continue;
 
-            // Use an open tile next to an existing zombie, never a remote random station tile.
+            if (requiredGrid is { } targetGrid && grid != targetGrid)
+                continue;
+
+            if (TerminatingOrDeleted(grid) || EntityManager.IsQueuedForDeletion(grid) ||
+                !TryComp<MapGridComponent>(grid, out var gridComp))
+                continue;
+
+            if (!_outbreakMap.TryGetTileRef(grid, gridComp, xform.Coordinates, out var sourceTile))
+                continue;
+
+            var origin = _outbreakTransform.GetMapCoordinates(uid, xform);
+            // Compare cardinal neighbors on the same grid and reject passage through walls,
+            // directional windows or closed airlocks before placing the offer or claiming it.
             foreach (var offset in ReinforcementOffsets)
             {
-                var coordinates = xform.Coordinates.Offset(offset);
-                if (_outbreakTurf.GetTileRef(coordinates) is not { } tile || tile.GridUid != grid ||
-                    _outbreakTurf.IsSpace(tile) || _outbreakTurf.IsTileBlocked(tile, CollisionGroup.MobMask))
+                if (!_outbreakMap.TryGetTileRef(grid, gridComp, sourceTile.GridIndices + offset, out var tile))
                     continue;
 
-                position = _outbreakTurf.GetTileCenter(tile);
+                if (_outbreakTurf.IsSpace(tile) || _outbreakTurf.IsTileBlocked(tile, CollisionGroup.MobMask))
+                    continue;
+
+                var center = _outbreakTurf.GetTileCenter(tile);
+                var destination = _outbreakTransform.ToMapCoordinates(center);
+                if (!_outbreakInteraction.InRangeUnobstructed(origin, destination, gridComp.TileSize * 2f,
+                        CollisionGroup.MobMask, predicate: entity => entity == uid))
+                    continue;
+
+                position = center;
                 return true;
             }
         }
@@ -340,10 +457,17 @@ public sealed partial class ZombieRuleSystem
 
     private void OnTakeReinforcement(Entity<ZombieOutbreakReinforcementComponent> ent, ref TakeGhostRoleEvent args)
     {
-        if (args.TookRole || ent.Comp.Claimed || _reinforcementOffer != ent.Owner ||
-            _timing.CurTime >= ent.Comp.ExpiresAt || TerminatingOrDeleted(ent) || EntityManager.IsQueuedForDeletion(ent) ||
-            ent.Comp.Rule is not { } rule || !TryComp<ZombieRuleComponent>(rule, out var component) ||
-            !TryComp<GhostRoleComponent>(ent, out var role) || !IsEligibleReinforcementGhost(args.Player))
+        if (args.TookRole || ent.Comp.Claimed || _reinforcementOffer != ent.Owner)
+            return;
+
+        if (_timing.CurTime >= ent.Comp.ExpiresAt || TerminatingOrDeleted(ent) || EntityManager.IsQueuedForDeletion(ent))
+            return;
+
+        if (ent.Comp.Rule is not { } rule || _progressionRule != rule ||
+            !TryComp<ZombieOutbreakProgressionRuleComponent>(rule, out var component))
+            return;
+
+        if (!TryComp<GhostRoleComponent>(ent, out var role) || !IsEligibleReinforcementGhost(args.Player))
             return;
 
         var population = GetOutbreakPopulation();
