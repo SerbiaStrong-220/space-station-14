@@ -5,21 +5,16 @@ using Content.Shared.CombatMode.Pacification;
 using Content.Shared.Damage;
 using Content.Shared.Humanoid;
 using Content.Shared.Movement.Pulling.Components;
-using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.SS220.Zombies.Cloning;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Zombies;
-using Robust.Shared.Serialization.Manager;
 
 namespace Content.Server.Zombies;
 
 public sealed partial class ZombieSystem
 {
-    [Dependency] private ISerializationManager _cloningSerialization = default!;
-    [Dependency] private PullingSystem _cloningPulling = default!;
-    [Dependency] private PacificationSystem _cloningPacification = default!;
 
     private void CaptureZombieCloningState(EntityUid patient, ZombieComponent zombie)
     {
@@ -31,13 +26,13 @@ public sealed partial class ZombieSystem
             Puller = CopyCloningComponent<PullerComponent>(patient),
             MeleeWeapon = CopyCloningComponent<MeleeWeaponComponent>(patient),
             Faction = CopyCloningComponent<NpcFactionMemberComponent>(patient),
-            Pacified = _cloningPacification.GetPermanentCloningConfiguration(patient),
+            Pacified = _statePacification.GetPermanentCloningConfiguration(patient),
         };
 
         // A clone must never inherit the old entity's pull relationship or throw cooldown.
         if (state.Puller is { } puller)
         {
-            _cloningPulling.ClearRecoveryPull(puller);
+            _statePulling.ClearRecoveryPull(puller);
             puller.NextThrow = TimeSpan.Zero;
         }
 
@@ -50,7 +45,7 @@ public sealed partial class ZombieSystem
     private T? CopyCloningComponent<T>(EntityUid patient) where T : Component
     {
         return TryComp<T>(patient, out var component)
-            ? _cloningSerialization.CreateCopy(component, notNullableOverride: true)
+            ? _stateSerialization.CreateCopy(component, notNullableOverride: true)
             : null;
     }
 
@@ -91,7 +86,7 @@ public sealed partial class ZombieSystem
     {
         RemComp<T>(clone);
         if (original != null)
-            AddComp(clone, _cloningSerialization.CreateCopy(original, notNullableOverride: true));
+            AddComp(clone, _stateSerialization.CreateCopy(original, notNullableOverride: true));
     }
 
     private void RestoreCloningMelee(EntityUid clone, MeleeWeaponComponent? original)
@@ -104,12 +99,12 @@ public sealed partial class ZombieSystem
 
         if (!TryComp<MeleeWeaponComponent>(clone, out var melee))
         {
-            AddComp(clone, _cloningSerialization.CreateCopy(original, notNullableOverride: true));
+            AddComp(clone, _stateSerialization.CreateCopy(original, notNullableOverride: true));
             return;
         }
 
         // Revert just the fields changed by the bite transformation, preserving other clone settings.
-        var snapshot = _cloningSerialization.CreateCopy(original, notNullableOverride: true);
+        var snapshot = _stateSerialization.CreateCopy(original, notNullableOverride: true);
         melee.Animation = snapshot.Animation;
         melee.WideAnimation = snapshot.WideAnimation;
         melee.AltDisarm = snapshot.AltDisarm;
