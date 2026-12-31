@@ -1,0 +1,40 @@
+- type: entity
+  parent: BaseItem
+  id: Diploma
+  name: diploma
+  description: A framed diploma from a prestigious university.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Misc/diploma.rsi
+    drawdepth: AboveFovOverlay
+    layers:
+    - state: icon
+    - state: written
+      map: [enum.PaperVisualLayers.Writing]
+      visible: false
+    - sprite: Objects/Misc/bureaucracy.rsi
+      state: paper_stamp-generic
+      map: [enum.PaperVisualLayers.Stamp]
+      visible: false
+  - type: Item
+    size: Small
+  - type: Appearance
+  - type: Paper
+  - type: PaperLabelType
+  - type: PaperVisuals
+  - type: ActivatableUI
+    key: enum.PaperUiKey.Key
+    requiresComplex: false
+  - type: UserInterface
+    interfaces:
+      enum.PaperUiKey.Key:
+        type: PaperBoundUserInterface
+  - type: Sticky
+    rotateFaceToUser: true
+    stickDelay: 1
+    unstickDelay: 1
+    whitelist:
+      tags:
+      - Wall
+  - type: StickyVisualizer
+    stuckNoRotation: true

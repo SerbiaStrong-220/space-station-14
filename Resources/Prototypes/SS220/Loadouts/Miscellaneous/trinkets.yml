@@ -233,3 +233,9 @@
     back:
     - ClothingNeckAvenirPin
   groupBy: "pin"
+
+- type: loadout
+  id: Diploma
+  storage:
+    back:
+    - Diploma
