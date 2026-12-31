@@ -3,6 +3,7 @@
 using Content.Server.Sprite;
 using Content.Shared.Sprite;
 using Content.Shared.SS220.RandomSpriteFixture;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
