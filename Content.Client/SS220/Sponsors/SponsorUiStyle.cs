@@ -26,6 +26,9 @@ public static class SponsorUiStyle
     public static readonly Color TabHover = Color.FromHex("#3F3F3E");
     public static readonly Color TabPressed = Color.FromHex("#464139");
 
+    /// <summary>
+    /// Applies the common sponsor card colors for its current interaction state.
+    /// </summary>
     public static void ApplyCardStyle(StyleBoxFlat style, BaseButton.DrawModeEnum drawMode, bool pressed)
     {
         style.BackgroundColor = drawMode switch

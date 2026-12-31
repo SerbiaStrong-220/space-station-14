@@ -17,6 +17,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared;
+using Robust.Shared.Asynchronous;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -34,6 +35,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
     [Dependency] private IUriOpener _uri = default!;
     [Dependency] private DiscordPlayerInfoManager _discordPlayerInfo = default!;
     [Dependency] private IResourceCache _resources = default!;
+    [Dependency] private ITaskManager _taskManager = default!;
 
     private const SlotFlags ClothingSlots = SlotFlags.HEAD | SlotFlags.MASK | SlotFlags.EYES |
         SlotFlags.OUTERCLOTHING | SlotFlags.INNERCLOTHING | SlotFlags.NECK | SlotFlags.GLOVES | SlotFlags.FEET;
@@ -71,7 +73,20 @@ public sealed partial class ShlepovendWindow : FancyWindow
         _links.Subscribe();
         _shlepovendSys.StateChanged += UpdateState;
         _discordPlayerInfo.SponsorStatusChanged += RefreshSponsorStatus;
+        _prototype.PrototypesReloaded += OnPrototypesReloaded;
         RefreshSponsorStatus();
+    }
+
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
+    {
+        if (!args.WasModified<ShlepaRewardGroupPrototype>() && !args.WasModified<EntityPrototype>())
+            return;
+
+        _taskManager.RunOnMainThread(() =>
+        {
+            if (IsOpen)
+                RefreshSponsorStatus();
+        });
     }
 
     private void InitializeTokenBar()
@@ -87,7 +102,9 @@ public sealed partial class ShlepovendWindow : FancyWindow
         TokenBar.ForegroundStyleBoxOverride = new StyleBoxTexture(track) { Modulate = Color.FromHex("#536B54") };
     }
 
-    /// <summary>Rebuild the accessible catalog when the asynchronous server response changes.</summary>
+    /// <summary>
+    /// Rebuilds the accessible catalog after subscription or prototype changes.
+    /// </summary>
     private void RefreshSponsorStatus()
     {
         var tiers = _discordPlayerInfo.GetSponsorTier();
@@ -141,7 +158,10 @@ public sealed partial class ShlepovendWindow : FancyWindow
 
             foreach (var id in group.Rewards.Keys)
             {
-                var item = new ShlepovendItemButton(group, _prototype.Index(id), hasAccess, tier);
+                if (!_prototype.TryIndex(id, out var itemPrototype))
+                    continue;
+
+                var item = new ShlepovendItemButton(group, itemPrototype, hasAccess, tier);
                 item.OnPressed += OnItemPressed;
                 Catalog.Items.AddChild(item);
             }
@@ -357,6 +377,7 @@ public sealed partial class ShlepovendWindow : FancyWindow
         _links.Unsubscribe();
         _shlepovendSys.StateChanged -= UpdateState;
         _discordPlayerInfo.SponsorStatusChanged -= RefreshSponsorStatus;
+        _prototype.PrototypesReloaded -= OnPrototypesReloaded;
         SelectItem(null);
     }
 }

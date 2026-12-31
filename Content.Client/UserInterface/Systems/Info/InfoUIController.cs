@@ -12,9 +12,9 @@ namespace Content.Client.UserInterface.Systems.Info;
 
 public sealed partial class InfoUIController : UIController, IOnStateExited<GameplayState> //SS220-sponsor-window
 {
-    [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
+    [Dependency] private IClientConsoleHost _consoleHost = default!; //SS220-sponsor-window
     [Dependency] private IClientNetManager _netManager = default!; //SS220-sponsor-window
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; //SS220-sponsor-window
 
     private RulesPopup? _rulesPopup;
     private RulesAndInfoWindow? _infoWindow;

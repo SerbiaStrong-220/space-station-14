@@ -2,6 +2,7 @@
             xmlns:changelog="clr-namespace:Content.Client.Changelog"
             xmlns:ui="clr-namespace:Content.Client.Voting.UI"
             xmlns:ui1="clr-namespace:Content.Client.Options.UI"
+            xmlns:sponsors="clr-namespace:Content.Client.SS220.Sponsors"
             Title="{Loc 'ui-escape-title'}"
             Resizable="False">
 
@@ -12,6 +13,7 @@
         <Button Access="Public" Name="GuidebookButton" Text="{Loc 'ui-escape-guidebook'}" />
         <Button Access="Public" Name="WikiButton" Text="{Loc 'ui-escape-wiki'}" />
         <Button Access="Public" Name="TTSQueueResetButton" Text="Очистить TTS"/> <!-- SS220 dlinkbutton-to-resetttscache -->
+        <sponsors:SponsorButton /> <!--SS220-sponsor-window-->
         <changelog:ChangelogButton Access="Public" Name="ChangelogButton" />
         <Button Access="Public" Name="FeedbackButton" Text="{Loc 'ui-escape-feedback'}"/>
         <PanelContainer StyleClasses="LowDivider" Margin="0 2.5 0 2.5" />

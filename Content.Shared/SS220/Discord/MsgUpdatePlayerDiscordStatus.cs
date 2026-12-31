@@ -38,11 +38,9 @@ public sealed class MsgUpdatePlayerDiscordStatus : NetMessage
         buffer.WritePadBits();
 
         if (Info is null)
-        {
             return;
-        }
 
-        var stream = new MemoryStream();
+        using var stream = new MemoryStream();
         serializer.SerializeDirect(stream, Info);
         buffer.WriteVariableInt32((int) stream.Length);
         buffer.Write(stream.AsSpan());

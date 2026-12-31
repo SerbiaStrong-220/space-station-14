@@ -13,16 +13,25 @@ public sealed class DiscordSponsorInfo
     /// <summary>
     /// The sponsor tiers granted to the player. A player can hold multiple tiers.
     /// </summary>
-    public SponsorTier[] Tiers { get; set; } = Array.Empty<SponsorTier>();
+    public SponsorTier[] Tiers { get; set; } = [];
 
     /// <summary>
     /// Checks a role using either an exact match or the ordered subscription tiers. Staff roles always require an exact match.
     /// </summary>
     public static bool HasTier(SponsorTier[] tiers, SponsorTier required, bool exact)
     {
+        if (!Enum.IsDefined(required) || required == SponsorTier.None)
+            return false;
+
         foreach (var tier in tiers)
         {
-            if (tier == required || !exact && required >= SponsorTier.Shlopa && tier >= required)
+            if (!Enum.IsDefined(tier))
+                continue;
+
+            if (tier == required)
+                return true;
+
+            if (!exact && required >= SponsorTier.Shlopa && tier >= required)
                 return true;
         }
 
