@@ -42,6 +42,7 @@ public sealed partial class PopulationPressureSystem : EntitySystem
     private const int VisibilityChecksPerPopulationSlot = 4;
 
     private readonly HashSet<Entity<PopulationPressureComponent>> _nearby = [];
+    private readonly List<Entity<PopulationPressureComponent>> _visibilityCandidates = [];
     private readonly List<EntityUid> _pendingChecks = [];
     // Stable round-robin queue. Nodes are allocated only on component initialization,
     // removed by lifecycle, and moved in O(1) without restarting an ECS query.
@@ -54,6 +55,7 @@ public sealed partial class PopulationPressureSystem : EntitySystem
         base.Initialize();
         // If a normal NPC attack and a crowd fight are both due, the crowd fight consumes the same weapon cooldown.
         UpdatesBefore.Add(typeof(NPCCombatSystem));
+        SubscribeLocalEvent<PopulationPressureComponent, ComponentStartup>(OnPressureStartup);
         SubscribeLocalEvent<PopulationPressureComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<PopulationPressureComponent, ComponentShutdown>(OnPressureShutdown);
     }
@@ -64,13 +66,20 @@ public sealed partial class PopulationPressureSystem : EntitySystem
         _candidateNodes.Clear();
         _pendingChecks.Clear();
         _nearby.Clear();
+        _visibilityCandidates.Clear();
         base.Shutdown();
+    }
+
+    private void OnPressureStartup(Entity<PopulationPressureComponent> ent, ref ComponentStartup args)
+    {
+        if (!_candidateNodes.ContainsKey(ent.Owner))
+            _candidateNodes.Add(ent.Owner, _candidates.AddLast(ent.Owner));
     }
 
     private void OnMapInit(Entity<PopulationPressureComponent> ent, ref MapInitEvent args)
     {
-        if (!_candidateNodes.ContainsKey(ent.Owner))
-            _candidateNodes.Add(ent.Owner, _candidates.AddLast(ent.Owner));
+        if (ent.Comp.NextCheck != default)
+            return;
 
         var interval = ent.Comp.CheckInterval.TotalSeconds;
         if (interval <= 0)
@@ -160,6 +169,7 @@ public sealed partial class PopulationPressureSystem : EntitySystem
         }
 
         _nearby.Clear();
+        _visibilityCandidates.Clear();
     }
 
     private void TryFight(Entity<PopulationPressureComponent> animal, TransformComponent xform,
@@ -178,8 +188,14 @@ public sealed partial class PopulationPressureSystem : EntitySystem
         var visibilityChecks = 0;
         var visibilityBudget = (long) pressure.PopulationLimit * VisibilityChecksPerPopulationSlot;
 
-        foreach (var other in _nearby)
+        // Rotate the broadphase result when its size exceeds the raycast budget, so a stable
+        // hash-set prefix behind walls cannot permanently hide an otherwise eligible enclosure.
+        _visibilityCandidates.Clear();
+        _visibilityCandidates.AddRange(_nearby);
+        var first = _visibilityCandidates.Count > visibilityBudget ? _random.Next(_visibilityCandidates.Count) : 0;
+        for (var i = 0; i < _visibilityCandidates.Count; i++)
         {
+            var other = _visibilityCandidates[(first + i) % _visibilityCandidates.Count];
             if (other.Owner == animal.Owner || other.Comp.Group != pressure.Group)
                 continue;
 
