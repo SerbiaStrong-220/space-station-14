@@ -64,9 +64,11 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
     private List<Entity<MapGridComponent>> _grids = new();
 
+    //SS220-shuttle-radar-render-optimization begin
     // Reuse geometry storage for every forcefield draw.
-    private readonly List<Vector2> _forcefieldVertices = new(); //SS220-shuttle-radar-render-optimization
-    private readonly Vector2[] _hitscanVertices = new Vector2[4]; //SS220-shuttle-radar-render-optimization
+    private readonly List<Vector2> _forcefieldVertices = new();
+    private readonly Vector2[] _hitscanVertices = new Vector2[4];
+    //SS220-shuttle-radar-render-optimization end
 
     public ShuttleNavControl() : base(64f, 256f, 256f)
     {
