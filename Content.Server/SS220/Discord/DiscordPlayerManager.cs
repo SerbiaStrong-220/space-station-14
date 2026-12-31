@@ -280,7 +280,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             using var response = await _httpClient.GetAsync(url);
 
             if (response.StatusCode == HttpStatusCode.NoContent)
-                return (true, null);
+                return (true, new DiscordSponsorInfo { Tiers = [] });
 
             if (response.StatusCode != HttpStatusCode.OK)
             {
@@ -294,7 +294,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
             var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
             if (info == null)
-                return (true, null);
+                return (true, new DiscordSponsorInfo { Tiers = [] });
 
             if (info.Tiers == null)
                 return (false, null);
