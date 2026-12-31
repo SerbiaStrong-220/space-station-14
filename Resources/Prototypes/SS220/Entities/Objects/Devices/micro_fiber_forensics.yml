@@ -179,6 +179,8 @@
       machine_parts: !type:Container
   - type: ActivatableUI
     key: enum.MicroFiberAnalyzerUiKey.Key
+    singleUser: true
+    blockSpectators: true
   - type: UserInterface
     interfaces:
       enum.MicroFiberAnalyzerUiKey.Key:

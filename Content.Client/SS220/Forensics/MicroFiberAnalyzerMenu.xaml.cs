@@ -18,6 +18,8 @@ namespace Content.Client.SS220.Forensics;
 [GenerateTypedNameReferences]
 public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 {
+    private static readonly TimeSpan DescriptionSaveTimeout = TimeSpan.FromSeconds(5);
+
     [Dependency] private IGameTiming _timing = default!;
 
     private readonly List<MicroFiberAnalyzerHistoryEntry> _history = [];
@@ -29,7 +31,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     private LocId? _printerTooltip;
     private MicroFiberAnalyzerResultsMessage? _results;
     private MicroFiberAnalyzerHistoryEntry? _descriptionBase;
-    private bool _descriptionSubmitted;
+    private TimeSpan? _descriptionRetryAt;
     private MicroFiberSampleRevision? _confirmedRevision;
     private MicroFiberAnalyzerHistoryEntry? _latestEntry;
     private bool _analysisInterrupted;
@@ -80,8 +82,8 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             UpdateDescriptionState();
         };
         History.CompareHistory.OnPressed += _ => RefreshResults();
-        ComparisonPanel.OnResultChanged += UpdatePrinterState;
-        UpdatePrinterState();
+        ComparisonPanel.OnResultChanged += UpdateActionButtons;
+        UpdateActionButtons();
     }
 
     /// <summary>
@@ -358,7 +360,9 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (SaveDescription.Disabled || _descriptionBase == null)
             return null;
 
-        _descriptionSubmitted = true;
+        // Interaction checks can discard a request without a reply. Allow a manual retry after the timeout.
+        _descriptionRetryAt = _timing.CurTime + DescriptionSaveTimeout;
+        UpdateActionButtons();
         return new MicroFiberAnalyzerSetDescriptionMessage(
             _descriptionBase.Id, DescriptionRevision, DescriptionEdit.Text);
     }
@@ -368,7 +372,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     /// </summary>
     public void ConfirmDescription(int sampleId)
     {
-        if (!_descriptionSubmitted || sampleId != SelectedSampleId)
+        if (_descriptionRetryAt == null || sampleId != SelectedSampleId)
             return;
 
         _confirmedRevision = new MicroFiberSampleRevision(sampleId, DescriptionRevision + 1);
@@ -382,7 +386,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             if (stored != null && stored.Revision == _confirmedRevision)
                 _descriptionBase = stored;
 
-            _descriptionSubmitted = false;
+            _descriptionRetryAt = null;
             _confirmedRevision = null;
         }
 
@@ -399,14 +403,12 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
 
     private void UpdateDescriptionState()
     {
-        var editable = !IsComparing && _latestEntry != null;
         _descriptionConflict = _latestEntry != null && DescriptionRevision != _latestEntry.DescriptionRevision;
         _descriptionChanged = _latestEntry != null && DescriptionEdit.Text != _latestEntry.Description;
         DescriptionConflict.Visible = _descriptionConflict;
         ConflictLabel.ToolTip = _descriptionConflict ? _latestEntry?.Description : null;
-        DescriptionEdit.Editable = editable;
-        SaveDescription.Disabled = !editable || _descriptionConflict || !_descriptionChanged;
-        UpdatePrinterState();
+        DescriptionEdit.Editable = !IsComparing && _latestEntry != null;
+        UpdateActionButtons();
     }
 
     private string GetAnalysisTimeText(MicroFiberAnalyzerHistoryEntry sample)
@@ -421,23 +423,26 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
     public void StartPrintCooldown()
     {
         _printReadyAt = _timing.CurTime + (_results?.PrintCooldown ?? TimeSpan.Zero);
-        UpdatePrinterState();
+        UpdateActionButtons();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        UpdatePrinterState();
+        UpdateActionButtons();
         UpdateAnalysisProgress();
     }
 
-    private void UpdatePrinterState()
+    private void UpdateActionButtons()
     {
+        var saving = _descriptionRetryAt > _timing.CurTime;
+        SaveDescription.Disabled = !DescriptionEdit.Editable || saving || _descriptionConflict || !_descriptionChanged;
+
         var hasReport = IsComparing ? ComparisonPanel.HasResult : _latestEntry != null;
         var includesDraft = !IsComparing ||
             SelectedSampleId == ComparisonFirst?.SampleId ||
             SelectedSampleId == ComparisonSecond?.SampleId;
-        var blocked = includesDraft && (_descriptionConflict || _descriptionChanged);
+        var blocked = includesDraft && (saving || _descriptionConflict || _descriptionChanged);
         var coolingDown = _timing.CurTime < _printReadyAt;
         PrinterButton.Disabled = !hasReport || blocked || coolingDown ||
             _printerStatus != PhotocopierReportStatus.Ready;
@@ -477,7 +482,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         PrinterStatusIcon.ModulateSelfOverride = status == PhotocopierReportStatus.Disconnected
             ? Palettes.Red.Base
             : Palettes.Green.Base;
-        UpdatePrinterState();
+        UpdateActionButtons();
     }
 
     private void UpdateAnalysisProgress()
