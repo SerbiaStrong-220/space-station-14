@@ -170,6 +170,6 @@
     - type: Cartridge
       programName: astro-nav-program-name
       icon:
-        sprite: Objects/Devices/gps.rsi
+        sprite: SS220/Objects/Devices/gps.rsi # SS220-port-gps-resprites
         state: icon
     - type: AstroNavCartridge

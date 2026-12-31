@@ -5,12 +5,12 @@
   description: Helping lost spacemen find their way through the planets since 2016.
   components:
   - type: Sprite
-    sprite: Objects/Devices/gps.rsi
+    sprite: SS220/Objects/Devices/gps.rsi # SS220-port-gps-resprites
     layers:
     - state: icon
     - state: active
   - type: Item
-    sprite: Objects/Devices/gps.rsi
+    sprite: SS220/Objects/Devices/gps.rsi # SS220-port-gps-resprites
   - type: HandheldGPS
   - type: PhysicalComposition
     materialComposition:
@@ -25,3 +25,11 @@
   parent: HandheldGPSBasic
   id: BorgHandheldGPSBasic
   description: A miniaturized Global Positioning System for use in cyborg units.
+
+  # SS220-port-gps-resprites begin
+  components:
+  - type: Sprite
+    layers:
+    - state: gps-b
+    - state: active
+  # SS220-port-gps-resprites end
