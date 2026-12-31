@@ -15,5 +15,5 @@ public sealed partial class RandomSpriteFixtureComponent : Component
     /// Fixture bounds by sprite state.
     /// </summary>
     [DataField(required: true)]
-    public Dictionary<string, Box2> Bounds = new();
+    public Dictionary<string, Box2> Bounds = [];
 }
