@@ -270,6 +270,6 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
             return;
 
         traces = [.. forensics.GloveMicroFibers];
-        storageMicroFibers = [.. forensics.StorageMicroFibers];
+        storageMicroFibers = [.. forensics.StorageMicroFibers.Values];
     }
 }

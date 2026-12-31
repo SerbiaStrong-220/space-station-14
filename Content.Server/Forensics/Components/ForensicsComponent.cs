@@ -20,10 +20,10 @@ namespace Content.Server.Forensics
         public HashSet<GloveMicroFiberTrace> GloveMicroFibers = [];
 
         /// <summary>
-        /// Individual material profiles left by clothing and storage on this entity.
+        /// Latest deposited appearance of each storage item or garment, keyed by its permanent code.
         /// </summary>
-        [DataField("microFibers", customTypeSerializer: typeof(StorageMicroFiberTraceSetSerializer))]
-        public HashSet<StorageMicroFiberTrace> StorageMicroFibers = [];
+        [DataField("microFibers", customTypeSerializer: typeof(StorageMicroFiberDictionarySerializer))]
+        public Dictionary<string, StorageMicroFiberTrace> StorageMicroFibers = new(StringComparer.Ordinal);
         //SS220-microfibers end
 
         [DataField("dnas")]

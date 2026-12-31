@@ -111,28 +111,6 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
             return;
 
         var forensics = EnsureComp<ForensicsComponent>(target);
-        AddTrace((target, forensics), trace);
-    }
-
-    /// <summary>
-    /// Stores the latest deposited appearance for each source code without duplicating a renamed item.
-    /// </summary>
-    public void AddTrace(Entity<ForensicsComponent?> ent, StorageMicroFiberTrace trace)
-    {
-        if (!Resolve(ent, ref ent.Comp, false))
-            return;
-
-        var traces = ent.Comp.StorageMicroFibers;
-        // Keeping an identical snapshot also makes copying evidence onto itself safe to enumerate.
-        if (traces.Contains(trace))
-            return;
-
-        foreach (var existing in traces)
-        {
-            if (StringComparer.Ordinal.Equals(existing.Code, trace.Code))
-                traces.Remove(existing);
-        }
-
-        traces.Add(trace);
+        forensics.StorageMicroFibers[trace.Code] = trace;
     }
 }

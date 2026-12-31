@@ -4,6 +4,7 @@ using Content.Shared.SS220.Forensics;
 using Robust.Shared.IoC;
 using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.Manager;
+using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Serialization.Markdown.Validation;
 using Robust.Shared.Serialization.Markdown.Value;
@@ -12,29 +13,48 @@ using Robust.Shared.Serialization.TypeSerializers.Interfaces;
 namespace Content.Server.SS220.Forensics.Serialization;
 
 /// <summary>
-/// Reads individual material profiles while accepting and discarding scalar descriptions without source identities.
+/// Keeps the microFibers sequence format on disk while indexing each source by code in memory.
 /// </summary>
-public sealed class StorageMicroFiberTraceSetSerializer
-    : ITypeReader<HashSet<StorageMicroFiberTrace>, SequenceDataNode>
+public sealed class StorageMicroFiberDictionarySerializer
+    : ITypeSerializer<Dictionary<string, StorageMicroFiberTrace>, SequenceDataNode>
 {
-    public HashSet<StorageMicroFiberTrace> Read(
+    public Dictionary<string, StorageMicroFiberTrace> Read(
         ISerializationManager serializationManager,
         SequenceDataNode node,
         IDependencyCollection dependencies,
         SerializationHookContext hookCtx,
-        ISerializationContext? context = null,
-        ISerializationManager.InstantiationDelegate<HashSet<StorageMicroFiberTrace>>? instanceProvider = null)
+        ISerializationContext? context,
+        ISerializationManager.InstantiationDelegate<Dictionary<string, StorageMicroFiberTrace>>? instanceProvider)
     {
-        HashSet<StorageMicroFiberTrace> traces = instanceProvider != null ? instanceProvider() : [];
+        var traces = instanceProvider?.Invoke()
+            ?? new Dictionary<string, StorageMicroFiberTrace>(StringComparer.Ordinal);
         foreach (var traceNode in node.Sequence)
         {
+            // Legacy descriptions have no source code and cannot identify an item.
             if (traceNode is ValueDataNode)
                 continue;
 
-            traces.Add(serializationManager.Read<StorageMicroFiberTrace>(traceNode, hookCtx, context));
+            var trace = serializationManager.Read<StorageMicroFiberTrace>(traceNode, hookCtx, context);
+            traces[trace.Code] = trace;
         }
 
         return traces;
+    }
+
+    public DataNode Write(
+        ISerializationManager serializationManager,
+        Dictionary<string, StorageMicroFiberTrace> value,
+        IDependencyCollection dependencies,
+        bool alwaysWrite = false,
+        ISerializationContext? context = null)
+    {
+        var sequence = new SequenceDataNode(value.Count);
+        foreach (var trace in value.Values)
+        {
+            sequence.Add(serializationManager.WriteValue(trace, alwaysWrite, context));
+        }
+
+        return sequence;
     }
 
     public ValidationNode Validate(

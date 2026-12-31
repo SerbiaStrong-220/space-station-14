@@ -92,7 +92,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
             comp.Fibers = forensicsComponent.Fibers;
             //SS220-microfibers begin
             comp.GloveMicroFibers = [.. forensicsComponent.GloveMicroFibers];
-            comp.StorageMicroFibers = [.. forensicsComponent.StorageMicroFibers];
+            comp.StorageMicroFibers = new(forensicsComponent.StorageMicroFibers, StringComparer.Ordinal);
             //SS220-microfibers end
         }
     }

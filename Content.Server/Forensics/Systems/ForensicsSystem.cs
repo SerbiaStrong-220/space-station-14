@@ -36,10 +36,7 @@ namespace Content.Server.Forensics
         [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
         [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
-        //SS220-microfibers begin
-        [Dependency] private StorageMicroFiberSystem _storageMicroFiber = default!;
-        [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!;
-        //SS220-microfibers end
+        [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!; //SS220-microfibers
 
         public override void Initialize()
         {
@@ -154,7 +151,17 @@ namespace Content.Server.Forensics
         public void CopyForensicsFrom(ForensicsComponent src, EntityUid target)
         {
             var dest = EnsureComp<ForensicsComponent>(target);
-            dest.GloveMicroFibers.UnionWith(src.GloveMicroFibers); //SS220-microfibers
+            //SS220-microfibers begin
+            if (src == dest)
+                return;
+
+            dest.GloveMicroFibers.UnionWith(src.GloveMicroFibers);
+            foreach (var (code, trace) in src.StorageMicroFibers)
+            {
+                dest.StorageMicroFibers[code] = trace;
+            }
+            //SS220-microfibers end
+
             foreach (var dna in src.DNAs)
             {
                 dest.DNAs.Add(dna);
@@ -165,12 +172,6 @@ namespace Content.Server.Forensics
                 dest.Fibers.Add(fiber);
             }
 
-            //SS220-microfibers begin
-            foreach (var storageMicroFiber in src.StorageMicroFibers)
-            {
-                _storageMicroFiber.AddTrace((target, dest), storageMicroFiber);
-            }
-            //SS220-microfibers end
             foreach (var print in src.Fingerprints)
             {
                 dest.Fingerprints.Add(print);
