@@ -19,14 +19,14 @@
         name: construction-graph-component-flash
         store: part-container
         icon:
-          sprite: Objects/Weapons/Melee/flash.rsi
+          sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
           state: flash
 
       - component: Flash
         name: construction-graph-component-second-flash
         store: part-container
         icon:
-          sprite: Objects/Weapons/Melee/flash.rsi
+          sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
           state: flash
 
       - tool: Screwing

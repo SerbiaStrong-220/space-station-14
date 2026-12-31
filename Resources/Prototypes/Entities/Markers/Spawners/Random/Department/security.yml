@@ -8,7 +8,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Weapons/Melee/flash.rsi
+        - sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
           state: flash
     - type: RandomSpawner
       rarePrototypes:
@@ -32,7 +32,7 @@
     - type: Sprite
       layers:
         - state: red
-        - sprite: Objects/Weapons/Melee/flash.rsi
+        - sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
           state: flash
     - type: RandomSpawner
       rarePrototypes:

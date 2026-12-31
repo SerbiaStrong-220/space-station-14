@@ -252,7 +252,7 @@
         params:
           volume: 2
     - type: Sprite
-      sprite: Objects/Weapons/Melee/flash.rsi
+      sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
       layers:
       - state: flash
         map: [ "enum.FlashVisualLayers.BaseLayer" ]
@@ -272,7 +272,7 @@
       angle: 10
     - type: Item
       size: Small
-      sprite: Objects/Weapons/Melee/flash.rsi
+      sprite: SS220/Objects/Weapons/Melee/flash.rsi # SS220-port-flash-resprite
     - type: UseDelay
       delay: 4 # has to be the same as the FlashingTime datafield in FlashComponent
     - type: UseDelayOnMeleeHit
