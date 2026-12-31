@@ -1,4 +1,4 @@
-﻿- type: typingIndicator
+- type: typingIndicator
   id: default
   spritePath: /Textures/Corvax/Effects/speech.rsi # Corvax-TypingIndicator
   typingState: default0
@@ -64,6 +64,7 @@
 
 - type: typingIndicator
   id: lizard
+  spritePath: /Textures/SS220/Effects/speech_species.rsi # SS220-speech-resprite
   typingState: lizard0
   idleState: lizard3
   offset: 0, 0.0625
@@ -83,6 +84,7 @@
 
 - type: typingIndicator
   id: diona
+  spritePath: /Textures/SS220/Effects/speech_species.rsi # SS220-speech-resprite
   typingState: diona0
   idleState: diona3
   offset: 0, 0.125
