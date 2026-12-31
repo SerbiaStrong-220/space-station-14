@@ -142,6 +142,7 @@ public sealed partial class RevenantPossessedItemSystem : EntitySystem
                HasComp<EnsnaringComponent>(item) || HasComp<StunOnCollideComponent>(item) ||
                HasComp<EmbeddableProjectileComponent>(item) || HasComp<MeleeThrowOnHitComponent>(item) ||
                HasComp<BalloonPopperComponent>(item) || HasComp<CreamPieComponent>(item) ||
+               HasComp<UseDelayOnMeleeHitComponent>(item) ||
                HasComp<OrigamiWeaponComponent>(item);
     }
 
