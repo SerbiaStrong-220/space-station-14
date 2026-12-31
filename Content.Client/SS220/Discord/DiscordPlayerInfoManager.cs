@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Linq;
 using Content.Shared.SS220.Discord;
 using Robust.Client.State;
 using Robust.Shared.Network;
@@ -30,10 +31,13 @@ public sealed partial class DiscordPlayerInfoManager
 
     private void UpdateSponsorStatus(MsgUpdatePlayerDiscordStatus message)
     {
+        var unchanged = _receivedSponsorStatus && ((_info == null && message.Info == null) ||
+            (_info != null && message.Info != null && _info.Tiers.SequenceEqual(message.Info.Tiers)));
         _info = message.Info;
         _receivedSponsorStatus = true;
 
-        SponsorStatusChanged?.Invoke();
+        if (!unchanged)
+            SponsorStatusChanged?.Invoke();
     }
 
     private void OnDisconnected(object? sender, NetDisconnectedArgs args)
