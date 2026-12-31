@@ -39,6 +39,7 @@
     Machete: 0.25
     Katana: 0.25
     KukriKnife: 0.25
+    WildhunterKnife: 0.25 # SS220-port-wildhunter-knife
     WeaponLaserGun: 0.25
     MakeshiftShieldAlt: 0.25 #SS220 shield rework
     # rare armor
