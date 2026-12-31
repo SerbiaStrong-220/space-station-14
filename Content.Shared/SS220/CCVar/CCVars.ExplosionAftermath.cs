@@ -18,6 +18,14 @@ public sealed partial class CCVars
     public static readonly CVarDef<float> ExplosionMobMinimumDamage =
         CVarDef.Create("explosion.mob_minimum_damage", 50f, CVar.SERVERONLY);
 
+    /// <summary>Seconds of knockdown or zero-gravity stun after knockback. Zero disables it.</summary>
+    public static readonly CVarDef<float> ExplosionMobKnockdownDuration =
+        CVarDef.Create("explosion.mob_knockdown_duration", 3f, CVar.SERVERONLY);
+
+    /// <summary>Seconds of screen darkening above the damage threshold. Zero disables it.</summary>
+    public static readonly CVarDef<float> ExplosionMobFlashDuration =
+        CVarDef.Create("explosion.mob_flash_duration", 1.5f, CVar.SERVERONLY);
+
     /// <summary>Target throw distance in tiles per square root of local intensity.</summary>
     public static readonly CVarDef<float> ExplosionMobKnockbackScale =
         CVarDef.Create("explosion.mob_knockback_scale", 0.6f, CVar.SERVERONLY);

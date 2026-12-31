@@ -68,14 +68,14 @@ public sealed partial class TtsSystem : SharedTtsSystem
     // Process sound queues on frame update
     public override void FrameUpdate(float frameTime)
     {
+        if (_playingStreams.Count == 0 && _playQueues.Count == 0)
+            return;
+
         if (HasBlastHearingLoss())
         {
             ClearAllQueuesAndStreams();
             return;
         }
-
-        if (_playingStreams.Count == 0 && _playQueues.Count == 0)
-            return;
 
         _queuesToRemoveBuffer.Clear();
         _playingStreamsToRemoveBuffer.Clear();
@@ -233,9 +233,6 @@ public sealed partial class TtsSystem : SharedTtsSystem
 
     private bool TryQueueRequest(PlayRequest request)
     {
-        if (HasBlastHearingLoss())
-            return false;
-
         var cacheKey = GenerateCacheKey(request.Meta);
 
         if (!_playQueues.TryGetValue(cacheKey, out var queue))

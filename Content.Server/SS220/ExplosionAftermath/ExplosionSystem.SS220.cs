@@ -25,70 +25,70 @@ public sealed partial class ExplosionSystem
         _blastMobs = GetEntityQuery<MobStateComponent>();
     }
 
-    private bool TryThrowFromExplosion(EntityUid uid, MapCoordinates epicenter, float speed,
-        float? mobDistance = null, float maximumMobSpeed = 0f)
+    /// <summary>Returns true if mob effects replace the normal debris throw, even when knockback is blocked.</summary>
+    private bool ApplyMobExposure(
+        EntityUid uid,
+        MapCoordinates epicenter,
+        float intensity,
+        EntityUid? cause,
+        float damageTaken)
+    {
+        if (!_blastMobs.HasComp(uid) || TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+            return false;
+
+        var exposure = new ExplosionExposureEvent(epicenter, intensity, cause, damageTaken);
+        RaiseLocalEvent(uid, ref exposure);
+        if (exposure.ThrowDistance is not { } distance)
+            return false;
+
+        if (distance > 0f)
+            ThrowMobFromExplosion(uid, epicenter, distance, exposure.MaximumThrowSpeed);
+
+        return true;
+    }
+
+    private void ThrowMobFromExplosion(EntityUid uid, MapCoordinates epicenter, float distance, float maximumSpeed)
     {
         if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid)
-            || !_physicsQuery.TryComp(uid, out var physics))
-        {
-            return false;
-        }
-
-        var isMobThrow = mobDistance.HasValue;
-        if (isMobThrow
-            ? (physics.BodyType & (BodyType.Dynamic | BodyType.KinematicController)) == 0
-            : physics.BodyType != BodyType.Dynamic)
-        {
-            return false;
-        }
+            || !_physicsQuery.TryComp(uid, out var physics)
+            || (physics.BodyType & (BodyType.Dynamic | BodyType.KinematicController)) == 0)
+            return;
 
         var xform = Transform(uid);
         if (xform.Anchored || xform.MapID != epicenter.MapId)
-            return false;
+            return;
 
         var direction = _transformSystem.GetWorldPosition(xform) - epicenter.Position;
         if (direction.IsLengthZero())
-            direction = _robustRandom.NextVector2().Normalized();
+            direction = _robustRandom.NextVector2();
 
+        direction = direction.Normalized();
+        var speed = MathF.Max(1f, distance * ExplosionAftermathSystem.ThrowSpeedPerTile);
         var previousVelocity = physics.LinearVelocity;
-        if (isMobThrow)
+
+        // A timed throw would reset an active jetpack's InAir state on landing.
+        if (_blastGravity.IsWeightless(uid))
         {
-            direction = direction.Normalized() * mobDistance!.Value;
-            speed = MathF.Max(1f, mobDistance.Value * ExplosionAftermathSystem.ThrowSpeedPerTile);
+            var delta = LimitBlastVelocity(previousVelocity, direction * speed, maximumSpeed);
+            if (delta.IsLengthZero())
+                return;
 
-            // A timed item throw would reset an active jetpack's InAir state when it ends.
-            // In weightlessness there is no floor distance to compensate, so use a native impulse instead.
-            if (_blastGravity.IsWeightless(uid))
-            {
-                var delta = LimitBlastVelocity(previousVelocity, direction.Normalized() * speed, maximumMobSpeed);
-                if (delta.IsLengthZero())
-                    return false;
+            _blastPhysics.ApplyLinearImpulse(uid, delta * physics.Mass, body: physics);
+        }
+        else
+        {
+            _throwingSystem.TryThrow(uid, direction * distance, physics, xform, speed,
+                compensateFriction: true, recoil: false, playSound: false, doSpin: false);
 
-                _blastPhysics.ApplyLinearImpulse(uid, delta * physics.Mass, body: physics);
-                if ((physics.LinearVelocity - previousVelocity).IsLengthZero())
-                    return false;
+            if (!HasComp<ThrownItemComponent>(uid))
+                return;
 
-                RaiseKnockback(uid);
-                return true;
-            }
+            var limited = LimitBlastVelocity(previousVelocity, physics.LinearVelocity - previousVelocity, maximumSpeed);
+            _blastPhysics.SetLinearVelocity(uid, previousVelocity + limited, body: physics);
         }
 
-        _throwingSystem.TryThrow(uid, direction, physics, xform, speed,
-            compensateFriction: isMobThrow, recoil: !isMobThrow, playSound: !isMobThrow, doSpin: !isMobThrow);
-
-        if (!HasComp<ThrownItemComponent>(uid))
-            return false;
-
-        if (!isMobThrow)
-            return true;
-
-        var limited = LimitBlastVelocity(previousVelocity, physics.LinearVelocity - previousVelocity, maximumMobSpeed);
-        _blastPhysics.SetLinearVelocity(uid, previousVelocity + limited, body: physics);
-        if ((physics.LinearVelocity - previousVelocity).IsLengthZero())
-            return false;
-
-        RaiseKnockback(uid);
-        return true;
+        if (!(physics.LinearVelocity - previousVelocity).IsLengthZero())
+            RaiseKnockback(uid);
     }
 
     private void RaiseKnockback(EntityUid uid)

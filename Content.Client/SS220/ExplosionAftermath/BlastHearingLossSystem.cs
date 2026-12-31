@@ -57,7 +57,8 @@ public sealed partial class BlastHearingLossSystem : EntitySystem
         UpdateRinging(remaining);
         SetAudioFilter(true);
 
-        // The blast and the local tinnitus must finish independently of other muted sounds.
+        // AudioSystem can skip frames between mixer updates. Mute new bursts (e.g. turret fire)
+        // immediately so individual shots cannot leak through before ProcessMutedStream runs.
         var audio = EntityQueryEnumerator<AudioComponent>();
         while (audio.MoveNext(out var uid, out var sound))
         {

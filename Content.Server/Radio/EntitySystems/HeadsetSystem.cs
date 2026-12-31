@@ -64,11 +64,6 @@ public sealed class HeadsetSystem : SharedHeadsetSystem
 
     private void OnRadioReceiveEvent(Entity<EncryptionKeyHolderComponent> entity, ref RadioReceiveAttemptEvent args)
     {
-        //SS220-explosion-aftermath begin
-        if (args.Cancelled)
-            return;
-        //SS220-explosion-aftermath end
-
         if (args.Frequency is null)
         {
             args.Cancelled = !entity.Comp.Channels.Contains(args.Channel.ID);

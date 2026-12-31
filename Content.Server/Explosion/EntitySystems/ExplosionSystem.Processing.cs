@@ -1,4 +1,3 @@
-using Content.Shared.SS220.ExplosionAftermath;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -484,16 +483,8 @@ public sealed partial class ExplosionSystem
                     }
                 }
 
-                if (!_blastMobs.HasComp(entity) || TerminatingOrDeleted(entity) || EntityManager.IsQueuedForDeletion(entity))
-                    continue;
-
-                var exposure = new ExplosionExposureEvent(epicenter, exposureIntensity, cause, damageTaken);
-                RaiseLocalEvent(entity, ref exposure);
-                if (entity == uid)
-                    mobThrowHandled = exposure.ThrowDistance.HasValue;
-
-                if (exposure.ThrowDistance is > 0f)
-                    TryThrowFromExplosion(entity, epicenter, throwForce, exposure.ThrowDistance, exposure.MaximumThrowSpeed);
+                if (ApplyMobExposure(entity, epicenter, exposureIntensity, cause, damageTaken) && entity == uid)
+                    mobThrowHandled = true;
             }
             //SS220-explosion-aftermath end
         }
@@ -512,10 +503,26 @@ public sealed partial class ExplosionSystem
             }
         }
 
-        //SS220-explosion-aftermath begin
-        if (!mobThrowHandled && xform != null && throwForce > 0f)
-            TryThrowFromExplosion(uid, epicenter, throwForce);
-        //SS220-explosion-aftermath end
+        // throw
+        if (xform != null // null implies anchored or in a container
+            && !mobThrowHandled //SS220-explosion-aftermath
+            && !xform.Anchored
+            && throwForce > 0
+            && !EntityManager.IsQueuedForDeletion(uid)
+            && _physicsQuery.TryGetComponent(uid, out var physics)
+            && physics.BodyType == BodyType.Dynamic)
+        {
+            var pos = _transformSystem.GetWorldPosition(xform);
+            var dir = pos - epicenter.Position;
+            if (dir.IsLengthZero())
+                dir = _robustRandom.NextVector2().Normalized();
+            _throwingSystem.TryThrow(
+                uid,
+                dir,
+                physics,
+                xform,
+                throwForce);
+        }
     }
 
     /// <summary>
