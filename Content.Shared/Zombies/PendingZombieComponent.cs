@@ -64,4 +64,12 @@ public sealed partial class PendingZombieComponent : Component
         "zombie-infection-warning",
         "zombie-infection-underway"
     };
+
+    //SS220-zombie-conversion begin
+    /// <summary>
+    /// Whether adding the infection to an already dead body immediately zombifies it.
+    /// </summary>
+    [DataField]
+    public bool ZombifyOnInitIfDead = true;
+    //SS220-zombie-conversion end
 }
