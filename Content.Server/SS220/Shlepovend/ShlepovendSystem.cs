@@ -2,6 +2,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.GameTicking.Events;
+using Content.Server.SS220.Discord;
 using Content.Shared.UserInterface;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Mind;
@@ -26,6 +27,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private DiscordPlayerManager _discord = default!;
 
     public override void Initialize()
     {
@@ -35,6 +37,18 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         SubscribeLocalEvent<ShlepovendComponent, AfterActivatableUIOpenEvent>(OnToggleInterface);
         SubscribeLocalEvent<ShlepovendComponent, ShlepovendPurchaseMsg>(OnPurchaseAttempt);
         SubscribeLocalEvent<RoundStartingEvent>(OnRoundStart);
+        _discord.SponsorInfoUpdated += OnSponsorInfoUpdated;
+    }
+
+    public override void Shutdown()
+    {
+        _discord.SponsorInfoUpdated -= OnSponsorInfoUpdated;
+        base.Shutdown();
+    }
+
+    private void OnSponsorInfoUpdated(ICommonSession session)
+    {
+        SendState(session, session.AttachedEntity is { } uid ? GetJob(uid) : null);
     }
 
     private bool TryGetInitialTokenValue(ICommonSession player, [NotNullWhen(true)] out int? initialTokens)
@@ -66,15 +80,19 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         if (contentPlayerData == null)
             return;
 
-        if (!contentPlayerData.ShlepovendTokens.HasValue)
-        {
-            if (TryGetInitialTokenValue(player, out var initialTokens))
-                contentPlayerData.ShlepovendTokens = initialTokens;
-            else
-                contentPlayerData.ShlepovendTokens = 0;
-        }
+        InitializeTokensIfAvailable(player, contentPlayerData);
+        RaiseNetworkEvent(new ShlepovendStateMsg { Tokens = contentPlayerData.ShlepovendTokens ?? 0, Job = job }, player);
+    }
 
-        RaiseNetworkEvent(new ShlepovendStateMsg { Tokens = contentPlayerData.ShlepovendTokens.Value, Job = job }, player);
+    private void InitializeTokensIfAvailable(ICommonSession player, ContentPlayerData data)
+    {
+        if (data.ShlepovendTokens.HasValue)
+            return;
+
+        // Unverified or non-entitled sessions receive provisional zero in the UI;
+        // the round's allocation is initialized only on the first confirmed entitlement.
+        if (TryGetInitialTokenValue(player, out var initialTokens))
+            data.ShlepovendTokens = initialTokens;
     }
 
     // Reset token count on round restart
@@ -132,6 +150,7 @@ public sealed partial class ShlepovendSystem : SharedShlepovendSystem
         }
 
         // Check if player got enough tokens left in this round
+        InitializeTokensIfAvailable(session, contentData);
         if (!contentData.ShlepovendTokens.HasValue || contentData.ShlepovendTokens.Value < price)
             return;
 
