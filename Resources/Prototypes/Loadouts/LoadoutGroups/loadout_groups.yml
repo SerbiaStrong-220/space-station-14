@@ -6,7 +6,7 @@
   maxLimit: 3
   loadouts:
   - NewYearsCap #SS220 Merry Christmas and Happy New Year!
-  - Diploma #SS220-diploma
+  - Diploma #SS220-port-diploma
   # ss220 add station map to loadout start
   - HandheldStationMap
   # ss220 add station map to loadout end
