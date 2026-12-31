@@ -9,7 +9,7 @@ namespace Content.Server.SS220.Zombies.Components;
 /// <summary>
 /// Reserves an infected target for one active conversion.
 /// </summary>
-[RegisterComponent, Access(typeof(ZombieConversionSystem))]
+[RegisterComponent, UnsavedComponent, Access(typeof(ZombieConversionSystem))]
 public sealed partial class ZombieConversionTargetComponent : Component
 {
     /// <summary>
