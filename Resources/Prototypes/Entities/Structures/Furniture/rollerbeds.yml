@@ -10,7 +10,7 @@
       size: Normal
       heldPrefix: rollerbed
     - type: Sprite
-      sprite: Structures/Furniture/rollerbeds.rsi
+      sprite: SS220/Structures/Furniture/rollerbeds.rsi # SS220-port-rollerbed-resprites
       noRot: true
       layers:
       - state: rollerbed
