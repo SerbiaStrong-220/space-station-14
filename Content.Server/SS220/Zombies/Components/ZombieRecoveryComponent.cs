@@ -14,7 +14,7 @@ namespace Content.Server.SS220.Zombies.Components;
 /// Round-local restoration data for the original mind and the properties overwritten by zombification.
 /// No hands, held objects, organs, minds or other entities are spawned from this record.
 /// </summary>
-[RegisterComponent, Access(typeof(ZombieSystem), Other = AccessPermissions.Read)]
+[RegisterComponent, UnsavedComponent, Access(typeof(ZombieSystem), Other = AccessPermissions.Read)]
 public sealed partial class ZombieRecoveryComponent : Component
 {
     public EntityUid OriginalMind;

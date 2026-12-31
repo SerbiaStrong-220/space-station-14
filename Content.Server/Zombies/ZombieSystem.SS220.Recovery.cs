@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Linq;
+using Content.Server.Administration.Logs;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Medical;
 using Content.Server.Medical.Components;
@@ -12,6 +13,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
+using Content.Shared.Database;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs;
@@ -35,6 +37,7 @@ public sealed partial class ZombieSystem
     [Dependency] private SharedSolutionContainerSystem _recoverySolutions = default!;
     [Dependency] private HealthAnalyzerSystem _recoveryAnalyzer = default!;
     [Dependency] private InjectorSystem _recoveryInjector = default!;
+    [Dependency] private IAdminLogManager _recoveryLogger = default!;
 
     private static readonly ProtoId<TagPrototype> RecoveryBedTag = "Bed";
     // SS220 uses the existing global DoAfter delay modifier (0.75 by default): 30s nominal results in 22.5s.
@@ -355,6 +358,21 @@ public sealed partial class ZombieSystem
         }
 
         RecoverZombie(ent, ent.Comp);
+        if (!IsRecoveryEntityAvailable(ent.Owner) || HasComp<ZombieComponent>(ent))
+            return;
+
+        if (!_mind.TryGetMind(ent.Owner, out var mindId, out var mind) ||
+            mindId != ent.Comp.OriginalMind || mind.OwnedEntity != ent.Owner)
+        {
+            return;
+        }
+
+        // Restore only abilities owned by current body components, not removed game-rule roles.
+        var recovered = new ZombieRecoveredEvent();
+        RaiseLocalEvent(ent.Owner, ref recovered);
+
+        _recoveryLogger.Add(LogType.Action, LogImpact.Medium,
+            $"{ToPrettyString(args.User):player} cured {ToPrettyString(ent.Owner):target} of zombification using {RecoveryDose}u Ambuzol from {ToPrettyString(injector):tool}");
         _popup.PopupEntity(Loc.GetString("zombie-recovery-success"), ent, args.User);
         _popup.PopupEntity(Loc.GetString("zombie-recovery-patient"), ent, ent);
     }

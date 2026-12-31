@@ -5,6 +5,7 @@ using Content.Shared.Popups;
 using Content.Shared.Stunnable;
 using Content.Shared.Mind;
 using Content.Shared.Zombies;
+using Content.Shared.SS220.Zombies.Events;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -34,6 +35,7 @@ public sealed partial class ReformSystem : EntitySystem
         SubscribeLocalEvent<ReformComponent, ReformDoAfterEvent>(OnDoAfter);
 
         SubscribeLocalEvent<ReformComponent, EntityZombifiedEvent>(OnZombified);
+        SubscribeLocalEvent<ReformComponent, ZombieRecoveredEvent>(OnRecovered); //SS220-zombie-infection-diagnosis
     }
 
     private void OnMapInit(EntityUid uid, ReformComponent comp, MapInitEvent args)
@@ -104,6 +106,21 @@ public sealed partial class ReformSystem : EntitySystem
     {
         _actionsSystem.RemoveAction(uid, comp.ActionEntity); // Zombies can't reform
     }
+
+    //SS220-zombie-infection-diagnosis begin
+    private void OnRecovered(EntityUid uid, ReformComponent comp, ref ZombieRecoveredEvent args)
+    {
+        if (_netMan.IsClient || HasComp<ZombieComponent>(uid))
+            return;
+
+        if (_actionsSystem.GetAction(comp.ActionEntity) is { } existing && existing.Comp.AttachedEntity == uid)
+            return;
+
+        // The original action remains in its container after zombification; preserve its cooldown.
+        _actionsSystem.AddAction(uid, ref comp.ActionEntity, comp.ActionPrototype);
+        Dirty(uid, comp);
+    }
+    //SS220-zombie-infection-diagnosis end
 
     public sealed partial class ReformEvent : InstantActionEvent { }
 

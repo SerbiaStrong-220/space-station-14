@@ -1,5 +1,6 @@
 using Content.Server.Polymorph.Systems;
 using Content.Shared.Zombies;
+using Content.Shared.SS220.Zombies.Events;
 using Content.Server.Actions;
 using Content.Server.Popups;
 using Content.Shared.SS220.Geras;
@@ -20,12 +21,26 @@ public sealed partial class GerasSystem : SharedGerasSystem
         SubscribeLocalEvent<GerasComponent, MorphIntoGeras>(OnMorphIntoGeras);
         SubscribeLocalEvent<GerasComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<GerasComponent, EntityZombifiedEvent>(OnZombification);
+        SubscribeLocalEvent<GerasComponent, ZombieRecoveredEvent>(OnRecovered); //SS220-zombie-infection-diagnosis
     }
 
     private void OnZombification(Entity<GerasComponent> ent, ref EntityZombifiedEvent args)
     {
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.GerasActionEntity);
     }
+
+    //SS220-zombie-infection-diagnosis begin
+    private void OnRecovered(Entity<GerasComponent> ent, ref ZombieRecoveredEvent args)
+    {
+        if (HasComp<ZombieComponent>(ent.Owner))
+            return;
+
+        if (_actionsSystem.GetAction(ent.Comp.GerasActionEntity) is { } existing && existing.Comp.AttachedEntity == ent.Owner)
+            return;
+
+        _actionsSystem.AddAction(ent.Owner, ref ent.Comp.GerasActionEntity, ent.Comp.GerasAction);
+    }
+    //SS220-zombie-infection-diagnosis end
 
     private void OnMapInit(Entity<GerasComponent> ent, ref MapInitEvent args)
     {
