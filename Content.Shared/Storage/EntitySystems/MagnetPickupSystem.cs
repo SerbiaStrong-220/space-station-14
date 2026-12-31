@@ -6,6 +6,7 @@ using Content.Shared.SS220.Storage;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
@@ -14,7 +15,7 @@ namespace Content.Shared.Storage.EntitySystems;
 /// <summary>
 /// <see cref="MagnetPickupComponent"/>
 /// </summary>
-public sealed class MagnetPickupSystem : EntitySystem
+public sealed partial class MagnetPickupSystem : EntitySystem //SS220-magnet-pickup-active-optimization
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -23,6 +24,7 @@ public sealed class MagnetPickupSystem : EntitySystem
     [Dependency] private readonly SharedStorageSystem _storage = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
 
+    [Dependency] private INetManager _netManager = default!; //SS220-magnet-pickup-active-optimization
     [Dependency] private ItemToggleSystem _itemToggle = default!; // SS220-MagnetToggle
     [Dependency] private readonly EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
@@ -34,7 +36,6 @@ public sealed class MagnetPickupSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<MagnetPickupComponent, MapInitEvent>(OnMagnetMapInit);
         //SS220-magnet-pickup-active-optimization begin
-        SubscribeLocalEvent<MagnetPickupComponent, ComponentStartup>(OnMagnetStartup);
         SubscribeLocalEvent<MagnetPickupComponent, ComponentShutdown>(OnMagnetShutdown);
         SubscribeLocalEvent<MagnetPickupComponent, AfterAutoHandleStateEvent>(OnMagnetState);
         //SS220-magnet-pickup-active-optimization end
@@ -47,6 +48,7 @@ public sealed class MagnetPickupSystem : EntitySystem
     private void OnMagnetMapInit(EntityUid uid, MagnetPickupComponent component, MapInitEvent args)
     {
         component.NextScan = _timing.CurTime;
+        RefreshActiveMagnet((uid, component)); //SS220-magnet-pickup-active-optimization
     }
 
     // SS220-MagnetToggle begin
@@ -56,29 +58,29 @@ public sealed class MagnetPickupSystem : EntitySystem
             return;
 
         ent.Comp.Enabled = args.Activated;
-        if (args.Activated && ent.Comp.NextScan < _timing.CurTime)
-        {
-            // Advance the dormant schedule to the next original scan boundary.
-            var elapsedTicks = (_timing.CurTime - ent.Comp.NextScan).Ticks;
-            var intervals = elapsedTicks / ScanDelay.Ticks;
-            if (elapsedTicks % ScanDelay.Ticks != 0)
-                intervals++;
-
-            ent.Comp.NextScan += TimeSpan.FromTicks(intervals * ScanDelay.Ticks);
-        }
+        if (args.Activated)
+            RestoreScanSchedule(ent.Comp);
 
         RefreshActiveMagnet(ent);
         Dirty(ent, ent.Comp);
     }
 
-    private void OnMagnetStartup(Entity<MagnetPickupComponent> ent, ref ComponentStartup args)
+    private void RestoreScanSchedule(MagnetPickupComponent component)
     {
-        RefreshActiveMagnet(ent);
+        // Skip intervals that were due before this simulation tick, not this tick's scan.
+        var previousTick = _timing.CurTime - _timing.TickPeriod;
+        if (component.NextScan > previousTick)
+            return;
+
+        var elapsedTicks = (previousTick - component.NextScan).Ticks;
+        var intervals = elapsedTicks / ScanDelay.Ticks + 1;
+        component.NextScan += TimeSpan.FromTicks(intervals * ScanDelay.Ticks);
     }
 
     private void OnMagnetShutdown(Entity<MagnetPickupComponent> ent, ref ComponentShutdown args)
     {
-        RemComp<ActiveMagnetPickupComponent>(ent);
+        if (!TerminatingOrDeleted(ent))
+            RemComp<ActiveMagnetPickupComponent>(ent);
     }
 
     private void OnMagnetState(Entity<MagnetPickupComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -88,6 +90,12 @@ public sealed class MagnetPickupSystem : EntitySystem
 
     private void RefreshActiveMagnet(Entity<MagnetPickupComponent> ent)
     {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (_netManager.IsServer && LifeStage(ent) < EntityLifeStage.MapInitialized)
+            return;
+
         if (ent.Comp.Enabled)
             EnsureComp<ActiveMagnetPickupComponent>(ent);
         else
