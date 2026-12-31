@@ -276,6 +276,10 @@
   - type: PressureProtection
     highPressureMultiplier: 0.5
     lowPressureMultiplier: 1000
+  #SS220-security-hardsuit-fire-protection begin
+  - type: FireProtection
+    reduction: 0.4
+  #SS220-security-hardsuit-fire-protection end
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: Armor
@@ -358,6 +362,10 @@
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
     damageCoefficient: 0.3 #SS220-WardenJuggernaut
+  #SS220-security-hardsuit-fire-protection begin
+  - type: FireProtection
+    reduction: 0.3
+  #SS220-security-hardsuit-fire-protection end
   - type: Armor
     modifiers:
       coefficients:
@@ -593,6 +601,10 @@
   - type: PressureProtection
     highPressureMultiplier: 0.45
     lowPressureMultiplier: 1000
+  #SS220-security-hardsuit-fire-protection begin
+  - type: FireProtection
+    reduction: 0.4
+  #SS220-security-hardsuit-fire-protection end
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
