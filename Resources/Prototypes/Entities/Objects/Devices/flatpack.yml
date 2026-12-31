@@ -9,7 +9,7 @@
   - type: Item
     size: Large
   - type: Sprite
-    sprite: Objects/Devices/flatpack.rsi
+    sprite: SS220/Objects/Devices/flatpack.rsi # SS220-port-flatpack-resprite
     layers:
     - state: base
     - state: overlay
