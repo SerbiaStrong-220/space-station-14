@@ -120,6 +120,11 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
 
     public void UpdateState(SuperMatterObserverUpdateState msg)
     {
+        // The console can enter PVS before its first telemetry sample arrives.
+        var loadedCrystals = CrystalNavigationBar.ChildCount == 0 && Observer is { Names.Count: > 0 };
+        if (loadedCrystals)
+            LoadCrystal();
+
         if (Observer == null || CrystalKey == null)
         {
             SetMessageDataToTextInfo();
@@ -129,8 +134,12 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
         if (msg.Id != CrystalKey)
             return;
 
-        PlotValueOverTime.AddPointToPlot(new Vector2(PlotValueOverTime.GetLastAddedPointX() + msg.UpdateDelay, msg.Integrity));
-        ColorState.LoadMovingPoint(new Vector2(msg.Matter.Value, msg.InternalEnergy.Value), new Vector2(msg.Matter.Derivative, msg.InternalEnergy.Derivative));
+        if (!loadedCrystals)
+        {
+            PlotValueOverTime.AddPointToPlot(new Vector2(PlotValueOverTime.GetLastAddedPointX() + msg.UpdateDelay, msg.Integrity));
+            ColorState.LoadMovingPoint(new Vector2(msg.Matter.Value, msg.InternalEnergy.Value), new Vector2(msg.Matter.Derivative, msg.InternalEnergy.Derivative));
+        }
+
         SetMessageDataToTextInfo(msg);
         UpdateGasRatioBars(msg.GasRatios);
     }
