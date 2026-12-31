@@ -88,8 +88,8 @@ public sealed partial class RevenantSystem
             actor.PlayerSession.AttachedEntity != target)
             return false;
 
-        if (!_harvestMind.TryGetMind(target, out _, out var mind) || mind.UserId != actor.PlayerSession.UserId ||
-            _revenantContainers.IsEntityInContainer(target))
+        if (!_mindSystem.TryGetMind(target, out _, out var mind) || mind.UserId != actor.PlayerSession.UserId ||
+            _containerSystem.IsEntityInContainer(target))
             return false;
 
         if (!SocialPointReachable(uid, Transform(target).Coordinates, target))

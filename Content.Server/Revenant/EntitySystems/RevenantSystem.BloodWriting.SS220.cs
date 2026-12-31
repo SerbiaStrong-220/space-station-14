@@ -22,8 +22,8 @@ public sealed partial class RevenantSystem
     private const int BloodWritingLength = 60;
     private const int BloodWritingColumns = 18;
     private const int BloodGlyphsPerTile = 4;
-    // At most four complete 4 x 2 glyph layers may coexist on one tile.
-    private const int MaxBloodGlyphsPerTile = BloodGlyphsPerTile * 2 * 4;
+    // A tile accepts one inscription layer, with up to four glyphs in each of two rows.
+    private const int MaxBloodGlyphsPerTile = BloodGlyphsPerTile * 2;
     private const int BloodBaseCost = 4;
     private const int BloodMinimumCost = BloodBaseCost + 1;
     private const string BloodGlyphTag = "revenant-blood-glyph";
@@ -123,15 +123,13 @@ public sealed partial class RevenantSystem
 
             if (!glyphCounts.TryGetValue(tile, out var glyphCount))
             {
-                // Native decals have independent IDs and draw in insertion order at the same Z-index.
-                // Existing writing stays in place. Bound the number of blood glyphs per tile so repeated
-                // inscriptions cannot accumulate an unlimited amount of replicated decal data.
+                // Other inscriptions must never be covered. Glyphs of this transaction may share a tile.
                 var bounds = Box2.FromDimensions(tileOrigin.Position, new Vector2(grid.TileSize - 0.001f));
                 foreach (var (_, existing) in _socialDecals.GetDecalsIntersecting(start.EntityId, bounds))
                 {
                     if (_socialPrototypes.TryIndex<DecalPrototype>(existing.Id, out var existingPrototype) &&
                         existingPrototype.Tags.Contains(BloodGlyphTag))
-                        glyphCount++;
+                        return false;
                 }
             }
 

@@ -105,7 +105,7 @@ public sealed partial class RevenantSystem
             _socialActions.IsCooldownActive(actionComponent) || _socialActions.GetEvent(action) is not TEvent)
             return false;
 
-        if (_revenantContainers.IsEntityInContainer(uid) || !_socialBlocker.CanInteract(uid, null))
+        if (_containerSystem.IsEntityInContainer(uid) || !_socialBlocker.CanInteract(uid, null))
             return false;
 
         foreach (var granted in _socialActions.GetActions(uid))

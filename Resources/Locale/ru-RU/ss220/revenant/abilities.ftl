@@ -42,4 +42,3 @@ revenant-no-overload-targets = Поблизости нет освещённых 
 revenant-blight-victim = Вы чувствуете внезапную слабость.
 revenant-nightmare-victim = Вокруг вас возникают призрачные силуэты.
 revenant-nightmare-result = Кошмар охватил живых: { $count }.
-ss220-revenant-soul-ssd = Нельзя начать поглощение души живого игрока, который отключился или не управляет своим телом.

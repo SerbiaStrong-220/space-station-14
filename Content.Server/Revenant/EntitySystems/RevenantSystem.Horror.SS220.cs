@@ -76,9 +76,11 @@ public sealed partial class RevenantSystem
                 break;
 
             var target = witness.Owner;
-            if (target == uid || witness.Comp.Mind is not { } mind || !HasComp<ActorComponent>(target) ||
+            if (target == uid || witness.Comp.Mind is not { } mind || !TryComp<ActorComponent>(target, out var actor) ||
+                actor.PlayerSession.Status != Robust.Shared.Enums.SessionStatus.InGame ||
+                actor.PlayerSession.AttachedEntity != target ||
                 !HasComp<HumanoidProfileComponent>(target) || !_mobState.IsAlive(target) ||
-                _revenantContainers.IsEntityInContainer(target) ||
+                _containerSystem.IsEntityInContainer(target) ||
                 !_interact.InRangeUnobstructed(uid, target, horror.WitnessRadius))
                 continue;
 
@@ -136,7 +138,7 @@ public sealed partial class RevenantSystem
     private void OnVortex(EntityUid uid, RevenantHorrorComponent horror, RevenantVortexActionEvent args)
     {
         if (args.Handled || args.Performer != uid || !TryComp<RevenantComponent>(uid, out var revenant) ||
-            !args.Target.IsValid(EntityManager) || _revenantContainers.IsEntityInContainer(uid))
+            !args.Target.IsValid(EntityManager) || _containerSystem.IsEntityInContainer(uid))
             return;
 
         if (!CanUseAbility(uid, revenant, horror.VortexCost))
@@ -249,7 +251,7 @@ public sealed partial class RevenantSystem
         foreach (var mob in _lookup.GetEntitiesInRange<MobStateComponent>(Transform(uid).Coordinates, revenant.BlightRadius))
         {
             if (mob.Owner == uid || !_mobState.IsAlive(mob.Owner) || !HasComp<HumanoidProfileComponent>(mob.Owner) ||
-                HasComp<MindShieldComponent>(mob.Owner) || _revenantContainers.IsEntityInContainer(mob.Owner) ||
+                HasComp<MindShieldComponent>(mob.Owner) || _containerSystem.IsEntityInContainer(mob.Owner) ||
                 !_interact.InRangeUnobstructed(uid, mob.Owner, revenant.BlightRadius))
                 continue;
 
@@ -281,7 +283,7 @@ public sealed partial class RevenantSystem
     private void OnNightmare(EntityUid uid, RevenantHorrorComponent horror, RevenantNightmareActionEvent args)
     {
         if (args.Handled || args.Performer != uid || !TryComp<RevenantComponent>(uid, out var revenant) ||
-            !args.Target.IsValid(EntityManager) || _revenantContainers.IsEntityInContainer(uid))
+            !args.Target.IsValid(EntityManager) || _containerSystem.IsEntityInContainer(uid))
             return;
 
         var origin = _transformSystem.ToMapCoordinates(Transform(uid).Coordinates);
@@ -307,7 +309,7 @@ public sealed partial class RevenantSystem
         {
             var target = mob.Owner;
             if (target == uid || !_mobState.IsAlive(target) || !HasComp<ActorComponent>(target) ||
-                !HasComp<HumanoidProfileComponent>(target) || _revenantContainers.IsEntityInContainer(target) ||
+                !HasComp<HumanoidProfileComponent>(target) || _containerSystem.IsEntityInContainer(target) ||
                 _horrorHallucinations.TryFindHallucination(target, horror.Nightmare) ||
                 !_horrorHallucinations.CanAdd(target, horror.Nightmare))
                 continue;
