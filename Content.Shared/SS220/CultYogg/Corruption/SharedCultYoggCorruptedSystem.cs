@@ -41,6 +41,7 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
 
     private readonly TimeSpan _corruptionDuration = TimeSpan.FromSeconds(1.8);
     private readonly Dictionary<ProtoId<EntityPrototype>, CultYoggCorruptedPrototype> _recipesBySourcePrototypeId = [];
+    private readonly Dictionary<ProtoId<EntityPrototype>, CultYoggCorruptedPrototype> _recipesByFamilyRoot = [];
     private readonly Dictionary<ProtoId<StackPrototype>, CultYoggCorruptedPrototype> _recipesBySourceStackType = [];
     private readonly Dictionary<ProtoId<EntityPrototype>, CultYoggCorruptedPrototype> _recipiesByParentPrototypeId = [];
     private readonly Dictionary<ProtoId<TagPrototype>, CultYoggCorruptedPrototype> _recipiesBySourceTag = [];
@@ -240,7 +241,10 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
         var prototypeId = MetaData(uid).EntityPrototype?.ID;
         if (prototypeId == null)
             return null;
-        return _recipesBySourcePrototypeId.GetValueOrDefault(prototypeId);
+        if (_recipesBySourcePrototypeId.TryGetValue(prototypeId, out var recipe))
+            return recipe;
+
+        return _recipesByFamilyRoot.GetValueOrDefault(prototypeId);
     }
 
     /// <summary>
@@ -267,6 +271,9 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
             if (_recipiesByParentPrototypeId.TryGetValue(parentId, out var recipe))
                 return recipe;
 
+            if (_recipesByFamilyRoot.TryGetValue(parentId, out var familyRecipe))
+                return familyRecipe;
+
             var parentRecipe = GetRecipeByParentPrototypeId(parentId);
             if (parentRecipe != null)
                 return parentRecipe;
@@ -290,6 +297,9 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
         {
             if (_recipiesByParentPrototypeId.TryGetValue(parentId, out var recipe))
                 return recipe;
+
+            if (_recipesByFamilyRoot.TryGetValue(parentId, out var familyRecipe))
+                return familyRecipe;
 
             var parentRecipe = GetRecipeByParentPrototypeId(parentId);
             if (parentRecipe != null)
@@ -326,6 +336,7 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
     private void InitializeRecipes()
     {
         _recipesBySourcePrototypeId.Clear();
+        _recipesByFamilyRoot.Clear();
         _recipesBySourceStackType.Clear();
         _recipiesByParentPrototypeId.Clear();
         _recipiesBySourceTag.Clear();
@@ -337,8 +348,8 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
             {
                 foreach (var family in families)
                 {
-                    _recipesBySourcePrototypeId.Add(family, recipe);
-                    _recipiesByParentPrototypeId.Add(family, recipe);
+                    if (!_recipesByFamilyRoot.TryAdd(family, recipe))
+                        Log.Warning("Duplicate corruption family {0} in recipe {1}", family, recipe.ID);
                 }
             }
             else if (recipe.FromEntity.StackType is { } stackType)
@@ -429,7 +440,7 @@ public sealed partial class SharedCultYoggCorruptedSystem : EntitySystem
 
             foreach (var item in container.ContainedEntities)
             {
-                if (HasComp<AttachedClothingComponent>(item))
+                if (TryComp<AttachedClothingComponent>(item, out var attached) && attached.AttachedUid == entity)
                     continue;
 
                 _dropEntitiesBuffer.Add(item);
