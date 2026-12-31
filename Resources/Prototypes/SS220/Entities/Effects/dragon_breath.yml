@@ -1,0 +1,37 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: EffectDragonBreathGlow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    color: "#FFAA66"
+    radius: 4
+    energy: 3
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: EffectDragonBreathTrail
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: SS220/Effects/tg_dragon_fire.rsi
+    drawdepth: HighFloorObjects
+    layers:
+    - state: light
+      shader: unshaded
+      color: "#FFFFFF99"
+    - sprite: SS220/Effects/dragon_breath.rsi
+      state: small
+      shader: unshaded
+  - type: DragonBreathTrail
+    fireStacks: 0.75
+  - type: TimedDespawn
+    lifetime: 4
+  - type: Tag
+    tags:
+    - HideContextMenu

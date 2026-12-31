@@ -33,6 +33,15 @@ public sealed partial class ActionTimelineComponent : Component
     [DataField]
     public bool LockFacing;
 
+    //SS220-dragon-breath begin
+    /// <summary>
+    /// Allows a directional channeled action to override the original facing target after execution.
+    /// Such timelines cannot have target effects, because their initial target need not remain valid.
+    /// </summary>
+    [DataField]
+    public bool AllowFacingDirectionOverride;
+    //SS220-dragon-breath end
+
     /// <summary>
     /// Optional visual attached to the target until execution or cancellation.
     /// </summary>

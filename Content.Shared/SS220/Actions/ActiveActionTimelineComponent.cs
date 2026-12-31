@@ -44,4 +44,9 @@ public sealed partial class ActiveActionTimelineComponent : Component
     public RequestPerformActionEvent? Request;
     public EntityUid? CastRune;
     public int NextFrame;
+
+    //SS220-dragon-breath begin
+    /// <summary>Optional server-authoritative facing direction supplied by a performed channeled action.</summary>
+    public Vector2? FacingDirectionOverride;
+    //SS220-dragon-breath end
 }

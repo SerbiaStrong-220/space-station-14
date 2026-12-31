@@ -101,6 +101,56 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         return true;
     }
 
+    //SS220-dragon-breath begin
+    /// <summary>Whether the performer is still running the specified server-authoritative timeline.</summary>
+    public bool IsRunning(EntityUid performer, EntityUid action)
+    {
+        if (!_net.IsServer || TerminatingOrDeleted(performer) || TerminatingOrDeleted(action))
+            return false;
+
+        if (EntityManager.IsQueuedForDeletion(performer) || EntityManager.IsQueuedForDeletion(action))
+            return false;
+
+        return TryComp<ActiveActionTimelineComponent>(performer, out var active) &&
+               active.LifeStage == ComponentLifeStage.Running && active.Action == action;
+    }
+
+    /// <summary>Cancels only the specified active timeline, releasing its movement and facing restrictions.</summary>
+    public void Cancel(EntityUid performer, EntityUid action)
+    {
+        if (_net.IsServer && !TerminatingOrDeleted(performer) &&
+            TryComp<ActiveActionTimelineComponent>(performer, out var active) && active.Action == action)
+        {
+            RemComp(performer, active);
+        }
+    }
+
+    /// <summary>
+    /// Updates facing for an already performed channeled action, without changing its original request
+    /// or advancing, replaying or charging the timeline.
+    /// </summary>
+    public bool TrySetFacingDirection(EntityUid performer, EntityUid action, Vector2 direction)
+    {
+        if (!_net.IsServer || TerminatingOrDeleted(performer) ||
+            !TryComp<ActiveActionTimelineComponent>(performer, out var active) ||
+            active.Action != action || !active.Performed || !active.LockFacing ||
+            !TryComp<ActionTimelineComponent>(action, out var timeline) || !timeline.AllowFacingDirectionOverride ||
+            !TryComp(performer, out TransformComponent? xform) || xform.MapID != active.Map)
+        {
+            return false;
+        }
+
+        var lengthSquared = direction.LengthSquared();
+        if (!float.IsFinite(lengthSquared) || lengthSquared <= 0.0001f)
+        {
+            return false;
+        }
+
+        active.FacingDirectionOverride = direction / MathF.Sqrt(lengthSquared);
+        return true;
+    }
+    //SS220-dragon-breath end
+
     private static bool HasValidOwner(EntityUid performer, ActionComponent action, bool requireOwned)
     {
         return action.AttachedEntity == performer || (!requireOwned && action.AttachedEntity == null);
@@ -115,6 +165,13 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         {
             return false;
         }
+
+        //SS220-dragon-breath begin
+        if (timeline.AllowFacingDirectionOverride && !timeline.LockFacing)
+        {
+            return false;
+        }
+        //SS220-dragon-breath end
 
         var previous = TimeSpan.Zero;
         var performances = 0;
@@ -137,6 +194,13 @@ public sealed partial class ActionTimelineSystem : EntitySystem
                 performances++;
             }
 
+            //SS220-dragon-breath begin
+            if (timeline.AllowFacingDirectionOverride && frame.TargetEffects.Count > 0)
+            {
+                return false;
+            }
+            //SS220-dragon-breath end
+
             if (performances == 0 && (frame.CasterEffects.Count > 0 || frame.TargetEffects.Count > 0))
             {
                 return false;
@@ -158,6 +222,7 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         var query = EntityQueryEnumerator<ActiveActionTimelineComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var active, out var xform))
         {
+            EntityCoordinates? target = null; //SS220-dragon-breath
             if (active.Request is not { } request ||
                 !TryComp<ActionTimelineComponent>(active.Action, out var timeline) ||
                 !TryComp<ActionComponent>(active.Action, out var action) ||
@@ -166,25 +231,38 @@ public sealed partial class ActionTimelineSystem : EntitySystem
                 (!active.Performed && !action.Enabled) || xform.MapID != active.Map ||
                 (action.CheckConsciousness && !_blocker.CanConsciouslyPerformAction(uid)) ||
                 (action.CheckCanInteract && !_blocker.CanInteract(uid, null)) ||
-                !TryGetTarget(request, xform, out var target))
+                //SS220-dragon-breath begin
+                ((!active.Performed || !timeline.AllowFacingDirectionOverride || active.FacingDirectionOverride == null) &&
+                 !TryGetTarget(request, xform, out target)))
+                //SS220-dragon-breath end
             {
                 RemComp(uid, active);
                 continue;
             }
 
-            if (active.LockFacing && target is { } position)
+            //SS220-dragon-breath begin
+            if (active.LockFacing)
             {
-                var direction = _transform.ToMapCoordinates(position).Position - _transform.GetMapCoordinates(uid, xform: xform).Position;
-                var lengthSquared = direction.LengthSquared();
-                if (!float.IsFinite(lengthSquared))
+                var direction = active.FacingDirectionOverride;
+                if (direction == null && target is { } position)
                 {
-                    RemComp(uid, active);
-                    continue;
+                    direction = _transform.ToMapCoordinates(position).Position - _transform.GetMapCoordinates(uid, xform: xform).Position;
                 }
 
-                if (lengthSquared > 0.0001f)
-                    _transform.SetWorldRotation(xform, direction.ToWorldAngle());
+                if (direction is { } facing)
+                {
+                    var lengthSquared = facing.LengthSquared();
+                    if (!float.IsFinite(lengthSquared))
+                    {
+                        RemComp(uid, active);
+                        continue;
+                    }
+
+                    if (lengthSquared > 0.0001f)
+                        _transform.SetWorldRotation(xform, facing.ToWorldAngle());
+                }
             }
+            //SS220-dragon-breath end
 
             var elapsed = now - active.StartedAt;
             while (active.NextFrame < timeline.Frames.Count && timeline.Frames[active.NextFrame].At <= elapsed)

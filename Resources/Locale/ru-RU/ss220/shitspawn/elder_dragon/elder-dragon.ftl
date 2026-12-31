@@ -21,3 +21,6 @@ ent-OldCaptainSabre = старая сабля капитана
 
 ghost-role-information-elder-dragon-shark-name = Разумная космическая акула
 ghost-role-information-elder-dragon-shark-description = Помоги древнему дракону насытиться!
+
+ent-ActionEldrichDragonsBreath = [color=orange]Дыхание древнего дракона[/color]
+    .desc = После короткой подготовки извергает мощный направленный поток пламени длиной до 10 плиток в течение 2,5 секунды, сжигая цели и оставляя поджигающий огненный след.
