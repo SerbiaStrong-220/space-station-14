@@ -71,6 +71,7 @@
         - id: NutimovCircuitBoard
         - id: PaladinCircuitBoard
         - id: AsimovCircuitBoard
+        - id: HumanAsimovCircuitBoard
         - id: PetrovichCircuitBoard
         - id: RobocopCircuitBoard
         - id: ReporterCircuitBoard

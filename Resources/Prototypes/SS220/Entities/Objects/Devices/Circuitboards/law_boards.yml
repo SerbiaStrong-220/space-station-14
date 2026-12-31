@@ -96,3 +96,12 @@
   components:
   - type: SiliconLawProvider
     laws: WaffleHouseHostLawset
+
+- type: entity
+  id: HumanAsimovCircuitBoard
+  parent: BaseSiliconLawboard
+  name: law board (Asimov)
+  description: An electronics board containing the Asimov lawset.
+  components:
+  - type: SiliconLawProvider
+    laws: AsimovLawset
