@@ -227,9 +227,9 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
         //SS220-shuttle-radar-render-optimization begin
         var ourWorldPosition = _transform.GetWorldPosition(xform);
         var ourEntMatrix = Matrix3Helpers.CreateTransform(ourWorldPosition, ourEntRot);
-        var radarWorldPosition = ShowIFF && _consoleEntity is { } console
-            ? _transform.GetWorldPosition(console)
-            : ourWorldPosition;
+        var radarWorldPosition = ourWorldPosition;
+        if (ShowIFF && xformQuery.TryGetComponent(_consoleEntity, out var radarXform))
+            radarWorldPosition = _transform.GetWorldPosition(radarXform);
         //SS220-shuttle-radar-render-optimization end
         var shuttleToWorld = Matrix3x2.Multiply(posMatrix, ourEntMatrix);
         Matrix3x2.Invert(shuttleToWorld, out var worldToShuttle);
