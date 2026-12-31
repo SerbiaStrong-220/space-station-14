@@ -293,7 +293,7 @@
 
 # SS220-food-box-port begin
 - type: entity
-  parent: [BoxBase, BaseBagOpenClose]
+  parent: [BoxCardboard, BaseBagOpenClose]
   id: FoodBoxNugget
   name: chicken nuggets
   description: You suddenly have an urge to trade on the intergalactic stock market.
