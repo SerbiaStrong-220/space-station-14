@@ -22,3 +22,6 @@ dark-reaper-component-announcement = Внимание! На станции об�
 dark-reaper-cant-use-ability-in-non-physical-form = Для этого действия требуется перейти в материальный мир
 
 dark-reaper-damage-per-interval = Вы чувствуете голод и скорую смерть. Питайтесь ради выживания, не медлите!
+
+ent-SS220IpcScrap = металлические обломки
+    .desc = Груда искорёженных кусков металла.

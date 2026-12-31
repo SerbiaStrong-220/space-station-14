@@ -117,6 +117,7 @@
   - type: CargoOrderConsole
   - type: CriminalRecordsConsole220
   - type: PowerMonitoringConsole
+  - type: PowerMonitoringCableNetworks
   - type: AtmosAlertsComputer
   - type: RoboticsConsole
     allowBorgControl: false #SS220-ai-robotics
