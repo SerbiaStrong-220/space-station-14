@@ -13,7 +13,7 @@
         name: construction-graph-tag-medkit
       - tag: DiscreteHealthAnalyzer
         icon:
-          sprite: Objects/Specific/Medical/healthanalyzer.rsi
+          sprite: SS220/Objects/Specific/Medical/healthanalyzer.rsi # SS220-port-health-analyzer-resprite
           state: analyzer
         name: construction-graph-tag-health-analyzer
         doAfter: 2
