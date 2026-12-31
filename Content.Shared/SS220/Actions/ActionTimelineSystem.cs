@@ -313,14 +313,22 @@ public sealed partial class ActionTimelineSystem : EntitySystem
             _effects.TryApplyEffect(performer, effect, user: performer);
         }
 
-        if (frame.TargetEffects.Count > 0 && TryGetEntity(request.EntityTarget, out var target))
+        if (frame.TargetEffects.Count > 0)
         {
+            if (!TryGetEntity(request.EntityTarget, out var target))
+                return false;
+
             foreach (var effect in frame.TargetEffects)
             {
-                if (TerminatingOrDeleted(target.Value) || !IsCurrent(performer, active))
-                {
+                if (!IsCurrent(performer, active))
                     return false;
-                }
+
+                // An earlier keyframe or effect may have moved or changed the target.
+                // Recheck target eligibility only; do not replay confirmation or spend costs.
+                var check = new ActionTimelineTargetCheckEvent(performer, active.Action, target.Value);
+                RaiseLocalEvent(ref check);
+                if (!check.Valid)
+                    return false;
 
                 _effects.TryApplyEffect(target.Value, effect, user: performer);
             }
@@ -389,6 +397,10 @@ public sealed partial class ActionTimelineSystem : EntitySystem
 /// </summary>
 [ByRefEvent]
 public record struct ActionTimelinePerformEvent(EntityUid Performer, RequestPerformActionEvent Request, bool RequireOwned, EntityUid Action, EntityUid Provider, bool Succeeded = false);
+
+/// <summary>Revalidates the entity target for a timeline effect without repeating the action attempt.</summary>
+[ByRefEvent]
+public record struct ActionTimelineTargetCheckEvent(EntityUid Performer, EntityUid Action, EntityUid Target, bool Valid = false);
 
 /// <summary>Raised locally on the client when timeline state shuts down, to clear presentation.</summary>
 [ByRefEvent]

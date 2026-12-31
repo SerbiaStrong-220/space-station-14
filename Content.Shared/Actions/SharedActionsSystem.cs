@@ -50,7 +50,10 @@ public abstract partial class SharedActionsSystem : EntitySystem
     {
         base.Initialize();
         InitializeActionDoAfter();
-        SubscribeLocalEvent<ActionTimelinePerformEvent>(OnTimelinePerform); //SS220-actions-refactor
+        //SS220-actions-refactor begin
+        SubscribeLocalEvent<ActionTimelinePerformEvent>(OnTimelinePerform);
+        SubscribeLocalEvent<ActionTimelineTargetCheckEvent>(OnTimelineTargetCheck);
+        //SS220-actions-refactor end
 
         SubscribeLocalEvent<ActionComponent, MapInitEvent>(OnActionMapInit);
 
@@ -371,6 +374,9 @@ public abstract partial class SharedActionsSystem : EntitySystem
             return false;
         }
 
+        if (!HasValidRequestShape(action.Owner, ev))
+            return false;
+
         // Repeating DoAfters and a separate timeline would both schedule the next use.
         if (!skipTimeline && HasComp<ActionTimelineComponent>(action))
         {
@@ -439,6 +445,40 @@ public abstract partial class SharedActionsSystem : EntitySystem
         }
 
         return TryExecuteAction((user, component), action, predicted: predicted && !skipTimeline, logExecution: true);
+    }
+
+    private bool HasValidRequestShape(EntityUid action, RequestPerformActionEvent request)
+    {
+        if (HasComp<WorldTargetActionComponent>(action))
+        {
+            // Dual world/entity actions may include a clicked entity when its whitelist accepts it.
+            return request.EntityCoordinatesTarget != null &&
+                (request.EntityTarget == null || HasComp<EntityTargetActionComponent>(action));
+        }
+
+        if (HasComp<EntityTargetActionComponent>(action))
+            return request.EntityTarget != null && request.EntityCoordinatesTarget == null;
+
+        return HasComp<InstantActionComponent>(action) &&
+            request.EntityTarget == null && request.EntityCoordinatesTarget == null;
+    }
+
+    private void OnTimelineTargetCheck(ref ActionTimelineTargetCheckEvent ev)
+    {
+        if (TerminatingOrDeleted(ev.Performer) || TerminatingOrDeleted(ev.Target))
+            return;
+
+        if (!TryComp<EntityTargetActionComponent>(ev.Action, out var entityTarget))
+            return;
+
+        if (Transform(ev.Performer).MapID != Transform(ev.Target).MapID)
+            return;
+
+        if (!ValidateEntityTarget(ev.Performer, ev.Target, (ev.Action, entityTarget)))
+            return;
+
+        ev.Valid = _actionRequirements.CanTarget(ev.Action, ev.Performer, ev.Target,
+            serverOnly: true, showFeedback: false);
     }
 
     private void OnTimelinePerform(ref ActionTimelinePerformEvent ev)

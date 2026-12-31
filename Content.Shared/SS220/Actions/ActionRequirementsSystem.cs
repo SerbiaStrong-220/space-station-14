@@ -95,7 +95,7 @@ public sealed partial class ActionRequirementsSystem : EntitySystem
     /// Checks target requirements without changing state. An entity target is mandatory when any
     /// target requirement is configured.
     /// </summary>
-    public bool CanTarget(Entity<ActionRequirementsComponent?> ent, EntityUid performer, EntityUid? target, bool serverOnly = false)
+    public bool CanTarget(Entity<ActionRequirementsComponent?> ent, EntityUid performer, EntityUid? target, bool serverOnly = false, bool showFeedback = true)
     {
         if (!Resolve(ent.Owner, ref ent.Comp, logMissing: false) ||
             (!ent.Comp.BlocksSsdTargets && ent.Comp.AllowedTargetStates.Count == 0))
@@ -104,17 +104,17 @@ public sealed partial class ActionRequirementsSystem : EntitySystem
         }
 
         if (target is not { } targetUid || TerminatingOrDeleted(targetUid))
-            return Reject(performer, Loc.GetString("ss220-action-target-invalid-state"), serverOnly);
+            return Reject(performer, Loc.GetString("ss220-action-target-invalid-state"), serverOnly, showFeedback);
 
         if (ent.Comp.BlocksSsdTargets && TryComp<SSDIndicatorComponent>(targetUid, out var ssd) && ssd.IsSSD)
-            return Reject(performer, Loc.GetString("ss220-action-target-ssd"), serverOnly);
+            return Reject(performer, Loc.GetString("ss220-action-target-ssd"), serverOnly, showFeedback);
 
         if (ent.Comp.AllowedTargetStates.Count > 0 &&
             !(ent.Comp.AllowedTargetStates.Contains(MobState.Alive) && _mobState.IsAlive(targetUid)) &&
             !(ent.Comp.AllowedTargetStates.Contains(MobState.Critical) && _mobState.IsCritical(targetUid)) &&
             !(ent.Comp.AllowedTargetStates.Contains(MobState.Dead) && _mobState.IsDead(targetUid)))
         {
-            return Reject(performer, Loc.GetString("ss220-action-target-invalid-state"), serverOnly);
+            return Reject(performer, Loc.GetString("ss220-action-target-invalid-state"), serverOnly, showFeedback);
         }
 
         return true;
@@ -160,8 +160,11 @@ public sealed partial class ActionRequirementsSystem : EntitySystem
             args.PushMarkup(Loc.GetString("ss220-action-stamina-cost-examine", ("cost", ent.Comp.StaminaCost)));
     }
 
-    private bool Reject(EntityUid performer, string message, bool serverOnly)
+    private bool Reject(EntityUid performer, string message, bool serverOnly, bool showFeedback = true)
     {
+        if (!showFeedback)
+            return false;
+
         if (serverOnly)
             _popup.PopupEntity(message, performer, performer);
         else

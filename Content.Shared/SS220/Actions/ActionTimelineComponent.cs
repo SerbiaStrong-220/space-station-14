@@ -83,7 +83,8 @@ public sealed partial class ActionTimelineFrame
     public List<EntityEffect> CasterEffects = new();
 
     /// <summary>
-    /// Effects applied to a valid entity target at or after successful action execution.
+    /// Effects applied to an entity target at or after successful action execution.
+    /// Target range, access and eligibility are revalidated before each effect.
     /// </summary>
     [DataField]
     public List<EntityEffect> TargetEffects = new();
