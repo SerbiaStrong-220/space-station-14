@@ -76,7 +76,7 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
 
         do
         {
-            if (comp.Params.Shape.Dirty)
+            if (NeedsFigureRefresh(comp, xform.LocalRotation))
                 RefreshFigure((uid, comp));
 
             CollectPvsOverrides((uid, comp), xform);
@@ -104,10 +104,28 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
     {
         // Physics already updates fixture proxies on translation and reparenting. The shape's
         // local geometry only depends on its parameters and the local rotation.
-        if (!entity.Comp.Params.Shape.Dirty && entity.Comp.Params.Shape.OwnerRotation == args.NewRotation)
+        if (!NeedsFigureRefresh(entity.Comp, args.NewRotation))
             return;
 
         RefreshFigure(entity);
+    }
+
+    private static bool NeedsFigureRefresh(ForcefieldComponent comp, Angle rotation)
+    {
+        var parameters = comp.Params;
+        if (parameters.Shape.Dirty || !ReferenceEquals(comp.AppliedShape, parameters.Shape))
+            return true;
+
+        if (parameters.Shape.OwnerRotation != rotation)
+            return true;
+
+        if (!comp.AppliedDensity.Equals(parameters.Density))
+            return true;
+
+        if (comp.AppliedCollisionLayer != parameters.CollisionLayer)
+            return true;
+
+        return comp.AppliedCollisionMask != parameters.CollisionMask;
     }
 
     public void RefreshFigure(Entity<ForcefieldComponent> entity)
@@ -121,6 +139,11 @@ public sealed partial class ForcefieldSystem : SharedForcefieldSystem
 
         if (TryComp<FixturesComponent>(entity, out var fixtures))
             RefreshFixtures((entity, entity.Comp, fixtures));
+
+        entity.Comp.AppliedShape = entity.Comp.Params.Shape;
+        entity.Comp.AppliedDensity = entity.Comp.Params.Density;
+        entity.Comp.AppliedCollisionLayer = entity.Comp.Params.CollisionLayer;
+        entity.Comp.AppliedCollisionMask = entity.Comp.Params.CollisionMask;
     }
 
     public void RefreshFixtures(Entity<ForcefieldComponent?, FixturesComponent?> entity)

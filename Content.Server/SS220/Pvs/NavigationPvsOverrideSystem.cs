@@ -49,8 +49,6 @@ public sealed partial class NavigationPvsOverrideSystem : EntitySystem
         Reconcile(_forcefields, _radar, desired);
     }
 
-    internal bool HasRadarOverride(SessionPvsEntry entry) => _radar.Contains(entry);
-    internal bool HasForcefieldOverride(SessionPvsEntry entry) => _forcefields.Contains(entry);
 
     private void Reconcile(HashSet<SessionPvsEntry> current, HashSet<SessionPvsEntry> other,
         HashSet<SessionPvsEntry> desired)

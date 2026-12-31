@@ -21,6 +21,12 @@ public sealed partial class ForcefieldComponent : Component
     [DataField(required: true), AutoNetworkedField]
     public ForcefieldParams Params = new();
 
+    // Last shape and collision parameters used to build the server fixtures.
+    public IForcefieldShape? AppliedShape;
+    public float AppliedDensity;
+    public int AppliedCollisionLayer;
+    public int AppliedCollisionMask;
+
     /// <summary>
     /// The entity that created the force field
     /// </summary>
