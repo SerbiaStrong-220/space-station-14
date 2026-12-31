@@ -54,11 +54,11 @@
     canRestock:
     - BoozeOMatInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_booze
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -136,11 +136,11 @@
     - WinterDrobeInventory
     - CuraDrobeInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_clothes
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -152,11 +152,11 @@
     canRestock:
     - AutoDrobeInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_costume
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -217,11 +217,11 @@
     - EngiVendInventory
     - YouToolInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_engi
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -233,11 +233,11 @@
     canRestock:
     - GoodCleanFunInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_games
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -249,11 +249,11 @@
     canRestock:
     - GetmoreChocolateCorpInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_snack
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -265,11 +265,11 @@
     canRestock:
     - HotDrinksMachineInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_joe
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -284,11 +284,11 @@
     - NanoMedCivilianInventory
     - NanoMedCivilianWallInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_medical
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -300,11 +300,11 @@
     canRestock:
     - NutriMaxInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_plant
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -340,11 +340,11 @@
     - DrGibbInventory
     - SmiteInventory 
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_cola
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -356,11 +356,11 @@
     canRestock:
     - SecTechInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_sec
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -388,11 +388,11 @@
     canRestock:
     - MegaSeedServitorInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_plant
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -404,11 +404,11 @@
     canRestock:
     - CigaretteMachineInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_smoke
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -437,11 +437,11 @@
     canRestock:
     - VendomatInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_parts
+    # SS220-port-vendor-restock-resprites end
 
 - type: entity
   parent: BaseVendingMachineRestock
@@ -485,8 +485,8 @@
     canRestock:
     - ChemVendInventory
   - type: Sprite
+    # SS220-port-vendor-restock-resprites begin
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi
     layers:
-    - state: base
-    - state: green_bit
-      shader: unshaded
     - state: refill_medical
+    # SS220-port-vendor-restock-resprites end

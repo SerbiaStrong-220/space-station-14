@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "AyIong, https://github.com/ss220club/BandaStation/pull/1783",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "refill_custom"
+    },
+    {
+      "name": "refill_cola"
+    },
+    {
+      "name": "refill_smoke"
+    },
+    {
+      "name": "refill_booze"
+    },
+    {
+      "name": "refill_snack"
+    },
+    {
+      "name": "refill_joe"
+    },
+    {
+      "name": "refill_costume"
+    },
+    {
+      "name": "refill_clothes"
+    },
+    {
+      "name": "refill_games"
+    },
+    {
+      "name": "refill_parts"
+    },
+    {
+      "name": "refill_plant"
+    },
+    {
+      "name": "refill_medical"
+    },
+    {
+      "name": "refill_engi"
+    },
+    {
+      "name": "refill_sec"
+    },
+    {
+      "name": "refill_donksoft"
+    }
+  ]
+}
