@@ -12,6 +12,55 @@
     COMMAND: 2000
   cargoPermille: 1
   cargoJobs: [CargoTechnician, SalvageSpecialist]
+  legacyStartingCash:
+    Captain: 700
+    HeadOfPersonnel: 700
+    Passenger: 500
+    Bartender: 500
+    ServiceWorker: 500
+    Chef: 500
+    Librarian: 500
+    Lawyer: 500
+    Chaplain: 500
+    Janitor: 500
+    Botanist: 500
+    Clown: 500
+    Mime: 500
+    Musician: 500
+    Quartermaster: 700
+    CargoTechnician: 500
+    SalvageSpecialist: 500
+    ChiefEngineer: 700
+    TechnicalAssistant: 250
+    StationEngineer: 500
+    AtmosphericTechnician: 500
+    ResearchDirector: 700
+    Scientist: 500
+    ResearchAssistant: 250
+    HeadOfSecurity: 700
+    Warden: 700
+    SecurityOfficer: 500
+    Detective: 500
+    SecurityCadet: 250
+    Reporter: 500
+    Psychologist: 500
+    ChiefMedicalOfficer: 700
+    MedicalDoctor: 500
+    MedicalIntern: 250
+    Chemist: 500
+    Paramedic: 500
+    Magistrate: 700
+    IAA: 700
+    BlueShield: 700
+    SeniorOfficer: 700
+    SecurityPilot: 500
+    SeniorPhysician: 700
+    Brigmedic: 500
+    SeniorEngineer: 700
+    SeniorResearcher: 700
+    SeniorService: 700
+    Zookeeper: 500
+    Boxer: 500
   salaries:
     Captain: 900
     HeadOfSecurity: 750

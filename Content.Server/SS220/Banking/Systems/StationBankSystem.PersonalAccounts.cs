@@ -8,12 +8,14 @@ using Content.Server.Roles.Jobs;
 using Content.Server.SS220.Banking.Components;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
+using Content.Shared.Inventory;
 using Content.Shared.Mind;
 using Content.Shared.Roles;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.SS220.Banking;
 using Content.Shared.Station.Components;
+using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
@@ -28,6 +30,8 @@ public sealed partial class StationBankSystem
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private JobSystem _jobs = default!;
     [Dependency] private IdCardSystem _idCards = default!;
+    [Dependency] private InventorySystem _startingInventory = default!;
+    [Dependency] private SharedStorageSystem _startingStorage = default!;
 
     private void InitializePersonalAccounts()
     {
@@ -102,6 +106,16 @@ public sealed partial class StationBankSystem
             return;
 
         var ledger = EnsureLedger(ev.Station);
+        // Existing maps retain their original physical starting cash until a functioning bank is installed.
+        // Once installed, a power failure must not switch the station back to the legacy economy.
+        if (!ledger.Comp.BankingInstalled)
+        {
+            if (IsOnline(ev.Station))
+                ledger.Comp.BankingInstalled = true;
+            else
+                GrantLegacyStartingAssets(ev.Player.UserId, jobId, ev.Mob);
+        }
+
         if (ledger.Comp.Accounts.Count >= MaxAccounts)
             return;
 
@@ -129,7 +143,8 @@ public sealed partial class StationBankSystem
             BindCard(ledger, account, card);
 
         Audit(ledger, ev.Station, ev.Mob, BankOperation.Create, account);
-        GrantStartingAssets(ledger, ev.Player.UserId, jobId, account);
+        if (ledger.Comp.BankingInstalled)
+            GrantStartingAssets(ledger, ev.Player.UserId, jobId, account);
     }
 
     private bool IsSyntheticBankingActor(EntityUid actor, ProtoId<JobPrototype>? job)
@@ -139,6 +154,30 @@ public sealed partial class StationBankSystem
                HasComp<StationAiCoreComponent>(actor) ||
                HasComp<StationAiHeldComponent>(actor) ||
                HasComp<StationAiCustomizationComponent>(actor);
+    }
+
+    private void GrantLegacyStartingAssets(NetUserId user, ProtoId<JobPrototype> job, EntityUid mob)
+    {
+        // Both payment paths share the round-wide claim. A later installation or respawn cannot grant a second amount.
+        if (!_startingAssetsClaimed.Add(user))
+            return;
+
+        var config = _prototypes.Index(PayrollPrototype);
+        if (!config.LegacyStartingCash.TryGetValue(job, out var amount) || amount <= 0)
+            return;
+
+        // These are the old fixed cash loadouts, not a withdrawal from the future payroll reserve.
+        var cash = _bankStacks.SpawnAtPosition(Math.Min(amount, 1000), "Credit", Transform(mob).Coordinates);
+        if (_startingInventory.TryGetSlotEntity(mob, "back", out var backpack))
+        {
+            if (_startingStorage.CanInsert(backpack.Value, cash, out _))
+            {
+                if (_startingStorage.Insert(backpack.Value, cash, out _, playSound: false))
+                    return;
+            }
+        }
+
+        _hands.PickupOrDrop(mob, cash, suppressPickupSound: true);
     }
 
     private void GrantStartingAssets(Entity<StationBankLedgerComponent> ledger, NetUserId user, ProtoId<JobPrototype> job, BankAccount account)

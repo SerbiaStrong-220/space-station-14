@@ -27,6 +27,12 @@ public sealed partial class BankPayrollPrototype : IPrototype
     public HashSet<ProtoId<JobPrototype>> CargoJobs = [];
 
     /// <summary>
+    /// Original fixed cash loadouts for stations that have never had an operational bank.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<JobPrototype>, int> LegacyStartingCash = [];
+
+    /// <summary>
     /// Opening assets as a percentage of one base salary, before random variation.
     /// </summary>
     [DataField]
