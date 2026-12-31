@@ -33,4 +33,7 @@ public sealed partial class DragonOrdersComponent : Component
 
     [DataField]
     public List<EntProtoId> Actions = new() { "ActionDragonOrderDestroy", "ActionDragonOrderGuard" };
+
+    /// <summary>Actions granted by this component and removed with it.</summary>
+    public readonly List<EntityUid> GrantedActions = [];
 }

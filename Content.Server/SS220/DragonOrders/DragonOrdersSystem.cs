@@ -67,7 +67,8 @@ public sealed partial class DragonOrdersSystem : EntitySystem
     {
         foreach (var action in dragon.Comp.Actions)
         {
-            _actions.AddAction(dragon, action);
+            if (_actions.AddAction(dragon, action) is { } grantedAction)
+                dragon.Comp.GrantedActions.Add(grantedAction);
         }
 
         if (dragon.Comp.GuardTarget is { } guard && TerminatingOrDeleted(guard))
@@ -83,6 +84,13 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
     private void OnDragonShutdown(Entity<DragonOrdersComponent> dragon, ref ComponentShutdown args)
     {
+        if (!TerminatingOrDeleted(dragon))
+        {
+            foreach (var action in dragon.Comp.GrantedActions)
+                _actions.RemoveAction(dragon.Owner, action);
+        }
+
+        dragon.Comp.GrantedActions.Clear();
         StopGuarding(dragon, dragon.Comp.GuardTarget ?? dragon.Owner);
         SetDestroyTarget(dragon, null);
 
@@ -218,17 +226,22 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         if (!args.DamageIncreased || args.Origin is not { } aggressor || aggressor == guarded.Owner)
             return;
 
+        // Filter dragon owners once, then inspect the brood in a single pass.
+        var hostileOwners = new HashSet<EntityUid>();
         foreach (var dragon in guarded.Comp.Dragons)
         {
-            if (aggressor == dragon || _faction.IsEntityFriendly(dragon, aggressor))
-                continue;
+            if (aggressor != dragon && !_faction.IsEntityFriendly(dragon, aggressor))
+                hostileOwners.Add(dragon);
+        }
 
-            var query = EntityQueryEnumerator<DragonBroodComponent, HTNComponent>();
-            while (query.MoveNext(out var brood, out var htn))
-            {
-                if (brood.Dragon == dragon)
-                    htn.Blackboard.SetValue(GuardAggressorKey, aggressor);
-            }
+        if (hostileOwners.Count == 0)
+            return;
+
+        var query = EntityQueryEnumerator<DragonBroodComponent, HTNComponent>();
+        while (query.MoveNext(out var brood, out var htn))
+        {
+            if (brood.Dragon is { } dragon && hostileOwners.Contains(dragon))
+                htn.Blackboard.SetValue(GuardAggressorKey, aggressor);
         }
     }
 
