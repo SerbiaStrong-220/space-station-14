@@ -33,7 +33,6 @@
     availableModes:
     - SemiAuto
     - FullAuto
-    - Burst #ss220 gunmodes
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/smg.ogg
     defaultDirection: 1, 0

@@ -21,6 +21,7 @@
   - type: AmmoCounter
   - type: Gun
     fireRate: 2
+    projectileSpeed: 25 # SS220 Bullet Speed
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -91,6 +92,7 @@
   - type: AmmoCounter
   - type: Gun
     fireRate: 2
+    projectileSpeed: 25 # SS220 Bullet Speed
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -814,7 +816,6 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/Battery/laser_revolver.rsi
   - type: Gun
-    projectileSpeed: 25 # SS220 weapon-stat-rollback
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: BatteryAmmoProvider
@@ -983,8 +984,8 @@
     heldPrefix: energy
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
   - type: Battery
-    maxCharge: 480
-    startingCharge: 480
+    maxCharge: 1200 # SS220-shotgun-battery
+    startingCharge: 1200 # SS220-shotgun-battery
   #SS220-dna-lock begin
   - type: DnaLockable
     job: Warden

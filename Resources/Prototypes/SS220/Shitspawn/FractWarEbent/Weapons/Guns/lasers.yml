@@ -3,8 +3,6 @@
   id: WeaponPulseCarbineFractWar
   suffix: Shitspawn, Ebent, FractWar
   components:
-  - type: Gun
-    projectileSpeed: 25
   - type: BatteryAmmoProvider
     proto: Pulse
     fireCost: 40

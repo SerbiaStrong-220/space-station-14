@@ -28,7 +28,6 @@
     availableModes:
       - FullAuto
       - SemiAuto
-      - Burst    #ss220 gunmodes
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
   - type: ChamberMagazineAmmoProvider
@@ -81,11 +80,6 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
-   #ss220 gunmodes start
-    availableModes:
-      - FullAuto
-      - SemiAuto
-   #ss220 gunmodes end
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
   - type: ChamberMagazineAmmoProvider
@@ -178,12 +172,6 @@
   - type: Clothing
     sprite: SS220/Objects/Weapons/Guns/Rifles/lecter.rsi #ss220 lecter resprite
   - type: Gun
-  #ss220 gunmodes start
-    availableModes:
-      - FullAuto
-      - SemiAuto
-      - Burst
-  #ss220 gunmodes end
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
   - type: ItemSlots
