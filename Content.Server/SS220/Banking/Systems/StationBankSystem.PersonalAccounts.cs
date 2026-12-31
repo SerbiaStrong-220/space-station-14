@@ -15,6 +15,7 @@ using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.SS220.Banking;
 using Content.Shared.Station.Components;
+using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -168,13 +169,13 @@ public sealed partial class StationBankSystem
 
         // These are the old fixed cash loadouts, not a withdrawal from the future payroll reserve.
         var cash = _bankStacks.SpawnAtPosition(Math.Min(amount, 1000), "Credit", Transform(mob).Coordinates);
-        if (_startingInventory.TryGetSlotEntity(mob, "back", out var backpack))
+        if (_startingInventory.TryGetSlotEntity(mob, "back", out var backpack) &&
+            TryComp<StorageComponent>(backpack, out var storage))
         {
-            if (_startingStorage.CanInsert(backpack.Value, cash, out _))
-            {
-                if (_startingStorage.Insert(backpack.Value, cash, out _, playSound: false))
-                    return;
-            }
+            // Keep the entire allowance together; partial automatic merging must not strand the remainder.
+            if (_startingStorage.CanInsert(backpack.Value, cash, out _, storage, ignoreStacks: true) &&
+                _startingStorage.Insert(backpack.Value, cash, out _, storageComp: storage, playSound: false, stackAutomatically: false))
+                return;
         }
 
         _hands.PickupOrDrop(mob, cash, suppressPickupSound: true);
