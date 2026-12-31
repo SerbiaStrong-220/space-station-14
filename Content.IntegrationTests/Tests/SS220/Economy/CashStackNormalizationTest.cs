@@ -20,6 +20,15 @@ public sealed class CashStackNormalizationTest : GameTest
   components:
   - type: Stack
     count: 2500
+
+- type: entity
+  id: TestLegacyCashCase
+  parent: BriefcaseBrown
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: SpaceCash2500
 ";
 
     [TestCase("SpaceCash2500", "Credit")]
@@ -78,6 +87,51 @@ public sealed class CashStackNormalizationTest : GameTest
                 Assert.That(transform.MapID, Is.Not.EqualTo(map.MapId));
 
             server.System<SharedMapSystem>().DeleteMap(map.MapId);
+        });
+    }
+
+    [Test]
+    public async Task NestedCashFollowsContainerAcrossNullspace()
+    {
+        var server = Pair.Server;
+        var sourceMap = await Pair.CreateTestMap();
+        var targetMap = await Pair.CreateTestMap();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var transformSystem = server.System<SharedTransformSystem>();
+        var mapSystem = server.System<SharedMapSystem>();
+        EntityUid briefcase = default;
+
+        await server.WaitAssertion(() =>
+        {
+            briefcase = entities.SpawnEntity("TestLegacyCashCase", sourceMap.GridCoords);
+            transformSystem.DetachEntity(briefcase);
+            mapSystem.DeleteMap(sourceMap.MapId);
+        });
+        // The original overflow event runs while the live stack is still nested in nullspace.
+        await Pair.RunTicksSync(3);
+        await server.WaitAssertion(() => transformSystem.SetCoordinates(briefcase, targetMap.GridCoords));
+        await Pair.RunTicksSync(3);
+
+        await server.WaitAssertion(() =>
+        {
+            var total = 0;
+            var stacks = 0;
+            var query = entities.AllEntityQueryEnumerator<StackComponent, TransformComponent>();
+            while (query.MoveNext(out var stack, out var transform))
+            {
+                if (transform.MapID != targetMap.MapId)
+                    continue;
+
+                Assert.That(transform.ParentUid, Is.EqualTo(briefcase));
+                Assert.That(stack.StackTypeId.Id, Is.EqualTo("Credit"));
+                Assert.That(stack.Count, Is.InRange(1, 1000));
+                total += stack.Count;
+                stacks++;
+            }
+
+            Assert.That(total, Is.EqualTo(2500));
+            Assert.That(stacks, Is.EqualTo(3));
+            mapSystem.DeleteMap(targetMap.MapId);
         });
     }
 

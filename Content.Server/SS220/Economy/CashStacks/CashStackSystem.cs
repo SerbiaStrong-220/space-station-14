@@ -22,6 +22,7 @@ public sealed partial class CashStackSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
 
     private static readonly ProtoId<StackPrototype> Credit = "Credit";
     private static readonly ProtoId<StackPrototype> FakeCredit = "FakeCredit";
@@ -32,6 +33,9 @@ public sealed partial class CashStackSystem : EntitySystem
         SubscribeLocalEvent<CashStackNormalizerComponent, MapInitEvent>(OnStackMapInit);
         SubscribeLocalEvent<CashStackNormalizerComponent, EntParentChangedMessage>(OnStackParentChanged);
         SubscribeLocalEvent<CashStackNormalizerComponent, EntGotInsertedIntoContainerMessage>(OnStackInserted);
+        SubscribeLocalEvent<CashStackNormalizerComponent, MapUidChangedEvent>(OnStackMapChanged);
+        SubscribeLocalEvent<CashStackNormalizerComponent, MetaFlagRemoveAttemptEvent>(OnMetaFlagRemoveAttempt);
+        SubscribeLocalEvent<CashStackNormalizerComponent, ComponentRemove>(OnNormalizerRemoved);
         SubscribeLocalEvent<CashOverflowEvent>(OnCashOverflow);
     }
 
@@ -91,28 +95,60 @@ public sealed partial class CashStackSystem : EntitySystem
             Normalize(cash, stack);
     }
 
+    private void OnStackMapChanged(Entity<CashStackNormalizerComponent> cash, ref MapUidChangedEvent args)
+    {
+        // This directed event also reaches descendants of moved containers. The transform is still
+        // being updated, so queue work rather than inspecting or modifying coordinates here.
+        if (args.NewMapId is null || args.NewMapId == MapId.Nullspace)
+            return;
+
+        QueueOverflow(cash);
+    }
+
+    private void OnMetaFlagRemoveAttempt(Entity<CashStackNormalizerComponent> cash, ref MetaFlagRemoveAttemptEvent args)
+    {
+        if (cash.Comp.PendingAmount > 0 && cash.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.ToRemove &= ~MetaDataFlags.ExtraTransformEvents;
+    }
+
+    private void OnNormalizerRemoved(Entity<CashStackNormalizerComponent> cash, ref ComponentRemove args)
+    {
+        if (cash.Comp.PendingAmount <= 0)
+            return;
+
+        cash.Comp.PendingAmount = 0;
+        _metadata.RemoveFlag(cash, MetaDataFlags.ExtraTransformEvents);
+    }
+
     private static bool IsPhysicalCash(ProtoId<StackPrototype> type) => type == Credit || type == FakeCredit;
 
     private void Normalize(Entity<CashStackNormalizerComponent> cash, StackComponent stack)
     {
-        if (!IsPhysicalCash(stack.StackTypeId) || IsBeingDeleted(cash.Owner))
+        if (!IsPhysicalCash(stack.StackTypeId))
             return;
 
-        if (Transform(cash).MapID == MapId.Nullspace)
+        var maxCount = _stacks.GetMaxCount(stack);
+        if (cash.Comp.PendingAmount == 0 && stack.Count <= maxCount)
+            return;
+
+        if (IsBeingDeleted(cash.Owner) || Transform(cash).MapID == MapId.Nullspace)
             return;
 
         if (cash.Comp.PendingAmount == 0)
         {
-            var maxCount = _stacks.GetMaxCount(stack);
-            if (stack.Count <= maxCount)
-                return;
-
             cash.Comp.PendingAmount = stack.Count - maxCount;
             cash.Comp.PendingType = stack.StackTypeId;
+            // Only oversized stacks need extra transform events, and only until their value is restored.
+            _metadata.AddFlag(cash, MetaDataFlags.ExtraTransformEvents);
             _stacks.SetCount((cash.Owner, stack), maxCount);
         }
 
-        if (cash.Comp.OverflowQueued)
+        QueueOverflow(cash);
+    }
+
+    private void QueueOverflow(Entity<CashStackNormalizerComponent> cash)
+    {
+        if (cash.Comp.PendingAmount <= 0 || cash.Comp.OverflowQueued)
             return;
 
         // Container fills may still be placing the source. Materialize its overflow only after placement.
@@ -192,6 +228,7 @@ public sealed partial class CashStackSystem : EntitySystem
 
         // Consume once before placement, whose insert events may re-enter normalization.
         cash.PendingAmount = 0;
+        _metadata.RemoveFlag(args.Source, MetaDataFlags.ExtraTransformEvents);
         foreach (var spawned in spawnedEntities)
         {
             if (container == null || IsBeingDeleted(container.Owner))
