@@ -225,7 +225,7 @@
   description: New Sandy-Cat plastic sword! Comes with realistic sound and full color! Looks almost like the real thing!
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Melee/e_sword.rsi
+    sprite: SS220/Objects/Weapons/Melee/e_sword.rsi # SS220-port-energy-sword-resprite
     layers:
     - state: e_sword
     - state: e_sword_blade
@@ -244,7 +244,7 @@
       path: /Audio/Weapons/ebladehum.ogg
   - type: Item
     size: Small
-    sprite: Objects/Weapons/Melee/e_sword-inhands.rsi
+    sprite: SS220/Objects/Weapons/Melee/e_sword-inhands.rsi # SS220-port-energy-sword-resprite
   - type: UseDelay
     delay: 1.0
   - type: PointLight

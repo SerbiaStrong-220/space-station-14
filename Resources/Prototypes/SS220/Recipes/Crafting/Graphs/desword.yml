@@ -9,7 +9,7 @@
           - tag: EnergySword
             name: construction-graph-tag-energy-sword
             icon:
-              sprite: Objects/Weapons/Melee/e_sword.rsi
+              sprite: SS220/Objects/Weapons/Melee/e_sword.rsi
               state: icon
   - node: desword
     entity: EnergySwordDouble
@@ -25,7 +25,7 @@
           - tag: ToyEnergySword
             name: construction-graph-tag-toy-energy-sword
             icon:
-              sprite: Objects/Weapons/Melee/e_sword.rsi
+              sprite: SS220/Objects/Weapons/Melee/e_sword.rsi
               state: icon
   - node: desword
     entity: DoubleToySword

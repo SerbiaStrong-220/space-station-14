@@ -72,7 +72,7 @@
   id: UplinkEsword
   name: uplink-esword-name
   description: uplink-esword-desc
-  icon: { sprite: /Textures/Objects/Weapons/Melee/e_sword.rsi, state: icon }
+  icon: { sprite: /Textures/SS220/Objects/Weapons/Melee/e_sword.rsi, state: icon } # SS220-port-energy-sword-resprite
   discountCategory: veryRareDiscounts
   discountDownTo:
     Telecrystal: 35 #SS220-uplink-200tc

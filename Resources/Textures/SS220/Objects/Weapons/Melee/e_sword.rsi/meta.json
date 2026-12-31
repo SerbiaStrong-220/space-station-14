@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from tgstation at https://github.com/tgstation/tgstation; Paradise https://github.com/ss220club/Paradise-SS220/blob/0fffca1f1f29a63aff49d9b56524813eedf82c6d/icons/obj/weapons/energy_melee.dmi; grayscale blade and fixed SS14 hilt adapted",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "e_sword"
+    },
+    {
+      "name": "e_sword_blade",
+      "delays": [
+        [
+          0.5,
+          0.08,
+          0.1,
+          0.04,
+          0.04
+        ]
+      ]
+    }
+  ]
+}
