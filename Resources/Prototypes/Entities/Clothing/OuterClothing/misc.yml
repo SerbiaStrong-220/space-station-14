@@ -168,9 +168,9 @@
   description: There's no cult without classic red/crimson cult robes.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/cultrobes.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/cultrobes.rsi # SS220-port-robe-resprites
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/cultrobes.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/cultrobes.rsi # SS220-port-robe-resprites
 
 - type: entity
   parent: ClothingOuterBase
@@ -299,9 +299,9 @@
   description: Maximum piety in this star system.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/nunrobe.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/nunrobe.rsi # SS220-port-robe-resprites
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/nunrobe.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/nunrobe.rsi # SS220-port-robe-resprites
 
 - type: entity
   parent: ClothingOuterBase
