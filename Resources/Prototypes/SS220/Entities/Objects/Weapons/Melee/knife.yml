@@ -4,10 +4,21 @@
   parent: ButchCleaver
   id: WildhunterKnife
   name: wildhunter butchering knife
-  description: A trophy knife of a wildhunter.
+  description: A magical knife made of ashen stone, used by hunters to butcher local fauna.
   components:
   - type: Sprite
     sprite: SS220/Objects/Weapons/Melee/wildhunter_knife.rsi
     state: icon
   - type: Item
     sprite: SS220/Objects/Weapons/Melee/wildhunter_knife.rsi
+  - type: MeleeWeapon
+    attackRate: 1
+    damage:
+      types:
+        Slash: 20
+  - type: Sharp
+    butcherDelayModifier: 0.1875
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 10
