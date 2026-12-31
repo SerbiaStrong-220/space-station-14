@@ -197,9 +197,9 @@
   description: Unique and versatile chest rig, can hold security gear.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/securitywebbing.rsi
+    sprite: SS220/Clothing/Belt/securitywebbing.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/securitywebbing.rsi
+    sprite: SS220/Clothing/Belt/securitywebbing.rsi # SS220-port-job-belts-resprite
 #SS220 Micro_fibers start
   - type: MicroFiber
     microFiberMaterial: micro-fibers-reinforced-textile

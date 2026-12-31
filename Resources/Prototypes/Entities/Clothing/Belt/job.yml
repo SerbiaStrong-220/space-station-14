@@ -87,9 +87,9 @@
   description: Can hold various things.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/utility.rsi
+    sprite: SS220/Clothing/Belt/utility.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/utility.rsi
+    sprite: SS220/Clothing/Belt/utility.rsi # SS220-port-job-belts-resprite
   - type: Tag
     tags:
     - UtilityBelt
@@ -115,9 +115,9 @@
   description: Holds tools, looks snazzy.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/ce.rsi
+    sprite: SS220/Clothing/Belt/ce.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/ce.rsi
+    sprite: SS220/Clothing/Belt/ce.rsi # SS220-port-job-belts-resprite
   - type: Storage
     grid:
     - 0,0,9,1
@@ -136,9 +136,9 @@
   description: A belt used to hold most janitorial supplies.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/janitor.rsi
+    sprite: SS220/Clothing/Belt/janitor.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/janitor.rsi
+    sprite: SS220/Clothing/Belt/janitor.rsi # SS220-port-job-belts-resprite
   - type: Storage
     maxItemSize: Large
     whitelist:
@@ -223,9 +223,9 @@
   description: Can hold various medical equipment.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/medical.rsi
+    sprite: SS220/Clothing/Belt/medical.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/medical.rsi
+    sprite: SS220/Clothing/Belt/medical.rsi # SS220-port-job-belts-resprite
   - type: Storage
     whitelist:
       tags:
@@ -311,9 +311,9 @@
   description: A belt used to hold most hydroponics supplies. Suprisingly, not green.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/plant.rsi
+    sprite: SS220/Clothing/Belt/plant.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/plant.rsi
+    sprite: SS220/Clothing/Belt/plant.rsi # SS220-port-job-belts-resprite
   - type: Storage
     whitelist:
       tags:
@@ -446,9 +446,9 @@
   description: Can hold security gear like handcuffs and flashes.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/security.rsi
+    sprite: SS220/Clothing/Belt/security.rsi # SS220-port-job-belts-resprite
   - type: Clothing
-    sprite: Clothing/Belt/security.rsi
+    sprite: SS220/Clothing/Belt/security.rsi # SS220-port-job-belts-resprite
   - type: ExplosionResistance
     damageCoefficient: 0.1 #SS220-balance-update
   - type: Storage
