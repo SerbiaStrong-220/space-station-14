@@ -40,6 +40,9 @@
   name: nugget box
   description: A cardboard food container.
   components:
+  - type: Construction
+    graph: FoodBoxNuggetEmpty
+    node: box
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
     state: icon
@@ -86,6 +89,9 @@
   name: red nugget box
   description: A cardboard food container.
   components:
+  - type: Construction
+    graph: FoodBoxNuggetRed
+    node: box
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Containers/rednuggetbox.rsi
     state: icon
@@ -132,6 +138,9 @@
   name: red wing bucket
   description: A cardboard food container.
   components:
+  - type: Construction
+    graph: FoodBoxChickenRed
+    node: box
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Containers/redwingbox.rsi
     state: icon
@@ -174,6 +183,9 @@
   name: red fry sleeve
   description: A cardboard food container.
   components:
+  - type: Construction
+    graph: FoodBoxFriesRed
+    node: box
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Containers/redfrybox.rsi
     state: icon
