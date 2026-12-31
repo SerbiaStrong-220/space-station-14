@@ -99,7 +99,20 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
     private void OnOpened(Entity<RoboticsConsoleComponent> ent, ref BoundUIOpenedEvent args)
     {
         UpdateUserInterface(ent);
+    private void OnOpened(Entity<RoboticsConsoleComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        UpdateUserInterface(ent);
     }
+
+    //SS220-ai-robotics begin
+    private void OnClosed(Entity<RoboticsConsoleComponent> ent, ref BoundUIClosedEvent args)
+    {
+        if (_ui.IsUiOpen(ent.Owner, args.UiKey))
+            return;
+
+        _ui.SetUiState(ent.Owner, args.UiKey, null);
+    }
+    //SS220-ai-robotics end
 
     private void OnDisable(Entity<RoboticsConsoleComponent> ent, ref RoboticsConsoleDisableMessage args)
     {
