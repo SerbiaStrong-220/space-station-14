@@ -2,6 +2,7 @@
 
 using Content.Shared.Atmos;
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared.SS220.Weapons.Ranged.Components;
 
@@ -45,6 +46,7 @@ public sealed partial class GasWeaponComponent : Component
     public TimeSpan FlushTime;
 }
 
+[Serializable, NetSerializable]
 public enum GasWeaponGasStatus : byte
 {
     Empty,

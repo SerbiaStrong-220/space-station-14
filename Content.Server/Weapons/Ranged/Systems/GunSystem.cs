@@ -119,6 +119,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
                         RaiseLocalEvent(ent!.Value, new AmmoShotEvent()
                         {
+                            FiredAmmoCount = 1, //SS220-plasma-weapon-gas
                             FiredProjectiles = shotProjectiles,
                         });
 
