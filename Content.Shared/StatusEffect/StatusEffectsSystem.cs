@@ -247,6 +247,44 @@ namespace Content.Shared.StatusEffect
             return maxCooldown;
         }
 
+        //SS220-zombie-infection-diagnosis begin
+        /// <summary>
+        /// Whether the named status effect owns the lifetime of the specified component.
+        /// A persistent component which happened to exist before the effect is not owned by it.
+        /// </summary>
+        public bool IsComponentOwnedByStatusEffect<T>(EntityUid uid, string key, bool requireUnexpired = false)
+            where T : IComponent, new()
+        {
+            if (!TryComp<StatusEffectsComponent>(uid, out var status) ||
+                !status.ActiveEffects.TryGetValue(key, out var state) ||
+                state.RelevantComponent != Factory.GetComponentName<T>())
+            {
+                return false;
+            }
+
+            return !requireUnexpired || state.Cooldown.Item2 >= _gameTiming.CurTime;
+        }
+
+        /// <summary>
+        /// Releases the status effect's ownership of a component which is becoming permanent.
+        /// The status timer itself is not extended or removed.
+        /// </summary>
+        public bool ReleaseStatusComponentOwnership<T>(EntityUid uid, string key)
+            where T : IComponent, new()
+        {
+            if (!TryComp<StatusEffectsComponent>(uid, out var status) ||
+                !status.ActiveEffects.TryGetValue(key, out var state) ||
+                state.RelevantComponent != Factory.GetComponentName<T>())
+            {
+                return false;
+            }
+
+            state.RelevantComponent = null;
+            Dirty(uid, status);
+            return true;
+        }
+        //SS220-zombie-infection-diagnosis end
+
         /// <summary>
         ///     Attempts to remove a status effect from an entity.
         /// </summary>

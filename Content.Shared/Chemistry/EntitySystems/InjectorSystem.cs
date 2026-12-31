@@ -47,6 +47,18 @@ public sealed partial class InjectorSystem : EntitySystem
     [Dependency] private readonly StandingStateSystem _standingState = default!;
     [Dependency] private readonly UseDelaySystem _useDelay = default!;
 
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Retrieves the solution directly from a medical injector that can be used on mobs.
+    /// </summary>
+    public bool TryGetInjectorSolution(EntityUid injector, out Entity<SolutionComponent>? solution)
+    {
+        solution = null;
+        return TryComp<InjectorComponent>(injector, out var component) && !component.IgnoreMobs &&
+               _solutionContainer.TryGetSolution(injector, component.SolutionName, out solution);
+    }
+    //SS220-zombie-infection-diagnosis end
+
     public override void Initialize()
     {
         SubscribeLocalEvent<InjectorComponent, UseInHandEvent>(OnInjectorUse);
