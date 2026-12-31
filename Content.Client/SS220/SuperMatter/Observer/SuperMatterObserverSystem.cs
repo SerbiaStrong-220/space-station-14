@@ -262,7 +262,7 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
         {
             foreach (var uid in _receiverSnapshot)
             {
-                if (!TryComp<TransformComponent>(uid, out var xform) || xform.MapID != map)
+                if (!TryComp(uid, out TransformComponent? xform) || xform.MapID != map)
                     continue;
 
                 if (!TryGetReceiverUi(uid, out var bui, out var fragment))
