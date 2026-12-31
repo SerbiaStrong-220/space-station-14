@@ -93,15 +93,22 @@ public sealed class StationAiVisionSystem : EntitySystem
     {
         if (_container.IsEntityInContainer(ent))
             _containedSeeds.Add(ent);
+        // SS220-taperecorder-bodycam end
 
-        RefreshExpansionSource(ent);
+        RefreshExpansionSource(ent); //SS220-station-ai-vision-expansion-optimization
+        // SS220-taperecorder-bodycam begin
     }
 
     private void OnVisionShutdown(Entity<StationAiVisionComponent> ent, ref ComponentShutdown args)
     {
         _containedSeeds.Remove(ent);
+        // SS220-taperecorder-bodycam end
+
+        //SS220-station-ai-vision-expansion-optimization begin
         if (_extendedVisionSources.Remove(ent.Owner))
             _expansionCachedAt = TimeSpan.MinValue;
+        //SS220-station-ai-vision-expansion-optimization end
+        // SS220-taperecorder-bodycam begin
     }
 
     private void OnVisionInserted(Entity<StationAiVisionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
