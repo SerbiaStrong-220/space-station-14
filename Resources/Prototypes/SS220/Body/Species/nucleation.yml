@@ -25,6 +25,7 @@
         Heat: 20
   - type: Uncloneable
   - type: Unrevivable
+  - type: ZombieImmune
   - type: PointLight
     color: "#ffe67a"
     radius: 2
