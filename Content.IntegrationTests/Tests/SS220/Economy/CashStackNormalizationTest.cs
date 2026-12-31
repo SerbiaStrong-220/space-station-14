@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Collections.Generic;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.SS220.Economy.CashStacks;
 using Content.Shared.Stacks;
@@ -31,21 +32,24 @@ public sealed class CashStackNormalizationTest : GameTest
         id: SpaceCash2500
 ";
 
-    [TestCase("SpaceCash2500", "Credit")]
-    [TestCase("TestLegacyFakeCash", "FakeCredit")]
-    public async Task SplitConservesAmountAndType(string prototype, string stackType)
+    [TestCase("SpaceCash2500", "Credit", 2500, 3)]
+    [TestCase("SpaceCash5000", "Credit", 5000, 5)]
+    [TestCase("SpaceCash10000", "Credit", 10000, 10)]
+    [TestCase("TestLegacyFakeCash", "FakeCredit", 2500, 3)]
+    public async Task SplitConservesAmountAndType(string prototype, string stackType, int expectedAmount, int expectedStacks)
     {
         var server = Pair.Server;
         var map = await Pair.CreateTestMap();
         var entities = server.ResolveDependency<IEntityManager>();
-        await server.WaitAssertion(() => entities.SpawnEntity(prototype, map.GridCoords));
+        EntityUid source = default;
+        var created = new List<EntityUid>();
+        await server.WaitAssertion(() => source = entities.SpawnEntity(prototype, map.GridCoords));
         await Pair.RunTicksSync(3);
         await server.WaitAssertion(() =>
         {
             var count = 0;
-            var stacks = 0;
             var query = entities.AllEntityQueryEnumerator<StackComponent, TransformComponent>();
-            while (query.MoveNext(out var stack, out var transform))
+            while (query.MoveNext(out var uid, out var stack, out var transform))
             {
                 if (transform.MapID != map.MapId)
                     continue;
@@ -53,12 +57,37 @@ public sealed class CashStackNormalizationTest : GameTest
                 Assert.That(stack.StackTypeId.Id, Is.EqualTo(stackType));
                 Assert.That(stack.Count, Is.InRange(1, 1000));
                 count += stack.Count;
-                stacks++;
+                created.Add(uid);
             }
 
-            Assert.That(count, Is.EqualTo(2500));
-            Assert.That(stacks, Is.EqualTo(3));
+            Assert.That(count, Is.EqualTo(expectedAmount));
+            Assert.That(created, Has.Count.EqualTo(expectedStacks));
+            Assert.That(created, Does.Contain(source));
+
+            // Normalized stacks are independent cash, not children of the original stack.
+            entities.DeleteEntity(source);
+        });
+        await Pair.RunTicksSync(3);
+        await server.WaitAssertion(() =>
+        {
+            var count = 0;
+            foreach (var uid in created)
+            {
+                if (uid == source)
+                    continue;
+
+                Assert.That(entities.EntityExists(uid), Is.True);
+                count += entities.GetComponent<StackComponent>(uid).Count;
+            }
+
+            Assert.That(count, Is.EqualTo(expectedAmount - 1000));
             server.System<SharedMapSystem>().DeleteMap(map.MapId);
+        });
+        await Pair.RunTicksSync(3);
+        await server.WaitAssertion(() =>
+        {
+            foreach (var uid in created)
+                Assert.That(entities.EntityExists(uid), Is.False);
         });
     }
 

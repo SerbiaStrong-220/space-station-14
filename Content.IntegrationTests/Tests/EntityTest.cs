@@ -256,6 +256,8 @@ namespace Content.IntegrationTests.Tests
                 .Where(p => !pair.IsTestPrototype(p))
                 .Where(p => !excluded.Any(p.Components.ContainsKey))
                 .Where(p => p.Categories.All(x => x.ID != SpawnerCategory))
+                // SS220: Oversized cash deliberately produces independent stacks; CashStackNormalizationTest checks all three denominations.
+                .Where(p => p.ID is not ("SpaceCash2500" or "SpaceCash5000" or "SpaceCash10000"))
                 .Select(p => p.ID)
                 .ToList();
 

@@ -46,8 +46,8 @@ public sealed class LegacyStartingAssetsTest : GameTest
         {
             var mob = entities.SpawnEntity("MobHuman", map.GridCoords);
             var mind = minds.CreateMind(player.UserId);
-            roles.MindAddJobRole(mind, jobPrototype: job);
             minds.TransferTo(mind, mob);
+            roles.MindAddJobRole(mind, jobPrototype: job);
             var ev = new PlayerSpawnCompleteEvent(mob, player, job, true, true, 1, map.MapUid,
                 new HumanoidCharacterProfile());
             entities.EventBus.RaiseEvent(EventSource.Local, ev);
