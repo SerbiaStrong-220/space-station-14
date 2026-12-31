@@ -347,6 +347,8 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         if (_net.IsServer)
         {
             ClearRune(ent.Comp);
+            var ended = new ActionTimelineEndedEvent(ent.Owner, ent.Comp.Action, ent.Comp.Provider);
+            RaiseLocalEvent(ref ended);
         }
         else
         {
@@ -401,6 +403,13 @@ public record struct ActionTimelinePerformEvent(EntityUid Performer, RequestPerf
 /// <summary>Revalidates the entity target for a timeline effect without repeating the action attempt.</summary>
 [ByRefEvent]
 public record struct ActionTimelineTargetCheckEvent(EntityUid Performer, EntityUid Action, EntityUid Target, bool Valid = false);
+
+/// <summary>
+/// Raised once on the server when a timeline ends or is cancelled.
+/// Systems that own additional cast effects use this instead of subscribing to the timeline component shutdown.
+/// </summary>
+[ByRefEvent]
+public readonly record struct ActionTimelineEndedEvent(EntityUid Performer, EntityUid Action, EntityUid Provider);
 
 /// <summary>Raised locally on the client when timeline state shuts down, to clear presentation.</summary>
 [ByRefEvent]
