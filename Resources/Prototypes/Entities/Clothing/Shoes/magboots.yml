@@ -131,9 +131,9 @@
   description: Upgraded magnetic boots utilized by Nanotrasen's Emergency Response Teams, they have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
   components:
   - type: Sprite
-    sprite: Clothing/Shoes/Boots/magboots-ert.rsi
+    sprite: SS220/Clothing/Shoes/Boots/magboots-ert.rsi # SS220-port-ert-magboots-resprite
   - type: Clothing
-    sprite: Clothing/Shoes/Boots/magboots-ert.rsi
+    sprite: SS220/Clothing/Shoes/Boots/magboots-ert.rsi # SS220-port-ert-magboots-resprite
 
 - type: entity
   parent: BaseAction
