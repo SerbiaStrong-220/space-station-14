@@ -153,7 +153,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 16
+    useDelay: 20
     itemIconStyle: BigAction
     icon:
       sprite: SS220/Interface/Actions/action_spider.rsi
@@ -196,7 +196,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 12
+    useDelay: 16
   - type: TargetAction
   - type: WorldTargetAction
     event: !type:SpiderTargetSpawnEvent
@@ -213,7 +213,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 10
+    useDelay: 12
     itemIconStyle: BigAction
     icon:
       sprite: SS220/Interface/Actions/action_spider.rsi
@@ -235,7 +235,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 13
+    useDelay: 16
     itemIconStyle: BigAction
     icon:
       sprite: SS220/Interface/Actions/action_spider.rsi #SS220-Walss-Sprite-Update-V4
@@ -272,7 +272,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 5
+    useDelay: 6
   - type: TargetAction
   - type: WorldTargetAction
     event: !type:SpiderTargetSpawnEvent
@@ -318,3 +318,38 @@
   - type: EntityTargetAction
     event: !type:SpiderCocooningActionEvent
       cocooningTime: 10
+
+- type: entity
+  parent: ActionSpawnSpiderCrystal
+  id: ActionSpawnSpiderCrystalQueen
+  components:
+  - type: Action
+    useDelay: 16
+
+- type: entity
+  parent: ActionSpawnSpiderWallWebDurable
+  id: ActionSpawnSpiderWallWebDurableQueen
+  components:
+  - type: Action
+    useDelay: 12
+
+- type: entity
+  parent: ActionSpawnSpiderWebPassage
+  id: ActionSpawnSpiderWebPassageQueen
+  components:
+  - type: Action
+    useDelay: 10
+
+- type: entity
+  parent: ActionSpawnWebTile
+  id: ActionSpawnWebTileQueen
+  components:
+  - type: Action
+    useDelay: 13
+
+- type: entity
+  parent: ActionSpawnSingleSpiderWebDurable
+  id: ActionSpawnSingleSpiderWebDurableQueen
+  components:
+  - type: Action
+    useDelay: 5

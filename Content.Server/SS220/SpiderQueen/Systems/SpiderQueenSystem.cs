@@ -117,22 +117,23 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
             return;
         }
 
-        bool AllPrototypesAreWeb(List<EntitySpawnEntry> prototypes)
-        {
-            if (prototypes.Count == 0)
-                return false;
+    }
 
-            foreach (var entry in prototypes)
+    private bool AllPrototypesAreWeb(List<EntitySpawnEntry> prototypes)
+    {
+        if (prototypes.Count == 0)
+            return false;
+
+        foreach (var entry in prototypes)
+        {
+            if (string.IsNullOrEmpty(entry.PrototypeId) ||
+                !_prototype.TryIndex<EntityPrototype>(entry.PrototypeId, out var proto) ||
+                !proto.HasComponent<SpiderWebObjectComponent>())
             {
-                if (string.IsNullOrEmpty(entry.PrototypeId) ||
-                    !_prototype.TryIndex<EntityPrototype>(entry.PrototypeId, out var proto) ||
-                    !proto.HasComponent<SpiderWebObjectComponent>())
-                {
-                    return false;
-                }
+                return false;
             }
-            return true;
         }
+        return true;
     }
 
     private void OnNearbySpawn(SpiderNearbySpawnEvent args)
@@ -171,6 +172,15 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
         var targetMapCords = GetCoordinates(args.TargetCoordinates);
         if (args.SnapToGrid)
             targetMapCords.SnapToGrid(EntityManager, _mapManager);
+
+        if (_transform.GetGrid(targetMapCords) == null)
+            return;
+
+        if (AllPrototypesAreWeb(args.Prototypes) && _spiderWeb.IsTileBlockedByWeb(targetMapCords))
+        {
+            _popup.PopupEntity(Loc.GetString("spider-web-action-fail"), user, user);
+            return;
+        }
 
         foreach (var proto in getProtos)
         {

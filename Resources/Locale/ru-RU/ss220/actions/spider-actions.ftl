@@ -54,3 +54,18 @@ ent-ActionSpawnSingleSpiderWebClown = Пустить клоунскую паут
 
 ent-ActionSpiderCoconning = Сплести кокон
     .desc = Заматывает жертву в паутину! После полного облачения в шёлк из неё можно пить кровь.
+
+ent-ActionSpawnSpiderCrystalQueen = { ent-ActionSpawnSpiderCrystal }
+    .desc = { ent-ActionSpawnSpiderCrystal.desc }
+
+ent-ActionSpawnSpiderWallWebDurableQueen = { ent-ActionSpawnSpiderWallWebDurable }
+    .desc = { ent-ActionSpawnSpiderWallWebDurable.desc }
+
+ent-ActionSpawnSpiderWebPassageQueen = { ent-ActionSpawnSpiderWebPassage }
+    .desc = { ent-ActionSpawnSpiderWebPassage.desc }
+
+ent-ActionSpawnWebTileQueen = { ent-ActionSpawnWebTile }
+    .desc = { ent-ActionSpawnWebTile.desc }
+
+ent-ActionSpawnSingleSpiderWebDurableQueen = { ent-ActionSpawnSingleSpiderWebDurable }
+    .desc = { ent-ActionSpawnSingleSpiderWebDurable.desc }

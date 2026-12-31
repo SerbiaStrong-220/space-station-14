@@ -180,11 +180,11 @@
     - ActionSpawnSpiderEggGhostBloodPoints
     - ActionSpawnSpiderEggShooterBloodPoints
     - ActionSpawnSpiderLittleBloodPoints
-    - ActionSpawnSpiderCrystal
-    - ActionSpawnSingleSpiderWebDurable
-    - ActionSpawnWebTile
-    - ActionSpawnSpiderWallWebDurable
-    - ActionSpawnSpiderWebPassage
+    - ActionSpawnSpiderCrystalQueen
+    - ActionSpawnSingleSpiderWebDurableQueen
+    - ActionSpawnWebTileQueen
+    - ActionSpawnSpiderWallWebDurableQueen
+    - ActionSpawnSpiderWebPassageQueen
     - ActionSpiderCoconning
   - type: Hunger
     thresholds: # only animals and rats are derived from this prototype so let's override it here and in rats' proto
