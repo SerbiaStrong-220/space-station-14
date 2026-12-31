@@ -24,12 +24,33 @@ public sealed partial class ActionDoAfterEvent : DoAfterEvent
     /// </summary>
     public readonly RequestPerformActionEvent Input;
 
-    public ActionDoAfterEvent(NetEntity performer, TimeSpan? originalUseDelay, RequestPerformActionEvent input)
+    //SS220-actions-refactor begin
+    /// <summary>
+    /// Whether the action must remain granted to the performer during delayed execution.
+    /// </summary>
+    public readonly bool RequireOwned;
+
+    /// <summary>
+    /// Whether completion is predicted by the client.
+    /// </summary>
+    public readonly bool Predicted;
+
+    /// <summary>
+    /// The original action provider, which must not change before completion.
+    /// </summary>
+    public readonly NetEntity Provider;
+
+    public ActionDoAfterEvent(NetEntity performer, TimeSpan? originalUseDelay, RequestPerformActionEvent input,
+        bool requireOwned, bool predicted, NetEntity provider)
     {
         Performer = performer;
         OriginalUseDelay = originalUseDelay;
         Input = input;
+        RequireOwned = requireOwned;
+        Predicted = predicted;
+        Provider = provider;
     }
+    //SS220-actions-refactor end
 
     public override DoAfterEvent Clone() => this;
 }

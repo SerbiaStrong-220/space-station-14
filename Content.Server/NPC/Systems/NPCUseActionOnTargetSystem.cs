@@ -33,11 +33,8 @@ public sealed class NPCUseActionOnTargetSystem : EntitySystem
         if (!_actions.ValidAction(action))
             return false;
 
-        _actions.SetEventTarget(action, target);
-
-        // NPC is serverside, no prediction :(
-        _actions.PerformAction(user.Owner, action, predicted: false);
-        return true;
+        // NPCs use the same validated action path as players, without client prediction.
+        return _actions.TryPerformAction(user.Owner, action, target); //SS220-actions-refactor
     }
 
     public override void Update(float frameTime)

@@ -57,14 +57,21 @@ public sealed class ActionOnInteractSystem : EntitySystem
         if (options.Count == 0)
             return;
 
-        if (!TryUseCharge((uid, component)))
+        //SS220-actions-refactor begin
+        if (!HasCharge((uid, component)))
+        {
             return;
+        }
 
-        // not predicted as this is in server due to random
-        // TODO: use predicted random and move to shared?
-        var (actId, action, comp) = _random.Pick(options);
-        _actions.PerformAction(args.User, (actId, action), predicted: false);
+        var (actId, action, _) = _random.Pick(options);
+        if (!_actions.TryPerformAction(args.User, (actId, action)))
+        {
+            return;
+        }
+
+        UseCharge((uid, component));
         args.Handled = true;
+        //SS220-actions-refactor end
     }
 
     private void OnAfterInteract(EntityUid uid, ActionOnInteractComponent component, AfterInteractEvent args)
@@ -93,18 +100,26 @@ public sealed class ActionOnInteractSystem : EntitySystem
 
             if (entOptions.Count > 0)
             {
-                if (!TryUseCharge((uid, component)))
+                //SS220-actions-refactor begin
+                if (!HasCharge((uid, component)))
+                {
                     return;
+                }
 
                 var (actionId, action, _) = _random.Pick(entOptions);
-                _actions.SetEventTarget(actionId, target);
-                _actions.PerformAction(args.User, (actionId, action), predicted: false);
+                if (!_actions.TryPerformAction(args.User, (actionId, action), target))
+                {
+                    return;
+                }
+
+                UseCharge((uid, component));
                 args.Handled = true;
                 return;
+                //SS220-actions-refactor end
             }
         }
         // else: try world target actions
-        var options = GetValidActions<WorldTargetActionComponent>(component.ActionEntities, args.CanReach);
+        var options = GetValidActions<WorldTargetActionComponent>(actionEnts, args.CanReach); //SS220-actions-refactor
         for (var i = options.Count - 1; i >= 0; i--)
         {
             var action = options[i];
@@ -115,18 +130,21 @@ public sealed class ActionOnInteractSystem : EntitySystem
         if (options.Count == 0)
             return;
 
-        if (!TryUseCharge((uid, component)))
-            return;
-
-        var (actId, comp, world) = _random.Pick(options);
-        if (world.Event is {} worldEv)
+        //SS220-actions-refactor begin
+        if (!HasCharge((uid, component)))
         {
-            worldEv.Target = args.ClickLocation;
-            worldEv.Entity = HasComp<EntityTargetActionComponent>(actId) ? args.Target : null;
+            return;
         }
 
-        _actions.PerformAction(args.User, (actId, comp), world.Event, predicted: false);
+        var (actId, comp, _) = _random.Pick(options);
+        if (!_actions.TryPerformAction(args.User, (actId, comp), args.Target, args.ClickLocation))
+        {
+            return;
+        }
+
+        UseCharge((uid, component));
         args.Handled = true;
+        //SS220-actions-refactor end
     }
 
     private List<Entity<ActionComponent, T>> GetValidActions<T>(List<EntityUid>? actions, bool canReach = true) where T: Component
@@ -151,16 +169,22 @@ public sealed class ActionOnInteractSystem : EntitySystem
         return valid;
     }
 
-    private bool TryUseCharge(Entity<ActionOnInteractComponent> ent)
+    //SS220-actions-refactor begin
+    private bool HasCharge(Entity<ActionOnInteractComponent> ent)
     {
-        if (!ent.Comp.RequiresCharge)
-            return true;
-
-        Entity<LimitedChargesComponent?> charges = ent.Owner;
-        if (_charges.IsEmpty(charges))
-            return false;
-
-        _charges.TryUseCharge(charges);
-        return true;
+        return !ent.Comp.RequiresCharge || !_charges.IsEmpty(ent.Owner);
     }
+
+    /// <summary>
+    /// The item's own charge is spent when the interaction is accepted, including delayed actions.
+    /// Rejected interactions do not use a charge.
+    /// </summary>
+    private void UseCharge(Entity<ActionOnInteractComponent> ent)
+    {
+        if (ent.Comp.RequiresCharge && !TerminatingOrDeleted(ent.Owner))
+        {
+            _charges.TryUseCharge(ent.Owner);
+        }
+    }
+    //SS220-actions-refactor end
 }

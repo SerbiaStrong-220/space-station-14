@@ -1,4 +1,5 @@
-﻿using Content.Shared.Eye.Blinding.Systems;
+using Content.Shared.Eye.Blinding.Components;
+using Content.Shared.Eye.Blinding.Systems;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.EntityEffects.Effects.Body;
@@ -13,9 +14,24 @@ public sealed partial class EyeDamageEntityEffectSystem : EntityEffectSystem<Met
 
     protected override void Effect(Entity<MetaDataComponent> entity, ref EntityEffectEvent<EyeDamage> args)
     {
-        var amount = (int) Math.Floor(args.Effect.Amount * args.Scale);
-        _blindable.AdjustEyeDamage(entity.Owner, amount);
+        EffectWithResult(entity, ref args); //SS220-actions-refactor
     }
+
+    //SS220-actions-refactor begin
+    /// <inheritdoc/>
+    protected override EntityEffectResult EffectWithResult(Entity<MetaDataComponent> entity, ref EntityEffectEvent<EyeDamage> args)
+    {
+        var amount = (int) Math.Floor(args.Effect.Amount * args.Scale);
+        if (amount == 0 || !TryComp<BlindableComponent>(entity, out var blindable))
+            return EntityEffectResult.NotApplied;
+
+        var previousDamage = blindable.EyeDamage;
+        _blindable.AdjustEyeDamage((entity.Owner, blindable), amount);
+
+        // Updating eyesight raises events even when clamping leaves the damage unchanged.
+        return blindable.EyeDamage != previousDamage ? EntityEffectResult.Applied : EntityEffectResult.Unconfirmed;
+    }
+    //SS220-actions-refactor end
 }
 
 /// <inheritdoc cref="EntityEffect"/>

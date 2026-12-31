@@ -60,6 +60,14 @@ public sealed class NestedEffectSystem : EntityEffectSystem<TransformComponent, 
 
     protected override void Effect(Entity<TransformComponent> ent, ref EntityEffectEvent<NestedEffect> args)
     {
-        _effects.TryApplyEffect(ent, args.Effect.Proto, args.Scale, args.User);
+        EffectWithResult(ent, ref args); //SS220-actions-refactor
     }
+
+    //SS220-actions-refactor begin
+    /// <inheritdoc/>
+    protected override EntityEffectResult EffectWithResult(Entity<TransformComponent> ent, ref EntityEffectEvent<NestedEffect> args)
+    {
+        return _effects.ApplyCheckedEffect(ent, args.Effect.Proto, args.Scale, args.User);
+    }
+    //SS220-actions-refactor end
 }

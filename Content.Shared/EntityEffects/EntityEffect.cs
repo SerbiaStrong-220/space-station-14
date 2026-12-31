@@ -10,7 +10,10 @@ namespace Content.Shared.EntityEffects;
 [ImplicitDataDefinitionForInheritors]
 public abstract partial class EntityEffect
 {
-    public abstract void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user);
+    //SS220-actions-refactor begin
+    /// <summary>Raises this effect and reports the result of its handlers.</summary>
+    public abstract EntityEffectResult RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user);
+    //SS220-actions-refactor end
 
     [DataField]
     public EntityCondition[]? Conditions;
@@ -52,11 +55,11 @@ public abstract partial class EntityEffect
 /// <typeparam name="T">The Condition wer are raising.</typeparam>
 public abstract partial class EntityEffectBase<T> : EntityEffect where T : EntityEffectBase<T>
 {
-    public override void RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user)
+    public override EntityEffectResult RaiseEvent(EntityUid target, IEntityEffectRaiser raiser, float scale, EntityUid? user) //SS220-actions-refactor
     {
         if (this is not T type)
-            return;
+            return EntityEffectResult.NotApplied; //SS220-actions-refactor
 
-        raiser.RaiseEffectEvent(target, type, scale, user);
+        return raiser.RaiseEffectEvent(target, type, scale, user); //SS220-actions-refactor
     }
 }

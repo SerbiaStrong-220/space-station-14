@@ -21,7 +21,7 @@ public abstract class SharedChargesSystem : EntitySystem
 
         SubscribeLocalEvent<LimitedChargesComponent, ExaminedEvent>(OnExamine);
         SubscribeLocalEvent<LimitedChargesComponent, RejuvenateEvent>(OnRejuvenate);
-        SubscribeLocalEvent<LimitedChargesComponent, ActionAttemptEvent>(OnChargesAttempt);
+        SubscribeLocalEvent<LimitedChargesComponent, ActionValidateEvent>(OnChargesValidate); //SS220-actions-refactor
         SubscribeLocalEvent<LimitedChargesComponent, MapInitEvent>(OnChargesMapInit);
         SubscribeLocalEvent<LimitedChargesComponent, ActionPerformedEvent>(OnChargesPerformed);
     }
@@ -54,18 +54,21 @@ public abstract class SharedChargesSystem : EntitySystem
         ResetCharges(ent.AsNullable());
     }
 
-    private void OnChargesAttempt(Entity<LimitedChargesComponent> ent, ref ActionAttemptEvent args)
+    //SS220-actions-refactor begin
+    private void OnChargesValidate(Entity<LimitedChargesComponent> ent, ref ActionValidateEvent args)
     {
-        if (args.Cancelled)
+        if (args.Invalid)
+        {
             return;
+        }
 
         var charges = GetCurrentCharges((ent.Owner, ent.Comp, null));
-
         if (charges <= 0)
         {
-            args.Cancelled = true;
+            args.Invalid = true;
         }
     }
+    //SS220-actions-refactor end
 
     private void OnChargesPerformed(Entity<LimitedChargesComponent> ent, ref ActionPerformedEvent args)
     {

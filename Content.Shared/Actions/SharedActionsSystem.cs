@@ -7,10 +7,13 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Item;
 using Content.Shared.Mind;
 using Content.Shared.Rejuvenate;
+using Content.Shared.SS220.Actions;
 using Content.Shared.Toggleable;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -33,6 +36,11 @@ public abstract partial class SharedActionsSystem : EntitySystem
     [Dependency] private   readonly SharedInteractionSystem _interaction = default!;
     [Dependency] private   readonly SharedTransformSystem _transform = default!;
     [Dependency] private   readonly SharedDoAfterSystem _doAfter = default!;
+    //SS220-actions-refactor begin
+    [Dependency] private ActionTimelineSystem _actionTimeline = default!;
+    [Dependency] private ActionRequirementsSystem _actionRequirements = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    //SS220-actions-refactor end
 
     [Dependency] private readonly EntityQuery<ActionComponent> _actionQuery = default!;
     [Dependency] private readonly EntityQuery<ActionsComponent> _actionsQuery = default!;
@@ -42,6 +50,7 @@ public abstract partial class SharedActionsSystem : EntitySystem
     {
         base.Initialize();
         InitializeActionDoAfter();
+        SubscribeLocalEvent<ActionTimelinePerformEvent>(OnTimelinePerform); //SS220-actions-refactor
 
         SubscribeLocalEvent<ActionComponent, MapInitEvent>(OnActionMapInit);
 
@@ -59,7 +68,6 @@ public abstract partial class SharedActionsSystem : EntitySystem
         SubscribeLocalEvent<ActionsComponent, ComponentGetState>(OnGetState);
 
         SubscribeLocalEvent<ActionComponent, ActionValidateEvent>(OnValidate);
-        SubscribeLocalEvent<InstantActionComponent, ActionValidateEvent>(OnInstantValidate);
         SubscribeLocalEvent<EntityTargetActionComponent, ActionValidateEvent>(OnEntityValidate);
         SubscribeLocalEvent<WorldTargetActionComponent, ActionValidateEvent>(OnWorldValidate);
 
@@ -268,158 +276,294 @@ public abstract partial class SharedActionsSystem : EntitySystem
         TryPerformAction(ev, user);
     }
 
+    //SS220-actions-refactor begin
     /// <summary>
-    /// <see cref="OnActionRequest"/>
+    /// Attempts an action on behalf of a trusted system, including actions supplied by items
+    /// which are not granted to the performer. Validates enabled state, cooldown, requirements
+    /// and targets, and starts any configured DoAfter or timeline.
     /// </summary>
-    /// <param name="ev">The Request Perform Action Event</param>
-    /// <param name="user">The user/performer of the action</param>
-    /// <param name="skipDoActionRequest">Should this skip the initial doaction request?</param>
-    private bool TryPerformAction(RequestPerformActionEvent ev, EntityUid user, bool skipDoActionRequest = false)
+    /// <returns>True if the action was accepted for delayed execution or performed successfully.</returns>
+    public bool TryPerformAction(
+        EntityUid performer,
+        Entity<ActionComponent> action,
+        EntityUid? target = null,
+        EntityCoordinates? coordinates = null,
+        bool predicted = false)
     {
-        if (!_actionsQuery.TryComp(user, out var component))
-            return false;
-
-        var actionEnt = GetEntity(ev.Action);
-
-        if (!TryComp(actionEnt, out MetaDataComponent? metaData))
-            return false;
-
-        var name = Name(actionEnt, metaData);
-
-        // Does the user actually have the requested action?
-        if (!component.Actions.Contains(actionEnt))
+        if (TerminatingOrDeleted(performer) || TerminatingOrDeleted(action.Owner) ||
+            (target is { } targetUid && TerminatingOrDeleted(targetUid)))
         {
-            _adminLogger.Add(LogType.Action,
-                $"{ToPrettyString(user):user} attempted to perform an action that they do not have: {name}.");
             return false;
         }
 
-        if (GetAction(actionEnt) is not {} action)
-            return false;
+        RequestPerformActionEvent request;
+        var netAction = GetNetEntity(action);
+        if (HasComp<WorldTargetActionComponent>(action))
+        {
+            if (coordinates == null && target is { } entity)
+            {
+                coordinates = Transform(entity).Coordinates;
+            }
 
-        DebugTools.Assert(action.Comp.AttachedEntity == user);
-        if (!action.Comp.Enabled)
-            return false;
+            if (coordinates is not { } position || !position.IsValid(EntityManager))
+                return false;
 
-        var curTime = GameTiming.CurTime;
-        if (IsCooldownActive(action, curTime))
-            return false;
+            if (!float.IsFinite(position.Position.X) || !float.IsFinite(position.Position.Y))
+                return false;
 
-        // check for action use prevention
-        var attemptEv = new ActionAttemptEvent(user);
-        RaiseLocalEvent(action, ref attemptEv);
-        if (attemptEv.Cancelled)
-            return false;
+            var netTarget = HasComp<EntityTargetActionComponent>(action) ? GetNetEntity(target) : null;
+            request = new RequestPerformActionEvent(netAction, netTarget, GetNetCoordinates(position));
+        }
+        else if (HasComp<EntityTargetActionComponent>(action))
+        {
+            if (target is not { } entity)
+            {
+                return false;
+            }
 
-        // Validate request by checking action blockers and the like
+            request = new RequestPerformActionEvent(netAction, GetNetEntity(entity));
+        }
+        else
+        {
+            if (!HasComp<InstantActionComponent>(action))
+            {
+                return false;
+            }
+
+            request = new RequestPerformActionEvent(netAction);
+        }
+
+        return TryPerformAction(request, performer, requireOwned: false, predicted: predicted);
+    }
+
+    /// <summary>
+    /// Validates a request before the initial attempt and again at delayed execution.
+    /// Ownership is mandatory for client requests; only trusted system callers may waive it.
+    /// </summary>
+    private bool TryPerformAction(
+        RequestPerformActionEvent ev,
+        EntityUid user,
+        bool skipDoActionRequest = false,
+        bool skipTimeline = false,
+        bool requireOwned = true,
+        bool predicted = true)
+    {
+        if (TerminatingOrDeleted(user) ||
+            !TryGetEntity(ev.Action, out var actionEnt) ||
+            GetAction(actionEnt, logError: false) is not { } action ||
+            TerminatingOrDeleted(action.Owner))
+        {
+            return false;
+        }
+
+        _actionsQuery.TryComp(user, out var component);
+        if (requireOwned && (component == null || !component.Actions.Contains(action.Owner) || action.Comp.AttachedEntity != user))
+        {
+            _adminLogger.Add(LogType.Action,
+                $"{ToPrettyString(user):user} attempted to perform an action that they do not have: {Name(action):action}.");
+            return false;
+        }
+
+        if (action.Comp.AttachedEntity is { } owner && owner != user ||
+            !action.Comp.Enabled || action.Comp.ClientExclusive ||
+            IsCooldownActive(action, GameTiming.CurTime))
+        {
+            return false;
+        }
+
+        // Repeating DoAfters and a separate timeline would both schedule the next use.
+        if (!skipTimeline && HasComp<ActionTimelineComponent>(action))
+        {
+            if (HasComp<ActiveActionTimelineComponent>(user))
+                return false;
+
+            if (TryComp<DoAfterArgsComponent>(action, out var repeating) && repeating.Repeat)
+                return false;
+        }
+
+        // Validate on every phase. This event must not have stateful confirmation side effects.
         var provider = action.Comp.Container ?? user;
-        var validateEv = new ActionValidateEvent()
+        if (TerminatingOrDeleted(provider))
+            return false;
+
+        // A delayed action supplied by an ungranted item requires continued possession.
+        // Immediate interactions are validated by their caller.
+        if (!requireOwned && provider != user && HasComp<ItemComponent>(provider) &&
+            (HasComp<ActionTimelineComponent>(action) || HasComp<DoAfterArgsComponent>(action)) &&
+            !_hands.IsHolding(user, provider))
+        {
+            return false;
+        }
+
+        var validateEv = new ActionValidateEvent
         {
             Input = ev,
             User = user,
-            Provider = provider
+            Provider = provider,
+            ServerOnly = !predicted || skipTimeline,
         };
         RaiseLocalEvent(action, ref validateEv);
         if (validateEv.Invalid)
-            return false;
-
-        if (TryComp<DoAfterArgsComponent>(action, out var actionDoAfterComp) && TryComp<DoAfterComponent>(user, out var performerDoAfterComp) && !skipDoActionRequest)
         {
-            return TryStartActionDoAfter((action, actionDoAfterComp), (user, performerDoAfterComp), action.Comp.UseDelay, ev);
+            return false;
         }
 
-        // All checks passed. Perform the action!
-        PerformAction((user, component), action);
-        return true;
+        // Attempt handlers are allowed to change action state (e.g. confirmation).
+        // Repeating them after a delay would require confirming an already accepted action again.
+        if (!skipDoActionRequest && !skipTimeline)
+        {
+            var attemptEv = new ActionAttemptEvent(user);
+            RaiseLocalEvent(action, ref attemptEv);
+            if (attemptEv.Cancelled)
+            {
+                return false;
+            }
+        }
+
+        RotateTowardsActionTarget(user, action);
+
+        if (!skipDoActionRequest && TryComp<DoAfterArgsComponent>(action, out var actionDoAfterComp))
+        {
+            if (!TryComp<DoAfterComponent>(user, out var performerDoAfterComp))
+            {
+                return false;
+            }
+
+            return TryStartActionDoAfter((action, actionDoAfterComp), (user, performerDoAfterComp),
+                action.Comp.UseDelay, ev, requireOwned, predicted, provider);
+        }
+
+        if (!skipTimeline && TryComp<ActionTimelineComponent>(action, out var timeline))
+        {
+            return _actionTimeline.TryStart(user, (action, timeline), ev, requireOwned);
+        }
+
+        return TryExecuteAction((user, component), action, predicted: predicted && !skipTimeline, logExecution: true);
+    }
+
+    private void OnTimelinePerform(ref ActionTimelinePerformEvent ev)
+    {
+        if (!TryGetEntity(ev.Request.Action, out var actionEnt) || actionEnt != ev.Action ||
+            GetAction(actionEnt, logError: false) is not { } action ||
+            (action.Comp.Container ?? ev.Performer) != ev.Provider)
+        {
+            return;
+        }
+
+        ev.Succeeded = TryPerformAction(ev.Request, ev.Performer, skipDoActionRequest: true,
+            skipTimeline: true, requireOwned: ev.RequireOwned, predicted: false);
     }
 
     private void OnValidate(Entity<ActionComponent> ent, ref ActionValidateEvent args)
     {
-        if ((ent.Comp.CheckConsciousness && !_actionBlocker.CanConsciouslyPerformAction(args.User))
-            || (ent.Comp.CheckCanInteract && !_actionBlocker.CanInteract(args.User, null)))
+        if ((ent.Comp.CheckConsciousness && !_actionBlocker.CanConsciouslyPerformAction(args.User)) ||
+            (ent.Comp.CheckCanInteract && !_actionBlocker.CanInteract(args.User, null)))
+        {
             args.Invalid = true;
-    }
-
-    private void OnInstantValidate(Entity<InstantActionComponent> ent, ref ActionValidateEvent args)
-    {
-        _adminLogger.Add(LogType.Action,
-            $"{ToPrettyString(args.User):user} is performing the {Name(ent):action} action provided by {ToPrettyString(args.Provider):provider}.");
+        }
     }
 
     private void OnEntityValidate(Entity<EntityTargetActionComponent> ent, ref ActionValidateEvent args)
     {
-        // let WorldTargetAction handle it
-        if (ent.Comp.Event is not {} ev)
+        if (args.Invalid)
+        {
+            return;
+        }
+
+        // Let WorldTargetAction handle combined entity/world targeting.
+        if (ent.Comp.Event is not { } ev)
         {
             DebugTools.Assert(HasComp<WorldTargetActionComponent>(ent), $"Entity-world targeting action {ToPrettyString(ent)} requires WorldTargetActionComponent");
             return;
         }
 
-        if (args.Input.EntityTarget is not {} netTarget)
+        if (args.Input.EntityTarget is not { } netTarget ||
+            !TryGetEntity(netTarget, out var target) || target is not { } targetUid ||
+            !ValidateEntityTarget(args.User, targetUid, ent))
         {
             args.Invalid = true;
             return;
         }
 
-        var user = args.User;
-
-        var target = GetEntity(netTarget);
-
-        var targetWorldPos = _transform.GetWorldPosition(target);
-
-        if (ent.Comp.RotateOnUse)
-            _rotateToFace.TryFaceCoordinates(user, targetWorldPos);
-
-        if (!ValidateEntityTarget(user, target, ent))
-            return;
-
-        _adminLogger.Add(LogType.Action,
-            $"{ToPrettyString(user):user} is performing the {Name(ent):action} action (provided by {ToPrettyString(args.Provider):provider}) targeted at {ToPrettyString(target):target}.");
-
-        ev.Target = target;
+        ev.Target = targetUid;
     }
 
     private void OnWorldValidate(Entity<WorldTargetActionComponent> ent, ref ActionValidateEvent args)
     {
+        if (args.Invalid)
+        {
+            return;
+        }
+
         if (args.Input.EntityCoordinatesTarget is not { } netTarget)
         {
             args.Invalid = true;
             return;
         }
 
-        var user = args.User;
-        var target = GetCoordinates(netTarget);
-
-        if (ent.Comp.RotateOnUse)
-            _rotateToFace.TryFaceCoordinates(user, _transform.ToMapCoordinates(target).Position);
-
-        if (!ValidateWorldTarget(user, target, ent))
-            return;
-
-        // if the client specified an entity it needs to be valid
-        var targetEntity = GetEntity(args.Input.EntityTarget);
-        if (targetEntity != null && (
-            !TryComp<EntityTargetActionComponent>(ent, out var entTarget) ||
-            !ValidateEntityTarget(user, targetEntity.Value, (ent, entTarget))))
+        if (!float.IsFinite(netTarget.X) || !float.IsFinite(netTarget.Y))
         {
             args.Invalid = true;
             return;
         }
 
-        _adminLogger.Add(LogType.Action,
-            $"{ToPrettyString(user):user} is performing the {Name(ent):action} action (provided by {args.Provider}) targeting {targetEntity} at {target:target}.");
+        if (!TryGetEntity(netTarget.NetEntity, out var anchor) || TerminatingOrDeleted(anchor.Value))
+        {
+            args.Invalid = true;
+            return;
+        }
 
-        if (ent.Comp.Event is {} ev)
+        var target = new EntityCoordinates(anchor.Value, netTarget.Position);
+        if (!target.IsValid(EntityManager))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        var mapTarget = _transform.ToMapCoordinates(target);
+        if (!float.IsFinite(mapTarget.Position.X) || !float.IsFinite(mapTarget.Position.Y) ||
+            !ValidateWorldTarget(args.User, target, ent))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        EntityUid? targetEntity = null;
+        if (args.Input.EntityTarget is { } netEntity &&
+            (!TryGetEntity(netEntity, out targetEntity) || targetEntity is not { } entity ||
+             !TryComp<EntityTargetActionComponent>(ent, out var entTarget) ||
+             !ValidateEntityTarget(args.User, entity, (ent, entTarget))))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        if (ent.Comp.Event is { } ev)
         {
             ev.Target = target;
             ev.Entity = targetEntity;
         }
     }
 
+    private void RotateTowardsActionTarget(EntityUid user, Entity<ActionComponent> action)
+    {
+        if (TryComp<WorldTargetActionComponent>(action, out var world) &&
+            world.RotateOnUse && world.Event is { } worldEvent)
+        {
+            _rotateToFace.TryFaceCoordinates(user, _transform.ToMapCoordinates(worldEvent.Target).Position);
+        }
+        else if (TryComp<EntityTargetActionComponent>(action, out var entity) &&
+                 entity.RotateOnUse && entity.Event is { } entityEvent)
+        {
+            _rotateToFace.TryFaceCoordinates(user, _transform.GetWorldPosition(entityEvent.Target));
+        }
+    }
+    //SS220-actions-refactor end
+
     public bool ValidateEntityTarget(EntityUid user, EntityUid target, Entity<EntityTargetActionComponent> ent)
     {
         var (uid, comp) = ent;
-        if (!target.IsValid() || Deleted(target))
+        if (!target.IsValid() || TerminatingOrDeleted(target)) //SS220-actions-refactor
             return false;
 
         if (_whitelist.IsWhitelistFail(comp.Whitelist, target))
@@ -537,64 +681,141 @@ public abstract partial class SharedActionsSystem : EntitySystem
         }
     }
 
+    //SS220-actions-refactor begin
     /// <summary>
-    /// Perform an action, bypassing validation checks.
+    /// Forces immediate execution, bypassing action-system validation, confirmation and timeline.
+    /// Only use for deliberately forced actions (e.g. a system-enforced toggle), local-only actions,
+    /// or tests. Normal player, NPC and item interactions should use <see cref="TryPerformAction(EntityUid, Entity{ActionComponent}, EntityUid?, EntityCoordinates?, bool)"/>.
     /// </summary>
-    /// <param name="performer">The entity performing the action</param>
-    /// <param name="action">The action being performed</param>
-    /// <param name="actionEvent">An event override to perform. If null, uses <see cref="GetEvent"/></param>
-    /// <param name="predicted">If false, prevents playing the action's sound on the client</param>
+    /// <param name="performer">The entity performing the action.</param>
+    /// <param name="action">The action being performed.</param>
+    /// <param name="actionEvent">An event override to perform. If null, uses <see cref="GetEvent"/>.</param>
+    /// <param name="predicted">Whether the action sound is predicted by the client.</param>
     public void PerformAction(Entity<ActionsComponent?> performer, Entity<ActionComponent> action, BaseActionEvent? actionEvent = null, bool predicted = true)
     {
-        var handled = false;
+        TryExecuteAction(performer, action, actionEvent, predicted);
+    }
 
-        // Note that attached entity and attached container are allowed to be null here.
+    /// <summary>
+    /// Dispatches an already accepted action and updates cooldown, charges and other successful-action
+    /// listeners only if a handler reports success. Logs checked actions after successful execution.
+    /// </summary>
+    private bool TryExecuteAction(
+        Entity<ActionsComponent?> performer,
+        Entity<ActionComponent> action,
+        BaseActionEvent? actionEvent = null,
+        bool predicted = true,
+        bool logExecution = false)
+    {
+        if (TerminatingOrDeleted(performer.Owner) || TerminatingOrDeleted(action.Owner) ||
+            (action.Comp.ClientExclusive && (HasComp<ActionTimelineComponent>(action) || HasComp<ModularActionComponent>(action) ||
+                                             HasComp<ActionRequirementsComponent>(action))))
+        {
+            return false;
+        }
+
+        // Attached entity and container may be null for system-provided actions.
         if (action.Comp.AttachedEntity != null && action.Comp.AttachedEntity != performer)
         {
             Log.Error($"{ToPrettyString(performer)} is attempting to perform an action {ToPrettyString(action)} that is attached to another entity {ToPrettyString(action.Comp.AttachedEntity)}");
-            return;
+            return false;
         }
 
         actionEvent ??= GetEvent(action);
 
-        if (actionEvent is not {} ev)
-            return;
+        if (actionEvent is not { } ev)
+        {
+            return false;
+        }
 
-        ev.Performer = performer;
-
-        // This here is required because of client-side prediction (RaisePredictiveEvent results in event re-use).
+        // Required because client-side prediction results in event reuse.
         ev.Handled = false;
         var target = performer.Owner;
         ev.Performer = performer;
         ev.Action = action;
+        var provider = action.Comp.Container ?? performer.Owner;
 
-        // TODO: This is where we'd add support for event lists
-        if (!action.Comp.RaiseOnUser && action.Comp.Container is {} container && !_mindQuery.HasComp(container))
+        if (!action.Comp.RaiseOnUser && action.Comp.Container is { } container && !_mindQuery.HasComp(container))
+        {
             target = container;
+        }
 
         if (action.Comp.RaiseOnAction)
+        {
             target = action;
+        }
 
+        // Capture diagnostics before processing an effect which could delete its target.
+        var actionName = logExecution && _adminLogger.Enabled ? Name(action) : null;
+        var targetName = actionName == null
+            ? null
+            : ev switch
+            {
+                EntityTargetActionEvent entity => ToPrettyString(entity.Target),
+                WorldTargetActionEvent world => ToPrettyString(world.Entity),
+                _ => null,
+            };
+
+        var performerName = actionName == null ? null : ToPrettyString(performer);
+        EntityStringRepresentation? providerName = actionName == null ? null : ToPrettyString(provider);
+        MapCoordinates? targetCoordinates = actionName != null && ev is WorldTargetActionEvent worldBefore
+            ? _transform.ToMapCoordinates(worldBefore.Target)
+            : null;
+
+        // The handler may delete its own action. Preserve the accepted cost independently of that entity.
+        var staminaCost = TryComp<ActionRequirementsComponent>(action, out var requirements) ? requirements.StaminaCost : 0f;
         RaiseLocalEvent(target, (object) ev, broadcast: true);
-        handled = ev.Handled;
+        if (!ev.Handled)
+        {
+            return false;
+        }
 
-        if (!handled)
-            return; // no interaction occurred.
+        _actionRequirements.CompleteCost(performer, staminaCost);
 
-        // play sound, start cooldown
+        if (actionName != null)
+        {
+            if (targetCoordinates is { } coordinates)
+            {
+                _adminLogger.Add(LogType.Action,
+                    $"{performerName:user} performed the {actionName:action} action (provided by {providerName:provider}) targeting {targetName:target} at {coordinates:coordinates}.");
+            }
+            else if (ev is EntityTargetActionEvent)
+            {
+                _adminLogger.Add(LogType.Action,
+                    $"{performerName:user} performed the {actionName:action} action (provided by {providerName:provider}) targeted at {targetName:target}.");
+            }
+            else
+            {
+                _adminLogger.Add(LogType.Action,
+                    $"{performerName:user} performed the {actionName:action} action provided by {providerName:provider}.");
+            }
+        }
+
+        if (TerminatingOrDeleted(action.Owner) || !_actionQuery.TryComp(action.Owner, out var current) ||
+            !ReferenceEquals(current, action.Comp))
+        {
+            return true;
+        }
+
         if (ev.Toggle)
+        {
             SetToggled((action, action), !action.Comp.Toggled);
+        }
 
-        _audio.PlayPredicted(action.Comp.Sound, performer, predicted ? performer : null);
+        if (!TerminatingOrDeleted(performer.Owner))
+        {
+            _audio.PlayPredicted(action.Comp.Sound, performer, predicted && !HasComp<ModularActionComponent>(action) ? performer : null);
+        }
 
         RemoveCooldown((action, action));
         StartUseDelay((action, action));
-
         UpdateAction(action);
 
         var performed = new ActionPerformedEvent(performer);
         RaiseLocalEvent(action, ref performed);
+        return true;
     }
+    //SS220-actions-refactor end
     #endregion
 
     #region AddRemoveActions
