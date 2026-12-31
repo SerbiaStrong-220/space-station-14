@@ -388,9 +388,10 @@ public sealed partial class PolymorphSystem : EntitySystem
         {
             if (_inventory.TryGetContainerSlotEnumerator(uid, out var enumerator))
             {
+                var forceUnequip = component.Configuration.ForceUnequipOnRevert; //SS220-geras-headwear
                 while (enumerator.MoveNext(out var slot))
                 {
-                    _inventory.TryUnequip(uid, slot.ID, silent: true, force: true); //SS220-geras-headwear
+                    _inventory.TryUnequip(uid, slot.ID, silent: forceUnequip, force: forceUnequip); //SS220-geras-headwear
                 }
             }
 
