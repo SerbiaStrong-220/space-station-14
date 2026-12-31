@@ -5,9 +5,9 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: SS220HumanMaleScream # SS220-human-emote-sounds
+      collection: SS220HumanMaleScream # SS220-port-human-emote-sounds
     Laugh:
-      collection: SS220HumanMaleLaugh # SS220-human-emote-sounds
+      collection: SS220HumanMaleLaugh # SS220-port-human-emote-sounds
 #   Giggle:
 #     collection: MaleLaugh
     Giggle: # SS220 Giggle emote
@@ -27,17 +27,17 @@
     RobotBeep:
       collection: RobotBeeps
     Yawn:
-      collection: SS220HumanMaleYawn # SS220-human-emote-sounds
+      collection: SS220HumanMaleYawn # SS220-port-human-emote-sounds
     Snore:
       collection: Snores
     Honk:
       collection: BikeHorn
     Sigh:
-      collection: SS220HumanMaleSigh # SS220-human-emote-sounds
+      collection: SS220HumanMaleSigh # SS220-port-human-emote-sounds
     Crying:
-      collection: SS220HumanMaleCry # SS220-human-emote-sounds
+      collection: SS220HumanMaleCry # SS220-port-human-emote-sounds
     Whistle:
-      collection: SS220HumanWhistle # SS220-human-emote-sounds
+      collection: SS220HumanWhistle # SS220-port-human-emote-sounds
     Fart: #SS220 Fard emote :DD
       collection: Fart
       params:
@@ -67,9 +67,9 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: SS220HumanFemaleScream # SS220-human-emote-sounds
+      collection: SS220HumanFemaleScream # SS220-port-human-emote-sounds
     Laugh:
-      collection: SS220HumanFemaleLaugh # SS220-human-emote-sounds
+      collection: SS220HumanFemaleLaugh # SS220-port-human-emote-sounds
 #   Giggle:
 #     collection: FemaleLaugh
     Giggle: # SS220 Giggle emote
@@ -89,17 +89,17 @@
     RobotBeep:
       collection: RobotBeeps
     Yawn:
-      collection: SS220HumanFemaleYawn # SS220-human-emote-sounds
+      collection: SS220HumanFemaleYawn # SS220-port-human-emote-sounds
     Snore:
       collection: Snores
     Honk:
       collection: CluwneHorn
     Sigh:
-      collection: SS220HumanFemaleSigh # SS220-human-emote-sounds
+      collection: SS220HumanFemaleSigh # SS220-port-human-emote-sounds
     Crying:
-      collection: SS220HumanFemaleCry # SS220-human-emote-sounds
+      collection: SS220HumanFemaleCry # SS220-port-human-emote-sounds
     Whistle:
-      collection: SS220HumanWhistle # SS220-human-emote-sounds
+      collection: SS220HumanWhistle # SS220-port-human-emote-sounds
     Fart: # SS220 Fard emote :DD
       collection: Fart
       params:
@@ -558,8 +558,10 @@
   params:
     variation: 0.125
   sounds:
-    Sneeze: # SS220-moth-sneeze
+    # SS220-port-human-emote-sounds begin
+    Sneeze:
       collection: SS220MothSneeze
+    # SS220-port-human-emote-sounds end
     Buzz:
       path: /Audio/Voice/Moth/moth_scream.ogg
     Scream:
