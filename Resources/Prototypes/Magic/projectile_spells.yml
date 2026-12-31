@@ -12,13 +12,13 @@
     castRune: SS220SpellCastRune
     frames:
     - at: 0
-      visual: EffectSparks
       spriteOffset: 0, 0.12
       spriteMotionDuration: 0.3
     - at: 0.15
       speech: action-speech-spell-fireball
     - at: 0.35
       performAction: true
+      visual: SS220SpellCastImpact
   - type: ModularAction
     positionEffects:
     - projectile: ProjectileFireball

@@ -6,13 +6,35 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: Structures/Magic/Cult/rune.rsi
+    sprite: SS220/Effects/Magic/cast_rune.rsi
     drawdepth: FloorTiles
     noRot: true
     layers:
-    - state: cult2
+    - state: sun
       shader: unshaded
-      color: "#FFAA66"
+      color: "#eea911"
+    - state: medium_circle
+      shader: unshaded
+      color: "#fdda5d"
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: SS220SpellCastImpact
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1.6
+  - type: Sprite
+    sprite: SS220/Effects/Magic/cast_impact.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: wave_up
+      shader: unshaded
+      color: "#eea911"
   - type: Tag
     tags:
     - HideContextMenu
