@@ -6,6 +6,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.Emoting.Systems;
 using Content.Server.Speech.EntitySystems;
 using Content.Shared.Anomaly.Components;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Armor;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Cloning.Events;
@@ -155,7 +156,7 @@ namespace Content.Server.Zombies
 
                 comp.NextTick = curTime;
 
-                if (_mobState.IsDead(uid, mobState))
+                if (_mobState.IsDead(uid, mobState) || IsBurning(uid)) //SS220-zombie-fire-counterplay
                     continue;
 
                 var multiplier = _mobState.IsCritical(uid, mobState)
@@ -269,7 +270,10 @@ namespace Content.Server.Zombies
 
                 if (_mobState.IsAlive(uid, mobState))
                 {
-                    _damageable.TryChangeDamage(args.User, entity.Comp.HealingOnBite, true, false);
+                    //SS220-zombie-fire-counterplay begin
+                    if (!IsBurning(args.User))
+                        _damageable.TryChangeDamage(args.User, entity.Comp.HealingOnBite, true, false);
+                    //SS220-zombie-fire-counterplay end
 
                     // If we cannot infect the living target, the zed will just heal itself.
                     if (HasComp<ZombieImmuneComponent>(uid) || cannotSpread || !_random.Prob(GetZombieInfectionChance(uid, entity.Comp)))
@@ -287,10 +291,20 @@ namespace Content.Server.Zombies
                     ZombifyEntity(uid);
                     args.Handled = true;
 
-                    _damageable.TryChangeDamage(entity.Owner, entity.Comp.HealingOnBite, true, false);
+                    //SS220-zombie-fire-counterplay begin
+                    if (!IsBurning(entity.Owner))
+                        _damageable.TryChangeDamage(entity.Owner, entity.Comp.HealingOnBite, true, false);
+                    //SS220-zombie-fire-counterplay end
                 }
             }
         }
+
+        //SS220-zombie-fire-counterplay begin
+        private bool IsBurning(EntityUid uid)
+        {
+            return TryComp<FlammableComponent>(uid, out var flammable) && flammable.OnFire;
+        }
+        //SS220-zombie-fire-counterplay end
 
         /// <summary>
         ///     This is the function to call if you want to unzombify an entity.
