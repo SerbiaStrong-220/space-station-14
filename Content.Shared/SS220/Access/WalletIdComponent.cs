@@ -8,7 +8,7 @@ namespace Content.Shared.SS220.Access;
 /// Presents the first ID card in the wallet's storage.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState]
+[AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class WalletIdComponent : Component
 {
     /// <summary>
