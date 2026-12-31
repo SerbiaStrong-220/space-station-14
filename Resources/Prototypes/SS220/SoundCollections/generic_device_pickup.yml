@@ -1,4 +1,4 @@
-﻿- type: soundCollection
+- type: soundCollection
   id: GenericDevicePickup
   files:
   - /Audio/SS220/Items/GenericDevice/generic_device_pickup1.ogg
@@ -6,3 +6,26 @@
   - /Audio/SS220/Items/GenericDevice/generic_device_pickup3.ogg
   - /Audio/SS220/Items/GenericDevice/generic_device_pickup4.ogg
   - /Audio/SS220/Items/GenericDevice/generic_device_pickup5.ogg
+
+- type: soundCollection
+  id: DoorRemotePickup
+  files:
+  - /Audio/SS220/Items/GenericDevice/door_remote_pick_up1.ogg
+
+- type: soundCollection
+  id: DoorRemoteDrop
+  files:
+  - /Audio/SS220/Items/GenericDevice/door_remote_drop1.ogg
+
+- type: soundCollection
+  id: DoorRemoteSwitch
+  files:
+  - /Audio/SS220/Items/GenericDevice/door_remote_switch1.ogg
+  - /Audio/SS220/Items/GenericDevice/door_remote_switch2.ogg
+  - /Audio/SS220/Items/GenericDevice/door_remote_switch3.ogg
+
+- type: soundCollection
+  id: DoorRemoteAction
+  files:
+  - /Audio/SS220/Items/GenericDevice/door_remote_action1.ogg
+  - /Audio/SS220/Items/GenericDevice/door_remote_action2.ogg
