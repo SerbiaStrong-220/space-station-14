@@ -288,9 +288,9 @@
   description: A bad omen.
   components:
   - type: Sprite
-    sprite: Clothing/OuterClothing/Misc/plaguedoctorsuit.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/plaguedoctorsuit.rsi # SS220-plague-resprite
   - type: Clothing
-    sprite: Clothing/OuterClothing/Misc/plaguedoctorsuit.rsi
+    sprite: SS220/Clothing/OuterClothing/Misc/plaguedoctorsuit.rsi # SS220-plague-resprite
 
 - type: entity
   parent: ClothingOuterBase
