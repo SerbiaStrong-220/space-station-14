@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Threading;
+using Content.Client.Ghost;
 using Content.Client.SS220.Sponsors;
 using Content.Shared.Ghost;
 using Content.Shared.SS220.CCVars;
@@ -40,6 +41,8 @@ public sealed partial class GhostThemeSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<GhostThemeComponent, AfterAutoHandleStateEvent>(OnThemeChanged);
+        SubscribeLocalEvent<GhostComponent, AfterAutoHandleStateEvent>(OnGhostState,
+            after: [typeof(GhostSystem)]);
         SubscribeLocalEvent<GhostThemeComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<GhostThemeComponent, ComponentShutdown>(OnThemeRemoved);
         SubscribeNetworkEvent<OpenGhostThemeWindowEvent>(OnOpenWindow);
@@ -162,6 +165,26 @@ public sealed partial class GhostThemeSystem : EntitySystem
         ApplyTheme(ent, ent.Comp.Theme);
     }
 
+    private void OnGhostState(Entity<GhostComponent> ghost, ref AfterAutoHandleStateEvent args)
+    {
+        if (!TryComp<GhostThemeComponent>(ghost, out var theme) ||
+            !TryComp<SpriteComponent>(ghost, out var sprite))
+            return;
+
+        if (!_sprites.LayerMapTryGet((ghost.Owner, sprite), CustomLayer, out var custom, false))
+        {
+            // The component states may arrive in either order when a ghost first enters PVS.
+            if (theme.Theme != GhostThemePrototype.Default)
+                ApplyTheme(ghost, theme.Theme);
+
+            return;
+        }
+
+        // GhostSystem restores body visibility first. Retain the selected body layer only.
+        _sprites.LayerSetVisible((ghost.Owner, sprite), OriginalLayer, false);
+        _sprites.LayerSetVisible((ghost.Owner, sprite), custom, ghost.Comp.BodyVisible);
+    }
+
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (!args.WasModified<GhostThemePrototype>())
@@ -231,14 +254,5 @@ public sealed partial class GhostThemeSystem : EntitySystem
         }
 
         return (_sprites.RsiStateLike(theme.Sprite), sprite.Color * theme.Color);
-    }
-
-    /// <summary>
-    /// Keeps the original ghost layer hidden when body visibility is restored with a custom theme.
-    /// </summary>
-    public void RestoreLayerVisibility(Entity<SpriteComponent?> ent)
-    {
-        if (_sprites.LayerMapTryGet(ent, CustomLayer, out _, false))
-            _sprites.LayerSetVisible(ent, OriginalLayer, false);
     }
 }

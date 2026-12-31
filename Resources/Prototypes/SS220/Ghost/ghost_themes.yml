@@ -72,6 +72,7 @@
 - type: ghostTheme
   id: GhostDuck
   name: ss220-ghost-duck
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Animals/duck.rsi
@@ -80,6 +81,7 @@
 - type: ghostTheme
   id: GhostFrog
   name: ss220-ghost-frog
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Animals/frog.rsi
@@ -88,6 +90,7 @@
 - type: ghostTheme
   id: GhostHamster
   name: ss220-ghost-hamster
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Animals/hamster.rsi
@@ -238,72 +241,18 @@
     state: running
 
 - type: ghostTheme
-  id: GhostTesla
-  name: ss220-ghost-tesla
-  requiredTier: GoldenShlopa
-  sprite:
-    sprite: Structures/Power/Generation/Tesla/energy_miniball.rsi
-    state: tesla_projectile
-
-- type: ghostTheme
-  id: GhostSingularity
-  name: ss220-ghost-singularity
-  requiredTier: CriticalMassShlopa
-  sprite:
-    sprite: Structures/Power/Generation/Singularity/singularity_1.rsi
-    state: singularity_1
-
-- type: ghostTheme
-  id: GhostBluespaceRift
-  name: ss220-ghost-bluespace-rift
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: SS220/Effects/portal.rsi
-    state: portal-blue
-
-- type: ghostTheme
-  id: GhostFloraAnomaly
-  name: ss220-ghost-flora-anomaly
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: Structures/Specific/Anomalies/flora_anom.rsi
-    state: anom
-
-- type: ghostTheme
   id: GhostHonkbot
   name: ss220-ghost-honkbot
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Silicon/Bots/honkbot.rsi
     state: honkbot
 
 - type: ghostTheme
-  id: GhostFloatingSkull
-  name: ss220-ghost-floating-skull
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: SS220/Objects/Misc/small_skull.rsi
-    state: skull_icon
-
-- type: ghostTheme
-  id: GhostCultLantern
-  name: ss220-ghost-cult-lantern
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: SS220/Objects/CultYogg/CorruptedItems/lantern_cult.rsi
-    state: lantern-on
-
-- type: ghostTheme
-  id: GhostPlushShark
-  name: ss220-ghost-plush-shark
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: Objects/Fun/Plushies/shark.rsi
-    state: blue
-
-- type: ghostTheme
   id: GhostMothroach
   name: ss220-ghost-mothroach
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Animals/mothroach/mothroach.rsi
@@ -312,30 +261,16 @@
 - type: ghostTheme
   id: GhostRainbowSlime
   name: ss220-ghost-rainbow-slime
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: Mobs/Aliens/slimes.rsi
     state: rainbow_baby_slime
 
 - type: ghostTheme
-  id: GhostFire
-  name: ss220-ghost-fire
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: Effects/fire.rsi
-    state: fire
-
-- type: ghostTheme
-  id: GhostRepairDrone
-  name: ss220-ghost-repair-drone
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: Mobs/Silicon/drone.rsi
-    state: drone
-
-- type: ghostTheme
   id: GhostCleanbot
   name: ss220-ghost-cleanbot
+  requiredTier: Shlopa
   color: "#FFFFFFAA"
   sprite:
     sprite: SS220/Mobs/Silicon/Bots/cleanbot.rsi
