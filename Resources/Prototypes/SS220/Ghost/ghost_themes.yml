@@ -178,15 +178,6 @@
     state: spacesnail
 
 - type: ghostTheme
-  id: GhostSpaceLizard
-  name: ss220-ghost-spacelizard
-  requiredTier: BigShlopa
-  color: "#FFFFFFAA"
-  sprite:
-    sprite: Mobs/Animals/lizard.rsi
-    state: space
-
-- type: ghostTheme
   id: GhostVespia
   name: ss220-ghost-vespia
   requiredTier: HugeShlopa

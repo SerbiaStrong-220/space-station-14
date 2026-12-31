@@ -32,7 +32,6 @@ ss220-ghost-bat = Летучая мышь
 ss220-ghost-butterfly = Бабочка
 ss220-ghost-raccoon = Енот
 ss220-ghost-spacesnail = Космоулитка
-ss220-ghost-spacelizard = Космоящерица
 ss220-ghost-vespia = Веспия
 ss220-ghost-roxi = Рокси
 ss220-ghost-watermelondog = Арбузака
