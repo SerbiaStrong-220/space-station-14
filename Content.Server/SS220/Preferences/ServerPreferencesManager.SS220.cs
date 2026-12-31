@@ -2,6 +2,7 @@
 
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Server.Chat.Managers;
 using Content.Shared.Preferences;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Network;
@@ -11,6 +12,7 @@ namespace Content.Server.Preferences.Managers;
 public sealed partial class ServerPreferencesManager
 {
     [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private IChatManager _chat = default!;
 
     // Accessed on the game thread. A write can outlive the session that submitted it.
     private readonly Dictionary<NetUserId, Task> _pendingCharacterWrites = new();
@@ -20,7 +22,7 @@ public sealed partial class ServerPreferencesManager
         _taskManager.BlockWaitOnTask(Task.WhenAll(_pendingCharacterWrites.Values));
     }
 
-    private async Task QueueCharacterWrite(NetUserId userId, Func<Task> write)
+    private async Task QueueCharacterWrite(NetUserId userId, PlayerPrefData data, Func<long, Task<bool>> write)
     {
         var previous = _pendingCharacterWrites.GetValueOrDefault(userId, Task.CompletedTask);
         var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -29,7 +31,14 @@ public sealed partial class ServerPreferencesManager
         try
         {
             await previous;
-            await write();
+            if (data.Superseded)
+                return;
+
+            // Use the last committed revision, including earlier writes queued by this session.
+            if (await write(data.CharacterRevision))
+                data.CharacterRevision++;
+            else
+                await ReloadAfterConflictAsync(userId, data);
         }
         finally
         {
@@ -39,6 +48,27 @@ public sealed partial class ServerPreferencesManager
 
             completion.SetResult();
         }
+    }
+
+    private async Task ReloadAfterConflictAsync(NetUserId userId, PlayerPrefData data)
+    {
+        // Never replay changes based on the old snapshot against a newer profile.
+        data.Superseded = true;
+        if (_cachedPlayerPrefs.GetValueOrDefault(userId) != data)
+            return;
+
+        var stored = await _db.GetPlayerPreferencesAsync(userId, default);
+        if (stored == null || _cachedPlayerPrefs.GetValueOrDefault(userId) != data ||
+            !_playerManager.TryGetSessionById(userId, out var session))
+            return;
+
+        _cachedPlayerPrefs[userId] = new PlayerPrefData
+        {
+            Prefs = ConvertPreferences(stored),
+            CharacterRevision = stored.CharacterRevision,
+        };
+        FinishLoad(session);
+        _chat.DispatchServerMessage(session, Loc.GetString("ss220-character-preferences-conflict"));
     }
 
     // Profile.Clone copies the dictionary, but validation mutates the role loadouts themselves.

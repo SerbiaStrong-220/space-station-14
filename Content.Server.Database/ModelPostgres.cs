@@ -36,6 +36,12 @@ namespace Content.Server.Database
         {
             base.OnModelCreating(modelBuilder);
 
+            //SS220-character-preferences begin
+            modelBuilder.Entity<Preference>()
+                .Property(p => p.CharacterRevision)
+                .HasDefaultValue(0L);
+            //SS220-character-preferences end
+
             // ReSharper disable StringLiteralTypo
             // Enforce that an address cannot be IPv6-mapped IPv4.
             // So that IPv4 addresses are consistent between separate-socket and dual-stack socket modes.

@@ -223,6 +223,9 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
+            if (!prefsData.AcceptsChanges(message.LoadedRevision)) //SS220-character-preferences
+                return;
+
             if (index < 0 || index >= GetMaxUserCharacterSlots(userId)) // Corvax-Sponsors
             {
                 return;
@@ -242,7 +245,7 @@ namespace Content.Server.Preferences.Managers
             {
                 //SS220-character-preferences begin
                 // Serialize selection changes with slot writes and deletes so older writes cannot overwrite them.
-                await QueueCharacterWrite(userId, () => _db.SaveSelectedCharacterIndexAsync(userId, index));
+                await QueueCharacterWrite(userId, prefsData, revision => _db.SaveSelectedCharacterIndexAsync(userId, index, revision));
                 //SS220-character-preferences end
             }
         }
@@ -254,7 +257,7 @@ namespace Content.Server.Preferences.Managers
             // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
             if (message.Profile == null)
                 _sawmill.Error($"User {userId} sent a {nameof(MsgUpdateCharacter)} with a null profile in slot {message.Slot}.");
-            else
+            else if (_cachedPlayerPrefs.TryGetValue(userId, out var data) && data.AcceptsChanges(message.LoadedRevision)) //SS220-character-preferences
                 await SetProfile(userId, message.Slot, message.Profile);
         }
 
@@ -294,7 +297,7 @@ namespace Content.Server.Preferences.Managers
                     stored[slot] = profile;
                 }
 
-                await QueueCharacterWrite(userId, () => _db.SaveCharacterSlotAsync(userId, profile, slot));
+                await QueueCharacterWrite(userId, prefsData, revision => _db.SaveCharacterSlotAsync(userId, profile, slot, revision));
                 //SS220-character-preferences end
             }
         }
@@ -333,6 +336,9 @@ namespace Content.Server.Preferences.Managers
 
             var curPrefs = prefsData.Prefs!;
 
+            if (!prefsData.AcceptsChanges(message.LoadedRevision)) //SS220-character-preferences
+                return;
+
             // If they try to delete the slot they have selected then we switch to another one.
             // Of course, that's only if they HAVE another slot.
             int? nextSlot = null;
@@ -358,9 +364,9 @@ namespace Content.Server.Preferences.Managers
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
                 //SS220-character-preferences begin
-                await QueueCharacterWrite(userId, () => nextSlot != null
-                    ? _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value)
-                    : _db.SaveCharacterSlotAsync(userId, null, slot));
+                await QueueCharacterWrite(userId, prefsData, revision => nextSlot != null
+                    ? _db.DeleteSlotAndSetSelectedIndex(userId, slot, nextSlot.Value, revision)
+                    : _db.SaveCharacterSlotAsync(userId, null, slot, revision));
                 //SS220-character-preferences end
             }
         }
@@ -426,6 +432,7 @@ namespace Content.Server.Preferences.Managers
                 async Task LoadPrefs()
                 {
                     var prefs = await GetOrCreatePreferencesAsync(session.UserId, cancel);
+                    prefsData.CharacterRevision = prefs.CharacterRevision; //SS220-character-preferences
                     prefsData.Prefs = ConvertPreferences(prefs);
                 }
             }
@@ -440,6 +447,7 @@ namespace Content.Server.Preferences.Managers
             DebugTools.Assert(prefsData.Prefs != null);
 
             //SS220-character-preferences begin
+            prefsData.LoadedRevision = prefsData.CharacterRevision;
             if (session.ContentData()?.SponsorInfo == null && ShouldStorePrefs(session.Channel.AuthType))
                 prefsData.UnverifiedProfiles = prefsData.Prefs.Characters.ToDictionary(p => p.Key, p => CopyForStorage(p.Value));
             //SS220-character-preferences end
@@ -452,6 +460,7 @@ namespace Content.Server.Preferences.Managers
             msg.Preferences = prefsData.Prefs;
             msg.Settings = new GameSettings
             {
+                LoadedRevision = prefsData.LoadedRevision, //SS220-character-preferences
                 MaxCharacterSlots = GetMaxUserCharacterSlots(session.UserId) // Corvax-Sponsors
             };
             _netManager.ServerSendMessage(msg, session.Channel);
@@ -573,7 +582,14 @@ namespace Content.Server.Preferences.Managers
         {
             public bool PrefsLoaded;
             public PlayerPreferences? Prefs;
-            public Dictionary<int, HumanoidCharacterProfile>? UnverifiedProfiles; //SS220-character-preferences
+            //SS220-character-preferences begin
+            public Dictionary<int, HumanoidCharacterProfile>? UnverifiedProfiles;
+            public long CharacterRevision;
+            public long LoadedRevision;
+            public bool Superseded;
+
+            public bool AcceptsChanges(long loadedRevision) => !Superseded && LoadedRevision == loadedRevision;
+            //SS220-character-preferences end
         }
 
         void IPostInjectInit.PostInject()

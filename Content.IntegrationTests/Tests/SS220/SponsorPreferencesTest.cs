@@ -78,7 +78,7 @@ public sealed class SponsorPreferencesTest : GameTest
         role.SelectedLoadouts["CommonBackpack"] = [new Loadout { Prototype = "CommonSatchel" }];
         role.SelectedLoadouts["Survival"] = [new Loadout { Prototype = "EmergencyOxygenSponsor" }];
         profile.SetLoadout(role);
-        await db.SaveCharacterSlotAsync(uid, profile, 0);
+        Assert.That(await db.SaveCharacterSlotAsync(uid, profile, 0, 0), Is.True);
 
         await Server.WaitPost(() =>
         {
@@ -96,11 +96,14 @@ public sealed class SponsorPreferencesTest : GameTest
         CheckSelections(prefs.GetPreferences(uid).SelectedCharacter, true);
 
         // A failed lookup must clear stale privileges but keep the choices on disk.
-        await Reconnect(api, "null", false);
-        Assert.That(ServerSession!.ContentData()!.SponsorInfo, Is.Null);
-        await RenameCharacter("Павел Смирнов");
-        await Reconnect(api, subscriber, true);
-        Assert.That(prefs.GetPreferences(uid).SelectedCharacter.Name, Is.EqualTo("Павел Смирнов"));
+        foreach (var response in new[] { "null", "{}", "{\"tiers\":null}" })
+        {
+            await Reconnect(api, response, false);
+            Assert.That(ServerSession!.ContentData()!.SponsorInfo, Is.Null);
+            await RenameCharacter("Павел Смирнов");
+            await Reconnect(api, subscriber, true);
+            Assert.That(prefs.GetPreferences(uid).SelectedCharacter.Name, Is.EqualTo("Павел Смирнов"));
+        }
 
         // An explicitly empty tier list is authoritative.
         await Reconnect(api, "{\"tiers\":[]}", false);

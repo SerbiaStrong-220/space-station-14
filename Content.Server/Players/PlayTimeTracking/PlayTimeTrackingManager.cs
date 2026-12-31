@@ -54,7 +54,7 @@ public delegate void CalcPlayTimeTrackersCallback(ICommonSession player, HashSet
 /// Operations like refreshing and sending play time info to clients are deferred until the next frame (note: not tick).
 /// </para>
 /// </remarks>
-public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjectInit
+public sealed partial class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjectInit //SS220-character-preferences
 {
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly IServerNetManager _net = default!;
@@ -282,7 +282,7 @@ public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjec
         // NOTE: we do replace updates here, not incremental additions.
         // This means that if you're playing on two servers at the same time, they'll step on each other's feet.
         // This is considered fine.
-        await _db.UpdatePlayTimes(log);
+        await SaveTrackerUpdatesAsync(log); //SS220-character-preferences
 
         _sawmill.Debug($"Saved {log.Count} trackers");
     }
@@ -303,7 +303,7 @@ public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjec
         // NOTE: we do replace updates here, not incremental additions.
         // This means that if you're playing on two servers at the same time, they'll step on each other's feet.
         // This is considered fine.
-        await _db.UpdatePlayTimes(log);
+        await SaveTrackerUpdatesAsync(log); //SS220-character-preferences
 
         _sawmill.Debug($"Saved {log.Count} trackers for {session.Name}");
     }
@@ -312,6 +312,12 @@ public sealed class PlayTimeTrackingManager : ISharedPlaytimeManager, IPostInjec
     {
         var data = new PlayTimeData();
         _playTimeData.Add(session, data);
+
+        //SS220-character-preferences begin
+        // A reconnect can overtake the previous session's final save.
+        if (_pendingTrackerWrites.TryGetValue(session.UserId, out var pending))
+            await pending.WaitAsync(cancel);
+        //SS220-character-preferences end
 
         var playTimes = await _db.GetPlayTimes(session.UserId, cancel);
         cancel.ThrowIfCancellationRequested();

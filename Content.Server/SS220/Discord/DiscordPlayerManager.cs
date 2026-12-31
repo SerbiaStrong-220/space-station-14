@@ -187,8 +187,9 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
                 return null;
             }
 
-            var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions(), timeout.Token);
-            return info?.Tiers == null ? null : info;
+            // Only an explicit array (including []) confirms the player's current tiers.
+            var info = await response.Content.ReadFromJsonAsync<SponsorInfoResponse>(GetJsonSerializerOptions(), timeout.Token);
+            return info?.Tiers is { } tiers ? new DiscordSponsorInfo { Tiers = tiers } : null;
         }
         catch (OperationCanceledException) when (cancel.IsCancellationRequested)
         {
@@ -343,6 +344,8 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     }
 
     private sealed record AccountLinkResponseParameters(string AccountLinkUrl);
+
+    private sealed record SponsorInfoResponse(SponsorTier[]? Tiers);
 
     private sealed record DiscordAuthInfoResponse(bool AccountLinked);
 
