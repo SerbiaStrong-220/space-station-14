@@ -185,7 +185,7 @@
   id: ForensicScanner
   name: steal-target-groups-forensic-scanner
   sprite:
-    sprite: Objects/Devices/forensic_scanner.rsi
+    sprite: SS220/Objects/Devices/forensic_scanner.rsi # SS220-port-forensic-scanner-resprite
     state: icon
 
 - type: stealTargetGroup
