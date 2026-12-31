@@ -12,6 +12,8 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.SS220.Zombies.Events;
 using Content.Shared.Zombies;
+using Robust.Shared.Audio;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 
 namespace Content.Server.SS220.Zombies.Systems;
@@ -20,12 +22,16 @@ public sealed partial class ZombieConversionSystem : EntitySystem
 {
     [Dependency] private ActionsSystem _actions = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ZombieSystem _zombies = default!;
+
+    private static readonly SoundSpecifier ConversionSound = new SoundPathSpecifier("/Audio/SS220/Effects/zombie_conversion.ogg");
+    private static readonly AudioParams ConversionSoundParams = AudioParams.Default.WithVolume(-6f).WithMaxDistance(15f);
 
     public override void Initialize()
     {
@@ -271,5 +277,8 @@ public sealed partial class ZombieConversionSystem : EntitySystem
 
         _zombies.ZombifyEntity(ent.Owner);
         args.Handled = true;
+
+        if (IsAvailable(ent.Owner) && HasComp<ZombieComponent>(ent.Owner))
+            _audio.PlayPvs(ConversionSound, ent.Owner, ConversionSoundParams);
     }
 }
