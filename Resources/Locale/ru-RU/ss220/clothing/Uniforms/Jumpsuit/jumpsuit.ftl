@@ -88,3 +88,6 @@ ent-ClothingUniformNanotrasenDiplomat = дипломатическая форм�
 ent-ClothingUniformJumpsuitSeniorServiceDelux = униформа сервисного администратора
     .desc = Стильная и практичная униформа, сделанная на заказ для мастера своего дела.
     .suffix = За время в игре
+ent-ClothingUniformJumpsuitLawyerALTurtleneck = водолазка уважаемого юриста AL
+    .desc = Водолазка с брюками, сшитые на заказ специально для юристов Avensis Legal.
+    .suffix = AL, За время в игре

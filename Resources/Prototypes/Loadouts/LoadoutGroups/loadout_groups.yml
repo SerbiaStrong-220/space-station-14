@@ -86,6 +86,7 @@
   - ClothingNeckDionaPin
   - ClothingNeckSlimePin
   - ClothingNeckVulpearPin
+  - ClothingNeckAvenirPin
   #SS220-NewPins end
   - OffsetCane
   - OffsetCaneWood
@@ -502,6 +503,10 @@
   - LawyerJumpskirtGood
   - JumpsuitTrustedLawyer #SS220 ntr add - transfer iaa cloths
   - JumpsuitJujutsuShlepa #SS220-Two Floppa Iteration
+#SS220-avensis-legal begin
+  - LawyerALJumpskirt
+  - LawyerALJumpsuit
+#SS220-avensis-legal end
 
 - type: loadoutGroup
   id: LawyerNeck
@@ -510,6 +515,10 @@
   loadouts:
   - LawyerNeck
   - CloakJujutsuShlepa #SS220-Two Floppa Iteration
+#SS220-avensis-legal begin
+  - LawyerALScarf
+  - ALPin
+#SS220-avensis-legal end
 
 #- type: loadoutGroup
 #  id: LawyerJobTrinkets
@@ -1462,7 +1471,6 @@
   loadouts:
   - HeadofSecurityCloak
   - HeadofSecurityMantle
-  - SecurityHolster #SS220-HoS-Holster
   - MantleHOSShoulder #ss220 sec loadout update
   - HOSShoulderMantle # SS220 Add Shoulder Mantles
 
@@ -1537,7 +1545,6 @@
   name: loadout-group-security-neck
   minLimit: 0
   loadouts:
-  - SecurityHolster #SS220 holster loadout
   - Headphones #SS220 sec loadout update
   - ProtectGear #ss220 tacsec update
 #SS220 neck loadout end
