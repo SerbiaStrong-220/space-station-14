@@ -87,7 +87,7 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <param name="effect">Effect we're applying</param>
     /// <param name="scale">Optional scale multiplier for the effect.</param>
     /// <param name="user">The entity causing the effect.</param>
-    /// <returns>True if all conditions pass, preserving legacy chemistry semantics.</returns>
+    /// <returns>True if all conditions pass, preserving legacy chemistry semantics.</returns> //SS220-actions-refactor
     public bool TryApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
     {
         return TryApplyEffectInternal(target, effect, scale, user, out _); //SS220-actions-refactor

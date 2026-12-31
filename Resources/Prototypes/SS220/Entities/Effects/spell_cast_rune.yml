@@ -2,6 +2,7 @@
 
 - type: entity
   id: SS220SpellCastRune
+  save: false
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

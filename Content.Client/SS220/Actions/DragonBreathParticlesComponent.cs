@@ -7,7 +7,7 @@ using Robust.Shared.Maths;
 namespace Content.Client.SS220.Actions;
 
 /// <summary>Client-only particles and emission timing for a replicated dragon breath stream.</summary>
-[RegisterComponent]
+[RegisterComponent, UnsavedComponent]
 public sealed partial class DragonBreathParticlesComponent : Component
 {
     public TimeSpan NextEmission;

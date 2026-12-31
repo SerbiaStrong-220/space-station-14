@@ -8,7 +8,7 @@ using Robust.Shared.Maths;
 namespace Content.Server.SS220.Actions;
 
 /// <summary>Server-only gameplay channel state. Removed on completion or interruption.</summary>
-[RegisterComponent, Access(typeof(DragonBreathSystem)), AutoGenerateComponentPause]
+[RegisterComponent, UnsavedComponent, Access(typeof(DragonBreathSystem)), AutoGenerateComponentPause]
 public sealed partial class ActiveDragonBreathComponent : Component
 {
     public EntityUid Action;

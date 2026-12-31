@@ -77,10 +77,20 @@ public sealed partial class DragonBreathSystem : EntitySystem
         if (args.Invalid)
             return;
 
-        if (!IsValid(ent.Comp) || !CanBreathe(args.User) || HasComp<ActiveDragonBreathComponent>(args.User) ||
-            args.Input.EntityCoordinatesTarget is not { } target ||
-            !float.IsFinite(target.X) || !float.IsFinite(target.Y) ||
-            !TryGetEntity(target.NetEntity, out var anchor) || !IsWorldAimAnchor(anchor.Value))
+        if (!IsValid(ent.Comp) || !CanBreathe(args.User) || HasComp<ActiveDragonBreathComponent>(args.User))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        if (args.Input.EntityCoordinatesTarget is not { } target ||
+            !float.IsFinite(target.X) || !float.IsFinite(target.Y))
+        {
+            args.Invalid = true;
+            return;
+        }
+
+        if (!TryGetEntity(target.NetEntity, out var anchor) || !IsWorldAimAnchor(anchor.Value))
         {
             args.Invalid = true;
             return;
@@ -100,14 +110,14 @@ public sealed partial class DragonBreathSystem : EntitySystem
             return;
         }
 
-        if (!IsValid(breath) || !CanBreathe(args.Performer) ||
-            HasComp<ActiveDragonBreathComponent>(args.Performer) ||
-            !_timeline.IsRunning(args.Performer, args.Action) ||
-            !IsWorldAimAnchor(args.Target.EntityId) ||
-            !TryGetAim(args.Performer, args.Target, out var origin, out var direction))
-        {
+        if (!IsValid(breath) || !CanBreathe(args.Performer) || HasComp<ActiveDragonBreathComponent>(args.Performer))
             return;
-        }
+
+        if (!_timeline.IsRunning(args.Performer, args.Action) || !IsWorldAimAnchor(args.Target.EntityId))
+            return;
+
+        if (!TryGetAim(args.Performer, args.Target, out var origin, out var direction))
+            return;
 
         var now = _timing.CurTime;
         var active = new ActiveDragonBreathComponent
@@ -165,11 +175,7 @@ public sealed partial class DragonBreathSystem : EntitySystem
                 continue;
             }
 
-            if (!_timeline.IsRunning(uid, active.Action) || !CanBreathe(uid) ||
-                !TryComp<ActionComponent>(active.Action, out var action) ||
-                action.AttachedEntity != uid || !action.Enabled ||
-                !TryComp<DragonBreathComponent>(active.Action, out var breath) ||
-                !IsValid(breath) ||
+            if (!TryGetBreath(uid, active, out var breath) ||
                 !TryGetAim(uid, active.Target, out var origin, out var direction, active.Direction) ||
                 origin.MapId != active.Map)
             {
@@ -196,6 +202,19 @@ public sealed partial class DragonBreathSystem : EntitySystem
         UpdateTrails(now);
     }
 
+    private bool TryGetBreath(EntityUid performer, ActiveDragonBreathComponent active, out DragonBreathComponent breath)
+    {
+        breath = default!;
+        if (!IsCurrent(performer, active) || !CanBreathe(performer))
+            return false;
+
+        if (!TryComp<DragonBreathComponent>(active.Action, out var current) || !IsValid(current))
+            return false;
+
+        breath = current;
+        return true;
+    }
+
     private void OnAim(DragonBreathAimEvent args, EntitySessionEventArgs session)
     {
         if (session.SenderSession.AttachedEntity is { } performer)
@@ -212,24 +231,28 @@ public sealed partial class DragonBreathSystem : EntitySystem
     public bool TryUpdateAim(EntityUid performer, NetEntity action, TimeSpan castEndsAt, NetCoordinates target)
     {
         var now = _timing.CurTime;
-        if (!TryComp<ActiveDragonBreathComponent>(performer, out var active) ||
-            active.EndsAt != castEndsAt || now >= active.EndsAt || now < active.NextAimUpdate ||
-            !TryGetEntity(action, out var requestedAction) || requestedAction != active.Action ||
-            !_timeline.IsRunning(performer, active.Action))
-        {
+        if (!TryComp<ActiveDragonBreathComponent>(performer, out var active))
             return false;
-        }
+
+        if (active.EndsAt != castEndsAt || now >= active.EndsAt || now < active.NextAimUpdate)
+            return false;
+
+        if (!TryGetEntity(action, out var requestedAction) || requestedAction != active.Action)
+            return false;
+
+        if (!_timeline.IsRunning(performer, active.Action))
+            return false;
 
         // Limit even malformed updates for the current cast before running the expensive checks.
         active.NextAimUpdate = now + DragonBreathAimEvent.UpdateInterval;
-        if (!CanBreathe(performer) ||
-            !TryComp<ActionComponent>(active.Action, out var actionComp) ||
-            actionComp.AttachedEntity != performer || !actionComp.Enabled ||
-            !float.IsFinite(target.X) || !float.IsFinite(target.Y) ||
-            !TryGetEntity(target.NetEntity, out var anchor) || !IsWorldAimAnchor(anchor.Value))
-        {
+        if (!CanBreathe(performer) || !IsCurrent(performer, active))
             return false;
-        }
+
+        if (!float.IsFinite(target.X) || !float.IsFinite(target.Y))
+            return false;
+
+        if (!TryGetEntity(target.NetEntity, out var anchor) || !IsWorldAimAnchor(anchor.Value))
+            return false;
 
         // Only map/grid-relative cursor coordinates are accepted, never moving mob/item anchors.
         var position = new EntityCoordinates(anchor.Value, target.Position);
@@ -280,11 +303,16 @@ public sealed partial class DragonBreathSystem : EntitySystem
 
     private bool CanBreathe(EntityUid performer)
     {
-        return !TerminatingOrDeleted(performer) && !EntityManager.IsQueuedForDeletion(performer) &&
-               !HasComp<PacifiedComponent>(performer) &&
-               !_container.IsEntityOrParentInContainer(performer) && !_standing.IsDown(performer) &&
-               _blocker.CanConsciouslyPerformAction(performer) && _blocker.CanInteract(performer, null) &&
-               _blocker.CanAttack(performer);
+        if (TerminatingOrDeleted(performer) || EntityManager.IsQueuedForDeletion(performer))
+            return false;
+
+        if (HasComp<PacifiedComponent>(performer) || _container.IsEntityOrParentInContainer(performer))
+            return false;
+
+        if (_standing.IsDown(performer) || !_blocker.CanConsciouslyPerformAction(performer))
+            return false;
+
+        return _blocker.CanInteract(performer, null) && _blocker.CanAttack(performer);
     }
 
     private bool TryGetAim(EntityUid caster, EntityCoordinates target, out MapCoordinates origin, out Vector2 direction, Vector2? fallback = null)
@@ -464,7 +492,11 @@ public sealed partial class DragonBreathSystem : EntitySystem
 
             // Deduplicate even across multiple dragons. Existing fire expires on its own schedule.
             if (!exists)
-                Spawn(BreathTrail, coordinates);
+            {
+                var spawned = Spawn(BreathTrail, coordinates);
+                if (TryComp<DragonBreathTrailComponent>(spawned, out var trail))
+                    trail.Caster = performer;
+            }
         }
     }
 
@@ -520,7 +552,11 @@ public sealed partial class DragonBreathSystem : EntitySystem
 
                 trail.IgnitedTargets.Add(targetUid);
                 _flammable.AdjustFireStacks(targetUid, trail.FireStacks, target.Comp);
-                _flammable.Ignite(targetUid, uid, target.Comp);
+                EntityUid? caster = trail.Caster;
+                if (caster is { } source && (TerminatingOrDeleted(source) || EntityManager.IsQueuedForDeletion(source)))
+                    caster = null;
+
+                _flammable.Ignite(targetUid, uid, target.Comp, ignitionSourceUser: caster);
                 if (TerminatingOrDeleted(uid))
                     break;
             }

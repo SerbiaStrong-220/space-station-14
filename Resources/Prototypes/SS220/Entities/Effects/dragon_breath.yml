@@ -2,6 +2,7 @@
 
 - type: entity
   id: EffectDragonBreathGlow
+  save: false
   categories: [ HideSpawnMenu ]
   components:
   - type: PointLight
@@ -14,6 +15,7 @@
 
 - type: entity
   id: EffectDragonBreathTrail
+  save: false
   categories: [ HideSpawnMenu ]
   components:
   - type: Transform

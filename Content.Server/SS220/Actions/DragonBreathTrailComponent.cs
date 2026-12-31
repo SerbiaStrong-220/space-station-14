@@ -9,5 +9,8 @@ public sealed partial class DragonBreathTrailComponent : Component
     [DataField]
     public float FireStacks = 0.75f;
 
+    /// <summary>Original caster for ignition attribution while the entity still exists.</summary>
+    public EntityUid? Caster;
+
     public readonly HashSet<EntityUid> IgnitedTargets = new();
 }

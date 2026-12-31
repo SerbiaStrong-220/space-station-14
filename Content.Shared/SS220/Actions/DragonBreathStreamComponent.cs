@@ -9,7 +9,7 @@ namespace Content.Shared.SS220.Actions;
 /// Server-replicated presentation of a currently active breath. Clients emit their own animated
 /// particles from this state, without creating networked objects or applying gameplay effects.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause]
+[RegisterComponent, UnsavedComponent, NetworkedComponent, AutoGenerateComponentState(true), AutoGenerateComponentPause]
 public sealed partial class DragonBreathStreamComponent : Component
 {
     /// <summary>Action that owns this stream; used to reject aim requests from stale casts.</summary>

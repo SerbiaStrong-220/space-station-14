@@ -307,7 +307,7 @@
   parent: BaseAction
   id: ActionDragonsBreath
   name: "[color=orange]Dragon's Breath[/color]"
-  description: After a short wind-up, breathe a directed stream of fire up to 8 tiles away for 2 seconds, burning targets and leaving an igniting trail. #SS220-dragon-breath
+  description: Spew out flames at anyone foolish enough to attack you!
   components:
   - type: Action
     icon: { sprite: SS220/Shitspawn/AshDrake/icons/fire_cone.rsi, state: icon } #SS220-dragon-breath
