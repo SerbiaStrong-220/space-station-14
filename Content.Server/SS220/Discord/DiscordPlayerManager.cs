@@ -53,6 +53,8 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     private readonly ConcurrentDictionary<NetUserId, DiscordSponsorInfo?> _cachedSponsorInfo = new();
     private readonly ConcurrentDictionary<ICommonSession, byte> _pendingSponsorUpdates = new();
     private int _refreshingConnectedSponsors;
+    // Main-thread-owned verification leases. No extra backend polling is introduced.
+    private readonly Dictionary<ICommonSession, CancellationTokenSource> _sponsorVerificationLeases = [];
     private volatile bool _disposed;
 
     public List<SponsorTier> PriorityJoinTiers =
@@ -139,6 +141,13 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         _disposed = true;
         _playerManager.PlayerStatusChanged -= PlayerManager_PlayerStatusChanged;
         _statusRefreshTimer?.Dispose();
+        foreach (var lease in _sponsorVerificationLeases.Values)
+        {
+            lease.Cancel();
+            lease.Dispose();
+        }
+
+        _sponsorVerificationLeases.Clear();
         _httpClient.Dispose();
     }
 
@@ -174,6 +183,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         if (e.NewStatus == SessionStatus.Disconnected)
         {
+            CancelSponsorVerificationLease(e.Session);
             _cachedSponsorInfo.TryRemove(e.Session.UserId, out _);
             if (e.Session.ContentData() is { } data)
                 data.SponsorInfo = null;
@@ -254,15 +264,58 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         if (_disposed || !session.Channel.IsConnected || session.Status != SessionStatus.InGame)
             return;
 
-        var contentData = session.ContentData();
+        if (verified)
+        {
+            RenewSponsorVerificationLease(session);
+        }
+        else if (_sponsorVerificationLeases.ContainsKey(session))
+        {
+            // An unverified response never removes or extends the last verified entitlement.
+            // Expiration is handled independently of network replies.
+            return;
+        }
 
-        // A temporary backend failure must not revoke previously verified roles.
-        // A successful empty response, on the other hand, is an actual role removal.
-        if (!verified && contentData?.SponsorInfo != null)
+        PublishSponsorInfo(session, info);
+    }
+
+    private void RenewSponsorVerificationLease(ICommonSession session)
+    {
+        CancelSponsorVerificationLease(session);
+        var lease = new CancellationTokenSource();
+        _sponsorVerificationLeases[session] = lease;
+
+        // Two existing refresh intervals, normally eight hours: one failed refresh
+        // does not revoke a subscription, but stale access cannot persist indefinitely.
+        var interval = _cfg.GetCVar(CCVars220.DiscordSponsorsCacheRefreshIntervalSeconds);
+        var grace = TimeSpan.FromSeconds(Math.Max(1f, interval) * 2f);
+        Robust.Shared.Timing.Timer.Spawn(grace, () => ExpireSponsorVerification(session, lease), lease.Token);
+    }
+
+    private void CancelSponsorVerificationLease(ICommonSession session)
+    {
+        if (!_sponsorVerificationLeases.Remove(session, out var lease))
             return;
 
+        lease.Cancel();
+        lease.Dispose();
+    }
+
+    private void ExpireSponsorVerification(ICommonSession session, CancellationTokenSource lease)
+    {
+        if (!_sponsorVerificationLeases.TryGetValue(session, out var current) || current != lease)
+            return;
+
+        CancelSponsorVerificationLease(session);
+        if (_disposed || !session.Channel.IsConnected || session.Status != SessionStatus.InGame)
+            return;
+
+        PublishSponsorInfo(session, null);
+    }
+
+    private void PublishSponsorInfo(ICommonSession session, DiscordSponsorInfo? info)
+    {
         _cachedSponsorInfo[session.UserId] = info;
-        if (contentData != null)
+        if (session.ContentData() is { } contentData)
             contentData.SponsorInfo = info;
 
         _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
@@ -281,8 +334,12 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
             var url = $"{_linkApiUrl}/api/userinfo/{WebUtility.UrlEncode(userId.ToString())}";
             using var response = await _httpClient.GetAsync(url);
 
-            if (response.StatusCode == HttpStatusCode.NoContent)
-                return (true, new DiscordSponsorInfo { Tiers = [] });
+            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+            {
+                // These statuses describe backend credentials, not an authoritative user role list.
+                _sawmill.Error("Sponsor API authentication was rejected; verified roles will expire at their lease deadline.");
+                return (false, null);
+            }
 
             if (response.StatusCode != HttpStatusCode.OK)
             {
@@ -294,16 +351,16 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
                 return (false, null);
             }
 
-            var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
-            if (info == null)
-                return (true, new DiscordSponsorInfo { Tiers = [] });
-
-            if (info.Tiers == null)
+            // The endpoint must explicitly supply the roles array; a default-initialized DTO
+            // would turn an unknown schema into a successful revocation.
+            var result = await response.Content.ReadFromJsonAsync<SponsorInfoResponse>(GetJsonSerializerOptions());
+            if (result?.Tiers is not { } tiers || tiers.Any(tier => !Enum.IsDefined(tier)))
                 return (false, null);
 
-            info.Tiers = info.Tiers.Where(tier => Enum.IsDefined(tier) && tier != SponsorTier.None)
-                .Distinct().OrderBy(tier => tier).ToArray();
-
+            var info = new DiscordSponsorInfo
+            {
+                Tiers = tiers.Where(tier => tier != SponsorTier.None).Distinct().OrderBy(tier => tier).ToArray(),
+            };
             return (true, info);
         }
         catch (Exception exc)
@@ -313,6 +370,12 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         }
 
         return (false, null);
+    }
+
+    private sealed class SponsorInfoResponse
+    {
+        [JsonRequired]
+        public SponsorTier[]? Tiers { get; set; }
     }
 
     public async Task<string> GetUserLink(NetUserId userId)

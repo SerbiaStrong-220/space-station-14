@@ -196,8 +196,19 @@ public sealed partial class GhostThemeSystem : EntitySystem
             return;
         }
 
-        var layer = _sprites.LayerMapReserve((uid, sprite), CustomLayer);
-        _sprites.LayerSetSprite((uid, sprite), layer, theme.Sprite);
+        if (!_sprites.LayerMapTryGet((uid, sprite), CustomLayer, out var layer, false))
+        {
+            // Insert directly above the original body, not over the existing hat/typing layers.
+            layer = _sprites.AddLayer((uid, sprite), theme.Sprite, original + 1);
+            if (layer < 0)
+                return;
+
+            _sprites.LayerMapSet((uid, sprite), CustomLayer, layer);
+        }
+        else
+        {
+            _sprites.LayerSetSprite((uid, sprite), layer, theme.Sprite);
+        }
         sprite.LayerSetShader(layer, "unshaded");
         _sprites.LayerSetColor((uid, sprite), layer, theme.Color);
         _sprites.LayerSetVisible((uid, sprite), layer, ghost.BodyVisible);
