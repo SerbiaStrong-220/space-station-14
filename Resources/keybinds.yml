@@ -274,7 +274,7 @@ binds:
   #SS220-SmartEquipNeck begin
 - function: SmartEquipNeck
   type: State
-  key: H
+  key: N
   mod1: Shift
   #SS220-SmartEquipNeck end
 - function: SmartEquipPocket1
