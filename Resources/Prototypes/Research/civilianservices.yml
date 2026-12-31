@@ -12,6 +12,7 @@
   recipeUnlocks:
   - SeedExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard
+  - HydroponicsTrayClassicMachineCircuitboard # SS220-hydroponics-tray-resprite
   - ReagentGrinderIndustrialMachineCircuitboard
 
 - type: technology

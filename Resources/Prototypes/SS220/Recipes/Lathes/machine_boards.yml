@@ -2,3 +2,8 @@
   parent: [ BaseGoldCircuitboardRecipe, BaseServiceMachineRecipeCategory ]
   id: KitchenElectricGrillAdvancedCircuitboard
   result: KitchenElectricGrillAdvancedCircuitboard
+
+- type: latheRecipe
+  parent: [BaseCircuitboardRecipe, BaseServiceMachineRecipeCategory]
+  id: HydroponicsTrayClassicMachineCircuitboard
+  result: HydroponicsTrayClassicMachineCircuitboard

@@ -112,3 +112,12 @@
     prototype: KitchenFoodProcessor
     stackRequirements:
       Manipulator: 4
+
+- type: entity
+  parent: HydroponicsTrayMachineCircuitboard
+  id: HydroponicsTrayClassicMachineCircuitboard
+  name: hydroponics tray classic indicator board
+  description: A circuit board for a hydroponics tray with classic indicators.
+  components:
+  - type: MachineBoard
+    prototype: HydroponicsTrayClassic
