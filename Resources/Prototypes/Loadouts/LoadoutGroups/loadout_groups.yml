@@ -179,7 +179,7 @@
   #ss220-loadout-fullwhitecap-Begin
   - CaptainWhiteHardhat
   - CaptainWhiteHat
-  - CaptainBicorne # SS220-captain-imperial
+  - CaptainBicorne # SS220-port-captain-imperial
   #ss220-loadout-fullwhitecap-End
 
 - type: loadoutGroup
@@ -193,7 +193,7 @@
 #ss220-loadout-fullwhitecap-Begin
   - CaptainWhiteJumpskirt
   - CaptainWhiteFormalSuit
-  - CaptainRoyalUniform # SS220-captain-imperial
+  - CaptainRoyalUniform # SS220-port-captain-imperial
 #ss220-loadout-fullwhitecap-End
 #  - CaptainFormalSkirt SS220-RemoveFormalSkirtLoadouts
 
