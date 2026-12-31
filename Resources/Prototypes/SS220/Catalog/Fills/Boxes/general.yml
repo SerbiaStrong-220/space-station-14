@@ -33,3 +33,176 @@
         - id: OrigamiBook
         - id: Paper
           amount: 3
+
+- type: entity
+  parent: [BoxBase, BaseBagOpenClose]
+  id: FoodBoxNuggetEmpty
+  name: nugget box
+  description: A cardboard food container.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
+    state: icon
+    layers:
+    - state: count0
+      map: [countLayer]
+      visible: false
+    - state: icon
+      map: [closeLayer]
+  - type: Storage
+    grid:
+    - 0,0,6,0
+    whitelist:
+      tags:
+      - Nugget
+    hideStackVisualsWhenClosed: true
+  - type: Item
+    sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ItemCounter
+    amount: 7
+    count:
+      tags: [Nugget]
+    baseLayer: countLayer
+    layerStates:
+    - count0
+    - count1
+    - count2
+    - count3
+    - count4
+    - count5
+    - count6
+    - count7
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 50
+
+- type: entity
+  parent: [BoxBase, BaseBagOpenClose]
+  id: FoodBoxNuggetRed
+  name: red nugget box
+  description: A cardboard food container.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Consumable/Food/Containers/rednuggetbox.rsi
+    state: icon
+    layers:
+    - state: count0
+      map: [countLayer]
+      visible: false
+    - state: icon
+      map: [closeLayer]
+  - type: Storage
+    grid:
+    - 0,0,6,0
+    whitelist:
+      tags:
+      - Nugget
+    hideStackVisualsWhenClosed: true
+  - type: Item
+    sprite: SS220/Objects/Consumable/Food/Containers/rednuggetbox.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ItemCounter
+    amount: 7
+    count:
+      tags: [Nugget]
+    baseLayer: countLayer
+    layerStates:
+    - count0
+    - count1
+    - count2
+    - count3
+    - count4
+    - count5
+    - count6
+    - count7
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 50
+
+- type: entity
+  parent: BoxBase
+  id: FoodBoxChickenRed
+  name: red wing bucket
+  description: A cardboard food container.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Consumable/Food/Containers/redwingbox.rsi
+    state: icon
+    layers:
+    - state: count0
+      map: [countLayer]
+      visible: true
+  - type: Storage
+    grid:
+    - 0,0,1,4
+    whitelist:
+      tags:
+      - FriedChickenPort
+    hideStackVisualsWhenClosed: false
+  - type: Item
+    sprite: SS220/Objects/Consumable/Food/Containers/redwingbox.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ItemCounter
+    amount: 5
+    count:
+      tags: [FriedChickenPort]
+    baseLayer: countLayer
+    layerStates:
+    - count0
+    - count1
+    - count2
+    - count3
+    - count4
+    - count5
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 50
+
+- type: entity
+  parent: BoxBase
+  id: FoodBoxFriesRed
+  name: red fry sleeve
+  description: A cardboard food container.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Consumable/Food/Containers/redfrybox.rsi
+    state: icon
+    layers:
+    - state: count0
+      map: [countLayer]
+      visible: true
+  - type: Storage
+    grid:
+    - 0,0,1,1
+    whitelist:
+      tags:
+      - FriesPort
+    hideStackVisualsWhenClosed: false
+  - type: Item
+    sprite: SS220/Objects/Consumable/Food/Containers/redfrybox.rsi
+    size: Small
+    shape:
+    - 0,0,1,1
+  - type: ItemCounter
+    amount: 2
+    count:
+      tags: [FriesPort]
+    baseLayer: countLayer
+    layerStates:
+    - count0
+    - count1
+    - count2
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 50
