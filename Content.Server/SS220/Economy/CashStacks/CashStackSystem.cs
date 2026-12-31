@@ -21,6 +21,7 @@ public sealed partial class CashStackSystem : EntitySystem
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
 
     private static readonly ProtoId<StackPrototype> Credit = "Credit";
     private static readonly ProtoId<StackPrototype> FakeCredit = "FakeCredit";
@@ -71,7 +72,7 @@ public sealed partial class CashStackSystem : EntitySystem
     private void OnStackMapInit(Entity<CashStackNormalizerComponent> cash, ref MapInitEvent args)
     {
         if (TryComp<StackComponent>(cash, out var stack))
-            Normalize((cash, stack));
+            Normalize(cash, stack);
     }
 
     private void OnStackParentChanged(Entity<CashStackNormalizerComponent> cash, ref EntParentChangedMessage args)
@@ -81,82 +82,138 @@ public sealed partial class CashStackSystem : EntitySystem
             return;
 
         if (TryComp<StackComponent>(cash, out var stack))
-            Normalize((cash, stack));
+            Normalize(cash, stack);
     }
 
     private void OnStackInserted(Entity<CashStackNormalizerComponent> cash, ref EntGotInsertedIntoContainerMessage args)
     {
         if (LifeStage(cash.Owner) >= EntityLifeStage.MapInitialized && TryComp<StackComponent>(cash, out var stack))
-            Normalize((cash, stack));
+            Normalize(cash, stack);
     }
 
     private static bool IsPhysicalCash(ProtoId<StackPrototype> type) => type == Credit || type == FakeCredit;
 
-    private void Normalize(Entity<StackComponent> stack)
+    private void Normalize(Entity<CashStackNormalizerComponent> cash, StackComponent stack)
     {
-        var type = stack.Comp.StackTypeId;
-        if (!IsPhysicalCash(type))
+        if (!IsPhysicalCash(stack.StackTypeId) || IsBeingDeleted(cash.Owner))
             return;
 
-        var maxCount = _stacks.GetMaxCount(stack.Comp);
-        if (stack.Comp.Count <= maxCount || TerminatingOrDeleted(stack.Owner))
+        if (Transform(cash).MapID == MapId.Nullspace)
             return;
 
-        var xform = Transform(stack.Owner);
-        if (xform.MapID == MapId.Nullspace)
+        if (cash.Comp.PendingAmount == 0)
+        {
+            var maxCount = _stacks.GetMaxCount(stack);
+            if (stack.Count <= maxCount)
+                return;
+
+            cash.Comp.PendingAmount = stack.Count - maxCount;
+            cash.Comp.PendingType = stack.StackTypeId;
+            _stacks.SetCount((cash.Owner, stack), maxCount);
+        }
+
+        if (cash.Comp.OverflowQueued)
             return;
 
-        var overflow = stack.Comp.Count - maxCount;
-        var position = _transform.GetMapCoordinates(xform);
-        _stacks.SetCount(stack.AsNullable(), maxCount);
+        // Container fills may still be placing the source. Materialize its overflow only after placement.
+        cash.Comp.OverflowQueued = true;
+        QueueLocalEvent(new CashOverflowEvent(cash.Owner, cash.Comp));
+    }
 
-        // The entity may be spawned by a container fill; wait until placement is complete.
-        // The original amount is captured before clamping, so no credits are lost.
-        QueueLocalEvent(new CashOverflowEvent(stack.Owner, type, overflow, position));
+    private bool IsBeingDeleted(EntityUid uid)
+    {
+        // The entire containing hierarchy is scheduled for deletion with its parent.
+        while (uid.IsValid())
+        {
+            if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                return true;
+
+            uid = Transform(uid).ParentUid;
+        }
+
+        return false;
     }
 
     private void OnCashOverflow(CashOverflowEvent args)
     {
-        var position = _transform.ToCoordinates(args.Position);
-        BaseContainer? container = null;
-        if (!TerminatingOrDeleted(args.Source))
-        {
-            var xform = Transform(args.Source);
-            if (xform.MapID != MapId.Nullspace)
-                position = _transform.ToCoordinates(_transform.GetMapCoordinates(xform));
+        if (!TryComp<CashStackNormalizerComponent>(args.Source, out var cash) ||
+            !ReferenceEquals(cash, args.Normalizer))
+            return;
 
-            _containers.TryGetContainingContainer(args.Source, out container);
+        cash.OverflowQueued = false;
+        if (IsBeingDeleted(args.Source))
+            return;
+
+        if (cash.PendingAmount <= 0)
+            return;
+
+        var xform = Transform(args.Source);
+        if (!_map.TryGetMap(xform.MapID, out var map))
+            return;
+
+        if (IsBeingDeleted(map.Value))
+            return;
+
+        // Never resolve saved coordinates: the source may have moved or its old map may be gone.
+        var position = _transform.ToCoordinates(_transform.GetMapCoordinates(xform));
+        if (!position.IsValid(EntityManager))
+            return;
+
+        _containers.TryGetContainingContainer(args.Source, out var container);
+        var spawnedEntities = new List<EntityUid>();
+        try
+        {
+            if (cash.PendingType == Credit && cash.PendingAmount > BankCertificateSystem.PhysicalCashLimit)
+            {
+                spawnedEntities.AddRange(_certificates.Issue(cash.PendingAmount, position));
+                if (spawnedEntities.Count == 0)
+                    return;
+            }
+            else
+            {
+                var remaining = cash.PendingAmount;
+                var maxCount = _stacks.GetMaxCount(cash.PendingType);
+                while (remaining > 0)
+                {
+                    var count = Math.Min(remaining, maxCount);
+                    spawnedEntities.Add(_stacks.SpawnAtPosition(count, cash.PendingType, position));
+                    remaining -= count;
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            foreach (var spawned in spawnedEntities)
+                QueueDel(spawned);
+
+            Log.Error($"Cash normalization for {args.Source} failed: {exception}");
+            return;
         }
 
-        if (!position.IsValid(EntityManager))
-            return; // The source map has been removed.
-
-        // Old saved maps or custom over-sized real cash must not produce thousands of entities.
-        var spawnedEntities = args.StackType == Credit && args.Amount > BankCertificateSystem.PhysicalCashLimit
-            ? _certificates.Issue(args.Amount, position)
-            : _stacks.SpawnMultipleAtPosition(args.StackType, args.Amount, position);
+        // Consume once before placement, whose insert events may re-enter normalization.
+        cash.PendingAmount = 0;
         foreach (var spawned in spawnedEntities)
         {
-            if (container == null || TerminatingOrDeleted(container.Owner))
+            if (container == null || IsBeingDeleted(container.Owner))
                 continue;
 
             if (container.ID == StorageComponent.ContainerId && TryComp<StorageComponent>(container.Owner, out var storage))
             {
-                // The native storage system can merge partial stacks and checks the actual slot layout.
                 if (_storage.CanInsert(container.Owner, spawned, out _, storage))
                     _storage.Insert(container.Owner, spawned, out _, storageComp: storage, playSound: false);
             }
             else if (_containers.CanInsert(spawned, container))
                 _containers.Insert(spawned, container);
-            // No room: the spawned cash remains at the destination instead of being deleted.
+            // No room: preserve the value on the ground.
         }
+
+        if (TryComp<StackComponent>(args.Source, out var stack))
+            Normalize((args.Source, cash), stack);
     }
 
-    private sealed class CashOverflowEvent(EntityUid source, ProtoId<StackPrototype> stackType, int amount, MapCoordinates position) : EntityEventArgs
+    private sealed class CashOverflowEvent(EntityUid source, CashStackNormalizerComponent normalizer) : EntityEventArgs
     {
         public readonly EntityUid Source = source;
-        public readonly ProtoId<StackPrototype> StackType = stackType;
-        public readonly int Amount = amount;
-        public readonly MapCoordinates Position = position;
+        public readonly CashStackNormalizerComponent Normalizer = normalizer;
     }
 }
