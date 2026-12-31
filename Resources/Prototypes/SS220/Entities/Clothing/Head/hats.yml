@@ -1073,9 +1073,6 @@
       - state: equipped-HELMET
       - state: equipped-red-unshaded
         shader: unshaded
-  - type: Construction
-    graph: ClothingHeadHatCyberneticEarsRed
-    node: ears
 
 - type: entity
   id: ClothingHeadHatCyberneticEarsGreen
@@ -1093,9 +1090,6 @@
       - state: equipped-HELMET
       - state: equipped-green-unshaded
         shader: unshaded
-  - type: Construction
-    graph: ClothingHeadHatCyberneticEarsGreen
-    node: ears
 
 - type: entity
   id: ClothingHeadHatCyberneticEarsBlue
@@ -1113,6 +1107,3 @@
       - state: equipped-HELMET
       - state: equipped-blue-unshaded
         shader: unshaded
-  - type: Construction
-    graph: ClothingHeadHatCyberneticEarsBlue
-    node: ears

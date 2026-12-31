@@ -7,27 +7,3 @@
   targetNode: hat
   category: construction-category-clothing
   objectType: Item
-
-- type: construction
-  id: ClothingHeadHatCyberneticEarsRed
-  graph: ClothingHeadHatCyberneticEarsRed
-  startNode: start
-  targetNode: ears
-  category: construction-category-clothing
-  objectType: Item
-
-- type: construction
-  id: ClothingHeadHatCyberneticEarsGreen
-  graph: ClothingHeadHatCyberneticEarsGreen
-  startNode: start
-  targetNode: ears
-  category: construction-category-clothing
-  objectType: Item
-
-- type: construction
-  id: ClothingHeadHatCyberneticEarsBlue
-  graph: ClothingHeadHatCyberneticEarsBlue
-  startNode: start
-  targetNode: ears
-  category: construction-category-clothing
-  objectType: Item
