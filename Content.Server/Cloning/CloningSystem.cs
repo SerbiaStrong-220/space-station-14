@@ -112,19 +112,26 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
     public override void CloneComponents(EntityUid original, EntityUid clone, CloningSettingsPrototype settings)
     {
+        //SS220-zombie-cloning begin
+        // Filter this clone only. The settings sets belong to the shared prototype.
         var componentsToCopy = settings.Components;
         var componentsToEvent = settings.EventComponents;
-
-        // don't make status effects permanent
+        var statusComponents = new HashSet<string>();
         if (TryComp<StatusEffectsComponent>(original, out var statusComp))
         {
-            var statusComps = statusComp.ActiveEffects.Values.Select(s => s.RelevantComponent).Where(s => s != null).ToList();
-            componentsToCopy.ExceptWith(statusComps!);
-            componentsToEvent.ExceptWith(statusComps!);
+            foreach (var state in statusComp.ActiveEffects.Values)
+            {
+                if (state.RelevantComponent is { } componentName)
+                    statusComponents.Add(componentName);
+            }
         }
+        //SS220-zombie-cloning end
 
         foreach (var componentName in componentsToCopy)
         {
+            if (statusComponents.Contains(componentName)) //SS220-zombie-cloning
+                continue;
+
             if (!Factory.TryGetRegistration(componentName, out var componentRegistration))
             {
                 Log.Error($"Tried to use invalid component registration for cloning: {componentName}");
@@ -141,6 +148,9 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         foreach (var componentName in componentsToEvent)
         {
+            if (statusComponents.Contains(componentName)) //SS220-zombie-cloning
+                continue;
+
             if (!Factory.TryGetRegistration(componentName, out var componentRegistration))
             {
                 Log.Error($"Tried to use invalid component registration for cloning: {componentName}");

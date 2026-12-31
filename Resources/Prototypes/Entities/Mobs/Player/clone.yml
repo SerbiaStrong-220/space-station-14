@@ -32,7 +32,6 @@
   - LightweightDrunk
   - Muted
   - Narcolepsy
-  - Pacified
   - Paracusia
   - PermanentBlindness
   - Snoring
@@ -67,6 +66,7 @@
   - SpanishAccent
   - StutteringAccent
   eventComponents:
+  - Pacified #SS220-zombie-cloning
   - Puller
   - Vocal # voice sounds
 

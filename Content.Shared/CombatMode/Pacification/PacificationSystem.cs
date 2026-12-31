@@ -8,6 +8,8 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
+using Content.Shared.StatusEffect;
+using Content.Shared.Zombies;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Serialization.Manager;
@@ -23,6 +25,19 @@ public sealed class PacificationSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly ISerializationManager _serialization = default!; //ss220 add clone pacified comp to clone entity
+
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Retains the pacification configuration without a previous target or its popup cooldown.
+    /// </summary>
+    public PacifiedComponent GetRecoveryConfiguration(PacifiedComponent component)
+    {
+        var snapshot = _serialization.CreateCopy(component, notNullableOverride: true);
+        snapshot.LastAttackedEntity = null;
+        snapshot.NextPopupTime = null;
+        return snapshot;
+    }
+    //SS220-zombie-infection-diagnosis end
 
     public override void Initialize()
     {
@@ -166,11 +181,40 @@ public sealed class PacificationSystem : EntitySystem
     //ss220 add clone pacified comp to clone entity start
     private void OnCloning(Entity<PacifiedComponent> ent, ref CloningEvent args)
     {
+        if (!args.Settings.EventComponents.Contains(Factory.GetComponentName<PacifiedComponent>()))
+            return;
+
+        // Zombie cloning restores the original trait from its pre-conversion configuration.
+        if (HasComp<ZombieComponent>(ent.Owner))
+            return;
+
+        if (GetPermanentCloningConfiguration(ent.Owner) is not { } configuration)
+            return;
+
         RemComp<PacifiedComponent>(args.CloneUid);
-        var newComp = EnsureComp<PacifiedComponent>(args.CloneUid);
-        _serialization.CopyTo(ent.Comp, ref newComp, notNullableOverride: true);
+        AddComp(args.CloneUid, configuration);
     }
     //ss220 add clone pacified comp to clone entity end
+
+    //SS220-zombie-cloning begin
+    /// <summary>
+    /// Returns only permanent pacification configuration. Temporary status effects cannot become innate clone traits.
+    /// </summary>
+    public PacifiedComponent? GetPermanentCloningConfiguration(EntityUid entity)
+    {
+        if (!TryComp<PacifiedComponent>(entity, out var pacified))
+            return null;
+
+        if (TryComp<StatusEffectsComponent>(entity, out var statuses) &&
+            statuses.ActiveEffects.TryGetValue("Pacified", out var state) &&
+            state.RelevantComponent == Factory.GetComponentName<PacifiedComponent>())
+        {
+            return null;
+        }
+
+        return GetRecoveryConfiguration(pacified);
+    }
+    //SS220-zombie-cloning end
 }
 
 

@@ -15,6 +15,7 @@ using Content.Shared.Speech.Components;
 using Content.Shared.Storage;
 using Content.Shared.Store;
 using Content.Shared.Store.Components;
+using Content.Shared.Zombies;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Cloning;
@@ -134,6 +135,11 @@ public sealed partial class CloningSystem
 
     private void OnClonePuller(Entity<PullerComponent> ent, ref CloningEvent args)
     {
+        //SS220-zombie-cloning begin
+        if (TryComp<ZombieComponent>(ent.Owner, out var zombie) && zombie.CloningState != null)
+            return;
+        //SS220-zombie-cloning end
+
         if (!args.Settings.EventComponents.Contains(Factory.GetRegistration(ent.Comp.GetType()).Name))
             return;
 

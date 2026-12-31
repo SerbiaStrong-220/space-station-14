@@ -94,7 +94,11 @@ public sealed class CloningPodSystem : EntitySystem
             return;
 
         //SS220 Add antags playtime trackers begin
-        if (HasComp<ZombieRoleComponent>(mindId)) _role.MindRemoveRole<ZombieRoleComponent>(mindId);
+        if (_role.MindHasRole<ZombieRoleComponent>(mindId))
+            _role.MindRemoveRole<ZombieRoleComponent>(mindId);
+
+        if (_role.MindHasRole<InitialInfectedRoleComponent>(mindId))
+            _role.MindRemoveRole<InitialInfectedRoleComponent>(mindId);
         //SS220 Add antags playtime trackers end
 
         _mindSystem.TransferTo(mindId, entity, ghostCheckOverride: true, mind: mind);
