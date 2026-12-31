@@ -5,9 +5,9 @@
   description: An old data disk. Someone savvier than you could unencrypt it and learn something juicy. All you can do is sell it.
   components:
   - type: Sprite
-    sprite: SS220/Objects/Misc/encrypteddisk.rsi # SS220-floppy-resprite
+    sprite: SS220/Objects/Misc/encrypteddisk.rsi # SS220-port-floppy-disk-resprites
     layers:
-    - state: icon
+    - state: icon # SS220-port-floppy-disk-resprites
     - state: datadisk_encrypted
   - type: PointLight
     radius: 1.5

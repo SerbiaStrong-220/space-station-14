@@ -5,7 +5,7 @@
   description: A disk for the R&D server containing 1000 points.
   components:
   - type: Sprite
-    sprite: SS220/Objects/Specific/Research/researchdisk.rsi # SS220-floppy-resprite
+    sprite: SS220/Objects/Specific/Research/researchdisk.rsi # SS220-port-floppy-disk-resprites
     state: icon
   - type: ResearchDisk
   - type: GuideHelp
@@ -47,7 +47,7 @@
   name: technology disk
   components:
   - type: Sprite
-    sprite: SS220/Objects/Misc/technologydisk.rsi # SS220-floppy-resprite
+    sprite: SS220/Objects/Misc/technologydisk.rsi # SS220-port-floppy-disk-resprites
     layers:
     - state: datadisk_base
       map: [ "base" ]
