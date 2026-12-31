@@ -16,7 +16,6 @@ public sealed partial class SharedStealthProviderSystem : EntitySystem
 
     private readonly HashSet<EntityUid> _nearby = [];
     private readonly HashSet<EntityUid> _noLongerProvided = [];
-    private readonly HashSet<EntityUid> _checkedRecipients = [];
     private readonly List<(Entity<StealthProviderComponent> Provider, EntityUid Recipient)> _pendingRemovals = [];
 
     public override void Initialize()
@@ -59,7 +58,6 @@ public sealed partial class SharedStealthProviderSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        _checkedRecipients.Clear();
         _pendingRemovals.Clear();
         var query = AllEntityQuery<StealthProviderComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var comp, out var transform))
@@ -99,7 +97,6 @@ public sealed partial class SharedStealthProviderSystem : EntitySystem
             }
         }
 
-        _checkedRecipients.Clear();
         _pendingRemovals.Clear();
         _nearby.Clear();
         _noLongerProvided.Clear();
@@ -124,7 +121,7 @@ public sealed partial class SharedStealthProviderSystem : EntitySystem
             }
 
             _noLongerProvided.Remove(recipient);
-            _provided.ProviderAdd(ent, recipient, _checkedRecipients.Add(recipient));
+            _provided.ProviderAdd(ent, recipient);
         }
 
         foreach (var recipient in _noLongerProvided)

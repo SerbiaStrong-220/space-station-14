@@ -13,16 +13,18 @@ public sealed partial class SharedProvidedStealthSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<ProvidedStealthComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<StealthComponent, ComponentShutdown>(OnStealthShutdown);
+        SubscribeLocalEvent<StealthOnMoveComponent, ComponentShutdown>(OnMovementStealthShutdown);
     }
 
     /// <summary>Registers a source and ensures its target has the required stealth components.</summary>
-    internal void ProviderAdd(Entity<StealthProviderComponent> provider, EntityUid recipient, bool ensureEffects)
+    internal void ProviderAdd(Entity<StealthProviderComponent> provider, EntityUid recipient)
     {
-        var existed = EnsureComp<ProvidedStealthComponent>(recipient, out var provided);
+        EnsureComp<ProvidedStealthComponent>(recipient, out var provided);
         provided.StealthProviders.Add(provider.Owner);
         provider.Comp.ProvidedEntities.Add(recipient);
 
-        if (existed && !ensureEffects)
+        if (!provided.EffectsNeedRefresh)
             return;
 
         // The visibility components themselves are networked. Only the server creates and owns them.
@@ -31,6 +33,29 @@ public sealed partial class SharedProvidedStealthSystem : EntitySystem
             provided.OwnedStealth = stealth;
         if (!EnsureComp<StealthOnMoveComponent>(recipient, out var movement))
             provided.OwnedMovementStealth = movement;
+
+        provided.EffectsNeedRefresh = false;
+    }
+
+    private void OnStealthShutdown(Entity<StealthComponent> ent, ref ComponentShutdown args)
+    {
+        MarkEffectsForRefresh(ent.Owner);
+    }
+
+    private void OnMovementStealthShutdown(Entity<StealthOnMoveComponent> ent, ref ComponentShutdown args)
+    {
+        MarkEffectsForRefresh(ent.Owner);
+    }
+
+    private void MarkEffectsForRefresh(EntityUid recipient)
+    {
+        if (_net.IsClient || !TryComp<ProvidedStealthComponent>(recipient, out var provided))
+            return;
+
+        if (provided.LifeStage >= ComponentLifeStage.Stopping)
+            return;
+
+        provided.EffectsNeedRefresh = true;
     }
 
     /// <summary>Removes one source without affecting another source or preexisting stealth.</summary>
