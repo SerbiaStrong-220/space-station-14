@@ -292,13 +292,17 @@ namespace Content.Server.Zombies
 
                     //SS220-zombie-conversion begin
                     // Biting a critically injured or dead target only infects it.
-                    if (!HasComp<PendingZombieComponent>(uid))
+                    if (HasComp<PendingZombieComponent>(uid))
                     {
-                        AddComp(uid, new PendingZombieComponent
-                        {
-                            ZombifyOnInitIfDead = false,
-                        });
+                        EnsureComp<ZombifyOnDeathComponent>(uid);
+                        args.Handled = true;
+                        continue;
                     }
+
+                    AddComp(uid, new PendingZombieComponent
+                    {
+                        ZombifyOnInitIfDead = false,
+                    });
 
                     EnsureComp<ZombifyOnDeathComponent>(uid);
                     //SS220-zombie-conversion end
