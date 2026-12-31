@@ -17,3 +17,23 @@
   cost: 2000
   category: cargoproduct-category-name-security
   group: market
+
+- type: cargoProduct
+  id: BlueshieldGP38Ammo
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/gp38.rsi
+    state: icon
+  product: CrateBlueshieldGP38Ammo
+  cost: 1500
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
+  id: BlueshieldLadonAmmo
+  icon:
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/ladon.rsi
+    state: icon
+  product: CrateBlueshieldLadonAmmo
+  cost: 1800
+  category: cargoproduct-category-name-armory
+  group: market

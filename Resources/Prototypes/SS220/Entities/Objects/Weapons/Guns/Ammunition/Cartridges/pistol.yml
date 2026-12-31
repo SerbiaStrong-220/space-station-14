@@ -16,3 +16,18 @@
   - type: Appearance
   - type: SpentAmmoVisuals
 
+- type: entity
+  parent: CartridgePistolPractice
+  id: CartridgeGP38Rubber
+  name: rubber cartridge (.35)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletGP38Rubber
+
+- type: entity
+  parent: CartridgeMagnum
+  id: CartridgeLadonSpecial
+  name: Ladon Special cartridge (.45)
+  components:
+  - type: CartridgeAmmo
+    proto: BulletLadonSpecial

@@ -72,3 +72,52 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-2
       map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  parent: MagazineMagnumLadon
+  id: MagazineMagnumLadonSpecial
+  name: Ladon Special magazine
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeLadonSpecial
+
+- type: entity
+  parent: MagazineMagnum
+  id: MagazineMagnumLadon
+  name: Ladon magazine
+  description: A compatible magazine made for Ladon.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/ladon.rsi
+    layers:
+    - state: base
+      map: [enum.GunVisualLayers.Base]
+    - state: mag-unshaded-7
+      map: [enum.GunVisualLayers.MagUnshaded]
+      shader: unshaded
+      color: "#FFFFFFB3"
+  - type: MagazineVisuals
+    magState: mag
+    steps: 8
+    zeroVisible: true
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/ladon.rsi
+    inhandVisuals:
+      left:
+      - sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum.rsi
+        state: inhand-left-mag
+      right:
+      - sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum.rsi
+        state: inhand-right-mag
+  - type: BallisticAmmoProvider
+    capacity: 7
+
+- type: entity
+  parent: MagazineMagnumLadon
+  id: MagazineMagnumLadonEmpty
+  name: Ladon magazine
+  description: An empty compatible magazine.
+  suffix: Empty
+  components:
+  - type: BallisticAmmoProvider
+    proto: null

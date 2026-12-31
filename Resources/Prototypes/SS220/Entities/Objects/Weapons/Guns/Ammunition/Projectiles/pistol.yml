@@ -10,3 +10,25 @@
     damage:
       types:
         Piercing: 36
+
+- type: entity
+  parent: BulletPistolPractice
+  id: BulletGP38Rubber
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 5
+  - type: StaminaDamageOnCollide
+    damage: 15
+
+- type: entity
+  parent: BulletMagnum
+  id: BulletLadonSpecial
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 24

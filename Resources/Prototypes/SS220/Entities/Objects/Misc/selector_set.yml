@@ -45,3 +45,27 @@
     - WeaponBlasterKRSSet
     - WeaponDrozdSet
     - WeaponRifleCommandoSet
+
+- type: entity
+  parent: SetSelectorBriefcaseBase
+  id: SetCaseBlueshieldSecondaryWeapon
+  name: blueshield secondary weapon case
+  suffix: Set selector
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Storage/Briefcases/bs_weapon_case.rsi
+  - type: Item
+    size: Large
+    sprite: SS220/Objects/Storage/Briefcases/bs_weapon_case.rsi
+  - type: AccessReader
+    access: [[Blueshield]]
+  - type: SetSelector
+    spawnedStoragePrototype: BriefcaseWeaponSmallBlueshield
+    maxSelectedSets: 1
+    toolName: selectable-set-blueshield-sidearms-title
+    toolDesc: selectable-set-blueshield-sidearms-description
+    possibleSets:
+    - WeaponEnergyRevolverEG14Set
+    - WeaponEnergyPistolTNG3Set
+    - WeaponPistolGP38Set
+    - WeaponPistolLadonSet

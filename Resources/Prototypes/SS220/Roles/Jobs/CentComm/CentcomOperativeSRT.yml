@@ -62,7 +62,6 @@
     outerClothing: ClothingOuterArmorBlueShieldBulletproof
     id: CentcomOperativeSRTPDA
     ears: ClothingHeadsetAltCentComm
-    pocket1: WeaponEnergyGunRevolverSelfRecharger
     pocket2: TelescopicShieldAlt #SS220 shield rework
     belt: ClothingBeltBlueShieldFilled
     back: ClothingBackpackBlueShieldHightFilled

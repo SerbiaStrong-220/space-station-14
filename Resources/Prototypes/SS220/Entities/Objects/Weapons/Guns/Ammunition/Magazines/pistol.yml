@@ -30,3 +30,52 @@
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
+
+- type: entity
+  parent: MagazinePistolGP38
+  id: MagazinePistolGP38Rubber
+  name: GP-38 rubber magazine
+  components:
+  - type: BallisticAmmoProvider
+    proto: CartridgeGP38Rubber
+
+- type: entity
+  parent: MagazinePistol
+  id: MagazinePistolGP38
+  name: GP38 magazine
+  description: A compatible magazine made for GP38.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/gp38.rsi
+    layers:
+    - state: base
+      map: [enum.GunVisualLayers.Base]
+    - state: mag-unshaded-12
+      map: [enum.GunVisualLayers.MagUnshaded]
+      shader: unshaded
+      color: "#FFFFFFB3"
+  - type: MagazineVisuals
+    magState: mag
+    steps: 13
+    zeroVisible: true
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/gp38.rsi
+    inhandVisuals:
+      left:
+      - sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_mag.rsi
+        state: inhand-left-mag
+      right:
+      - sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_mag.rsi
+        state: inhand-right-mag
+  - type: BallisticAmmoProvider
+    capacity: 12
+
+- type: entity
+  parent: MagazinePistolGP38
+  id: MagazinePistolGP38Empty
+  name: GP38 magazine
+  description: An empty compatible magazine.
+  suffix: Empty
+  components:
+  - type: BallisticAmmoProvider
+    proto: null

@@ -325,6 +325,7 @@
         - id: EmergencyRollerBedSpawnFolded
         - id: ClothingNeckCloakCapeBlue
         - id: ClothingEyesNightVisionSecurity
+        - id: SetCaseBlueshieldSecondaryWeapon
 
 #CI
 - type: entity

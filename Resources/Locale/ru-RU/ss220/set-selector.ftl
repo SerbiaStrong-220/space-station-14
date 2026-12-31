@@ -29,3 +29,18 @@ selectable-set-weapon-revolver-unika-description = Сувенирный магн
 
 selectable-set-weapon-energy-magnum-name = Набор Энергетический магнум
 selectable-set-weapon-energy-magnum-description = Энергетический магнум.
+
+selectable-set-blueshield-sidearms-title = Дополнительное оружие
+selectable-set-blueshield-sidearms-description = Выберите один комплект.
+
+selectable-set-blueshield-eg14-name = EG-14
+selectable-set-blueshield-eg14-description = Энергетический револьвер с режимами обезвреживания и лазерного огня.
+
+selectable-set-blueshield-tng3-name = TNG-3
+selectable-set-blueshield-tng3-description = Термонанитовый пистолет со встроенным источником питания.
+
+selectable-set-blueshield-gp38-name = GP-38
+selectable-set-blueshield-gp38-description = Травматический пистолет и один запасной магазин с резиновыми пулями.
+
+selectable-set-blueshield-ladon-name = PDH-A1 "Ladon"
+selectable-set-blueshield-ladon-description = Пистолет и один запасной магазин Ladon Special.

@@ -414,3 +414,81 @@
         soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/hidg_rifle.ogg
       magState: heal-mag
   - type: DnaLockable
+
+- type: entity
+  parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
+  id: WeaponEnergyRevolverEG14
+  suffix: Blueshield
+  name: EG-14 advanced energy revolver
+  description: Service weapon of Nanotrasen.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/eg14.rsi
+    layers:
+    - state: base
+      map: [enum.GunVisualLayers.Base]
+    - state: disabler-mag-unshaded-4
+      map: [enum.GunVisualLayers.MagUnshaded]
+      shader: unshaded
+      color: "#FFFFFFB3"
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Battery/eg14.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/eg14.rsi
+  - type: Gun
+    fireRate: 2.5
+    soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/Blueshield/taser2.ogg
+  - type: BatteryAmmoProvider
+    proto: BulletDisabler
+    fireCost: 50
+  - type: BatteryWeaponFireModes
+    fireModes:
+    - proto: BulletDisabler
+      name: firemode-name-disabler
+      fireCost: 50
+      gunModifiers:
+        soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/Blueshield/taser2.ogg
+      magState: disabler-mag
+    - proto: RedMediumLaser
+      name: firemode-name-laser
+      fireCost: 80
+      gunModifiers:
+        soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/Blueshield/laser.ogg
+      magState: laser-mag
+  - type: MagazineVisuals
+    magState: disabler-mag
+    steps: 5
+    zeroVisible: true
+  - type: Appearance
+
+- type: entity
+  parent: [BaseWeaponBatterySmall, BaseSecurityContraband]
+  id: WeaponEnergyPistolTNG3
+  suffix: Blueshield
+  name: TNG-3 thermal-nanite pistol
+  description: Service weapon of Nanotrasen.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Battery/tng3.rsi
+    layers:
+    - state: base
+      map: [enum.GunVisualLayers.Base]
+    - state: mag-unshaded-4
+      map: [enum.GunVisualLayers.MagUnshaded]
+      shader: unshaded
+      color: "#FFFFFFB3"
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Battery/tng3.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Battery/tng3.rsi
+  - type: Gun
+    fireRate: 3
+    soundGunshot: /Audio/SS220/Weapons/Guns/Gunshots/Blueshield/thermalpistol.ogg
+  - type: BatteryAmmoProvider
+    proto: BulletTNG3
+    fireCost: 80
+  - type: MagazineVisuals
+    magState: mag
+    steps: 5
+    zeroVisible: true
+  - type: Appearance
