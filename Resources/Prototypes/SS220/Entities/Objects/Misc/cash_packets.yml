@@ -1,0 +1,70 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Sealed loot keeps the original footprint and physical value without exceeding the cash stack cap.
+- type: entity
+  id: BaseCashPacket
+  parent: BaseSingleUsePackage
+  abstract: true
+  name: cash packet
+  description: A sealed packet of cash. Open it to use the banknotes.
+  components:
+  - type: Item
+    size: Small
+    shape:
+    - 0,0,1,0
+    storedOffset: 0,-2
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: envelope_closed
+      map: [enum.OpenableVisuals.Opened]
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Opened:
+          True: { state: envelope_open }
+          False: { state: envelope_closed }
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  id: CashPacket2500
+  parent: BaseCashPacket
+  suffix: 2500
+  components:
+  - type: SingleUsePackage
+    contents:
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash500
+
+- type: entity
+  id: CashPacket5000
+  parent: BaseCashPacket
+  suffix: 5000
+  components:
+  - type: SingleUsePackage
+    contents:
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+
+- type: entity
+  id: CashPacket10000
+  parent: BaseCashPacket
+  suffix: 10000
+  components:
+  - type: SingleUsePackage
+    contents:
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000
+    - SpaceCash1000

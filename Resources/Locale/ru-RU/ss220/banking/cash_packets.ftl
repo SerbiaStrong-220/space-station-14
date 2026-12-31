@@ -1,0 +1,11 @@
+ent-BaseCashPacket = пакет с наличными
+    .desc = Запечатанный пакет с деньгами. Откройте его, чтобы достать купюры.
+ent-CashPacket2500 = { ent-BaseCashPacket }
+    .suffix = 2500
+    .desc = { ent-BaseCashPacket.desc }
+ent-CashPacket5000 = { ent-BaseCashPacket }
+    .suffix = 5000
+    .desc = { ent-BaseCashPacket.desc }
+ent-CashPacket10000 = { ent-BaseCashPacket }
+    .suffix = 10000
+    .desc = { ent-BaseCashPacket.desc }
