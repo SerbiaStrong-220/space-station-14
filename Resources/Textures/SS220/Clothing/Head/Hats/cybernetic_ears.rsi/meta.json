@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "SmArtKar: https://github.com/tgstation/tgstation/pull/94099",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "equipped-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "equipped-red-unshaded",
+            "directions": 4
+        },
+        {
+            "name": "icon-red"
+        },
+        {
+            "name": "equipped-green-unshaded",
+            "directions": 4
+        },
+        {
+            "name": "icon-green"
+        },
+        {
+            "name": "equipped-blue-unshaded",
+            "directions": 4
+        },
+        {
+            "name": "icon-blue"
+        }
+    ]
+}
