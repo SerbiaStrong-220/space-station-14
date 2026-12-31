@@ -11,7 +11,7 @@
   parent: BaseSmallStack
   id: AloeCream
   name: stack-aloe-cream
-  icon: { sprite: "/Textures/Objects/Specific/Hydroponics/aloe.rsi", state: cream }
+  icon: { sprite: "/Textures/SS220/Objects/Specific/Hydroponics/aloe.rsi", state: cream } # SS220-port-botany-produce-resprites
   spawn: AloeCream
 
 - type: stack

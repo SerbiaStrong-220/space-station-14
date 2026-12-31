@@ -7,7 +7,7 @@
   description: "Recently legalized in most galaxies."
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cannabis.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/cannabis.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: cannabis
   - type: Edible # Precursor to the one true edible
@@ -35,7 +35,7 @@
         - ReagentId: THC
           Quantity: 12
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cannabis.rsi # Corvax-Resprite: Fix path
+    sprite: SS220/Objects/Specific/Hydroponics/cannabis.rsi # Corvax-Resprite: Fix path # SS220-port-botany-produce-resprites
     state: dried
 
 - type: entity
@@ -74,7 +74,7 @@
   components:
   - type: Sprite
     layers:
-    - sprite: Objects/Specific/Hydroponics/rainbow_cannabis.rsi
+    - sprite: SS220/Objects/Specific/Hydroponics/rainbow_cannabis.rsi # SS220-port-botany-produce-resprites
       state: produce
       shader: unshaded
   - type: Produce
@@ -129,7 +129,7 @@
         - ReagentId: Psicodine
           Quantity: 0.48
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/rainbow_cannabis.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/rainbow_cannabis.rsi # SS220-port-botany-produce-resprites
     state: dried
 
 - type: entity
@@ -158,7 +158,7 @@
         - ReagentId: Psicodine
           Quantity: 0.8
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/rainbow_cannabis.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/rainbow_cannabis.rsi # SS220-port-botany-produce-resprites
     state: powderpile_rainbow
     color: white
   - type: Construction

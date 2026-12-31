@@ -9,7 +9,7 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Objects/Specific/Hydroponics/onion_red.rsi
+      - sprite: SS220/Objects/Specific/Hydroponics/onion_red.rsi # SS220-port-botany-produce-resprites
         state: produce
   - type: EntityTableSpawner
     table: !type:NestedSelector

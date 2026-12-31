@@ -435,6 +435,7 @@
     - cotton_2
     - cotton_3
   - type: Sprite
+    sprite: SS220/Objects/Materials/cotton.rsi # SS220-port-botany-produce-resprites
     state: cotton_3
     layers:
     - state: cotton_3
@@ -467,6 +468,7 @@
     materialComposition:
       Cotton: 100
   - type: Item
+    sprite: SS220/Objects/Materials/cotton.rsi # SS220-port-botany-produce-resprites
     heldPrefix: cotton
 
 
@@ -494,6 +496,7 @@
     - pyrotton_2
     - pyrotton_3
   - type: Sprite
+    sprite: SS220/Objects/Materials/cotton.rsi # SS220-port-botany-produce-resprites
     state: pyrotton_3
     layers:
     - state: pyrotton_3
@@ -522,6 +525,7 @@
       - ClothMade
       - RawMaterial
   - type: Item
+    sprite: SS220/Objects/Materials/cotton.rsi # SS220-port-botany-produce-resprites
     heldPrefix: pyrotton
 
 - type: entity

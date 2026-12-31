@@ -16,12 +16,12 @@
   parent: BaseMediumStack
   id: Cotton
   name: stack-cotton
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: cotton }
+  icon: { sprite: /Textures/SS220/Objects/Materials/cotton.rsi, state: cotton } # SS220-port-botany-produce-resprites
   spawn: MaterialCotton1
 
 - type: stack
   parent: BaseMediumStack
   id: Pyrotton
   name: stack-pyrotton
-  icon: { sprite: /Textures/Objects/Materials/materials.rsi, state: pyrotton }
+  icon: { sprite: /Textures/SS220/Objects/Materials/cotton.rsi, state: pyrotton } # SS220-port-botany-produce-resprites
   spawn: MaterialPyrotton1
