@@ -10,6 +10,8 @@ namespace Content.Shared.SS220.Mana;
 [Access(typeof(ManaSystem), Other = AccessPermissions.Read)]
 public sealed partial class ManaComponent : Component
 {
+    public override bool SendOnlyToOwner => true;
+
     [DataField, AutoNetworkedField, ViewVariables(VVAccess.ReadOnly)]
     public FixedPoint2 Current = 100;
 
