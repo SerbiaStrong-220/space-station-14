@@ -357,11 +357,9 @@ public sealed partial class MicroFiberAnalyzerSystem
     private bool TryGetPrintSample(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor,
         MicroFiberSampleRevision requested, out MicroFiberAnalyzerHistoryEntry sample)
     {
-        sample = null!;
-        if (requested.SampleId <= 0 || requested.SampleId > ent.Comp.History.Count)
+        if (!TryGetHistoryEntry(ent.Comp, requested.SampleId, out sample, out _))
             return false;
 
-        sample = ent.Comp.History[requested.SampleId - 1];
         if (sample.DescriptionRevision == requested.DescriptionRevision)
             return true;
 

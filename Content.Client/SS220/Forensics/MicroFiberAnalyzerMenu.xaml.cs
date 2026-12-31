@@ -105,7 +105,7 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         if (previous?.PendingCapsule != state.PendingCapsule)
             ResetClearConfirmation();
 
-        Eject.Disabled = !state.HasCapsule;
+        Eject.Disabled = !state.HasCapsule || state.IsAnalyzing;
         Eject.Visible = state.HasCapsule;
         _results = state;
         AnalyzerNumberLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-number",

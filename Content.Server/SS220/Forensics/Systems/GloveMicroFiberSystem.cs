@@ -2,7 +2,6 @@
 
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.SS220.Forensics;
-using Robust.Shared.Random;
 
 namespace Content.Server.SS220.Forensics.Systems;
 
@@ -12,7 +11,6 @@ namespace Content.Server.SS220.Forensics.Systems;
 public sealed partial class GloveMicroFiberSystem : EntitySystem
 {
     [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
-    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -22,18 +20,7 @@ public sealed partial class GloveMicroFiberSystem : EntitySystem
 
     private void OnMapInit(Entity<GloveMicroFiberComponent> ent, ref MapInitEvent args)
     {
-        EnsureCode(ent.Comp);
-    }
-
-    private string EnsureCode(GloveMicroFiberComponent component)
-    {
-        if (component.Code != null)
-            return component.Code;
-
-        var bytes = new byte[16];
-        _random.NextBytes(bytes);
-        component.Code = Convert.ToHexString(bytes);
-        return component.Code;
+        _capsules.EnsureSourceCode(ref ent.Comp.Code);
     }
 
     /// <summary>
@@ -49,7 +36,8 @@ public sealed partial class GloveMicroFiberSystem : EntitySystem
             return false;
 
         var (name, prototype) = _capsules.GetSourceAppearance(ent.Owner);
-        trace = new GloveMicroFiberTrace(EnsureCode(ent.Comp), prototype, name);
+        var code = _capsules.EnsureSourceCode(ref ent.Comp.Code);
+        trace = new GloveMicroFiberTrace(code, prototype, name);
         return true;
     }
 
@@ -65,6 +53,6 @@ public sealed partial class GloveMicroFiberSystem : EntitySystem
         if (!Resolve(target, ref target.Comp, false))
             return;
 
-        target.Comp.Code = EnsureCode(source.Comp);
+        target.Comp.Code = _capsules.EnsureSourceCode(ref source.Comp.Code);
     }
 }

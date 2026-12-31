@@ -65,10 +65,9 @@ public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
 
     private static string FormatSampleCode(string code)
     {
-        const int CodeLength = 32;
         const int GroupLength = 4;
 
-        if (code.Length != CodeLength)
+        if (code.Length != MicroFiberAnalyzerUi.SourceCodeLength || code.Length % GroupLength != 0)
             return code;
 
         if (!code.All(char.IsAsciiHexDigit))

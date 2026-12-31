@@ -79,20 +79,21 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (ent.Comp.AnalyzingCapsule == null)
             return;
 
+        if (_timing.CurTime < ent.Comp.AnalysisFinishAt)
+            return;
+
         if (!TryGetCapsule(ent, out var capsule))
         {
             CancelPendingAnalysis(ent);
             return;
         }
 
-        if (capsule.Owner != ent.Comp.AnalyzingCapsule.Value || !capsule.Comp.Used)
+        if (capsule.Owner != ent.Comp.AnalyzingCapsule.Value || !capsule.Comp.Used ||
+            EntityManager.IsQueuedForDeletion(capsule.Owner))
         {
             CancelPendingAnalysis(ent);
             return;
         }
-
-        if (_timing.CurTime < ent.Comp.AnalysisFinishAt)
-            return;
 
         CompleteAnalysis(ent, capsule);
     }
@@ -194,6 +195,10 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void ResetAnalysis(Entity<MicroFiberAnalyzerComponent> ent)
     {
+        if (ent.Comp.AnalyzingCapsule != null && !TerminatingOrDeleted(ent) &&
+            TryComp<ItemSlotsComponent>(ent, out var slots))
+            _itemSlots.SetLock(ent, ent.Comp.SampleSlot, false, slots);
+
         ent.Comp.AnalysisStream = _audio.Stop(ent.Comp.AnalysisStream);
         ent.Comp.AnalyzingCapsule = null;
         ent.Comp.Analyst = null;
@@ -233,14 +238,14 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
+        if (ent.Comp.AnalyzingCapsule != null)
+            return;
+
         if (!TryGetRequestedCapsule(ent, args.Capsule, out var capsule, requireUsed: args.Clear))
             return;
 
         if (args.Clear)
         {
-            if (ent.Comp.AnalyzingCapsule != null)
-                return;
-
             ClearAndReturnCapsule(ent, capsule, args.Actor);
             return;
         }
@@ -263,6 +268,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!TryGetRequestedCapsule(ent, args.Capsule, out var capsule))
             return;
 
+        _itemSlots.SetLock(ent, ent.Comp.SampleSlot, true);
         ent.Comp.AnalyzingCapsule = capsule.Owner;
         ent.Comp.Analyst = args.Actor;
         ent.Comp.AnalysisStartedAt = _timing.CurTime;
@@ -280,12 +286,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (args.Description == null || args.Description.Length > MicroFiberAnalyzerUi.MaxDescriptionLength)
             return;
 
-        if (args.SampleId <= 0 || args.SampleId > ent.Comp.History.Count)
+        if (!TryGetHistoryEntry(ent.Comp, args.SampleId, out var stored, out var index))
             return;
 
-        // Sample IDs are one-based and history is append-only.
-        var index = args.SampleId - 1;
-        var stored = ent.Comp.History[index];
         if (stored.DescriptionRevision != args.ExpectedRevision)
         {
             _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent), args.Actor);
@@ -301,6 +304,20 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         SendResults(ent, edit: edit, editor: args.Actor);
     }
 
+    private static bool TryGetHistoryEntry(MicroFiberAnalyzerComponent analyzer, int sampleId,
+        out MicroFiberAnalyzerHistoryEntry entry, out int index)
+    {
+        entry = null!;
+        index = -1;
+        if (sampleId <= 0 || sampleId > analyzer.History.Count)
+            return false;
+
+        // Sample IDs are one-based and history is append-only.
+        index = sampleId - 1;
+        entry = analyzer.History[index];
+        return true;
+    }
+
     private bool TryGetRequestedCapsule(
         Entity<MicroFiberAnalyzerComponent> ent,
         MicroFiberCapsuleId? requestedCapsule,
@@ -311,7 +328,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (requestedCapsule == null || requestedCapsule.Value.Insertion != ent.Comp.Insertion)
             return false;
 
-        if (!TryGetCapsule(ent, out capsule))
+        if (!_capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out capsule, requireUnlocked: true))
             return false;
 
         if (requireUsed && !capsule.Comp.Used)

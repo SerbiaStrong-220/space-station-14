@@ -7,7 +7,6 @@ using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.SS220.Forensics;
 using Robust.Shared.Containers;
-using Robust.Shared.Random;
 
 namespace Content.Server.SS220.Forensics.Systems;
 
@@ -18,7 +17,6 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private MicroFiberCapsuleSystem _capsules = default!;
-    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -30,18 +28,7 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
 
     private void OnMapInit(Entity<StorageMicroFiberComponent> ent, ref MapInitEvent args)
     {
-        EnsureCode(ent.Comp);
-    }
-
-    private string EnsureCode(StorageMicroFiberComponent component)
-    {
-        if (component.Code != null)
-            return component.Code;
-
-        var bytes = new byte[16];
-        _random.NextBytes(bytes);
-        component.Code = Convert.ToHexString(bytes);
-        return component.Code;
+        _capsules.EnsureSourceCode(ref ent.Comp.Code);
     }
 
     /// <summary>
@@ -60,7 +47,8 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
             return false;
 
         var (name, prototype) = _capsules.GetSourceAppearance(ent.Owner);
-        trace = new StorageMicroFiberTrace(EnsureCode(ent.Comp), prototype, name);
+        var code = _capsules.EnsureSourceCode(ref ent.Comp.Code);
+        trace = new StorageMicroFiberTrace(code, prototype, name);
         return true;
     }
 
@@ -133,11 +121,17 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp, false))
             return;
 
+        var traces = ent.Comp.StorageMicroFibers;
         // Keeping an identical snapshot also makes copying evidence onto itself safe to enumerate.
-        if (ent.Comp.StorageMicroFibers.Contains(trace))
+        if (traces.Contains(trace))
             return;
 
-        ent.Comp.StorageMicroFibers.RemoveWhere(existing => StringComparer.Ordinal.Equals(existing.Code, trace.Code));
-        ent.Comp.StorageMicroFibers.Add(trace);
+        foreach (var existing in traces)
+        {
+            if (StringComparer.Ordinal.Equals(existing.Code, trace.Code))
+                traces.Remove(existing);
+        }
+
+        traces.Add(trace);
     }
 }

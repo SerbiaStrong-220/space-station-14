@@ -24,6 +24,16 @@ public static class MicroFiberAnalyzerUi
     public static readonly ProtoId<SinkPortPrototype> ReportSinkPort = "PrintDocument";
 
     /// <summary>
+    /// Number of random bytes in a glove or storage material code.
+    /// </summary>
+    public const int SourceCodeByteCount = 16;
+
+    /// <summary>
+    /// Each byte of the material code is represented by two hexadecimal digits.
+    /// </summary>
+    public const int SourceCodeLength = SourceCodeByteCount * 2;
+
+    /// <summary>
     /// Maximum description length accepted by the editor and server.
     /// </summary>
     public const int MaxDescriptionLength = 512;

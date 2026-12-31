@@ -9,6 +9,7 @@ using Content.Shared.SS220.Forensics;
 using Content.Shared.SS220.HiddenDescription;
 using Content.Shared.Toggleable;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.SS220.Forensics.Systems;
 
@@ -20,6 +21,7 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     public override void Initialize()
     {
@@ -33,13 +35,16 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
     /// Finds the current capsule in a scanner or analyzer, excluding capsules being deleted.
     /// </summary>
     public bool TryGetCapsule(Entity<ItemSlotsComponent?> device, string slotId,
-        out Entity<MicroFiberCapsuleComponent> capsule)
+        out Entity<MicroFiberCapsuleComponent> capsule, bool requireUnlocked = false)
     {
         capsule = default;
         if (!Resolve(device, ref device.Comp, false))
             return false;
 
         if (!_itemSlots.TryGetSlot(device, slotId, out var slot, device.Comp))
+            return false;
+
+        if (requireUnlocked && slot.Locked)
             return false;
 
         if (slot.Item == null || TerminatingOrDeleted(slot.Item.Value))
@@ -56,6 +61,20 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
     {
         if (ent.Comp.Used)
             _appearance.SetData(ent, ToggleableVisuals.Enabled, true);
+    }
+
+    /// <summary>
+    /// Generates a permanent material code only if the source has none yet.
+    /// </summary>
+    public string EnsureSourceCode(ref string? code)
+    {
+        if (code != null)
+            return code;
+
+        var bytes = new byte[MicroFiberAnalyzerUi.SourceCodeByteCount];
+        _random.NextBytes(bytes);
+        code = Convert.ToHexString(bytes);
+        return code;
     }
 
     /// <summary>
