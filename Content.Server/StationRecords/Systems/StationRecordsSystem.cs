@@ -8,6 +8,7 @@ using Content.Shared.PDA;
 using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Content.Shared.StationRecords;
+using Content.Shared.SS220.Access;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -66,6 +67,12 @@ public sealed class StationRecordsSystem : SharedStationRecordsSystem
         // We also do not include the PDA itself being renamed, as that triggers the same event (e.g. for chameleon PDAs).
         if (HasComp<IdCardComponent>(ev.Uid) ||  HasComp<PdaComponent>(ev.Uid))
             return;
+
+        //SS220-floppa-ss13-items begin
+        // Renaming a wallet must not rename the record linked to its selected ID.
+        if (HasComp<WalletIdComponent>(ev.Uid))
+            return;
+        //SS220-floppa-ss13-items end
 
         if (_idCard.TryFindIdCard(ev.Uid, out var idCard))
         {
