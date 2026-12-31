@@ -18,6 +18,7 @@ using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace Content.Server.SS220.TTS;
@@ -206,6 +207,34 @@ public sealed partial class TtsSystem : SharedTtsSystem
         return "?" + string.Join("&", array);
     }
 
+    private void RunTaskWithTryCatch(Func<Task> task)
+    {
+        if (task == null)
+            return;
+
+        Task.Run(async () =>
+        {
+            try
+            {
+                await task().ConfigureAwait(false);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"{e.Message}\n{e.StackTrace}");
+            }
+        });
+    }
+
+    private IEnumerable<ICommonSession> ToValidReceivers(IEnumerable<EntityUid> entities)
+    {
+        return ToValidReceivers(EntitiesToSessions(entities));
+    }
+
+    private IEnumerable<ICommonSession> ToValidReceivers(IEnumerable<ICommonSession> receivers)
+    {
+        return receivers.Where(IsValidReceiver);
+    }
+
     private IEnumerable<ICommonSession> EntitiesToSessions(IEnumerable<EntityUid> entities)
     {
         foreach (var entity in entities)
@@ -213,6 +242,16 @@ public sealed partial class TtsSystem : SharedTtsSystem
             if (_playerManager.TryGetSessionByEntity(entity, out var receiver))
                 yield return receiver;
         }
+    }
+
+    private Task<int> SendTtsMessage(MsgPlayTts message, IEnumerable<ICommonSession> receivers,
+        Func<ICommonSession, bool> canReceive)
+    {
+        var messages = new List<(MsgPlayTts Message, ICommonSession Receiver)>();
+        foreach (var receiver in receivers)
+            messages.Add((message, receiver));
+
+        return SendBlastAwareTtsMessages(messages, canReceive);
     }
 
     private bool IsValidReceiver(ICommonSession receiver)
