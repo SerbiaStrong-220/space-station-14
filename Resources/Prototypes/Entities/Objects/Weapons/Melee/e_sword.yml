@@ -377,7 +377,7 @@
       types:
         Blunt: 4.5
   - type: Sprite
-    sprite: Objects/Weapons/Melee/e_sword_double.rsi
+    sprite: SS220/Objects/Weapons/Melee/e_sword_double.rsi # SS220-port-double-energy-sword-resprite
     layers:
       - state: e_sword_double
       - state: e_sword_double_blade
@@ -387,7 +387,7 @@
         map: [ "blade" ]
   - type: Item
     size: Small
-    sprite: Objects/Weapons/Melee/e_sword_double-inhands.rsi
+    sprite: SS220/Objects/Weapons/Melee/e_sword_double-inhands.rsi # SS220-port-double-energy-sword-resprite
 
 # Item will look weird in handslot. Will need to adjust handstorage visuals in a future PR
 - type: entity
@@ -463,7 +463,7 @@
       types:
         Blunt: 4.5
   - type: Sprite
-    sprite: Objects/Weapons/Melee/e_sword_double.rsi
+    sprite: SS220/Objects/Weapons/Melee/e_sword_double.rsi # SS220-port-double-energy-sword-resprite
     layers:
       - state: e_sword_double
       - state: e_sword_double_blade

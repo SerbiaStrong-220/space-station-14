@@ -180,7 +180,7 @@
   id: UplinkEswordDouble
   name: uplink-esword-double-name
   description: uplink-esword-double-desc
-  icon: { sprite: /Textures/Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
+  icon: { sprite: /Textures/SS220/Objects/Weapons/Melee/e_sword_double.rsi, state: icon } # SS220-port-double-energy-sword-resprite
   productEntity: EnergySwordDouble
   cost:
     Telecrystal: 110

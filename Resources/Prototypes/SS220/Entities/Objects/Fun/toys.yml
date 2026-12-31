@@ -54,7 +54,7 @@
       attackRate: 1.5
       angle: 100
     - type: Sprite
-      sprite: Objects/Weapons/Melee/e_sword_double.rsi
+      sprite: SS220/Objects/Weapons/Melee/e_sword_double.rsi
       layers:
         - state: e_sword_double
         - state: e_sword_double_blade
@@ -63,7 +63,7 @@
           shader: unshaded
           map: [ "blade" ]
     - type: Item
-      sprite: Objects/Weapons/Melee/e_sword_double-inhands.rsi
+      sprite: SS220/Objects/Weapons/Melee/e_sword_double-inhands.rsi
     - type: Appearance
     - type: ToggleableVisuals
       spriteLayer: blade
