@@ -337,6 +337,13 @@ public sealed partial class RevenantCounterplaySystem : EntitySystem
             return;
         }
 
+        // Reformation and the periodic ward pulse have independent deadlines.
+        if (HasWard(residue.Owner, holyOnly: true))
+        {
+            QueueDel(residue);
+            return;
+        }
+
         if (!_containers.Remove(uid, container, force: true))
             return;
 
