@@ -24,3 +24,12 @@
   - type: InstantAction
     event: !type:OpenArenaLobbyActionEvent
 
+- type: entity
+  parent: BaseMentalAction
+  id: ActionOpenGhostTheme
+  components:
+  - type: Action
+    icon: { sprite: SS220/Interface/Actions/magic_spells_other.rsi, state: ghost }
+    priority: 3
+  - type: InstantAction
+    event: !type:OpenGhostThemeActionEvent

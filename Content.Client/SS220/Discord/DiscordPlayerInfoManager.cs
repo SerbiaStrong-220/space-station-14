@@ -12,6 +12,7 @@ public sealed partial class DiscordPlayerInfoManager
     [Dependency] private IStateManager _stateManager = default!;
 
     private DiscordSponsorInfo? _info;
+    private bool _receivedSponsorStatus;
 
     public event Action? SponsorStatusChanged;
 
@@ -24,13 +25,48 @@ public sealed partial class DiscordPlayerInfoManager
         _netMgr.RegisterNetMessage<MsgRecheckDiscordLink>();
 
         _netMgr.RegisterNetMessage<MsgByPassDiscordCheck>();
+        _netMgr.Disconnect += OnDisconnected;
     }
 
     private void UpdateSponsorStatus(MsgUpdatePlayerDiscordStatus message)
     {
         _info = message.Info;
+        _receivedSponsorStatus = true;
 
         SponsorStatusChanged?.Invoke();
+    }
+
+    private void OnDisconnected(object? sender, NetDisconnectedArgs args)
+    {
+        _info = null;
+        _receivedSponsorStatus = false;
+        SponsorStatusChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Returns the localized Roman numeral for a subscription tier.
+    /// </summary>
+    /// <returns>The numeral, or <see langword="null"/> for a role without a subscription tier.</returns>
+    public static string? GetTierNumeral(SponsorTier? tier)
+    {
+        return tier switch
+        {
+            SponsorTier.Shlopa => Loc.GetString("ss220-sponsor-tier-shlopa"),
+            SponsorTier.BigShlopa => Loc.GetString("ss220-sponsor-tier-big"),
+            SponsorTier.HugeShlopa => Loc.GetString("ss220-sponsor-tier-huge"),
+            SponsorTier.GoldenShlopa => Loc.GetString("ss220-sponsor-tier-golden"),
+            SponsorTier.CriticalMassShlopa => Loc.GetString("ss220-sponsor-tier-critical"),
+            _ => null,
+        };
+    }
+
+    /// <summary>
+    /// Returns whether the server has responded. A null result means the status is unavailable.
+    /// </summary>
+    public bool TryGetSponsorStatusResponse(out DiscordSponsorInfo? info)
+    {
+        info = _info;
+        return _receivedSponsorStatus;
     }
 
     public SponsorTier[] GetSponsorTier()

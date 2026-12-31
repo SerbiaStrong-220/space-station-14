@@ -1,0 +1,342 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: ghostTheme
+  id: GhostClassic
+  name: ss220-ghost-classic
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Ghosts/ghost_human.rsi
+    state: animated
+
+- type: ghostTheme
+  id: GhostMouse
+  name: ss220-ghost-mouse
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/mouse.rsi
+    state: mouse-moving-0
+
+- type: ghostTheme
+  id: GhostCrab
+  name: ss220-ghost-crab
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/crab.rsi
+    state: crab-moving
+
+- type: ghostTheme
+  id: GhostFox
+  name: ss220-ghost-fox
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/fox.rsi
+    state: fox-moving
+
+- type: ghostTheme
+  id: GhostCorgi
+  name: ss220-ghost-corgi
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Pets/corgi.rsi
+    state: corgi
+
+- type: ghostTheme
+  id: GhostPenguin
+  name: ss220-ghost-penguin
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/penguin.rsi
+    state: penguin
+
+- type: ghostTheme
+  id: GhostCat
+  name: ss220-ghost-cat
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Pets/cat.rsi
+    state: spacecat
+
+- type: ghostTheme
+  id: GhostSloth
+  name: ss220-ghost-sloth
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Pets/sloth.rsi
+    state: sloth
+
+- type: ghostTheme
+  id: GhostDuck
+  name: ss220-ghost-duck
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/duck.rsi
+    state: duck-0
+
+- type: ghostTheme
+  id: GhostFrog
+  name: ss220-ghost-frog
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/frog.rsi
+    state: frog-moving
+
+- type: ghostTheme
+  id: GhostHamster
+  name: ss220-ghost-hamster
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/hamster.rsi
+    state: hamster-moving-0
+
+- type: ghostTheme
+  id: GhostChicken
+  name: ss220-ghost-chicken
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/chicken.rsi
+    state: chicken-moving-0
+
+- type: ghostTheme
+  id: GhostGoat
+  name: ss220-ghost-goat
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/goat.rsi
+    state: goat
+
+- type: ghostTheme
+  id: GhostSnail
+  name: ss220-ghost-snail
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/snail.rsi
+    state: snail
+
+- type: ghostTheme
+  id: GhostLizard
+  name: ss220-ghost-lizard
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/lizard.rsi
+    state: lizard
+
+- type: ghostTheme
+  id: GhostSnake
+  name: ss220-ghost-snake
+  requiredTier: Shlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/snake.rsi
+    state: snake
+
+- type: ghostTheme
+  id: GhostBat
+  name: ss220-ghost-bat
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/bat.rsi
+    state: bat
+
+- type: ghostTheme
+  id: GhostButterfly
+  name: ss220-ghost-butterfly
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/butterfly.rsi
+    state: butterfly
+
+- type: ghostTheme
+  id: GhostRaccoon
+  name: ss220-ghost-raccoon
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/raccoon.rsi
+    state: raccoon
+
+- type: ghostTheme
+  id: GhostSpaceSnail
+  name: ss220-ghost-spacesnail
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/snail.rsi
+    state: spacesnail
+
+- type: ghostTheme
+  id: GhostSpaceLizard
+  name: ss220-ghost-spacelizard
+  requiredTier: BigShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/lizard.rsi
+    state: space
+
+- type: ghostTheme
+  id: GhostVespia
+  name: ss220-ghost-vespia
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Animals/giant_fly.rsi
+    state: giant_fly
+
+- type: ghostTheme
+  id: GhostRoxi
+  name: ss220-ghost-roxi
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Animals/Roxi.rsi
+    state: secdog
+
+- type: ghostTheme
+  id: GhostWatermelonDog
+  name: ss220-ghost-watermelondog
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Animals/watermelondog.rsi
+    state: alive
+
+- type: ghostTheme
+  id: GhostCuckadoo
+  name: ss220-ghost-cuckadoo
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Animals/cuckadoo.rsi
+    state: parrot
+
+- type: ghostTheme
+  id: GhostBnuuy
+  name: ss220-ghost-bnuuy
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Pets/bnuuy.rsi
+    state: bnuuy
+
+- type: ghostTheme
+  id: GhostMousi
+  name: ss220-ghost-mousi
+  requiredTier: HugeShlopa
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Animals/mousi.rsi
+    state: running
+
+- type: ghostTheme
+  id: GhostTesla
+  name: ss220-ghost-tesla
+  requiredTier: GoldenShlopa
+  sprite:
+    sprite: Structures/Power/Generation/Tesla/energy_miniball.rsi
+    state: tesla_projectile
+
+- type: ghostTheme
+  id: GhostSingularity
+  name: ss220-ghost-singularity
+  requiredTier: CriticalMassShlopa
+  sprite:
+    sprite: Structures/Power/Generation/Singularity/singularity_1.rsi
+    state: singularity_1
+
+- type: ghostTheme
+  id: GhostBluespaceRift
+  name: ss220-ghost-bluespace-rift
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Effects/portal.rsi
+    state: portal-blue
+
+- type: ghostTheme
+  id: GhostFloraAnomaly
+  name: ss220-ghost-flora-anomaly
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Structures/Specific/Anomalies/flora_anom.rsi
+    state: anom
+
+- type: ghostTheme
+  id: GhostHonkbot
+  name: ss220-ghost-honkbot
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Silicon/Bots/honkbot.rsi
+    state: honkbot
+
+- type: ghostTheme
+  id: GhostFloatingSkull
+  name: ss220-ghost-floating-skull
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Objects/Misc/small_skull.rsi
+    state: skull_icon
+
+- type: ghostTheme
+  id: GhostCultLantern
+  name: ss220-ghost-cult-lantern
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Objects/CultYogg/CorruptedItems/lantern_cult.rsi
+    state: lantern-on
+
+- type: ghostTheme
+  id: GhostPlushShark
+  name: ss220-ghost-plush-shark
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Objects/Fun/Plushies/shark.rsi
+    state: blue
+
+- type: ghostTheme
+  id: GhostMothroach
+  name: ss220-ghost-mothroach
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Animals/mothroach/mothroach.rsi
+    state: mothroach-moving
+
+- type: ghostTheme
+  id: GhostRainbowSlime
+  name: ss220-ghost-rainbow-slime
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Aliens/slimes.rsi
+    state: rainbow_baby_slime
+
+- type: ghostTheme
+  id: GhostFire
+  name: ss220-ghost-fire
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Effects/fire.rsi
+    state: fire
+
+- type: ghostTheme
+  id: GhostRepairDrone
+  name: ss220-ghost-repair-drone
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: Mobs/Silicon/drone.rsi
+    state: drone
+
+- type: ghostTheme
+  id: GhostCleanbot
+  name: ss220-ghost-cleanbot
+  color: "#FFFFFFAA"
+  sprite:
+    sprite: SS220/Mobs/Silicon/Bots/cleanbot.rsi
+    state: cleanbot

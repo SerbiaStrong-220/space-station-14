@@ -42,6 +42,11 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
     public event EventHandler<ICommonSession>? PlayerVerified;
 
+    /// <summary>
+    /// Raised after a sponsor response has been associated with the connected player.
+    /// </summary>
+    public event Action<ICommonSession>? SponsorInfoUpdated;
+
     private volatile Dictionary<NetUserId, DiscordSponsorInfo?> _cachedSponsorInfo = new();
 
     public List<SponsorTier> PriorityJoinTiers =
@@ -137,35 +142,29 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         if (e.NewStatus == SessionStatus.InGame)
         {
-            await UpdateUserDiscordRolesStatus(e);
+            await UpdateUserDiscordRolesStatus(e.Session);
         }
 
         if (e.NewStatus == SessionStatus.Disconnected)
         {
             _cachedSponsorInfo.Remove(e.Session.UserId);
+            if (e.Session.ContentData() is { } data)
+                data.SponsorInfo = null;
         }
     }
 
-    private async Task UpdateUserDiscordRolesStatus(SessionStatusEventArgs e)
+    private async Task UpdateUserDiscordRolesStatus(ICommonSession session)
     {
-        await UpdateSponsorInfo(e.Session.UserId);
-        _cachedSponsorInfo.TryGetValue(e.Session.UserId, out var info);
+        var info = await GetSponsorInfo(session.UserId);
+        if (!session.Channel.IsConnected || session.Status != SessionStatus.InGame)
+            return;
 
-        if (info is not null)
-        {
-            _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus
-            {
-                Info = info
-            },
-            e.Session.Channel);
-
-            // Cache info in content data
-            var contentPlayerData = e.Session.ContentData();
-            if (contentPlayerData == null)
-                return;
-
+        _cachedSponsorInfo[session.UserId] = info;
+        if (session.ContentData() is { } contentPlayerData)
             contentPlayerData.SponsorInfo = info;
-        }
+
+        _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
+        SponsorInfoUpdated?.Invoke(session);
     }
 
     private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)
@@ -355,7 +354,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     public async Task<bool> HasPriorityJoinTierAsync(NetUserId userId)
     {
         await UpdateSponsorInfo(userId);
-        return HasPriorityJoinTier(await GetSponsorInfo(userId));
+        return HasPriorityJoinTier(userId);
     }
 
     public bool HasPriorityJoinTier(NetUserId userId)

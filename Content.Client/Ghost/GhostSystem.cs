@@ -1,4 +1,5 @@
 using Content.Client.Movement.Systems;
+using Content.Client.SS220.Ghost;
 using Content.Shared.Actions;
 using Content.Shared.Chat.TypingIndicator;
 using Content.Shared.Ghost;
@@ -14,15 +15,18 @@ using Content.Shared.Sprite;
 
 namespace Content.Client.Ghost
 {
-    public sealed class GhostSystem : SharedGhostSystem
+    public sealed partial class GhostSystem : SharedGhostSystem //SS220-sponsor-ghost-themes
     {
-        [Dependency] private readonly IClientConsoleHost _console = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly SharedActionsSystem _actions = default!;
-        [Dependency] private readonly PointLightSystem _pointLightSystem = default!;
-        [Dependency] private readonly ContentEyeSystem _contentEye = default!;
-        [Dependency] private readonly SpriteSystem _sprite = default!;
+        //SS220-sponsor-ghost-themes begin
+        [Dependency] private IClientConsoleHost _console = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private SharedActionsSystem _actions = default!;
+        [Dependency] private PointLightSystem _pointLightSystem = default!;
+        [Dependency] private ContentEyeSystem _contentEye = default!;
+        [Dependency] private SpriteSystem _sprite = default!;
+        [Dependency] private GhostThemeSystem _ghostThemes = default!;
+        //SS220-sponsor-ghost-themes end
 
         public int AvailableGhostRoleCount { get; private set; }
 
@@ -202,6 +206,11 @@ namespace Content.Client.Ghost
 
                 //SS220-ghost-hats
                 SetBodyVisuals(uid, sprite, component.BodyVisible);
+
+                //SS220-sponsor-ghost-themes begin
+                if (component.BodyVisible)
+                    _ghostThemes.RestoreLayerVisibility((uid, sprite));
+                //SS220-sponsor-ghost-themes end
             }
 
             if (uid != _playerManager.LocalEntity)

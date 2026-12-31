@@ -1,0 +1,42 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<c:FancyWindow xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Content.Client.SS220.Sponsors"
+    xmlns:c="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'ss220-sponsor-ghosts'}" SetSize="780 530" MinSize="650 430" Resizable="True">
+    <PanelContainer>
+        <PanelContainer.PanelOverride>
+            <g:StyleBoxFlat BackgroundColor="{x:Static local:SponsorUiStyle.WindowBackground}"/>
+        </PanelContainer.PanelOverride>
+        <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+            <BoxContainer VerticalExpand="True" SeparationOverride="8">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                    <BoxContainer SeparationOverride="8">
+                        <LineEdit Name="Search" PlaceHolder="{Loc 'ss220-sponsor-search'}" HorizontalExpand="True"/>
+                        <CheckBox Name="Available" Text="{Loc 'ss220-sponsor-filter'}"/>
+                    </BoxContainer>
+                    <Label Name="Empty" Text="{Loc 'ss220-sponsor-empty'}" Margin="6 10" Visible="False"/>
+                    <local:GhostThemeScroll Name="CatalogScroll" VerticalExpand="True" HScrollEnabled="False">
+                        <WrapContainer Name="Catalog" SeparationOverride="0" CrossSeparationOverride="0"/>
+                    </local:GhostThemeScroll>
+                </BoxContainer>
+                <PanelContainer Name="PreviewPanel" SetWidth="288">
+                    <PanelContainer.PanelOverride>
+                        <g:StyleBoxFlat BackgroundColor="#252528" BorderColor="{x:Static local:SponsorUiStyle.MutedAccent}" BorderThickness="1"/>
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+                        <Label Text="{Loc 'ss220-sponsor-preview'}" Align="Center" FontColorOverride="{x:Static local:SponsorUiStyle.Heading}"/>
+                        <local:GhostThemePreview Name="Preview" TextureScale="5 5" HorizontalAlignment="Center" VerticalAlignment="Center" VerticalExpand="True"/>
+                        <BoxContainer HorizontalAlignment="Center" SetHeight="32" SeparationOverride="6">
+                            <local:SponsorActionButton Name="RotateLeft" Text="◀" SetWidth="48" ToolTip="{Loc 'ui-options-function-camera-rotate-left'}"/>
+                            <local:SponsorActionButton Name="RotateRight" Text="▶" SetWidth="48" ToolTip="{Loc 'ui-options-function-camera-rotate-right'}"/>
+                        </BoxContainer>
+                        <RichTextLabel Name="Caption" HorizontalAlignment="Center" StyleClasses="LabelKeyText"/>
+                        <RichTextLabel Name="Requirement" HorizontalAlignment="Center" StyleClasses="LabelSmall"/>
+                        <local:SponsorActionButton Name="Apply" SetHeight="34"/>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+            <Label Name="Status" ClipText="True" Modulate="#C5BFB4"/>
+        </BoxContainer>
+    </PanelContainer>
+</c:FancyWindow>

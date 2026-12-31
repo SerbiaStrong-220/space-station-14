@@ -2,7 +2,9 @@
 using Content.Shared.GameTicking;
 using Content.Shared.Mind;
 using Content.Shared.SS220.Discord;
+using Content.Shared.SS220.Ghost;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Players;
 
@@ -40,6 +42,19 @@ public sealed class ContentPlayerData
     [ViewVariables(VVAccess.ReadOnly)]
     public DiscordSponsorInfo? SponsorInfo = null;
     //SS220 Shlepovend end
+
+    //SS220-sponsor-ghost-themes begin
+    /// <summary>
+    /// Last ghost theme selection accepted in the current connection.
+    /// Used when a player attaches to a ghost before their saved CVar reaches the server.
+    /// </summary>
+    public ProtoId<GhostThemePrototype>? SelectedGhostTheme { get; set; }
+
+    /// <summary>
+    /// Earliest game time at which this connection may change its ghost appearance again.
+    /// </summary>
+    public TimeSpan NextGhostThemeSelection { get; set; }
+    //SS220-sponsor-ghost-themes end
 
     /// <summary>
     /// If true, the admin will not show up in adminwho except to admins with the <see cref="AdminFlags.Stealth"/> flag.
