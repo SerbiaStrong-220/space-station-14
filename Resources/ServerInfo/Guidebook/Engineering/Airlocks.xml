@@ -38,7 +38,7 @@
     <GuideEntityEmbed Entity="PlayerStationAiEmpty" Caption=""/>
   </Box>
   <Box>
-    [color=#999999][italic]Станционный ИИ, обладающий дистанционным управлением всеми шлюзами.[italic][/color]
+    [color=#999999][italic]Станционный ИИ, обладающий дистанционным управлением всеми шлюзами.[/italic][/color]
   </Box>
 
   <Box>
@@ -50,7 +50,7 @@
     <GuideEntityEmbed Entity="DoorRemoteResearch" Caption=""/>
   </Box>
   <Box>
-    [color=#999999][italic]Ценные пульты от шлюзов. С неограниченной мощностью...[italic][/color]
+    [color=#999999][italic]Ценные пульты от шлюзов. С неограниченной мощностью...[/italic][/color]
   </Box>
 
 

@@ -8,9 +8,6 @@
     <GuideEntityEmbed Entity="ToyFigurineAtmosTech" Caption="Атмос"/>
     <GuideEntityEmbed Entity="ToyFigurineChiefEngineer" Caption="СИ"/>
   </Box>
-  <Box>
-    [color=#999999][italic][italic][/color]
-  </Box>
 
   ## Обязанности
 

@@ -14,12 +14,12 @@
   - MinorAntagonists
   - CultYogg #SS220 CultYogg
   - PirateExpansion # SS220 Pirate Expansion
-  - SpaceDragon
-  - DarkReaper
-  - SpiderQueen
-  - MindSlave
-  - SubvertedSilicon
-  - Survivor
+  - SpaceDragon #SS220-guidebook-expansion
+  - DarkReaper #SS220-guidebook-expansion
+  - SpiderQueen #SS220-guidebook-expansion
+  - MindSlave #SS220-guidebook-expansion
+  - SubvertedSilicon #SS220-guidebook-expansion
+  - Survivor #SS220-guidebook-expansion
 
 - type: guideEntry
   id: Traitors
