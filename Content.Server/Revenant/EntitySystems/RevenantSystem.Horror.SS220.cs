@@ -54,9 +54,11 @@ public sealed partial class RevenantSystem
                 break;
 
             var target = witness.Owner;
-            if (target == uid || witness.Comp.Mind is not { } mind || !HasComp<ActorComponent>(target) ||
+            if (target == uid || witness.Comp.Mind is not { } mind || !TryComp<ActorComponent>(target, out var actor) ||
+                actor.PlayerSession.Status != Robust.Shared.Enums.SessionStatus.InGame ||
+                actor.PlayerSession.AttachedEntity != target ||
                 !HasComp<HumanoidProfileComponent>(target) || !_mobState.IsAlive(target) ||
-                _revenantContainers.IsEntityInContainer(target) ||
+                _containerSystem.IsEntityInContainer(target) ||
                 !_interact.InRangeUnobstructed(uid, target, horror.WitnessRadius))
                 continue;
 
