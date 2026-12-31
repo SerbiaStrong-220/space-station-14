@@ -181,3 +181,13 @@
     containers:
       toggleable-clothing: !type:ContainerSlot {}
 
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingSponsorNeckCrowCloak
+  name: crow feather cloak
+  description: This cloak is as sad as the cemetery hidden in its folds.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Neck/Cloaks/crow.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Neck/Cloaks/crow.rsi

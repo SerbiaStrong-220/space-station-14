@@ -22,3 +22,6 @@ ent-ClothingNeckCloakFloppa = шкура Шлёпы
     .desc = Это — не то, что вы думаете.
 ent-ClothingSponsorNeckLoroveds = плащ повествования
     .desc = Особый плащ, преподнесенный хранителям, чье предназначение в сохранении памяти мира.
+
+ent-ClothingSponsorNeckCrowCloak = плащ из вороньих перьев
+    .desc = Этот плащ печален, как кладбище, что скрыто в его складках.
