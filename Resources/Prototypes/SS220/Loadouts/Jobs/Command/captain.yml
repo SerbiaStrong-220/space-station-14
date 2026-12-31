@@ -245,3 +245,28 @@
   id: CaptainHeadsetAlt
   equipment:
     ears: ClothingHeadsetAltCaptain
+
+- type: loadoutEffectGroup
+  id: CaptainImperialTimer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCaptain
+      time: 65040 # 18 h 04 min: coronation of Napoleon in 1804
+
+- type: loadout
+  id: CaptainBicorne
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CaptainImperialTimer
+  equipment:
+    head: ClothingHeadHatCaptainBicorne
+
+- type: loadout
+  id: CaptainRoyalUniform
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: CaptainImperialTimer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCaptainRoyal

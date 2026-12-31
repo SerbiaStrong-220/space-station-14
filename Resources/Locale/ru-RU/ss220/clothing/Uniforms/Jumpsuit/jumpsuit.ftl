@@ -94,3 +94,6 @@ ent-ClothingUniformJumpsuitJabroniOutfit = кожаный костюм
 ent-ClothingUniformJumpsuitLawyerALTurtleneck = водолазка уважаемого юриста AL
     .desc = Водолазка с брюками, сшитые на заказ специально для юристов Avensis Legal.
     .suffix = AL, За время в игре
+
+ent-ClothingUniformJumpsuitCaptainRoyal = императорская форма капитана
+    .desc = Парадный мундир для императора станции.

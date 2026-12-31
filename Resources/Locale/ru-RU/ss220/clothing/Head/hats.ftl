@@ -175,3 +175,6 @@ ent-ClothingHeadHatALRepresentativeBeret = строгий берет предс�
     .suffix = AL, За время в игре
 ent-ClothingHeadHatTinfoil = шапочка из фольги
     .desc = Она точно защитит вас от промывки мозгов.
+
+ent-ClothingHeadHatCaptainBicorne = двууголка капитана
+    .desc = Зачем быть королём, когда можно стать императором?
