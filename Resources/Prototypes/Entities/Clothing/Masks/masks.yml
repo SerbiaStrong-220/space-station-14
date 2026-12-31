@@ -8,6 +8,8 @@
     sprite: Clothing/Mask/gas.rsi
   - type: Clothing
     sprite: Clothing/Mask/gas.rsi
+    equipSound: # SS220-gas-mask-equip
+      collection: GasMaskEquip
   - type: BreathMask
   - type: IngestionBlocker
   - type: IdentityBlocker

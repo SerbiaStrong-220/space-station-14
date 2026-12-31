@@ -1,6 +1,13 @@
-﻿- type: soundCollection
+- type: soundCollection
   id: GasMaskPickup
   files:
   - /Audio/SS220/Items/GasMask/gas_mask_pickup1.ogg
   - /Audio/SS220/Items/GasMask/gas_mask_pickup2.ogg
   - /Audio/SS220/Items/GasMask/gas_mask_pickup3.ogg
+
+- type: soundCollection
+  id: GasMaskEquip
+  files:
+  - /Audio/SS220/Items/GasMask/gas_mask_equip1.ogg
+  - /Audio/SS220/Items/GasMask/gas_mask_equip2.ogg
+  - /Audio/SS220/Items/GasMask/gas_mask_equip3.ogg
