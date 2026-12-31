@@ -50,7 +50,7 @@ public sealed partial class DoorRemoteComponent : Component
     [DataField]
     public ProtoId<TagPrototype> TargetTag = "DoorRemoteWhitelist";
 
-    // SS220-door-remote-sounds begin
+    // SS220-port-door-remote-sounds begin
     /// <summary>Sound of changing the selected operating mode.</summary>
     [DataField]
     public SoundSpecifier? ModeSwitchSound;
@@ -58,7 +58,7 @@ public sealed partial class DoorRemoteComponent : Component
     /// <summary>Sound of a successfully performed remote action.</summary>
     [DataField]
     public SoundSpecifier? ActionSound;
-    // SS220-door-remote-sounds end
+    // SS220-port-door-remote-sounds end
 
     /// <summary>
     /// Client-side only field for checking if StatusControl requires update.
