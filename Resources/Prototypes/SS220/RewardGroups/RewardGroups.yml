@@ -81,6 +81,9 @@
     ClothingSponsorGoldClownMask: 1
     ClothingHeadVipCrocks: 1 # Вторая итерация
     ClothingSponsor1984: 1 # Вторая итерация
+    ClothingHeadHatCyberneticEarsRed: 2
+    ClothingHeadHatCyberneticEarsGreen: 2
+    ClothingHeadHatCyberneticEarsBlue: 2
 
 - type: ShlepaRewardGroup
   id: CriticalMassShlopa
