@@ -4,9 +4,9 @@
   description: job-description-atmostech
   playTimeTracker: JobAtmosphericTechnician
   requirements:
-    - !type:DepartmentTimeRequirement
-      department: Engineering
-      time: 10h # SS220-RoleTime 2
+  - !type:DepartmentTimeRequirement
+    department: Engineering
+    time: 2.5h
   startingGear: AtmosphericTechnicianGear
   experienceDefinition: AtmosphericTechnicianRoleExperience #SS220-experience
   icon: "JobIconAtmosphericTechnician"

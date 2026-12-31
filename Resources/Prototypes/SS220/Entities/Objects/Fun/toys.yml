@@ -105,6 +105,8 @@
   components:
   - type: Contraband #SS220-contraband: exempt variant of restricted equipment
     enabled: false
+  - type: Gun
+    fireRate: 8
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -128,6 +130,14 @@
   components:
   - type: Contraband #SS220-contraband: exempt variant of restricted equipment
     enabled: false
+  - type: GunWieldBonus
+    minAngle: -2
+    maxAngle: -13
+  - type: Gun
+    minAngle: 17
+    maxAngle: 29
+    fireRate: 7.5
+    shotsPerBurst: 6
   - type: ItemSlots
     slots:
       gun_magazine:

@@ -15,9 +15,11 @@
     ClothingEyesHudSecurity: 2
     ClothingEyesEyepatchHudSecurity: 2
     ClothingBeltSecurityWebbing: 5
+    ClothingBeltHolster: 4 #SS220-security-shoulder-holster
     CombatKnife: 3
     Zipties: 12
-    BodySecurityCamera: 5 #SS220-Bodycam
+    BodyCameraSecurity: 6 #SS220-taperecorder-bodycam
+    CassetteTape: 12 #SS220-taperecorder-bodycam
     RiotShieldAlt: 2 #SS220 shield rework
     RadioHandheldSecurity: 5
     CigPackSEC: 2 #SS220 Cigarettes

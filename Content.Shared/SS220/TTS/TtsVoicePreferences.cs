@@ -125,7 +125,7 @@ public sealed partial class TtsVoicePreferences : IReadOnlyTtsVoicePreferences, 
         DebugTools.Assert(_dict.ContainsKey(provider));
 
         _keys.Remove(provider);
-        if (_keys.Count >= index)
+        if (_keys.Count <= index)
             _keys.Add(provider);
         else
             _keys.Insert(index, provider);

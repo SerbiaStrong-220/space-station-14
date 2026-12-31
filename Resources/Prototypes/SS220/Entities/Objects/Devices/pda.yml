@@ -600,7 +600,6 @@
     - MedTekCartridge
   - type: Tag
     tags:
-    - WhitelistPdaIdPainter
     - DoorBumpOpener
     - WhitelistChameleon
     - WhitelistChameleonPDA
@@ -643,10 +642,8 @@
     - NewsReaderCartridge
     - AstroNavCartridge
     - MessengerCartridgeClient
-  #ss220 add pdaidpainter start
   - type: Tag
     tags:
-    - WhitelistPdaIdPainter
     - DoorBumpOpener
     - WhitelistChameleon
     - WhitelistChameleonPDA
@@ -659,6 +656,11 @@
   components:
   - type: Pda
     id: RedWingsOfficerIDCard
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - WhitelistChameleon
+    - WhitelistChameleonPDA
 
 - type: entity
   parent: JanitorPDA
@@ -737,3 +739,75 @@
     - NanoTaskCartridge
     - NewsReaderCartridge
     - MedTekCartridge
+
+- type: entity
+  parent: NanoTrasenRepresentativePDA
+  id: ALRepresentativePDA
+  name: AL Representative PDA
+  description: Honorary PDA of an honorary representative of Avensis Legal.
+  components:
+  - type: Pda
+    id: ALRepresentativeIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-stamp-avensis-alt
+  - type: PdaBorderColor
+    borderColor: "#3e8875"
+    accentHColor: null
+    accentVColor: null
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda"
+    - state: "screen-avensis-alt"
+      shader: "unshaded"
+    - state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      visible: false
+  - type: Icon
+    state: pda-stamp-avensis-alt
+
+- type: entity
+  parent: LawyerPDA
+  id: LawyerALPDA
+  name: lawyer AL PDA
+  description: A special series of PDAs for a special breed of lawyers Avensis Legal.
+  components:
+  - type: Pda
+    id: LawyerALIDCard
+    penSlot:
+      startingItem: PenAL
+      priority: -1
+      whitelist:
+        tags:
+        - Write
+  - type: Appearance
+    appearanceDataInit:
+     enum.PdaVisuals.PdaType:
+       !type:String
+       pda-stamp-avensis
+  - type: PdaBorderColor
+    borderColor: "#5e321c"
+    accentHColor: null
+    accentVColor: null
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda"
+    - state: "screen-avensis"
+      shader: "unshaded"
+    - state: "light_overlay"
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      visible: false
+  - type: Icon
+    state: pda-stamp-avensis

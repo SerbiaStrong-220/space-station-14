@@ -13,6 +13,7 @@ using Content.Shared.Damage;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.SS220.DarkReaper;
+using Content.Shared.SS220.Ipc;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
@@ -149,8 +150,11 @@ public sealed partial class DarkReaperSystem : SharedDarkReaperSystem
         if (_buckle.IsBuckled(target))
             _buckle.TryUnbuckle(target, target, true);
 
-        // spawn gore
-        Spawn(ent.Comp.EntityToSpawnAfterConsuming, Transform(target).Coordinates);
+        // Spawn remains appropriate to the consumed body's type.
+        var remains = HasComp<IpcComponent>(target)
+            ? ent.Comp.IpcEntityToSpawnAfterConsuming
+            : ent.Comp.EntityToSpawnAfterConsuming;
+        Spawn(remains, Transform(target).Coordinates);
 
         // randomly drop inventory items
         if (_inventory.TryGetContainerSlotEnumerator(target, out var slots))

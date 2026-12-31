@@ -1,12 +1,18 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Sprited by Prazat911, taken from https://github.com/space-syndicate/Goob-Station/pull/696",
+    "copyright": "Species organ sprites by Prazat911, taken from https://github.com/space-syndicate/Goob-Station/pull/696; ears from /tg/station 13; appendix from CEV-Eris; ears and appendix recolored for SS220 by EstKemran",
     "size": {
         "x": 32,
         "y": 32
     },
     "states": [
+        {
+            "name": "appendix"
+        },
+        {
+            "name": "ears"
+        },
         {
             "name": "brain"
         },

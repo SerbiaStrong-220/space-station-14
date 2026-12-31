@@ -1,0 +1,7 @@
+Font Awesome Free 6.7.2 (solid icons), copyright 2024 Fonticons, Inc.
+https://github.com/FortAwesome/Font-Awesome/tree/6.7.2/svgs/solid
+Icons licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+The SVG sources retain their original attribution. For SS220 the shapes
+were rendered in white on transparent square PNGs for in-game tinting.
+Category choices based on https://github.com/ss220-space/BandaStation

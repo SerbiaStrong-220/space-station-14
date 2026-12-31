@@ -111,6 +111,12 @@ public sealed partial class PinpointerComponent : Component
     [Access(Other = AccessPermissions.ReadWriteExecute)]
     public string? TargetsComponent;//ToDo_SS220 fix cursed pinpointer https://github.com/SerbiaStrong-220/DevTeam220/issues/219
     //ss220 add pinpointer ui end
+
+    //SS220-redwings-update begin
+    [DataField]
+    [Access(Other = AccessPermissions.ReadWriteExecute)]
+    public List<string> SavedDnas = [];
+    //SS220-redwings-update end
 }
 
 [Serializable, NetSerializable]

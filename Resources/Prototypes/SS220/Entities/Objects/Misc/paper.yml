@@ -169,6 +169,19 @@
       backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
       contentMargin: 32.0, 16.0, 32.0, 0.0
 
+- type: entity
+  name: paper
+  parent: Paper
+  id: PaperALForm
+  suffix: AL Form
+  description: "A sheet of white paper with the Avensis Legal logo."
+  components:
+    - type: PaperVisuals
+      headerImagePath: "/Textures/SS220/Interface/Paper/avensis_alt_form_header.png"
+      backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+      backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+      contentMargin: 32.0, 16.0, 32.0, 0.0
+
 # Added new CentComm clipboard and folder begin
 
 - type: entity
@@ -367,6 +380,26 @@
   - type: Sprite
     layers:
     - state: folder-rnd
+    - state: folder-base
+
+- type: entity
+  parent: BoxFolderBaseSS220
+  id: BoxFolderAL
+  name: AL folder
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-avensis
+    - state: folder-base
+
+- type: entity
+  parent: BoxFolderBaseSS220
+  id: BoxFolderALAlt
+  name: AL folder
+  components:
+  - type: Sprite
+    layers:
+    - state: folder-avensis-alt
     - state: folder-base
 
   # Разноцветные
@@ -665,13 +698,41 @@
   description: List of clients in this sector.
   components:
   - type: RedWingsClientPaper
+    clientAmount: 4
+    forbiddenDepartment:
+    - Command
+    - Security
+    - RedWings
+    - EmergencyResponseTeam
+    - CentralCommand
+    forbiddenSpecies:
+    - Ipc
+    insuranceTiers: RedWingsInsuranceTiersBase
   - type: Paper
     stampState: paper_stamp-syndicate
     stampedBy:
-     - stampedName: Interdyne Pharmaceutics
-       stampedColor: "#3b704f"
-     - stampedName: Red Wings
-       stampedColor: "#902922"
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: "#3b704f"
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: "#902922"
+
+- type: entity
+  parent: PaperNtFormCc
+  id: RedWingsWarCrimePaper
+  name: CC-NT-INT-RW-001
+  description: The paper smells like a violation of the Geneva Convention.
+  components:
+  - type: Paper
+    contentSize: 10000
+    content: redwings-warcrime
+    stampState: paper_stamp-centcom
+    stampedBy:
+    - stampedName: stamp-component-stamped-name-centcom
+      stampedColor: '#DCA019FF'
+    - stampedName: stamp-component-stamped-name-redwings
+      stampedColor: '#902922FF'
+    - stampedName: Interdyne Pharmaceutics
+      stampedColor: '#3B704FFF'
 
 # Отчёт от анилизатора здоровья - SS220-health-analyzer-report
 - type: entity
@@ -679,3 +740,4 @@
   parent: PaperAccessLogs
   name: health analyzer report
   description: Printed diagnostic report from a handheld health analyzer.
+

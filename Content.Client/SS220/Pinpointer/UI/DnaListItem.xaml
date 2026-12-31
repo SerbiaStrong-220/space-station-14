@@ -1,0 +1,10 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<Button xmlns="https://spacestation14.io"
+        StyleClasses="OpenBoth"
+        SetHeight="30"
+        HorizontalExpand="True"
+        Margin="5,0,5,5">
+    <Label Name="DnaLabel"
+           HorizontalExpand="True"
+           HorizontalAlignment="Center"/>
+</Button>

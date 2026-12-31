@@ -16,7 +16,7 @@ namespace Content.Server.DeviceNetwork.Systems
     ///     Device networking allows machines and devices to communicate with each other while adhering to restrictions like range or being connected to the same powernet.
     /// </summary>
     [UsedImplicitly]
-    public sealed class DeviceNetworkSystem : SharedDeviceNetworkSystem
+    public sealed partial class DeviceNetworkSystem : SharedDeviceNetworkSystem //SS220-emergency-shuttle-departure-control
     {
         [Dependency] private readonly IRobustRandom _random = default!;
         [Dependency] private readonly IPrototypeManager _protoMan = default!;
@@ -111,6 +111,18 @@ namespace Content.Server.DeviceNetwork.Systems
             {
                 device.ReceiveFrequency = receive.Frequency;
             }
+
+            //SS220-ai-robotics begin
+            var ids = device.AdditionalBroadcastFrequencyIds;
+            if (ids.Length > 0)
+            {
+                device.AdditionalBroadcastFrequencies = new uint[ids.Length];
+                for (var i = 0; i < ids.Length; i++)
+                {
+                    device.AdditionalBroadcastFrequencies[i] = _protoMan.Index(ids[i]).Frequency;
+                }
+            }
+            //SS220-ai-robotics end
 
             if (device.TransmitFrequency == null
                 && device.TransmitFrequencyId != null

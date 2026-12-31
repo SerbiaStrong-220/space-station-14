@@ -56,6 +56,14 @@
   - type: WirelessNetworkConnection
     range: 1200
   - type: StationLimitedNetwork
+  # SS220-place-and-pickup-sounds-3 begin
+  - type: EmitSoundOnPickup
+    sound:
+      path: /Audio/SS220/Items/Cloth/cloth_pickup1.ogg
+  - type: EmitSoundOnDrop
+    sound:
+      path: /Audio/SS220/Items/Cloth/cloth_drop1.ogg
+  # SS220-place-and-pickup-sounds-3 end
 
 - type: entity
   abstract: true
