@@ -12,6 +12,9 @@ public sealed partial class SharedProvidedStealthSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        if (_net.IsClient)
+            return;
+
         SubscribeLocalEvent<ProvidedStealthComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<StealthComponent, ComponentShutdown>(OnStealthShutdown);
         SubscribeLocalEvent<StealthOnMoveComponent, ComponentShutdown>(OnMovementStealthShutdown);
