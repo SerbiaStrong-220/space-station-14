@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tgstation icons/obj/machines/scangate.dmi at commit 20c9ffc7952b0f4ac3bc4b047a3a779383f71997, adapted for SS220",
+  "copyright": "Taken from tgstation icons/obj/machines/scangate.dmi at commit 20c9ffc7952b0f4ac3bc4b047a3a779383f71997, adapted for SS220. Original emergency state for SS220",
   "size": {
     "x": 32,
     "y": 40
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "scanning",
+      "name": "emergency",
       "directions": 4,
       "delays": [
         [0.4, 0.4],

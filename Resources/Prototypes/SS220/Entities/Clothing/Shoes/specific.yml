@@ -258,7 +258,7 @@
         pitch: 0.2
 
 - type: entity
-  parent: ClothingShoesChameleon
+  parent: [ClothingShoesChameleon, BaseSyndicateContraband] #SS220-contraband
   id: ClothingSilentShoes
   name: black shoes #actual name and description in uplink_catalog.yml
   suffix: Silent, Chameleon

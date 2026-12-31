@@ -469,7 +469,7 @@
           amount: 4
 
 - type: entity
-  parent: ClothingBackpackDuffelSyndicateBundle
+  parent: [ClothingBackpackDuffelSyndicateBundle, BaseSyndicateContraband] #SS220-contraband
   id: ClothingBackpackDuffelSyndicateDecoyKitFilled
   name: decoy bundle
   description: "Contains distractions, both auditory and visual. Smell coming soon."

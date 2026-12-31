@@ -1,5 +1,5 @@
 - type: entity
-  parent: EnergyShieldAlt
+  parent: [EnergyShieldAlt, BaseSyndicateContraband] #SS220-contraband
   id: EnergyShieldSyndi
   components:
   - type: Sprite

@@ -262,7 +262,7 @@
 #SS220 Micro_fibers end
 
 - type: entity
-  parent: [ ClothingBackpackDuffelSyndicate, BaseSyndicateContraband ]
+  parent: ClothingBackpackDuffelSyndicate #SS220-contraband
   id: ClothingBackpackDuffelSyndicateBundle
   abstract: true
   components:

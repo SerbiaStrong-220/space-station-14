@@ -479,7 +479,7 @@
     - WhitelistChameleon
 
 - type: entity
-  parent: [ClothingEyesBase, SS220GlassesOnForeheadBase] # SS220-glasses-on-forehead
+  parent: [ClothingEyesBase, SS220GlassesOnForeheadBase, BaseHighlyIllegalContraband] #SS220-contraband # SS220-glasses-on-forehead
   id: ClothingEyesVisorNinja
   name: ninja visor
   description: An advanced visor protecting a ninja's eyes from flashing lights.

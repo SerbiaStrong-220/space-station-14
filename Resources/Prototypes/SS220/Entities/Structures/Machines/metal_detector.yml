@@ -4,12 +4,7 @@
 # Собирается из платы на каркасе машины, требует питания, переносится в откреплённом виде.
 # Спрайт: SS220/Structures/Machines/metaldetector.rsi, кадры из tgstation scangate.dmi.
 # Состояния: scangate_open/scangate — обычная рамка, scangate_black_open/scangate_black — обесточенная,
-# passive/scanning/alarm — зелёный, синий и красный луч сканирования.
-
-- type: shader
-  id: MetalDetectorAmber
-  kind: source
-  path: /Textures/SS220/Shaders/metal_detector_amber.swsl
+# passive/emergency/alarm — зелёный, янтарный и красный луч сканирования.
 
 - type: entity
   parent: [ BaseMachinePowered, ConstructibleMachine ]
@@ -28,10 +23,6 @@
     - state: passive
       map: ["beam"]
       shader: unshaded
-    - state: passive
-      map: ["emergency"]
-      shader: MetalDetectorAmber
-      visible: false
     - state: scangate
       map: ["icon_closed"]
     - state: scangate_open
@@ -44,25 +35,16 @@
         beam:
           Normal: { state: passive, visible: true }
           Alarm: { state: alarm, visible: true }
-          Secret: { state: scanning, visible: true }
-          NoPower: { visible: false }
-          Off: { visible: false }
-        emergency:
-          Normal: { visible: false }
-          Alarm: { visible: false }
-          Secret: { visible: false }
-          NoPower: { visible: true }
+          NoPower: { state: emergency, visible: true }
           Off: { visible: false }
         icon_closed:
           Normal: { state: scangate }
           Alarm: { state: scangate }
-          Secret: { state: scangate }
           NoPower: { state: scangate_black }
           Off: { state: scangate_black }
         icon_open:
           Normal: { state: scangate_open }
           Alarm: { state: scangate_open }
-          Secret: { state: scangate_open }
           NoPower: { state: scangate_black_open }
           Off: { state: scangate_black_open }
       enum.WiresVisuals.MaintenancePanelState:
@@ -92,8 +74,6 @@
   - type: Transform
     noRot: false
     anchored: true
-  - type: Physics
-    bodyType: Dynamic
   - type: Fixtures
     fixtures:
       fix1:
@@ -132,41 +112,10 @@
         - LowImpassable
   - type: ApcPowerReceiver
     powerLoad: 250
-  - type: Speech
-    speechVerb: Robotic
-  - type: Tts
-    voicePreferences:
-      Silero: Janna
   - type: Machine
     board: MetalDetectorCircuitboard
   - type: MetalDetector
     beep: /Audio/Machines/alarm.ogg
-    tauntName: Ги-Ниус
-    tauntMessages: MetalDetectorTaunt
-    jobGreetings:
-      Captain: MetalDetectorGreetingCaptain
-      HeadOfPersonnel: MetalDetectorGreetingHop
-      ChiefEngineer: MetalDetectorGreetingCe
-      ChiefMedicalOfficer: MetalDetectorGreetingCmo
-      ResearchDirector: MetalDetectorGreetingRd
-      HeadOfSecurity: MetalDetectorGreetingHos
-      Quartermaster: MetalDetectorGreetingQm
-      Clown: MetalDetectorGreetingClown
-      NanoTrasenRepresentative: MetalDetectorGreetingNtrep
-      CentralCommandOfficial: MetalDetectorGreetingCentcom
-      CentcomFieldOfficer: MetalDetectorGreetingCentcom
-    jobContraband:
-      Captain: MetalDetectorContrabandCaptain
-      NanoTrasenRepresentative: MetalDetectorContrabandNtrep
-      Clown: MetalDetectorContrabandClown
-      CentralCommandOfficial: MetalDetectorContrabandCentcom
-      CentcomFieldOfficer: MetalDetectorContrabandCentcom
-    alwaysSpecialJobs:
-    - Captain
-    - NanoTrasenRepresentative
-    - CentralCommandOfficial
-    - CentcomFieldOfficer
-    contraband: MetalDetectorStandardContraband
   - type: Destructible
     thresholds:
     - trigger:

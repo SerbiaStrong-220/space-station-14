@@ -94,7 +94,7 @@
       disposable: false
 
 - type: entity
-  parent: [BaseHardBomb]
+  parent: [BaseHardBomb, BaseSyndicateContraband] #SS220-contraband
   id: SyndicateBomb
   name: syndicate bomb
   description: A bomb for Syndicate operatives and agents alike. The real deal, no more training, get to it!
@@ -136,6 +136,8 @@
   id: SyndicateBombFake
   suffix: fake
   components:
+    - type: Contraband #SS220-contraband
+      enabled: false
     - type: Explosive
       explosionType: Default
       totalIntensity: 5.0

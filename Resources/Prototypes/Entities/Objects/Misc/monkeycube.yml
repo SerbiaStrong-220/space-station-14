@@ -104,7 +104,7 @@
     state: box
 
 - type: entity
-  parent: MonkeyCubeWrapped
+  parent: [MonkeyCubeWrapped, BaseSyndicateContraband] #SS220-contraband
   name: monkey cube
   suffix: Wrapped, Syndicate
   id: SyndicateSpongeWrapped

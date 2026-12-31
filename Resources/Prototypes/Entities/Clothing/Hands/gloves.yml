@@ -86,7 +86,7 @@
 
 - type: entity
   abstract: true
-  parent: ClothingHandsGlovesBoxingBase
+  parent: [ClothingHandsGlovesBoxingBase, BaseSyndicateContraband] #SS220-contraband
   id: ClothingHandsGlovesBoxingRiggedBase
   suffix: Rigged
   components:
@@ -247,7 +247,7 @@
   - type: FingerprintMask
 
 - type: entity
-  parent: [ClothingHandsBase, BaseToggleClothing]
+  parent: [ClothingHandsBase, BaseToggleClothing, BaseHighlyIllegalContraband] #SS220-contraband
   id: ClothingHandsGlovesSpaceNinja
   name: space ninja gloves
   description: These black nano-enhanced gloves insulate from electricity and provide fire resistance.
@@ -454,7 +454,7 @@
     lockToHands: false
 
 - type: entity
-  parent: [ClothingHandsButcherable]
+  parent: [ClothingHandsButcherable, BaseSyndicateContraband] #SS220-contraband
   id: ClothingHandsGlovesNorthStar
   name: gloves of the north star
   description: These gloves allow you to punch incredibly fast.

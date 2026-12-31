@@ -125,7 +125,7 @@
     maxContactWalkSlowdown: 0.7
 
 - type: entity
-  parent: [ClothingShoesBaseButcherable]
+  parent: [ClothingShoesBaseButcherable, BaseHighlyIllegalContraband] #SS220-contraband
   id: ClothingShoesSpaceNinja
   name: space ninja shoes
   description: A pair of nano-enhanced boots with built-in magnetic suction cups.
@@ -224,7 +224,7 @@
 # SS220-hidden-desc-end
 
 - type: entity
-  parent: ClothingShoesChameleon
+  parent: [ClothingShoesChameleon, BaseSyndicateContraband] #SS220-contraband
   id: ClothingShoesChameleonNoSlips
   name: black shoes #actual name and description in uplink_catalog.yml
   suffix: No-slip, Chameleon

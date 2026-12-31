@@ -130,7 +130,7 @@
 
 # Thermal
 - type: entity
-  parent: ClothingEyesChameleon
+  parent: [ClothingEyesChameleon, BaseSyndicateContraband] #SS220-contraband
   id: ThermalVisorChameleon
   name: optical thermal chameleon scanner
   description: Useful both for security and cargonia.

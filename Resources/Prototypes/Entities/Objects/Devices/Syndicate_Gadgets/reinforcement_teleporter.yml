@@ -17,7 +17,7 @@
     key: enum.GhostRoleRadioUiKey.Key
 
 - type: entity
-  parent: ReinforcementRadio
+  parent: [ReinforcementRadio, BaseSyndicateContraband] #SS220-contraband
   id: ReinforcementRadioSyndicate
   name: syndicate reinforcement radio
   description: Call in a syndicate agent of questionable quality, instantly!

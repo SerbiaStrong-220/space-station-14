@@ -21,9 +21,6 @@ public enum MetalDetectorVisualState : byte
     /// <summary>Alarm after contraband was detected.</summary>
     Alarm,
 
-    /// <summary>Electric discharge shown while the secret mode electrocutes a visitor.</summary>
-    Secret,
-
     /// <summary>The gate has no power: the lights burn amber and the sensor does not work.</summary>
     NoPower,
 

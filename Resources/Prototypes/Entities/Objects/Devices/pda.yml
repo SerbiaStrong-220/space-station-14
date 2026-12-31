@@ -1850,7 +1850,7 @@
     - DoorBumpOpener
 
 - type: entity
-  parent: [ BasePDA, BaseSyndicateContraband ]
+  parent: BasePDA #SS220-contraband
   id: SyndiPDA
   name: syndicate PDA
   description: Ok, time to be a productive member of- oh cool I'm a bad guy time to kill people!
@@ -1888,7 +1888,7 @@
       - NanoTaskCartridge
 
 - type: entity
-  parent: [ SyndiPDA, BaseSyndicateContraband ]
+  parent: SyndiPDA #SS220-contraband
   id: SyndiOperativePDA
   name: syndicate operative PDA
   description: Death to NT!
@@ -1905,7 +1905,7 @@
     state: pda-syndi #SS220 PDA-Resprite-TODO
 
 - type: entity
-  parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
+  parent: SyndiOperativePDA #SS220-contraband
   id: SyndiCorpsmanPDA
   name: syndicate corpsman PDA
   description: Commander... I need to cook!
@@ -1928,7 +1928,7 @@
       - MedTekCartridge
 
 - type: entity
-  parent: [ SyndiOperativePDA, BaseSyndicateContraband ]
+  parent: SyndiOperativePDA #SS220-contraband
   id: SyndiCommanderPDA
   name: syndicate commander PDA
   description: So what are we, some kind of Nukie squad?
@@ -2601,7 +2601,7 @@
     state: pda-seniorcourier #SS220 Resprite Senior Courier PDA
 
 - type: entity
-  parent: [ BaseHighlyIllegalContraband, BasePDA ]
+  parent: BasePDA #SS220-contraband
   id: NinjaPDA
   name: ninja PDA
   description: You stealthy bastard, you!
@@ -2675,7 +2675,7 @@
     state: pda-pirate
 
 - type: entity
-  parent: [ BaseMedicalPDA, BaseSyndicateContraband ]
+  parent: BaseMedicalPDA #SS220-contraband
   id: SyndiAgentPDA
   name: syndicate corpsman PDA
   description: For those days when healing normal syndicates aren't enough, try healing nuclear operatives instead!

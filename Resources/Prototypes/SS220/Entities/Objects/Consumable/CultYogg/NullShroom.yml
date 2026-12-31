@@ -2,7 +2,7 @@
 
 - type: entity
   name: NullificationShroom
-  parent: FoodProduceBase
+  parent: [FoodProduceBase, BaseHighlyIllegalContraband] #SS220-contraband
   id: FoodNullificationShroomCult
   description: Mysterious substance that calls for absorption and gag reflex.
   components:

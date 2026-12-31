@@ -1,9 +1,0 @@
-// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
-
-light_mode unshaded;
-
-void fragment()
-{
-    highp vec4 beam = zTexture(UV);
-    COLOR = vec4(1.0, 0.42, 0.0, beam.a);
-}

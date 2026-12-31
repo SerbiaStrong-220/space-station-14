@@ -20,12 +20,11 @@ public sealed partial class MetalDetectorSystem
     {
         var comp = ent.Comp;
         comp.PowerLostAt += args.PausedTime;
+        comp.DisabledUntil += args.PausedTime;
         if (comp.ReactionEndsAt != TimeSpan.Zero)
             comp.ReactionEndsAt += args.PausedTime;
         if (comp.NextFeedback != TimeSpan.Zero)
             comp.NextFeedback += args.PausedTime;
-        if (comp.NextGreeting != TimeSpan.Zero)
-            comp.NextGreeting += args.PausedTime;
         if (comp.NextNoAccessPopup != TimeSpan.Zero)
             comp.NextNoAccessPopup += args.PausedTime;
     }
@@ -45,21 +44,32 @@ public sealed partial class MetalDetectorSystem
 
     private void OnPowerChanged(Entity<MetalDetectorComponent> ent, ref PowerChangedEvent args)
     {
-        if (args.Powered)
+        ent.Comp.ReactionEndsAt = TimeSpan.Zero;
+        ent.Comp.PowerLostAt = null;
+        if (!args.Powered && ent.Comp.SwitchedOn && Transform(ent).Anchored)
         {
-            ent.Comp.PowerLostAt = null;
-            UpdateVisualState(ent.Owner);
-            ReactToVisitors(ent);
-
-            if (ent.Comp.ReactionEndsAt == TimeSpan.Zero)
-                RemComp<MetalDetectorPendingVisualComponent>(ent.Owner);
-            return;
+            ent.Comp.PowerLostAt = _timing.CurTime;
+            EnsureComp<MetalDetectorPendingVisualComponent>(ent.Owner);
         }
 
-        // The amber emergency lights burn for a few seconds after the APC is gone, then the gate goes dark.
-        ent.Comp.PowerLostAt = _timing.CurTime;
-        EnsureComp<MetalDetectorPendingVisualComponent>(ent.Owner);
         UpdateVisualState(ent.Owner);
+        if (args.Powered)
+            ReactToVisitors(ent);
+    }
+
+    private void UpdateOperation(Entity<MetalDetectorComponent> ent)
+    {
+        var running = ent.Comp.SwitchedOn && Transform(ent).Anchored;
+        _power.SetLoad(ent.Owner, running ? ent.Comp.PoweredLoad : 0f);
+        if (!running)
+        {
+            ent.Comp.PowerLostAt = null;
+            ent.Comp.ReactionEndsAt = TimeSpan.Zero;
+        }
+
+        UpdateVisualState(ent.Owner);
+        if (running)
+            ReactToVisitors(ent);
     }
 
     /// <summary>
@@ -95,11 +105,7 @@ public sealed partial class MetalDetectorSystem
             ? ent.Comp.SwitchedOnPopup
             : ent.Comp.SwitchedOffPopup), ent.Owner, args.User, PopupType.Medium);
 
-        UpdateVisualState(ent.Owner);
-
-        // Switched back on: everyone still inside gets checked again.
-        if (ent.Comp.SwitchedOn)
-            ReactToVisitors(ent);
+        UpdateOperation(ent);
 
         args.Handled = true;
     }
@@ -112,14 +118,14 @@ public sealed partial class MetalDetectorSystem
         if (!args.IsInDetailsRange)
             return;
 
-        if (!ent.Comp.SwitchedOn)
+        if (!ent.Comp.SwitchedOn || !Transform(ent).Anchored)
             args.PushMarkup(Loc.GetString(ent.Comp.ExamineOff));
         else if (!_power.IsPowered(ent.Owner))
             args.PushMarkup(Loc.GetString(ent.Comp.ExamineNoPower));
     }
 
     /// <summary>
-    /// Idle sprite depends on the switch and the APC; the alarm and the discharge reset it when they end.
+    /// Idle sprite depends on the switch and the APC; the alarm resets it when they end.
     /// </summary>
     private void UpdateVisualState(EntityUid uid)
     {
@@ -131,7 +137,7 @@ public sealed partial class MetalDetectorSystem
 
     private MetalDetectorVisualState GetIdleVisual(EntityUid uid, MetalDetectorComponent comp)
     {
-        if (!comp.SwitchedOn)
+        if (!comp.SwitchedOn || !Transform(uid).Anchored)
             return MetalDetectorVisualState.Off;
 
         if (!_power.IsPowered(uid))
@@ -157,34 +163,25 @@ public sealed partial class MetalDetectorSystem
 
         while (query.MoveNext(out var uid, out _, out var comp))
         {
-            var pending = false;
-
-            if (comp.ReactionEndsAt > TimeSpan.Zero)
+            if (comp.ReactionEndsAt != TimeSpan.Zero && now >= comp.ReactionEndsAt)
             {
-                if (now < comp.ReactionEndsAt)
-                    pending = true;
-                else
-                {
-                    comp.ReactionEndsAt = TimeSpan.Zero;
-                    UpdateVisualState(uid);
-                }
+                comp.ReactionEndsAt = TimeSpan.Zero;
+                UpdateVisualState(uid);
             }
 
-            if (comp.PowerLostAt is { } lost)
+            if (comp.PowerLostAt is { } lost && now - lost >= comp.EmergencyGlowDuration)
             {
-                if (now - lost < comp.EmergencyGlowDuration)
-                    pending = true;
-                else
-                {
-                    comp.PowerLostAt = null;
-
-                    // Do not interrupt a reaction sprite that is still running.
-                    if (comp.ReactionEndsAt == TimeSpan.Zero)
-                        UpdateVisualState(uid);
-                }
+                comp.PowerLostAt = null;
+                UpdateVisualState(uid);
             }
 
-            if (!pending)
+            if (comp.DisabledUntil is { } deadline && now >= deadline)
+            {
+                comp.DisabledUntil = null;
+                ReactToVisitors((uid, comp));
+            }
+
+            if (comp.ReactionEndsAt == TimeSpan.Zero && comp.PowerLostAt == null && comp.DisabledUntil == null)
                 RemComp<MetalDetectorPendingVisualComponent>(uid);
         }
     }

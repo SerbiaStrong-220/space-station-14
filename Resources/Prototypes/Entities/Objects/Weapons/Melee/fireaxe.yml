@@ -89,7 +89,7 @@
 - type: entity
   id: FireAxeFlaming
   name: fire axe
-  parent: [ FireAxe ] #SS220-remove-contraband
+  parent: [FireAxe, BaseSyndicateContraband] #SS220-contraband
   description: Why fight fire with an axe when you can fight with fire and axe? Now featuring rugged rubberized handle!
   components:
   - type: MeleeWeapon

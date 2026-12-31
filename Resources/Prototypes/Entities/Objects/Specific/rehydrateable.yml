@@ -203,7 +203,7 @@
 # It inherits FoodComponent from PlushieCarp, but is de-facto inedible
 # PlushieCarp has requiresSpecialDigestion:true, and this one is not whitelisted anywhere, so it behaves like it's not edible
 - type: entity
-  parent: [PlushieCarp, RehydratableItem, BaseSyndicateContraband]
+  parent: [PlushieCarp, RehydratableItem] #SS220-contraband
   id: DehydratedSpaceCarp
   name: dehydrated space carp
   description: Looks like a plush toy carp, but just add water and it becomes a real-life space carp!
@@ -245,7 +245,7 @@
     - PlushieCarp
 
 - type: entity
-  parent: MonkeyCube
+  parent: [MonkeyCube, BaseSyndicateContraband] #SS220-contraband
   id: SyndicateSponge
   suffix: Syndicate
   components:

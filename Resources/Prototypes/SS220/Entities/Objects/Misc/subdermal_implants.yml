@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: MindSlaveImplant
   name: mind-slave implant
   description: lmaoooo
@@ -30,7 +30,7 @@
       hiddenName: null
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: ThermalVisionImplant
   name: thermal-vision implant
   categories: [ HideSpawnMenu ]
@@ -50,7 +50,7 @@
       hiddenName: null
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: DnaCopyImplant
   name: dna copy implant
   categories: [ HideSpawnMenu ]
@@ -83,7 +83,7 @@
   - type: TriggerOnActivateImplant
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: AdrenalImplant
   categories: [ HideSpawnMenu ]
   components:
@@ -114,7 +114,7 @@
     hiddenName: null
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: EmptyChemicalImplant
   name: empty chemical implant
   description: empty-chemical-implant-desc

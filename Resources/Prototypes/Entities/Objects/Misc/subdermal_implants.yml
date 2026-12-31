@@ -134,7 +134,7 @@
 #Traitor implants
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: StorageImplant
   name: storage implant
   description: This implant grants hidden storage within a person's body using bluespace technology.
@@ -173,7 +173,7 @@
     # hidden-desc-end
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: FreedomImplant
   name: freedom implant
   description: This implant lets the user break out of hand restraints up to three times before ceasing to function anymore.
@@ -217,7 +217,7 @@
     # hidden-desc-end
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: UplinkImplant
   name: uplink implant
   description: This implant lets the user access a hidden Syndicate uplink at will.
@@ -243,7 +243,7 @@
   # hidden-desc-end
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: EmpImplant
   name: EMP implant
   description: This implant creates an electromagnetic pulse when activated.
@@ -288,7 +288,7 @@
   # hidden-desc-end
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: DnaScramblerImplant
   name: DNA scrambler implant
   description: This implant lets the user randomly change their appearance and name once.
@@ -352,7 +352,7 @@
 #Nuclear Operative/Special Exclusive implants
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: MicroBombImplant
   name: micro-bomb implant
   description: This implant detonates the user upon activation or upon death.
@@ -391,7 +391,7 @@
 
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: MacroBombImplant
   name: macro-bomb implant
   description: This implant creates a large explosion on death after a preprogrammed countdown.
@@ -474,7 +474,7 @@
   # S220 hidden-desc-end
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: [BaseSubdermalImplant, BaseSyndicateContraband] #SS220-contraband
   id: DeathRattleImplant
   name: death rattle implant
   description: This implant will inform the Syndicate radio channel should the user fall into critical condition or die.

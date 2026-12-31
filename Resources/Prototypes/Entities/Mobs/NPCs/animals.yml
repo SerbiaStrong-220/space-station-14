@@ -2538,7 +2538,7 @@
 # TODO: Make grenade penguin voice activated like the rest of the stealth items.
 - type: entity
   name: grenade penguin
-  parent: [ MobPenguin, MobCombat]
+  parent: [MobPenguin, MobCombat, BaseSyndicateContraband] #SS220-contraband
   id: MobGrenadePenguin
   description: A small penguin with a grenade strapped around its neck. Harvested by the Syndicate from icy shit-hole planets.
   components:
@@ -3453,7 +3453,7 @@
 - type: entity
   name: syndicat
   id: MobCatSyndy
-  parent: MobCatSpace
+  parent: [MobCatSpace, BaseSyndicateContraband] #SS220-contraband
   description: Explosive kitten.
   components:
   - type: Sprite

@@ -96,7 +96,7 @@
     price: 3000
 
 - type: entity
-  parent: [ClothingShoesBootsMagBase, BaseJetpack]
+  parent: [ClothingShoesBootsMagBase, BaseJetpack, BaseSyndicateContraband] #SS220-contraband
   id: ClothingShoesBootsMagSyndie
   name: blood-red magboots
   description: Reverse-engineered from ERT magboots, they have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
@@ -130,6 +130,8 @@
   name: ERT magboots
   description: Upgraded magnetic boots utilized by Nanotrasen's Emergency Response Teams, they have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: Sprite
     sprite: Clothing/Shoes/Boots/magboots-ert.rsi
   - type: Clothing

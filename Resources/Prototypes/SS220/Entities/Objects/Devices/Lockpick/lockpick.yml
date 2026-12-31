@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem
+  parent: [BaseItem, BaseHighlyIllegalContraband] #SS220-contraband
   id: Lockpick
   components:
     - type: Sprite
