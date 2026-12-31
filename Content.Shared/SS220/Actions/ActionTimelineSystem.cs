@@ -43,13 +43,17 @@ public sealed partial class ActionTimelineSystem : EntitySystem
     /// <param name="requireOwned">Whether the action must be attached to the performer.</param>
     public bool TryStart(EntityUid performer, Entity<ActionTimelineComponent> timeline, RequestPerformActionEvent request, bool requireOwned = true)
     {
-        if (TerminatingOrDeleted(performer) || HasComp<ActiveActionTimelineComponent>(performer) ||
-            !TryComp<ActionComponent>(timeline, out var action) ||
-            !TryGetEntity(request.Action, out var actionId) || actionId != timeline.Owner ||
-            !HasValidOwner(performer, action, requireOwned))
-        {
+        if (!IsAvailable(performer) || HasComp<ActiveActionTimelineComponent>(performer))
             return false;
-        }
+
+        if (!IsAvailable(timeline.Owner) || !TryComp<ActionComponent>(timeline, out var action))
+            return false;
+
+        if (!TryGetEntity(request.Action, out var actionId) || actionId != timeline.Owner)
+            return false;
+
+        if (!HasValidOwner(performer, action, requireOwned) || !IsAvailable(action.Container ?? performer))
+            return false;
 
         var comp = timeline.Comp;
         if (action.ClientExclusive || !IsValid(comp))
@@ -82,7 +86,10 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         };
         AddComp(performer, active);
         if (!IsCurrent(performer, active))
+        {
+            StopCurrent(performer, active);
             return false;
+        }
 
         if (comp.CastRune is { } rune)
         {
@@ -94,6 +101,7 @@ public sealed partial class ActionTimelineSystem : EntitySystem
             else
             {
                 QueueDel(spawned);
+                StopCurrent(performer, active);
                 return false;
             }
         }
@@ -158,17 +166,15 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         var query = EntityQueryEnumerator<ActiveActionTimelineComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var active, out var xform))
         {
-            if (active.Request is not { } request ||
-                !TryComp<ActionTimelineComponent>(active.Action, out var timeline) ||
-                !TryComp<ActionComponent>(active.Action, out var action) ||
-                action.ClientExclusive || !HasValidOwner(uid, action, active.RequireOwned) ||
-                (action.Container ?? uid) != active.Provider || TerminatingOrDeleted(active.Provider) ||
-                (!active.Performed && !action.Enabled) || xform.MapID != active.Map ||
-                (action.CheckConsciousness && !_blocker.CanConsciouslyPerformAction(uid)) ||
-                (action.CheckCanInteract && !_blocker.CanInteract(uid, null)) ||
-                !TryGetTarget(request, xform, out var target))
+            if (!TryGetFrameContext(uid, active, xform, out var request, out var timeline))
             {
-                RemComp(uid, active);
+                StopCurrent(uid, active);
+                continue;
+            }
+
+            if (!TryGetTarget(request, xform, out var target))
+            {
+                StopCurrent(uid, active);
                 continue;
             }
 
@@ -192,26 +198,75 @@ public sealed partial class ActionTimelineSystem : EntitySystem
                 var frame = timeline.Frames[active.NextFrame++];
                 if (!RunFrame(uid, active, request, frame) || !IsCurrent(uid, active))
                 {
-                    if (IsCurrent(uid, active))
-                    {
-                        RemComp(uid, active);
-                    }
-
+                    StopCurrent(uid, active);
                     break;
                 }
             }
 
-            if (IsCurrent(uid, active) && elapsed >= timeline.Duration)
-            {
-                RemComp(uid, active);
-            }
+            if (elapsed >= timeline.Duration || !IsCurrent(uid, active))
+                StopCurrent(uid, active);
         }
+    }
+
+    private bool IsAvailable(EntityUid uid)
+    {
+        return !TerminatingOrDeleted(uid) && !EntityManager.IsQueuedForDeletion(uid);
+    }
+
+    private bool HasCurrentComponent(EntityUid performer, ActiveActionTimelineComponent active)
+    {
+        return !TerminatingOrDeleted(performer) &&
+               active.LifeStage == ComponentLifeStage.Running &&
+               TryComp<ActiveActionTimelineComponent>(performer, out var current) && ReferenceEquals(active, current);
+    }
+
+    private void StopCurrent(EntityUid performer, ActiveActionTimelineComponent active)
+    {
+        if (HasCurrentComponent(performer, active))
+            RemComp(performer, active);
     }
 
     private bool IsCurrent(EntityUid performer, ActiveActionTimelineComponent active)
     {
-        return !TerminatingOrDeleted(performer) &&
-            TryComp<ActiveActionTimelineComponent>(performer, out var current) && ReferenceEquals(active, current);
+        if (!HasCurrentComponent(performer, active) || !IsAvailable(performer))
+            return false;
+
+        if (!IsAvailable(active.Action) || !IsAvailable(active.Provider))
+            return false;
+
+        if (!TryComp<ActionComponent>(active.Action, out var action) || !HasComp<ActionTimelineComponent>(active.Action))
+            return false;
+
+        if (action.ClientExclusive || !HasValidOwner(performer, action, active.RequireOwned))
+            return false;
+
+        return (action.Container ?? performer) == active.Provider;
+    }
+
+    private bool TryGetFrameContext(EntityUid performer, ActiveActionTimelineComponent active, TransformComponent xform,
+        out RequestPerformActionEvent request, out ActionTimelineComponent timeline)
+    {
+        request = default!;
+        timeline = default!;
+        if (!IsCurrent(performer, active) || active.Request is not { } currentRequest)
+            return false;
+
+        if (!TryComp<ActionTimelineComponent>(active.Action, out var currentTimeline) ||
+            !TryComp<ActionComponent>(active.Action, out var action))
+            return false;
+
+        if ((!active.Performed && !action.Enabled) || xform.MapID != active.Map)
+            return false;
+
+        if (action.CheckConsciousness && !_blocker.CanConsciouslyPerformAction(performer))
+            return false;
+
+        if (action.CheckCanInteract && !_blocker.CanInteract(performer, null))
+            return false;
+
+        request = currentRequest;
+        timeline = currentTimeline;
+        return true;
     }
 
     private bool TryGetTarget(RequestPerformActionEvent request, TransformComponent xform, out EntityCoordinates? target)
@@ -219,7 +274,7 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         target = null;
         if (request.EntityTarget is { } targetNet)
         {
-            if (!TryGetEntity(targetNet, out var entity) || TerminatingOrDeleted(entity.Value) ||
+            if (!TryGetEntity(targetNet, out var entity) || !IsAvailable(entity.Value) ||
                 !TryComp(entity.Value, out TransformComponent? entityTransform) || entityTransform.MapID != xform.MapID)
             {
                 return false;
@@ -231,7 +286,7 @@ public sealed partial class ActionTimelineSystem : EntitySystem
         if (request.EntityCoordinatesTarget is { } coordinates)
         {
             if (!float.IsFinite(coordinates.X) || !float.IsFinite(coordinates.Y) ||
-                !TryGetEntity(coordinates.NetEntity, out var anchor) || TerminatingOrDeleted(anchor.Value))
+                !TryGetEntity(coordinates.NetEntity, out var anchor) || !IsAvailable(anchor.Value))
             {
                 return false;
             }
@@ -254,6 +309,9 @@ public sealed partial class ActionTimelineSystem : EntitySystem
 
     private bool RunFrame(EntityUid performer, ActiveActionTimelineComponent active, RequestPerformActionEvent request, ActionTimelineFrame frame)
     {
+        if (!IsCurrent(performer, active))
+            return false;
+
         if (frame.PerformAction)
         {
             ClearRune(active);
@@ -327,7 +385,7 @@ public sealed partial class ActionTimelineSystem : EntitySystem
                 // Recheck target eligibility only; do not replay confirmation or spend costs.
                 var check = new ActionTimelineTargetCheckEvent(performer, active.Action, target.Value);
                 RaiseLocalEvent(ref check);
-                if (!check.Valid)
+                if (!check.Valid || !IsCurrent(performer, active))
                     return false;
 
                 _effects.TryApplyEffect(target.Value, effect, user: performer);
