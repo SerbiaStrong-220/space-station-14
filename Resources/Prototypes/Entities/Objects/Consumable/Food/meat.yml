@@ -1355,7 +1355,7 @@
     tags:
     - Cooked
     - Meat
-    - FriedChickenPort # SS220-food-box-port
+    - FriedChickenPort # SS220-port-fast-food-boxes
   - type: Sprite
     layers:
     - state: chicken-fried

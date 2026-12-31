@@ -1,4 +1,4 @@
-# Donut
+﻿# Donut
 
 # There is a newer, better version of the donutbox from tgstation included in the
 # donut.rsi. The reason it isn't implemented is it requires a StackVisuals offsetting
@@ -291,13 +291,13 @@
 
 # Nugget
 
-# SS220-food-box-port begin
 - type: entity
-  parent: [BoxCardboard, BaseBagOpenClose]
+  parent: [ BoxCardboard, BaseBagOpenClose ]
   id: FoodBoxNugget
   name: chicken nuggets
   description: You suddenly have an urge to trade on the intergalactic stock market.
   components:
+  # SS220-port-fast-food-boxes begin
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
     state: icon
@@ -333,7 +333,9 @@
     - count5
     - count6
     - count7
+  # SS220-port-fast-food-boxes end
   - type: Appearance
+  # SS220-port-fast-food-boxes begin
   - type: PhysicalComposition
     materialComposition:
       Cardboard: 50
@@ -342,7 +344,7 @@
       storagebase:
         id: FoodBakedNugget
         amount: 7
-# SS220-food-box-port end
+  # SS220-port-fast-food-boxes end
 
 # Donkpocket
 
