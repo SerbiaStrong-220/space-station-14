@@ -1,8 +1,7 @@
 using System.Numerics;
-using Content.Shared.Emp; // SS220 MalfAI
+using Content.Shared.Emp;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.StationAi;
-using Content.Shared.SS220.Silicons.StationAi;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map.Components;
@@ -44,6 +43,11 @@ public sealed class StationAiVisionSystem : EntitySystem
 
     // Dummy set
     private readonly HashSet<Vector2i> _singleTiles = new();
+    //SS220-station-ai-vision-expansion-optimization begin
+    private const float ExpansionPadding = 1f;
+    private const float DefaultExpansionSize = StationAiVisionComponent.DefaultRange + ExpansionPadding;
+    private readonly HashSet<EntityUid> _extendedVisionSources = [];
+    //SS220-station-ai-vision-expansion-optimization end
     private readonly Dictionary<EntityUid, float> _expansionByGrid = new();
     private TimeSpan _expansionCachedAt = TimeSpan.MinValue;
 
@@ -64,11 +68,11 @@ public sealed class StationAiVisionSystem : EntitySystem
         _visionQuery = GetEntityQuery<StationAiVisionComponent>();
 
         SubscribeLocalEvent<StationAiVisionComponent, ComponentInit>(OnVisionInit);
-        SubscribeLocalEvent<StationAiVisionComponent, AfterAutoHandleStateEvent>(OnVisionState);
         SubscribeLocalEvent<StationAiVisionComponent, ComponentShutdown>(OnVisionShutdown);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotInsertedIntoContainerMessage>(OnVisionInserted);
         SubscribeLocalEvent<StationAiVisionComponent, EntGotRemovedFromContainerMessage>(OnVisionRemoved);
         // SS220-taperecorder-bodycam end
+        SubscribeLocalEvent<StationAiVisionComponent, AfterAutoHandleStateEvent>(OnVisionState); //SS220-station-ai-vision-expansion-optimization
 
         _seedJob = new()
         {
@@ -96,8 +100,8 @@ public sealed class StationAiVisionSystem : EntitySystem
     private void OnVisionShutdown(Entity<StationAiVisionComponent> ent, ref ComponentShutdown args)
     {
         _containedSeeds.Remove(ent);
-        RemComp<StationAiExtendedVisionComponent>(ent);
-        _expansionCachedAt = TimeSpan.MinValue;
+        if (_extendedVisionSources.Remove(ent.Owner))
+            _expansionCachedAt = TimeSpan.MinValue;
     }
 
     private void OnVisionInserted(Entity<StationAiVisionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
@@ -122,12 +126,13 @@ public sealed class StationAiVisionSystem : EntitySystem
     /// </summary>
     public void RefreshExpansionSource(Entity<StationAiVisionComponent> ent)
     {
-        if (ent.Comp.Range > 7.5f)
-            EnsureComp<StationAiExtendedVisionComponent>(ent);
-        else
-            RemComp<StationAiExtendedVisionComponent>(ent);
-
-        _expansionCachedAt = TimeSpan.MinValue;
+        if (ent.Comp.Range > StationAiVisionComponent.DefaultRange)
+        {
+            _extendedVisionSources.Add(ent.Owner);
+            _expansionCachedAt = TimeSpan.MinValue;
+        }
+        else if (_extendedVisionSources.Remove(ent.Owner))
+            _expansionCachedAt = TimeSpan.MinValue;
     }
     //SS220-station-ai-vision-expansion-optimization end
 
@@ -140,10 +145,15 @@ public sealed class StationAiVisionSystem : EntitySystem
         {
             _expansionByGrid.Clear();
             //SS220-station-ai-vision-expansion-optimization begin
-            var query = EntityQueryEnumerator<StationAiExtendedVisionComponent, StationAiVisionComponent, TransformComponent>();
-            while (query.MoveNext(out var uid, out _, out var vision, out var xform))
-            //SS220-station-ai-vision-expansion-optimization end
+            foreach (var uid in _extendedVisionSources)
             {
+                if (!_visionQuery.TryComp(uid, out var vision))
+                    continue;
+
+                if (!TryComp<TransformComponent>(uid, out var xform) || IsPaused(uid))
+                    continue;
+                //SS220-station-ai-vision-expansion-optimization end
+
                 if (!vision.Enabled
                     || xform.GridUid is not { } seedGrid
                     || HasComp<EmpDisabledComponent>(uid)
@@ -151,7 +161,7 @@ public sealed class StationAiVisionSystem : EntitySystem
                     || vision.NeedsAnchoring && !xform.Anchored)
                     continue;
 
-                var size = vision.Range + 1f;
+                var size = vision.Range + ExpansionPadding; //SS220-station-ai-vision-expansion-optimization
                 if (!_expansionByGrid.TryGetValue(seedGrid, out var current) || size > current)
                     _expansionByGrid[seedGrid] = size;
             }
@@ -160,14 +170,14 @@ public sealed class StationAiVisionSystem : EntitySystem
         }
 
         return _expansionByGrid.TryGetValue(gridUid, out var expansion)
-            ? MathF.Max(8.5f, expansion)
-            : 8.5f;
+            ? MathF.Max(DefaultExpansionSize, expansion)
+            : DefaultExpansionSize;
     }
 
     /// <summary>
     /// Returns whether a tile is accessible based on vision.
     /// </summary>
-    public bool IsAccessible(Entity<BroadphaseComponent, MapGridComponent> grid, Vector2i tile, float expansionSize = 8.5f, bool fastPath = false)
+    public bool IsAccessible(Entity<BroadphaseComponent, MapGridComponent> grid, Vector2i tile, float expansionSize = DefaultExpansionSize, bool fastPath = false)
     {
         _viewportTiles.Clear();
         _opaque.Clear();
@@ -257,7 +267,7 @@ public sealed class StationAiVisionSystem : EntitySystem
     /// Gets a byond-equivalent for tiles in the specified worldAABB.
     /// </summary>
     /// <param name="expansionSize">How much to expand the bounds before to find vision intersecting it. Makes this the largest vision size + 1 tile.</param>
-    public void GetView(Entity<BroadphaseComponent, MapGridComponent> grid, Box2Rotated worldBounds, HashSet<Vector2i> visibleTiles, float expansionSize = 8.5f)
+    public void GetView(Entity<BroadphaseComponent, MapGridComponent> grid, Box2Rotated worldBounds, HashSet<Vector2i> visibleTiles, float expansionSize = DefaultExpansionSize)
     {
         _viewportTiles.Clear();
         _opaque.Clear();
