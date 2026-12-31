@@ -14,10 +14,14 @@
       sound:
         path: /Audio/Ambience/Objects/periodic_beep.ogg
     - type: Sprite
-      sprite: Structures/Power/smes.rsi
+      sprite: SS220/Structures/Power/smes.rsi # SS220-port-smes-resprite
       snapCardinals: true
       layers:
         - state: smes
+        # SS220-port-smes-resprite begin
+        - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+          state: smes-open
+        # SS220-port-smes-resprite end
         - map: ["enum.SmesVisualLayers.Charge"]
           state: "smes-og1" # -og0 does not exist
           shader: unshaded
@@ -26,10 +30,8 @@
           state: "smes-oc0"
           shader: unshaded
         - map: ["enum.SmesVisualLayers.Output"]
-          state: "smes-op1"
+          state: "smes-op0" # SS220-port-smes-resprite
           shader: unshaded
-        - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-          state: smes-open
     - type: Smes
     - type: Appearance
     - type: Battery
@@ -55,7 +57,7 @@
       sourceNode: input
       loadNode: output
       collectionName: smes
-      sprite: Structures/Power/smes.rsi
+      sprite: SS220/Structures/Power/smes.rsi # SS220-port-smes-resprite
       state: static
     - type: BatteryDischarger
       voltage: High
@@ -158,10 +160,14 @@
   description: An even-higher-capacity superconducting magnetic energy storage (SMES) unit.
   components:
   - type: Sprite
-    sprite: Structures/Power/smes.rsi
+    sprite: SS220/Structures/Power/smes.rsi # SS220-port-smes-resprite
     snapCardinals: true
     layers:
     - state: advancedsmes
+    # SS220-port-smes-resprite begin
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      state: advancedsmes-open
+    # SS220-port-smes-resprite end
     - map: [ "enum.SmesVisualLayers.Charge" ]
       state: "smes-og1" # -og0 does not exist
       shader: unshaded
@@ -170,10 +176,8 @@
       state: "smes-oc0"
       shader: unshaded
     - map: [ "enum.SmesVisualLayers.Output" ]
-      state: "smes-op1"
+      state: "smes-op0" # SS220-port-smes-resprite
       shader: unshaded
-    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
-      state: advancedsmes-open
   - type: Machine
     board: SMESAdvancedMachineCircuitboard
   - type: Battery
@@ -184,7 +188,7 @@
     sourceNode: input
     loadNode: output
     collectionName: smes
-    sprite: Structures/Power/smes.rsi
+    sprite: SS220/Structures/Power/smes.rsi # SS220-port-smes-resprite
     state: advancedsmes-static
 
 - type: entity

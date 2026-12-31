@@ -1,5 +1,4 @@
-﻿using Content.Shared.Power;
-using Content.Shared.SMES;
+﻿using Content.Shared.SMES;
 using Robust.Client.GameObjects;
 
 namespace Content.Client.Power.SMES;
@@ -21,24 +20,17 @@ public sealed class SmesVisualizerSystem : VisualizerSystem<SmesComponent>
             SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Charge, $"{comp.ChargeOverlayPrefix}{level}");
         }
 
-        if (!AppearanceSystem.TryGetData<ChargeState>(uid, SmesVisuals.LastChargeState, out var state, args.Component))
-            state = ChargeState.Still;
-
-        switch (state)
+        // SS220-port-smes-resprite begin
+        if (!AppearanceSystem.TryGetData<SmesPowerFlow>(uid, SmesVisuals.PowerFlow, out var flow, args.Component))
         {
-            case ChargeState.Still:
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Input, $"{comp.InputOverlayPrefix}0");
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Output, $"{comp.OutputOverlayPrefix}1");
-                break;
-            case ChargeState.Charging:
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Input, $"{comp.InputOverlayPrefix}1");
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Output, $"{comp.OutputOverlayPrefix}1");
-                break;
-            case ChargeState.Discharging:
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Input, $"{comp.InputOverlayPrefix}0");
-                SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Output, $"{comp.OutputOverlayPrefix}2");
-                break;
+            flow = SmesPowerFlow.Idle;
         }
+
+        var inputActive = flow is SmesPowerFlow.Input or SmesPowerFlow.InputAndOutput;
+        var outputActive = flow is SmesPowerFlow.Output or SmesPowerFlow.InputAndOutput;
+        SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Input, $"{comp.InputOverlayPrefix}{(inputActive ? 1 : 0)}");
+        SpriteSystem.LayerSetRsiState((uid, args.Sprite), SmesVisualLayers.Output, $"{comp.OutputOverlayPrefix}{(outputActive ? 2 : 0)}");
+        // SS220-port-smes-resprite end
     }
 }
 

@@ -1,6 +1,5 @@
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
-using Content.Shared.Power;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Rounding;
@@ -17,6 +16,11 @@ internal sealed class SmesSystem : EntitySystem
     [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
     [Dependency] private readonly SharedBatterySystem _battery = default!;
 
+    // SS220-port-smes-resprite begin
+    private static readonly TimeSpan VisualUpdateInterval = TimeSpan.FromSeconds(1);
+    private TimeSpan _nextVisualUpdate;
+    // SS220-port-smes-resprite end
+
     public override void Initialize()
     {
         base.Initialize();
@@ -24,39 +28,60 @@ internal sealed class SmesSystem : EntitySystem
         UpdatesAfter.Add(typeof(PowerNetSystem));
 
         SubscribeLocalEvent<SmesComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<SmesComponent, ChargeChangedEvent>(OnBatteryChargeChanged);
     }
 
+    // SS220-port-smes-resprite begin
     private void OnMapInit(EntityUid uid, SmesComponent component, MapInitEvent args)
     {
-        UpdateSmesState(uid, component);
+        UpdateSmesState(uid, component, true);
     }
 
-    private void OnBatteryChargeChanged(EntityUid uid, SmesComponent component, ref ChargeChangedEvent args)
+    public override void Update(float frameTime)
     {
-        UpdateSmesState(uid, component);
+        base.Update(frameTime);
+
+        // A battery can supply and receive power at the same time without changing its stored charge.
+        // Sample only SMES entities once a second, even when no charge changed event was raised.
+        var now = _gameTiming.CurTime;
+        if (now < _nextVisualUpdate)
+        {
+            return;
+        }
+
+        _nextVisualUpdate = now + VisualUpdateInterval;
+        var query = EntityQueryEnumerator<SmesComponent>();
+        while (query.MoveNext(out var uid, out var smes))
+        {
+            UpdateSmesState(uid, smes);
+        }
     }
 
-    private void UpdateSmesState(EntityUid uid, SmesComponent smes)
+    private void UpdateSmesState(EntityUid uid, SmesComponent smes, bool initial = false)
     {
+        var now = _gameTiming.CurTime;
         var newLevel = CalcChargeLevel(uid);
-        if (newLevel != smes.LastChargeLevel && smes.LastChargeLevelTime + smes.VisualsChangeDelay < _gameTiming.CurTime)
+        if (initial || newLevel != smes.LastChargeLevel)
         {
-            smes.LastChargeLevel = newLevel;
-            smes.LastChargeLevelTime = _gameTiming.CurTime;
-
-            _appearance.SetData(uid, SmesVisuals.LastChargeLevel, newLevel);
+            if (initial || now >= smes.LastChargeLevelTime + smes.VisualsChangeDelay)
+            {
+                smes.LastChargeLevel = newLevel;
+                smes.LastChargeLevelTime = now;
+                _appearance.SetData(uid, SmesVisuals.LastChargeLevel, newLevel);
+            }
         }
 
-        var newChargeState = CalcChargeState(uid);
-        if (newChargeState != smes.LastChargeState && smes.LastChargeStateTime + smes.VisualsChangeDelay < _gameTiming.CurTime)
+        var newFlow = CalcPowerFlow(uid);
+        if (initial || newFlow != smes.LastPowerFlow)
         {
-            smes.LastChargeState = newChargeState;
-            smes.LastChargeStateTime = _gameTiming.CurTime;
-
-            _appearance.SetData(uid, SmesVisuals.LastChargeState, newChargeState);
+            if (initial || now >= smes.LastPowerFlowTime + smes.VisualsChangeDelay)
+            {
+                smes.LastPowerFlow = newFlow;
+                smes.LastPowerFlowTime = now;
+                _appearance.SetData(uid, SmesVisuals.PowerFlow, newFlow);
+            }
         }
     }
+    // SS220-port-smes-resprite end
 
     private int CalcChargeLevel(EntityUid uid, BatteryComponent? battery = null)
     {
@@ -67,16 +92,20 @@ internal sealed class SmesSystem : EntitySystem
         return ContentHelpers.RoundToLevels(currentCharge, battery.MaxCharge, 6);
     }
 
-    private ChargeState CalcChargeState(EntityUid uid, PowerNetworkBatteryComponent? netBattery = null)
+    // SS220-port-smes-resprite begin
+    private SmesPowerFlow CalcPowerFlow(EntityUid uid, PowerNetworkBatteryComponent? netBattery = null)
     {
         if (!Resolve(uid, ref netBattery, false))
-            return ChargeState.Still;
-
-        return (netBattery.CurrentSupply - netBattery.CurrentReceiving) switch
         {
-            > 0 => ChargeState.Discharging,
-            < 0 => ChargeState.Charging,
-            _ => ChargeState.Still
-        };
+            return SmesPowerFlow.Idle;
+        }
+
+        if (netBattery.CurrentReceiving > 0f)
+        {
+            return netBattery.CurrentSupply > 0f ? SmesPowerFlow.InputAndOutput : SmesPowerFlow.Input;
+        }
+
+        return netBattery.CurrentSupply > 0f ? SmesPowerFlow.Output : SmesPowerFlow.Idle;
     }
+    // SS220-port-smes-resprite end
 }

@@ -1,5 +1,6 @@
 using Content.Server.Power.Components;
 using Content.Shared.Power;
+using Content.Shared.SMES;
 
 namespace Content.Server.Power.SMES;
 
@@ -13,9 +14,9 @@ namespace Content.Server.Power.SMES;
 public sealed partial class SmesComponent : Component
 {
     [ViewVariables]
-    public ChargeState LastChargeState;
+    public SmesPowerFlow LastPowerFlow; // SS220-port-smes-resprite
     [ViewVariables]
-    public TimeSpan LastChargeStateTime;
+    public TimeSpan LastPowerFlowTime; // SS220-port-smes-resprite
     [ViewVariables]
     public int LastChargeLevel;
     [ViewVariables]
