@@ -17,7 +17,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/caseless_rifle.rsi
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/caseless_rifle.rsi # SS220-port-cabinet-remaining
   - type: MagazineVisuals
     magState: mag
     steps: 4

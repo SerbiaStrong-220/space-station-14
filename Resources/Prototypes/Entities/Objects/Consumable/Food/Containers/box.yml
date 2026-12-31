@@ -1,4 +1,4 @@
-# Donut
+﻿# Donut
 
 # There is a newer, better version of the donutbox from tgstation included in the
 # donut.rsi. The reason it isn't implemented is it requires a StackVisuals offsetting
@@ -358,7 +358,7 @@
   description: 'Instructions: Heat in microwave. Product will cool if not eaten within seven minutes.'
   components:
   - type: Sprite
-    sprite: SS220/Objects/Consumable/Food/Baked/donkpocket_boxes.rsi # SS220-cabinet-resprite
+    sprite: SS220/Objects/Consumable/Food/Baked/donkpocket_boxes.rsi # SS220-port-cabinet-remaining
     state: box
   - type: Storage
     grid:
@@ -367,7 +367,7 @@
       tags:
       - DonkPocket
   - type: Item
-    sprite: SS220/Objects/Consumable/Food/Baked/donkpocket_boxes.rsi # SS220-cabinet-resprite
+    sprite: SS220/Objects/Consumable/Food/Baked/donkpocket_boxes.rsi # SS220-port-cabinet-remaining
     size: Normal
     shape:
     - 0,0,2,1

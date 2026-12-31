@@ -25,7 +25,7 @@
   id: AmmoProviderShotgunShell
   components:
     - type: Sprite
-      sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi
+      sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/shotgun.rsi # SS220-port-cabinet-remaining
     - type: BallisticAmmoProvider
       mayTransfer: true
       whitelist:

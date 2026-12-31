@@ -18,7 +18,7 @@
   id: DraconicMunitions
   name: research-technology-draconic-munitions
   icon:
-    sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi
+    sprite: SS220/Objects/Weapons/Guns/Ammunition/Boxes/pistol.rsi # SS220-port-cabinet-remaining
     state: incendiarydisplay
   discipline: Arsenal
   tier: 1
