@@ -103,6 +103,8 @@
   - type: Sprite
     sprite: Clothing/Eyes/Hud/beergoggles.rsi
   - type: Clothing
+    equipSound: # SS220-goggles-equip
+      collection: GogglesEquip
     slots: [EYES, HEAD] # SS220-glasses-on-forehead
     sprite: Clothing/Eyes/Hud/beergoggles.rsi
     # SS220-glasses-on-forehead-begin

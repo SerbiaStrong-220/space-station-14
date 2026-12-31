@@ -103,6 +103,8 @@
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/meson.rsi
   - type: Clothing
+    equipSound: # SS220-goggles-equip
+      collection: GogglesEquip
     slots: [EYES, HEAD] # SS220-glasses-on-forehead
     sprite: Clothing/Eyes/Glasses/meson.rsi
     # SS220-glasses-on-forehead-begin
@@ -455,6 +457,8 @@
   - type: Sprite
     sprite: Clothing/Eyes/Glasses/science.rsi
   - type: Clothing
+    equipSound: # SS220-goggles-equip
+      collection: GogglesEquip
     slots: [EYES, HEAD] # SS220-glasses-on-forehead
     sprite: Clothing/Eyes/Glasses/science.rsi
     # SS220-glasses-on-forehead-begin
