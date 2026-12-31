@@ -371,7 +371,7 @@
         - FloorSnow
       entities:
         - FloraTreeSnow
-    # SS220-icebox-flora begin
+    # SS220-port-icebox-flora begin
     - !type:BiomeEntityLayer
       threshold: 0.72
       noise:
@@ -387,7 +387,7 @@
       - FloraInozhakust
       - FloraPlasmaFlower
       - FloraDrakeBeet
-    # SS220-icebox-flora end
+    # SS220-port-icebox-flora end
     # Rock formations
     - !type:BiomeEntityLayer
       allowedTiles:
