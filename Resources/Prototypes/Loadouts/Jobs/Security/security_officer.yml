@@ -36,14 +36,6 @@
   equipment:
     head: ClothingHeadHatBeretSecurity
 
-# Neck
-#SS220 holster loadout begin
-- type: loadout
-  id: SecurityHolster
-  equipment:
-    neck: ClothingBeltHolster
-#SS220 holster loadout end
-
 - type: loadout
   id: TrooperHat
   equipment:

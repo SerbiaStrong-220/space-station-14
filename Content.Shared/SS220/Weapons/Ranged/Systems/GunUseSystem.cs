@@ -1,4 +1,5 @@
 // © SS220, MIT full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/MIT_LICENSE.
+using Content.Shared.ActionBlocker;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.SS220.Input;
@@ -13,6 +14,7 @@ public sealed partial class GunUseSystem : EntitySystem
 {
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ActionBlockerSystem _blocker = default!;
 
     public override void Initialize()
     {
@@ -45,6 +47,9 @@ public sealed partial class GunUseSystem : EntitySystem
             return false;
 
         if (!HasComp<GunComponent>(held.Value))
+            return false;
+
+        if (!_blocker.CanInteract(uid, held.Value))
             return false;
 
         var ev = new GunCycleRequestEvent(uid, held.Value);

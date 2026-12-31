@@ -158,3 +158,20 @@ ent-ClothingHeadHatCone3 = { ent-ClothingHeadHatCone }
 ent-ClothingHeadHatMimeHarlequin = колпак готического арлекина
     .desc = Высокий колпак как символ успеха и признания.
     .suffix = За время в игре
+
+# Волшебник
+ent-ClothingHeadHatWizardWhite = белая волшебная шляпа
+    .desc = Странного вида белая шляпа, которая, несомненно, принадлежала сильному магу.
+ent-ClothingHeadHatWizardBlack = чёрная волшебная шляпа
+    .desc = Странного вида чёрная шляпа, которая, несомненно, принадлежала сильному магу.
+ent-ClothingHeadHatWizardGreen = зелёная волшебная шляпа
+    .desc = Странного вида зелёная шляпа, которая, несомненно, принадлежала сильному магу.
+
+ent-ClothingHeadHatLawyerALHat = строгая шляпа сотрудника AL
+    .desc = Уникальная в своем роде шляпа. В чём же она уникальна? Вы додумались надеть её набок. На такое способны только сотрудники Avensis Legal.
+    .suffix = AL, За время в игре
+ent-ClothingHeadHatALRepresentativeBeret = строгий берет представителя AL
+    .desc = Покажите всем свои юридические знания и опыт в судебных делах! Считайте это подарком от Avensis Legal.
+    .suffix = AL, За время в игре
+ent-ClothingHeadHatTinfoil = шапочка из фольги
+    .desc = Она точно защитит вас от промывки мозгов.

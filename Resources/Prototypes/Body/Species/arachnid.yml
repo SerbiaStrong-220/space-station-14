@@ -265,11 +265,11 @@
   id: OrganArachnidTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganArachnidInternal ]
+  parent: [ OrganBaseAppendix, OrganArachnidInternal ] #SS220-species-organs-resprite
   id: OrganArachnidAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganArachnidInternal ]
+  parent: [ OrganBaseEars, OrganArachnidInternal ] #SS220-species-organs-resprite
   id: OrganArachnidEars
 
 - type: entity
