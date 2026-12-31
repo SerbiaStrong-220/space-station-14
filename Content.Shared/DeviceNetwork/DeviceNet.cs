@@ -92,32 +92,16 @@ public sealed class DeviceNet
 
         //SS220-ai-robotics begin
         foreach (var additional in device.AdditionalBroadcastFrequencies)
-        {
-            if (!ListeningDevices.TryGetValue(additional, out var subscribers))
-                continue;
-
-            subscribers.Remove(device);
-            if (subscribers.Count == 0)
-                ListeningDevices.Remove(additional);
-        }
-        //SS220-ai-robotics end
+            RemoveListener(ListeningDevices, additional, device);
 
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
-        if (ListeningDevices.TryGetValue(freq, out var listening))
-        {
-            listening.Remove(device);
-            if (listening.Count == 0)
-                ListeningDevices.Remove(freq);
-        }
+        RemoveListener(ListeningDevices, freq, device);
 
-        if (device.ReceiveAll && ReceiveAllDevices.TryGetValue(freq, out var receiveAll))
-        {
-            receiveAll.Remove(device);
-            if (receiveAll.Count == 0)
-                ReceiveAllDevices.Remove(freq); //SS220-ai-robotics
-        }
+        if (device.ReceiveAll)
+            RemoveListener(ReceiveAllDevices, freq, device);
+        //SS220-ai-robotics end
 
         return true;
     }
@@ -168,21 +152,12 @@ public sealed class DeviceNet
         if (device.ReceiveFrequency is uint freq)
         {
             //SS220-ai-robotics begin
-            if (Array.IndexOf(device.AdditionalBroadcastFrequencies, freq) < 0 &&
-                ListeningDevices.TryGetValue(freq, out var listening))
-            //SS220-ai-robotics end
-            {
-                listening.Remove(device);
-                if (listening.Count == 0)
-                    ListeningDevices.Remove(freq);
-            }
+            if (Array.IndexOf(device.AdditionalBroadcastFrequencies, freq) < 0)
+                RemoveListener(ListeningDevices, freq, device);
 
-            if (device.ReceiveAll && ReceiveAllDevices.TryGetValue(freq, out var receiveAll))
-            {
-                receiveAll.Remove(device);
-                if (receiveAll.Count == 0)
-                    ReceiveAllDevices.Remove(freq); //SS220-ai-robotics
-            }
+            if (device.ReceiveAll)
+                RemoveListener(ReceiveAllDevices, freq, device);
+            //SS220-ai-robotics end
         }
 
         device.ReceiveFrequency = newFrequency;
@@ -221,24 +196,36 @@ public sealed class DeviceNet
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
-        // remove or add to set of listening devices
-
-        HashSet<DeviceNetworkComponent>? devices;
+        //SS220-ai-robotics begin
         if (receiveAll)
         {
-            if (!ReceiveAllDevices.TryGetValue(freq, out devices))
+            if (!ReceiveAllDevices.TryGetValue(freq, out var devices))
                 ReceiveAllDevices[freq] = devices = new();
             devices.Add(device);
         }
-        else if (ReceiveAllDevices.TryGetValue(freq, out devices))
+        else
         {
-            devices.Remove(device);
-            if (devices.Count == 0)
-                ReceiveAllDevices.Remove(freq);
+            RemoveListener(ReceiveAllDevices, freq, device);
         }
+        //SS220-ai-robotics end
 
         return true;
     }
+
+    //SS220-ai-robotics begin
+    private static void RemoveListener(
+        Dictionary<uint, HashSet<DeviceNetworkComponent>> listeners,
+        uint frequency,
+        DeviceNetworkComponent device)
+    {
+        if (!listeners.TryGetValue(frequency, out var devices))
+            return;
+
+        devices.Remove(device);
+        if (devices.Count == 0)
+            listeners.Remove(frequency);
+    }
+    //SS220-ai-robotics end
 
     /// <summary>
     ///     Generates a valid address by randomly generating one and checking if it already exists on the network.
