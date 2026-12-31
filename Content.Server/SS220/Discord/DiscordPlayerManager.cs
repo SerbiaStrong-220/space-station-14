@@ -93,7 +93,9 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
                         return;
 
                     _cachedSponsorUsers = users;
-                    if (users != null)
+
+                    // The online-player endpoint can remain available when the bulk cache fails.
+                    if (!string.IsNullOrWhiteSpace(_linkApiUrl))
                         _taskManager.RunOnMainThread(RefreshConnectedSponsorInfo);
                 }
                 catch (Exception exc)
