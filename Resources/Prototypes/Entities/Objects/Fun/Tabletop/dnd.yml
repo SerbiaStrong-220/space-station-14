@@ -20,7 +20,7 @@
   description: A battlemap for your epic dungeon exploring to begin, pieces not included!
   components:
   - type: Sprite
-    sprite: Objects/Fun/Tabletop/Battlemaps/grassbm.rsi
+    sprite: SS220/Objects/Fun/Tabletop/Battlemaps/grassbm.rsi # SS220-port-grass-dirt-resprites
   - type: TabletopGame
     setup:
       !type:TabletopEmptySetup
@@ -87,7 +87,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: Objects/Fun/Tabletop/Battlemaps/grassbm_tabletop.rsi
+    sprite: SS220/Objects/Fun/Tabletop/Battlemaps/grassbm_tabletop.rsi # SS220-port-grass-dirt-resprites
     state: tabletop
 
 - type: entity

@@ -18,7 +18,7 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Tiles/Planet/Grass/grass.png"
+        path: "/Textures/SS220/Tiles/Planet/Grass/grass.png" # SS220-port-grass-dirt-resprites
       slowness: 0
       scale: "1, 1"
       shader: ""
@@ -28,7 +28,7 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: /Textures/Tiles/Planet/Grass/grass.png
+        path: /Textures/SS220/Tiles/Planet/Grass/grass.png # SS220-port-grass-dirt-resprites
       slowness: 0
       scale: "1, 1"
       shader: ""
