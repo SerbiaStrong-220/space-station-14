@@ -14,6 +14,8 @@ namespace Content.IntegrationTests.SS220.Tests;
 
 public sealed class StaminaDamageConversionTest : GameTest
 {
+    private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
+
     [TestCase(true, 2.5f)]
     [TestCase(false, 12f)]
     public async Task BluntConversionPreservesMeleeResistance(bool melee, float expected)
@@ -35,7 +37,7 @@ public sealed class StaminaDamageConversionTest : GameTest
             entities.EnsureComponent<StaminaDamageConversionComponent>(target);
             var stamina = entities.GetComponent<StaminaComponent>(target);
             var initial = stamina.StaminaDamage;
-            var blunt = prototypes.Index<DamageTypePrototype>("Blunt");
+            var blunt = prototypes.Index(Blunt);
 
             damage.ChangeDamage(target, new DamageSpecifier(blunt, 10),
                 ignoreResistances: true,
