@@ -301,6 +301,12 @@ public sealed partial class CloningSystem : SharedCloningSystem
     /// </summary>
     public void CopyStatusEffects(Entity<StatusEffectContainerComponent?> original, Entity<StatusEffectContainerComponent?> target)
     {
+        //SS220-zombie-cloning begin
+        // A body without a status container has no permanent effects to copy.
+        if (!Resolve(original.Owner, ref original.Comp, logMissing: false))
+            return;
+
+        //SS220-zombie-cloning end
         foreach (var effect in _statusEffects.EnumerateStatusEffects(original, _cloneableEffectQuery))
         {
             //We are not interested in temporary effects, only permanent ones.
