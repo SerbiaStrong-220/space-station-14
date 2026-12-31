@@ -912,6 +912,10 @@
   id: MobAlexander
   description: Chef's finest colleague.
   components:
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    enabled: false
+  #SS220-population-pressure end
   - type: InteractionPopup
     successChance: 1
     interactSuccessString: petting-success-pig

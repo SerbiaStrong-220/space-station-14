@@ -85,6 +85,8 @@
   parent: [BaseMobCorrupted, MobCow]
   id: CultCowCorrupted
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -169,6 +171,8 @@
   parent: [BaseMobCorrupted, MobPig]
   id: CultPigCorrupted
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -206,6 +210,8 @@
   parent: [BaseMobCorrupted, MobChicken]
   id: CultChickenCorrupted
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -364,6 +370,8 @@
   parent: [BaseMobCorrupted, MobDuckMallard]
   id: CultDuckCorrupted
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: Sprite
     drawdepth: Mobs
     layers:
@@ -475,6 +483,8 @@
   parent: [BaseMobCorrupted, MobGoat]
   id: CultGoatCorrupted
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: Sprite
     drawdepth: Mobs
     layers:
