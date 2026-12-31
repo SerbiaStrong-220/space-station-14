@@ -81,7 +81,7 @@
   id: NukeDisk
   name: steal-target-groups-nuke-disk
   sprite:
-    sprite: Objects/Misc/nukedisk.rsi
+    sprite: SS220/Objects/Misc/nukedisk.rsi # SS220-floppy-resprite
     state: icon
 
 # SS220-remove-energy-magnum-begin
@@ -148,7 +148,7 @@
   id: TechnologyDisk
   name: steal-target-groups-technology-disks
   sprite:
-    sprite: Objects/Misc/module.rsi
+    sprite: SS220/Objects/Misc/technologydisk.rsi # SS220-floppy-resprite
     state: datadisk_base
 
 - type: stealTargetGroup
