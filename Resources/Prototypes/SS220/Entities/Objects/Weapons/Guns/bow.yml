@@ -1,0 +1,15 @@
+- type: entity
+  parent: BowImprovised
+  id: BowBone
+  name: bone bow
+  description: A bow made from bones.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Bow/bone_bow.rsi
+  - type: Item
+    sprite: SS220/Objects/Weapons/Guns/Bow/bone_bow.rsi
+  - type: Clothing
+    sprite: SS220/Objects/Weapons/Guns/Bow/bone_bow.rsi
+  - type: Construction
+    graph: BoneBow
+    node: BoneBow

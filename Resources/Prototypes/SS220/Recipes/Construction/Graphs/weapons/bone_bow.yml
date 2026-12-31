@@ -1,0 +1,16 @@
+- type: constructionGraph
+  id: BoneBow
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: BoneBow
+      steps:
+      - material: Bones
+        amount: 10
+        doAfter: 4
+      - material: Cloth
+        amount: 5
+        doAfter: 4
+  - node: BoneBow
+    entity: BowBone
