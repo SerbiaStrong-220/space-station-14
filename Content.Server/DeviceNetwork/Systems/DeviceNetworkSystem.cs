@@ -113,7 +113,8 @@ namespace Content.Server.DeviceNetwork.Systems
             }
 
             //SS220-ai-robotics begin
-            if (device.AdditionalBroadcastFrequencyIds is { Length: > 0 } ids)
+            var ids = device.AdditionalBroadcastFrequencyIds;
+            if (ids.Length > 0)
             {
                 device.AdditionalBroadcastFrequencies = new uint[ids.Length];
                 for (var i = 0; i < ids.Length; i++)
