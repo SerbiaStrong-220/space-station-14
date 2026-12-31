@@ -1,12 +1,12 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Threading;
-using Content.Client.Ghost;
 using Content.Client.SS220.Sponsors;
 using Content.Shared.Ghost;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.Ghost;
 using Robust.Client.GameObjects;
+using Robust.Client.GameStates;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Configuration;
@@ -25,11 +25,14 @@ public sealed partial class GhostThemeSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IClientNetManager _netManager = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IClientGameStateManager _gameState = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private const string OriginalLayer = "ghostVariant";
     private const string CustomLayer = "ss220GhostTheme";
     private static readonly TimeSpan SelectionTimeout = TimeSpan.FromSeconds(3);
 
+    private readonly HashSet<NetEntity> _themedGhosts = [];
     private GhostThemeWindow? _window;
     private uint _nextRequestId;
     private uint? _pendingRequest;
@@ -41,8 +44,7 @@ public sealed partial class GhostThemeSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<GhostThemeComponent, AfterAutoHandleStateEvent>(OnThemeChanged);
-        SubscribeLocalEvent<GhostComponent, AfterAutoHandleStateEvent>(OnGhostState,
-            after: [typeof(GhostSystem)]);
+        _gameState.GameStateApplied += OnGameStateApplied;
         SubscribeLocalEvent<GhostThemeComponent, LocalPlayerDetachedEvent>(OnPlayerDetached);
         SubscribeLocalEvent<GhostThemeComponent, ComponentShutdown>(OnThemeRemoved);
         SubscribeNetworkEvent<OpenGhostThemeWindowEvent>(OnOpenWindow);
@@ -53,6 +55,8 @@ public sealed partial class GhostThemeSystem : EntitySystem
 
     public override void Shutdown()
     {
+        _gameState.GameStateApplied -= OnGameStateApplied;
+        _themedGhosts.Clear();
         _prototypes.PrototypesReloaded -= OnPrototypesReloaded;
         _netManager.Disconnect -= OnDisconnected;
         _latestRequest = null;
@@ -71,6 +75,7 @@ public sealed partial class GhostThemeSystem : EntitySystem
         _latestRequest = null;
         ClearPendingSelection();
         _nextSelection = TimeSpan.Zero;
+        _themedGhosts.Clear();
         CloseWindow();
     }
 
@@ -162,27 +167,62 @@ public sealed partial class GhostThemeSystem : EntitySystem
         if (ent.Owner == _player.LocalEntity)
             _window?.SetCurrentTheme(ent.Comp.Theme);
 
+        var netEntity = GetNetEntity(ent.Owner);
+        if (ent.Comp.Theme == GhostThemePrototype.Default)
+            _themedGhosts.Remove(netEntity);
+        else
+            _themedGhosts.Add(netEntity);
+
         ApplyTheme(ent, ent.Comp.Theme);
     }
 
-    private void OnGhostState(Entity<GhostComponent> ghost, ref AfterAutoHandleStateEvent args)
+    private void OnGameStateApplied(GameStateAppliedArgs args)
     {
-        if (!TryComp<GhostThemeComponent>(ghost, out var theme) ||
-            !TryComp<SpriteComponent>(ghost, out var sprite))
+        if (_themedGhosts.Count == 0 || !args.AppliedState.EntityStates.HasContents)
             return;
 
-        if (!_sprites.LayerMapTryGet((ghost.Owner, sprite), CustomLayer, out var custom, false))
+        var ghostNetId = _componentFactory.GetRegistration<GhostComponent>().NetID;
+        var themeNetId = _componentFactory.GetRegistration<GhostThemeComponent>().NetID;
+        foreach (var state in args.AppliedState.EntityStates.Span)
         {
-            // The component states may arrive in either order when a ghost first enters PVS.
-            if (theme.Theme != GhostThemePrototype.Default)
-                ApplyTheme(ghost, theme.Theme);
+            if (!_themedGhosts.Contains(state.NetEntity))
+                continue;
 
+            foreach (var change in state.ComponentChanges.Span)
+            {
+                if (change.NetID != ghostNetId && change.NetID != themeNetId)
+                    continue;
+
+                if (TryGetEntity(state.NetEntity, out var uid) && uid is { } ghostUid)
+                    SynchronizeTheme(ghostUid);
+
+                break;
+            }
+        }
+    }
+
+    private void SynchronizeTheme(EntityUid uid)
+    {
+        if (!TryComp<GhostThemeComponent>(uid, out var theme) ||
+            !TryComp<GhostComponent>(uid, out var ghost) ||
+            !TryComp<SpriteComponent>(uid, out var sprite))
+            return;
+
+        if (!_sprites.TryGetLayer((uid, sprite), CustomLayer, out var custom, false))
+        {
+            // Theme and ghost states may arrive in either order when entering PVS.
+            ApplyTheme(uid, theme.Theme);
             return;
         }
 
-        // GhostSystem restores body visibility first. Retain the selected body layer only.
-        _sprites.LayerSetVisible((ghost.Owner, sprite), OriginalLayer, false);
-        _sprites.LayerSetVisible((ghost.Owner, sprite), custom, ghost.Comp.BodyVisible);
+        if (!_prototypes.TryIndex(theme.Theme, out var prototype))
+            return;
+
+        // The native damage visualizer owns the original body RSI. Only hide that layer
+        // after GhostSystem restored its visibility, and preserve the current ghost tint.
+        _sprites.LayerSetVisible((uid, sprite), OriginalLayer, false);
+        _sprites.LayerSetVisible(custom, ghost.BodyVisible);
+        _sprites.LayerSetColor(custom, ghost.Color * prototype.Color);
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
@@ -198,6 +238,8 @@ public sealed partial class GhostThemeSystem : EntitySystem
 
     private void OnThemeRemoved(Entity<GhostThemeComponent> ent, ref ComponentShutdown args)
     {
+        _themedGhosts.Remove(GetNetEntity(ent.Owner));
+
         if (ent.Owner == _player.LocalEntity)
             CloseWindow();
 
@@ -233,7 +275,7 @@ public sealed partial class GhostThemeSystem : EntitySystem
             _sprites.LayerSetSprite((uid, sprite), layer, theme.Sprite);
         }
         sprite.LayerSetShader(layer, "unshaded");
-        _sprites.LayerSetColor((uid, sprite), layer, theme.Color);
+        _sprites.LayerSetColor((uid, sprite), layer, ghost.Color * theme.Color);
         _sprites.LayerSetVisible((uid, sprite), layer, ghost.BodyVisible);
         _sprites.LayerSetVisible((uid, sprite), original, false);
     }
@@ -253,6 +295,7 @@ public sealed partial class GhostThemeSystem : EntitySystem
             return (originalSprite, sprite.Color * original.Color);
         }
 
-        return (_sprites.RsiStateLike(theme.Sprite), sprite.Color * theme.Color);
+        var color = TryComp<GhostComponent>(uid, out var ghost) ? ghost.Color : Color.White;
+        return (_sprites.RsiStateLike(theme.Sprite), sprite.Color * color * theme.Color);
     }
 }
