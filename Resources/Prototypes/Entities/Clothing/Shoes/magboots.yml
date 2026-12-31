@@ -20,17 +20,17 @@
   - type: ToggleClothing
     action: ActionToggleMagboots
     mustEquip: false
-  # SS220-magboot-footsteps begin
   - type: ComponentToggler
     components:
     - type: NoSlip
+    # SS220-port-magboots-footsteps begin
     - type: FootstepModifier
       footstepSoundCollection:
         path: /Audio/SS220/Effects/Footsteps/rigstep_chonk.ogg
         params:
           volume: -4
           variation: 0.1
-  # SS220-magboot-footsteps end
+    # SS220-port-magboots-footsteps end
   - type: ItemTogglePrefix
     prefixOn: on
   - type: ToggleClothingPrefix
@@ -62,7 +62,7 @@
   name: advanced magboots
   description: State-of-the-art magnetic boots that do not slow down their wearer.
   components:
-  # SS220-magboot-footsteps begin
+  # SS220-port-magboots-footsteps begin
   - type: ComponentToggler
     components:
     - type: NoSlip
@@ -72,7 +72,7 @@
         params:
           volume: -4
           variation: 0.1
-  # SS220-magboot-footsteps end
+  # SS220-port-magboots-footsteps end
   - type: Sprite
     sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
     state: icon
@@ -108,7 +108,7 @@
   name: magboots of blinding speed
   description: These would look fetching on a fetcher like you.
   components:
-  # SS220-magboot-footsteps begin
+  # SS220-port-magboots-footsteps begin
   - type: ComponentToggler
     components:
     - type: NoSlip
@@ -118,7 +118,7 @@
         params:
           volume: -4
           variation: 0.1
-  # SS220-magboot-footsteps end
+  # SS220-port-magboots-footsteps end
   - type: ClothingSpeedModifier
     walkModifier: 1.1 #PVS isn't too much of an issue when you are blind...
     sprintModifier: 1.1
@@ -131,7 +131,7 @@
   name: blood-red magboots
   description: Reverse-engineered from ERT magboots, they have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
   components:
-  # SS220-magboot-footsteps begin
+  # SS220-port-magboots-footsteps begin
   - type: ComponentToggler
     components:
     - type: NoSlip
@@ -141,7 +141,7 @@
         params:
           volume: -4
           variation: 0.1
-  # SS220-magboot-footsteps end
+  # SS220-port-magboots-footsteps end
   - type: Sprite
     sprite: Clothing/Shoes/Boots/magboots-syndicate.rsi
     state: icon
