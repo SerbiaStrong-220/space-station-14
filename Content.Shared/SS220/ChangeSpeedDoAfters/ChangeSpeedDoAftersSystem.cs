@@ -1,6 +1,7 @@
 using Content.Shared.DoAfter;
 using Content.Shared.Popups;
 using Content.Shared.SS220.ChangeSpeedDoAfters.Events;
+using Robust.Shared.Network;
 using Robust.Shared.Random;
 
 namespace Content.Shared.SS220.ChangeSpeedDoAfters;
@@ -10,6 +11,7 @@ public sealed partial class ChangeSpeedDoAftersSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private INetManager _netManager = default!;
 
     public override void Initialize()
     {
@@ -24,6 +26,10 @@ public sealed partial class ChangeSpeedDoAftersSystem : EntitySystem
             return;
 
         args.Args.DelayModifier *= ent.Comp.Coefficient;
+
+        // The client predicts the delay modifier, but not the server's random outcome.
+        if (_netManager.IsClient)
+            return;
 
         if (ent.Comp.ChanceToFail == null)
             return;

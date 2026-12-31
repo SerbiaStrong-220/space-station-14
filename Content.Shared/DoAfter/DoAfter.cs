@@ -62,8 +62,10 @@ public sealed partial class DoAfter
     // SS220-changeable-doafter-bar-color-end
 
     //SS220-doafter-trait-optimization begin
-    /// <summary>Optional elapsed delay for a trait-induced failure of this attempt.</summary>
-    [DataField]
+    /// <summary>
+    /// Server-only elapsed delay for a trait-induced failure of this attempt.
+    /// </summary>
+    [NonSerialized, DataField]
     public TimeSpan? TraitFailureDelay;
     //SS220-doafter-trait-optimization end
 
@@ -108,7 +110,6 @@ public sealed partial class DoAfter
         TargetDistance = other.TargetDistance;
         InitialHand = other.InitialHand;
         InitialItem = other.InitialItem;
-        TraitFailureDelay = other.TraitFailureDelay; //SS220-doafter-trait-optimization
         BarColorOverride = other.BarColorOverride; // SS220-changeable-doafter-bar-color
 
         NetUserPosition = other.NetUserPosition;

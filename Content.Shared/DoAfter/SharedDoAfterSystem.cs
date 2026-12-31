@@ -377,18 +377,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (!Resolve(entity, ref entity.Comp, false))
             return;
 
-        var dirty = false;
         foreach (var doAfter in entity.Comp.DoAfters.Values)
         {
-            if (doAfter.TraitFailureDelay == null)
-                continue;
-
             doAfter.TraitFailureDelay = null;
-            dirty = true;
         }
-
-        if (dirty)
-            Dirty(entity.Owner, entity.Comp);
     }
     //SS220-doafter-trait-optimization end
 

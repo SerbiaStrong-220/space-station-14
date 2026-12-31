@@ -23,6 +23,7 @@ public sealed partial class BeforeDoAfterStartEvent : EntityEventArgs
     public bool ShouldCancel = false;
 
     /// <summary>Elapsed time at which this attempt fails, if a trait scheduled a failure.</summary>
+    [NonSerialized]
     public TimeSpan? TraitFailureDelay;
 
     public BeforeDoAfterStartEvent(DoAfterArgs args, ushort id)

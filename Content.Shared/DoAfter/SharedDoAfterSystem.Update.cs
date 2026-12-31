@@ -134,8 +134,6 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                     dirty = true;
                     continue;
                 }
-
-                dirty = true;
             }
             //SS220-doafter-trait-optimization end
 
