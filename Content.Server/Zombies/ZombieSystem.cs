@@ -84,6 +84,7 @@ namespace Content.Server.Zombies
             //SS220-zombie-self-delay begin
             SubscribeLocalEvent<IncurableZombieComponent, EntityZombifiedEvent>(OnInitialInfectedZombified);
             SubscribeLocalEvent<IncurableZombieComponent, ComponentShutdown>(OnInitialInfectedShutdown);
+            SubscribeLocalEvent<IncurableZombieComponent, EntityUnpausedEvent>(OnInitialInfectedUnpaused);
             //SS220-zombie-self-delay end
 
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
@@ -106,6 +107,24 @@ namespace Content.Server.Zombies
         {
             if (!TerminatingOrDeleted(ent.Owner))
                 RemoveConversionAction(ent);
+        }
+
+        private void OnInitialInfectedUnpaused(Entity<IncurableZombieComponent> ent, ref EntityUnpausedEvent args)
+        {
+            if (ent.Comp.Action is not { } action)
+                return;
+
+            var now = _timing.CurTime;
+            var start = ent.Comp.VoluntaryConversionAvailableAt - ent.Comp.VoluntaryConversionDelay;
+            var pauseStarted = now - args.PausedTime;
+            // Map initialization can start the cooldown while the map is still paused.
+            // Only count the part of the pause during which the cooldown existed.
+            var pausedDuration = now - (start > pauseStarted ? start : pauseStarted);
+            if (pausedDuration <= TimeSpan.Zero)
+                return;
+
+            ent.Comp.VoluntaryConversionAvailableAt += pausedDuration;
+            _actions.SetCooldown(action, start + pausedDuration, ent.Comp.VoluntaryConversionAvailableAt);
         }
 
         private void RemoveConversionAction(Entity<IncurableZombieComponent> ent)
