@@ -28,9 +28,9 @@
   description: Red gloves for competitive boxing.
   components:
   - type: Sprite
-    sprite: Clothing/Hands/Gloves/Boxing/boxingred.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingred.rsi # SS220-port-boxing-glove-resprites
   - type: Clothing
-    sprite: Clothing/Hands/Gloves/Boxing/boxingred.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingred.rsi # SS220-port-boxing-glove-resprites
   - type: Fiber
     fiberMaterial: fibers-leather
     fiberColor: fibers-red
@@ -43,10 +43,10 @@
   description: Blue gloves for competitive boxing.
   components:
   - type: Sprite
-    sprite: Clothing/Hands/Gloves/Boxing/boxingblue.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingblue.rsi # SS220-port-boxing-glove-resprites
     state: icon
   - type: Clothing
-    sprite: Clothing/Hands/Gloves/Boxing/boxingblue.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingblue.rsi # SS220-port-boxing-glove-resprites
   - type: Fiber
     fiberMaterial: fibers-leather
     fiberColor: fibers-blue
@@ -59,10 +59,10 @@
   description: Green gloves for competitive boxing.
   components:
   - type: Sprite
-    sprite: Clothing/Hands/Gloves/Boxing/boxinggreen.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxinggreen.rsi # SS220-port-boxing-glove-resprites
     state: icon
   - type: Clothing
-    sprite: Clothing/Hands/Gloves/Boxing/boxinggreen.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxinggreen.rsi # SS220-port-boxing-glove-resprites
   - type: Fiber
     fiberMaterial: fibers-leather
     fiberColor: fibers-green
@@ -75,10 +75,10 @@
   description: Yellow gloves for competitive boxing.
   components:
   - type: Sprite
-    sprite: Clothing/Hands/Gloves/Boxing/boxingyellow.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingyellow.rsi # SS220-port-boxing-glove-resprites
     state: icon
   - type: Clothing
-    sprite: Clothing/Hands/Gloves/Boxing/boxingyellow.rsi
+    sprite: SS220/Clothing/Hands/Gloves/Boxing/boxingyellow.rsi # SS220-port-boxing-glove-resprites
   - type: Fiber
     fiberMaterial: fibers-leather
     fiberColor: fibers-yellow
