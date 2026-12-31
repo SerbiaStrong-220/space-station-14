@@ -279,6 +279,8 @@
     sprite: Objects/Specific/Medical/Surgery/saw.rsi
     storedRotation: 90
   - type: Tool
+    useSound: # SS220-sawing-sounds
+      path: /Audio/Effects/saw.ogg
     qualities:
       - Sawing
 # No melee for regular saw because have you ever seen someone use a band saw as a weapon? It's dumb.
@@ -320,6 +322,8 @@
     soundHit:
       path: /Audio/Items/drill_hit.ogg
   - type: Tool
+    useSound: # SS220-sawing-sounds
+      path: /Audio/SS220/Surgery/saw.ogg
     speedModifier: 1.5
   # SS220 Surgery begin
   - type: SurgeryTool
