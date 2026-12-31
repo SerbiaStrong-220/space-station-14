@@ -32,6 +32,9 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     private float _updateDelay = 1f;
     private TimeSpan _nextUpdateTime;
     private static readonly SuperMatterObserverInitState EmptyInitState = new([]);
+    // The value identifies the currently attached window or cartridge root.
+    private readonly Dictionary<EntityUid, object> _openReceivers = [];
+    private readonly List<EntityUid> _receiverSnapshot = [];
     private readonly HashSet<EntityUid> _pendingReceivers = [];
     private readonly Dictionary<EntityUid, EntityUid> _initializedReceivers = [];
     private readonly List<(EntityUid Receiver, bool Reset)> _staleReceivers = [];
@@ -42,8 +45,6 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<SuperMatterObserverReceiverComponent, BoundUIOpenedEvent>(OnReceiverBoundUIOpened);
-        SubscribeLocalEvent<SuperMatterObserverReceiverComponent, BoundUIClosedEvent>(OnReceiverBoundUIClosed);
         SubscribeLocalEvent<SuperMatterObserverReceiverComponent, ComponentShutdown>(OnReceiverShutdown);
         SubscribeLocalEvent<SuperMatterObserverComponent, ComponentStartup>(OnObserverStartup);
         SubscribeLocalEvent<SuperMatterObserverComponent, ComponentShutdown>(OnObserverShutdown);
@@ -66,7 +67,7 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     }
 
     /// <summary>Initializes open receiver UIs and reconciles their current observer grids.</summary>
-    internal void RefreshPendingReceivers()
+    private void RefreshPendingReceivers()
     {
         RefreshInitializedReceivers();
         if (_pendingReceivers.Count == 0)
@@ -180,12 +181,6 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
 
     private void OnCrystalUpdate(SuperMatterStateUpdate args)
     {
-        ProcessCrystalUpdate(args);
-    }
-
-    /// <summary>Processes one authoritative crystal sample. Roll visual randomness once per applicable event.</summary>
-    internal void ProcessCrystalUpdate(SuperMatterStateUpdate args, bool? randomEvent = null)
-    {
         EntityUid? grid = null;
         var map = MapId.Nullspace;
         if (TryGetEntity(args.SMGridId, out var gridUid) &&
@@ -238,7 +233,7 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
             return;
 
         var visualState = GetVisualState(args);
-        if (randomEvent ?? _robustRandom.Prob(RandomEventChance))
+        if (_robustRandom.Prob(RandomEventChance))
             visualState = SuperMatterVisualState.RandomEvent;
         TryGetEntity(args.CrystalEntity, out var crystal);
         // The visual receivers are enumerated once, and no references survive the event.
@@ -255,25 +250,38 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
             _appearanceSystem.SetData(uid, SuperMatterVisuals.VisualState, visualState, appearance);
         }
 
-        if (!hasPoweredObserver)
+        if (!hasPoweredObserver || _openReceivers.Count == 0)
             return;
 
         // The receiver scope remains the map. One powered observer is sufficient, and each live UI
         // receives the sample once regardless of how many observers are on the crystal's grid.
         SuperMatterObserverUpdateState? state = null;
-        var receivers = AllEntityQuery<SuperMatterObserverReceiverComponent, TransformComponent>();
-        while (receivers.MoveNext(out var uid, out _, out var xform))
+        _receiverSnapshot.Clear();
+        _receiverSnapshot.AddRange(_openReceivers.Keys);
+        try
         {
-            if (xform.MapID != map || !TryGetReceiverUi(uid, out var bui, out var fragment))
-                continue;
-            if (fragment is { IsInitd: false })
+            foreach (var uid in _receiverSnapshot)
             {
-                _pendingReceivers.Add(uid);
-                continue;
+                if (!TryComp<TransformComponent>(uid, out var xform) || xform.MapID != map)
+                    continue;
+
+                if (!TryGetReceiverUi(uid, out var bui, out var fragment))
+                    continue;
+
+                if (!_initializedReceivers.ContainsKey(uid) || fragment is { IsInitd: false })
+                {
+                    _pendingReceivers.Add(uid);
+                    continue;
+                }
+
+                state ??= new SuperMatterObserverUpdateState(args.Id, args.Name, _updateDelay, args.Integrity,
+                    args.Pressure, args.Temperature, args.Matter, args.InternalEnergy, args.GasRatios, args.TotalMoles, args.Delaminate);
+                SendState(bui, fragment, state);
             }
-            state ??= new SuperMatterObserverUpdateState(args.Id, args.Name, _updateDelay, args.Integrity,
-                args.Pressure, args.Temperature, args.Matter, args.InternalEnergy, args.GasRatios, args.TotalMoles, args.Delaminate);
-            SendState(bui, fragment, state);
+        }
+        finally
+        {
+            _receiverSnapshot.Clear();
         }
     }
 
@@ -296,7 +304,7 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
         AddToCacheList(comp.InternalEnergy[args.Id], args.InternalEnergy);
     }
 
-    internal void OnCrystalDelete(SuperMatterStateDeleted args)
+    private void OnCrystalDelete(SuperMatterStateDeleted args)
     {
         _changedObserverGrids.Clear();
         var query = AllEntityQuery<SuperMatterObserverComponent, TransformComponent>();
@@ -315,20 +323,31 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
         _updateDelay = delay;
     }
 
-    private void OnReceiverBoundUIOpened(Entity<SuperMatterObserverReceiverComponent> entity, ref BoundUIOpenedEvent args)
+    internal void RegisterReceiver(EntityUid uid, object view)
     {
-        if (Equals(args.UiKey, SuperMatterObserverUiKey.Key))
-            _pendingReceivers.Add(entity.Owner);
+        if (TerminatingOrDeleted(uid) || !HasComp<SuperMatterObserverReceiverComponent>(uid))
+            return;
+
+        if (_openReceivers.TryGetValue(uid, out var current) && ReferenceEquals(current, view))
+            return;
+
+        _openReceivers[uid] = view;
+        ForgetReceiver(uid);
+        _pendingReceivers.Add(uid);
     }
 
-    private void OnReceiverBoundUIClosed(Entity<SuperMatterObserverReceiverComponent> entity, ref BoundUIClosedEvent args)
+    internal void UnregisterReceiver(EntityUid uid, object view)
     {
-        if (Equals(args.UiKey, SuperMatterObserverUiKey.Key))
-            ForgetReceiver(entity.Owner);
+        if (!_openReceivers.TryGetValue(uid, out var current) || !ReferenceEquals(current, view))
+            return;
+
+        _openReceivers.Remove(uid);
+        ForgetReceiver(uid);
     }
 
     private void OnReceiverShutdown(Entity<SuperMatterObserverReceiverComponent> ent, ref ComponentShutdown args)
     {
+        _openReceivers.Remove(ent.Owner);
         ForgetReceiver(ent.Owner);
     }
 
@@ -456,6 +475,8 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
 
     public override void Shutdown()
     {
+        _openReceivers.Clear();
+        _receiverSnapshot.Clear();
         _pendingReceivers.Clear();
         _initializedReceivers.Clear();
         _initGroups.Clear();

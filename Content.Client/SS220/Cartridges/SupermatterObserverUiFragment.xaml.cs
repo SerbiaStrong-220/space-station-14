@@ -17,6 +17,9 @@ namespace Content.Client.SS220.Cartridges;
 public sealed partial class SupermatterObserverUiFragment : BoxContainer
 {
     [Dependency] private ILocalizationManager _localization = default!;
+    [Dependency] private IEntityManager _entities = default!;
+
+    internal EntityUid? ReceiverOwner { get; init; }
 
     public event Action<BaseButton.ButtonEventArgs, SuperMatterObserverComponent>? OnServerButtonPressed;
     public event Action<BaseButton.ButtonEventArgs, int>? OnCrystalButtonPressed;
@@ -41,6 +44,22 @@ public sealed partial class SupermatterObserverUiFragment : BoxContainer
 
         ColorState.EvalFunctionOnMeshgrid(SuperMatterFunctions.GetIntegrityDamageMap);
         ColorState.SetLabels(_localization.GetString("smObserver-plotXLabel-colorState"), _localization.GetString("smObserver-plotYLabel-colorState"), _localization.GetString("smObserver-plotTitle-colorState"));
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+
+        if (ReceiverOwner is { } owner && _entities.TrySystem<SuperMatterObserverSystem>(out var system))
+            system.RegisterReceiver(owner, this);
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+
+        if (ReceiverOwner is { } owner && _entities.TrySystem<SuperMatterObserverSystem>(out var system))
+            system.UnregisterReceiver(owner, this);
     }
 
     public void LoadCrystal()
