@@ -21,3 +21,6 @@ chat-emote-msg-mrow = раздражённо мяукает
 
 chat-emote-name-blood-cough = кровавый кашель
 chat-emote-msg-blood-cough = кашляет с кровью!
+
+chat-emote-name-cane-tap = постучать тростью
+chat-emote-msg-cane-tap = стучит тростью по полу.
