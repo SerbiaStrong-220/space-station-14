@@ -692,7 +692,7 @@
     size: Tiny
     sprite: Objects/Specific/Chemistry/pills_canister.rsi
   - type: Sprite
-    sprite: Objects/Specific/Chemistry/pills_canister.rsi
+    sprite: SS220/Objects/Specific/Chemistry/pills_canister.rsi # SS220-port-pill-canister-resprite
     state: pill_canister
   - type: Tag
     tags:
