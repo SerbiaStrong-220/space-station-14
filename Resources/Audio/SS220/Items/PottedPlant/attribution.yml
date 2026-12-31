@@ -1,0 +1,9 @@
+- files: [potted_plant_pickup1.ogg, potted_plant_pickup2.ogg, potted_plant_pickup3.ogg, potted_plant_pickup4.ogg, potted_plant_pickup5.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93475
+
+- files: [potted_plant_drop1.ogg, potted_plant_drop2.ogg, potted_plant_drop3.ogg, potted_plant_drop4.ogg, potted_plant_drop5.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93475
