@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Server.GameTicking;
 using Content.Server.SS220.Forensics.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Containers.ItemSlots;
@@ -18,6 +19,7 @@ namespace Content.Server.SS220.Forensics.Systems;
 /// </summary>
 public sealed partial class MicroFiberCapsuleSystem : EntitySystem
 {
+    [Dependency] private GameTicker _gameTicker = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
@@ -97,7 +99,7 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
     /// <summary>
     /// Stores the scanner's snapshot in an empty capsule and updates its public label and fill indicator.
     /// </summary>
-    public bool TryFill(Entity<MicroFiberCapsuleComponent?> ent, EntityUid target,
+    public bool TryFill(Entity<MicroFiberCapsuleComponent?> ent, EntityUid target, MicroFiberScannerMode mode,
         List<GloveMicroFiberTrace> gloves, List<StorageMicroFiberTrace> storage)
     {
         if (!Resolve(ent, ref ent.Comp))
@@ -106,6 +108,8 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
         if (ent.Comp.Used)
             return false;
 
+        ent.Comp.Mode = mode;
+        ent.Comp.CollectedAt = _gameTicker.RoundDuration();
         ent.Comp.GloveMicroFibers = gloves;
         ent.Comp.StorageMicroFibers = storage;
         ent.Comp.SourceName = GetSourceAppearance(target).Name;
@@ -127,6 +131,8 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
         ent.Comp.GloveMicroFibers.Clear();
         ent.Comp.StorageMicroFibers.Clear();
         ent.Comp.SourceName = string.Empty;
+        ent.Comp.Mode = default;
+        ent.Comp.CollectedAt = TimeSpan.Zero;
         ent.Comp.Used = false;
         _appearance.SetData(ent, ToggleableVisuals.Enabled, false);
         var prototype = MetaData(ent).EntityPrototype;
@@ -145,6 +151,7 @@ public sealed partial class MicroFiberCapsuleSystem : EntitySystem
         if (!ent.Comp.Used)
             return;
 
+        args.PushText(MicroFiberAnalyzerUi.FormatCollection(ent.Comp.Mode, ent.Comp.CollectedAt));
         if (string.IsNullOrEmpty(ent.Comp.SourceName))
             return;
 

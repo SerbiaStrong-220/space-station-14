@@ -28,6 +28,7 @@ micro-fiber-scanner-empty = Нет капсулы
 micro-fiber-capsule-unused = Капсула пуста. Вставьте её в сканер микроволокон.
 micro-fiber-capsule-used = В капсуле есть проба. Вставьте капсулу в анализатор микроволокон.
 micro-fiber-capsule-label = проба микроволокон: { $source }
+micro-fiber-sample-collection = Режим: { $mode } · Проба взята в { $time }
 micro-fiber-capsule-source = Источник пробы: { $source }
 micro-fiber-analyzer-slot-name = Проба микроволокон
 micro-fiber-analyzer-interface-title = Анализатор микроволокон
@@ -55,6 +56,7 @@ micro-fiber-analyzer-interface-compare-first = Первый образец
 micro-fiber-analyzer-interface-compare-second = Второй образец
 micro-fiber-analyzer-interface-compare-run = Сравнить
 micro-fiber-analyzer-interface-compare-instructions = Выберите два образца из истории и нажмите «Сравнить».
+micro-fiber-analyzer-interface-compare-sample = { $sample } · { $mode }
 micro-fiber-analyzer-interface-compare-same-sample = Нужны два разных образца.
 micro-fiber-analyzer-interface-compare-profile-count = Совпавшие коды образцов перчаток: { $count }
 micro-fiber-analyzer-interface-compare-storage-micro-fiber-count = Совпавшие коды образцов хранилищ: { $count }
@@ -102,11 +104,13 @@ micro-fiber-analyzer-report-header = [bold]Форма НТ-СБ-ЭСП[/bold]
 
     { "[bold]Регистрационный номер:[/bold]" } { $identifier }
 micro-fiber-analyzer-report-source = [bold]Исследуемый предмет:[/bold] { $source }
+micro-fiber-analyzer-report-collection = [bold]Режим сканера:[/bold] { $mode }
+    { "[bold]Время взятия пробы (от начала раунда):[/bold]" } { $time }
 micro-fiber-analyzer-report-analyzed-at = [bold]Время завершения анализа (от начала раунда):[/bold] { $time }
 micro-fiber-analyzer-report-results = [head=3]Идентифицированные образцы перчаток[/head]
     { "[bold]Количество образцов перчаток:[/bold]" } { $count }
 micro-fiber-analyzer-report-trace = [bold]Образец № { $number }[/bold]
-    { "[bold]Вид перчаток:[/bold]" } { $type }
+    { "[bold]Внешний вид перчаток:[/bold]" } { $type }
     { "[bold]Код образца:[/bold]" } { $code }
 micro-fiber-analyzer-report-storage-micro-fibers = [head=3]Идентифицированные образцы хранилищ[/head]
     { "[bold]Количество образцов хранилищ:[/bold]" } { $count }

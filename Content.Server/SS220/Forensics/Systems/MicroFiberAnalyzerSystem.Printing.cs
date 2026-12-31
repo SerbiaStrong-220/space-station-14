@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Linq;
 using System.Text;
 using Content.Server.SS220.Forensics.Components;
 using Content.Server.SS220.Photocopier;
@@ -255,12 +256,7 @@ public sealed partial class MicroFiberAnalyzerSystem
     {
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-comparison-report-sample",
             ("number", number), ("identifier", FormattedMessage.EscapeText(sample.Identifier))));
-        if (!string.IsNullOrEmpty(sample.SourceName))
-            text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-source",
-                ("source", FormattedMessage.EscapeText(sample.SourceName))));
-
-        text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-analyzed-at",
-            ("time", MicroFiberAnalyzerUi.FormatRoundTime(sample.AnalyzedAt))));
+        AppendSampleDetails(text, sample);
         AppendReportDescription(text, sample.Description);
         text.AppendLine();
     }
@@ -278,7 +274,8 @@ public sealed partial class MicroFiberAnalyzerSystem
     {
         var text = new StringBuilder();
         AppendReportHeader(text, sample);
-        AppendGloveResults(text, sample.GloveMicroFibers, "micro-fiber-analyzer-interface-no-traces");
+        AppendGloveResults(text, MicroFiberComparison.GroupGloves(sample.GloveMicroFibers),
+            "micro-fiber-analyzer-interface-no-traces");
         AppendStorageResults(text, sample.StorageMicroFibers);
         AppendReportDescription(text, sample.Description);
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-footer"));
@@ -289,18 +286,26 @@ public sealed partial class MicroFiberAnalyzerSystem
     {
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-header",
             ("identifier", FormattedMessage.EscapeText(sample.Identifier))));
-        text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-analyzed-at",
-            ("time", MicroFiberAnalyzerUi.FormatRoundTime(sample.AnalyzedAt))));
+        AppendSampleDetails(text, sample);
+        text.AppendLine();
+    }
+
+    private void AppendSampleDetails(StringBuilder text, MicroFiberAnalyzerHistoryEntry sample)
+    {
         if (!string.IsNullOrEmpty(sample.SourceName))
             text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-source",
                 ("source", FormattedMessage.EscapeText(sample.SourceName))));
 
-        text.AppendLine();
+        text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-collection",
+            ("mode", SharedMicroFiberScannerSystem.GetModeName(sample.Mode)),
+            ("time", MicroFiberAnalyzerUi.FormatRoundTime(sample.CollectedAt))));
+        text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-analyzed-at",
+            ("time", MicroFiberAnalyzerUi.FormatRoundTime(sample.AnalyzedAt))));
     }
 
     private void AppendGloveResults(
         StringBuilder text,
-        List<GloveMicroFiberTrace> traces,
+        List<IGrouping<string, GloveMicroFiberTrace>> traces,
         LocId emptyKey)
     {
         text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-results",
@@ -315,10 +320,11 @@ public sealed partial class MicroFiberAnalyzerSystem
 
         for (var i = 0; i < traces.Count; i++)
         {
-            var trace = traces[i];
+            var group = traces[i];
+            var names = string.Join(", ", group.Select(static trace => trace.DisplayName));
             text.AppendLine(Loc.GetString("micro-fiber-analyzer-report-trace",
-                ("number", i + 1), ("type", FormattedMessage.EscapeText(trace.DisplayName)),
-                ("code", FormattedMessage.EscapeText(trace.Code))));
+                ("number", i + 1), ("type", FormattedMessage.EscapeText(names)),
+                ("code", FormattedMessage.EscapeText(group.Key))));
             text.AppendLine();
         }
     }

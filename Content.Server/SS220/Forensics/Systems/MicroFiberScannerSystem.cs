@@ -228,7 +228,7 @@ public sealed partial class MicroFiberScannerSystem : SharedMicroFiberScannerSys
         if (!_itemSlots.TryEject(ent, ent.Comp.SampleSlot, args.User, out var item))
             return;
 
-        if (!_capsules.TryFill((capsule.Owner, capsule.Comp), target, traces, storageMicroFibers))
+        if (!_capsules.TryFill((capsule.Owner, capsule.Comp), target, args.Mode, traces, storageMicroFibers))
             return;
 
         Hands.PickupOrDrop(args.User, item.Value);

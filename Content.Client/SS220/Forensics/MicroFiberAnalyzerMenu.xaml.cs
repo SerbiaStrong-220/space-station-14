@@ -228,6 +228,12 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             : MicroFiberAnalyzerUi.GetSampleName(stored);
         SelectedSampleLabel.ToolTip = SelectedSampleLabel.Text;
         SelectedSampleLabel.Visible = ShouldShowSampleHeader(state, stored);
+        CollectionLabel.Visible = SelectedSampleLabel.Visible;
+        CollectionLabel.Text = CollectionLabel.Visible
+            ? MicroFiberAnalyzerUi.FormatCollection(stored?.Mode ?? state.PendingMode,
+                stored?.CollectedAt ?? state.PendingCollectedAt)
+            : string.Empty;
+        CollectionLabel.ToolTip = CollectionLabel.Text;
         var sourceName = stored?.SourceName ?? state.PendingSourceName;
         SampleSourceLabel.Visible = !IsComparing && !string.IsNullOrEmpty(sourceName);
         SampleSourceLabel.Text = Loc.GetString("micro-fiber-analyzer-interface-source-heading",
@@ -258,7 +264,6 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
         DescriptionPanel.Visible = ResultsDetails.Visible;
         StatusLabel.Visible = !IsComparing && stored == null;
         NoTraces.Visible = HasNoGloveTraces(stored);
-        GloveSamplesCount.Text = (stored?.GloveMicroFibers.Count ?? 0).ToString(CultureInfo.InvariantCulture);
         StorageMicroFiberSamplesCount.Text = (stored?.StorageMicroFibers.Count ?? 0)
             .ToString(CultureInfo.InvariantCulture);
         Analyze.Visible = !IsComparing && stored == null;
@@ -318,7 +323,9 @@ public sealed partial class MicroFiberAnalyzerMenu : DefaultWindow
             return;
 
         _displayedSampleId = stored.Id;
-        TracesContainer.ShowGloveSamples(stored.GloveMicroFibers);
+        var gloves = MicroFiberComparison.GroupGloves(stored.GloveMicroFibers);
+        GloveSamplesCount.Text = gloves.Count.ToString(CultureInfo.InvariantCulture);
+        TracesContainer.ShowGloveSamples(gloves);
         StorageMicroFibersContainer.ShowStorageSamples(stored.StorageMicroFibers,
             Loc.GetString("micro-fiber-analyzer-interface-empty-category"));
     }

@@ -2,9 +2,9 @@
 
 using Content.Server.Forensics;
 using Content.Server.SS220.Forensics.Components;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Item;
 using Content.Shared.SS220.Forensics;
 using Robust.Shared.Containers;
 
@@ -54,7 +54,8 @@ public sealed partial class StorageMicroFiberSystem : EntitySystem
 
     private void OnEntInserted(Entity<StorageMicroFiberComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
-        if (HasComp<ContainedSolutionComponent>(args.Entity))
+        // Physical items can occupy dedicated slots too, such as a sabre in a sheath.
+        if (!HasComp<ItemComponent>(args.Entity))
             return;
 
         if (!TryGetTrace((ent.Owner, ent.Comp), out var trace))

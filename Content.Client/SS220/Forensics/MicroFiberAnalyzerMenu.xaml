@@ -83,6 +83,9 @@
                             </PanelContainer.PanelOverride>
                             <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="0 0 0 8"
                                           HorizontalExpand="True">
+                                <Label Name="CollectionLabel" Visible="False" ClipText="True" MouseFilter="Stop"
+                                       StyleClasses="LabelSubText"
+                                       FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.AccentText}" />
                                 <Label Name="SampleSourceLabel" Visible="False" ClipText="True" MouseFilter="Stop"
                                        StyleClasses="LabelHeading" FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.Text}" />
                                 <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">

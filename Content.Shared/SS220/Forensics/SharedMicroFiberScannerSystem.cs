@@ -98,9 +98,12 @@ public abstract partial class SharedMicroFiberScannerSystem : EntitySystem
         args.PushText(Loc.GetString("micro-fiber-scanner-switch-hint"));
     }
 
-    private string GetModeName(MicroFiberScannerMode mode)
+    /// <summary>
+    /// Localized scanner setting recorded with a collected sample.
+    /// </summary>
+    public static string GetModeName(MicroFiberScannerMode mode)
     {
-        return Loc.GetString(mode == MicroFiberScannerMode.SurfaceTraces
+        return Robust.Shared.Localization.Loc.GetString(mode == MicroFiberScannerMode.SurfaceTraces
             ? "micro-fiber-scanner-mode-surface"
             : "micro-fiber-scanner-mode-own");
     }

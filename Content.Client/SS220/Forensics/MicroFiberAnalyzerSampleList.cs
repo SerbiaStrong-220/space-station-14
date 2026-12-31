@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Linq;
 using Content.Shared.SS220.Forensics;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
@@ -23,7 +24,7 @@ public sealed class MicroFiberAnalyzerSampleList : BoxContainer
     /// <summary>
     /// Replaces the list with glove samples, or the supplied localized message when the list is empty.
     /// </summary>
-    public void ShowGloveSamples(List<GloveMicroFiberTrace> samples, string? emptyMessage = null)
+    public void ShowGloveSamples(List<IGrouping<string, GloveMicroFiberTrace>> samples, string? emptyMessage = null)
     {
         RemoveAllChildren();
         for (var i = 0; i < samples.Count; i++)

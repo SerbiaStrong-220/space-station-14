@@ -3,11 +3,13 @@
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Popups;
+using Content.Server.Power.Components;
 using Content.Server.SS220.Forensics.Components;
 using Content.Server.SS220.Photocopier;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Power;
 using Content.Shared.SS220.Forensics;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
@@ -41,6 +43,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         InitializePrinting();
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<MicroFiberAnalyzerComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<MicroFiberAnalyzerComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
@@ -60,7 +63,23 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private void OnShutdown(Entity<MicroFiberAnalyzerComponent> ent, ref ComponentShutdown args)
     {
+        ent.Comp.PendingSnapshotActor = null;
         ResetAnalysis(ent);
+    }
+
+    private void OnPowerChanged(Entity<MicroFiberAnalyzerComponent> ent, ref PowerChangedEvent args)
+    {
+        if (args.Powered)
+            return;
+
+        ent.Comp.PendingSnapshotActor = null;
+        if (ent.Comp.AnalyzingCapsule != null)
+            CancelPendingAnalysis(ent);
+    }
+
+    private bool HasPower(EntityUid uid)
+    {
+        return TryComp<ApcPowerReceiverComponent>(uid, out var receiver) && receiver.Powered;
     }
 
     public override void Update(float frameTime)
@@ -71,6 +90,19 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         while (query.MoveNext(out var uid, out var component))
         {
             UpdateAnalysis((uid, component));
+
+            if (component.PendingSnapshotActor == null || _timing.CurTime < component.SnapshotReadyAt)
+                continue;
+
+            var actor = component.PendingSnapshotActor.Value;
+            component.PendingSnapshotActor = null;
+            if (TerminatingOrDeleted(actor) || !_ui.IsUiOpen(uid, MicroFiberAnalyzerUiKey.Key, actor))
+                continue;
+
+            if (!CanAccess((uid, component), actor))
+                continue;
+
+            SendSnapshot((uid, component), actor);
         }
     }
 
@@ -82,7 +114,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (_timing.CurTime < ent.Comp.AnalysisFinishAt)
             return;
 
-        if (!TryGetCapsule(ent, out var capsule))
+        if (!HasPower(ent) || !TryGetCapsule(ent, out var capsule))
         {
             CancelPendingAnalysis(ent);
             return;
@@ -105,6 +137,7 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         var id = ent.Comp.History.Count + 1;
         var identifier = $"{_gameTicker.RoundId}-{ent.Owner.Id}-{id}";
         var sample = new MicroFiberAnalyzerHistoryEntry(id, [.. capsule.Comp.GloveMicroFibers],
+            capsule.Comp.Mode, capsule.Comp.CollectedAt,
             identifier: identifier,
             sourceName: capsule.Comp.SourceName,
             storageMicroFibers: [.. capsule.Comp.StorageMicroFibers],
@@ -228,9 +261,23 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         if (!CanAccess(ent, args.Actor))
             return;
 
+        // A client waiting for a snapshot ignores deltas, so defer repeated requests instead of dropping them.
+        if (_timing.CurTime < ent.Comp.SnapshotReadyAt)
+        {
+            ent.Comp.PendingSnapshotActor = args.Actor;
+            return;
+        }
+
+        SendSnapshot(ent, args.Actor);
+    }
+
+    private void SendSnapshot(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor)
+    {
+        ent.Comp.PendingSnapshotActor = null;
+        ent.Comp.SnapshotReadyAt = _timing.CurTime + ent.Comp.SnapshotCooldown;
         ent.Comp.LinkedPhotocopier ??= FindLinkedPhotocopier(ent);
         UpdatePrinterStatus(ent);
-        _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent, snapshot: true), args.Actor);
+        _ui.ServerSendUiMessage(ent.Owner, MicroFiberAnalyzerUiKey.Key, GetResults(ent, snapshot: true), actor);
     }
 
     private void OnEject(Entity<MicroFiberAnalyzerComponent> ent, ref MicroFiberAnalyzerEjectMessage args)
@@ -345,6 +392,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
 
     private bool CanAccess(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor)
     {
+        if (!HasPower(ent))
+            return false;
+
         var range = _ui.GetUiRange(ent.Owner, MicroFiberAnalyzerUiKey.Key);
         if (range <= 0)
             return _interaction.IsAccessible(actor, ent.Owner);
@@ -404,6 +454,8 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
             PrinterStatus = ent.Comp.PrinterStatus,
             AnalyzerId = ent.Owner.Id,
             PendingSourceName = hasCapsule ? capsule.Comp.SourceName : string.Empty,
+            PendingMode = used ? capsule.Comp.Mode : default,
+            PendingCollectedAt = used ? capsule.Comp.CollectedAt : TimeSpan.Zero,
         };
     }
 }

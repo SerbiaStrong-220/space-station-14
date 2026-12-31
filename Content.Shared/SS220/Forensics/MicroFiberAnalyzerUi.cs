@@ -47,6 +47,15 @@ public static class MicroFiberAnalyzerUi
     }
 
     /// <summary>
+    /// Displays how and when a sample was collected, independently of its analysis.
+    /// </summary>
+    public static string FormatCollection(MicroFiberScannerMode mode, TimeSpan collectedAt)
+    {
+        return Loc.GetString("micro-fiber-sample-collection",
+            ("mode", SharedMicroFiberScannerSystem.GetModeName(mode)), ("time", FormatRoundTime(collectedAt)));
+    }
+
+    /// <summary>
     /// Formats a recorded round duration as hours, minutes and seconds without wrapping after a day.
     /// </summary>
     public static string FormatRoundTime(TimeSpan roundTime)
@@ -116,11 +125,22 @@ public sealed class MicroFiberAnalyzerHistoryEntry
     public readonly string SourceName;
 
     /// <summary>
+    /// Scanner setting at the time of collection.
+    /// </summary>
+    public readonly MicroFiberScannerMode Mode;
+
+    /// <summary>
+    /// Elapsed round time at collection, before the capsule was analyzed.
+    /// </summary>
+    public readonly TimeSpan CollectedAt;
+
+    /// <summary>
     /// Elapsed round time when this sample's analysis completed, retained as a permanent snapshot.
     /// </summary>
     public readonly TimeSpan AnalyzedAt;
 
     public MicroFiberAnalyzerHistoryEntry(int id, List<GloveMicroFiberTrace> gloveMicroFibers,
+        MicroFiberScannerMode mode, TimeSpan collectedAt,
         string description = "", string identifier = "", string sourceName = "",
         List<StorageMicroFiberTrace>? storageMicroFibers = null, TimeSpan analyzedAt = default,
         uint descriptionRevision = 0)
@@ -131,6 +151,8 @@ public sealed class MicroFiberAnalyzerHistoryEntry
         Description = description;
         Identifier = identifier;
         SourceName = sourceName;
+        Mode = mode;
+        CollectedAt = collectedAt;
         AnalyzedAt = analyzedAt;
         DescriptionRevision = descriptionRevision;
     }
@@ -140,7 +162,7 @@ public sealed class MicroFiberAnalyzerHistoryEntry
     /// </summary>
     public MicroFiberAnalyzerHistoryEntry WithDescription(string description)
     {
-        return new MicroFiberAnalyzerHistoryEntry(Id, GloveMicroFibers,
+        return new MicroFiberAnalyzerHistoryEntry(Id, GloveMicroFibers, Mode, CollectedAt,
             description: description,
             identifier: Identifier,
             sourceName: SourceName,
@@ -258,6 +280,16 @@ public sealed class MicroFiberAnalyzerResultsMessage : BoundUserInterfaceMessage
     /// The scanned item's name on the inserted sample, without revealing its unanalyzed material evidence.
     /// </summary>
     public string PendingSourceName { get; init; } = string.Empty;
+
+    /// <summary>
+    /// Collection mode of the filled capsule currently in the analyzer.
+    /// </summary>
+    public MicroFiberScannerMode PendingMode { get; init; }
+
+    /// <summary>
+    /// Elapsed round time when the inserted sample was taken.
+    /// </summary>
+    public TimeSpan PendingCollectedAt { get; init; }
 
     /// <summary>
     /// Whether a valid linked copier is ready to print a report.

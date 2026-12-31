@@ -90,7 +90,10 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
                 return;
             comp.Fingerprints = forensicsComponent.Fingerprints;
             comp.Fibers = forensicsComponent.Fibers;
-            comp.GloveMicroFibers = [.. forensicsComponent.GloveMicroFibers]; //SS220-microfibers
+            //SS220-microfibers begin
+            comp.GloveMicroFibers = [.. forensicsComponent.GloveMicroFibers];
+            comp.StorageMicroFibers = [.. forensicsComponent.StorageMicroFibers];
+            //SS220-microfibers end
         }
     }
 }

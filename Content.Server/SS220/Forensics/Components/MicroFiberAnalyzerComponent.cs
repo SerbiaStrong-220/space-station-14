@@ -25,6 +25,23 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public uint HistoryRevision;
 
     /// <summary>
+    /// Minimum interval between full history snapshots sent by this analyzer.
+    /// </summary>
+    [DataField]
+    public TimeSpan SnapshotCooldown = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Earliest time the next full snapshot can be sent.
+    /// </summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
+    public TimeSpan SnapshotReadyAt;
+
+    /// <summary>
+    /// The single operator waiting for a full snapshot after the cooldown.
+    /// </summary>
+    public EntityUid? PendingSnapshotActor;
+
+    /// <summary>
     /// Completed sample to include in the next capsule refresh, whether ejection succeeds or fails.
     /// </summary>
     public MicroFiberAnalyzerHistoryEntry? PendingHistoryEntry;
@@ -120,7 +137,7 @@ public sealed partial class MicroFiberAnalyzerComponent : Component
     public SoundSpecifier? SoundComplete;
 
     /// <summary>
-    /// Sound played when removing the sample interrupts its analysis.
+    /// Sound played when an analysis is interrupted.
     /// </summary>
     [DataField]
     public SoundSpecifier SoundDeny = new SoundPathSpecifier("/Audio/Machines/custom_deny.ogg");

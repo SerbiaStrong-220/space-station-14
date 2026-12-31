@@ -23,6 +23,18 @@ public sealed partial class MicroFiberCapsuleComponent : Component
     public string SourceName = string.Empty;
 
     /// <summary>
+    /// Whether this sample contains surface traces or the item's own material profile.
+    /// </summary>
+    [DataField]
+    public MicroFiberScannerMode Mode;
+
+    /// <summary>
+    /// Elapsed round time when the scanner sealed this sample.
+    /// </summary>
+    [DataField]
+    public TimeSpan CollectedAt;
+
+    /// <summary>
     /// The glove traces captured when the sample was taken.
     /// </summary>
     [DataField]

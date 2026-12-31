@@ -28,6 +28,7 @@ micro-fiber-scanner-empty = No capsule
 micro-fiber-capsule-unused = This capsule is empty. Insert it into a microfiber scanner.
 micro-fiber-capsule-used = This capsule contains a collected sample. Insert it into a microfiber analyzer to examine the sample.
 micro-fiber-capsule-label = microfiber sample: { $source }
+micro-fiber-sample-collection = Mode: { $mode } · Collected at { $time }
 micro-fiber-capsule-source = Sample source: { $source }
 micro-fiber-analyzer-slot-name = Microfiber sample
 micro-fiber-analyzer-interface-title = Microfiber Analyzer
@@ -55,6 +56,7 @@ micro-fiber-analyzer-interface-compare-first = First sample
 micro-fiber-analyzer-interface-compare-second = Second sample
 micro-fiber-analyzer-interface-compare-run = Compare
 micro-fiber-analyzer-interface-compare-instructions = Select two samples from the history and press Compare.
+micro-fiber-analyzer-interface-compare-sample = { $sample } · { $mode }
 micro-fiber-analyzer-interface-compare-same-sample = Select two different samples.
 micro-fiber-analyzer-interface-compare-profile-count = Matching glove sample codes: { $count }
 micro-fiber-analyzer-interface-compare-storage-micro-fiber-count = Matching storage sample codes: { $count }
@@ -102,11 +104,13 @@ micro-fiber-analyzer-report-header = [bold]Form NT-SEC-GTE[/bold]
 
     { "[bold]Registration number:[/bold]" } { $identifier }
 micro-fiber-analyzer-report-source = [bold]Examined object:[/bold] { $source }
+micro-fiber-analyzer-report-collection = [bold]Scanner mode:[/bold] { $mode }
+    { "[bold]Sample collected (elapsed round time):[/bold]" } { $time }
 micro-fiber-analyzer-report-analyzed-at = [bold]Analysis completed (elapsed round time):[/bold] { $time }
 micro-fiber-analyzer-report-results = [head=3]Identified Glove Samples[/head]
     { "[bold]Number of glove samples:[/bold]" } { $count }
 micro-fiber-analyzer-report-trace = [bold]Sample No. { $number }[/bold]
-    { "[bold]Glove type:[/bold]" } { $type }
+    { "[bold]Glove appearance:[/bold]" } { $type }
     { "[bold]Sample code:[/bold]" } { $code }
 micro-fiber-analyzer-report-storage-micro-fibers = [head=3]Identified Storage Samples[/head]
     { "[bold]Number of storage samples:[/bold]" } { $count }

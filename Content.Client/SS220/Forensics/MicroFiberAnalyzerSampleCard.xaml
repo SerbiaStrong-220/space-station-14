@@ -10,16 +10,9 @@
                           BorderThickness="3 1 1 1" />
     </PanelContainer.PanelOverride>
     <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="8" HorizontalExpand="True">
-        <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalExpand="True">
-            <EntityPrototypeView Name="SampleImage" Visible="False" MinSize="64 64" MaxSize="64 64"
-                                 Stretch="Fill" VerticalAlignment="Center" MouseFilter="Ignore" />
-            <BoxContainer Orientation="Vertical" SeparationOverride="3" HorizontalExpand="True"
-                          VerticalAlignment="Center">
-                <Label Name="SampleNumber" StyleClasses="LabelSubText"
-                       FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.MutedText}" />
-                <RichTextLabel Name="SampleName" HorizontalExpand="True" />
-            </BoxContainer>
-        </BoxContainer>
+        <Label Name="SampleNumber" StyleClasses="LabelSubText"
+               FontColorOverride="{x:Static forensics:MicroFiberAnalyzerColors.MutedText}" />
+        <BoxContainer Name="Appearances" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
         <PanelContainer HorizontalExpand="True">
             <PanelContainer.PanelOverride>
                 <gfx:StyleBoxFlat

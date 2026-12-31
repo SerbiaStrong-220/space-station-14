@@ -97,7 +97,7 @@
     - Forensics
 
 - type: entity
-  parent: [BaseMachine, ConstructibleMachine, BaseSecurityContraband]
+  parent: [BaseMachinePowered, ConstructibleMachine, BaseSecurityContraband]
   id: MicroFiberAnalyzer
   name: microfiber analyzer
   description: A machine that identifies gloves, clothing and equipment by their individual microfiber codes.
@@ -127,6 +127,13 @@
   - type: Appearance
   - type: GenericVisualizer
     visuals:
+      enum.PowerDeviceVisuals.Powered:
+        screen:
+          True: { visible: true }
+          False: { visible: false }
+        reader:
+          True: { visible: true }
+          False: { visible: false }
       enum.MicroFiberAnalyzerVisuals.State:
         capsule:
           Idle: { visible: false }
@@ -148,6 +155,9 @@
           EmptyCapsule: { state: reader }
           Loaded: { state: reader }
           Analyzing: { state: reader-analyzing }
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ActivatableUIRequiresPower
   - type: MicroFiberAnalyzer
     soundAnalysis:
       path: /Audio/SS220/Machines/MicroFiberAnalyzer/analyzing.ogg
