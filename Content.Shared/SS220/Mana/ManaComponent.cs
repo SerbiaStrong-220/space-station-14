@@ -1,5 +1,5 @@
-// © 2017-2025 Space Wizards Federation; © 2026 SerbiaStrong-220. CrystallEdge (MIT).
-// SPDX-License-Identifier: MIT; see NOTICE.CrystallEdge.md.
+// © 2017-2025 Space Wizards Federation; © 2026 SerbiaStrong-220. CrystallEdge (MIT); see NOTICE.CrystallEdge.md.
+// SPDX-License-Identifier: MIT
 
 using Content.Shared.FixedPoint;
 using Robust.Shared.GameStates;
