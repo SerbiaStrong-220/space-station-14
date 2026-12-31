@@ -51,8 +51,8 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     public event Action<ICommonSession>? SponsorInfoUpdated;
 
     private readonly ConcurrentDictionary<NetUserId, DiscordSponsorInfo?> _cachedSponsorInfo = new();
-    private readonly HashSet<ICommonSession> _pendingSponsorUpdates = [];
-    private bool _refreshingConnectedSponsors;
+    private readonly ConcurrentDictionary<ICommonSession, byte> _pendingSponsorUpdates = new();
+    private int _refreshingConnectedSponsors;
     private volatile bool _disposed;
 
     public List<SponsorTier> PriorityJoinTiers =
@@ -83,9 +83,24 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
         _statusRefreshTimer = new Timer(async _ =>
             {
-                _cachedSponsorUsers = await GetSponsorUsers();
-                if (!_disposed && _cachedSponsorUsers != null)
-                    _taskManager.RunOnMainThread(RefreshConnectedSponsorInfo);
+                try
+                {
+                    if (_disposed)
+                        return;
+
+                    var users = await GetSponsorUsers();
+                    if (_disposed)
+                        return;
+
+                    _cachedSponsorUsers = users;
+                    if (users != null)
+                        _taskManager.RunOnMainThread(RefreshConnectedSponsorInfo);
+                }
+                catch (Exception exc)
+                {
+                    if (!_disposed)
+                        _sawmill.Error(exc.Message);
+                }
             },
             state: null,
             dueTime: TimeSpan.FromSeconds(_cfg.GetCVar(CCVars220.DiscordSponsorsCacheLoadDelaySeconds)),
@@ -169,10 +184,11 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
     /// </summary>
     private async void RefreshConnectedSponsorInfo()
     {
-        if (_disposed || _refreshingConnectedSponsors)
+        if (_disposed || Interlocked.Exchange(ref _refreshingConnectedSponsors, 1) != 0)
             return;
 
-        _refreshingConnectedSponsors = true;
+        // Invoked through ITaskManager on the simulation thread. Await preserves its
+        // RobustSynchronizationContext; overlapping timer callbacks are rejected above.
         try
         {
             foreach (var session in _playerManager.Sessions.ToArray())
@@ -190,73 +206,111 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
         }
         finally
         {
-            _refreshingConnectedSponsors = false;
+            Volatile.Write(ref _refreshingConnectedSponsors, 0);
         }
     }
 
     private async Task UpdateUserDiscordRolesStatus(ICommonSession session)
     {
-        if (!_pendingSponsorUpdates.Add(session))
+        if (_disposed || !_pendingSponsorUpdates.TryAdd(session, 0))
             return;
 
         try
         {
-            var info = await GetSponsorInfo(session.UserId);
-            if (_disposed || !session.Channel.IsConnected || session.Status != SessionStatus.InGame)
+            var (verified, info) = await GetSponsorInfo(session.UserId);
+            if (_disposed)
                 return;
 
-            _cachedSponsorInfo[session.UserId] = info;
-            if (session.ContentData() is { } contentPlayerData)
-                contentPlayerData.SponsorInfo = info;
-
-            _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
-
-            // Observers revalidate the current preference even when the roles have not changed.
-            SponsorInfoUpdated?.Invoke(session);
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _taskManager.RunOnMainThread(() =>
+            {
+                try
+                {
+                    ApplyUserDiscordRolesStatus(session, verified, info);
+                    completion.SetResult();
+                }
+                catch (Exception exc)
+                {
+                    completion.SetException(exc);
+                }
+            });
+            await completion.Task;
+        }
+        catch (Exception exc)
+        {
+            if (!_disposed)
+                _sawmill.Error(exc.Message);
         }
         finally
         {
-            _pendingSponsorUpdates.Remove(session);
+            _pendingSponsorUpdates.TryRemove(session, out _);
         }
     }
 
-    private async Task<DiscordSponsorInfo?> GetSponsorInfo(NetUserId userId)
+    private void ApplyUserDiscordRolesStatus(ICommonSession session, bool verified, DiscordSponsorInfo? info)
+    {
+        if (_disposed || !session.Channel.IsConnected || session.Status != SessionStatus.InGame)
+            return;
+
+        var contentData = session.ContentData();
+
+        // A temporary backend failure must not revoke previously verified roles.
+        // A successful empty response, on the other hand, is an actual role removal.
+        if (!verified && contentData?.SponsorInfo != null)
+            return;
+
+        _cachedSponsorInfo[session.UserId] = info;
+        if (contentData != null)
+            contentData.SponsorInfo = info;
+
+        _netMgr.ServerSendMessage(new MsgUpdatePlayerDiscordStatus { Info = info }, session.Channel);
+
+        // Observers revalidate the current preference even when the roles have not changed.
+        SponsorInfoUpdated?.Invoke(session);
+    }
+
+    private async Task<(bool Verified, DiscordSponsorInfo? Info)> GetSponsorInfo(NetUserId userId)
     {
         if (string.IsNullOrEmpty(_linkApiUrl))
-        {
-            return null;
-        }
+            return (false, null);
 
         try
         {
             var url = $"{_linkApiUrl}/api/userinfo/{WebUtility.UrlEncode(userId.ToString())}";
-            var response = await _httpClient.GetAsync(url);
+            using var response = await _httpClient.GetAsync(url);
+
+            if (response.StatusCode == HttpStatusCode.NoContent)
+                return (true, null);
 
             if (response.StatusCode != HttpStatusCode.OK)
             {
                 var errorText = await response.Content.ReadAsStringAsync();
-
                 _sawmill.Error(
                     "Failed to get player sponsor info: [{StatusCode}] {Response}",
                     response.StatusCode,
                     errorText);
-
-                return null;
+                return (false, null);
             }
 
             var info = await response.Content.ReadFromJsonAsync<DiscordSponsorInfo>(GetJsonSerializerOptions());
-            if (info != null)
-                info.Tiers = info.Tiers?.Where(tier => Enum.IsDefined(tier) && tier != SponsorTier.None)
-                    .Distinct().OrderBy(tier => tier).ToArray() ?? [];
+            if (info == null)
+                return (true, null);
 
-            return info;
+            if (info.Tiers == null)
+                return (false, null);
+
+            info.Tiers = info.Tiers.Where(tier => Enum.IsDefined(tier) && tier != SponsorTier.None)
+                .Distinct().OrderBy(tier => tier).ToArray();
+
+            return (true, info);
         }
         catch (Exception exc)
         {
-            _sawmill.Error(exc.Message);
+            if (!_disposed)
+                _sawmill.Error(exc.Message);
         }
 
-        return null;
+        return (false, null);
     }
 
     public async Task<string> GetUserLink(NetUserId userId)
@@ -405,7 +459,7 @@ public sealed partial class DiscordPlayerManager : IPostInjectInit, IDisposable
 
     public async Task UpdateSponsorInfo(NetUserId userId)
     {
-        var sponsorInfo = await GetSponsorInfo(userId);
+        var (_, sponsorInfo) = await GetSponsorInfo(userId);
         _cachedSponsorInfo[userId] = sponsorInfo;
     }
 
