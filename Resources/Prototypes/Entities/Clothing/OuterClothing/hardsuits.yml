@@ -291,8 +291,10 @@
     damageCoefficient: 0.4
   # SS220 add stamina resistance end
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    #SS220-hardsuit-speed-adjustment begin
+    walkModifier: 0.85
+    sprintModifier: 0.85
+    #SS220-hardsuit-speed-adjustment end
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSecurity
@@ -427,8 +429,10 @@
     damageCoefficient: 0.35
   # SS220 add stamina resistance end
   - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
+    #SS220-hardsuit-speed-adjustment begin
+    walkModifier: 0.9
+    sprintModifier: 0.9
+    #SS220-hardsuit-speed-adjustment end
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitCap
@@ -605,8 +609,10 @@
     damageCoefficient: 0.35
   # SS220 add stamina resistance end
   - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
+    #SS220-hardsuit-speed-adjustment begin
+    walkModifier: 0.9
+    sprintModifier: 0.9
+    #SS220-hardsuit-speed-adjustment end
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSecurityRed
