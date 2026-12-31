@@ -55,9 +55,9 @@ public sealed partial class RevenantSystem
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
 
     //SS220-revenant-update begin
-    [Dependency] private SharedMindSystem _harvestMind = default!;
-    [Dependency] private ISharedPlayerManager _harvestPlayers = default!;
-    [Dependency] private SharedContainerSystem _revenantContainers = default!;
+    [Dependency] private SharedMindSystem _mindSystem = default!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!;
+    [Dependency] private SharedContainerSystem _containerSystem = default!;
     //SS220-revenant-update end
 
     private static readonly ProtoId<TagPrototype> WindowTag = "Window";
@@ -152,70 +152,59 @@ public sealed partial class RevenantSystem
     //SS220-revenant-update begin
     private bool CanHarvest(EntityUid uid, EntityUid target, RevenantComponent revenant, EssenceComponent essence,
         EntityUid? connectedLivingMind = null)
-    //SS220-revenant-update end
     {
-        //SS220-revenant-update begin
         if (TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target))
             return false;
-        //SS220-revenant-update end
-
         if (essence.Harvested)
         {
             _popup.PopupEntity(Loc.GetString("revenant-soul-harvested"), target, uid, PopupType.SmallCaution);
-            return false; //SS220-revenant-update
+            return false;
         }
-
-        //SS220-revenant-update begin
         if (!HasComp<HumanoidProfileComponent>(target) ||
             HasComp<RevenantComponent>(target) || HasComp<HTNComponent>(target) ||
             !TryComp<MobStateComponent>(target, out var mobState))
-        //SS220-revenant-update end
         {
             _popup.PopupEntity(Loc.GetString("revenant-soul-too-powerful"), target, uid);
-            return false; //SS220-revenant-update
+            return false;
         }
-
-        //SS220-revenant-update begin
         // SSD automatically causes SleepingComponent. Reject new harvests of disconnected players;
         // a legitimately started harvest does not become invalid just because the same victim disconnects.
         if (mobState.CurrentState != MobState.Dead && IsPlayerUnavailable(target, connectedLivingMind))
-        //SS220-revenant-update end
         {
-            //SS220-revenant-update begin
             _popup.PopupEntity(Loc.GetString("ss220-revenant-soul-ssd"), target, uid, PopupType.SmallCaution);
             return false;
-            //SS220-revenant-update end
         }
-
-        //SS220-revenant-update begin
         if (mobState.CurrentState == MobState.Alive && !HasComp<SleepingComponent>(target))
         {
             _popup.PopupEntity(Loc.GetString("revenant-soul-too-powerful"), target, uid);
             return false;
         }
 
-        if (_revenantContainers.IsEntityInContainer(target) || !_interact.InRangeUnobstructed(uid, target, 2))
+        if (_containerSystem.IsEntityInContainer(target) || !_interact.InRangeUnobstructed(uid, target, 2))
         {
             _popup.PopupEntity(Loc.GetString("revenant-soul-too-powerful"), target, uid);
             return false;
         }
 
         return CanUseAbility(uid, revenant, 0);
-        //SS220-revenant-update end
     }
-
-    //SS220-revenant-update begin
     /// <summary>
     /// Checks the current player session and body attachment instead of treating all sleeping mobs as SSD.
     /// A mindless body is not an SSD player.
     /// </summary>
     private bool IsPlayerUnavailable(EntityUid target, EntityUid? connectedLivingMind)
     {
-        if (!_harvestMind.TryGetMind(target, out var mindId, out var mind) || mind.UserId is not { } userId)
-            return false;
+        if (!_mindSystem.TryGetMind(target, out var mindId, out var mind))
+            return connectedLivingMind != null;
+
+        if (connectedLivingMind != null && mindId != connectedLivingMind)
+            return true;
+
+        if (mind.UserId is not { } userId)
+            return mind.OriginalOwnerUserId != null;
 
         // Only this living player, validated when this exact do-after began, may disconnect mid-harvest.
-        if (!_harvestPlayers.TryGetSessionById(userId, out var session) || session.Status != SessionStatus.InGame)
+        if (!_playerManager.TryGetSessionById(userId, out var session) || session.Status != SessionStatus.InGame)
             return mindId != connectedLivingMind;
 
         return session.AttachedEntity != target ||
@@ -229,12 +218,11 @@ public sealed partial class RevenantSystem
 
         EntityUid? connectedLivingMind = null;
         if ((_mobState.IsAlive(target) || _mobState.IsCritical(target)) &&
-            _harvestMind.TryGetMind(target, out var mindId, out var mind) && mind.UserId != null)
+            _mindSystem.TryGetMind(target, out var mindId, out var mind) && mind.UserId != null)
             connectedLivingMind = mindId;
 
         var harvest = new HarvestEvent { ConnectedLivingMind = connectedLivingMind };
         var doAfter = new DoAfterArgs(EntityManager, uid, revenant.HarvestDebuffs.X, harvest, uid, target: target)
-    //SS220-revenant-update end
         {
             DistanceThreshold = 2,
             BreakOnMove = true,
@@ -242,24 +230,19 @@ public sealed partial class RevenantSystem
             RequireCanInteract = false, // stuns itself
         };
 
-        if (!_doAfter.TryStartDoAfter(doAfter, out var id)) //SS220-revenant-update
+        if (!_doAfter.TryStartDoAfter(doAfter, out var id))
             return;
-
-        //SS220-revenant-update begin
         if (!TryUseAbility(uid, revenant, 0, revenant.HarvestDebuffs))
         {
             _doAfter.Cancel(id);
             return;
         }
-        //SS220-revenant-update end
-
         _appearance.SetData(uid, RevenantVisuals.Harvesting, true);
-        _popup.PopupEntity(Loc.GetString("revenant-soul-begin-harvest", ("target", target)), target, PopupType.Large); //SS220-revenant-update
+        _popup.PopupEntity(Loc.GetString("revenant-soul-begin-harvest", ("target", target)), target, PopupType.Large);
     }
 
     private void OnHarvest(EntityUid uid, RevenantComponent component, HarvestEvent args)
     {
-        //SS220-revenant-update begin
         _appearance.SetData(uid, RevenantVisuals.Harvesting, false);
         if (args.Cancelled || args.Handled || args.Args.Target is not { } target ||
             !TryComp<EssenceComponent>(target, out var essence) ||
@@ -272,9 +255,7 @@ public sealed partial class RevenantSystem
         // Reserve the soul before raising damage/state events. Another completing harvest cannot claim it.
         essence.Harvested = true;
         if (wasLiving)
-        //SS220-revenant-update end
         {
-            //SS220-revenant-update begin
             if (!_mobThresholdSystem.TryGetThresholdForState(target, MobState.Dead, out var deathDamage))
             {
                 essence.Harvested = false;
@@ -289,18 +270,15 @@ public sealed partial class RevenantSystem
             }
             component.EssenceRegenCap += component.MaxEssenceUpgradeAmount;
             _popup.PopupEntity(Loc.GetString("revenant-max-essence-increased"), uid, uid);
-            //SS220-revenant-update end
         }
-
-        //SS220-revenant-update begin
         args.Handled = true;
         if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid) || !ChangeEssenceAmount(uid, amount, component))
-        //SS220-revenant-update end
             return;
         _store.TryAddCurrency(new Dictionary<string, FixedPoint2>
-            { { component.StolenEssenceCurrencyPrototype, amount } }, uid); //SS220-revenant-update
-        _popup.PopupEntity(resultMessage, uid, PopupType.LargeCaution); //SS220-revenant-update
+            { { component.StolenEssenceCurrencyPrototype, amount } }, uid);
+        _popup.PopupEntity(resultMessage, uid, PopupType.LargeCaution);
     }
+    //SS220-revenant-update end
 
     private void OnDefileAction(EntityUid uid, RevenantComponent component, RevenantDefileActionEvent args)
     {
