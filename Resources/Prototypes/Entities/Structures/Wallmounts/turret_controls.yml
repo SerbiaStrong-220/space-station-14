@@ -7,9 +7,9 @@
   - type: Sprite
     noRot: false
     drawdepth: SmallObjects
-    sprite: Structures/Wallmounts/turret_controls.rsi
+    sprite: SS220/Structures/Wallmounts/turret_controls.rsi # SS220-port-turret-control-panel-resprite
     layers:
-    - state: base
+    - state: frame # SS220-port-turret-control-panel-resprite
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -57,7 +57,7 @@
   - type: Sprite
     noRot: false
     drawdepth: SmallObjects
-    sprite: Structures/Wallmounts/turret_controls.rsi
+    sprite: SS220/Structures/Wallmounts/turret_controls.rsi # SS220-port-turret-control-panel-resprite
     layers:
     - state: base
     - state: safe
