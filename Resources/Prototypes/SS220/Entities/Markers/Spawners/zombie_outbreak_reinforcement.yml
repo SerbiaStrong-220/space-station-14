@@ -1,0 +1,19 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: MarkerBase
+  id: ZombieOutbreakReinforcementOffer
+  name: zombie reinforcement
+  categories: [ HideSpawnMenu, Spawner ]
+  save: false
+  components:
+  - type: GhostRole
+    name: ss220-zombie-reinforcement-name
+    description: ss220-zombie-reinforcement-desc
+    rules: zombie-role-rules
+    makeSentient: false
+    mindRoles:
+    - MindRoleZombie
+  - type: ZombieOutbreakReinforcement
+  - type: TimedDespawn
+    lifetime: 120
