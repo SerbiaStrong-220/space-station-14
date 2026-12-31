@@ -117,16 +117,17 @@ public sealed partial class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponen
     {
         base.Started(uid, component, gameRule, args);
 
-        StartOutbreakProgression(component); //SS220-zombie-outbreak-progression
+        component.NextRoundEndCheck = _timing.CurTime + component.EndCheckDelay;
     }
 
-    //SS220-zombie-outbreak-progression begin
-    public override void Update(float frameTime)
+    protected override void ActiveTick(EntityUid uid, ZombieRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
-        base.Update(frameTime);
-        UpdateOutbreakProgression();
+        base.ActiveTick(uid, component, gameRule, frameTime);
+        if (!component.NextRoundEndCheck.HasValue || component.NextRoundEndCheck > _timing.CurTime)
+            return;
+        component.NextRoundEndCheck = _timing.CurTime + component.EndCheckDelay;
+        CheckOutbreakProgression(uid, component); //SS220-zombie-outbreak-progression
     }
-    //SS220-zombie-outbreak-progression end
 
     private void OnZombifySelf(EntityUid uid, IncurableZombieComponent component, ZombifySelfActionEvent args)
     {
