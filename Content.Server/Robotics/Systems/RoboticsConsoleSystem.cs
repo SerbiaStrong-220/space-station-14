@@ -172,6 +172,11 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
 
     private void UpdateUserInterface(Entity<RoboticsConsoleComponent> ent)
     {
+        //SS220-ai-robotics begin
+        if (!_ui.IsUiOpen(ent.Owner, RoboticsConsoleUiKey.Key))
+            return;
+        //SS220-ai-robotics end
+
         // SS220 Silicon-Manifest begin
         var station = _station.GetOwningStation(ent.Owner);
         var cyborgs = new Dictionary<string, CyborgControlData>(ent.Comp.Cyborgs);
