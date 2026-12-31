@@ -449,7 +449,7 @@ public sealed class RCDSystem : EntitySystem
             }
 
             //SS220 RCD_indestructable_fix start
-            if (_turf.GetContentTileDefinition(tile).Indestructible)
+            if (tileDef.Indestructible || tileDef.RcdIndestructible)
             {
                 if (popMsgs)
                     _popup.PopupClient(Loc.GetString("rcd-component-tile-indestructible-message"), uid, user);
@@ -569,7 +569,7 @@ public sealed class RCDSystem : EntitySystem
             // The tile cannot be destroyed
             var tileDef = _turf.GetContentTileDefinition(tile);
 
-            if (tileDef.Indestructible)
+            if (tileDef.Indestructible || tileDef.RcdIndestructible) // SS220-natural-terrain-rcd
             {
                 if (popMsgs)
                     _popup.PopupClient(Loc.GetString("rcd-component-tile-indestructible-message"), uid, user);

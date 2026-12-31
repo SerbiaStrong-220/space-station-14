@@ -731,7 +731,7 @@
 
 - type: tile
   id: FloorTileMud
-  indestructible: true
+  rcdIndestructible: true
   name: tiles-mud
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/mud.png
@@ -743,7 +743,7 @@
 
 - type: tile
   id: FloorRocks
-  indestructible: true
+  rcdIndestructible: true
   name: tiles-rocks
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/rocks.png
@@ -766,7 +766,7 @@
 
 - type: tile
   id: FloorWasteland
-  indestructible: true
+  rcdIndestructible: true
   name: tiles-wasteland
   tags: [ tile-tag-nature ]
   sprite: /Textures/SS220/Tiles/wasteland.png
