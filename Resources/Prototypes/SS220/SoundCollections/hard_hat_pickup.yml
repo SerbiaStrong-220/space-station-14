@@ -1,4 +1,4 @@
-﻿- type: soundCollection
+- type: soundCollection
   id: HardHatPickup
   files:
   - /Audio/SS220/Items/HardHat/hard_hat_pickup1.ogg
@@ -6,3 +6,10 @@
   - /Audio/SS220/Items/HardHat/hard_hat_pickup3.ogg
   - /Audio/SS220/Items/HardHat/hard_hat_pickup4.ogg
   - /Audio/SS220/Items/HardHat/hard_hat_pickup5.ogg
+
+- type: soundCollection
+  id: HardHatEquip
+  files:
+  - /Audio/SS220/Items/HardHat/hard_hat_equip1.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_equip2.ogg
+  - /Audio/SS220/Items/HardHat/hard_hat_equip3.ogg

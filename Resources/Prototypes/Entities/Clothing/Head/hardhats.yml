@@ -17,6 +17,8 @@
       map: [ "light" ]
   - type: Clothing
     equippedPrefix: off
+    equipSound: # SS220-hard-hat-equip
+      collection: HardHatEquip
   - type: PointLight
     enabled: false
     mask: /Textures/Effects/LightMasks/cone.png
