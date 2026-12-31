@@ -99,9 +99,6 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
     private void OnOpened(Entity<RoboticsConsoleComponent> ent, ref BoundUIOpenedEvent args)
     {
         UpdateUserInterface(ent);
-    private void OnOpened(Entity<RoboticsConsoleComponent> ent, ref BoundUIOpenedEvent args)
-    {
-        UpdateUserInterface(ent);
     }
 
     //SS220-ai-robotics begin
