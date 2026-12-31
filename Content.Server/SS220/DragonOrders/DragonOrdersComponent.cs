@@ -36,4 +36,10 @@ public sealed partial class DragonOrdersComponent : Component
 
     /// <summary>Actions granted by this component and removed with it.</summary>
     public readonly List<EntityUid> GrantedActions = [];
+
+    /// <summary>
+    /// Derived index of members whose DragonBroodComponent names this dragon as owner.
+    /// Rebuilt on map initialization and updated on reassignment and shutdown.
+    /// </summary>
+    public readonly HashSet<EntityUid> Brood = [];
 }

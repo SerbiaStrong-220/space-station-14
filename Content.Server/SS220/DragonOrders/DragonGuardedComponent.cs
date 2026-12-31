@@ -3,11 +3,10 @@
 namespace Content.Server.SS220.DragonOrders;
 
 /// <summary>
-/// Marks an entity that some dragon's brood is guarding.
+/// Routes directed damage and termination events from a guarded entity.
+/// Orders and the reverse index are kept by the dragon and DragonOrdersSystem.
 /// </summary>
 [RegisterComponent, Access(typeof(DragonOrdersSystem))]
 public sealed partial class DragonGuardedComponent : Component
 {
-    [DataField]
-    public HashSet<EntityUid> Dragons = new();
 }

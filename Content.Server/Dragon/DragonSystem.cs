@@ -59,10 +59,6 @@ public sealed partial class DragonSystem : EntitySystem
 
     // SS220 Dragon rifts charged buff BGN
     private static readonly EntProtoId RiftSpeedStatusEffect = "DragonRiftSpeedStatusEffect";
-    private static readonly TimeSpan RiftSpeedBoostDuration = TimeSpan.FromSeconds(30);
-    private const float RiftSpeedBoostMultiplier = 1.2f;
-    private const int ChargedRiftsForPermanentBoost = 3;
-    private const int DevourHealsPerChargedRift = 2;
     // SS220 Dragon rifts charged buff END
 
     public override void Initialize()
@@ -283,7 +279,7 @@ public sealed partial class DragonSystem : EntitySystem
         // SS220 Dragon rifts charged buff BGN
         // Healing uses the same bloodstream capacity and metabolism as devouring.
         if (TryComp<DevourerComponent>(uid, out var devourer))
-            _bloodstream.TryAddToBloodstream(uid, new Solution(devourer.Chemical, devourer.HealRate * DevourHealsPerChargedRift));
+            _bloodstream.TryAddToBloodstream(uid, new Solution(devourer.Chemical, devourer.HealRate * comp.DevourHealsPerChargedRift));
 
         // Temporary buff until the third charged rift
         if (!IsRiftSpeedBoostPermanent(comp))
@@ -291,8 +287,8 @@ public sealed partial class DragonSystem : EntitySystem
             comp.RiftsCharged++;
 
             var permanent = IsRiftSpeedBoostPermanent(comp);
-            TimeSpan? duration = permanent ? null : RiftSpeedBoostDuration;
-            _movementMod.TryUpdateMovementSpeedModDuration(uid, RiftSpeedStatusEffect, duration, RiftSpeedBoostMultiplier, RiftSpeedBoostMultiplier);
+            TimeSpan? duration = permanent ? null : comp.RiftSpeedBoostDuration;
+            _movementMod.TryUpdateMovementSpeedModDuration(uid, RiftSpeedStatusEffect, duration, comp.RiftSpeedBoostMultiplier, comp.RiftSpeedBoostMultiplier);
 
             if (permanent)
             {
@@ -306,7 +302,7 @@ public sealed partial class DragonSystem : EntitySystem
             }
             else
             {
-                _popup.PopupEntity(Loc.GetString("carp-rift-speed-buff", ("seconds", (int) RiftSpeedBoostDuration.TotalSeconds)), uid, uid);
+                _popup.PopupEntity(Loc.GetString("carp-rift-speed-buff", ("seconds", (int) comp.RiftSpeedBoostDuration.TotalSeconds)), uid, uid);
             }
         }
         // SS220 Dragon rifts charged buff END
@@ -327,7 +323,7 @@ public sealed partial class DragonSystem : EntitySystem
     // SS220 Dragon rifts charged buff BGN
     private static bool IsRiftSpeedBoostPermanent(DragonComponent comp)
     {
-        return comp.RiftsCharged >= ChargedRiftsForPermanentBoost;
+        return comp.RiftsCharged >= comp.ChargedRiftsForPermanentBoost;
     }
     // SS220 Dragon rifts charged buff END
 

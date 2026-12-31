@@ -19,6 +19,24 @@ namespace Content.Server.Dragon
         // SS220 Dragon rifts charged buff BGN
         [DataField]
         public int RiftsCharged;
+
+        /// <summary>
+        /// Temporary movement speed boost duration before the permanent threshold.
+        /// </summary>
+        [DataField]
+        public TimeSpan RiftSpeedBoostDuration = TimeSpan.FromSeconds(30);
+
+        [DataField]
+        public float RiftSpeedBoostMultiplier = 1.2f;
+
+        [DataField]
+        public int ChargedRiftsForPermanentBoost = 3;
+
+        /// <summary>
+        /// Number of devour-equivalent doses of the healing reagent for a charged rift.
+        /// </summary>
+        [DataField]
+        public int DevourHealsPerChargedRift = 2;
         // SS220 Dragon rifts charged buff END
 
         public bool Weakened => WeakenedAccumulator > 0f;

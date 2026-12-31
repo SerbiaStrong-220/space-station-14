@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using System.Linq;
 using System.Numerics;
 using Content.Server.NPC;
 using Content.Server.NPC.HTN;
@@ -24,9 +25,14 @@ public sealed partial class DragonOrdersSystem : EntitySystem
     [Dependency] private ExamineSystemShared _examine = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+
+    // Derived reverse index for directed damage/termination events.
+    // DragonOrdersComponent.GuardTarget is the authoritative order.
+    private readonly Dictionary<EntityUid, HashSet<EntityUid>> _guardingDragons = [];
 
     /// <summary>
     /// Blackboard key with the dragon a brood member obeys. DragonCarpCompound checks it to switch to DragonBroodCompound.
@@ -56,11 +62,18 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         SubscribeLocalEvent<DragonOrdersComponent, ComponentShutdown>(OnDragonShutdown);
         SubscribeLocalEvent<DragonOrdersComponent, DragonOrderActionEvent>(OnOrderAction);
         SubscribeLocalEvent<DragonBroodComponent, MapInitEvent>(OnBroodMapInit);
+        SubscribeLocalEvent<DragonBroodComponent, ComponentShutdown>(OnBroodShutdown);
         SubscribeLocalEvent<DragonBroodComponent, DamageChangedEvent>(OnBroodDamaged);
         SubscribeLocalEvent<DragonGuardedComponent, DamageChangedEvent>(OnGuardedDamaged);
         SubscribeLocalEvent<DragonGuardedComponent, EntityTerminatingEvent>(OnGuardedTerminating);
         SubscribeLocalEvent<DragonDestroyTargetComponent, MobStateChangedEvent>(OnDestroyTargetStateChanged);
         SubscribeLocalEvent<DragonDestroyTargetComponent, EntityTerminatingEvent>(OnDestroyTargetTerminating);
+    }
+
+    public override void Shutdown()
+    {
+        _guardingDragons.Clear();
+        base.Shutdown();
     }
 
     private void OnDragonMapInit(Entity<DragonOrdersComponent> dragon, ref MapInitEvent args)
@@ -71,14 +84,24 @@ public sealed partial class DragonOrdersSystem : EntitySystem
                 dragon.Comp.GrantedActions.Add(grantedAction);
         }
 
-        if (dragon.Comp.GuardTarget is { } guard && TerminatingOrDeleted(guard))
+        if (dragon.Comp.GuardTarget is { } guard &&
+            (guard == dragon.Owner || TerminatingOrDeleted(guard) || EntityManager.IsQueuedForDeletion(guard)))
+        {
             dragon.Comp.GuardTarget = null;
+        }
 
-        EnsureComp<DragonGuardedComponent>(dragon.Comp.GuardTarget ?? dragon.Owner).Dragons.Add(dragon);
+        StartGuarding(dragon, dragon.Comp.GuardTarget ?? dragon.Owner);
         if (dragon.Comp.DestroyTarget is { } target)
         {
             dragon.Comp.DestroyTarget = null;
             SetDestroyTarget(dragon, target);
+        }
+
+        // A preassigned brood can initialize before its owner when a map is loaded.
+        foreach (var member in dragon.Comp.Brood)
+        {
+            if (TryComp<HTNComponent>(member, out var htn))
+                ApplyOrders((member, htn), dragon);
         }
     }
 
@@ -94,21 +117,15 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         StopGuarding(dragon, dragon.Comp.GuardTarget ?? dragon.Owner);
         SetDestroyTarget(dragon, null);
 
-        var query = AllEntityQuery<DragonBroodComponent, HTNComponent>();
-        while (query.MoveNext(out var brood, out var htn))
+        foreach (var member in dragon.Comp.Brood.ToArray())
         {
-            if (brood.Dragon != dragon.Owner)
+            if (!TryComp<DragonBroodComponent>(member, out var brood) || brood.Dragon != dragon.Owner)
                 continue;
 
-            brood.Dragon = null;
-
-            StopPlan(htn);
-            htn.Blackboard.Remove<EntityUid>(BroodDragonKey);
-            htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
-            htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
-            htn.Blackboard.Remove<EntityUid>(GuardAggressorKey);
-            _htn.Replan(htn);
+            DetachBrood((member, brood));
         }
+
+        dragon.Comp.Brood.Clear();
     }
 
     private void OnOrderAction(Entity<DragonOrdersComponent> dragon, ref DragonOrderActionEvent args)
@@ -117,6 +134,9 @@ public sealed partial class DragonOrdersSystem : EntitySystem
             return;
 
         var target = args.Target;
+        if (TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target))
+            return;
+
         if (!_examine.InRangeUnOccluded(dragon, target))
         {
             _popup.PopupEntity(Loc.GetString("dragon-order-not-visible-popup"), dragon, dragon);
@@ -129,7 +149,7 @@ public sealed partial class DragonOrdersSystem : EntitySystem
             return;
         }
 
-        if (args.Type == DragonOrderType.Destroy && (TerminatingOrDeleted(target) || _mobState.IsDead(target)))
+        if (args.Type == DragonOrderType.Destroy && _mobState.IsDead(target))
             return;
 
         args.Handled = true;
@@ -175,8 +195,20 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
     private void OnBroodMapInit(Entity<DragonBroodComponent> member, ref MapInitEvent args)
     {
-        if (member.Comp.Dragon != null)
-            return;
+        if (member.Comp.Dragon is { } owner)
+        {
+            if (TryComp<DragonOrdersComponent>(owner, out var orders) &&
+                !TerminatingOrDeleted(owner))
+            {
+                orders.Brood.Add(member.Owner);
+                if (TryComp<HTNComponent>(member, out var htn))
+                    ApplyOrders((member, htn), (owner, orders));
+
+                return;
+            }
+
+            SetBroodOwner(member, null);
+        }
 
         var memberCoords = _transform.GetMapCoordinates(member);
         EntityUid? nearest = null;
@@ -199,6 +231,43 @@ public sealed partial class DragonOrdersSystem : EntitySystem
 
         if (nearest != null)
             AddToBrood(nearest.Value, member);
+    }
+
+    private void OnBroodShutdown(Entity<DragonBroodComponent> member, ref ComponentShutdown args)
+    {
+        if (member.Comp.Dragon != null)
+            DetachBrood(member);
+    }
+
+    private void DetachBrood(Entity<DragonBroodComponent> member)
+    {
+        SetBroodOwner(member, null);
+
+        if (TerminatingOrDeleted(member) || !TryComp<HTNComponent>(member, out var htn))
+            return;
+
+        StopPlan(htn);
+        htn.Blackboard.Remove<EntityUid>(BroodDragonKey);
+        htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
+        htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
+        htn.Blackboard.Remove<EntityUid>(GuardAggressorKey);
+        _htn.Replan(htn);
+    }
+
+    /// <summary>
+    /// Updates the member's authoritative owner and the owner's derived member index together.
+    /// </summary>
+    private void SetBroodOwner(Entity<DragonBroodComponent> member, EntityUid? owner)
+    {
+        if (member.Comp.Dragon is { } previous &&
+            TryComp<DragonOrdersComponent>(previous, out var oldOrders))
+        {
+            oldOrders.Brood.Remove(member.Owner);
+        }
+
+        member.Comp.Dragon = owner;
+        if (owner is { } dragon && TryComp<DragonOrdersComponent>(dragon, out var newOrders))
+            newOrders.Brood.Add(member.Owner);
     }
 
     private void OnBroodDamaged(Entity<DragonBroodComponent> member, ref DamageChangedEvent args)
@@ -226,39 +295,51 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         if (!args.DamageIncreased || args.Origin is not { } aggressor || aggressor == guarded.Owner)
             return;
 
-        // Filter dragon owners once, then inspect the brood in a single pass.
-        var hostileOwners = new HashSet<EntityUid>();
-        foreach (var dragon in guarded.Comp.Dragons)
-        {
-            if (aggressor != dragon && !_faction.IsEntityFriendly(dragon, aggressor))
-                hostileOwners.Add(dragon);
-        }
-
-        if (hostileOwners.Count == 0)
+        if (!_guardingDragons.TryGetValue(guarded.Owner, out var dragons))
             return;
 
-        var query = EntityQueryEnumerator<DragonBroodComponent, HTNComponent>();
-        while (query.MoveNext(out var brood, out var htn))
+        foreach (var dragon in dragons)
         {
-            if (brood.Dragon is { } dragon && hostileOwners.Contains(dragon))
-                htn.Blackboard.SetValue(GuardAggressorKey, aggressor);
+            if (!TryComp<DragonOrdersComponent>(dragon, out var orders) || TerminatingOrDeleted(dragon))
+                continue;
+
+            // The index only routes the event; the actual order always belongs to the dragon.
+            if ((orders.GuardTarget ?? dragon) != guarded.Owner)
+                continue;
+
+            if (aggressor == dragon || _faction.IsEntityFriendly(dragon, aggressor))
+                continue;
+
+            foreach (var member in orders.Brood)
+            {
+                if (!TryComp<DragonBroodComponent>(member, out var brood) || brood.Dragon != dragon)
+                    continue;
+
+                if (TerminatingOrDeleted(member) || MetaData(member).EntityPaused)
+                    continue;
+
+                if (TryComp<HTNComponent>(member, out var htn))
+                    htn.Blackboard.SetValue(GuardAggressorKey, aggressor);
+            }
         }
     }
 
     private void OnGuardedTerminating(Entity<DragonGuardedComponent> guarded, ref EntityTerminatingEvent args)
     {
-        foreach (var dragon in guarded.Comp.Dragons)
+        // Remove the reverse entry before redirecting owners to themselves.
+        if (!_guardingDragons.Remove(guarded.Owner, out var dragons))
+            return;
+
+        foreach (var dragon in dragons)
         {
-            if (dragon == guarded.Owner ||
-                TerminatingOrDeleted(dragon) ||
-                !TryComp<DragonOrdersComponent>(dragon, out var orders) ||
-                orders.GuardTarget != guarded.Owner)
-            {
+            if (dragon == guarded.Owner || TerminatingOrDeleted(dragon))
                 continue;
-            }
+
+            if (!TryComp<DragonOrdersComponent>(dragon, out var orders) || orders.GuardTarget != guarded.Owner)
+                continue;
 
             orders.GuardTarget = null;
-            EnsureComp<DragonGuardedComponent>(dragon).Dragons.Add(dragon);
+            StartGuarding(dragon, dragon);
             CommandBrood((dragon, orders), Loc.GetString("dragon-order-brood-guard-lost-popup"));
             _popup.PopupEntity(Loc.GetString("dragon-order-guard-lost-popup"), dragon, dragon);
         }
@@ -273,7 +354,8 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         if (!TryComp<DragonOrdersComponent>(dragon, out var orders) || !TryComp<HTNComponent>(member, out var htn))
             return;
 
-        EnsureComp<DragonBroodComponent>(member).Dragon = dragon;
+        var brood = EnsureComp<DragonBroodComponent>(member);
+        SetBroodOwner((member, brood), dragon);
         ApplyOrders((member, htn), (dragon, orders));
     }
 
@@ -318,19 +400,22 @@ public sealed partial class DragonOrdersSystem : EntitySystem
     {
         foreach (var dragon in marker.Dragons)
         {
-            if (TryComp<DragonOrdersComponent>(dragon, out var orders) && orders.DestroyTarget == target)
-                orders.DestroyTarget = null;
-        }
-
-        var query = AllEntityQuery<DragonBroodComponent, HTNComponent>();
-        while (query.MoveNext(out var brood, out var htn))
-        {
-            if (brood.Dragon is not { } dragon || !marker.Dragons.Contains(dragon))
+            if (!TryComp<DragonOrdersComponent>(dragon, out var orders) || orders.DestroyTarget != target)
                 continue;
 
-            StopPlan(htn);
-            htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
-            _htn.Replan(htn);
+            orders.DestroyTarget = null;
+            foreach (var member in orders.Brood)
+            {
+                if (!TryComp<DragonBroodComponent>(member, out var brood) || brood.Dragon != dragon)
+                    continue;
+
+                if (TerminatingOrDeleted(member) || !TryComp<HTNComponent>(member, out var htn))
+                    continue;
+
+                StopPlan(htn);
+                htn.Blackboard.Remove<EntityUid>(DestroyTargetKey);
+                _htn.Replan(htn);
+            }
         }
 
         marker.Dragons.Clear();
@@ -340,21 +425,44 @@ public sealed partial class DragonOrdersSystem : EntitySystem
     {
         var current = dragon.Comp.GuardTarget ?? dragon.Owner;
         if (current == target)
+        {
+            StartGuarding(dragon, target);
             return;
+        }
 
         StopGuarding(dragon, current);
         dragon.Comp.GuardTarget = target == dragon.Owner ? null : target;
-        EnsureComp<DragonGuardedComponent>(target).Dragons.Add(dragon);
+        StartGuarding(dragon, target);
+    }
+
+    private void StartGuarding(EntityUid dragon, EntityUid guarded)
+    {
+        if (TerminatingOrDeleted(guarded))
+            return;
+
+        if (!_guardingDragons.TryGetValue(guarded, out var dragons))
+        {
+            dragons = [];
+            _guardingDragons.Add(guarded, dragons);
+        }
+
+        dragons.Add(dragon);
+        EnsureComp<DragonGuardedComponent>(guarded);
     }
 
     private void StopGuarding(EntityUid dragon, EntityUid guarded)
     {
-        if (TerminatingOrDeleted(guarded) || !TryComp<DragonGuardedComponent>(guarded, out var comp))
+        if (!_guardingDragons.TryGetValue(guarded, out var dragons))
             return;
 
-        comp.Dragons.Remove(dragon);
-        if (comp.Dragons.Count == 0)
-            RemComp(guarded, comp);
+        dragons.Remove(dragon);
+        if (dragons.Count != 0)
+            return;
+
+        _guardingDragons.Remove(guarded);
+
+        if (!TerminatingOrDeleted(guarded))
+            RemComp<DragonGuardedComponent>(guarded);
     }
 
     private bool HasLivingDragon(DragonBroodComponent brood)
@@ -372,25 +480,40 @@ public sealed partial class DragonOrdersSystem : EntitySystem
         var dragonCoords = _transform.GetMapCoordinates(dragon);
         var count = 0;
 
-        // Keep already-owned paused brood synchronized without adopting other paused entities.
-        var query = AllEntityQuery<DragonBroodComponent, HTNComponent, TransformComponent>();
-        while (query.MoveNext(out var member, out var brood, out var htn, out var xform))
+        // Find only nearby unowned brood. The exact coordinate check keeps the original adopt radius.
+        if (dragon.Comp.AdoptRange >= 0f)
         {
-            var paused = MetaData(member).EntityPaused;
-            if (brood.Dragon != dragon.Owner)
+            foreach (var member in _lookup.GetEntitiesInRange<DragonBroodComponent>(
+                         dragonCoords, Math.Max(0.01f, dragon.Comp.AdoptRange)))
             {
-                if (paused || HasLivingDragon(brood) ||
-                    !_transform.GetMapCoordinates(member, xform).InRange(dragonCoords, dragon.Comp.AdoptRange))
+                if (member.Comp.Dragon == dragon.Owner || HasLivingDragon(member.Comp))
+                    continue;
+
+                if (TerminatingOrDeleted(member) || MetaData(member).EntityPaused)
+                    continue;
+
+                if (!TryComp<HTNComponent>(member, out _) ||
+                    !_transform.GetMapCoordinates(member).InRange(dragonCoords, dragon.Comp.AdoptRange))
                 {
                     continue;
                 }
 
-                brood.Dragon = dragon.Owner;
+                SetBroodOwner(member, dragon.Owner);
             }
+        }
+
+        // Already-owned brood may be on another grid or paused, so they use the owner index instead.
+        foreach (var member in dragon.Comp.Brood.ToArray())
+        {
+            if (!TryComp<DragonBroodComponent>(member, out var brood) || brood.Dragon != dragon.Owner)
+                continue;
+
+            if (TerminatingOrDeleted(member) || !TryComp<HTNComponent>(member, out var htn))
+                continue;
 
             ApplyOrders((member, htn), dragon);
 
-            if (paused || _mobState.IsDead(member))
+            if (MetaData(member).EntityPaused || _mobState.IsDead(member))
                 continue;
 
             count++;
