@@ -5,7 +5,7 @@
   parent: [ BaseStorageItem, BaseBagOpenClose]
   components:
   - type: Sprite
-    sprite: Objects/Storage/medalcase.rsi
+    sprite: SS220/Objects/Storage/medalcase.rsi # SS220-port-medal-case-resprite
     layers:
     - state: closed
       map: ["closeLayer"]
@@ -13,7 +13,7 @@
       map: ["openLayer"]
   - type: Appearance
   - type: Item
-    sprite: Objects/Storage/medalcase.rsi
+    sprite: SS220/Objects/Storage/medalcase.rsi # SS220-port-medal-case-resprite
     size: Normal
   - type: Storage
     grid:
