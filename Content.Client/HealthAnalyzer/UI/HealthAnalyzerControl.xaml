@@ -42,6 +42,10 @@
             <Label Name="TemperatureLabel" />
             <Label Text="{Loc 'health-analyzer-window-entity-blood-level-text'}" />
             <Label Name="BloodLabel" />
+            <!-- SS220-eye-condition begin -->
+            <Label Name="EyeConditionTitle" Text="{Loc 'health-analyzer-window-eye-condition'}" Visible="False" />
+            <Label Name="EyeConditionLabel" Visible="False" />
+            <!-- SS220-eye-condition end -->
             <!-- SS220 LimitationRevive begin -->
             <Label Text="{Loc 'health-analyzer-window-entity-death-counter-text'}" />
             <Label Name="DeathLabel" />

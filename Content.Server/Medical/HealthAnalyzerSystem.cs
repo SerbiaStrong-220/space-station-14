@@ -5,6 +5,7 @@ using Content.Server.SS220.Medical;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage.Components;
 using Content.Shared.DoAfter;
+using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -14,6 +15,7 @@ using Content.Shared.MedicalScanner;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.PowerCell;
+using Content.Shared.SS220.MedicalScanner;
 using Content.Shared.Temperature.Components;
 using Content.Shared.Traits.Assorted;
 using Robust.Server.GameObjects;
@@ -298,6 +300,23 @@ public sealed class HealthAnalyzerSystem : EntitySystem
             counterDeath, //SS220 LimitationRevive
             healthAnalyzerComp?.CanPrint ?? false, // SS220-health-analyzer-report
             dna // SS220 Redwings DnaScan
-        );
+        ) //SS220-eye-condition begin
+        {
+            EyeCondition = GetEyeCondition(entity),
+        };
     }
+
+    private EyeCondition? GetEyeCondition(EntityUid patient)
+    {
+        if (!TryComp<BlindableComponent>(patient, out var eyes))
+            return null;
+
+        // The blindness trait sets a damage floor below MaxDamage.
+        if (eyes.EyeDamage >= eyes.MaxDamage ||
+            TryComp<PermanentBlindnessComponent>(patient, out var trait) && trait.Blindness == 0)
+            return EyeCondition.Blind;
+
+        return eyes.EyeDamage > 0 ? EyeCondition.Impaired : EyeCondition.Normal;
+    }
+    //SS220-eye-condition end
 }

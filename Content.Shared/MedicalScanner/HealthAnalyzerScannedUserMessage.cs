@@ -1,3 +1,4 @@
+using Content.Shared.SS220.MedicalScanner;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.MedicalScanner;
@@ -25,6 +26,7 @@ public struct HealthAnalyzerUiState
     public readonly NetEntity? TargetEntity;
     public float Temperature;
     public float BloodLevel;
+    public EyeCondition? EyeCondition; //SS220-eye-condition
     public bool CanPrint; // SS220-health-analyzer-report
     public bool? ScanMode;
     public bool? Bleeding;
