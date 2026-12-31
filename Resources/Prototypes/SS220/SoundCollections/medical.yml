@@ -1,0 +1,7 @@
+- type: soundCollection
+  id: GauzeRip
+  files:
+  - /Audio/SS220/Items/Medical/gauze_rip1.ogg
+  - /Audio/SS220/Items/Medical/gauze_rip2.ogg
+  - /Audio/SS220/Items/Medical/gauze_rip3.ogg
+  - /Audio/SS220/Items/Medical/gauze_rip4.ogg
