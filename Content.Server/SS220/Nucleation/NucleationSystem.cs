@@ -1,9 +1,11 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Server.Chat;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Explosion;
 using Content.Shared.Flash;
 using Content.Shared.Gibbing;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Radiation.Events;
@@ -25,12 +27,22 @@ public sealed partial class NucleationSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<NucleationComponent, OnIrradiatedEvent>(OnIrradiated);
         SubscribeLocalEvent<NucleationComponent, GibbedBeforeDeletionEvent>(OnGibbed);
+        SubscribeLocalEvent<NucleationComponent, SuicideEvent>(OnSuicide, before: [typeof(SuicideSystem)]);
     }
 
     private void OnIrradiated(Entity<NucleationComponent> ent, ref OnIrradiatedEvent args)
     {
         if (TryComp<HungerComponent>(ent, out var hunger))
             _hunger.ModifyHunger(ent, args.TotalRads * ent.Comp.NutritionPerRad, hunger);
+    }
+
+    private void OnSuicide(Entity<NucleationComponent> ent, ref SuicideEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        // Nucleates do not take bloodloss damage.
+        args.DamageType ??= "Blunt";
     }
 
     private void OnGibbed(Entity<NucleationComponent> ent, ref GibbedBeforeDeletionEvent args)
