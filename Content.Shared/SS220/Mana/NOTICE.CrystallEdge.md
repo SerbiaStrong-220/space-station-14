@@ -1,0 +1,9 @@
+# CrystallEdge (MIT)
+
+Code adapted from CrystallPunk-14 / CrystallEdge at [5b6108377e40235c768be3ac6ffadb37a085f441](https://github.com/crystallpunk-14/crystall-punk-14/tree/5b6108377e40235c768be3ac6ffadb37a085f441). Original copyright (c) 2017-2025 Space Wizards Federation; [original MIT license](https://github.com/crystallpunk-14/crystall-punk-14/blob/5b6108377e40235c768be3ac6ffadb37a085f441/LICENSE.TXT) reproduced in LICENSE.MIT.txt.
+
+- ManaComponent: [CP14MagicEnergyContainerComponent.cs](https://github.com/crystallpunk-14/crystall-punk-14/blob/5b6108377e40235c768be3ac6ffadb37a085f441/Content.Shared/_CP14/MagicEnergy/Components/CP14MagicEnergyContainerComponent.cs).
+- ManaRegenerationComponent: [CP14MagicEnergyDrawComponent.cs](https://github.com/crystallpunk-14/crystall-punk-14/blob/5b6108377e40235c768be3ac6ffadb37a085f441/Content.Server/_CP14/MagicEnergy/Components/CP14MagicEnergyDrawComponent.cs).
+- ManaSystem: [CP14SharedMagicEnergySystem.cs](https://github.com/crystallpunk-14/crystall-punk-14/blob/5b6108377e40235c768be3ac6ffadb37a085f441/Content.Shared/_CP14/MagicEnergy/CP14SharedMagicEnergySystem.cs) and [CP14MagicEnergySystem.Draw.cs](https://github.com/crystallpunk-14/crystall-punk-14/blob/5b6108377e40235c768be3ac6ffadb37a085f441/Content.Server/_CP14/MagicEnergy/CP14MagicEnergySystem.Draw.cs).
+
+All 11 mana alert PNGs match the exact same snapshot: [mana.rsi](https://github.com/crystallpunk-14/crystall-punk-14/tree/5b6108377e40235c768be3ac6ffadb37a085f441/Resources/Textures/_CP14/Interface/Alerts/mana.rsi) and [empty.rsi](https://github.com/crystallpunk-14/crystall-punk-14/tree/5b6108377e40235c768be3ac6ffadb37a085f441/Resources/Textures/_CP14/Interface/Alerts/empty.rsi). CC-BY-SA-4.0, by vladimir.s, as stated in the RSI metadata. No sprite pixels have been changed. Original licenses and rights are retained.
