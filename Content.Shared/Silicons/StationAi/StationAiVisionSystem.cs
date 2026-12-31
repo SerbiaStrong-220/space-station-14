@@ -150,7 +150,7 @@ public sealed class StationAiVisionSystem : EntitySystem
                 if (!_visionQuery.TryComp(uid, out var vision))
                     continue;
 
-                if (!TryComp<TransformComponent>(uid, out var xform) || IsPaused(uid))
+                if (!TryComp(uid, out TransformComponent? xform) || IsPaused(uid))
                     continue;
                 //SS220-station-ai-vision-expansion-optimization end
 
