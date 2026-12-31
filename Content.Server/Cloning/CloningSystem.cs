@@ -129,8 +129,10 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         foreach (var componentName in componentsToCopy)
         {
-            if (statusComponents.Contains(componentName)) //SS220-zombie-cloning
+            //SS220-zombie-cloning begin
+            if (statusComponents.Contains(componentName))
                 continue;
+            //SS220-zombie-cloning end
 
             if (!Factory.TryGetRegistration(componentName, out var componentRegistration))
             {
@@ -148,8 +150,10 @@ public sealed partial class CloningSystem : SharedCloningSystem
 
         foreach (var componentName in componentsToEvent)
         {
-            if (statusComponents.Contains(componentName)) //SS220-zombie-cloning
+            //SS220-zombie-cloning begin
+            if (statusComponents.Contains(componentName))
                 continue;
+            //SS220-zombie-cloning end
 
             if (!Factory.TryGetRegistration(componentName, out var componentRegistration))
             {
