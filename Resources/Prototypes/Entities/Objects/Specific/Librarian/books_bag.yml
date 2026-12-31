@@ -5,10 +5,10 @@
   description: A refined bag to carry your own library.
   components:
     - type: Sprite
-      sprite: SS220/Objects/Specific/Library/Equipment/books_bag.rsi
+      sprite: SS220/Objects/Specific/Library/Equipment/books_bag.rsi # SS220-port-mail-book-bags
       state: icon
     - type: Clothing
-      sprite: SS220/Objects/Specific/Library/Equipment/books_bag.rsi
+      sprite: SS220/Objects/Specific/Library/Equipment/books_bag.rsi # SS220-port-mail-book-bags
       quickEquip: false
       slots:
         - belt
