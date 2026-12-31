@@ -52,7 +52,8 @@ public sealed partial class DamageableSystem : EntitySystem
         DamageSpecifier? damageDelta = null,
         bool interruptsDoAfters = true,
         EntityUid? origin = null,
-        FixedPoint2? meleeBluntStaminaDamageFactor = null //SS220-stamina-conversion
+        FixedPoint2? meleeBluntStaminaDamageFactor = null, //SS220-stamina-conversion
+        EntityUid? meleeStaminaWeapon = null //SS220-stamina-conversion
     )
     {
         ent.Comp.Damage.GetDamagePerGroup(_prototypeManager, ent.Comp.DamagePerGroup);
@@ -71,7 +72,7 @@ public sealed partial class DamageableSystem : EntitySystem
 
         // TODO DAMAGE
         // byref struct event.
-        RaiseLocalEvent(ent, new DamageChangedEvent(ent.Comp, damageDelta, interruptsDoAfters, origin, meleeBluntStaminaDamageFactor)); //SS220-stamina-conversion
+        RaiseLocalEvent(ent, new DamageChangedEvent(ent.Comp, damageDelta, interruptsDoAfters, origin, meleeBluntStaminaDamageFactor, meleeStaminaWeapon)); //SS220-stamina-conversion
     }
 
     /// <summary>

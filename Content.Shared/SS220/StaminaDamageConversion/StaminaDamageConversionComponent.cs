@@ -10,10 +10,10 @@ namespace Content.Shared.SS220.StaminaDamageConversion;
 /// Converts received physical damage into stamina damage.
 /// </summary>
 [RegisterComponent]
-[NetworkedComponent, AutoGenerateComponentState]
+[NetworkedComponent]
 public sealed partial class StaminaDamageConversionComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [DataField]
     public Dictionary<ProtoId<DamageTypePrototype>, float> ConversionDict = new()
     {
         ["Shock"] = 5f,

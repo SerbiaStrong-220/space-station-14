@@ -297,6 +297,11 @@ public sealed class DamageChangedEvent : EntityEventArgs
     ///     Null for other damage, so the receiving entity's usual conversion applies.
     /// </summary>
     public readonly FixedPoint2? MeleeBluntStaminaDamageFactor;
+
+    /// <summary>
+    ///     The item responsible for a melee stamina conversion, if any.
+    /// </summary>
+    public readonly EntityUid? MeleeStaminaWeapon;
     //SS220-stamina-conversion end
 
     public DamageChangedEvent(
@@ -304,13 +309,15 @@ public sealed class DamageChangedEvent : EntityEventArgs
         DamageSpecifier? damageDelta,
         bool interruptsDoAfters,
         EntityUid? origin,
-        FixedPoint2? meleeBluntStaminaDamageFactor = null //SS220-stamina-conversion
+        FixedPoint2? meleeBluntStaminaDamageFactor = null, //SS220-stamina-conversion
+        EntityUid? meleeStaminaWeapon = null //SS220-stamina-conversion
     )
     {
         Damageable = damageable;
         DamageDelta = damageDelta;
         Origin = origin;
         MeleeBluntStaminaDamageFactor = meleeBluntStaminaDamageFactor; //SS220-stamina-conversion
+        MeleeStaminaWeapon = meleeStaminaWeapon; //SS220-stamina-conversion
 
         if (DamageDelta is null)
             return;

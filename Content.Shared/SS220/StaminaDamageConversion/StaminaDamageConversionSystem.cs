@@ -21,10 +21,17 @@ public sealed partial class StaminaDamageConversionSystem : EntitySystem
     private void OnDamageDealt(Entity<StaminaDamageConversionComponent> ent, ref DamageChangedEvent args)
     {
         // Damage state replication can also raise DamageChangedEvent on clients.
-        if (_net.IsClient || ent.Comp.Converting || TerminatingOrDeleted(ent) || args.DamageDelta == null || !args.DamageIncreased || _mobState.IsDead(ent))
+        if (_net.IsClient || ent.Comp.Converting)
+            return;
+
+        if (TerminatingOrDeleted(ent) || _mobState.IsDead(ent))
+            return;
+
+        if (args.DamageDelta == null || !args.DamageIncreased)
             return;
 
         var staminaDamage = 0f;
+        var meleeStaminaDamage = 0f;
         foreach (var (key, value) in args.DamageDelta.DamageDict)
         {
             if (value <= 0 || !ent.Comp.ConversionDict.TryGetValue(key, out var coefficient) || coefficient <= 0f)
@@ -33,20 +40,24 @@ public sealed partial class StaminaDamageConversionSystem : EntitySystem
             // Melee weapons retain their own Blunt coefficient; all other damage uses the
             // recipient's conversion table. Only the actual post-resistance delta is converted.
             if (key.Id == "Blunt" && args.MeleeBluntStaminaDamageFactor is { } meleeFactor)
-                staminaDamage += Math.Max(0f, (value * meleeFactor).Float());
+                meleeStaminaDamage += Math.Max(0f, (value * meleeFactor).Float());
             else
                 staminaDamage += value.Float() * coefficient;
         }
 
-        if (staminaDamage <= 0f)
+        if (staminaDamage <= 0f && meleeStaminaDamage <= 0f)
             return;
 
         ent.Comp.Converting = true;
         try
         {
-            // Physical resistances are already included in DamageDelta. Direct stamina damage
-            // still uses StaminaResistance, but converted damage must not use it a second time.
-            _stamina.TakeStaminaDamage(ent, staminaDamage, source: args.Origin, visual: false, ignoreResist: true);
+            // Retain the original melee stamina resistance and audit attribution.
+            if (meleeStaminaDamage > 0f)
+                _stamina.TakeStaminaDamage(ent, meleeStaminaDamage, source: args.Origin, with: args.MeleeStaminaWeapon, visual: false);
+
+            // Non-melee conversion is based on the actual post-resistance damage delta.
+            if (staminaDamage > 0f)
+                _stamina.TakeStaminaDamage(ent, staminaDamage, source: args.Origin, visual: false, ignoreResist: true);
         }
         finally
         {
