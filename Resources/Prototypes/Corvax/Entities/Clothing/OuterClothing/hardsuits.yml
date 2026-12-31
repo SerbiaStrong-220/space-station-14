@@ -45,7 +45,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: blue
     lightData:
       color: "#0061d8"

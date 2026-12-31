@@ -712,7 +712,7 @@
     shieldData:
       shieldMaxCharge: 1
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: red
     lightData:
       color: "#D82000"
@@ -785,7 +785,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: red
     lightData:
       color: "#D82000"
@@ -848,7 +848,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: red
     lightData:
       color: "#D82000"
@@ -917,7 +917,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: red
     lightData:
       color: "#D82000"
@@ -987,7 +987,7 @@
     shieldData:
       shieldMaxCharge: 6
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: red
     lightData:
       color: "#D82000"
@@ -1189,7 +1189,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: blue
     lightData:
       color: "#0061d8"
@@ -1218,7 +1218,7 @@
     shieldData:
       shieldMaxCharge: 1
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: gold
     lightData:
       color: "#E5B842"
@@ -1262,7 +1262,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: blue
     lightData:
       color: "#0061d8"
@@ -1297,7 +1297,7 @@
     shieldData:
       shieldMaxCharge: 1
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: blue
     lightData:
       color: "#0061d8"
@@ -1431,7 +1431,7 @@
     shieldData:
       shieldMaxCharge: 2
       shieldSprite:
-        sprite: SS220/Effects/field_shield.rsi
+        sprite: SS220/Effects/hardsuit_field_shield.rsi # SS220-port-hardsuit-field-shields
         state: blue
     lightData:
       color: "#0061d8"
