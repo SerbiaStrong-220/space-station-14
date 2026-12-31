@@ -43,6 +43,7 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
         Subs.BuiEvents<RoboticsConsoleComponent>(RoboticsConsoleUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnOpened);
+            subs.Event<BoundUIClosedEvent>(OnClosed); //SS220-ai-robotics
             subs.Event<RoboticsConsoleDisableMessage>(OnDisable);
             subs.Event<RoboticsConsoleDestroyMessage>(OnDestroy);
             subs.Event<RoboticsConsoleSetManifestMessage>(OnSetManifest); // SS220 Silicon-Manifest
