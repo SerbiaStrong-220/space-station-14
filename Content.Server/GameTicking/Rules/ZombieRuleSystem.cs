@@ -151,9 +151,22 @@ public sealed class ZombieRuleSystem : GameRuleSystem<ZombieRuleComponent>
 
     private void OnZombifySelf(EntityUid uid, IncurableZombieComponent component, ZombifySelfActionEvent args)
     {
+        //SS220-zombie-self-delay begin
+        if (args.Handled || args.Performer != uid || args.Action.Owner != component.Action)
+            return;
+
+        if (HasComp<ZombieComponent>(uid) || HasComp<ZombieImmuneComponent>(uid))
+            return;
+
+        if (_timing.CurTime < component.VoluntaryConversionAvailableAt)
+            return;
+
+        if (!_mobState.IsAlive(uid) && !_mobState.IsCritical(uid))
+            return;
+
+        args.Handled = true;
+        //SS220-zombie-self-delay end
         _zombie.ZombifyEntity(uid);
-        if (component.Action != null)
-            Del(component.Action.Value);
     }
 
     /// <summary>
