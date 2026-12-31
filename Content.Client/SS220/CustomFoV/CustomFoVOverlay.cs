@@ -120,7 +120,7 @@ public sealed class CustomFoVOverlay : Overlay
     /// Collects eligible walls on this map in the viewport's grid-local tile bounds plus
     /// one cardinal-neighbour ring. The original enumeration order selects the first wall in a tile.
     /// </summary>
-    internal void CollectCandidates(MapId mapId, Box2 worldAabb, float margin = 1f)
+    private void CollectCandidates(MapId mapId, Box2 worldAabb, float margin = 1f)
     {
         ClearCandidates();
         var customFovQuery = _entMan.AllEntityQueryEnumerator<FoVOverlayComponent>();
@@ -173,7 +173,7 @@ public sealed class CustomFoVOverlay : Overlay
         }
     }
 
-    internal void ClearCandidates()
+    private void ClearCandidates()
     {
         foreach (var grid in _grids.Values)
         {
@@ -187,7 +187,7 @@ public sealed class CustomFoVOverlay : Overlay
         _grids.Clear();
     }
 
-    internal static (Vector2i Min, Vector2i Max) GetCandidateTiles(Box2 worldAabb, Matrix3x2 inverseGridTransform,
+    private static (Vector2i Min, Vector2i Max) GetCandidateTiles(Box2 worldAabb, Matrix3x2 inverseGridTransform,
         ushort tileSize, float margin = 1f)
     {
         // TransformBox encloses all four corners, including when a grid or the viewport is rotated.
@@ -198,14 +198,14 @@ public sealed class CustomFoVOverlay : Overlay
             (localBounds.TopRight / tileSize).Floored() + Vector2i.One);
     }
 
-    internal static bool ContainsTile((Vector2i Min, Vector2i Max) bounds, Vector2i tile)
+    private static bool ContainsTile((Vector2i Min, Vector2i Max) bounds, Vector2i tile)
     {
         return tile.X >= bounds.Min.X && tile.X <= bounds.Max.X &&
                tile.Y >= bounds.Min.Y && tile.Y <= bounds.Max.Y;
     }
 
     /// <summary>Reuse the inverse rotation while preserving the original inverse matrix's floating-point operations.</summary>
-    internal static Matrix3x2 TranslateInverseRotation(Matrix3x2 inverseRotation, Vector2 worldPosition)
+    private static Matrix3x2 TranslateInverseRotation(Matrix3x2 inverseRotation, Vector2 worldPosition)
     {
         var cos = inverseRotation.M11;
         var sin = inverseRotation.M21;
@@ -214,7 +214,7 @@ public sealed class CustomFoVOverlay : Overlay
         return inverseRotation;
     }
 
-    internal static byte GetCornerMask(Vector2 relativeEye, bool southNeighbor, bool northNeighbor,
+    private static byte GetCornerMask(Vector2 relativeEye, bool southNeighbor, bool northNeighbor,
         bool eastNeighbor, bool westNeighbor)
     {
         // The original comparisons used Sign(relativeEye +/- 0.5). Keep the arithmetic order
@@ -246,7 +246,7 @@ public sealed class CustomFoVOverlay : Overlay
         handle.DrawTexture(texture, CornerOrigin);
     }
 
-    internal static Matrix3x2 TranslateRotation(Matrix3x2 rotation, Vector2 worldPosition)
+    private static Matrix3x2 TranslateRotation(Matrix3x2 rotation, Vector2 worldPosition)
     {
         rotation.M31 = worldPosition.X;
         rotation.M32 = worldPosition.Y;
