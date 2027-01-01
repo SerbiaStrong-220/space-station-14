@@ -545,3 +545,47 @@
     FoodSunnySideUpEgg: 2
     FoodPlateSmall: 1
 
+- type: microwaveMealRecipe
+  id: RecipeSausageBreadHumanMeat
+  name: ent-FoodBreadSausage
+  result: FoodBreadSausage
+  time: 15
+  group: Breads
+  solids:
+    FoodDough: 1
+    FoodMeatHuman: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeatPieHumanMeat1
+  name: ent-FoodPieMeat
+  result: FoodPieMeat
+  time: 15
+  group: Pie
+  solids:
+    FoodDoughPie: 1
+    FoodMeat: 2
+    FoodMeatHuman: 1
+    FoodPlateTin: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeatPieHumanMeat2
+  name: ent-FoodPieMeat
+  result: FoodPieMeat
+  time: 15
+  group: Pie
+  solids:
+    FoodDoughPie: 1
+    FoodMeat: 1
+    FoodMeatHuman: 2
+    FoodPlateTin: 1
+
+- type: microwaveMealRecipe
+  id: RecipeMeatPieHumanMeat3
+  name: ent-FoodPieMeat
+  result: FoodPieMeat
+  time: 15
+  group: Pie
+  solids:
+    FoodDoughPie: 1
+    FoodMeatHuman: 3
+    FoodPlateTin: 1

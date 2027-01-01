@@ -110,6 +110,10 @@
     speechVerb: Robotic
     speechSounds: Pai #couldn't decide if this should be borg or pai sounds so I flipped a coin.
   - type: DoAfter # SS220 Cryostorage ghost role fix
+  #SS220-disable-bot-tts begin
+  - type: Tts
+    voicePreferences: {}
+  #SS220-disable-bot-tts end
 
 - type: entity
   parent: MobSiliconBase

@@ -32,3 +32,27 @@
       sprite: SS220/Clothing/Neck/Scarfs/yellowcentscarf.rsi
     - type: Clothing
       sprite: SS220/Clothing/Neck/Scarfs/yellowcentscarf.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckScarfALRepresentative
+  name: AL representative scarf
+  description: A soft scarf that brings to mind the glory days. Property of Avensis Legal.
+  suffix: For playtime
+  components:
+    - type: Sprite
+      sprite: SS220/Clothing/Neck/Scarfs/alr_scarf.rsi
+    - type: Clothing
+      sprite: SS220/Clothing/Neck/Scarfs/alr_scarf.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: ClothingNeckScarfLawyerAL
+  name: lawyer AL scarf
+  description: A soft scarf that brings to mind the glory days. Property of Avensis Legal.
+  suffix: For playtime
+  components:
+    - type: Sprite
+      sprite: SS220/Clothing/Neck/Scarfs/lawyer_al_scarf.rsi
+    - type: Clothing
+      sprite: SS220/Clothing/Neck/Scarfs/lawyer_al_scarf.rsi
