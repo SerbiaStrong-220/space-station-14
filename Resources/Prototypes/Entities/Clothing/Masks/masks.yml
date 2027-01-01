@@ -417,9 +417,9 @@
   description: A bad omen.
   components:
   - type: Sprite
-    sprite: Clothing/Mask/plaguedoctormask.rsi
+    sprite: SS220/Clothing/Mask/plaguedoctormask.rsi # SS220-port-plague-doctor-resprite
   - type: Clothing
-    sprite: Clothing/Mask/plaguedoctormask.rsi
+    sprite: SS220/Clothing/Mask/plaguedoctormask.rsi # SS220-port-plague-doctor-resprite
   - type: BreathMask
   - type: IngestionBlocker
   - type: IdentityBlocker

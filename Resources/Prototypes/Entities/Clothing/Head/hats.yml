@@ -539,9 +539,9 @@
   description: These were once used by plague doctors.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/plaguedoctor.rsi
+    sprite: SS220/Clothing/Head/Hats/plaguedoctor.rsi # SS220-port-plague-doctor-resprite
   - type: Clothing
-    sprite: Clothing/Head/Hats/plaguedoctor.rsi
+    sprite: SS220/Clothing/Head/Hats/plaguedoctor.rsi # SS220-port-plague-doctor-resprite
   - type: Tag
     tags:
     - WhitelistChameleon
