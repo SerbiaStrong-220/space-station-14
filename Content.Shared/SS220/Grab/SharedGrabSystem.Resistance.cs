@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Inventory;
 using Content.Shared.Random.Helpers;
 using Robust.Shared.Random;
 using Robust.Shared.Network;
@@ -11,6 +12,21 @@ public partial class SharedGrabSystem
     {
         SubscribeLocalEvent<GrabResistanceComponent, GrabBreakoutAttemptAlertEvent>(OnBreakoutAttemptAlert);
         SubscribeLocalEvent<GrabResistanceComponent, GrabStageChangeEvent>(OnGrabStageChange);
+        SubscribeLocalEvent<GrabImmuneProviderComponent, InventoryRelayedEvent<GrabAttemptEvent>>(OnGrabAttempt);
+    }
+
+    private void OnGrabAttempt(Entity<GrabImmuneProviderComponent> ent, ref InventoryRelayedEvent<GrabAttemptEvent> args)
+    {
+        args.Args.Cancelled = true;
+    }
+
+    private bool IsGrabImmune(EntityUid grabbable)
+    {
+        var attempt = new GrabAttemptEvent();
+        if (TryComp<InventoryComponent>(grabbable, out var inventory))
+            _inventory.RelayEvent((grabbable, inventory), ref attempt);
+
+        return attempt.Cancelled;
     }
 
     private void OnGrabStageChange(Entity<GrabResistanceComponent> ent, ref GrabStageChangeEvent args)

@@ -11,6 +11,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Inventory;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Systems;
@@ -48,6 +49,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
+    [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private MovementSpeedModifierSystem _movementSpeed = default!;
@@ -119,6 +121,9 @@ public abstract partial class SharedGrabSystem : EntitySystem
             return;
 
         if (!_grabbableQuery.TryComp(grabbable, out var grabbableComp))
+            return;
+
+        if (IsGrabImmune(grabbable))
             return;
 
         _audio.PlayPredicted(grabber.Comp.GrabSound, grabber, grabber);
@@ -366,15 +371,18 @@ public abstract partial class SharedGrabSystem : EntitySystem
         if (!_interaction.InRangeAndAccessible(grabber.Owner, grabbable.Owner, grabber.Comp.Range))
             return false;
 
-        if (checkCanPull)
-            return _pulling.CanPull(grabber, grabbable, ignoreHands: true);
+        if (checkCanPull && !_pulling.CanPull(grabber, grabbable, ignoreHands: true))
+            return false;
 
-        return true;
+        return !IsGrabImmune(grabbable);
     }
 
     public void ChangeGrabStage(Entity<GrabberComponent> grabber, Entity<GrabbableComponent> grabbable, GrabStage newStage)
     {
         var oldStage = grabbable.Comp.GrabStage;
+        if (newStage > oldStage && IsGrabImmune(grabbable))
+            return;
+
         grabbable.Comp.GrabStage = newStage;
         Dirty(grabbable);
 
@@ -433,7 +441,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
 
     public void DoInitialGrab(Entity<GrabberComponent> grabber, Entity<GrabbableComponent> grabbable, GrabStage grabStage)
     {
-        if (IsGrabbed((grabbable, grabbable.Comp)))
+        if (IsGrabbed((grabbable, grabbable.Comp)) || IsGrabImmune(grabbable))
             return;
 
         foreach (var hand in _hands.EnumerateHands(grabber.Owner))
