@@ -48,3 +48,35 @@
   canBuildInImpassable: true
   conditions:
   - !type:WallmountCondition
+
+- type: construction
+  id: FoodBoxNuggetEmpty
+  graph: FoodBoxNuggetEmpty
+  startNode: start
+  targetNode: box
+  category: construction-category-storage
+  objectType: Item
+
+- type: construction
+  id: FoodBoxNuggetRed
+  graph: FoodBoxNuggetRed
+  startNode: start
+  targetNode: box
+  category: construction-category-storage
+  objectType: Item
+
+- type: construction
+  id: FoodBoxChickenRed
+  graph: FoodBoxChickenRed
+  startNode: start
+  targetNode: box
+  category: construction-category-storage
+  objectType: Item
+
+- type: construction
+  id: FoodBoxFriesRed
+  graph: FoodBoxFriesRed
+  startNode: start
+  targetNode: box
+  category: construction-category-storage
+  objectType: Item

@@ -1,0 +1,55 @@
+- type: constructionGraph
+  id: FoodBoxNuggetEmpty
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: box
+      steps:
+      - material: Cardboard
+        amount: 1
+        doAfter: 2
+  - node: box
+    entity: FoodBoxNuggetEmpty
+
+- type: constructionGraph
+  id: FoodBoxNuggetRed
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: box
+      steps:
+      - material: Cardboard
+        amount: 1
+        doAfter: 2
+  - node: box
+    entity: FoodBoxNuggetRed
+
+- type: constructionGraph
+  id: FoodBoxChickenRed
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: box
+      steps:
+      - material: Cardboard
+        amount: 1
+        doAfter: 2
+  - node: box
+    entity: FoodBoxChickenRed
+
+- type: constructionGraph
+  id: FoodBoxFriesRed
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: box
+      steps:
+      - material: Cardboard
+        amount: 1
+        doAfter: 2
+  - node: box
+    entity: FoodBoxFriesRed

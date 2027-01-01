@@ -47,6 +47,11 @@
   name: space fries
   description: AKA, French Fries, Freedom Fries, etc.
   components:
+  # SS220-port-fast-food-boxes begin
+  - type: Tag
+    tags:
+    - FriesPort
+  # SS220-port-fast-food-boxes end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -63,6 +68,11 @@
   name: cheesy fries
   description: Fries. Covered in cheese. Duh.
   components:
+  # SS220-port-fast-food-boxes begin
+  - type: Tag
+    tags:
+    - FriesPort
+  # SS220-port-fast-food-boxes end
   - type: Item
     storedOffset: 0,-3
   - type: FlavorProfile
@@ -91,6 +101,7 @@
   - type: Tag
     tags:
     - CarrotFries
+    - FriesPort # SS220-port-fast-food-boxes
   - type: SolutionContainerManager
     solutions:
       food:

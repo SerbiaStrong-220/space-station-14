@@ -297,57 +297,54 @@
   name: chicken nuggets
   description: You suddenly have an urge to trade on the intergalactic stock market.
   components:
+  # SS220-port-fast-food-boxes begin
   - type: Sprite
-    sprite: Objects/Consumable/Food/Baked/nuggets.rsi
-    state: box
+    sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
+    state: icon
     layers:
-    - state: box
-      map: ["closeLayer"]
-    - state: box-open
-      map: ["openLayer"]
+    - state: count0
+      map: [countLayer]
       visible: false
-    - state: box1
-      map: ["box1"]
-      visible: false
-    - state: box2
-      map: ["box2"]
-      visible: false
-    - state: box3
-      map: ["box3"]
-      visible: false
-    - state: box4
-      map: ["box4"]
-      visible: false
-    - state: box5
-      map: ["box5"]
-      visible: false
-    - state: box6
-      map: ["box6"]
-      visible: false
+    - state: icon
+      map: [closeLayer]
   - type: Storage
     grid:
-    - 0,0,1,2
+    - 0,0,6,0
+    whitelist:
+      tags:
+      - Nugget
+    hideStackVisualsWhenClosed: true
   - type: Item
-    sprite: Objects/Consumable/Food/Baked/nuggets.rsi
+    sprite: SS220/Objects/Consumable/Food/Containers/nuggetbox.rsi
     size: Small
-    heldPrefix: box
+    shape:
+    - 0,0,1,1
+  - type: ItemCounter
+    amount: 7
+    count:
+      tags: [Nugget]
+    baseLayer: countLayer
+    layerStates:
+    - count0
+    - count1
+    - count2
+    - count3
+    - count4
+    - count5
+    - count6
+    - count7
+  # SS220-port-fast-food-boxes end
+  - type: Appearance
+  # SS220-port-fast-food-boxes begin
+  - type: PhysicalComposition
+    materialComposition:
+      Cardboard: 50
   - type: EntityTableContainerFill
     containers:
       storagebase:
         id: FoodBakedNugget
-        amount: 6
-  - type: ItemCounter
-    count:
-      tags: [Nugget]
-    composite: true
-    layerStates:
-    - box1
-    - box2
-    - box3
-    - box4
-    - box5
-    - box6
-  - type: Appearance
+        amount: 7
+  # SS220-port-fast-food-boxes end
 
 # Donkpocket
 
