@@ -8,6 +8,9 @@ namespace Content.Server.NPC.Systems;
 public sealed class NPCUseActionOnTargetSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; //SS220-actions-refactor
+
+    private static readonly TimeSpan FailedAttemptInterval = TimeSpan.FromSeconds(0.2); //SS220-actions-refactor
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -33,11 +36,18 @@ public sealed class NPCUseActionOnTargetSystem : EntitySystem
         if (!_actions.ValidAction(action))
             return false;
 
-        _actions.SetEventTarget(action, target);
+        //SS220-actions-refactor begin
+        var now = _timing.CurTime;
+        if (now < user.Comp.NextFailedAttempt)
+            return false;
 
-        // NPC is serverside, no prediction :(
-        _actions.PerformAction(user.Owner, action, predicted: false);
-        return true;
+        // Only rejected requests are throttled; successful actions keep their normal cooldown.
+        if (_actions.TryPerformAction(user.Owner, action, target))
+            return true;
+
+        user.Comp.NextFailedAttempt = now + FailedAttemptInterval;
+        return false;
+        //SS220-actions-refactor end
     }
 
     public override void Update(float frameTime)

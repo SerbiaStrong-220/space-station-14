@@ -61,7 +61,7 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <inheritdoc cref="ApplyEffects(EntityUid,EntityEffect[],float,EntityUid?)"/>
     public void ApplyEffects(EntityUid target, EntityEffect[] effects, FixedPoint2 scale, EntityUid? user = null)
     {
-        ApplyEffects(target, effects, scale.Float());
+        ApplyEffects(target, effects, scale.Float(), user); //SS220-actions-refactor
     }
 
     /// <summary>
@@ -87,23 +87,43 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <param name="effect">Effect we're applying</param>
     /// <param name="scale">Optional scale multiplier for the effect.</param>
     /// <param name="user">The entity causing the effect.</param>
-    /// <returns>True if all conditions pass!</returns>
+    /// <returns>True if all conditions pass, preserving legacy chemistry semantics.</returns> //SS220-actions-refactor
     public bool TryApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
     {
-        if (scale < effect.MinScale)
+        return TryApplyEffectInternal(target, effect, scale, user, out _); //SS220-actions-refactor
+    }
+
+    //SS220-actions-refactor begin
+    /// <summary>
+    /// Applies a checked effect and reports whether it was applied, not applied, or dispatched to a legacy handler.
+    /// Unlike <see cref="TryApplyEffect(EntityUid, EntityEffect, float, EntityUid?)"/>, passing the conditions alone does not count as application.
+    /// </summary>
+    public EntityEffectResult ApplyCheckedEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
+    {
+        TryApplyEffectInternal(target, effect, scale, user, out var result);
+        return result;
+    }
+
+    private bool TryApplyEffectInternal(EntityUid target, EntityEffect effect, float scale, EntityUid? user, out EntityEffectResult result)
+    {
+        result = EntityEffectResult.NotApplied;
+        if (TerminatingOrDeleted(target) || !float.IsFinite(scale) || scale < effect.MinScale)
             return false;
 
         // TODO: Replace with proper random prediciton when it exists.
         if (effect.Probability <= 1f && !SharedRandomExtensions.PredictedProb(_timing, effect.Probability, GetNetEntity(target), GetNetEntity(user)))
-                return false;
+        {
+            return false;
+        }
 
         // See if conditions apply
         if (!_condition.TryConditions(target, effect.Conditions))
             return false;
 
-        ApplyEffect(target, effect, scale, user);
+        result = ApplyEffectInternal(target, effect, scale, user);
         return true;
     }
+    //SS220-actions-refactor end
 
     /// <summary>
     /// Applies an <see cref="EntityEffect"/> to a given target.
@@ -114,6 +134,11 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
     /// <param name="scale">Optional scale multiplier for the effect.</param>
     /// <param name="user">The entity causing the effect.</param>
     public void ApplyEffect(EntityUid target, EntityEffect effect, float scale = 1f, EntityUid? user = null)
+    {
+        ApplyEffectInternal(target, effect, scale, user); //SS220-actions-refactor
+    }
+
+    private EntityEffectResult ApplyEffectInternal(EntityUid target, EntityEffect effect, float scale, EntityUid? user) //SS220-actions-refactor
     {
         // Clamp the scale if the effect doesn't allow scaling.
         if (!effect.Scaling)
@@ -131,16 +156,17 @@ public sealed partial class SharedEntityEffectsSystem : EntitySystem, IEntityEff
             );
         }
 
-        effect.RaiseEvent(target, this, scale, user);
+        return effect.RaiseEvent(target, this, scale, user); //SS220-actions-refactor
     }
 
     /// <summary>
     /// Raises an effect to an entity. You should not be calling this unless you know what you're doing.
     /// </summary>
-    public void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T>
+    public EntityEffectResult RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T> //SS220-actions-refactor
     {
         var effectEv = new EntityEffectEvent<T>(effect, scale, user);
         RaiseLocalEvent(target, ref effectEv);
+        return effectEv.Result; //SS220-actions-refactor
     }
 }
 
@@ -154,8 +180,27 @@ public abstract partial class EntityEffectSystem<T, TEffect> : EntitySystem wher
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<T, EntityEffectEvent<TEffect>>(Effect);
+        SubscribeLocalEvent<T, EntityEffectEvent<TEffect>>(OnEffect); //SS220-actions-refactor
     }
+
+    //SS220-actions-refactor begin
+    private void OnEffect(Entity<T> entity, ref EntityEffectEvent<TEffect> args)
+    {
+        var result = EffectWithResult(entity, ref args);
+        if ((int) result > (int) args.Result)
+            args.Result = result;
+    }
+
+    /// <summary>
+    /// Override when a handler can determine its outcome. Return NotApplied only if no effect occurred;
+    /// otherwise an action may skip its cost. Legacy handlers are conservatively unconfirmed.
+    /// </summary>
+    protected virtual EntityEffectResult EffectWithResult(Entity<T> entity, ref EntityEffectEvent<TEffect> args)
+    {
+        Effect(entity, ref args);
+        return EntityEffectResult.Unconfirmed;
+    }
+    //SS220-actions-refactor end
 
     protected abstract void Effect(Entity<T> entity, ref EntityEffectEvent<TEffect> args);
 }
@@ -165,5 +210,5 @@ public abstract partial class EntityEffectSystem<T, TEffect> : EntitySystem wher
 /// </summary>
 public interface IEntityEffectRaiser
 {
-    void RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T>;
+    EntityEffectResult RaiseEffectEvent<T>(EntityUid target, T effect, float scale, EntityUid? user) where T : EntityEffectBase<T>; //SS220-actions-refactor
 }

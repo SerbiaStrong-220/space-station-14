@@ -5,6 +5,7 @@ using Content.Shared.Speech;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.Speech.Muting;
+using Content.Shared.SS220.Actions;
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -21,7 +22,20 @@ public sealed class SpeakOnActionSystem : SharedSpeakOnActionSystem
         base.Initialize();
 
         SubscribeLocalEvent<SpeakOnActionComponent, ActionPerformedEvent>(OnActionPerformed);
+        SubscribeLocalEvent<ActionTimelineSpeechEvent>(OnTimelineSpeech); //SS220-actions-refactor
     }
+
+    //SS220-actions-refactor begin
+    private void OnTimelineSpeech(ActionTimelineSpeechEvent ev)
+    {
+        if (!TryComp<SpeechComponent>(ev.Performer, out var speech) || !speech.Enabled || HasComp<MutedComponent>(ev.Performer))
+        {
+            return;
+        }
+
+        _chat.TrySendInGameICMessage(ev.Performer, Loc.GetString(ev.Speech), InGameICChatType.Speak, false, bypassEnglishFilter: true);
+    }
+    //SS220-actions-refactor end
 
     private void OnActionPerformed(Entity<SpeakOnActionComponent> ent, ref ActionPerformedEvent args)
     {

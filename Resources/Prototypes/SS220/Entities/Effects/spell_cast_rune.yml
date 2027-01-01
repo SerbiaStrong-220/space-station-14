@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: SS220SpellCastRune
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Structures/Magic/Cult/rune.rsi
+    drawdepth: FloorTiles
+    noRot: true
+    layers:
+    - state: cult2
+      shader: unshaded
+      color: "#FFAA66"
+  - type: Tag
+    tags:
+    - HideContextMenu

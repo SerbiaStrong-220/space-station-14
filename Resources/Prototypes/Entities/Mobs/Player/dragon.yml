@@ -209,9 +209,11 @@
   - type: GhostRole
     mindRoles:
     - MindRoleDragon
-  - type: ActionGun
-    action: ActionDragonsBreath
-    gunProto: DragonsBreathGun
+  #SS220-dragon-breath begin
+  - type: ActionGrant
+    actions:
+    - ActionDragonsBreath
+  #SS220-dragon-breath end
   - type: GuideHelp
     guides:
     - MinorAntagonists
@@ -308,15 +310,40 @@
   description: Spew out flames at anyone foolish enough to attack you!
   components:
   - type: Action
-    # TODO: actual sprite and iconOn
-    icon: { sprite : Objects/Weapons/Guns/Projectiles/magic.rsi, state: fireball }
+    icon: { sprite: SS220/Shitspawn/AshDrake/icons/fire_cone.rsi, state: icon } #SS220-dragon-breath
     itemIconStyle: BigAction
     priority: 2
+    #SS220-dragon-breath begin
+    useDelay: 5
+    raiseOnUser: true
+    #SS220-dragon-breath end
   - type: TargetAction
     checkCanAccess: false
     range: 0
   - type: WorldTargetAction
-    event: !type:ActionGunShootEvent
+    event: !type:DragonBreathActionEvent #SS220-dragon-breath
+  #SS220-dragon-breath begin
+  - type: DragonBreath
+    duration: 2
+    interval: 0.25
+    range: 8
+    lineWidth: 0.8
+    heatDamage: 12
+    fireStacks: 0.75
+  - type: ActionRequirements
+    blockedWhenPacified: true
+  - type: ActionTimeline
+    duration: 2.75
+    movementMultiplier: 0.8
+    lockFacing: true
+    allowFacingDirectionOverride: true
+    frames:
+    - at: 0
+      sound:
+        path: /Audio/Animals/space_dragon_roar.ogg
+    - at: 0.45
+      performAction: true
+  #SS220-dragon-breath end
 
 - type: entity
   parent: Smoke
