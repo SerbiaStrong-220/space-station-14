@@ -158,9 +158,9 @@
   description: A hard hat, painted in dark yellow, used in dangerous working conditions to protect the head. Comes with a built-in flashlight.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/dark_yellow.rsi
+    sprite: SS220/Clothing/Head/Hardhats/dark_yellow.rsi # SS220-port-hardhat-resprites
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/dark_yellow.rsi
+    sprite: SS220/Clothing/Head/Hardhats/dark_yellow.rsi # SS220-port-hardhat-resprites
 
 - type: entity
   parent: ClothingHeadHatHardhatBase
@@ -169,9 +169,9 @@
   description: An armored hard hat. Provides the best of both worlds in both protection & utility - perfect for the engineer on the frontlines.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: SS220/Clothing/Head/Hardhats/armored.rsi # SS220-port-hardhat-resprites
   - type: Clothing
-    sprite: Clothing/Head/Hardhats/armored.rsi
+    sprite: SS220/Clothing/Head/Hardhats/armored.rsi # SS220-port-hardhat-resprites
   - type: Armor #Copied from the sec helmet, as it's hard to give these sane values without locational damage existing.
     modifiers:
       coefficients:
