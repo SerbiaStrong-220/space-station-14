@@ -80,6 +80,11 @@ public sealed partial class GunSystem : SharedGunSystem
     private bool _spreadOverlay;
 
     //SS220 aiming overlay begin
+    /// <summary>
+    /// Whether the combat indicator preference permits the central marker in the SS220 targeting overlay.
+    /// </summary>
+    public bool ShowTargetingCenter { get; set; }
+
     public bool SpreadOverlayIngame
     {
         get => _spreadOverlayIngame;
