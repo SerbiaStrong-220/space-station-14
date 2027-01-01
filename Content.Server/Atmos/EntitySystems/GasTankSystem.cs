@@ -4,6 +4,8 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Cargo;
 using Content.Shared.Throwing;
+using Content.Shared.SS220.Weapons.Ranged;
+using Content.Shared.SS220.Weapons.Ranged.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -54,6 +56,23 @@ namespace Content.Server.Atmos.EntitySystems
                 });
         }
 
+        //SS220-plasma-weapon-gas begin
+        /// <summary>
+        /// Updates an open tank window only if its displayed pressure has actually changed.
+        /// Shared by periodic tank processing and immediate gas-weapon updates.
+        /// </summary>
+        public void UpdateUserInterfaceIfPressureChanged(Entity<GasTankComponent> ent)
+        {
+            if (!_ui.IsUiOpen(ent.Owner, SharedGasTankUiKey.Key))
+                return;
+
+            var pressure = ent.Comp.Air?.Pressure ?? 0f;
+            if (!_ui.TryGetUiState<GasTankBoundUserInterfaceState>(ent.Owner, SharedGasTankUiKey.Key, out var state) ||
+                state.TankPressure != pressure)
+                UpdateUserInterface(ent);
+        }
+        //SS220-plasma-weapon-gas end
+
         private void OnParentChange(EntityUid uid, GasTankComponent component, ref EntParentChangedMessage args)
         {
             // When an item is moved from hands -> pockets, the container removal briefly dumps the item on the floor.
@@ -99,10 +118,10 @@ namespace Content.Server.Atmos.EntitySystems
 
                 CheckStatus(gasTank);
 
-                if ((comp.IsConnected || comp.IsValveOpen) && _ui.IsUiOpen(uid, SharedGasTankUiKey.Key))
-                {
-                    UpdateUserInterface(gasTank);
-                }
+                //SS220-plasma-weapon-gas begin
+                if (comp.IsConnected || comp.IsValveOpen)
+                    UpdateUserInterfaceIfPressureChanged(gasTank);
+                //SS220-plasma-weapon-gas end
             }
         }
 
@@ -152,7 +171,23 @@ namespace Content.Server.Atmos.EntitySystems
             CheckStatus(ent);
         }
 
+        //SS220-plasma-weapon-gas begin
         public void CheckStatus(Entity<GasTankComponent> ent)
+        {
+            CheckStatusInternal(ent);
+            if (TerminatingOrDeleted(ent.Owner))
+                return;
+
+            // Ordinary breathing tanks do not need gas-weapon update events.
+            if (!HasComp<GasWeaponComponent>(ent) && !HasComp<GasWeaponComponent>(Transform(ent).ParentUid))
+                return;
+
+            var ev = new GasWeaponTankUpdatedEvent();
+            RaiseLocalEvent(ent.Owner, ref ev);
+        }
+
+        private void CheckStatusInternal(Entity<GasTankComponent> ent)
+        //SS220-plasma-weapon-gas end
         {
             var (owner, component) = ent;
             if (component.Air == null)

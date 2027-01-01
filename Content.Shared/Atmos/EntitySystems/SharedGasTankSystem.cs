@@ -1,7 +1,10 @@
+using Content.Shared.ActionBlocker;
 using Content.Shared.Actions;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Examine;
+using Content.Shared.SS220.Weapons.Ranged.Components;
+using Content.Shared.SS220.DnaLock;
 using Content.Shared.Timing;
 using Content.Shared.Toggleable;
 using Content.Shared.UserInterface;
@@ -20,6 +23,8 @@ public abstract class SharedGasTankSystem : EntitySystem
     [Dependency] private   readonly SharedInternalsSystem _internals = default!;
     [Dependency] protected readonly SharedUserInterfaceSystem UI = default!;
     [Dependency] private   readonly UseDelaySystem _delay = default!;
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!; //SS220-plasma-weapon-gas
+    [Dependency] private DnaLockSystem _dnaLock = default!; //SS220-plasma-weapon-gas
 
     public const string GasTankDelay = "gasTank";
 
@@ -67,6 +72,11 @@ public abstract class SharedGasTankSystem : EntitySystem
 
     private void OnGetActions(EntityUid uid, GasTankComponent component, GetItemActionsEvent args)
     {
+        //SS220-plasma-weapon-gas begin
+        if (!component.CanConnectInternals)
+            return;
+        //SS220-plasma-weapon-gas end
+
         args.AddAction(ref component.ToggleActionEntity, component.ToggleAction);
         Dirty(uid, component);
     }
@@ -102,14 +112,30 @@ public abstract class SharedGasTankSystem : EntitySystem
 
     private void OnGetAlternativeVerb(EntityUid uid, GasTankComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null)
+        //SS220-plasma-weapon-gas begin
+        var internalWeaponTank = TryComp<GasWeaponComponent>(uid, out var weapon) && weapon.InternalTank;
+        //SS220-plasma-weapon-gas end
+
+        if (!args.CanAccess || !args.CanInteract || args.Hands == null ||
+            (internalWeaponTank && !args.CanComplexInteract)) //SS220-plasma-weapon-gas
             return;
+
+        //SS220-plasma-weapon-gas begin
+        if (internalWeaponTank && !_dnaLock.CanUseInterface(uid, args.User))
+            return;
+        //SS220-plasma-weapon-gas end
 
         args.Verbs.Add(new AlternativeVerb()
         {
             Text = component.IsValveOpen ? Loc.GetString("comp-gas-tank-close-valve") : Loc.GetString("comp-gas-tank-open-valve"),
             Act = () =>
             {
+                //SS220-plasma-weapon-gas begin
+                if (TryComp<GasWeaponComponent>(uid, out var currentWeapon) && currentWeapon.InternalTank &&
+                    (!_actionBlocker.CanComplexInteract(args.User) || !_dnaLock.CanUseInterface(uid, args.User)))
+                    return;
+                //SS220-plasma-weapon-gas end
+
                 component.IsValveOpen = !component.IsValveOpen;
                 _audio.PlayPredicted(component.ValveSound, uid, args.User);
                 Dirty(uid, component);
@@ -120,6 +146,11 @@ public abstract class SharedGasTankSystem : EntitySystem
 
     public bool CanConnectToInternals(Entity<GasTankComponent> ent)
     {
+        //SS220-plasma-weapon-gas begin
+        if (!ent.Comp.CanConnectInternals)
+            return false;
+        //SS220-plasma-weapon-gas end
+
         TryGetInternalsComp(ent, out _, out var internalsComp, ent.Comp.User);
         // SS220-internals-mask-toggle-begin
         // return internalsComp != null && internalsComp.BreathTools.Count != 0 && !ent.Comp.IsValveOpen;

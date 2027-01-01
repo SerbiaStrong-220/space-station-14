@@ -219,6 +219,11 @@ public abstract class SharedInternalsSystem : EntitySystem
 
     public bool TryConnectTank(Entity<InternalsComponent> ent, EntityUid tankEntity)
     {
+        //SS220-plasma-weapon-gas begin
+        if (!TryComp<GasTankComponent>(tankEntity, out var gasTank) || !gasTank.CanConnectInternals)
+            return false;
+        //SS220-plasma-weapon-gas end
+
         if (!EnsureBreathMaskOn(ent)) // SS220-internals-mask-toggle
             return false;
 
