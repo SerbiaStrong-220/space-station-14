@@ -35,11 +35,6 @@
     delay: 0.5
   - type: ExplosionResistance
     damageCoefficient: 0.9
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-grey
-#SS220 Micro_fibers end
   - type: Tag
     tags:
     - WhitelistChameleon
@@ -53,6 +48,7 @@
     sound:
       path: /Audio/SS220/Items/Backpack/backpack_drop.ogg
   # SS220-place-and-pickup-sounds-3 end
+  - type: StorageMicroFiber #SS220-microfibers
 
 - type: entity
   parent: ClothingBackpack
@@ -71,11 +67,6 @@
       collection: FootstepClown
       params:
         variation: 0.125
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-green
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -89,11 +80,6 @@
   - type: Storage
     storageOpenSound:
       collection: IanBark
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-orange
-#SS220 Micro_fibers end
 
 - type: entity
   parent: [ClothingBackpack, BaseSecurityContraband]
@@ -103,11 +89,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/security.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: [ClothingBackpack, BaseSecurityContraband]
@@ -117,11 +98,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/brigmedic.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-white
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -131,11 +107,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/engineering.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-rubber
-    microFiberColor: micro-fibers-yellow
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -145,11 +116,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/atmospherics.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-rubber
-    microFiberColor: micro-fibers-light-blue
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -159,11 +125,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/medical.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-white
-#SS220 Micro_fibers end
 
 - type: entity
   parent: [ClothingBackpack]
@@ -173,10 +134,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/captain.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-blue
 
 - type: entity
   parent: ClothingBackpack
@@ -186,11 +143,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/mime.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-white
-#SS220 Micro_fibers end
   - type: Storage
     storageOpenSound: null
     storageInsertSound: null
@@ -203,11 +155,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/chemistry.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-orange
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -217,11 +164,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/hydroponics.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-floral
-    microFiberColor: micro-fibers-green
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -231,11 +173,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/science.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-purple
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -245,11 +182,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/virology.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-green
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -259,11 +191,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/genetics.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-synthetic
-    microFiberColor: micro-fibers-blue
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -273,11 +200,6 @@
   components:
     - type: Sprite
       sprite: Clothing/Back/Backpacks/cargo.rsi
-#SS220 Micro_fibers start
-    - type: MicroFiber
-      microFiberMaterial: micro-fibers-textile
-      microFiberColor: micro-fibers-yellow
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -287,11 +209,6 @@
   components:
     - type: Sprite
       sprite: Clothing/Back/Backpacks/salvage.rsi
-#SS220 Micro_fibers start
-    - type: MicroFiber
-      microFiberMaterial: micro-fibers-leather
-      microFiberColor: micro-fibers-brown
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -301,11 +218,6 @@
   components:
     - type: Sprite
       sprite: Clothing/Back/Backpacks/merc.rsi
-#SS220 Micro_fibers start
-    - type: MicroFiber
-      microFiberMaterial: micro-fibers-reinforced-textile
-      microFiberColor: micro-fibers-moss
-#SS220 Micro_fibers end
 
 #ERT
 - type: entity
@@ -319,11 +231,6 @@
   - type: Storage
     grid:
     - 0,0,10,4 # SS220 bigger-ert-backpack
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 #SS220 ERT-ExplosionResistance-fix start
   - type: ExplosionResistance
     damageCoefficient: 0
@@ -337,11 +244,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertsec.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -351,11 +253,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertmed.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -365,11 +262,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/erteng.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -379,11 +271,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertjanitor.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -393,11 +280,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertclown.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTLeader
@@ -407,11 +289,6 @@
   components:
   - type: Sprite
     sprite: Clothing/Back/Backpacks/ertchaplain.rsi
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackERTSecurity
@@ -422,11 +299,6 @@
     - type: Storage
       grid:
       - 0,0,7,6
-#SS220 Micro_fibers start
-    - type: MicroFiber
-      microFiberMaterial: micro-fibers-reinforced-textile
-      microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 #SS220 RETURNED FOR CENTCOMM MAP
 - type: entity
@@ -479,11 +351,6 @@
     - 8,1,8,3
   - type: StaticPrice
     price: 1000 #SS220-underused-uplinks-stuff end
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-reinforced-textile
-    microFiberColor: micro-fibers-black
-#SS220 Micro_fibers end
 
 #Special
 - type: entity
@@ -507,10 +374,6 @@
     maxItemSize: Huge
     grid:
     - 0,0,19,9
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-plasma
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpackClown
@@ -524,11 +387,6 @@
   - type: Unremoveable
     deleteOnDrop: false
     lockToHands: false
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-red
-#SS220 Micro_fibers end
 
 - type: entity
   parent: ClothingBackpack
@@ -552,11 +410,6 @@
   - type: DeviceLinkSink
     ports:
       - Trigger
-#SS220 Micro_fibers start
-  - type: MicroFiber
-    microFiberMaterial: micro-fibers-textile
-    microFiberColor: micro-fibers-moss
-#SS220 Micro_fibers end
 
 # Debug
 - type: entity

@@ -1,0 +1,8 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+    <Control SetSize="32 32" VerticalAlignment="Center" MouseFilter="Ignore">
+        <EntityPrototypeView Name="SampleImage" Visible="False" Stretch="Fill" MouseFilter="Ignore" />
+    </Control>
+    <RichTextLabel Name="SampleName" HorizontalExpand="True" VerticalAlignment="Center" />
+</BoxContainer>

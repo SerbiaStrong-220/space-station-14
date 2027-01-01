@@ -1,0 +1,17 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<BoxContainer xmlns="https://spacestation14.io"
+              Orientation="Vertical" SeparationOverride="6" SetWidth="200" VerticalExpand="True">
+    <Label Name="HistoryCount" StyleClasses="LabelHeading" ClipText="True" />
+    <Label Name="HistoryEmpty" Text="{Loc 'micro-fiber-analyzer-interface-history-empty'}" />
+    <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+        <BoxContainer Name="HistoryEntries" Orientation="Vertical" SeparationOverride="2"
+                      VerticalAlignment="Top" HorizontalExpand="True" />
+    </ScrollContainer>
+    <Button Name="CurrentSample" Access="Public" ToggleMode="True" Visible="False"
+            HorizontalExpand="True" ToolTip="{Loc 'micro-fiber-analyzer-interface-current-sample'}">
+        <RichTextLabel Text="{Loc 'micro-fiber-analyzer-interface-current-sample'}"
+                       HorizontalExpand="True" VerticalAlignment="Center" MouseFilter="Ignore" />
+    </Button>
+    <Button Name="CompareHistory" Access="Public" ToggleMode="True" Disabled="True"
+            HorizontalExpand="True" Text="{Loc 'micro-fiber-analyzer-interface-compare-history'}" />
+</BoxContainer>

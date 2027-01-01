@@ -3,6 +3,7 @@ using Content.Server.DoAfter;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics.Components;
 using Content.Server.Popups;
+using Content.Server.SS220.Forensics.Systems;
 using Content.Shared.Body.Events;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Popups;
@@ -23,8 +24,6 @@ using Content.Shared.Weapons.Melee.Events;
 using Robust.Shared.Random;
 using Content.Shared.Verbs;
 using Robust.Shared.Utility;
-using Robust.Shared.Containers;
-using Content.Server.SS220.Forensics.Components;
 using Content.Shared.Cloning.Events;
 using Content.Shared.Hands.Components;
 
@@ -37,6 +36,7 @@ namespace Content.Server.Forensics
         [Dependency] private readonly DoAfterSystem _doAfterSystem = default!;
         [Dependency] private readonly PopupSystem _popupSystem = default!;
         [Dependency] private readonly SharedSolutionContainerSystem _solutionContainerSystem = default!;
+        [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!; //SS220-microfibers
 
         public override void Initialize()
         {
@@ -54,7 +54,6 @@ namespace Content.Server.Forensics
             SubscribeLocalEvent<DnaComponent, TransferDnaEvent>(OnTransferDnaEvent);
             SubscribeLocalEvent<DnaSubstanceTraceComponent, SolutionContainerChangedEvent>(OnSolutionChanged);
             SubscribeLocalEvent<CleansForensicsComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
-            SubscribeLocalEvent<MicroFiberComponent, EntInsertedIntoContainerMessage>(OnEntInserted);//SS220 Micro_fibers
         }
 
         private void OnSolutionChanged(Entity<DnaSubstanceTraceComponent> ent, ref SolutionContainerChangedEvent ev)
@@ -152,6 +151,17 @@ namespace Content.Server.Forensics
         public void CopyForensicsFrom(ForensicsComponent src, EntityUid target)
         {
             var dest = EnsureComp<ForensicsComponent>(target);
+            //SS220-microfibers begin
+            if (src == dest)
+                return;
+
+            dest.GloveMicroFibers.UnionWith(src.GloveMicroFibers);
+            foreach (var (code, trace) in src.StorageMicroFibers)
+            {
+                dest.StorageMicroFibers[code] = trace;
+            }
+            //SS220-microfibers end
+
             foreach (var dna in src.DNAs)
             {
                 dest.DNAs.Add(dna);
@@ -162,12 +172,6 @@ namespace Content.Server.Forensics
                 dest.Fibers.Add(fiber);
             }
 
-			//SS220 Micro_fibers start
-            foreach (var microFiber in src.MicroFibers)
-            {
-                dest.MicroFibers.Add(microFiber);
-            }
-			//SS220 Micro_fibers end
             foreach (var print in src.Fingerprints)
             {
                 dest.Fingerprints.Add(print);
@@ -212,7 +216,7 @@ namespace Content.Server.Forensics
             if (args.Handled || !args.CanReach || args.Target == null)
                 return;
 
-            args.Handled = TryStartCleaning(cleanForensicsEntity, args.User, args.Target.Value);
+            args.Handled = TryHandleCleaning(cleanForensicsEntity, args.User, args.Target.Value); //SS220-microfibers
         }
 
         private void OnUtilityVerb(Entity<CleansForensicsComponent> entity, ref GetVerbsEvent<UtilityVerb> args)
@@ -226,7 +230,7 @@ namespace Content.Server.Forensics
 
             var verb = new UtilityVerb()
             {
-                Act = () => TryStartCleaning(entity, user, target),
+                Act = () => TryHandleCleaning(entity, user, target), //SS220-microfibers
                 Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/bubbles.svg.192dpi.png")),
                 Text = Loc.GetString("forensics-verb-text"),
                 Message = Loc.GetString("forensics-verb-message"),
@@ -243,8 +247,9 @@ namespace Content.Server.Forensics
         /// <param name="cleanForensicsEntity">The entity that is being used to clean the target.</param>
         /// <param name="user">The user that is using the cleanForensicsEntity.</param>
         /// <param name="target">The target of the forensics clean.</param>
-        /// <returns>True if the target can be cleaned and has some sort of DNA or fingerprints / fibers and false otherwise.</returns>
-        public bool TryStartCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity, EntityUid user, EntityUid target)
+        /// <returns>True if cleaning handled the interaction, including cancellation by a repeated click.</returns>
+        private bool TryHandleCleaning(Entity<CleansForensicsComponent> cleanForensicsEntity,
+            EntityUid user, EntityUid target) //SS220-microfibers
         {
             if (!TryComp<ForensicsComponent>(target, out var forensicsComp))
             {
@@ -252,33 +257,33 @@ namespace Content.Server.Forensics
                 return false;
             }
 
-            var totalPrintsAndFibers = forensicsComp.Fingerprints.Count + forensicsComp.Fibers.Count + forensicsComp.MicroFibers.Count;//SS220 Micro_fibers
+            //SS220-microfibers begin
+            var totalPrintsAndFibers = forensicsComp.Fingerprints.Count + forensicsComp.Fibers.Count
+                + forensicsComp.StorageMicroFibers.Count + forensicsComp.GloveMicroFibers.Count;
             var hasRemovableDNA = forensicsComp.DNAs.Count > 0 && forensicsComp.CanDnaBeCleaned;
-
-            if (hasRemovableDNA || totalPrintsAndFibers > 0)
-            {
-                var cleanDelay = cleanForensicsEntity.Comp.CleanDelay;
-                var doAfterArgs = new DoAfterArgs(EntityManager, user, cleanDelay, new CleanForensicsDoAfterEvent(), cleanForensicsEntity, target: target, used: cleanForensicsEntity)
-                {
-                    NeedHand = true,
-                    BreakOnDamage = true,
-                    BreakOnMove = true,
-                    MovementThreshold = 0.01f,
-                    DistanceThreshold = forensicsComp.CleanDistance,
-                };
-
-                _doAfterSystem.TryStartDoAfter(doAfterArgs);
-
-                _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning", ("target", Identity.Entity(target, EntityManager))), user, user);
-
-                return true;
-            }
-            else
+            if (!hasRemovableDNA && totalPrintsAndFibers <= 0)
             {
                 _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning-cannot-clean", ("target", Identity.Entity(target, EntityManager))), user, user, PopupType.MediumCaution);
                 return false;
             }
 
+            var cleanDelay = cleanForensicsEntity.Comp.CleanDelay;
+            var doAfterArgs = new DoAfterArgs(EntityManager, user, cleanDelay, new CleanForensicsDoAfterEvent(), cleanForensicsEntity, target: target, used: cleanForensicsEntity)
+            {
+                NeedHand = true,
+                BreakOnDamage = true,
+                BreakOnMove = true,
+                MovementThreshold = 0.01f,
+                DistanceThreshold = forensicsComp.CleanDistance,
+            };
+
+            if (_doAfterSystem.TryStartDoAfter(doAfterArgs))
+                _popupSystem.PopupEntity(Loc.GetString("forensics-cleaning",
+                    ("target", Identity.Entity(target, EntityManager))), user, user);
+
+            // A second click cancels the cleaning DoAfter and must not also feed the target soap.
+            return true;
+            //SS220-microfibers end
         }
 
         private void OnCleanForensicsDoAfter(EntityUid uid, ForensicsComponent component, CleanForensicsDoAfterEvent args)
@@ -290,7 +295,10 @@ namespace Content.Server.Forensics
                 return;
 
             targetComp.Fibers = new();
-            targetComp.MicroFibers = new();//SS220 Micro_fibers
+            //SS220-microfibers begin
+            targetComp.GloveMicroFibers.Clear();
+            targetComp.StorageMicroFibers.Clear();
+            //SS220-microfibers end
             targetComp.Fingerprints = new();
 
             if (targetComp.CanDnaBeCleaned)
@@ -332,6 +340,11 @@ namespace Content.Server.Forensics
             var component = EnsureComp<ForensicsComponent>(target);
             if (_inventory.TryGetSlotEntity(user, "gloves", out var gloves))
             {
+                //SS220-microfibers begin
+                if (_gloveMicroFiber.TryGetTrace(gloves.Value, out var trace))
+                    component.GloveMicroFibers.Add(trace);
+                //SS220-microfibers end
+
                 if (TryComp<FiberComponent>(gloves, out var fiber) && !string.IsNullOrEmpty(fiber.FiberMaterial))
                     component.Fibers.Add(string.IsNullOrEmpty(fiber.FiberColor) ? Loc.GetString("forensic-fibers", ("material", fiber.FiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", fiber.FiberColor), ("material", fiber.FiberMaterial)));
             }
@@ -351,15 +364,6 @@ namespace Content.Server.Forensics
             recipientComp.DNAs.Add(component.DNA);
             recipientComp.CanDnaBeCleaned = args.CanDnaBeCleaned;
         }
-
-        //SS220 Micro_fibers start
-        private void OnEntInserted(Entity<MicroFiberComponent> ent, ref EntInsertedIntoContainerMessage args)
-        {
-            var targetComp = EnsureComp<ForensicsComponent>(args.Entity);
-
-            targetComp.MicroFibers.Add(string.IsNullOrEmpty(ent.Comp.MicroFiberColor) ? Loc.GetString("forensic-fibers", ("material", ent.Comp.MicroFiberMaterial)) : Loc.GetString("forensic-fibers-colored", ("color", ent.Comp.MicroFiberColor), ("material", ent.Comp.MicroFiberMaterial)));
-        }
-        //SS220 Micro_fibers end
 
         #region Public API
         public override void RandomizeDNA(Entity<DnaComponent?> ent)

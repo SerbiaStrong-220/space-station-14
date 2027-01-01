@@ -1,0 +1,8 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<PanelContainer xmlns="https://spacestation14.io" StyleClasses="BackgroundDark" HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="2" Margin="6 4" HorizontalExpand="True">
+        <BoxContainer Name="Appearances" Orientation="Vertical" SeparationOverride="2" HorizontalExpand="True" />
+        <RichTextLabel Name="SampleCode" HorizontalExpand="True" StyleClasses="monospace"
+                       Margin="40 0 0 0" MouseFilter="Stop" />
+    </BoxContainer>
+</PanelContainer>

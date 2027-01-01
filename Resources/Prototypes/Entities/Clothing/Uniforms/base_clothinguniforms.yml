@@ -32,6 +32,7 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  - type: StorageMicroFiber #SS220-microfibers
 
 - type: entity
   abstract: true

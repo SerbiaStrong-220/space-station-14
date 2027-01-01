@@ -1,0 +1,101 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:forensics="clr-namespace:Content.Client.SS220.Forensics"
+                      Title="{Loc 'micro-fiber-analyzer-interface-title'}"
+                      MinSize="608 480" SetSize="760 620">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8"
+                  HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <TextureRect StyleClasses="NTLogoDark" SetSize="24 24" Stretch="KeepAspectCentered"
+                         VerticalAlignment="Center" MouseFilter="Ignore" />
+            <Label Name="AnalyzerNumberLabel" ClipText="True" MouseFilter="Stop"
+                   HorizontalExpand="True" VerticalAlignment="Center" />
+            <Button Name="Eject" Access="Public" Disabled="True" Visible="False"
+                    StyleClasses="ButtonSquare" SetSize="36 36"
+                    ToolTip="{Loc 'micro-fiber-analyzer-interface-eject'}">
+                <TextureRect TexturePath="/Textures/Interface/eject.png" Stretch="KeepAspectCentered"
+                             SetSize="24 24" MouseFilter="Ignore"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Button>
+            <Button Name="PrinterButton" Access="Public" Disabled="True"
+                    StyleClasses="ButtonSquare" SetSize="36 36">
+                <forensics:MicroFiberAnalyzerPrinterIcon Name="PrinterStatusIcon" Access="Public"
+                                                        SetSize="24 24" MouseFilter="Ignore"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Button>
+        </BoxContainer>
+        <PanelContainer StyleClasses="LowDivider" SetHeight="1" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10"
+                      HorizontalExpand="True" VerticalExpand="True">
+            <forensics:MicroFiberAnalyzerHistoryControl Name="History" Access="Public" />
+            <PanelContainer StyleClasses="LowDivider" SetWidth="1" VerticalExpand="True" />
+            <BoxContainer Orientation="Vertical" SeparationOverride="6"
+                          HorizontalExpand="True" VerticalExpand="True">
+                <BoxContainer Name="SampleHeader" Orientation="Vertical" SeparationOverride="2">
+                    <Label Name="SampleSourceLabel" Visible="False" StyleClasses="LabelHeading"
+                           ClipText="True" MouseFilter="Stop" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Name="SelectedSampleLabel" StyleClasses="LabelSubText" HorizontalExpand="True"
+                               ClipText="True" MouseFilter="Stop" />
+                        <Label Name="AnalysisTimeLabel" Visible="False" MouseFilter="Stop"
+                               StyleClasses="LabelSubText" />
+                    </BoxContainer>
+                    <Label Name="CollectionLabel" StyleClasses="LabelSubText" ClipText="True" MouseFilter="Stop" />
+                    <PanelContainer StyleClasses="LowDivider" SetHeight="1" Margin="0 4 0 0" />
+                </BoxContainer>
+                <Label Name="StatusLabel" />
+                <Button Name="Analyze" Access="Public" Disabled="True" HorizontalExpand="True"
+                        Text="{Loc 'micro-fiber-analyzer-interface-analyze'}" />
+                <controls:ConfirmButton Name="ClearCapsule" Access="Public" Visible="False"
+                                        HorizontalExpand="True" Text="{Loc 'micro-fiber-analyzer-interface-clear'}"
+                                        ConfirmationText="{Loc 'micro-fiber-analyzer-interface-confirm-clear'}" />
+                <ProgressBar Name="AnalysisProgress" Access="Public" Visible="False" MinValue="0" MaxValue="1"
+                             MinHeight="20" HorizontalExpand="True" />
+                <forensics:MicroFiberAnalyzerComparisonControl Name="ComparisonPanel" Access="Public" Visible="False" />
+                <BoxContainer Name="ResultsDetails" Orientation="Vertical" SeparationOverride="6"
+                              Visible="False" HorizontalExpand="True" VerticalExpand="True">
+                    <ScrollContainer Name="ResultsScroll" VerticalExpand="True" HorizontalExpand="True"
+                                     HScrollEnabled="False">
+                        <BoxContainer Orientation="Vertical" SeparationOverride="6"
+                                      VerticalAlignment="Top" HorizontalExpand="True">
+                            <Label Name="TracesHeader" StyleClasses="LabelKeyText" />
+                            <forensics:MicroFiberAnalyzerSampleList Name="TracesContainer" SeparationOverride="2" />
+                            <Label Name="StorageMicroFibersHeader" StyleClasses="LabelKeyText" />
+                            <forensics:MicroFiberAnalyzerSampleList Name="StorageMicroFibersContainer"
+                                                                    SeparationOverride="2" />
+                        </BoxContainer>
+                    </ScrollContainer>
+                    <PanelContainer StyleClasses="LowDivider" SetHeight="1" />
+                    <Label Text="{Loc 'micro-fiber-analyzer-interface-description'}" StyleClasses="LabelKeyText" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <LineEdit Name="DescriptionEdit" Access="Public" Editable="False"
+                                  HorizontalExpand="True"
+                                  PlaceHolder="{Loc 'micro-fiber-analyzer-interface-description-placeholder'}" />
+                        <Button Name="SaveDescription" Access="Public" Disabled="True"
+                                Text="{Loc 'micro-fiber-analyzer-interface-save-description'}" />
+                    </BoxContainer>
+                    <BoxContainer Name="DescriptionConflict" Visible="False" Orientation="Vertical">
+                        <Label Name="ConflictLabel" ClipText="True" MouseFilter="Stop"
+                               Text="{Loc 'micro-fiber-analyzer-interface-description-conflict'}" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <Button Name="ReloadDescription" HorizontalExpand="True"
+                                    Text="{Loc 'micro-fiber-analyzer-interface-description-reload'}" />
+                            <Button Name="KeepDescription" HorizontalExpand="True"
+                                    Text="{Loc 'micro-fiber-analyzer-interface-description-keep'}" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </BoxContainer>
+                <BoxContainer Name="DiscardPrompt" Visible="False" Orientation="Vertical" SeparationOverride="4">
+                    <RichTextLabel Name="DiscardQuestion" HorizontalExpand="True" />
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                        <Button Name="CancelSwitch" HorizontalExpand="True"
+                                Text="{Loc 'micro-fiber-analyzer-interface-stay'}" />
+                        <Button Name="DiscardDescription" HorizontalExpand="True"
+                                Text="{Loc 'micro-fiber-analyzer-interface-discard'}" />
+                    </BoxContainer>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -28,3 +28,4 @@
           - TabletopBoard
           - Write
     - type: Dumpable
+    - type: StorageMicroFiber #SS220-microfibers

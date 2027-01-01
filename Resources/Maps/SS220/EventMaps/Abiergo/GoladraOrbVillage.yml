@@ -45742,7 +45742,7 @@ entities:
       parent: 2
     missingComponents:
     - Item
-    - MicroFiber
+    - StorageMicroFiber
     - StaticPrice
     - FlavorProfile
     - MovedByPressure

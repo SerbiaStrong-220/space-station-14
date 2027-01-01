@@ -16,3 +16,50 @@
     layers:
     - state: box_security
     - state: recorder
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxMicroFiberCapsule
+  name: microfiber capsule box
+  description: A box of nine empty, reusable capsules for the microfiber scanner.
+  components:
+  - type: Item
+    shape:
+    - 0,0,1,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: MicroFiberCapsule
+        amount: 9
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: SS220/Objects/Devices/microfiber_capsule.rsi
+      state: box-label
+
+- type: entity
+  parent: [BriefcaseBase, BaseSecurityContraband]
+  id: MicroFiberAnalysisKit
+  name: microfiber analysis kit
+  description: A box with red tape containing a microfiber analyzer board, a handheld scanner and a pack of nine reusable capsules.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Storage/microfiber_kit.rsi
+    state: icon
+  - type: Item
+    sprite: SS220/Objects/Storage/microfiber_kit.rsi
+    size: Large
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,3,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BoxMicroFiberCapsule
+        - id: MicroFiberScanner
+        - id: MicroFiberAnalyzerMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Forensics

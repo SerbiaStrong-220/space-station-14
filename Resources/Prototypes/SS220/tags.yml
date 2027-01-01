@@ -419,3 +419,6 @@
 
 - type: Tag
   id: Organ
+
+- type: Tag
+  id: MicroFiberCapsule

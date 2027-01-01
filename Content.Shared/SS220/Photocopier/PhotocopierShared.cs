@@ -20,6 +20,19 @@ public enum PhotocopierState : byte
     Printing
 }
 
+/// <summary>
+/// Availability of a linked photocopier for printing reports.
+/// </summary>
+[Serializable, NetSerializable]
+public enum PhotocopierReportStatus : byte
+{
+    Disconnected,
+    NoPower,
+    Ready,
+    Busy,
+    OutOfToner,
+}
+
 [Serializable, NetSerializable]
 public sealed class PhotocopierUiState : BoundUserInterfaceState
 {

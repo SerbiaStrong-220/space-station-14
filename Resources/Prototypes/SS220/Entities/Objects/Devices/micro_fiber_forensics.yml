@@ -1,0 +1,224 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [BaseItem, BaseSecurityContraband]
+  id: MicroFiberScanner
+  name: microfiber scanner
+  description: Load an empty capsule to collect surface microfibers or an item's own sample. Use the scanner in hand to switch modes.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
+    layers:
+    - state: icon
+    - state: capsule
+      map: [capsule]
+      visible: false
+  - type: Appearance
+  - type: ItemMapper
+    containerWhitelist: [sampleSlot]
+    spriteLayers: [capsule]
+    mapLayers:
+      capsule:
+        whitelist:
+          tags:
+          - MicroFiberCapsule
+  - type: Item
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
+    size: Small
+  - type: Clothing
+    sprite: SS220/Objects/Devices/microfiber_scanner.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MicroFiberScanner
+    soundScan:
+      path: /Audio/SS220/Items/Devices/MicroFiberScanner/scanning.ogg
+      params:
+        loop: true
+        volume: -6
+        maxDistance: 5
+  - type: ItemSlots
+    slots:
+      sampleSlot:
+        name: micro-fiber-scanner-slot-name
+        ejectVerbText: micro-fiber-scanner-eject
+        swap: false
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - MicroFiberCapsule
+  - type: ContainerContainer
+    containers:
+      sampleSlot: !type:ContainerSlot
+  - type: ActivatableUI
+    inHandsOnly: true
+    key: enum.MicroFiberScannerUiKey.Key
+    verbText: micro-fiber-scanner-mode-verb
+  - type: UserInterface
+    interfaces:
+      enum.MicroFiberScannerUiKey.Key:
+        type: MicroFiberScannerBoundUserInterface
+  - type: UnPlaceable
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: BaseItem
+  id: MicroFiberCapsule
+  name: microfiber sample capsule
+  description: A reusable capsule for a microfiber scanner. The analyzer can clean it or record the sample before returning it.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Devices/microfiber_capsule.rsi
+    layers:
+    - state: icon
+    - state: contents
+      map: [contents]
+      visible: false
+  - type: Appearance
+  - type: ToggleableVisuals
+    spriteLayer: contents
+    inhandVisuals:
+      left:
+      - state: contents-inhand-left
+      right:
+      - state: contents-inhand-right
+  - type: Item
+    sprite: SS220/Objects/Devices/microfiber_capsule.rsi
+    size: Tiny
+  - type: MicroFiberCapsule
+  - type: UnPlaceable
+  - type: Tag
+    tags:
+    - MicroFiberCapsule
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: [BaseMachinePowered, ConstructibleMachine, BaseSecurityContraband]
+  id: MicroFiberAnalyzer
+  name: microfiber analyzer
+  description: A machine that identifies gloves, clothing and equipment by their individual microfiber codes.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Rotatable
+  - type: Sprite
+    sprite: SS220/Structures/Machines/microfiber_analyzer.rsi
+    layers:
+    - state: icon
+    - state: capsule
+      map: [capsule]
+      visible: false
+    - state: contents
+      map: [contents]
+      visible: false
+    - state: idle
+      shader: unshaded
+      map: [screen]
+    - state: reader
+      shader: unshaded
+      map: [reader]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        screen:
+          True: { visible: true }
+          False: { visible: false }
+        reader:
+          True: { visible: true }
+          False: { visible: false }
+      enum.MicroFiberAnalyzerVisuals.State:
+        capsule:
+          Idle: { visible: false }
+          EmptyCapsule: { visible: true }
+          Loaded: { visible: true }
+          Analyzing: { visible: true }
+        contents:
+          Idle: { visible: false }
+          EmptyCapsule: { visible: false }
+          Loaded: { visible: true }
+          Analyzing: { visible: true }
+        screen:
+          Idle: { state: idle }
+          EmptyCapsule: { state: idle }
+          Loaded: { state: loaded }
+          Analyzing: { state: analyzing }
+        reader:
+          Idle: { state: reader }
+          EmptyCapsule: { state: reader }
+          Loaded: { state: reader }
+          Analyzing: { state: reader-analyzing }
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ActivatableUIRequiresPower
+  - type: MicroFiberAnalyzer
+    soundAnalysis:
+      path: /Audio/SS220/Machines/MicroFiberAnalyzer/analyzing.ogg
+      params:
+        loop: true
+        maxDistance: 5
+    soundComplete:
+      path: /Audio/Machines/scan_finish.ogg
+      params:
+        volume: -16
+        maxDistance: 5
+  - type: Machine
+    board: MicroFiberAnalyzerMachineCircuitboard
+  - type: DeviceLinkSource
+    ports:
+    - MicroFiberReport
+  - type: ItemSlots
+    slots:
+      sampleSlot:
+        name: micro-fiber-analyzer-slot-name
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - MicroFiberCapsule
+  - type: ContainerContainer
+    containers:
+      sampleSlot: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: ActivatableUI
+    key: enum.MicroFiberAnalyzerUiKey.Key
+    singleUser: true
+    blockSpectators: true
+  - type: UserInterface
+    interfaces:
+      enum.MicroFiberAnalyzerUiKey.Key:
+        type: MicroFiberAnalyzerBoundUserInterface
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: PaperNtFormSec
+  id: MicroFiberReportPaper
+  name: microfiber analysis report
+  description: An official security department report listing the gloves, clothing and equipment identified in a microfiber sample.
+  components:
+  - type: Paper
+    parseDocumentTags: false
+  - type: GuideHelp
+    guides:
+    - Forensics
+
+- type: entity
+  parent: PaperNtFormSec
+  id: MicroFiberComparisonReportPaper
+  name: microfiber comparison report
+  description: An official security department document comparing individual codes in two analyzed microfiber samples.
+  components:
+  - type: Paper
+    parseDocumentTags: false
+  - type: GuideHelp
+    guides:
+    - Forensics

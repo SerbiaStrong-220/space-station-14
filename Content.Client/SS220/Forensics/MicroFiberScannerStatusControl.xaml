@@ -1,0 +1,8 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              Orientation="Vertical" MouseFilter="Stop">
+    <Label Text="{Loc 'micro-fiber-scanner-mode-label'}" StyleClasses="ItemStatus" />
+    <Label Name="ModeLabel" StyleClasses="ItemStatus" />
+    <Label Name="CapsuleLabel" StyleClasses="ItemStatus" />
+</BoxContainer>

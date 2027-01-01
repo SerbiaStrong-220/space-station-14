@@ -52,6 +52,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
         _specificFormManager = _sysMan.GetEntitySystem<FormManager>();
 
         SubscribeLocalEvent<PhotocopierComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<PhotocopierComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<PhotocopierComponent, ComponentRemove>(OnComponentRemove);
         SubscribeLocalEvent<PhotocopierComponent, EntInsertedIntoContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<PhotocopierComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
@@ -112,11 +113,17 @@ public sealed partial class PhotocopierSystem : EntitySystem
         _itemSlots.RemoveItemSlot(ent, ent.Comp.TonerSlot);
     }
 
+    private void OnStartup(Entity<PhotocopierComponent> ent, ref ComponentStartup args)
+    {
+        NotifyLinkedSources(ent);
+    }
+
     private void OnShutdown(Entity<PhotocopierComponent> ent, ref ComponentShutdown args)
     {
         ent.Comp.EntityOnTop = null;
         ent.Comp.HumanoidProfileOnTop = null;
         ent.Comp.PrintAudioStream = null;
+        NotifyLinkedSources(ent);
     }
 
     private void OnCollisionChanged(Entity<PhotocopierComponent> ent, ref ShapeCollisionTrackerUpdatedEvent args)
@@ -172,6 +179,9 @@ public sealed partial class PhotocopierSystem : EntitySystem
             case PhotocopierComponent.TonerSlotId when component.TonerSlot.Item is null:
                 StopPrinting(uid, component, false);
                 break;
+            case PhotocopierComponent.TonerSlotId:
+                NotifyLinkedSources(uid);
+                break;
         }
 
         UpdateUserInterface(uid, component);
@@ -185,6 +195,9 @@ public sealed partial class PhotocopierSystem : EntitySystem
             StopPrinting(ent, ent.Comp, false);
             ent.Comp.ManualButtBurnAnimationRemainingTime = null;
         }
+
+        if (args.Powered)
+            NotifyLinkedSources(ent);
 
         TryUpdateVisualState(ent, ent.Comp);
     }
@@ -436,6 +449,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
         if (state == PhotocopierState.Copying)
             _itemSlots.SetLock(uid, component.PaperSlot, true);
 
+        NotifyLinkedSources(uid);
         return true;
     }
 
@@ -454,6 +468,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
         component.IsCopyingPhysicalButt = false;
 
         _itemSlots.SetLock(uid, component.PaperSlot, false);
+        NotifyLinkedSources(uid);
     }
 
     private void ProcessPrinting(EntityUid uid, float frameTime, PhotocopierComponent component)

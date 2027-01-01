@@ -1,4 +1,5 @@
-﻿using Content.Shared.Administration.Logs;
+﻿using Content.Server.SS220.Forensics.Systems;
+using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.DoAfter;
@@ -25,6 +26,7 @@ namespace Content.Server.Kitchen.EntitySystems;
 
 public sealed class SharpSystem : EntitySystem
 {
+    [Dependency] private GloveMicroFiberSystem _gloveMicroFiber = default!; //SS220-microfibers
     [Dependency] private readonly GibbingSystem _gibbing = default!;
     [Dependency] private readonly SharedDestructibleSystem _destructibleSystem = default!;
     [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
@@ -116,6 +118,11 @@ public sealed class SharpSystem : EntitySystem
 
         component.Butchering.Remove(args.Args.Target.Value);
 
+        //SS220-microfibers begin
+        if (EntityManager.IsQueuedForDeletion(args.Args.Target.Value))
+            return;
+        //SS220-microfibers end
+
         var spawnEntities = EntitySpawnCollection.GetSpawns(butcher.SpawnedEntities, _robustRandom);
         var coords = _transform.GetMapCoordinates(args.Args.Target.Value);
         EntityUid popupEnt = default!;
@@ -126,6 +133,7 @@ public sealed class SharpSystem : EntitySystem
             {
                 // distribute the spawned items randomly in a small radius around the origin
                 popupEnt = SpawnInContainerOrDrop(proto, container.Owner, container.ID);
+                _gloveMicroFiber.TransferCode(args.Args.Target.Value, popupEnt); //SS220-microfibers
             }
         }
         else
@@ -134,6 +142,7 @@ public sealed class SharpSystem : EntitySystem
             {
                 // distribute the spawned items randomly in a small radius around the origin
                 popupEnt = Spawn(proto, coords.Offset(_robustRandom.NextVector2(0.25f)));
+                _gloveMicroFiber.TransferCode(args.Args.Target.Value, popupEnt); //SS220-microfibers
             }
         }
 

@@ -31,3 +31,4 @@
         - Syringe
         - Dropper
   - type: Dumpable
+  - type: StorageMicroFiber #SS220-microfibers

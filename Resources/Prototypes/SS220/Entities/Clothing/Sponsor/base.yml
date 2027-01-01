@@ -128,6 +128,7 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 30
+  - type: StorageMicroFiber
 
 - type: entity
   abstract: true
@@ -159,6 +160,7 @@
         type: StorageBoundUserInterface
   - type: StaticPrice
     price: 80
+  - type: StorageMicroFiber
 
 - type: entity
   abstract: true

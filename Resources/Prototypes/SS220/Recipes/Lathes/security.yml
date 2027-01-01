@@ -141,3 +141,12 @@
     Gold: 400
     Silver: 400
     Plasma: 200
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: BoxMicroFiberCapsule
+  result: BoxMicroFiberCapsule
+  completetime: 4
+  applyMaterialDiscount: false
+  materials:
+    Glass: 900

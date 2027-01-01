@@ -56,3 +56,4 @@
     containers:
       storagebase: !type:Container
         ents: [ ]
+  - type: StorageMicroFiber #SS220-microfibers
