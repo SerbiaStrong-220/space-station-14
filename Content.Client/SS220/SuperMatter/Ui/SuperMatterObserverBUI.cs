@@ -1,5 +1,6 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Client.SS220.SuperMatter.Observer;
 using Content.Shared.SS220.SuperMatter.Ui;
 using Robust.Client.UserInterface;
 
@@ -35,6 +36,16 @@ public sealed class SuperMatterObserverBUI : BoundUserInterface
 
             _menu.LoadCachedData();
         };
+
+        EntMan.System<SuperMatterObserverSystem>().RegisterReceiver(Owner, this);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && EntMan.TrySystem<SuperMatterObserverSystem>(out var observerSystem))
+            observerSystem.UnregisterReceiver(Owner, this);
+
+        base.Dispose(disposing);
     }
 
     public void DirectUpdateState(BoundUserInterfaceState state)

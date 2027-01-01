@@ -7,6 +7,9 @@ namespace Content.Client.SS220.SuperMatter.Observer;
 [RegisterComponent]
 public sealed partial class SuperMatterObserverComponent : SharedSuperMatterObserverComponent
 {
+    /// <summary>Grid associated with the cached samples, retained across temporary PVS detaches.</summary>
+    public EntityUid? CacheGrid;
+
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<int, string> Names = new();
 

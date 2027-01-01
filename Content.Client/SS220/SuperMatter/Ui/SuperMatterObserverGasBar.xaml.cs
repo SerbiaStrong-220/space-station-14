@@ -54,6 +54,13 @@ public sealed partial class SuperMatterObserverGasBar : Control
         BarLabel.Text = $"{LocalizedGasName} {ratio * 100:N2} %";
     }
 
+    /// <summary>Clears the reading when no current sample is available for the selected crystal.</summary>
+    public void ClearBar()
+    {
+        FillingBar.SetAsRatio(0f);
+        BarLabel.Text = $"{LocalizedGasName} {_localization.GetString("smObserver-none-value")}";
+    }
+
     private string GetTooltip()
     {
         var stringBuilder = new StringBuilder(LocalizedGasName);

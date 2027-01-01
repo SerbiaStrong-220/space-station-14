@@ -43,6 +43,12 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
 
     public void LoadState(List<Entity<SuperMatterObserverComponent>> observerEntities)
     {
+        if (Observer == null || Observer.Deleted || !observerEntities.Any(ent => ReferenceEquals(ent.Comp, Observer)))
+        {
+            Observer = null;
+            CrystalKey = null;
+        }
+        LoadCrystal();
         ServerNavigationBar.RemoveAllChildren();
         foreach (var (observerUid, observerComp) in observerEntities)
         {
@@ -51,6 +57,7 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
                 Text = observerUid.ToString(),
                 StyleBoxOverride = new StyleBoxFlat(Color.DarkGray),
                 ObserverComponent = observerComp,
+                Pressed = ReferenceEquals(observerComp, Observer),
                 Margin = new Thickness(2, 0, 2, 0),
                 ToggleMode = true,
                 StyleClasses = { "OpenBoth" }
@@ -63,7 +70,7 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
             ServerNavigationBar.AddChild(serverButton);
         }
 
-        if (ServerNavigationBar.ChildCount != 1 || ServerNavigationBar.Children[0] is not ServerButton { } onlyServerButton || onlyServerButton.ObserverComponent == null)
+        if (Observer != null || ServerNavigationBar.ChildCount != 1 || ServerNavigationBar.Children[0] is not ServerButton { } onlyServerButton || onlyServerButton.ObserverComponent == null)
             return;
 
         onlyServerButton.Pressed = true;
@@ -73,9 +80,17 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
     public void LoadCrystal()
     {
         CrystalNavigationBar.RemoveAllChildren();
-        if (Observer == null)
+        if (Observer == null || Observer.Deleted)
+        {
+            Observer = null;
+            CrystalKey = null;
+            ClearDisplayedData();
             return;
-
+        }
+        if (CrystalKey is { } key && !Observer.Names.ContainsKey(key))
+            CrystalKey = null;
+        if (CrystalKey == null)
+            ClearDisplayedData();
         foreach (var (crystalKey, name) in Observer.Names)
         {
             var crystalButton = new CrystalButton
@@ -83,6 +98,7 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
                 Text = name,
                 StyleBoxOverride = new StyleBoxFlat(Color.DarkGray),
                 CrystalKey = crystalKey,
+                Pressed = CrystalKey == crystalKey,
                 ToggleMode = true,
                 Margin = new Thickness(2, 0, 2, 0),
                 StyleClasses = { "OpenBoth" }
@@ -96,7 +112,7 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
             CrystalNavigationBar.AddChild(crystalButton);
         }
 
-        if (CrystalNavigationBar.ChildCount != 1 || CrystalNavigationBar.Children[0] is not CrystalButton { } onlyCrystalButton)
+        if (CrystalKey != null || CrystalNavigationBar.ChildCount != 1 || CrystalNavigationBar.Children[0] is not CrystalButton { } onlyCrystalButton)
             return;
 
         onlyCrystalButton.Pressed = true;
@@ -105,26 +121,26 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
 
     public void LoadCachedData()
     {
-        if (Observer == null
-            || CrystalKey == null)
+        if (Observer == null || Observer.Deleted || CrystalKey is not { } key ||
+            !Observer.Names.ContainsKey(key) || !Observer.Integrities.TryGetValue(key, out var integrities) ||
+            !Observer.Matters.TryGetValue(key, out var matters) || !Observer.InternalEnergy.TryGetValue(key, out var energies) ||
+            integrities.Count == 0 || matters.Count == 0 || energies.Count == 0)
+        {
+            ClearDisplayedData();
             return;
+        }
 
-        if (!Observer.Names.ContainsKey(CrystalKey.Value))
-            return;
-
-        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH, Observer.Integrities[CrystalKey.Value],
-                                                        -1f, Observer.Integrities[CrystalKey.Value].Count));
-        ColorState.LoadMovingPoint(new Vector2(Observer.Matters[CrystalKey.Value].Last().Value, Observer.InternalEnergy[CrystalKey.Value].Last().Value),
-                                     new Vector2(Observer.Matters[CrystalKey.Value].Last().Derv, Observer.InternalEnergy[CrystalKey.Value].Last().Derv));
+        // The history is cached, but live readings and gas ratios belong to the previous selection.
+        ClearLiveReadings();
+        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH, integrities, -1f, integrities.Count));
+        ColorState.LoadMovingPoint(new Vector2(matters[^1].Value, energies[^1].Value),
+            new Vector2(matters[^1].Derv, energies[^1].Derv));
     }
 
     public void UpdateState(SuperMatterObserverUpdateState msg)
     {
-        if (Observer == null || CrystalKey == null)
-        {
-            SetMessageDataToTextInfo();
+        if (Observer == null || Observer.Deleted || CrystalKey == null || !Observer.Names.ContainsKey(CrystalKey.Value))
             return;
-        }
 
         if (msg.Id != CrystalKey)
             return;
@@ -145,6 +161,23 @@ public sealed partial class SuperMatterObserverMenu : FancyWindow
         InternalEnergyLabel.SetMessage(_localization.GetString("smObserver-internalEnergy", ("value", msg.InternalEnergy.Value.ToString("N2"))));
         DelamStatus.SetMessage(_localization.GetString("smObserver-delamStatus", ("status", _localization.GetString(msg.Delaminate.Delaminates.ToString()))));
         MolesAmount.SetMessage(_localization.GetString("smObserver-molesAmount", ("value", msg.TotalMoles.ToString("N2"))));
+    }
+
+    private void ClearDisplayedData()
+    {
+        PlotValueOverTime.LoadPlot2DTimePoints(new PlotPoints2D(MAX_DATA_LENGTH));
+        ColorState.DeleteMovingPoint();
+        ClearLiveReadings();
+    }
+
+    private void ClearLiveReadings()
+    {
+        SetMessageDataToTextInfo();
+        foreach (var child in GasContainer.Children)
+        {
+            if (child is SuperMatterObserverGasBar gasBar)
+                gasBar.ClearBar();
+        }
     }
 
     private void SetMessageDataToTextInfo()
