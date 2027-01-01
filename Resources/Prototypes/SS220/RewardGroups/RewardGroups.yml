@@ -36,6 +36,8 @@
     ClothingSponsorStudentSuitBlack: 1
     ClothingHeadHatDevilHornsAlt: 1 # Вторая итерация
     ClothingHeadHatHaloAlt: 1 # Вторая итерация
+    ClothingSponsorVampireHunterJumpsuit: 1
+    ClothingSponsorVampireHunterJacket: 1
 
 - type: ShlepaRewardGroup
   id: HugeShlopa

@@ -246,7 +246,7 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
   - type: Gun # Corvax-Guns
-    fireRate: 1.8 #SS220 Shotgun balance
+    angleIncrease: 0.5 # SS220 weapon-stat-rollback
     soundGunshot:
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_metal.ogg
   #SS220 Shotgun balance bgn
@@ -321,7 +321,8 @@
   - type: Appearance
   #SS220 weapon overhaul end
   - type: Gun
-    fireRate: 1.2 #SS220 Shotgun balance
+    fireRate: 1
+    angleIncrease: 0.5 # SS220 weapon-stat-rollback
     soundGunshot: # Corvax-Guns
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_alt.ogg
   - type: GunSpreadModifier
@@ -469,11 +470,11 @@
   description: An obscure modification of the Enforcer, fitted with an experimental muffler. Great for those with a strict moral code. Uses .50 shotgun shells.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Shotguns/hushpup.rsi
+    sprite: SS220/Objects/Weapons/Guns/Shotguns/hushpup.rsi #SS220 weapon overhaul
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Shotguns/hushpup.rsi
+    sprite: SS220/Objects/Weapons/Guns/Shotguns/hushpup.rsi #SS220 weapon overhaul
   - type: Item
-    sprite: Objects/Weapons/Guns/Shotguns/hushpup.rsi
+    sprite: SS220/Objects/Weapons/Guns/Shotguns/hushpup.rsi #SS220 weapon overhaul
     shape:
     - 0,0,3,0 # smaller than BaseShotgun by 1 tile
   #SS220 weapon overhaul begin
