@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "mc-oofert, /tg/ #83836: https://github.com/tgstation/tgstation/blob/484513c286a741cedc84231649241a648341b27c/icons/obj/devices/circuitry_n_data.dmi; original SS14 pictograms: https://github.com/SerbiaStrong-220/space-station-14/blob/96951a494fe6d99e11174790483ffe26dda46fe9/Resources/Textures/Objects/Devices/flatpack.rsi/meta.json",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "overlay"
+    },
+    {
+      "name": "icon-default"
+    },
+    {
+      "name": "solar-assembly-part"
+    },
+    {
+      "name": "ame-part"
+    },
+    {
+      "name": "singularity-generator"
+    },
+    {
+      "name": "tesla-generator"
+    },
+    {
+      "name": "radiation-collector"
+    },
+    {
+      "name": "tesla-coil"
+    },
+    {
+      "name": "grounding-rod"
+    },
+    {
+      "name": "containment-field-generator"
+    },
+    {
+      "name": "emitter"
+    },
+    {
+      "name": "fax-machine"
+    },
+    {
+      "name": "hydroponics-tray"
+    }
+  ]
+}
