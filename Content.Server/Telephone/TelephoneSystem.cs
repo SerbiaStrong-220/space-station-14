@@ -5,6 +5,7 @@ using Content.Server.Interaction;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Chat;
 using Content.Shared.Database;
+using Content.Shared.Holopad;
 using Content.Shared.Labels.Components;
 using Content.Shared.Mind.Components;
 using Content.Shared.Power;
@@ -13,6 +14,7 @@ using Content.Shared.Speech.Components;
 using Content.Shared.Telephone;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Robust.Shared.Prototypes;
@@ -28,8 +30,14 @@ using Content.Shared.SS220.TTS.Components;
 
 namespace Content.Server.Telephone;
 
-public sealed class TelephoneSystem : SharedTelephoneSystem
+public sealed partial class TelephoneSystem : SharedTelephoneSystem //SS220-ai-holopad-timeout
 {
+    //SS220-ai-holopad-timeout begin
+    [Dependency] private SharedStationAiSystem _stationAi = default!;
+    [Dependency] private EntityQuery<HolopadComponent> _holopadQuery = default!;
+    [Dependency] private EntityQuery<StationAiCoreComponent> _aiCoreQuery = default!;
+    [Dependency] private EntityQuery<ActorComponent> _actorQuery = default!;
+    //SS220-ai-holopad-timeout end
     [Dependency] private readonly AppearanceSystem _appearanceSystem = default!;
     [Dependency] private readonly InteractionSystem _interaction = default!;
     [Dependency] private readonly IdCardSystem _idCardSystem = default!;
@@ -194,7 +202,10 @@ public sealed class TelephoneSystem : SharedTelephoneSystem
 
                 // Try to hang up if there has been no recent in-call activity
                 case TelephoneState.InCall:
-                    if (_timing.CurTime > telephone.StateStartTime + TimeSpan.FromSeconds(telephone.IdlingTimeout))
+                    //SS220-ai-holopad-timeout begin
+                    if (_timing.CurTime > telephone.StateStartTime + TimeSpan.FromSeconds(telephone.IdlingTimeout) &&
+                        !IsStationAiProjection(entity))
+                    //SS220-ai-holopad-timeout end
                         EndTelephoneCalls(entity);
 
                     break;
@@ -210,6 +221,39 @@ public sealed class TelephoneSystem : SharedTelephoneSystem
 
         _recentChatMessages.Clear();
     }
+
+    //SS220-ai-holopad-timeout begin
+    private bool IsStationAiProjection(Entity<TelephoneComponent> telephone)
+    {
+        // Both endpoints time out independently. Check the same core and projector from either end.
+        foreach (var linked in telephone.Comp.LinkedTelephones)
+        {
+            if (linked.Comp.CurrentState != TelephoneState.InCall || telephone.Comp.Muted == linked.Comp.Muted)
+                continue;
+
+            var source = telephone.Comp.Muted ? linked : telephone;
+            var receiver = telephone.Comp.Muted ? telephone : linked;
+
+            if (!_holopadQuery.TryComp(source, out var pad))
+                continue;
+
+            // Broadcasts retain their owner even after the control lockout expires.
+            if (pad.ControlLockoutOwner != null || !_holopadQuery.HasComp(receiver))
+                continue;
+
+            if (!_aiCoreQuery.TryComp(source, out var core) || !core.KeepHolopadProjectionAlive)
+                continue;
+
+            if (core.Remote || !Exists(core.RemoteEntity))
+                continue;
+
+            if (_stationAi.TryGetHeld((source.Owner, core), out var ai) && _actorQuery.HasComp(ai))
+                return true;
+        }
+
+        return false;
+    }
+    //SS220-ai-holopad-timeout end
 
     public void BroadcastCallToTelephones(Entity<TelephoneComponent> source, HashSet<Entity<TelephoneComponent>> receivers, EntityUid user, TelephoneCallOptions? options = null)
     {
