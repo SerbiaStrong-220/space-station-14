@@ -116,13 +116,6 @@ public sealed partial class PhotocopierComponent : Component
     /// STATE
 
     /// <summary>
-    /// Used by photocopier to determine whether the species on top of the photocopier is the same as it was
-    /// without having to fetch the texture every tick.
-    /// </summary>
-    [ViewVariables]
-    public string? ButtSpecies;
-
-    /// <summary>
     /// Whether this photocopier currently burns butts or not. Set by WireAction.
     /// </summary>
     [DataField]
@@ -134,46 +127,9 @@ public sealed partial class PhotocopierComponent : Component
     [DataField]
     public bool SusFormsUnlocked;
 
-    /// <summary>
-    /// Currently queued documents to be copied.
-    /// </summary>
-    [ViewVariables]
-    public List<PrintableDocumentData> DocumentsToCopy = new();
-
-    /// <summary>
-    /// An audio stream of printing sound.
-    /// Is saved in a variable so sound can be stopped later.
-    /// </summary>
-    public EntityUid? PrintAudioStream;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public PhotocopierState State = PhotocopierState.Idle;
-
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? EntityOnTop;
 
     public HumanoidProfileComponent? HumanoidProfileOnTop;
 
-    /// <summary>
-    /// Remaining time of printing
-    /// </summary>
-    public float PrintingTimeRemaining;
-
-    /// <summary>
-    /// Total amount of copies to print
-    /// </summary>
-    [ViewVariables(VVAccess.ReadOnly)]
-    public int CopiesQueued;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public int CurrentDocumentIndex;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public int CurrentDocumentCopyIndex;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public bool IsCopyingPhysicalButt;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float? ManualButtBurnAnimationRemainingTime;
 }

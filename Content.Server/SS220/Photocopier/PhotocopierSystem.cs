@@ -58,6 +58,7 @@ public sealed partial class PhotocopierSystem : EntitySystem
         SubscribeLocalEvent<PhotocopierComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<PhotocopierComponent, ShapeCollisionTrackerUpdatedEvent>(OnCollisionChanged);
         SubscribeLocalEvent<PhotocopierComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<ActivePhotocopierComponent, ComponentShutdown>(OnActiveShutdown);
 
         // UI
         SubscribeLocalEvent<PhotocopierComponent, AfterActivatableUIOpenEvent>(OnToggleInterface);
@@ -72,13 +73,17 @@ public sealed partial class PhotocopierSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<PhotocopierComponent, ApcPowerReceiverComponent>();
-        while (query.MoveNext(out var uid, out var photocopier, out var receiver))
+        if (Count<ActivePhotocopierComponent>() == 0)
+            return;
+
+        var query = EntityQueryEnumerator<ActivePhotocopierComponent, PhotocopierComponent, ApcPowerReceiverComponent>();
+        while (query.MoveNext(out var uid, out var active, out var photocopier, out var receiver))
         {
             if (!receiver.Powered)
                 continue;
 
-            ProcessPrinting(uid, frameTime, photocopier);
+            ProcessPrinting(uid, frameTime, photocopier, active);
+            DeactivateIfIdle(uid, active);
         }
     }
 
@@ -116,7 +121,35 @@ public sealed partial class PhotocopierSystem : EntitySystem
     {
         ent.Comp.EntityOnTop = null;
         ent.Comp.HumanoidProfileOnTop = null;
-        ent.Comp.PrintAudioStream = null;
+        if (TryComp<ActivePhotocopierComponent>(ent, out var active))
+        {
+            StopPrintingSound(active, _audio);
+            if (!TerminatingOrDeleted(ent))
+                RemComp(ent, active);
+        }
+    }
+
+    private void OnActiveShutdown(Entity<ActivePhotocopierComponent> ent, ref ComponentShutdown args)
+    {
+        StopPrintingSound(ent.Comp, _audio);
+        if (TerminatingOrDeleted(ent) || !TryComp<PhotocopierComponent>(ent, out var photocopier) ||
+            photocopier.LifeStage >= ComponentLifeStage.Stopping)
+        {
+            return;
+        }
+
+        // Ordinary idle removal needs no additional UI work. If the active state is
+        // explicitly removed during a job, cancel it and release the paper slot.
+        if (ent.Comp.CopiesQueued <= 0 && ent.Comp.PrintingTimeRemaining <= 0 &&
+            ent.Comp.ManualButtBurnAnimationRemainingTime == null && !photocopier.PaperSlot.Locked)
+        {
+            return;
+        }
+
+        ResetState(ent, photocopier, ent.Comp);
+        ent.Comp.ManualButtBurnAnimationRemainingTime = null;
+        UpdateUserInterface(ent, photocopier);
+        TryUpdateVisualState(ent, photocopier);
     }
 
     private void OnCollisionChanged(Entity<PhotocopierComponent> ent, ref ShapeCollisionTrackerUpdatedEvent args)
@@ -182,8 +215,10 @@ public sealed partial class PhotocopierSystem : EntitySystem
     {
         if (!args.Powered)
         {
+            if (TryComp<ActivePhotocopierComponent>(ent, out var active))
+                active.ManualButtBurnAnimationRemainingTime = null;
+
             StopPrinting(ent, ent.Comp, false);
-            ent.Comp.ManualButtBurnAnimationRemainingTime = null;
         }
 
         TryUpdateVisualState(ent, ent.Comp);
@@ -191,10 +226,10 @@ public sealed partial class PhotocopierSystem : EntitySystem
 
     private void OnCopyButtonPressed(Entity<PhotocopierComponent> ent, ref PhotocopierCopyMessage args)
     {
-        if (!ent.Comp.Initialized)
+        if (!ent.Comp.Initialized || args.Amount <= 0)
             return;
 
-        if (ent.Comp.CopiesQueued > 0)
+        if (TryComp<ActivePhotocopierComponent>(ent, out var existing) && existing.CopiesQueued > 0)
             return;
 
         if (!TryGetTonerCartridge(ent.Comp, out var tonerCartridge) || tonerCartridge.Charges <= 0)
@@ -216,13 +251,13 @@ public sealed partial class PhotocopierSystem : EntitySystem
 
     private void OnPrintButtonPressed(Entity<PhotocopierComponent> ent, ref PhotocopierPrintMessage args)
     {
-        if (!ent.Comp.Initialized)
+        if (!ent.Comp.Initialized || args.Amount <= 0)
             return;
 
         if (_specificFormManager is null)
             return;
 
-        if (ent.Comp.CopiesQueued > 0)
+        if (TryComp<ActivePhotocopierComponent>(ent, out var existing) && existing.CopiesQueued > 0)
             return;
 
         if (!TryGetTonerCartridge(ent.Comp, out var tonerCartridge) || tonerCartridge.Charges <= 0)
@@ -233,8 +268,9 @@ public sealed partial class PhotocopierSystem : EntitySystem
             return;
 
         FormToDataToCopy(formToCopy, out var dataToCopy, out var metaDataToCopy);
-        QueueDocument(ent.Comp, new(dataToCopy, metaDataToCopy));
-        StartPrinting(ent, ent.Comp, PhotocopierState.Copying, args.Amount);
+        var active = EnsureComp<ActivePhotocopierComponent>(ent);
+        active.DocumentsToCopy.Add(new(dataToCopy, metaDataToCopy));
+        StartPrinting(ent, ent.Comp, active, PhotocopierState.Copying, args.Amount);
     }
 
     private void OnStopButtonPressed(Entity<PhotocopierComponent> ent, ref PhotocopierStopMessage args)
@@ -279,10 +315,11 @@ public sealed partial class PhotocopierSystem : EntitySystem
     /// </summary>
     public void TryManuallyBurnButtOnTop(EntityUid uid, PhotocopierComponent component)
     {
-        if (component.ManualButtBurnAnimationRemainingTime > 0)
+        var active = EnsureComp<ActivePhotocopierComponent>(uid);
+        if (active.ManualButtBurnAnimationRemainingTime > 0)
             return;
 
-        component.ManualButtBurnAnimationRemainingTime = component.ManualButtBurnDuration;
+        active.ManualButtBurnAnimationRemainingTime = component.ManualButtBurnDuration;
         TryUpdateVisualState(uid, component);
 
         if (component.EntityOnTop is not { } entityOnTop)
@@ -347,11 +384,12 @@ public sealed partial class PhotocopierSystem : EntitySystem
         var buttScanData = new ButtScanPhotocopiedData() { ButtTexturePath = speciesPrototype.ButtScanTexture };
         dataToCopy.Add(typeof(ButtScanComponent), buttScanData);
 
-        QueueDocument(component, new(dataToCopy, metaDataToCopy));
-        if (StartPrinting(uid, component, PhotocopierState.Copying, amount))
+        var active = EnsureComp<ActivePhotocopierComponent>(uid);
+        active.DocumentsToCopy.Add(new(dataToCopy, metaDataToCopy));
+        if (StartPrinting(uid, component, active, PhotocopierState.Copying, amount))
         {
-            component.IsCopyingPhysicalButt = true;
-            component.ButtSpecies = humanoidAppearance.Species;
+            active.IsCopyingPhysicalButt = true;
+            active.ButtSpecies = humanoidAppearance.Species;
         }
     }
 
@@ -363,38 +401,41 @@ public sealed partial class PhotocopierSystem : EntitySystem
         if (component.PaperSlot.Item is not { } copyEntity)
             return false;
 
+        ActivePhotocopierComponent? active = null;
         if ((!TryComp<ContainerManagerComponent>(copyEntity, out var containerManager) ||
-            !TryQueueCopyContainer(component, containerManager, copyEntity)) &&
-            !TryQueueSingleDocumentEntity(component, copyEntity))
+            !TryQueueCopyContainer(uid, containerManager, copyEntity, ref active)) &&
+            !TryQueueSingleDocumentEntity(uid, copyEntity, ref active))
         {
             return false;
         }
 
-        StartPrinting(uid, component, PhotocopierState.Copying, amount);
+        StartPrinting(uid, component, active!, PhotocopierState.Copying, amount);
         return true;
     }
 
-    private bool TryQueueCopyContainer(PhotocopierComponent photocopier, ContainerManagerComponent containerManager, EntityUid copyEntity)
+    private bool TryQueueCopyContainer(EntityUid uid, ContainerManagerComponent containerManager, EntityUid copyEntity,
+        ref ActivePhotocopierComponent? active)
     {
         var isAny = false;
         foreach (var container in _containerSystem.GetAllContainers(copyEntity, containerManager))
         {
             foreach (var entity in container.ContainedEntities)
             {
-                isAny |= TryQueueSingleDocumentEntity(photocopier, entity);
+                isAny |= TryQueueSingleDocumentEntity(uid, entity, ref active);
             }
         }
         return isAny;
     }
 
-    private bool TryQueueSingleDocumentEntity(PhotocopierComponent photocopier, EntityUid copyEntity)
+    private bool TryQueueSingleDocumentEntity(EntityUid uid, EntityUid copyEntity, ref ActivePhotocopierComponent? active)
     {
         if (!TryGetPhotocopyableMetaData(copyEntity, out var metaData))
             return false;
         var dataToCopy = GetDataToCopyFromEntity(copyEntity);
         if (dataToCopy.Count == 0)
             return false;
-        QueueDocument(photocopier, new(dataToCopy, metaData));
+        active ??= EnsureComp<ActivePhotocopierComponent>(uid);
+        active.DocumentsToCopy.Add(new(dataToCopy, metaData));
         return true;
     }
 
@@ -404,8 +445,16 @@ public sealed partial class PhotocopierSystem : EntitySystem
     /// </summary>
     private void StopPrinting(EntityUid uid, PhotocopierComponent component, bool updateVisualsAndUi = true)
     {
-        ResetState(uid, component);
-        StopPrintingSound(component, _audio);
+        if (TryComp<ActivePhotocopierComponent>(uid, out var active))
+        {
+            ResetState(uid, component, active);
+            StopPrintingSound(active, _audio);
+            DeactivateIfIdle(uid, active);
+        }
+        else
+        {
+            _itemSlots.SetLock(uid, component.PaperSlot, false);
+        }
 
         if (updateVisualsAndUi)
         {
@@ -414,24 +463,20 @@ public sealed partial class PhotocopierSystem : EntitySystem
         }
     }
 
-    private void QueueDocument(PhotocopierComponent component, PrintableDocumentData document)
-    {
-        component.DocumentsToCopy.Add(document);
-    }
-
     private bool StartPrinting(
         EntityUid uid,
         PhotocopierComponent component,
+        ActivePhotocopierComponent active,
         PhotocopierState state,
         int amount)
     {
         if (amount <= 0)
             return false;
-        if (component.DocumentsToCopy.Count == 0)
+        if (active.DocumentsToCopy.Count == 0)
             return false;
 
-        component.State = state;
-        component.CopiesQueued = Math.Clamp(amount, 0, component.MaxQueueLength);
+        active.State = state;
+        active.CopiesQueued = Math.Clamp(amount, 0, component.MaxQueueLength);
 
         if (state == PhotocopierState.Copying)
             _itemSlots.SetLock(uid, component.PaperSlot, true);
@@ -440,35 +485,50 @@ public sealed partial class PhotocopierSystem : EntitySystem
     }
 
     /// <summary>
-    /// Stops PhotocopierComponent from printing and clears queue. Resets cached data. Unlocks the paper slot.
+    /// Stops the active job and clears queue. Resets cached data. Unlocks the paper slot.
     /// </summary>
-    private void ResetState(EntityUid uid, PhotocopierComponent component)
+    private void ResetState(EntityUid uid, PhotocopierComponent component, ActivePhotocopierComponent active)
     {
-        component.CopiesQueued = 0;
-        component.PrintingTimeRemaining = 0;
-        component.CurrentDocumentIndex = 0;
-        component.CurrentDocumentCopyIndex = 0;
-        component.DocumentsToCopy.Clear();
-        component.ButtSpecies = null;
-        component.State = PhotocopierState.Idle;
-        component.IsCopyingPhysicalButt = false;
+        active.CopiesQueued = 0;
+        active.PrintingTimeRemaining = 0;
+        active.CurrentDocumentIndex = 0;
+        active.CurrentDocumentCopyIndex = 0;
+        active.DocumentsToCopy.Clear();
+        active.ButtSpecies = null;
+        active.State = PhotocopierState.Idle;
+        active.IsCopyingPhysicalButt = false;
 
         _itemSlots.SetLock(uid, component.PaperSlot, false);
     }
 
-    private void ProcessPrinting(EntityUid uid, float frameTime, PhotocopierComponent component)
+    /// <summary>
+    /// A copier only needs per-tick processing while a job, manual burn timer or printing sound is active.
+    /// </summary>
+    private void DeactivateIfIdle(EntityUid uid, ActivePhotocopierComponent active)
     {
-        if (component.ManualButtBurnAnimationRemainingTime is not null)
+        // Preserve the last printing sound until its normal end, so power loss or Stop
+        // can still cancel it even if the final paper has already been produced.
+        if (!active.Deleted && active.CopiesQueued <= 0 && active.PrintingTimeRemaining <= 0 &&
+            active.ManualButtBurnAnimationRemainingTime == null &&
+            (active.PrintAudioStream is not { } audio || TerminatingOrDeleted(audio)))
         {
-            component.ManualButtBurnAnimationRemainingTime -= frameTime;
-            if (component.ManualButtBurnAnimationRemainingTime <= 0)
+            RemComp(uid, active);
+        }
+    }
+
+    private void ProcessPrinting(EntityUid uid, float frameTime, PhotocopierComponent component, ActivePhotocopierComponent active)
+    {
+        if (active.ManualButtBurnAnimationRemainingTime is not null)
+        {
+            active.ManualButtBurnAnimationRemainingTime -= frameTime;
+            if (active.ManualButtBurnAnimationRemainingTime <= 0)
             {
                 TryUpdateVisualState(uid, component);
-                component.ManualButtBurnAnimationRemainingTime = null;
+                active.ManualButtBurnAnimationRemainingTime = null;
             }
         }
 
-        if (component.PrintingTimeRemaining > 0)
+        if (active.PrintingTimeRemaining > 0)
         {
             if (!TryGetTonerCartridge(component, out var tonerCartridge) || tonerCartridge.Charges <= 0)
             {
@@ -476,35 +536,35 @@ public sealed partial class PhotocopierSystem : EntitySystem
                 return;
             }
 
-            if (component.IsCopyingPhysicalButt)
+            if (active.IsCopyingPhysicalButt)
             {
                 // If there is no butt or someones else butt is in the way - stop copying.
                 if (component.HumanoidProfileOnTop is not { } humanoid
-                    || component.ButtSpecies is null
-                    || component.ButtSpecies != humanoid.Species)
+                    || active.ButtSpecies is null
+                    || active.ButtSpecies != humanoid.Species)
                 {
                     StopPrinting(uid, component);
                     return;
                 }
             }
 
-            component.PrintingTimeRemaining -= frameTime;
+            active.PrintingTimeRemaining -= frameTime;
 
-            var isPrinted = component.PrintingTimeRemaining <= 0;
+            var isPrinted = active.PrintingTimeRemaining <= 0;
             if (!isPrinted)
                 return;
 
-            SpawnCopyFromPhotocopier(uid, component.CurrentDocumentIndex, component);
+            SpawnCopyFromPhotocopier(uid, active.CurrentDocumentIndex, active);
 
             tonerCartridge.Charges--;
-            component.CurrentDocumentCopyIndex++;
+            active.CurrentDocumentCopyIndex++;
 
-            if (component.CurrentDocumentCopyIndex >= component.CopiesQueued)
+            if (active.CurrentDocumentCopyIndex >= active.CopiesQueued)
             {
-                component.CurrentDocumentIndex++;
-                component.CurrentDocumentCopyIndex = 0;
-                if (component.CurrentDocumentIndex >= component.DocumentsToCopy.Count)
-                    ResetState(uid, component); //Reset the rest of the fields
+                active.CurrentDocumentIndex++;
+                active.CurrentDocumentCopyIndex = 0;
+                if (active.CurrentDocumentIndex >= active.DocumentsToCopy.Count)
+                    ResetState(uid, component, active); //Reset the rest of the fields
             }
 
             UpdateUserInterface(uid, component);
@@ -513,20 +573,20 @@ public sealed partial class PhotocopierSystem : EntitySystem
             return;
         }
 
-        if (component.CopiesQueued > 0)
+        if (active.CopiesQueued > 0)
         {
             if (!TryGetTonerCartridge(component, out var tonerCartridge) || tonerCartridge.Charges <= 0)
             {
-                ResetState(uid, component);
+                ResetState(uid, component, active);
                 UpdateUserInterface(uid, component);
                 TryUpdateVisualState(uid, component);
                 return;
             }
 
-            component.PrintingTimeRemaining = component.PrintingTime;
-            component.PrintAudioStream = _audio.PlayPvs(component.PrintSound, uid)?.Entity;
+            active.PrintingTimeRemaining = component.PrintingTime;
+            active.PrintAudioStream = _audio.PlayPvs(component.PrintSound, uid)?.Entity;
 
-            if (component.State == PhotocopierState.Copying)
+            if (active.State == PhotocopierState.Copying)
                 _itemSlots.SetLock(uid, component.PaperSlot, true);
 
             UpdateUserInterface(uid, component);
@@ -542,20 +602,21 @@ public sealed partial class PhotocopierSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
+        TryComp<ActivePhotocopierComponent>(uid, out var active);
         var state = PhotocopierVisualState.Powered;
         var outOfToner = (!TryGetTonerCartridge(component, out var tonerCartridge) || tonerCartridge.Charges <= 0);
 
         if (!this.IsPowered(uid, EntityManager))
             state = PhotocopierVisualState.Off;
-        else if (component.CopiesQueued > 0)
-            state = (component.State == PhotocopierState.Copying) ? PhotocopierVisualState.Copying : PhotocopierVisualState.Printing;
+        else if (active is { CopiesQueued: > 0 })
+            state = active.State == PhotocopierState.Copying ? PhotocopierVisualState.Copying : PhotocopierVisualState.Printing;
         else if (outOfToner)
             state = PhotocopierVisualState.OutOfToner;
 
         var item = component.PaperSlot.Item;
         var gotItem = item != null;
 
-        var burnsButtManually = component.ManualButtBurnAnimationRemainingTime > 0;
+        var burnsButtManually = active?.ManualButtBurnAnimationRemainingTime > 0;
         var combinedState = new PhotocopierCombinedVisualState(state, gotItem, component.BurnsButts, burnsButtManually);
 
         _appearance.SetData(uid, PhotocopierVisuals.VisualState, combinedState);
@@ -564,10 +625,9 @@ public sealed partial class PhotocopierSystem : EntitySystem
     /// <summary>
     /// Stops the audio stream of a printing sound, dereferences it
     /// </summary>
-    private static void StopPrintingSound(PhotocopierComponent component, SharedAudioSystem audio)
+    private static void StopPrintingSound(ActivePhotocopierComponent active, SharedAudioSystem audio)
     {
-        component.PrintAudioStream = audio.Stop(component.PrintAudioStream);
-        component.PrintAudioStream = null;
+        active.PrintAudioStream = audio.Stop(active.PrintAudioStream);
     }
 
     private void UpdateUserInterface(EntityUid uid, PhotocopierComponent? component = null)
@@ -591,9 +651,13 @@ public sealed partial class PhotocopierSystem : EntitySystem
         var isPaperInserted = component.PaperSlot.Item is not null;
         var assIsOnScanner = IsHumanoidOnTop(component);
 
-        var totalCount = component.CopiesQueued * component.DocumentsToCopy.Count;
-        var printedCount = component.CurrentDocumentIndex * component.CopiesQueued + component.CurrentDocumentCopyIndex;
-        var remainingCount = totalCount - printedCount;
+        var remainingCount = 0;
+        if (TryComp<ActivePhotocopierComponent>(uid, out var active))
+        {
+            var totalCount = active.CopiesQueued * active.DocumentsToCopy.Count;
+            var printedCount = active.CurrentDocumentIndex * active.CopiesQueued + active.CurrentDocumentCopyIndex;
+            remainingCount = totalCount - printedCount;
+        }
         var state = new PhotocopierUiState(
             component.PaperSlot.Locked,
             isPaperInserted,
