@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
-  "copyright": "made by cana5887 (Discord) for SS220",
+  "copyright": "made by cana5887 (Discord) for SS220, AL made by TTTomaTTT for SS220",
   "size": {
     "x": 32,
     "y": 32
@@ -54,12 +54,18 @@
     },
     {
       "name": "folder-overlay-paper"
-	},
+	  },
     {
       "name": "folder-base"
-	},
+	  },
     {
       "name": "folder-medical"
-	}
+	  },
+    {
+      "name": "folder-avensis"
+	  },
+    {
+      "name": "folder-avensis-alt"
+	  }
   ]
 }

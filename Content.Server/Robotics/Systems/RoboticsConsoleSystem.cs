@@ -43,6 +43,7 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
         Subs.BuiEvents<RoboticsConsoleComponent>(RoboticsConsoleUiKey.Key, subs =>
         {
             subs.Event<BoundUIOpenedEvent>(OnOpened);
+            subs.Event<BoundUIClosedEvent>(OnClosed); //SS220-ai-robotics
             subs.Event<RoboticsConsoleDisableMessage>(OnDisable);
             subs.Event<RoboticsConsoleDestroyMessage>(OnDestroy);
             subs.Event<RoboticsConsoleSetManifestMessage>(OnSetManifest); // SS220 Silicon-Manifest
@@ -99,6 +100,16 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
     {
         UpdateUserInterface(ent);
     }
+
+    //SS220-ai-robotics begin
+    private void OnClosed(Entity<RoboticsConsoleComponent> ent, ref BoundUIClosedEvent args)
+    {
+        if (_ui.IsUiOpen(ent.Owner, args.UiKey))
+            return;
+
+        _ui.SetUiState(ent.Owner, args.UiKey, null);
+    }
+    //SS220-ai-robotics end
 
     private void OnDisable(Entity<RoboticsConsoleComponent> ent, ref RoboticsConsoleDisableMessage args)
     {
@@ -172,6 +183,11 @@ public sealed class RoboticsConsoleSystem : SharedRoboticsConsoleSystem
 
     private void UpdateUserInterface(Entity<RoboticsConsoleComponent> ent)
     {
+        //SS220-ai-robotics begin
+        if (!_ui.IsUiOpen(ent.Owner, RoboticsConsoleUiKey.Key))
+            return;
+        //SS220-ai-robotics end
+
         // SS220 Silicon-Manifest begin
         var station = _station.GetOwningStation(ent.Owner);
         var cyborgs = new Dictionary<string, CyborgControlData>(ent.Comp.Cyborgs);
