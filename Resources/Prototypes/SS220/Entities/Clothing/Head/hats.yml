@@ -1056,3 +1056,54 @@
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
+
+- type: entity
+  id: ClothingHeadHatCyberneticEarsRed
+  parent: ClothingHeadBase
+  name: cybernetic cat ears (red)
+  description: Decorative cybernetic ears with glowing panels.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    state: icon-red
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-red-unshaded
+        shader: unshaded
+
+- type: entity
+  id: ClothingHeadHatCyberneticEarsGreen
+  parent: ClothingHeadBase
+  name: cybernetic cat ears (green)
+  description: Decorative cybernetic ears with glowing panels.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    state: icon-green
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-green-unshaded
+        shader: unshaded
+
+- type: entity
+  id: ClothingHeadHatCyberneticEarsBlue
+  parent: ClothingHeadBase
+  name: cybernetic cat ears (blue)
+  description: Decorative cybernetic ears with glowing panels.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    state: icon-blue
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/cybernetic_ears.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-blue-unshaded
+        shader: unshaded

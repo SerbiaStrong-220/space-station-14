@@ -175,3 +175,12 @@ ent-ClothingHeadHatALRepresentativeBeret = строгий берет предс�
     .suffix = AL, За время в игре
 ent-ClothingHeadHatTinfoil = шапочка из фольги
     .desc = Она точно защитит вас от промывки мозгов.
+
+ent-ClothingHeadHatCyberneticEarsRed = кибернетические кошачьи уши (красные)
+    .desc = Декоративные искусственные уши со светящимися вставками. Не улучшают слух.
+
+ent-ClothingHeadHatCyberneticEarsGreen = кибернетические кошачьи уши (зелёные)
+    .desc = Декоративные искусственные уши со светящимися вставками. Не улучшают слух.
+
+ent-ClothingHeadHatCyberneticEarsBlue = кибернетические кошачьи уши (синие)
+    .desc = Декоративные искусственные уши со светящимися вставками. Не улучшают слух.
