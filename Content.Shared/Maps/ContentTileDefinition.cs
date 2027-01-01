@@ -129,6 +129,14 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("indestructible")] public bool Indestructible = false;
 
+        // SS220-natural-terrain-rcd begin
+        /// <summary>
+        /// Whether the tile is protected from RCD replacement and deconstruction.
+        /// Does not affect damage from explosions.
+        /// </summary>
+        [DataField("rcdIndestructible")] public bool RcdIndestructible { get; private set; }
+        // SS220-natural-terrain-rcd end
+
         /// <summary>
         ///     Hide this tile in the tile placement editor.
         /// </summary>
