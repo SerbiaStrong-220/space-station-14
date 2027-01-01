@@ -20,3 +20,13 @@
   - type: Tag
     tags:
     - ReactionCleanable
+
+- type: entity
+  parent: SS220Gore
+  id: SS220IpcScrap
+  name: metal scrap
+  description: A pile of twisted metal fragments.
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/Specific/scrappile.rsi
+    state: scrap1
