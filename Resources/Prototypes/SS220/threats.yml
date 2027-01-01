@@ -2,3 +2,8 @@
   id: SpiderQueen
   announcement: terror-spider-queen
   rule: SpiderQueenSpawn
+
+- type: ninjaHackingThreat
+  id: Sleepers
+  announcement: terror-sleepers
+  rule: SleeperAgents
