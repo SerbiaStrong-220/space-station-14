@@ -5,11 +5,13 @@
   description: A small piece of crystal.
   categories: [ HideSpawnMenu ]
   components:
-  - type: ItemGasSpawner
-    spawnGas: Oxygen
-    spawnAmount: 5
-    limitedSpawn: true
-    amountToSpawn: 350
+  #SS220-BlueCrystalSpiderChanges-Begin
+  #- type: ItemGasSpawner
+  #  spawnGas: Oxygen
+  #  spawnAmount: 5
+  #  limitedSpawn: true
+  #  amountToSpawn: 350
+  #SS220-BlueCrystalSpiderChanges-End
   - type: Destructible
     thresholds:
     - trigger:
@@ -21,3 +23,16 @@
       - !type:PlaySoundBehavior
         sound:
           collection: WoodDestroy  
+
+#SS220-BlueCrystalSpiderChanges-Begin
+- type: entity
+  id: ShardCrystalBlueSpider
+  parent: ShardCrystalBlueXeno
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ItemGasSpawner
+    spawnGas: Oxygen
+    spawnAmount: 1
+    maxExternalPressure: 101.325
+  - type: SpiderCrystal
+#SS220-BlueCrystalSpiderChanges-End
