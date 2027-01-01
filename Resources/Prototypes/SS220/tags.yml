@@ -220,6 +220,14 @@
 - type: Tag
   id: WhitelistPdaIdPainter
 
+
+# SS220 supa kithen
+- type: Tag
+  id: MicrowaveMachineUnsafe
+
+- type: Tag
+  id: MicrowaveSelfUnsafe
+
 # SS220 Saber
 - type: Tag
   id: MagazinePistolSubMachineGunAcp

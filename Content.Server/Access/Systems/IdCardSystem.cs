@@ -12,7 +12,6 @@ using Content.Shared.Kitchen;
 using Content.Shared.Popups;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Server.Kitchen.EntitySystems;
 
 namespace Content.Server.Access.Systems;
 
@@ -23,7 +22,6 @@ public sealed class IdCardSystem : SharedIdCardSystem
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly IAdminLogManager _adminLogger = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
-    [Dependency] private readonly MicrowaveSystem _microwave = default!;
 
     public override void Initialize()
     {
@@ -34,7 +32,8 @@ public sealed class IdCardSystem : SharedIdCardSystem
 
     private void OnMicrowaved(EntityUid uid, IdCardComponent component, BeingMicrowavedEvent args)
     {
-        if (!component.CanMicrowave || !TryComp<MicrowaveComponent>(args.Microwave, out var micro) || micro.Broken)
+        // SS220 Supa Kitchen supports both microwave components.
+        if (!component.CanMicrowave || TryComp<MicrowaveComponent>(args.Microwave, out var microwave) && microwave.Broken)
             return;
 
         if (TryComp<AccessComponent>(uid, out var access))
@@ -58,12 +57,12 @@ public sealed class IdCardSystem : SharedIdCardSystem
                 return;
             }
 
-            //Explode if the microwave can't handle it
-            if (!micro.CanMicrowaveIdsSafely && _random.Prob(micro.IdCardExplosionChance)) //SS220 Microwave explosion tweak
-            {
-                _microwave.Explode((args.Microwave, micro));
+            // SS220 Supa Kitchen begin
+            var ev = new IdCardMicrowavedEvent();
+            RaiseLocalEvent(args.Microwave, ref ev);
+            if (ev.Cancelled)
                 return;
-            }
+            // SS220 Change Id card explosion end
 
             // If they're unlucky, brick their ID
             if (randomPick <= 0.25f)
@@ -116,3 +115,7 @@ public sealed class IdCardSystem : SharedIdCardSystem
         }
     }
 }
+
+// SS220 Supa Kitchen
+[ByRefEvent]
+public record struct IdCardMicrowavedEvent(bool Cancelled = false);
