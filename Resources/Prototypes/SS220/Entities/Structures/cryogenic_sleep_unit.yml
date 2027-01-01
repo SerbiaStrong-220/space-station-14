@@ -1,0 +1,12 @@
+- type: entity
+  parent: CryogenicSleepUnit
+  id: CryogenicSleepUnitSyndicate
+  name: syndicate cryogenic sleep unit
+  description: A super-cooled container for Syndicate personnel.
+  components:
+  - type: Sprite
+    sprite: SS220/Structures/cryostorage_syndicate.rsi
+  - type: AccessReader
+    access: [[SyndicateAgent], [NuclearOperative]]
+  - type: PointLight
+    color: Red
