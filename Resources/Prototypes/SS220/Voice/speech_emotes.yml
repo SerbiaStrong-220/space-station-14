@@ -109,3 +109,22 @@
     - раздражённый мяу
     - недовольно мяукает
     - недовольный мяу
+
+- type: emote
+  id: CaneTap
+  name: chat-emote-name-cane-tap
+  category: Hands
+  icon: Interface/Emotes/clap.png
+  whitelist:
+    components:
+    - Hands
+  blacklist:
+    components:
+    - BorgChassis
+  chatMessages: [chat-emote-msg-cane-tap]
+  chatTriggers:
+  - cane tap
+  - стучит тростью
+  - стучит тростью по полу
+  - постучал тростью
+  - постучала тростью

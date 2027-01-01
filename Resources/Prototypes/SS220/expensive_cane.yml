@@ -24,3 +24,10 @@
       types:
         Blunt: -13
   - type: MobilityAid
+  - type: Tag
+    tags:
+    - CaneTap
+  - type: UseDelay
+    delays:
+      caneTap:
+        length: 2
