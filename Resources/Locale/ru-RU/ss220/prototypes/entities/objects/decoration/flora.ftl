@@ -815,3 +815,21 @@ ent-FloraWorldPeaEmpty = пустой горох мира
     .desc = Гигантское растение, с которого уже собрали все стручки.
 ent-FloraWorldPeaDead = мёртвый горох мира
     .desc = Засохшее гигантское растение.
+
+ent-FloraFonarstolbe = фонаростолб
+    .desc = Дикое растение с холодных планет.
+
+ent-FloraVahrezjia = вахрежия
+    .desc = Дикое растение с холодных планет.
+
+ent-FloraPodsneyzka = подснежка
+    .desc = Дикое растение с холодных планет.
+
+ent-FloraInozhakust = иножакуст
+    .desc = Дикое растение с холодных планет.
+
+ent-FloraPlasmaFlower = плазмоцвет
+    .desc = Дикое растение с холодных планет.
+
+ent-FloraDrakeBeet = драконья свёкла
+    .desc = Дикое растение с холодных планет.

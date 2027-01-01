@@ -415,3 +415,159 @@
       Min: 1
       Max: 4
       PotencyDivisor: 25
+
+- type: seed
+  id: fonarstolbe
+  name: seeds-ss220-fonarstolbe-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-fonarstolbe-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/fonarstolbe.rsi
+  packetPrototype: FonarstolbeSeeds
+  productPrototypes:
+  - FoodFonarstolbe
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 4
+  idealHeat: 285
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: vahrezjia
+  name: seeds-ss220-vahrezjia-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-vahrezjia-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/vahrezjia.rsi
+  packetPrototype: VahrezjiaSeeds
+  productPrototypes:
+  - FoodVahrezjia
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 3
+  idealHeat: 285
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    Sugar:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: podsneyzka
+  name: seeds-ss220-podsneyzka-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-podsneyzka-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/podsneyzka.rsi
+  packetPrototype: PodsneyzkaSeeds
+  productPrototypes:
+  - FoodPodsneyzka
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 3
+  idealHeat: 285
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    Protein:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: inozhakust
+  name: seeds-ss220-inozhakust-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-inozhakust-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/inozhakust.rsi
+  packetPrototype: InozhakustSeeds
+  productPrototypes:
+  - FoodInozhakust
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 5
+  idealHeat: 285
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    Sugar:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: plasmaflower
+  name: seeds-ss220-plasmaflower-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-plasmaflower-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/plasmaflower.rsi
+  packetPrototype: PlasmaFlowerSeeds
+  productPrototypes:
+  - FoodPlasmaFlower
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 3
+  idealHeat: 285
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20
+
+- type: seed
+  id: drakebeet
+  name: seeds-ss220-drakebeet-name
+  noun: seeds-noun-seeds
+  displayName: seeds-ss220-drakebeet-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/drakebeet.rsi
+  packetPrototype: DrakeBeetSeeds
+  productPrototypes:
+  - FoodDrakeBeet
+  lifespan: 35
+  maturation: 10
+  production: 5
+  yield: 3
+  potency: 10
+  growthStages: 6
+  idealHeat: 285
+  chemicals:
+    Sugar:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 10
+    CapsaicinOil:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 20

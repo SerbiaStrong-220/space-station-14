@@ -157,3 +157,63 @@
     seedId: peashootersyndi
   - type: Sprite
     sprite: SS220/Objects/Specific/Hydroponics/peashooter_syndi.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of fonarstolbe seeds
+  id: FonarstolbeSeeds
+  components:
+  - type: Seed
+    seedId: fonarstolbe
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/fonarstolbe.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of vahrezjia seeds
+  id: VahrezjiaSeeds
+  components:
+  - type: Seed
+    seedId: vahrezjia
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/vahrezjia.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of podsneyzka seeds
+  id: PodsneyzkaSeeds
+  components:
+  - type: Seed
+    seedId: podsneyzka
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/podsneyzka.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of inozhakust seeds
+  id: InozhakustSeeds
+  components:
+  - type: Seed
+    seedId: inozhakust
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/inozhakust.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of plasmaflower seeds
+  id: PlasmaFlowerSeeds
+  components:
+  - type: Seed
+    seedId: plasmaflower
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/plasmaflower.rsi
+
+- type: entity
+  parent: SeedBase
+  name: packet of drakebeet seeds
+  id: DrakeBeetSeeds
+  components:
+  - type: Seed
+    seedId: drakebeet
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/drakebeet.rsi

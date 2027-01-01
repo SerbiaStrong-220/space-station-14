@@ -329,3 +329,141 @@
   - type: Tag
     tags:
     - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: fonarstolbe
+  id: FoodFonarstolbe
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/fonarstolbe.rsi
+  - type: Produce
+    seedId: fonarstolbe
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: vahrezjia
+  id: FoodVahrezjia
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/vahrezjia.rsi
+  - type: Produce
+    seedId: vahrezjia
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: podsneyzka
+  id: FoodPodsneyzka
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/podsneyzka.rsi
+  - type: Produce
+    seedId: podsneyzka
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Protein
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: inozhakust
+  id: FoodInozhakust
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/inozhakust.rsi
+  - type: Produce
+    seedId: inozhakust
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Sugar
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: plasmaflower
+  id: FoodPlasmaFlower
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/plasmaflower.rsi
+  - type: Produce
+    seedId: plasmaflower
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 3
+        - ReagentId: Vitamin
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  name: drakebeet
+  id: FoodDrakeBeet
+  description: Produce from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/drakebeet.rsi
+  - type: Produce
+    seedId: drakebeet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 15
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 3
+        - ReagentId: CapsaicinOil
+          Quantity: 2
+  - type: Tag
+    tags:
+    - Vegetable

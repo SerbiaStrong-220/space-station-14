@@ -392,3 +392,301 @@
         bushe2: ""
         bushe3: ""
         bushe4: ""
+
+- type: entity
+  parent: BaseStructure
+  id: FloraFonarstolbe
+  name: fonarstolbe
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/fonarstolbe.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+        plant-3: ""
+        plant-4: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodFonarstolbe
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: PointLight
+    radius: 1.5
+    energy: 0.7
+    color: "#CDF5E7"
+
+- type: entity
+  parent: BaseStructure
+  id: FloraVahrezjia
+  name: vahrezjia
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/vahrezjia.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+        plant-3: ""
+        plant-4: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodVahrezjia
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+- type: entity
+  parent: BaseStructure
+  id: FloraPodsneyzka
+  name: podsneyzka
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/podsneyzka.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+        plant-3: ""
+        plant-4: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodPodsneyzka
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+- type: entity
+  parent: BaseStructure
+  id: FloraInozhakust
+  name: inozhakust
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/inozhakust.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+        plant-3: ""
+        plant-4: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodInozhakust
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+
+- type: entity
+  parent: BaseStructure
+  id: FloraPlasmaFlower
+  name: plasmaflower
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/plasmaflower.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodPlasmaFlower
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+  - type: PointLight
+    radius: 1.5
+    energy: 0.7
+    color: "#C67FFF"
+
+- type: entity
+  parent: BaseStructure
+  id: FloraDrakeBeet
+  name: drakebeet
+  description: Wild plant from frozen worlds.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/Flora/drakebeet.rsi
+    layers:
+    - state: plant-1
+      map: [random]
+  - type: RandomSprite
+    available:
+    - random:
+        plant-1: ""
+        plant-2: ""
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+  - type: InteractionOutline
+  - type: Gatherable
+    toolWhitelist:
+      components:
+      - Hands
+    loot:
+      All: !type:GroupSelector
+        children:
+        - id: FoodDrakeBeet
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]

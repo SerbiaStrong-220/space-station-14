@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "YesterdaysPromise: https://github.com/tgstation/tgstation/pull/97726",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "plant-1"
+        },
+        {
+            "name": "plant-2"
+        },
+        {
+            "name": "plant-3"
+        },
+        {
+            "name": "plant-4"
+        }
+    ]
+}
