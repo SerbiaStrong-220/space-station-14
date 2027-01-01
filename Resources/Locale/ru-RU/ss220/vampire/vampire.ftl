@@ -1,0 +1,50 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+ent-ActionVampireFeed = Поглощение
+    .desc = Захватите живую жертву (макаку можно тянуть). Глоток до 50 ед. крови каждые 3,5 сек.; прекращается в критическом состоянии жертвы, при отпускании или повторном применении. Из макак усваивается половина, кровь из пакетов и ёмкостей восполняет фактически выпитый объём. Опыт даёт только поглощение человекоподобного игрока.
+ent-ActionVampireHypnosis = Гипноз
+    .desc = Обездвиживает и лишает голоса живых существ в радиусе 2 тайлов на 20 секунд. Стоимость: 25 ед. крови. На каинитов не действует.
+vampire-role-name = Вампир
+vampire-pref-objective = Выжить и покинуть станцию, не раскрыв Маскарад.
+vampire-council = Совет теней
+vampire-alert-name = Филактерия крови
+vampire-alert-desc = Запас крови. Ниже 160 единиц наступает голод; при истощении вы начнёте умирать.
+vampire-feed-start = Вы впились в жертву. Отпустите её или повторно нажмите способность, чтобы остановиться.
+vampire-feed-victim-start = Чьи-то клыки вонзились в вашу плоть, вытягивая кровь!
+vampire-feed-success = Вы поглотили { $amount } ед. крови.
+vampire-feed-rejected = Эта кровь не утоляет ваш голод.
+vampire-feed-victim-success = Вы чувствуете, как из вас вытягивают кровь.
+vampire-feed-stopped = Вы прекратили поглощение крови.
+vampire-feed-victim-stop = Вас перестали кусать.
+ent-VampireEscapeObjective = Сохраните Маскарад и покиньте станцию живым.
+    .desc = Эвакуируйтесь, не раскрыв существование каинитов.
+vampire-holywater = Святая вода заставляет вас извергнуть кровь!
+vampire-admin-grant = Сделать вампиром
+vampire-admin-grant-desc = Выдать выбранному персонажу роль вампира, не выбирая других персонажей.
+vampire-admin-remove = Снять проклятие вампира
+vampire-admin-remove-desc = Удалить роль, связанные способности и цели, не затрагивая другие роли.
+vampire-admin-ineligible = Для выдачи роли нужно совместимое живое тело с подключённым сознанием без уже наложенного проклятия вампира.
+vampire-report-role = участник Маскарада
+vampire-report-vampire = { $name } (вампир)
+
+ent-ActionVampireBook = Пути Каина
+    .desc = Открывает окно опыта, Знаний и путей каинитов.
+vampire-briefing = Вы стали вампиром. Откройте "Пути Каина", следите за филактерией, найдите кровь и сохраните Маскарад. Ваша цель: выжить и покинуть станцию. Другие вампиры не обязаны быть вашими союзниками.
+vampire-hunger-warning = Жажда крови ослабляет вас.
+vampire-book-title = Пути Каина
+vampire-book-loading = Получение состояния филактерии…
+vampire-book-abilities = Способности
+vampire-book-feed = Поглощение
+vampire-book-hypnosis = Гипноз
+vampire-book-ready = Готово
+vampire-book-feeding = Поглощение в процессе
+vampire-book-no-prey = Нужны место и подходящая кровь
+vampire-book-no-blood = Недостаточно крови
+vampire-book-cooldown = Перезарядка: { $seconds } с
+vampire-book-masquerade = Маскарад: скрывайте проклятие от смертных. Выживите и покиньте станцию.
+
+vampire-book-neophyte = Неофит
+vampire-book-path-locked = Пути Каина пока недоступны.
+vampire-book-experience = Опыт: { $experience } / { $required } для следующего Знания.
+vampire-book-knowledge = Знания: { $knowledge } / 9. Изучение путей пока недоступно.
+vampire-book-ghouls-locked = Неофит не может создавать гулей.

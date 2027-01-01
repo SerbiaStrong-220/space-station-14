@@ -1,0 +1,47 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: alert
+  id: VampirePhylactery
+  name: vampire-alert-name
+  description: vampire-alert-desc
+  minSeverity: 0
+  maxSeverity: 18
+  icons:
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood0
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood1
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood2
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood3
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood4
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood5
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood6
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood7
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood8
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood9
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood10
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood11
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood12
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood13
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood14
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood15
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood16
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood17
+  - sprite: /Textures/SS220/Interface/Alerts/vampire_phylactery.rsi
+    state: blood18

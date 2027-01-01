@@ -1,0 +1,51 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireBook
+  name: Paths of Cain
+  description: "View your experience, Knowledge, and paths."
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: openbook
+    iconOn:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: openbook_select
+    useDelay: 5
+  - type: InstantAction
+    event: !type:VampireUseActionEvent
+      ability: Book
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireFeed
+  name: Feed
+  description: "Start or stop feeding on your held victim, or use a blood pack or container of blood in your active hand."
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: bite
+    iconOn:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: bite_select
+  - type: InstantAction
+    event: !type:VampireUseActionEvent
+      ability: Feed
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireHypnosis
+  name: Hypnosis
+  description: "Paralyze and silence nearby living creatures for 20 seconds. Cainites are immune."
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: hypnosis
+    useDelay: 60
+  - type: InstantAction
+    event: !type:VampireUseActionEvent
+      ability: Hypnosis

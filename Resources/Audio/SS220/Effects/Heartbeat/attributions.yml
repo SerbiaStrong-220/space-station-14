@@ -1,0 +1,7 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+# The audio retains the Creative Commons license specified below.
+
+- files: ["heartbeat.ogg"]
+  license: "CC-BY-4.0"
+  copyright: "Heartbeat by Moulaythami via Freesound; edited for SS220 (single cycle from the public HQ preview, converted to mono, mild equalization, fades, normalization and OGG conversion). License: https://creativecommons.org/licenses/by/4.0/"
+  source: "https://freesound.org/people/Moulaythami/sounds/535478/"
