@@ -3,12 +3,11 @@
 using System.Linq;
 using Content.Shared.SS220.Forensics;
 using Robust.Client.UserInterface.Controls;
-using Robust.Shared.Utility;
 
 namespace Content.Client.SS220.Forensics;
 
 /// <summary>
-/// Displays numbered trace cards and optional empty-category messages for analyzer results and comparisons.
+/// Displays one row per source code for analyzer results and comparisons.
 /// </summary>
 public sealed class MicroFiberAnalyzerSampleList : BoxContainer
 {
@@ -22,46 +21,28 @@ public sealed class MicroFiberAnalyzerSampleList : BoxContainer
     }
 
     /// <summary>
-    /// Replaces the list with glove samples, or the supplied localized message when the list is empty.
+    /// Displays one row for all recorded appearances of the same pair of gloves.
     /// </summary>
-    public void ShowGloveSamples(List<IGrouping<string, GloveMicroFiberTrace>> samples, string? emptyMessage = null)
+    public void ShowGloveSamples(List<IGrouping<string, GloveMicroFiberTrace>> samples)
     {
         RemoveAllChildren();
-        for (var i = 0; i < samples.Count; i++)
+        Visible = samples.Count > 0;
+        foreach (var sample in samples)
         {
-            AddChild(new MicroFiberAnalyzerSampleCard(samples[i], i + 1));
+            AddChild(new MicroFiberAnalyzerSampleCard(sample));
         }
-
-        if (samples.Count > 0)
-            return;
-
-        if (emptyMessage == null)
-            return;
-
-        ShowEmptyMessage(emptyMessage);
     }
 
     /// <summary>
-    /// Replaces the list with item samples, or the supplied localized message when the list is empty.
+    /// Displays the recorded storage samples.
     /// </summary>
-    public void ShowStorageSamples(List<StorageMicroFiberTrace> samples, string emptyMessage)
+    public void ShowStorageSamples(List<StorageMicroFiberTrace> samples)
     {
         RemoveAllChildren();
-        for (var i = 0; i < samples.Count; i++)
+        Visible = samples.Count > 0;
+        foreach (var sample in samples)
         {
-            AddChild(new MicroFiberAnalyzerSampleCard(samples[i], i + 1));
+            AddChild(new MicroFiberAnalyzerSampleCard(sample));
         }
-
-        if (samples.Count > 0)
-            return;
-
-        ShowEmptyMessage(emptyMessage, MicroFiberAnalyzerColors.MutedText);
-    }
-
-    private void ShowEmptyMessage(string message, Color? color = null)
-    {
-        var empty = new RichTextLabel { HorizontalExpand = true };
-        empty.SetMessage(FormattedMessage.FromUnformatted(message), color);
-        AddChild(empty);
     }
 }

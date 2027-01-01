@@ -11,6 +11,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Power;
 using Content.Shared.SS220.Forensics;
+using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -184,6 +185,9 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         }
 
         if (user == null || TerminatingOrDeleted(user.Value))
+            return;
+
+        if (!IsCurrentOperator(ent.Owner, user.Value))
             return;
 
         if (!_ui.IsUiOpen(ent.Owner, MicroFiberAnalyzerUiKey.Key, user.Value))
@@ -412,8 +416,16 @@ public sealed partial class MicroFiberAnalyzerSystem : EntitySystem
         return _capsules.TryGetCapsule(ent.Owner, ent.Comp.SampleSlot, out capsule);
     }
 
+    private bool IsCurrentOperator(EntityUid uid, EntityUid actor)
+    {
+        return TryComp<ActivatableUIComponent>(uid, out var ui) && ui.CurrentSingleUser == actor;
+    }
+
     private bool CanAccess(Entity<MicroFiberAnalyzerComponent> ent, EntityUid actor)
     {
+        if (!IsCurrentOperator(ent.Owner, actor))
+            return false;
+
         if (!HasPower(ent))
             return false;
 

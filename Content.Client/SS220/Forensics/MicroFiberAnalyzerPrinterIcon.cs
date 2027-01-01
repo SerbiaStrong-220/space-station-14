@@ -8,7 +8,7 @@ using Robust.Shared.Maths;
 namespace Content.Client.SS220.Forensics;
 
 /// <summary>
-/// Draws a simple printer outline whose color indicates whether the analyzer has a linked copier.
+/// Draws a simple printer outline whose color indicates the state of the linked copier.
 /// </summary>
 public sealed class MicroFiberAnalyzerPrinterIcon : Control
 {

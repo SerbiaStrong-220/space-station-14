@@ -21,12 +21,10 @@ public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
     }
 
     /// <summary>
-    /// Creates one card for a pair of gloves, even when its appearance has changed.
+    /// Creates one row for a pair of gloves, even when its appearance has changed.
     /// </summary>
-    public MicroFiberAnalyzerSampleCard(IGrouping<string, GloveMicroFiberTrace> group, int number) : this()
+    public MicroFiberAnalyzerSampleCard(IGrouping<string, GloveMicroFiberTrace> group) : this()
     {
-        SampleNumber.Text = Loc.GetString("micro-fiber-analyzer-interface-glove-sample-number",
-            ("number", number));
         foreach (var trace in group)
         {
             Appearances.AddChild(new MicroFiberAnalyzerSampleAppearance(trace.Prototype, trace.DisplayName));
@@ -36,12 +34,10 @@ public sealed partial class MicroFiberAnalyzerSampleCard : PanelContainer
     }
 
     /// <summary>
-    /// Creates a numbered item sample card, preserving the source name recorded with the sample.
+    /// Creates an item sample row, preserving the source name recorded with the sample.
     /// </summary>
-    public MicroFiberAnalyzerSampleCard(StorageMicroFiberTrace sample, int number) : this()
+    public MicroFiberAnalyzerSampleCard(StorageMicroFiberTrace sample) : this()
     {
-        SampleNumber.Text = Loc.GetString("micro-fiber-analyzer-interface-storage-sample-number",
-            ("number", number));
         Appearances.AddChild(new MicroFiberAnalyzerSampleAppearance(sample.Prototype, sample.DisplayName));
         SetSampleCode(sample.Code);
     }

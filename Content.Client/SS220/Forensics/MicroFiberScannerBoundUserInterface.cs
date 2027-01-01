@@ -34,23 +34,21 @@ public sealed class MicroFiberScannerBoundUserInterface : BoundUserInterface
         _menu = this.CreateWindow<SimpleRadialMenu>();
         RadialMenuOptionBase[] options =
         [
-            CreateOption(MicroFiberScannerMode.SurfaceTraces, SurfaceModeIcon,
-                "micro-fiber-scanner-mode-surface", scanner.Mode),
-            CreateOption(MicroFiberScannerMode.OwnSample, OwnModeIcon,
-                "micro-fiber-scanner-mode-own", scanner.Mode),
+            CreateOption(MicroFiberScannerMode.SurfaceTraces, SurfaceModeIcon, scanner.Mode),
+            CreateOption(MicroFiberScannerMode.OwnSample, OwnModeIcon, scanner.Mode),
         ];
         _menu.SetButtons(options);
         _menu.OpenOverMouseScreenPosition();
     }
 
-    private RadialMenuOptionBase CreateOption(MicroFiberScannerMode mode, EntProtoId icon, LocId tooltip,
+    private RadialMenuOptionBase CreateOption(MicroFiberScannerMode mode, EntProtoId icon,
         MicroFiberScannerMode selectedMode)
     {
         var selected = mode == selectedMode;
         return new RadialMenuActionOption<MicroFiberScannerMode>(SelectMode, mode)
         {
             IconSpecifier = RadialMenuIconSpecifier.With(icon),
-            ToolTip = Loc.GetString(tooltip),
+            ToolTip = SharedMicroFiberScannerSystem.GetModeName(mode),
             BackgroundColor = selected ? SelectedOptionColor : null,
             HoverBackgroundColor = selected ? SelectedOptionHoverColor : null,
         };

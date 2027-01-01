@@ -20,7 +20,7 @@ public sealed partial class MicroFiberAnalyzerSampleAppearance : BoxContainer
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
-        SampleName.SetMessage(FormattedMessage.FromUnformatted(name), MicroFiberAnalyzerColors.Text);
+        SampleName.SetMessage(FormattedMessage.FromUnformatted(name));
         if (!_prototype.TryIndex(prototypeId, out var prototype))
             return;
 

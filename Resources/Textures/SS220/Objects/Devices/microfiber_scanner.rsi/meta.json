@@ -1,41 +1,41 @@
 {
-  "version": 1,
-  "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
-  "copyright": "Original microfiber scanner, capsule overlay, in-hand and belt sprites made with Codex for SS220 at the request of SkaldetSkaeg (GitHub).",
-  "size": {
-    "x": 32,
-    "y": 32
-  },
-  "states": [
-    {
-      "name": "icon"
+    "version": 1,
+    "license": "EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt",
+    "copyright": "Original microfiber scanner, capsule overlay, in-hand and belt sprites made with Codex for SS220 at the request of SkaldetSkaeg (GitHub).",
+    "size": {
+        "x": 32,
+        "y": 32
     },
-    {
-      "name": "capsule"
-    },
-    {
-      "name": "inhand-left",
-      "directions": 4
-    },
-    {
-      "name": "inhand-right",
-      "directions": 4
-    },
-    {
-      "name": "equipped-BELT",
-      "directions": 4
-    },
-    {
-      "name": "loaded-inhand-left",
-      "directions": 4
-    },
-    {
-      "name": "loaded-inhand-right",
-      "directions": 4
-    },
-    {
-      "name": "loaded-equipped-BELT",
-      "directions": 4
-    }
-  ]
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "capsule"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "equipped-BELT",
+            "directions": 4
+        },
+        {
+            "name": "loaded-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "loaded-inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "loaded-equipped-BELT",
+            "directions": 4
+        }
+    ]
 }

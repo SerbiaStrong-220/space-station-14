@@ -231,15 +231,14 @@ public sealed partial class MicroFiberAnalyzerComparisonControl : BoxContainer
     private void DisplayResults(List<IGrouping<string, GloveMicroFiberTrace>> gloveMatches,
         List<StorageMicroFiberTrace> storageMatches)
     {
+        ComparisonResults.VScroll = 0;
         ComparisonProfileCount.Text = Loc.GetString("micro-fiber-analyzer-interface-compare-profile-count",
             ("count", gloveMatches.Count));
         ComparisonStorageMicroFiberCount.Text = Loc.GetString(
             "micro-fiber-analyzer-interface-compare-storage-micro-fiber-count",
             ("count", storageMatches.Count));
-        ComparisonProfilesContainer.ShowGloveSamples(gloveMatches,
-            Loc.GetString("micro-fiber-analyzer-interface-compare-no-profiles"));
-        ComparisonStorageMicroFibersContainer.ShowStorageSamples(storageMatches,
-            Loc.GetString("micro-fiber-analyzer-interface-compare-no-storage-micro-fibers"));
+        ComparisonProfilesContainer.ShowGloveSamples(gloveMatches);
+        ComparisonStorageMicroFibersContainer.ShowStorageSamples(storageMatches);
         UpdateView();
         OnResultChanged?.Invoke();
     }
