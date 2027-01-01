@@ -30,4 +30,5 @@
   recipes:
   - OreProcessorIndustrialMachineCircuitboard
   - CargoTelepadMachineCircuitboard
+  - QuantumPadMachineCircuitboard #SS220-quantum-pad
   - ShuttleGunKineticCircuitboard
