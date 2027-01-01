@@ -9,8 +9,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockBooze
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_booze # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockBooze
   container:
     entity: WrappedParcel
@@ -22,8 +22,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockChefvend
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_chef # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockChefvend
   container:
     entity: WrappedParcel
@@ -35,8 +35,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockClothes
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_clothes # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockClothes
   container:
     entity: WrappedParcel
@@ -48,8 +48,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockAutoDrobe
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_costume # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockCostumes
   container:
     entity: WrappedParcel
@@ -61,8 +61,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockDinnerware
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_dinner # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockDinnerware
   container:
     entity: WrappedParcel
@@ -74,8 +74,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockCondimentStation
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_condiment # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockCondimentStation
   container:
     entity: WrappedParcel
@@ -87,8 +87,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockEngineering
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_engi # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockEngineeringFilled
   cost: 3200
   category: cargoproduct-category-name-engineering
@@ -97,8 +97,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockGames
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_games # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockGames
   container:
     entity: WrappedParcel
@@ -110,8 +110,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockHotDrinks
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_joe # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockHotDrinks
   container:
     entity: WrappedParcel
@@ -123,8 +123,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockMedical
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_medical # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockMedicalFilled
   cost: 1750
   category: cargoproduct-category-name-medical
@@ -133,8 +133,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockChemVend
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_medical # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockChemVendFilled
   cost: 3820
   category: cargoproduct-category-name-medical
@@ -143,8 +143,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockNutriMax
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_plant # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockNutriMaxFilled
   cost: 2400
   category: cargoproduct-category-name-hydroponics
@@ -153,8 +153,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockPTech
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_ptech # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockPTech
   container:
     entity: WrappedParcel
@@ -166,8 +166,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockRobustSoftdrinks
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_cola # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockRobustSoftdrinks
   container:
     entity: WrappedParcel
@@ -179,8 +179,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockSalvageEquipment
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_salvage # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockSalvageEquipment
   container:
     entity: WrappedParcel
@@ -192,8 +192,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockSecTech
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_sec # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockSecTechFilled
   cost: 2200
   category: cargoproduct-category-name-security
@@ -202,8 +202,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockSeeds
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_plant # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockSeedsFilled
   cost: 4095 # SS220 Cargo fix
   category: cargoproduct-category-name-hydroponics
@@ -212,8 +212,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockSmokes
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_smoke # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockSmokes
   container:
     entity: WrappedParcel
@@ -225,8 +225,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockVendomat
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_parts # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockVendomat
   container:
     entity: WrappedParcel
@@ -238,8 +238,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockRobotics
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_robotics # SS220-port-vendor-restock-resprites
   product: CrateVendingMachineRestockRoboticsFilled
   cost: 1600
   category: cargoproduct-category-name-science
@@ -248,8 +248,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockTankDispenser
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_tanks # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockTankDispenser
   container:
     entity: WrappedParcel
@@ -261,8 +261,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockHappyHonk
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_honk # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockHappyHonk
   container:
     entity: WrappedParcel
@@ -274,8 +274,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockGetmoreChocolateCorp
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_snack # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockGetmoreChocolateCorp
   container:
     entity: WrappedParcel
@@ -287,8 +287,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockChang
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_chinese # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockChang
   container:
     entity: WrappedParcel
@@ -300,8 +300,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockDiscountDans
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_discount # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockDiscountDans
   container:
     entity: WrappedParcel
@@ -313,8 +313,8 @@
 - type: cargoProduct
   id: CrateVendingMachineRestockDonut
   icon:
-    sprite: Objects/Specific/Service/vending_machine_restock.rsi
-    state: base
+    sprite: SS220/Objects/Specific/Service/vending_machine_restock.rsi # SS220-port-vendor-restock-resprites
+    state: refill_donuts # SS220-port-vendor-restock-resprites
   product: VendingMachineRestockDonut
   container:
     entity: WrappedParcel
