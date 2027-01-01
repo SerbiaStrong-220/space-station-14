@@ -224,7 +224,7 @@ namespace Content.Server.GameTicking
                 }
             }
 
-            RaiseNetworkEvent(new TickerJoinGameEvent(), session.Channel);
+            RaiseNetworkEvent(new TickerJoinGameEvent(RunLevel == GameRunLevel.PostRound), session.Channel); //SS220-critical-heartbeat
         }
 
         private void PlayerJoinLobby(ICommonSession session)
