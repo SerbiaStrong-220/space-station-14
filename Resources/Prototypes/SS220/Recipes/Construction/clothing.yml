@@ -7,3 +7,123 @@
   targetNode: hat
   category: construction-category-clothing
   objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeil
+  graph: ClothingEyesTajaranVeil
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisor
+  graph: ClothingEyesTajaranVisor
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorC
+  graph: ClothingEyesTajaranVisorC
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorF
+  graph: ClothingEyesTajaranVisorF
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorG
+  graph: ClothingEyesTajaranVisorG
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeilMedical
+  graph: ClothingEyesTajaranVeilMedical
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorMedical
+  graph: ClothingEyesTajaranVisorMedical
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeilSecurity
+  graph: ClothingEyesTajaranVeilSecurity
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorSecurity
+  graph: ClothingEyesTajaranVisorSecurity
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeilEngineering
+  graph: ClothingEyesTajaranVeilEngineering
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorEngineering
+  graph: ClothingEyesTajaranVisorEngineering
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeilScience
+  graph: ClothingEyesTajaranVeilScience
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorScience
+  graph: ClothingEyesTajaranVisorScience
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVeilDiagnostic
+  graph: ClothingEyesTajaranVeilDiagnostic
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item
+
+- type: construction
+  id: ClothingEyesTajaranVisorDiagnostic
+  graph: ClothingEyesTajaranVisorDiagnostic
+  startNode: start
+  targetNode: eyewear
+  category: construction-category-clothing
+  objectType: Item

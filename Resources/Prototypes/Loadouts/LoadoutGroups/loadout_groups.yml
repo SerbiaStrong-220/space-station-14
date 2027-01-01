@@ -113,6 +113,13 @@
   - GlassesJamjar
   - GlassesJensen
   - GlassesCyber #SS220-Two Floppa Iteration
+  # SS220-port-tajaran-eyewear begin
+  - TajaranVeil
+  - TajaranVisor
+  - TajaranVisorC
+  - TajaranVisorF
+  - TajaranVisorG
+  # SS220-port-tajaran-eyewear end
 
 - type: loadoutGroup
   id: GroupTankHarness

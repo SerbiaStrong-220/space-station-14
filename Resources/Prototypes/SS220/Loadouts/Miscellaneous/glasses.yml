@@ -1,0 +1,44 @@
+- type: loadout
+  id: TajaranVeil
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Tajaran
+  equipment:
+    eyes: ClothingEyesTajaranVeil
+
+- type: loadout
+  id: TajaranVisor
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Tajaran
+  equipment:
+    eyes: ClothingEyesTajaranVisor
+
+- type: loadout
+  id: TajaranVisorC
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Tajaran
+  equipment:
+    eyes: ClothingEyesTajaranVisorC
+
+- type: loadout
+  id: TajaranVisorF
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Tajaran
+  equipment:
+    eyes: ClothingEyesTajaranVisorF
+
+- type: loadout
+  id: TajaranVisorG
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Tajaran
+  equipment:
+    eyes: ClothingEyesTajaranVisorG

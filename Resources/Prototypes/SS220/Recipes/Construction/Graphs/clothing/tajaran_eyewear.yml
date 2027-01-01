@@ -1,0 +1,334 @@
+- type: constructionGraph
+  id: ClothingEyesTajaranVeil
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - material: Cloth
+        amount: 1
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 1
+  - node: eyewear
+    entity: ClothingEyesTajaranVeil
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisor
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - material: Glass
+        amount: 1
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 1
+  - node: eyewear
+    entity: ClothingEyesTajaranVisor
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorC
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - material: Glass
+        amount: 1
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 1
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorC
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorF
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - material: Glass
+        amount: 1
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 1
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorF
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorG
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - material: Glass
+        amount: 1
+        doAfter: 2
+      - material: Steel
+        amount: 1
+        doAfter: 1
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorG
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVeilMedical
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVeil
+        name: construction-graph-clothingeyestajaranveil
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudMedical
+        name: construction-graph-clothingeyeshudmedical
+        icon:
+          sprite: Clothing/Eyes/Hud/med.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVeilMedical
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorMedical
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVisor
+        name: construction-graph-clothingeyestajaranvisor
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudMedical
+        name: construction-graph-clothingeyeshudmedical
+        icon:
+          sprite: Clothing/Eyes/Hud/med.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorMedical
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVeilSecurity
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVeil
+        name: construction-graph-clothingeyestajaranveil
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudSecurity
+        name: construction-graph-clothingeyeshudsecurity
+        icon:
+          sprite: Clothing/Eyes/Hud/sec.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVeilSecurity
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorSecurity
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVisor
+        name: construction-graph-clothingeyestajaranvisor
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudSecurity
+        name: construction-graph-clothingeyeshudsecurity
+        icon:
+          sprite: Clothing/Eyes/Hud/sec.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorSecurity
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVeilEngineering
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVeil
+        name: construction-graph-clothingeyestajaranveil
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesGlassesMeson
+        name: construction-graph-clothingeyesglassesmeson
+        icon:
+          sprite: Clothing/Eyes/Glasses/meson.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVeilEngineering
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorEngineering
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVisor
+        name: construction-graph-clothingeyestajaranvisor
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesGlassesMeson
+        name: construction-graph-clothingeyesglassesmeson
+        icon:
+          sprite: Clothing/Eyes/Glasses/meson.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorEngineering
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVeilScience
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVeil
+        name: construction-graph-clothingeyestajaranveil
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesGlassesChemical
+        name: construction-graph-clothingeyesglasseschemical
+        icon:
+          sprite: Clothing/Eyes/Glasses/science.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVeilScience
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorScience
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVisor
+        name: construction-graph-clothingeyestajaranvisor
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesGlassesChemical
+        name: construction-graph-clothingeyesglasseschemical
+        icon:
+          sprite: Clothing/Eyes/Glasses/science.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorScience
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVeilDiagnostic
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVeil
+        name: construction-graph-clothingeyestajaranveil
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudDiagnostic
+        name: construction-graph-clothingeyeshuddiagnostic
+        icon:
+          sprite: Clothing/Eyes/Hud/diag.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVeilDiagnostic
+
+- type: constructionGraph
+  id: ClothingEyesTajaranVisorDiagnostic
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: eyewear
+      steps:
+      - prototype: ClothingEyesTajaranVisor
+        name: construction-graph-clothingeyestajaranvisor
+        icon:
+          sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+          state: icon
+        doAfter: 1
+      - prototype: ClothingEyesHudDiagnostic
+        name: construction-graph-clothingeyeshuddiagnostic
+        icon:
+          sprite: Clothing/Eyes/Hud/diag.rsi
+          state: icon
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+  - node: eyewear
+    entity: ClothingEyesTajaranVisorDiagnostic

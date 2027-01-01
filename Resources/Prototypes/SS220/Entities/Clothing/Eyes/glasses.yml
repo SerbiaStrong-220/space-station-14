@@ -239,3 +239,260 @@
     nameEntries:
     - [SyndicateAgentKnowledge, null]
     - [ServiceActorKnowledge, null]
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVeil
+  name: tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeil
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil.rsi
+  - type: VisionCorrection
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisor
+  name: tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisor
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor.rsi
+  - type: VisionCorrection
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisorC
+  name: tajaran visor C
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorC
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorc.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorc.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorc.rsi
+  - type: VisionCorrection
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisorF
+  name: tajaran visor F
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorF
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorf.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorf.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorf.rsi
+  - type: VisionCorrection
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisorG
+  name: tajaran visor G
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorG
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorg.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorg.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visorg.rsi
+  - type: VisionCorrection
+
+- type: entity
+  parent: ClothingEyesHudMedical
+  id: ClothingEyesTajaranVeilMedical
+  name: medical tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeilMedical
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_medical.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_medical.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_medical.rsi
+
+- type: entity
+  parent: ClothingEyesHudMedical
+  id: ClothingEyesTajaranVisorMedical
+  name: medical tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorMedical
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_medical.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_medical.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_medical.rsi
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: ClothingEyesTajaranVeilSecurity
+  name: security tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeilSecurity
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_security.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_security.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_security.rsi
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: ClothingEyesTajaranVisorSecurity
+  name: security tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorSecurity
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_security.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_security.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_security.rsi
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVeilEngineering
+  name: engineering tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeilEngineering
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_engineering.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_engineering.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_engineering.rsi
+  - type: EyeProtection
+  - type: IdentityBlocker
+    coverage: EYES
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisorEngineering
+  name: engineering tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorEngineering
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_engineering.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_engineering.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_engineering.rsi
+  - type: EyeProtection
+  - type: IdentityBlocker
+    coverage: EYES
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVeilScience
+  name: chemical tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeilScience
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_science.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_science.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_science.rsi
+  - type: SolutionScanner
+  - type: IdentityBlocker
+    coverage: EYES
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesTajaranVisorScience
+  name: chemical tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorScience
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_science.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_science.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_science.rsi
+  - type: SolutionScanner
+  - type: IdentityBlocker
+    coverage: EYES
+
+- type: entity
+  parent: ClothingEyesHudDiagnostic
+  id: ClothingEyesTajaranVeilDiagnostic
+  name: diagnostic tajaran veil
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVeilDiagnostic
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_diagnostic.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_diagnostic.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_veil_diagnostic.rsi
+
+- type: entity
+  parent: ClothingEyesHudDiagnostic
+  id: ClothingEyesTajaranVisorDiagnostic
+  name: diagnostic tajaran visor
+  description: Adomian eyewear.
+  components:
+  - type: Construction
+    graph: ClothingEyesTajaranVisorDiagnostic
+    node: eyewear
+  - type: Sprite
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_diagnostic.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_diagnostic.rsi
+  - type: Item
+    sprite: SS220/Clothing/Eyes/Glasses/tajaran_visor_diagnostic.rsi
