@@ -13,7 +13,11 @@ field-shield-provider-cant-equip-when-you-already-have-one = Вы не може�
 field-shield-provider-cant-unequip-when-emped = Электроника снаряжения не реагирует, оно не может быть снято!
 
 ent-ActionTogglePersonalShield = Переключить персональный щит
-    .desc = Перенаправляет питание на эммитор.
+    .desc = Перенаправляет питание на эмиттер.
 
 field-shield-provider-on = Щит наполняются энергией
 field-shield-provider-off = Щит отключается...
+
+field-shield-set-mode = Переключить щит в режим { $mode }
+field-shield-mode-any = отражения любых атак
+field-shield-mode-high = отражения мощных атак

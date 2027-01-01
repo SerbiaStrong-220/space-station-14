@@ -714,6 +714,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: red
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#D82000"
       radius: 1
@@ -787,6 +793,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: red
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#D82000"
       radius: 1
@@ -850,6 +862,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: red
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#D82000"
       radius: 1
@@ -919,6 +937,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: red
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#D82000"
       radius: 1
@@ -989,6 +1013,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: red
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#D82000"
       radius: 1.5
@@ -1191,6 +1221,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: blue
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#0061d8"
       radius: 1
@@ -1264,6 +1300,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: blue
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#0061d8"
       radius: 1
@@ -1299,6 +1341,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: blue
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#0061d8"
       radius: 1
@@ -1433,6 +1481,12 @@
       shieldSprite:
         sprite: SS220/Effects/field_shield.rsi
         state: blue
+      damageThreshold: 7 #SS220-field-shield-modes
+    #SS220-field-shield-modes begin
+    modes:
+      field-shield-mode-any: 7
+      field-shield-mode-high: 40
+    #SS220-field-shield-modes end
     lightData:
       color: "#0061d8"
       radius: 1
