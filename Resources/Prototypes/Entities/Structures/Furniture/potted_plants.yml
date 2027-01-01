@@ -36,6 +36,14 @@
       stash: !type:ContainerSlot {}
   - type: Pullable
   - type: MultiHandedItem
+  # SS220-port-potted-plant-sounds begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: PottedPlantPickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: PottedPlantDrop
+  # SS220-port-potted-plant-sounds end
   - type: Item
     sprite: SS220/Structures/Furniture/PottedPlants/potted_plants.rsi #SS220 Resprite
     size: Huge
