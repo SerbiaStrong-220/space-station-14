@@ -248,27 +248,16 @@ public abstract partial class SharedGrabSystem : EntitySystem
 
     private void OnGrabbableShutdown(Entity<GrabbableComponent> grabbable, ref ComponentShutdown ev)
     {
-        var comp = grabbable.Comp;
-
-        if (!comp.Grabbed)
+        if (grabbable.Comp.GrabbedBy is not { } grabber)
             return;
 
-        var grabber = comp.GrabbedBy.Value;
         _grabberQuery.TryComp(grabber, out var grabberComp);
-
-        ClearJoints((grabber, grabberComp), (grabbable, grabbable.Comp));
+        BreakGrabRelation((grabber, grabberComp), (grabbable.Owner, grabbable.Comp), showPopup: false);
     }
 
     private void OnGrabberShutdown(Entity<GrabberComponent> grabber, ref ComponentShutdown ev)
     {
-        var comp = grabber.Comp;
-
-        if (comp.Grabbing is not { } grabbable)
-            return;
-
-        _grabbableQuery.TryComp(grabbable, out var grabbableComp);
-
-        ClearJoints((grabber, grabber.Comp), (grabbable, grabbableComp));
+        BreakGrabFromGrabber(grabber);
     }
 
     private void OnGrabberContainerInsert(Entity<GrabberComponent> grabber, ref EntGotInsertedIntoContainerMessage args)
@@ -391,36 +380,111 @@ public abstract partial class SharedGrabSystem : EntitySystem
 
     public void BreakGrab(Entity<GrabbableComponent?> grabbable)
     {
+        if (_timing.ApplyingState || !_grabbableQuery.Resolve(grabbable, ref grabbable.Comp) ||
+            grabbable.Comp.GrabbedBy is not { } grabber)
+        {
+            return;
+        }
+
+        _grabberQuery.TryComp(grabber, out var grabberComp);
+        BreakGrabRelation((grabber, grabberComp), grabbable, showPopup: true);
+    }
+
+    /// <summary>Releases the grab even if the target or its component has already disappeared.</summary>
+    protected void BreakGrabFromGrabber(Entity<GrabberComponent> grabber)
+    {
+        if (grabber.Comp.Grabbing is not { } grabbable)
+        {
+            SetGrabCorrectionActive(grabber, false);
+            return;
+        }
+
+        _grabbableQuery.TryComp(grabbable, out var grabbableComp);
+        BreakGrabRelation((grabber.Owner, grabber.Comp), (grabbable, grabbableComp), showPopup: false);
+    }
+
+    private void BreakGrabRelation(Entity<GrabberComponent?> grabber, Entity<GrabbableComponent?> grabbable, bool showPopup)
+    {
+        // Do not change a replacement component or a valid, unrelated grab.
+        if (grabber.Comp?.Grabbing != grabbable.Owner)
+            grabber = (grabber.Owner, null);
+        if (grabbable.Comp?.GrabbedBy != grabber.Owner)
+            grabbable = (grabbable.Owner, null);
+
+        if (grabber.Comp == null && grabbable.Comp == null)
+            return;
+
+        // During client state application keep the authoritative links and stage untouched.
         if (_timing.ApplyingState)
+        {
+            ClearJoints(grabber, grabbable);
             return;
+        }
 
-        if (!_grabbableQuery.Resolve(grabbable, ref grabbable.Comp))
-            return;
+        var oldStage = grabbable.Comp?.GrabStage ?? GrabStage.None;
 
-        if (grabbable.Comp.GrabbedBy is not { } grabber)
-            return;
+        // Clear ownership before removing joints or virtual items and before raising events:
+        // their callbacks may try to break the same grab again.
+        if (grabber.Comp is { } grabberComp)
+        {
+            grabberComp.Grabbing = null;
+            SetGrabCorrectionActive(grabber, false);
+            if (!TerminatingOrDeleted(grabber))
+                Dirty(grabber.Owner, grabberComp);
+        }
 
-        if (!_grabberQuery.TryComp(grabber, out var grabberComp))
-            return;
+        if (grabbable.Comp is { } grabbableComp)
+            grabbableComp.GrabbedBy = null;
 
-        ChangeGrabStage((grabber, grabberComp), (grabbable, grabbable.Comp), GrabStage.None);
+        var liveGrabber = grabber.Comp != null && !TerminatingOrDeleted(grabber);
+        var liveGrabbable = grabbable.Comp != null && !TerminatingOrDeleted(grabbable);
 
-        grabberComp.Grabbing = null;
-        Dirty(grabber, grabberComp);
+        ClearJoints(grabber, grabbable);
 
-        grabbable.Comp.GrabbedBy = null;
-        Dirty(grabbable);
+        if (liveGrabber && liveGrabbable)
+        {
+            ChangeGrabStage((grabber.Owner, grabber.Comp!), (grabbable.Owner, grabbable.Comp!), GrabStage.None);
+        }
+        else
+        {
+            // A shutdown may leave only one participant. Restore that survivor without
+            // resolving or broadcasting events to the deleted endpoint.
+            var ev = new GrabStageChangeEvent(grabber, grabbable, oldStage, GrabStage.None);
+            if (liveGrabber)
+            {
+                RaiseLocalEvent(grabber, ev);
+                _movementSpeed.RefreshMovementSpeedModifiers(grabber);
+                UpdateAlertFor(grabber, grabber.Comp!.Alert, GrabStage.None, false);
+            }
 
-        // TODO SS220 This shouldn't be handled here
-        if (_mobState.IsIncapacitated(grabbable))
-            _standing.Down(grabbable);
+            if (grabbable.Comp is { } targetComp)
+            {
+                targetComp.GrabStage = GrabStage.None;
+                if (liveGrabbable)
+                {
+                    Dirty(grabbable.Owner, targetComp);
+                    RefreshGrabResistance((grabbable.Owner, targetComp));
+                    RaiseLocalEvent(grabbable, ev);
+                    _blocker.UpdateCanMove(grabbable);
+                    UpdateAlertFor(grabbable, targetComp.Alert, GrabStage.None, true);
+                }
+            }
+        }
 
-        ClearJoints((grabber, grabberComp), grabbable);
+        if (!TerminatingOrDeleted(grabbable))
+        {
+            // TODO SS220 This shouldn't be handled here
+            if (liveGrabbable && _mobState.IsIncapacitated(grabbable))
+                _standing.Down(grabbable);
 
-        _popup.PopupPredicted(Loc.GetString(grabbable.Comp.BreakFreePopup, ("grabbable", MetaData(grabbable).EntityName)), grabbable, null); // cannot be predicted but if somehow BreakGrab will be called at the client side we'll ensure nothing wrong happens
+            if (showPopup && liveGrabber && liveGrabbable)
+                _popup.PopupPredicted(Loc.GetString(grabbable.Comp!.BreakFreePopup, ("grabbable", MetaData(grabbable).EntityName)), grabbable, null);
 
-        _virtualItem.DeleteInHandsMatching(grabber, grabbable);
-        _virtualItem.DeleteInHandsMatching(grabbable, grabber);
+            _virtualItem.DeleteInHandsMatching(grabbable, grabber);
+        }
+
+        if (!TerminatingOrDeleted(grabber))
+            _virtualItem.DeleteInHandsMatching(grabber, grabbable);
     }
 
     public bool IsGrabbed(Entity<GrabbableComponent?> grabbable)
@@ -459,6 +523,7 @@ public abstract partial class SharedGrabSystem : EntitySystem
         }
         grabber.Comp.Grabbing = grabbable;
         grabbable.Comp.GrabbedBy = grabber;
+        SetGrabCorrectionActive(grabber, true);
 
         PlaceGrabbable(grabber, grabbable);
         // Create the joint
@@ -495,6 +560,12 @@ public abstract partial class SharedGrabSystem : EntitySystem
     #endregion
 
     #region Private API
+    /// <summary>
+    /// Notify the server when a grab starts, ends, or the grabber component shuts down.
+    /// The client does not perform continuous position correction.
+    /// </summary>
+    protected virtual void SetGrabCorrectionActive(EntityUid grabber, bool active) { }
+
     /// <summary>
     /// Position victim in front of grabber
     /// </summary>
@@ -554,30 +625,30 @@ public abstract partial class SharedGrabSystem : EntitySystem
         return ev.Delay;
     }
 
-    /// <summary>
-    /// NOTE: Doesn't resolves null components on entities
-    /// </summary>
+    /// <summary>Clears joint IDs without requiring either endpoint component to still exist.</summary>
     private void ClearJoints(Entity<GrabberComponent?> grabber, Entity<GrabbableComponent?> grabbable)
     {
-        if (grabbable.Comp?.GrabJointId != null)
+        var grabberJoint = grabber.Comp?.GrabJointId;
+        var grabbableJoint = grabbable.Comp?.GrabJointId;
+
+        if (grabber.Comp is { } grabberComp)
         {
-            DebugTools.Assert(grabbable.Comp.GrabJointId == grabber.Comp?.GrabJointId);
-
-            _joints.RemoveJoint(grabbable, grabbable.Comp.GrabJointId);
-            grabbable.Comp.GrabJointId = null;
-
-            if (grabber.Comp != null)
-                grabber.Comp.GrabJointId = null;
+            grabberComp.GrabJointId = null;
+            if (!TerminatingOrDeleted(grabber))
+                Dirty(grabber.Owner, grabberComp);
         }
 
-        if (grabber.Comp?.GrabJointId != null) // in most cases joint should be cleaned up in block above, but to ensure nothing is broken
+        if (grabbable.Comp is { } grabbableComp)
         {
-            _joints.RemoveJoint(grabber, grabber.Comp.GrabJointId);
-            grabber.Comp.GrabJointId = null;
+            grabbableComp.GrabJointId = null;
+            if (!TerminatingOrDeleted(grabbable))
+                Dirty(grabbable.Owner, grabbableComp);
         }
 
-        Dirty(grabbable);
-        Dirty(grabber);
+        if (grabberJoint != null)
+            _joints.RemoveJoint(grabber, grabberJoint);
+        if (grabbableJoint != null)
+            _joints.RemoveJoint(grabbable, grabbableJoint);
     }
     #endregion
 }
