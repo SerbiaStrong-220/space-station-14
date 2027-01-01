@@ -1,0 +1,10 @@
+- files: [gauze_rip1.ogg, gauze_rip2.ogg, gauze_rip3.ogg, gauze_rip4.ogg]
+  license: CC0-1.0
+  copyright: altfuture
+  source: https://freesound.org/people/altfuture/sounds/174627/
+
+- files: [suture_snip.ogg]
+  license: CC-BY-4.0
+  copyright: Aesterial-Arts, Scissor Snip 2
+  source: https://freesound.org/s/633925/
+# SS220: suture_snip.ogg converted to mono.

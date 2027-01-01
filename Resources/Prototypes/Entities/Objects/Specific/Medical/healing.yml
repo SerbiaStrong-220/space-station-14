@@ -189,7 +189,7 @@
         volume: 1.0
         variation: 0.125
     healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
+      path: /Audio/SS220/Items/Medical/suture_snip.ogg # SS220-port-treatment-sounds
       params:
         volume: 1.0
         variation: 0.125
@@ -328,7 +328,7 @@
         volume: 1.0
         variation: 0.125
     healingEndSound:
-      path: "/Audio/Items/Medical/brutepack_end.ogg"
+      collection: GauzeRip # SS220-port-treatment-sounds
       params:
         volume: 1.0
         variation: 0.125
