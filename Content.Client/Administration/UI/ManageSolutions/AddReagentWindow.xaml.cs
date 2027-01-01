@@ -18,7 +18,7 @@ namespace Content.Client.Administration.UI.ManageSolutions
         [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
         [Dependency] private readonly IClientConsoleHost _consoleHost = default!;
 
-        private readonly NetEntity _targetEntity;
+        private NetEntity _targetEntity; //SS220-paint-all-red
         private string _targetSolution;
         private ReagentPrototype? _selectedReagent;
 

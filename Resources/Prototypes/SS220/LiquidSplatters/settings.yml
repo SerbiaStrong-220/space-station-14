@@ -1,0 +1,36 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: liquidSplattersSettings
+  id: LiquidSplattersSettingsDefault
+  clothingSolutionScale: 0.15
+  damageSolutionScale: 0.3
+  minSplatterDamage: 1
+  absorbentSecondsPerUnit: 0.4
+  needleBloodAmount: 0.5
+  puddleStepFraction: 0.02
+  puddleStepMaxAmount: 1.5
+  puddleStepMinAmount: 0.25
+  puddleCrawlMultiplier: 2
+  puddleWalkSlots:
+  - shoes
+  puddleCrawlSlots:
+  - outerClothing
+  - jumpsuit
+  - mask
+  - head
+  - belt
+  clothingSlotChances:
+    outerClothing: 0.5
+    jumpsuit: 0.7
+    gloves: 0.9
+    head: 0.5
+    mask: 0.9
+    shoes: 0.2
+    neck: 0.5
+    belt: 0.3
+  cleaningReagentsEffectiveness:
+    SpaceCleaner: 1
+    SoapReagent: 0.5
+    Water: 0.25
+  rinsingReagents:
+  - Water

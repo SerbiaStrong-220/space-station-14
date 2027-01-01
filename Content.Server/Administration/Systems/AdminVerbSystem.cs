@@ -8,6 +8,7 @@ using Content.Server.Mind;
 using Content.Server.Prayer;
 using Content.Server.Silicons.Laws;
 using Content.Server.Station.Systems;
+using Content.Server.SS220.LiquidSplatters;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Systems;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -73,6 +74,7 @@ namespace Content.Server.Administration.Systems
         [Dependency] private readonly SiliconLawSystem _siliconLawSystem = default!;
         [Dependency] private readonly SharedBuckleSystem _buckle = default!;
         [Dependency] private readonly SharedFlatpackSystem _flatpack = default!;
+        [Dependency] private readonly LiquidSplattersSystem _liquidSplatters = default!; //SS220-paint-all-red
 
 
         private readonly Dictionary<ICommonSession, List<EditSolutionsEui>> _openSolutionUis = new();
@@ -692,8 +694,11 @@ namespace Content.Server.Administration.Systems
             {
                 foreach (var eui in list)
                 {
-                    if (eui.Target == entity.Owner)
+                    //SS220-paint-all-red begin
+                    // Splatters of worn items are listed in the wearer's editor
+                    if (eui.Target == entity.Owner || _liquidSplatters.IsWornSplatterSolution(entity.Owner, args.SolutionId, eui.Target))
                         eui.StateDirty();
+                    //SS220-paint-all-red end
                 }
             }
         }
