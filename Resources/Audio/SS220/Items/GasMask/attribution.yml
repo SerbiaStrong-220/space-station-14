@@ -8,3 +8,8 @@
   license: "CC-BY-SA"
   copyright: "made by grungussuss"
   source: "https://github.com/ss220club/BandaStation/commit/a3ada68c409931be66795e3f5830382940aec9b6"
+
+- files: [gas_mask_equip1.ogg, gas_mask_equip2.ogg, gas_mask_equip3.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93539
