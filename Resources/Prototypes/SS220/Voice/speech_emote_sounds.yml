@@ -248,3 +248,13 @@
       collection: Hew
     Honk:
       collection: BikeHorn
+
+- type: emoteSounds
+  id: Geras
+  params:
+    variation: 0.125
+  sounds:
+    Squish:
+      collection: Squishes
+    Bubbles:
+      collection: SlimeBubbles
