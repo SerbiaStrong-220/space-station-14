@@ -90,8 +90,13 @@ public sealed partial class PolymorphSystem : EntitySystem
             //SS220-cult-hotfix-23-start #3988
             if (TryComp<PolymorphTimerComponent>(uid, out var timerComp) && comp.Configuration.Duration != null)
             {
-                timerComp.AlertTime = (int)(comp.Configuration.Duration - comp.Time);
-                Dirty(uid, timerComp);
+                // Synchronize only changed timer digits.
+                var remaining = (int)(comp.Configuration.Duration - comp.Time);
+                if (timerComp.AlertTime != remaining)
+                {
+                    timerComp.AlertTime = remaining;
+                    Dirty(uid, timerComp);
+                }
 
                 _alerts.ShowAlert(uid, timerComp.PolymorphTimerAlert);
             }
