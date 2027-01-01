@@ -119,6 +119,10 @@ public sealed class DamageContactsSystem : EntitySystem
     private void OnMove(Entity<DamagedByContactComponent> ent, ref MoveEvent args)
     {
         var (uid, component) = ent;
+        // Only track movement when it affects damage timing.
+        if (component.StandStillTime <= TimeSpan.Zero || component.LastMovement == _timing.CurTime)
+            return;
+
         component.LastMovement = _timing.CurTime;
         Dirty(uid, component);
     }
