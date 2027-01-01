@@ -1,0 +1,37 @@
+- type: entity
+  parent: HydroponicsTrayEmpty
+  id: HydroponicsTrayClassic
+  name: hydroponics tray with classic indicators
+  suffix: Empty
+  components:
+  - type: Sprite
+    layers:
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-tray
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-health
+        map: [health_alert]
+        shader: unshaded
+        visible: false
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-water
+        map: [water_alert]
+        shader: unshaded
+        visible: false
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-nutrition
+        map: [nutri_alert]
+        shader: unshaded
+        visible: false
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-alert
+        map: [undefined_alert]
+        shader: unshaded
+        visible: false
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: classic-harvest
+        map: [harvest_alert]
+        shader: unshaded
+        visible: false
+  - type: Machine
+    board: HydroponicsTrayClassicMachineCircuitboard

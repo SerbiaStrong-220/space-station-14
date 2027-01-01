@@ -20,30 +20,37 @@
         - BulletImpassable
   - type: Anchorable
   - type: Pullable
+  # SS220-port-hydroponics-tray begin
   - type: Sprite
     layers:
-      - sprite: Structures/Hydroponics/containers.rsi
-        state: hydrotray3
-      - sprite: Structures/Hydroponics/overlays.rsi
-        state: lowhealth3
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-tray
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-health
         map: [ "health_alert" ]
+        shader: unshaded
         visible: false
-      - sprite: Structures/Hydroponics/overlays.rsi
-        state: lowwater3
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-water
         map: [ "water_alert" ]
+        shader: unshaded
         visible: false
-      - sprite: Structures/Hydroponics/overlays.rsi
-        state: lownutri3
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-nutrition
         map: [ "nutri_alert" ]
+        shader: unshaded
         visible: false
-      - sprite: Structures/Hydroponics/overlays.rsi
-        state: alert3
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-alert
         map: [ "undefined_alert" ]
+        shader: unshaded
         visible: false
-      - sprite: Structures/Hydroponics/overlays.rsi
-        state: harvest3
+      - sprite: SS220/Structures/Hydroponics/tray.rsi
+        state: modern-harvest
         map: [ "harvest_alert" ]
+        shader: unshaded
         visible: false
+  # SS220-port-hydroponics-tray end
   - type: Appearance
   - type: GenericVisualizer
     visuals:

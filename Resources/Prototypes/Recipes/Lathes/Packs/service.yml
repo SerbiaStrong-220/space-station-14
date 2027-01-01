@@ -65,6 +65,7 @@
   - BiofabricatorMachineCircuitboard
   - FatExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard # roundstart gear being unlocked roundstart when
+  - HydroponicsTrayClassicMachineCircuitboard # SS220-port-hydroponics-tray
   - SeedExtractorMachineCircuitboard # ^
   - MassMediaCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard

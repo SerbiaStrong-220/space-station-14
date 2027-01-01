@@ -12,3 +12,6 @@ ent-KitchenElectricGrillAdvancedCircuitboard = продвинутый элект
     .desc = Печатная плата для продвинутого электрогриля.
 ent-FoodProcessorMachineCircuitboard = кухонный комбайн (машинная плата)
     .desc = Печатная плата для кухонного комбайна.
+
+ent-HydroponicsTrayClassicMachineCircuitboard = плата гидропонного лотка с классическими индикаторами
+    .desc = { ent-HydroponicsTrayMachineCircuitboard.desc }
