@@ -24,4 +24,6 @@ public sealed partial class NPCUseActionOnTargetComponent : Component
 
     [DataField]
     public EntityUid? ActionEnt;
+
+    public TimeSpan NextFailedAttempt; //SS220-actions-refactor
 }

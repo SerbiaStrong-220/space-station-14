@@ -20,8 +20,10 @@
   parent: BaseEntitySpellAction
   id: BaseSmiteAction
   components:
-  - type: Magic
-    requiresClothes: true
+  #SS220-actions-refactor begin
+  - type: ActionRequirements
+    requiresWizardClothes: true
+  #SS220-actions-refactor end
 
 - type: entity
   parent: BaseSmiteAction
@@ -39,16 +41,16 @@
     event: !type:SmiteSpellEvent
   - type: SpeakOnAction
     sentence: action-speech-spell-smite
-  - type: Magic
-    requiresClothes: true
 
 # For the Snail
 - type: entity
   parent: ActionSmite
   id: ActionSmiteNoReq
   components:
-  - type: Magic
-    requiresClothes: false
+  #SS220-actions-refactor begin
+  - type: ActionRequirements
+    requiresWizardClothes: false
+  #SS220-actions-refactor end
 
 - type: entity
   parent: BaseSmiteAction
@@ -69,8 +71,6 @@
       - type: Cluwne
   - type: SpeakOnAction
     sentence: action-speech-spell-cluwne
-  - type: Magic
-    requiresClothes: true
 
 - type: entity
   parent: BaseSmiteAction
@@ -93,5 +93,7 @@
         requiredTriggeredSpeed: -1
   - type: SpeakOnAction
     sentence: action-speech-spell-slip
-  - type: Magic
-    requiresClothes: false
+  #SS220-actions-refactor begin
+  - type: ActionRequirements
+    requiresWizardClothes: false
+  #SS220-actions-refactor end

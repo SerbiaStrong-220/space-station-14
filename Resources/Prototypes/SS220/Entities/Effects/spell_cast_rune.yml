@@ -1,0 +1,40 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: SS220SpellCastRune
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: SS220/Effects/Magic/cast_rune.rsi
+    drawdepth: FloorTiles
+    noRot: true
+    layers:
+    - state: sun
+      shader: unshaded
+      color: "#eea911"
+    - state: medium_circle
+      shader: unshaded
+      color: "#fdda5d"
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: SS220SpellCastImpact
+  save: false
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 1.6
+  - type: Sprite
+    sprite: SS220/Effects/Magic/cast_impact.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: wave_up
+      shader: unshaded
+      color: "#eea911"
+  - type: Tag
+    tags:
+    - HideContextMenu

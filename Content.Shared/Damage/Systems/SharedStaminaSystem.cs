@@ -300,6 +300,55 @@ public abstract partial class SharedStaminaSystem : EntitySystem
 
         value = UniversalStaminaDamageModifier * value;
 
+        //SS220-actions-refactor begin
+        ApplyStaminaDamage(uid, component, value, source, with, visual, sound);
+    }
+
+    /// <summary>
+    /// Checks whether raw stamina units can be spent without entering stamina critical.
+    /// Unlike combat damage, costs require a stamina component and ignore damage modifiers.
+    /// </summary>
+    public bool CanSpendStamina(EntityUid uid, float value, StaminaComponent? component = null)
+    {
+        return float.IsFinite(value) && value >= 0 && Resolve(uid, ref component, false) &&
+            !component.Critical && component.StaminaDamage + value < component.CritThreshold;
+    }
+
+    /// <summary>
+    /// Attempts to spend raw stamina units immediately without entering stamina critical.
+    /// Does not raise combat damage events or apply resistance and damage multipliers.
+    /// </summary>
+    public bool TrySpendStamina(EntityUid uid, float value, StaminaComponent? component = null)
+    {
+        if (!Resolve(uid, ref component, false) || !CanSpendStamina(uid, value, component))
+            return false;
+
+        if (value > 0)
+            ApplyStaminaDamage(uid, component, value, null, null, false, null);
+
+        return true;
+    }
+
+    /// <summary>
+    /// Commits a previously validated cost after successful action execution. An effect that
+    /// changed stamina during execution does not waive its cost; the additional cost may enter
+    /// stamina critical. A removed stamina component or already exhausted performer cannot be
+    /// depleted further.
+    /// </summary>
+    public void SpendAcceptedStamina(EntityUid uid, float value, StaminaComponent? component = null)
+    {
+        if (!float.IsFinite(value) || value <= 0 || !Resolve(uid, ref component, false))
+        {
+            return;
+        }
+
+        ApplyStaminaDamage(uid, component, value, null, null, false, null);
+    }
+
+    private void ApplyStaminaDamage(EntityUid uid, StaminaComponent component, float value,
+        EntityUid? source, EntityUid? with, bool visual, SoundSpecifier? sound)
+    {
+        //SS220-actions-refactor end
         // Have we already reached the point of max stamina damage?
         if (component.Critical)
             return;

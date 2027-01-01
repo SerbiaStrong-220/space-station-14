@@ -10,7 +10,16 @@ public abstract partial class SharedActionsSystem
         SubscribeLocalEvent<DoAfterArgsComponent, ActionDoAfterEvent>(OnActionDoAfter);
     }
 
-    private bool TryStartActionDoAfter(Entity<DoAfterArgsComponent> ent, Entity<DoAfterComponent?> performer, TimeSpan? originalUseDelay, RequestPerformActionEvent input)
+    //SS220-actions-refactor begin
+    private bool TryStartActionDoAfter(
+        Entity<DoAfterArgsComponent> ent,
+        Entity<DoAfterComponent?> performer,
+        TimeSpan? originalUseDelay,
+        RequestPerformActionEvent input,
+        bool requireOwned,
+        bool predicted,
+        EntityUid provider)
+    //SS220-actions-refactor end
     {
         // relay to user
         if (!Resolve(performer, ref performer.Comp))
@@ -20,7 +29,7 @@ public abstract partial class SharedActionsSystem
 
         var netEnt = GetNetEntity(performer);
 
-        var actionDoAfterEvent = new ActionDoAfterEvent(netEnt, originalUseDelay, input);
+        var actionDoAfterEvent = new ActionDoAfterEvent(netEnt, originalUseDelay, input, requireOwned, predicted, GetNetEntity(provider)); //SS220-actions-refactor
 
         var doAfterArgs = new DoAfterArgs(EntityManager, performer, delay, actionDoAfterEvent, ent.Owner, performer)
         {
@@ -76,8 +85,14 @@ public abstract partial class SharedActionsSystem
             args.Args.Delay = ent.Comp.DelayReduction.Value;
 
         // Validate again for charges, blockers, etc
-        if (TryPerformAction(args.Input, performer, skipDoActionRequest: true))
+        //SS220-actions-refactor begin
+        if (GetNetEntity(actionComp.Container ?? performer) == args.Provider &&
+            TryPerformAction(args.Input, performer, skipDoActionRequest: true,
+                requireOwned: args.RequireOwned, predicted: args.Predicted))
+        {
             return;
+        }
+        //SS220-actions-refactor end
 
         // Cancel this doafter if we can't validate the action
         _doAfter.Cancel(args.DoAfter.Id, force: true);

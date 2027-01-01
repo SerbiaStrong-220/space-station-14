@@ -4,7 +4,25 @@
   name: Fireball
   description: Fires an explosive fireball towards the clicked location.
   components:
-  - type: Magic
+  #SS220-actions-refactor begin
+  - type: ActionTimeline
+    duration: 0.6
+    movementMultiplier: 0.8
+    lockFacing: true
+    castRune: SS220SpellCastRune
+    frames:
+    - at: 0
+      spriteOffset: 0, 0.12
+      spriteMotionDuration: 0.3
+    - at: 0.15
+      speech: action-speech-spell-fireball
+    - at: 0.35
+      performAction: true
+      visual: SS220SpellCastImpact
+  - type: ModularAction
+    positionEffects:
+    - projectile: ProjectileFireball
+  #SS220-actions-refactor end
   - type: Action
     useDelay: 15
     itemIconStyle: BigAction
@@ -18,10 +36,7 @@
     range: 60
     checkCanAccess: false
   - type: WorldTargetAction
-    event: !type:ProjectileSpellEvent
-      prototype: ProjectileFireball
-  - type: SpeakOnAction
-    sentence: action-speech-spell-fireball
+    event: !type:WorldModularActionEvent #SS220-actions-refactor
   - type: ActionUpgrade
     effectedLevels:
       2: ActionFireballII

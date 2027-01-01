@@ -19,6 +19,7 @@ using Content.Shared.Objectives.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Speech.Muting;
+using Content.Shared.SS220.Actions;
 using Content.Shared.Storage;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
@@ -43,7 +44,7 @@ namespace Content.Shared.Magic;
 /// <summary>
 /// Handles learning and using spells (actions)
 /// </summary>
-public abstract class SharedMagicSystem : EntitySystem
+public abstract partial class SharedMagicSystem : EntitySystem //SS220-actions-refactor
 {
     [Dependency] private readonly ISerializationManager _seriMan = default!;
     [Dependency] private readonly IMapManager _mapManager = default!;
@@ -69,6 +70,7 @@ public abstract class SharedMagicSystem : EntitySystem
     [Dependency] private readonly SharedChargesSystem _charges = default!;
     [Dependency] private readonly ExamineSystemShared _examine= default!;
     [Dependency] private readonly TargetSystem _target = default!;
+    [Dependency] private ActionRequirementsSystem _actionRequirements = default!; //SS220-actions-refactor
 
     private static readonly ProtoId<TagPrototype> InvalidForGlobalSpawnSpellTag = "InvalidForGlobalSpawnSpell";
 
@@ -124,6 +126,13 @@ public abstract class SharedMagicSystem : EntitySystem
 
     private bool PassesSpellPrerequisites(EntityUid spell, EntityUid performer)
     {
+        //SS220-actions-refactor begin
+        if (!_actionRequirements.CanUse(spell, performer))
+        {
+            return false;
+        }
+        //SS220-actions-refactor end
+
         var ev = new BeforeCastSpellEvent(performer);
         RaiseLocalEvent(spell, ref ev);
         return !ev.Cancelled;
@@ -273,23 +282,40 @@ public abstract class SharedMagicSystem : EntitySystem
         if (ev.Handled || !PassesSpellPrerequisites(ev.Action, ev.Performer))
             return;
 
-        ev.Handled = true;
-
-        if (!_net.IsServer)
-            return; // client returns handled for predicted audio
-
-        var xform = Transform(ev.Performer);
-        var fromCoords = xform.Coordinates;
-        var toCoords = ev.Target;
-        var userVelocity = _physics.GetMapLinearVelocity(ev.Performer);
-
-        // If applicable, this ensures the projectile is parented to grid on spawn, instead of the map.
-        var fromMap = _transform.ToMapCoordinates(fromCoords);
-        var ent = Spawn(ev.Prototype, fromMap);
-        var direction = _transform.ToMapCoordinates(toCoords).Position -
-                         fromMap.Position;
-        _gunSystem.ShootProjectile(ent, direction, userVelocity, ev.Performer, ev.Performer, 25f);
+        ev.Handled = TryLaunchSpellProjectile(ev.Performer, ev.Target, ev.Prototype); //SS220-actions-refactor
     }
+
+    //SS220-actions-refactor begin
+    /// <summary>
+    /// Validates a spell projectile's origin and selected destination, then launches it on the server.
+    /// The client reports success for prediction without creating another projectile.
+    /// </summary>
+    public bool TryLaunchSpellProjectile(EntityUid caster, EntityCoordinates target, EntProtoId projectile)
+    {
+        if (TerminatingOrDeleted(caster) || !target.IsValid(EntityManager))
+        {
+            return false;
+        }
+
+        var origin = _transform.GetMapCoordinates(caster);
+        var destination = _transform.ToMapCoordinates(target);
+        var direction = destination.Position - origin.Position;
+        var lengthSquared = direction.LengthSquared();
+        if (origin.MapId == MapId.Nullspace || origin.MapId != destination.MapId ||
+            !float.IsFinite(lengthSquared) || lengthSquared <= 0.0001f)
+        {
+            return false;
+        }
+
+        if (_net.IsServer)
+        {
+            var entity = Spawn(projectile, origin);
+            _gunSystem.ShootProjectile(entity, direction, _physics.GetMapLinearVelocity(caster), caster, caster, 25f);
+        }
+
+        return true;
+    }
+    //SS220-actions-refactor end
     // End Projectile Spells
     #endregion
     #region Change Component Spells
