@@ -5,13 +5,13 @@
   description: A handheld device that can scan objects for fingerprints and fibers.
   components:
   - type: Sprite
-    sprite: Objects/Devices/forensic_scanner.rsi
+    sprite: SS220/Objects/Devices/forensic_scanner.rsi # SS220-port-forensic-scanner-resprite
     state: icon
   - type: Item
     size: Small
-    storedRotation: 90
+    storedRotation: 0 # SS220-port-forensic-scanner-resprite
   - type: Clothing
-    sprite: Objects/Devices/forensic_scanner.rsi
+    sprite: SS220/Objects/Devices/forensic_scanner.rsi # SS220-port-forensic-scanner-resprite
     quickEquip: false
     slots:
     - Belt
