@@ -338,7 +338,8 @@ uplink-acolyte-armor-desc = Маст-хэв для любого уважающе
 uplink-barber-scissors-name = Парикмахерские ножницы
 uplink-barber-scissors-desc = Хороший инструмент для того, чтобы подарить своему коллеге-агенту красивую стрижку, если, конечно, вы не хотите сделать её себе.
 
-uplink-hushpup-name = Хашпап
+# SS220 localization-fix
+uplink-hushpup-name = { ent-WeaponShotgunHushpup }
 
 uplink-hushpup-desc = Мощный дробовик с глушителем и небольшой емкостью магазина. Использует боеприпасы для дробовика калибра .50.
 
