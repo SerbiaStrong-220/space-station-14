@@ -163,10 +163,7 @@
   - type: WorldTargetAction
     event: !type:SpiderTargetSpawnEvent
       prototypes:
-      #SS220-BlueCrystalSpiderChanges-Begin
-      #- id: ShardCrystalBlueXeno
-      - id: ShardCrystalBlueSpider
-      #SS220-BlueCrystalSpiderChanges-End
+      - id: ShardCrystalBlueXeno
         amount: 1
       offset: 0, 1
       snapToGrid: false
@@ -188,10 +185,7 @@
   - type: WorldTargetAction
     event: !type:SpiderTargetSpawnEvent
       prototypes:
-      #SS220-BlueCrystalSpiderChanges-Begin
-      #- id: ShardCrystalBlueXeno
-      - id: ShardCrystalBlueSpider
-      #SS220-BlueCrystalSpiderChanges-End
+      - id: ShardCrystalBlueXeno
         amount: 1
       offset: 0, 1
       snapToGrid: false
