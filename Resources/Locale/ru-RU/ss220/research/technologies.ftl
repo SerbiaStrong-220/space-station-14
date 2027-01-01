@@ -10,6 +10,9 @@ research-technology-energy-transformer = Полеобразователь эне
 research-technology-heavy-ballistics = Крупнокалиберное баллистическое вооружение
 research-clothing-eyes-hud-medichem = Адаптивная оптохемодинамика
 research-technology-automated-defence-systems = Автоматические системы защиты
+research-technology-meteor-defense = Передовая СУО для противометеоритной защиты
+research-technology-meteor-defense-accuracy = Шанс перехвата метеора турелями, подключёнными к этому серверу, повышается с 60% до 90%.
+air-defense-select-research-server = Выбрать сервер исследований
 
 research-technology-cloning-technology = Технология клонирования
 research-technology-handheld-electrical-propulsion = Ручные электродвигатели

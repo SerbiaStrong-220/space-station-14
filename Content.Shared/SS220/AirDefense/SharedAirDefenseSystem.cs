@@ -1,7 +1,9 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+using Content.Shared.Destructible;
 using Content.Shared.Interaction;
 using Content.Shared.Physics;
 using Content.Shared.PowerCell;
-using Content.Shared.PowerCell.Components;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
@@ -21,18 +23,26 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private SharedDestructibleSystem _destructible = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private INetManager _net = default!;
 
+    public const string SensorFixture = "airDefense";
+
     private static readonly EntProtoId EffectEmpPulse = "EffectEmpPulse";
-    private const string BulletFixture = "fly-by";
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<AirDefenseComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<AirDefenseComponent, PowerCellChangedEvent>(OnPowerCellChanged);
         SubscribeLocalEvent<AirDefenseComponent, StartCollideEvent>(OnStartCollide);
+    }
+
+    private void OnInit(Entity<AirDefenseComponent> ent, ref ComponentInit args)
+    {
+        ent.Comp.CurrentMissProbability = ent.Comp.DefaultMissProbability;
     }
 
     private void OnPowerCellChanged(Entity<AirDefenseComponent> ent, ref PowerCellChangedEvent args)
@@ -42,55 +52,63 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
 
     private void OnStartCollide(Entity<AirDefenseComponent> ent, ref StartCollideEvent args)
     {
-        if (args.OtherFixtureId != BulletFixture)
+        if (args.OtherFixtureId != ent.Comp.TargetFixtureId)
             return;
 
-        if (!_whitelist.IsWhitelistPass(ent.Comp.Whitelist, args.OtherEntity))
+        var target = args.OtherEntity;
+        if (!HasComp<ProjectileComponent>(target))
             return;
 
-        if (!HasComp<ProjectileComponent>(args.OtherEntity))
+        if (args.OtherFixtureId == SharedProjectileSystem.ProjectileFixture)
+        {
+            if (_net.IsClient || args.OurFixtureId != SensorFixture)
+                return;
+
+            if (!Transform(ent).Anchored)
+                return;
+
+            ExecuteDefensiveFire(ent, target, range: 0f);
+            return;
+        }
+
+        if (!TryComp<FixturesComponent>(ent, out var fixtures) || !TryGetRadius(fixtures, out var radius))
             return;
 
-        if (!TryComp<FixturesComponent>(ent, out var fixtures))
-            return;
-
-        if (!TryGetRadius(fixtures, out var radius))
-            return;
-
-        var targetCoords = Transform(args.OtherEntity).Coordinates;
-        if (!_interaction.InRangeUnobstructed(ent, targetCoords, radius, CollisionGroup.Opaque))
-            return;
-
-        ExecuteDefensiveFire(ent, args.OtherEntity);
+        ExecuteDefensiveFire(ent, target, radius);
     }
 
     private static bool TryGetRadius(FixturesComponent fixtures, out float radius)
     {
         radius = 0;
-        if (!fixtures.Fixtures.TryGetValue("airDefense", out var fixture) || fixture.Shape is not PhysShapeCircle circle)
+        if (!fixtures.Fixtures.TryGetValue(SensorFixture, out var fixture) || fixture.Shape is not PhysShapeCircle circle)
             return false;
 
         radius = circle.Radius;
         return true;
     }
 
-    private void ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target)
+    private void ExecuteDefensiveFire(Entity<AirDefenseComponent> ent, EntityUid target, float range)
     {
         if (!TryComp<GunComponent>(ent, out var gun))
             return;
 
+        if (!_whitelist.IsWhitelistPass(ent.Comp.Whitelist, target))
+            return;
+
         var targetCoords = Transform(target).Coordinates;
+        if (!_interaction.InRangeUnobstructed(ent, targetCoords, range, CollisionGroup.Opaque, uid => uid == target))
+            return;
 
         if (!_gun.AttemptShoot(ent, (ent.Owner, gun), targetCoords))
             return;
 
         RotateToTarget(ent, target);
 
-        if (_random.Prob(ent.Comp.MissProbability))
+        if (_random.Prob(ent.Comp.CurrentMissProbability))
             return;
 
         PredictedSpawnAtPosition(EffectEmpPulse, targetCoords);
-        PredictedDel(target);
+        _destructible.DestroyEntity(target);
     }
 
     private void RotateToTarget(EntityUid uid, EntityUid target)
@@ -98,13 +116,13 @@ public sealed partial class SharedAirDefenseSystem : EntitySystem
         if (!_net.IsServer)
             return;
 
-        var shooterPos = _xform.GetWorldPosition(uid);
-        var targetPos = _xform.GetWorldPosition(target);
+        var shooterPos = _transform.GetWorldPosition(uid);
+        var targetPos = _transform.GetWorldPosition(target);
 
         var direction = targetPos - shooterPos;
         if (direction.LengthSquared() > 0.001f)
         {
-            _xform.SetWorldRotation(uid, direction.ToWorldAngle());
+            _transform.SetWorldRotation(uid, direction.ToWorldAngle());
         }
     }
 }

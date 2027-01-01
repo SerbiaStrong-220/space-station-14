@@ -1,4 +1,28 @@
 - type: entity
+  parent: BaseMachineCircuitboard
+  id: MeteorDefenseTurretMachineCircuitboard
+  name: meteor defense turret machine board
+  components:
+  - type: Sprite
+    state: engineering
+  - type: MachineBoard
+    prototype: MeteorDefenseTurret
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2
+      ReinforcedPlasmaGlass: 4
+      CableHV: 5
+    tagRequirements:
+      ProximitySensor:
+        amount: 1
+        defaultPrototype: ProximitySensor
+    componentRequirements:
+      PowerCell:
+        amount: 1
+        defaultPrototype: PowerCellMedium
+        examineName: construction-insert-info-examine-name-power-cell
+
+- type: entity
   id: Thermoelectricgenerator
   parent: BaseMachineCircuitboard
   name: термоэлектрический генератор (машинная плата)
