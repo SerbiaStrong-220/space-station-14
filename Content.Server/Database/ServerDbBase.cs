@@ -43,8 +43,14 @@ namespace Content.Server.Database
         {
             await using var db = await GetDb(cancel);
 
-            return await db.DbContext
-                .Preference
+            //SS220-character-preferences begin
+            // All parts of this split query must describe the same revision.
+            await using var transaction = db.DbContext is PostgresServerDbContext
+                ? await db.DbContext.Database.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, cancel)
+                : null;
+            //SS220-character-preferences end
+
+            var preference = await db.DbContext.Preference //SS220-character-preferences
                 .Include(p => p.Profiles).ThenInclude(h => h.Jobs)
                 .Include(p => p.Profiles).ThenInclude(h => h.Antags)
                 .Include(p => p.Profiles).ThenInclude(h => h.Traits)
@@ -55,16 +61,21 @@ namespace Content.Server.Database
                     .ThenInclude(group => group.Loadouts)
                 .AsSplitQuery()
                 .SingleOrDefaultAsync(p => p.UserId == userId.UserId, cancel);
+
+            //SS220-character-preferences begin
+            if (transaction != null)
+                await transaction.CommitAsync(cancel);
+
+            return preference;
+            //SS220-character-preferences end
         }
 
-        public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
+        //SS220-character-preferences begin
+        public Task<bool> SaveSelectedCharacterIndexAsync(NetUserId userId, int index, long revision)
         {
-            await using var db = await GetDb();
-
-            await SetSelectedCharacterSlotAsync(userId, index, db.DbContext);
-
-            await db.DbContext.SaveChangesAsync();
+            return WriteCharacterAsync(userId, revision, db => SetSelectedCharacterSlotAsync(userId, index, db));
         }
+        //SS220-character-preferences end
 
         /// <summary>
         /// Only intended for use in unit tests - drops the organ marking data from a profile in the given slot
@@ -90,18 +101,17 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
-        public async Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? humanoid, int slot)
+        //SS220-character-preferences begin
+        public Task<bool> SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? humanoid, int slot, long revision)
         {
-            await using var db = await GetDb();
+            return WriteCharacterAsync(userId, revision, db => humanoid == null
+                ? DeleteCharacterSlot(db, userId, slot)
+                : UpdateCharacterSlotAsync(db, userId, humanoid, slot));
+        }
 
-            if (humanoid is null)
-            {
-                await DeleteCharacterSlot(db.DbContext, userId, slot);
-                await db.DbContext.SaveChangesAsync();
-                return;
-            }
-
-            var oldProfile = db.DbContext.Profile
+        private async Task UpdateCharacterSlotAsync(ServerDbContext db, NetUserId userId, HumanoidCharacterProfile humanoid, int slot)
+        {
+            var oldProfile = await db.Profile
                 .Include(p => p.Preference)
                 .Where(p => p.Preference.UserId == userId.UserId)
                 .Include(p => p.Jobs)
@@ -112,21 +122,19 @@ namespace Content.Server.Database
                     .ThenInclude(group => group.Loadouts)
                 .Include(p => p.TtsVoicePreferences) // SS220 Tts
                 .AsSplitQuery()
-                .SingleOrDefault(h => h.Slot == slot);
+                .SingleOrDefaultAsync(h => h.Slot == slot);
 
             var newProfile = ConvertProfiles(humanoid, slot, oldProfile);
             if (oldProfile == null)
             {
-                var prefs = await db.DbContext
-                    .Preference
+                var prefs = await db.Preference
                     .Include(p => p.Profiles)
                     .SingleAsync(p => p.UserId == userId.UserId);
 
                 prefs.Profiles.Add(newProfile);
             }
-
-            await db.DbContext.SaveChangesAsync();
         }
+        //SS220-character-preferences end
 
         private static async Task DeleteCharacterSlot(ServerDbContext db, NetUserId userId, int slot)
         {
@@ -142,7 +150,7 @@ namespace Content.Server.Database
             db.Profile.Remove(profile);
         }
 
-        public async Task<Preference> InitPrefsAsync(NetUserId userId, HumanoidCharacterProfile defaultProfile)
+        private async Task<Preference?> InsertPrefsAsync(NetUserId userId, HumanoidCharacterProfile defaultProfile) //SS220-character-preferences
         {
             await using var db = await GetDb();
 
@@ -155,6 +163,11 @@ namespace Content.Server.Database
                 ConstructionFavorites = [],
             };
 
+            //SS220-character-preferences begin
+            if (db.DbContext is PostgresServerDbContext postgres)
+                return await InsertPostgresPrefsAsync(postgres, prefs, profile);
+            //SS220-character-preferences end
+
             prefs.Profiles.Add(profile);
 
             db.DbContext.Preference.Add(prefs);
@@ -164,15 +177,16 @@ namespace Content.Server.Database
             return prefs;
         }
 
-        public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
+        //SS220-character-preferences begin
+        public Task<bool> DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, long revision)
         {
-            await using var db = await GetDb();
-
-            await DeleteCharacterSlot(db.DbContext, userId, deleteSlot);
-            await SetSelectedCharacterSlotAsync(userId, newSlot, db.DbContext);
-
-            await db.DbContext.SaveChangesAsync();
+            return WriteCharacterAsync(userId, revision, async db =>
+            {
+                await DeleteCharacterSlot(db, userId, deleteSlot);
+                await SetSelectedCharacterSlotAsync(userId, newSlot, db);
+            });
         }
+        //SS220-character-preferences end
 
         public async Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
         {

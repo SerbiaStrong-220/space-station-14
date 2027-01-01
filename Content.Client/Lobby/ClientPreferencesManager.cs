@@ -55,6 +55,7 @@ namespace Content.Client.Lobby
             Preferences = new PlayerPreferences(Preferences.Characters, slot, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
             var msg = new MsgSelectCharacter
             {
+                LoadedRevision = Settings.LoadedRevision, //SS220-character-preferences
                 SelectedCharacterIndex = slot
             };
             _netManager.ClientSendMessage(msg);
@@ -68,6 +69,7 @@ namespace Content.Client.Lobby
             Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
             var msg = new MsgUpdateCharacter
             {
+                LoadedRevision = Settings.LoadedRevision, //SS220-character-preferences
                 Profile = profile,
                 Slot = slot
             };
@@ -104,6 +106,7 @@ namespace Content.Client.Lobby
             Preferences = new PlayerPreferences(characters, Preferences.SelectedCharacterIndex, Preferences.AdminOOCColor, Preferences.ConstructionFavorites);
             var msg = new MsgDeleteCharacter
             {
+                LoadedRevision = Settings.LoadedRevision, //SS220-character-preferences
                 Slot = slot
             };
             _netManager.ClientSendMessage(msg);

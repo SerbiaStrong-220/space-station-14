@@ -11,6 +11,7 @@ namespace Content.Shared.Preferences
     public sealed class MsgPreferencesAndSettings : NetMessage
     {
         public override MsgGroups MsgGroup => MsgGroups.Command;
+        public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered; //SS220-character-preferences
 
         public PlayerPreferences Preferences = default!;
         public GameSettings Settings = default!;

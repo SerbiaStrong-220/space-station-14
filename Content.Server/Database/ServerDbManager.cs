@@ -40,18 +40,18 @@ namespace Content.Server.Database
             HumanoidCharacterProfile defaultProfile,
             CancellationToken cancel);
 
-        Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index);
+        Task<bool> SaveSelectedCharacterIndexAsync(NetUserId userId, int index, long revision); //SS220-character-preferences
 
         Task MakeCharacterSlotLegacyAsync(NetUserId userId, int slot);
 
-        Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot);
+        Task<bool> SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot, long revision); //SS220-character-preferences
 
         Task SaveAdminOOCColorAsync(NetUserId userId, Color color);
 
         Task SaveConstructionFavoritesAsync(NetUserId userId, List<ProtoId<ConstructionPrototype>> constructionFavorites);
 
         // Single method for two operations for transaction.
-        Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot);
+        Task<bool> DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, long revision); //SS220-character-preferences
         Task<Preference?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel);
         #endregion
 
@@ -435,11 +435,13 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile));
         }
 
-        public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
+        //SS220-character-preferences begin
+        public Task<bool> SaveSelectedCharacterIndexAsync(NetUserId userId, int index, long revision)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index));
+            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index, revision));
         }
+        //SS220-character-preferences end
 
         public Task MakeCharacterSlotLegacyAsync(NetUserId userId, int slot)
         {
@@ -447,17 +449,19 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.MakeCharacterSlotLegacyAsync(userId, slot));
         }
 
-        public Task SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot)
+        //SS220-character-preferences begin
+        public Task<bool> SaveCharacterSlotAsync(NetUserId userId, HumanoidCharacterProfile? profile, int slot, long revision)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot, revision));
         }
 
-        public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
+        public Task<bool> DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot, long revision)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot));
+            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot, revision));
         }
+        //SS220-character-preferences end
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
         {

@@ -11,6 +11,7 @@ namespace Content.Shared.SS220.Discord;
 public sealed class MsgUpdatePlayerDiscordStatus : NetMessage
 {
     public override MsgGroups MsgGroup => MsgGroups.Command;
+    public override NetDeliveryMethod DeliveryMethod => NetDeliveryMethod.ReliableOrdered;
 
     public DiscordSponsorInfo? Info { get; set; }
 

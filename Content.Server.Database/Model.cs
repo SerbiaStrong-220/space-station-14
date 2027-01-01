@@ -332,6 +332,11 @@ namespace Content.Server.Database
         public int Id { get; set; }
         public Guid UserId { get; set; }
         public int SelectedCharacterSlot { get; set; }
+        //SS220-character-preferences begin
+        // Only shared PostgreSQL databases need a cross-server revision.
+        [NotMapped]
+        public long CharacterRevision { get; set; }
+        //SS220-character-preferences end
         public string AdminOOCColor { get; set; } = null!;
         public List<string> ConstructionFavorites { get; set; } = new();
         public List<Profile> Profiles { get; } = new();

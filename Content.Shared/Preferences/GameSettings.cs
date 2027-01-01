@@ -10,6 +10,11 @@ namespace Content.Shared.Preferences
     {
         private int _maxCharacterSlots;
 
+        //SS220-character-preferences begin
+        // Echo this value until the server sends a fresh copy of the preferences.
+        public long LoadedRevision;
+        //SS220-character-preferences end
+
         public int MaxCharacterSlots
         {
             get => _maxCharacterSlots;

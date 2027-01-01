@@ -12,6 +12,7 @@ namespace Content.Server.Preferences.Managers
     public interface IServerPreferencesManager
     {
         void Init();
+        void Shutdown(); //SS220-character-preferences
 
         Task LoadData(ICommonSession session, CancellationToken cancel);
         void FinishLoad(ICommonSession session);
