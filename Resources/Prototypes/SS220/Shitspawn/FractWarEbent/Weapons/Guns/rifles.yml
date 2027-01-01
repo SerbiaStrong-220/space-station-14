@@ -18,3 +18,7 @@
   components:
   - type: Gun
     fireRate: 6
+  - type: Construction
+    graph: Commando
+    node: unsupported
+    deconstructionTarget: null

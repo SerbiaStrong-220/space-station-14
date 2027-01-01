@@ -1,0 +1,30 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Adapted from SS220 PR #4140 by ANT-14THEFIRST (Just Smartgun), MIT.
+- type: constructionGraph
+  id: Commando
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: commando
+      conditions:
+      - !type:ContainerEmpty
+        container: gun_magazine
+        examineText: construction-graph-commando-empty-magazine
+        guideStep: construction-graph-commando-empty-magazine
+      - !type:ContainerEmpty
+        container: gun_chamber
+        examineText: construction-graph-commando-empty-chamber
+        guideStep: construction-graph-commando-empty-chamber
+      steps:
+      - tag: CommandoModkit
+        doAfter: 10
+        name: construction-graph-commando
+        icon:
+          sprite: SS220/Objects/Weapons/Guns/Modkits/commando.rsi
+          state: icon
+  - node: commando
+    entity: WeaponRifleCommando
+  # Other Lecter descendants inherit Construction, but cannot use its upgrade edge.
+  - node: unsupported

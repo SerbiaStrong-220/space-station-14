@@ -55,6 +55,30 @@
       Telecrystal: 36
 #ss220 dynamic-price end
 
+- type: listing
+  id: UplinkCommandoModkit
+  name: uplink-commando-modkit
+  description: uplink-commando-modkit-desc
+  icon: { sprite: SS220/Objects/Weapons/Guns/Modkits/commando.rsi, state: icon }
+  productEntity: CommandoModkit
+  cost:
+    Telecrystal: 30
+  categories:
+  - UplinkWeaponry
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 30
+    MediumDynamic:
+      Telecrystal: 20
+    HardDynamic:
+      Telecrystal: 20
+
 # Implants
 
 - type: listing

@@ -1,0 +1,20 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Adapted from SS220 PR #4140 by ANT-14THEFIRST (Just Smartgun), MIT.
+- type: entity
+  parent: BaseItem
+  id: CommandoModkit
+  name: Commando modification kit
+  description: Replacement parts for converting an unloaded Lecter into a Commando, including a loaded magazine.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Weapons/Guns/Modkits/commando.rsi
+    layers:
+    - state: icon
+  - type: Tag
+    tags:
+    - CommandoModkit
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 5000

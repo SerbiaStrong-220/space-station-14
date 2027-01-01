@@ -201,6 +201,12 @@
     steps: 1 # SS220-fix-for-our-sprites
     zeroVisible: true
   - type: Appearance
+  #SS220-commando-modkit begin
+  - type: Construction
+    graph: Commando
+    node: start
+    deconstructionTarget: null
+  #SS220-commando-modkit end
 
 - type: entity
   parent: WeaponRifleLecter
@@ -224,6 +230,12 @@
     - Burst
     - SemiAuto
     - FullAuto
+  #SS220-commando-modkit begin
+  - type: Construction
+    graph: Commando
+    node: unsupported
+    deconstructionTarget: null
+  #SS220-commando-modkit end
 
 - type: entity
   name: Estoc DMR
