@@ -64,6 +64,7 @@
 
 - type: typingIndicator
   id: lizard
+  spritePath: /Textures/SS220/Effects/speech_species.rsi # SS220-port-speech-bubbles
   typingState: lizard0
   idleState: lizard3
   offset: 0, 0.0625
@@ -83,6 +84,7 @@
 
 - type: typingIndicator
   id: diona
+  spritePath: /Textures/SS220/Effects/speech_species.rsi # SS220-port-speech-bubbles
   typingState: diona0
   idleState: diona3
   offset: 0, 0.125
