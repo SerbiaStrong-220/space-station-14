@@ -13,7 +13,7 @@
   parent: BaseFloorPlanet
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
   name: tiles-dirt-planet-floor
-  sprite: /Textures/Tiles/Planet/dirt.rsi/dirt.png
+  sprite: /Textures/SS220/Tiles/Planet/dirt.rsi/dirt.png # SS220-port-grass-dirt-resprites
   variants: 4
   placementVariants:
   - 1.0
@@ -57,7 +57,7 @@
   parent: BaseFloorPlanet
   name: tiles-grass-planet-floor
   tags: [ tile-tag-nature ] # SS220 Tiles Resprite
-  sprite: /Textures/Tiles/Planet/Grass/grass.png
+  sprite: /Textures/SS220/Tiles/Planet/Grass/grass.png # SS220-port-grass-dirt-resprites
   variants: 4
   placementVariants:
   - 1.0
@@ -66,14 +66,14 @@
   - 1.0
   edgeSpritePriority: 1
   edgeSprites:
-    SouthEast: /Textures/Tiles/Planet/Grass/single_edge.png
-    NorthEast: /Textures/Tiles/Planet/Grass/single_edge.png
-    NorthWest: /Textures/Tiles/Planet/Grass/single_edge.png
-    SouthWest: /Textures/Tiles/Planet/Grass/single_edge.png
-    South: /Textures/Tiles/Planet/Grass/double_edge.png
-    East: /Textures/Tiles/Planet/Grass/double_edge.png
-    North: /Textures/Tiles/Planet/Grass/double_edge.png
-    West: /Textures/Tiles/Planet/Grass/double_edge.png
+    SouthEast: /Textures/SS220/Tiles/Planet/Grass/single_edge.png # SS220-port-grass-dirt-resprites
+    NorthEast: /Textures/SS220/Tiles/Planet/Grass/single_edge.png # SS220-port-grass-dirt-resprites
+    NorthWest: /Textures/SS220/Tiles/Planet/Grass/single_edge.png # SS220-port-grass-dirt-resprites
+    SouthWest: /Textures/SS220/Tiles/Planet/Grass/single_edge.png # SS220-port-grass-dirt-resprites
+    South: /Textures/SS220/Tiles/Planet/Grass/double_edge.png # SS220-port-grass-dirt-resprites
+    East: /Textures/SS220/Tiles/Planet/Grass/double_edge.png # SS220-port-grass-dirt-resprites
+    North: /Textures/SS220/Tiles/Planet/Grass/double_edge.png # SS220-port-grass-dirt-resprites
+    West: /Textures/SS220/Tiles/Planet/Grass/double_edge.png # SS220-port-grass-dirt-resprites
   baseTurf: FloorPlanetDirt
   footstepSounds:
     collection: FootstepGrass

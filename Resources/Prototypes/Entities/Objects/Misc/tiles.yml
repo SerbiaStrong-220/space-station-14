@@ -1575,6 +1575,7 @@
   components:
   - type: Sprite
     state: grass
+    sprite: SS220/Objects/Tiles/grass_tiles.rsi # SS220-port-grass-dirt-resprites
   - type: Item
     heldPrefix: grass
   - type: FloorTile
@@ -1591,6 +1592,7 @@
   components:
   - type: Sprite
     state: grassjungle
+    sprite: SS220/Objects/Tiles/grass_tiles.rsi # SS220-port-grass-dirt-resprites
   - type: Item
     heldPrefix: grassjungle
   - type: FloorTile
@@ -1712,6 +1714,7 @@
   components:
   - type: Sprite
     state: astrograss
+    sprite: SS220/Objects/Tiles/grass_tiles.rsi # SS220-port-grass-dirt-resprites
   - type: Item
     heldPrefix: grass
   - type: FloorTile
@@ -1729,6 +1732,7 @@
   components:
   - type: Sprite
     state: grass
+    sprite: SS220/Objects/Tiles/grass_tiles.rsi # SS220-port-grass-dirt-resprites
   - type: Item
     heldPrefix: grass
   - type: FloorTile
@@ -1746,6 +1750,7 @@
   components:
   - type: Sprite
     state: grassjungle
+    sprite: SS220/Objects/Tiles/grass_tiles.rsi # SS220-port-grass-dirt-resprites
   - type: Item
     heldPrefix: grass
   - type: FloorTile
