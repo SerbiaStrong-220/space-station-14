@@ -44,6 +44,7 @@ using Robust.Shared.Timing;
 using ItemToggleMeleeWeaponComponent = Content.Shared.Item.ItemToggle.Components.ItemToggleMeleeWeaponComponent;
 using Content.Shared.SS220.AltBlocking;
 using Content.Shared.SS220.Weapons.Melee.Events;
+using Content.Shared.SS220.StaminaDamageConversion;
 
 namespace Content.Shared.Weapons.Melee;
 
@@ -624,10 +625,10 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
 
-        if (Damageable.TryChangeDamage(target.Value, modifiedDamage, out var damageResult, origin:user, ignoreResistances:resistanceBypass))
+        if (Damageable.TryChangeDamage(target.Value, modifiedDamage, out var damageResult, origin: user, ignoreResistances: resistanceBypass, meleeBluntStaminaDamageFactor: component.BluntStaminaDamageFactor, meleeStaminaWeapon: meleeUid == user ? null : meleeUid)) //SS220-stamina-conversion
         {
             // If the target has stamina and is taking blunt damage, they should also take stamina damage based on their blunt to stamina factor
-            if (damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage))
+            if (!HasComp<StaminaDamageConversionComponent>(target.Value) && damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage)) //SS220-stamina-conversion
             {
                 _stamina.TakeStaminaDamage(target.Value, (bluntDamage * component.BluntStaminaDamageFactor).Float(), visual: false, source: user, with: meleeUid == user ? null : meleeUid);
             }
@@ -815,12 +816,12 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
 
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
 
-            var damageResult = Damageable.ChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass);
+            var damageResult = Damageable.ChangeDamage(entity, modifiedDamage, origin: user, ignoreResistances: resistanceBypass, meleeBluntStaminaDamageFactor: component.BluntStaminaDamageFactor, meleeStaminaWeapon: meleeUid == user ? null : meleeUid); //SS220-stamina-conversion
 
             if (damageResult.GetTotal() > FixedPoint2.Zero)
             {
                 // If the target has stamina and is taking blunt damage, they should also take stamina damage based on their blunt to stamina factor
-                if (damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage))
+                if (!HasComp<StaminaDamageConversionComponent>(entity) && damageResult.DamageDict.TryGetValue("Blunt", out var bluntDamage)) //SS220-stamina-conversion
                 {
                     _stamina.TakeStaminaDamage(entity, (bluntDamage * component.BluntStaminaDamageFactor).Float(), visual: false, source: user, with: meleeUid == user ? null : meleeUid);
                 }
