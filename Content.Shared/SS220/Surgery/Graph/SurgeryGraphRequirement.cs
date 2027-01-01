@@ -32,30 +32,29 @@ public abstract partial class SurgeryGraphRequirement
     protected LocId FailureMessage;
 
     /// <summary>
-    /// Called to check if requirement met
+    /// Called to check if requirement met. <paramref name="uid"/> is the resolved subject, <paramref name="used"/> is the item of the step
     /// </summary>
-    protected abstract bool Requirement(EntityUid? uid, EntityUid user, IEntityManager entityManager);
+    protected abstract bool Requirement(EntityUid? uid, EntityUid user, EntityUid? used, IEntityManager entityManager);
 
     /// <summary>
     /// Called when we want to met requirement and it satisfies to make something after like consuming reagents
     /// </summary>
     protected virtual void AfterRequirementMet(EntityUid? uid, IEntityManager entityManager) { }
 
-    public bool SatisfiesRequirements(EntityUid? uid, EntityUid user, IEntityManager entityManager)
+    public bool SatisfiesRequirements(EntityUid? uid, EntityUid user, EntityUid? used, IEntityManager entityManager)
     {
         if (uid.HasValue && !uid.Value.IsValid())
             return false;
 
-        return Invert != Requirement(uid, user, entityManager);
+        return Invert != Requirement(uid, user, used, entityManager);
     }
 
-    public bool MeetRequirement(EntityUid? uid, EntityUid user, IEntityManager entityManager)
+    /// <summary>
+    /// Call only when every requirement of the step is satisfied, otherwise a failed step would still consume or cure something.
+    /// </summary>
+    public void ApplyEffects(EntityUid? uid, IEntityManager entityManager)
     {
-        if (!SatisfiesRequirements(uid, user, entityManager))
-            return false;
-
         AfterRequirementMet(uid, entityManager);
-        return true;
     }
 
     public virtual string RequirementDescription(IPrototypeManager prototypeManager, IEntityManager entityManager)

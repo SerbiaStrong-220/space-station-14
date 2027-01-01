@@ -18,4 +18,35 @@ public sealed partial class RemovePathologyOnTriggerComponent : BaseXOnTriggerCo
     [DataField(required: true)]
     [AutoNetworkedField]
     public List<Dictionary<ProtoId<PathologyPrototype>, int>> CurePathologyStacksSelectors;
+
+    /// <summary>
+    /// Only one pathology of the priority lists is healed per trigger, besides the selectors.
+    /// First goes a failed one from this list: it is lowered back to its first level like a repair surgery does,
+    /// so a failure of a rotten organ is skipped, it can only be replaced.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public List<ProtoId<PathologyPrototype>> PriorityRegress = new();
+
+    /// <summary>
+    /// Stack count of a pathology lowered from <see cref="PriorityRegress"/>.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public int RegressStackCount = 1;
+
+    /// <summary>
+    /// If nothing from <see cref="PriorityRegress"/> was healed, the first present pathology from this list is removed.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public List<ProtoId<PathologyPrototype>> PriorityRemove = new();
+
+    /// <summary>
+    /// Pathologies of <see cref="PriorityRemove"/> that are removed only from this level,
+    /// e.g. a burn is left to ointments and only its necrosis is removed.
+    /// </summary>
+    [DataField]
+    [AutoNetworkedField]
+    public Dictionary<ProtoId<PathologyPrototype>, int> PriorityRemoveMinLevels = new();
 }

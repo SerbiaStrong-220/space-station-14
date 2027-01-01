@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from tg station, repo https://github.com/tgstation/tgstation and baystation12, repo https://github.com/Baystation12/Baystation12",
+  "copyright": "Taken from tg station, repo https://github.com/tgstation/tgstation and baystation12, repo https://github.com/Baystation12/Baystation12. bonesetter, adv_retractor, e_cautery and shears taken from tgstation, https://github.com/tgstation/tgstation/blob/1dc351eb868ad2e62db16da9622946e96a62a4bd/icons/obj/medical/surgery_tools.dmi",
   "size": {
     "x": 32,
     "y": 32
@@ -38,6 +38,18 @@
     },
     {
       "name": "direct-defibrillator"
+    },
+    {
+      "name": "bonesetter"
+    },
+    {
+      "name": "adv_retractor"
+    },
+    {
+      "name": "e_cautery"
+    },
+    {
+      "name": "shears"
     }
   ]
 }

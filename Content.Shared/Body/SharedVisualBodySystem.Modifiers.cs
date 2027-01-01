@@ -61,6 +61,8 @@ public abstract partial class SharedVisualBodySystem
 
         var sourceOrgans = _container.EnsureContainer<Container>(source, BodyComponent.ContainerID);
 
+        CopyBodyProfile(sourceOrgans, target); //SS220-surgery-update
+
         foreach (var sourceOrgan in sourceOrgans.ContainedEntities)
         {
             var evt = new OrganCopyAppearanceEvent(sourceOrgan);

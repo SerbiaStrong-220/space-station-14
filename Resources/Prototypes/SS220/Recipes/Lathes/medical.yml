@@ -58,3 +58,10 @@
   materials:
     Plastic: 50
     Glass: 50
+
+- type: latheRecipe
+  id: BoneSetter
+  result: BoneSetter
+  completetime: 2
+  materials:
+    Steel: 250

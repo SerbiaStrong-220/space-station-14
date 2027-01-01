@@ -76,10 +76,11 @@ public sealed class BlindableSystem : EntitySystem
         if (!Resolve(blindable, ref blindable.Comp, false) || amount == 0)
             return;
 
+        var oldDamage = blindable.Comp.EyeDamage; //SS220-surgery-update
         blindable.Comp.EyeDamage += amount;
-        UpdateEyeDamage(blindable, true);
+        UpdateEyeDamage(blindable, true, oldDamage); //SS220-surgery-update
     }
-    private void UpdateEyeDamage(Entity<BlindableComponent?> blindable, bool isDamageChanged)
+    private void UpdateEyeDamage(Entity<BlindableComponent?> blindable, bool isDamageChanged, int? oldDamage = null) //SS220-surgery-update
     {
         if (!Resolve(blindable, ref blindable.Comp, false))
             return;
@@ -91,7 +92,7 @@ public sealed class BlindableSystem : EntitySystem
             return;
 
         UpdateIsBlind(blindable);
-        var ev = new EyeDamageChangedEvent(blindable.Comp.EyeDamage);
+        var ev = new EyeDamageChangedEvent(blindable.Comp.EyeDamage) { Delta = blindable.Comp.EyeDamage - (oldDamage ?? previousDamage) }; //SS220-surgery-update
         RaiseLocalEvent(blindable.Owner, ref ev);
     }
     public void SetMinDamage(Entity<BlindableComponent?> blindable, int amount)
@@ -114,7 +115,15 @@ public record struct BlindnessChangedEvent(bool Blind);
 ///     This event is raised when an entity's eye damage changes
 /// </summary>
 [ByRefEvent]
-public record struct EyeDamageChangedEvent(int Damage);
+public record struct EyeDamageChangedEvent(int Damage)
+{
+    //SS220-surgery-update begin
+    /// <summary>
+    /// How much the eye damage grew, negative when it healed.
+    /// </summary>
+    public int Delta;
+    //SS220-surgery-update end
+}
 
 /// <summary>
 ///     Raised directed at an entity to see whether the entity is currently blind or not.

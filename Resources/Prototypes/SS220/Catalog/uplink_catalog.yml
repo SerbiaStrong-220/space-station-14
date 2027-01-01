@@ -328,6 +328,26 @@
 #ss220 dynamic-price end
 
 - type: listing
+  id: UplinkSyndicateSurgeryBundle
+  name: uplink-duffel-surgery-name
+  description: uplink-duffel-surgery-desc
+  productEntity: ClothingBackpackDuffelSyndicateFilledMedical
+  discountCategory: usualDiscounts
+  discountDownTo:
+    Telecrystal: 5
+  cost:
+    Telecrystal: 10
+  categories:
+  - UplinkChemicals
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 20
+    MediumDynamic:
+      Telecrystal: 10
+    HardDynamic:
+      Telecrystal: 5
+
+- type: listing
   id: NanoSurgeryMachinesImplanter
   name: uplink-nano-surgery-machines-implanter-name
   description: uplink-nano-surgery-machines-implanter-desc

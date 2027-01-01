@@ -13,6 +13,7 @@
         - id: Saw
         - id: SawElectric # ss220-surgery-update
         - id: BoneGel # ss220-surgery-update
+        - id: BoneSetter #SS220-surgery-update
         - id: Drill
         - id: Cautery
         - id: Retractor
@@ -37,9 +38,16 @@
         - id: Drill
         - id: Cautery
         - id: Retractor
+        - id: BoneSetter #SS220-surgery-update
         - id: ScalpelAdvanced
         - id: ClothingHandsGlovesNitrile
         - id: EmergencyRollerBedSpawnFolded
+        #SS220-surgery-update begin
+        - id: SurgeryDrapes
+        - id: BoneGel
+        - id: AmputationShears
+        - id: BodyAnalyzer
+        #SS220-surgery-update end
 
 - type: entity
   parent: ClothingBackpackDuffelSyndicateMedicalBundle

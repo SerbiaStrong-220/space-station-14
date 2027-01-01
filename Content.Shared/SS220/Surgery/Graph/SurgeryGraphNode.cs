@@ -1,6 +1,7 @@
 // Original code from construction graph all edits under © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Linq;
+using Content.Shared.Body;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -19,6 +20,18 @@ public sealed partial class SurgeryGraphNode : ISerializationHooks
     [DataField]
     [Access(typeof(SurgeryGraphSystem), Other = AccessPermissions.None)]
     public NodeTextDescription NodeText = new();
+
+    /// <summary>
+    /// How deep the wound drawn on the patient is, the sprite state is chosen by it. Null - nothing is drawn.
+    /// </summary>
+    [DataField]
+    public int? WoundStage { get; private set; }
+
+    /// <summary>
+    /// Drawn instead of <see cref="WoundStage"/> while the organ is missing, e.g. the empty skull.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<OrganCategoryPrototype>, int> MissingOrganWoundStages { get; private set; } = new();
 
     [DataField("edges")]
     private SurgeryGraphEdge[] _edges = Array.Empty<SurgeryGraphEdge>();

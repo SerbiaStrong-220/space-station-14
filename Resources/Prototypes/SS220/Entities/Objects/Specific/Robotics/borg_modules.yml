@@ -132,3 +132,35 @@
   - type: Sprite
     sprite: SS220/Placeholders/instruments.rsi
     state: instruments
+
+# the empty slot holds an extracted organ or limb, otherwise it falls to the floor and cannot be inserted back
+- type: entity
+  id: BorgModuleSurgery
+  parent: [ BaseBorgModuleMedical, BaseProviderBorgModule ]
+  name: surgery cyborg module
+  description: A set of basic surgical tools adapted for cyborgs.
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+    - state: icon-diagnosis
+  - type: ItemBorgModule
+    hands:
+    - item: SurgeryDrapes
+    - item: BodyAnalyzer
+    - item: ScalpelAdvanced
+    - item: Retractor
+    - item: Hemostat
+    - item: Cautery
+    - item: Saw
+    - item: Drill
+    - item: BoneSetter
+    - item: BoneGel
+    - hand:
+        emptyLabel: borg-slot-organ-empty
+        emptyRepresentative: OrganHumanHeart
+        whitelist:
+          components:
+          - Organ
+  - type: BorgModuleIcon
+    icon: { sprite: Interface/Actions/actions_borg.rsi, state: adv-diagnosis-module }

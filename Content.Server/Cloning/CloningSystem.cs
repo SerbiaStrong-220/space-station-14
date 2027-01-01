@@ -74,6 +74,12 @@ public sealed partial class CloningSystem : SharedCloningSystem
         clone = coords == null ? Spawn(speciesPrototype.Prototype) : Spawn(speciesPrototype.Prototype, coords.Value);
         _visualBody.CopyAppearanceFrom(original, clone.Value);
 
+        //SS220-surgery-update begin
+        // before the cloning event, so its handlers can take away the effects that don't belong to the clone, e.g. of pathologies
+        if (settings.CopyStatusEffects)
+            CopyStatusEffects(original, clone.Value);
+        //SS220-surgery-update end
+
         CloneComponents(original, clone.Value, settings);
 
         // Add equipment first so that SetEntityName also renames the ID card.
@@ -89,9 +95,11 @@ public sealed partial class CloningSystem : SharedCloningSystem
         if (settings.CopyImplants)
             CopyImplants(original, clone.Value, settings.CopyInternalStorage, settings.Whitelist, settings.Blacklist);
 
+        //SS220-surgery-update begin
         // Copy permanent status effects
-        if (settings.CopyStatusEffects)
-            CopyStatusEffects(original, clone.Value);
+        // if (settings.CopyStatusEffects)
+        //     CopyStatusEffects(original, clone.Value);
+        //SS220-surgery-update end
 
         var originalName = _nameMod.GetBaseName(original);
 

@@ -22,7 +22,7 @@ pathology-nervousness-description = Нервная система пациент
 pathology-poor-vision-name = Приобретённая близорукость
 pathology-poor-vision-description = Острота зрения пациента снижена.
 
-pathology-lightweight-drunk-name = Повреждение печени
+pathology-lightweight-drunk-name = Приобретённое быстрое опьянение
 pathology-lightweight-drunk-description = Метаболизм нарушен, опьянение наступает от минимальных доз.
 
 pathology-paracusia-name = Приобретённые слуховые галлюцинации
@@ -33,3 +33,8 @@ pathology-pain-numbness-description = У пациента наблюдается
 
 pathology-frontal-lisp-name = Шепелявость
 pathology-frontal-lisp-description = Нарушение артикуляции пациента, затрудняющее произношение части звуков.
+
+pathology-brain-trauma-operation = Хирургия головы: вскройте череп и иссеките повреждённые нервные ткани мозга.
+
+pathology-surgical-pacification-name = Хирургическая пацификация
+pathology-surgical-pacification-description = Участок мозга, отвечающий за агрессию, хирургически подавлен.

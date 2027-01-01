@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid;
+using Content.Shared.SS220.Body;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -95,6 +96,11 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.Layer.Equals(ent.Comp.Layer))
             return;
 
+        //SS220-surgery-update begin
+        if (IsProsthesisMismatch(args.Args.Organ, ent))
+            return;
+        //SS220-surgery-update end
+
         SetOrganAppearance(ent, other.Data);
     }
 
@@ -105,6 +111,11 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
 
         if (!other.MarkingData.Layers.SetEquals(ent.Comp.MarkingData.Layers))
             return;
+
+        //SS220-surgery-update begin
+        if (IsProsthesisMismatch(args.Args.Organ, ent))
+            return;
+        //SS220-surgery-update end
 
         SetOrganMarkings(ent, other.Markings);
     }
@@ -122,6 +133,12 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
             return;
 
         ent.Comp.Profile = data;
+
+        //SS220-surgery-update begin
+        // a prosthesis has its own colors, the body's skin doesn't apply to it
+        if (HasComp<ProsthesisComponent>(ent))
+            return;
+        //SS220-surgery-update end
 
         if (ent.Comp.Layer.Equals(HumanoidVisualLayers.Eyes))
             SetOrganColor(ent, ent.Comp.Profile.EyeColor);
