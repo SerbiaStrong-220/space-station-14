@@ -152,7 +152,7 @@
     damageContainer: Biological
     damageModifierSet: TomatoKiller
   - type: Sprite
-    sprite: Mobs/Demons/tomatokiller.rsi
+    sprite: SS220/Mobs/Demons/tomatokiller.rsi # SS220-port-killer-tomato-resprite
     noRot: true
     layers:
       - map: [ "enum.DamageStateVisualLayers.Base" ]
