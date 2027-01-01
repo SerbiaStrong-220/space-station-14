@@ -746,6 +746,8 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
 
                 //SS220-GyroPowerUpdate-Begin
+                //var torque = shuttle.AngularThrust * -angularInput;
+
                 var gyroPower = ShuttleGyroPowerComponent.DefaultPower;
                 if (TryComp<ShuttleGyroPowerComponent>(shuttleUid, out var gyroComp))
                 {
@@ -765,6 +767,8 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
 
                 // Lowering gyro power lowers the velocity cap, so this clamp also brakes the shuttle down to the new cap.
                 torque = Math.Clamp(torque,
+                    //(-ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul,
+                    //(ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul);
                     (-maxGyroAngularVelocity - body.AngularVelocity) / torqueMul, //SS220 GyroPowerUpdate
                     (maxGyroAngularVelocity - body.AngularVelocity) / torqueMul); //SS220 GyroPowerUpdate
 
