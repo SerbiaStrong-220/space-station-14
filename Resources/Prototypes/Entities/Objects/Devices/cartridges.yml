@@ -152,7 +152,7 @@
     - type: Cartridge
       programName: med-tek-program-name
       icon:
-        sprite: Objects/Specific/Medical/healthanalyzer.rsi
+        sprite: SS220/Objects/Specific/Medical/healthanalyzer.rsi # SS220-port-health-analyzer-resprite
         state: icon
     - type: MedTekCartridge
 
