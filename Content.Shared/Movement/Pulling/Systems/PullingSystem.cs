@@ -70,6 +70,16 @@ public sealed class PullingSystem : EntitySystem
 
     static readonly Color СolorCaptureEffect = Color.Yellow; // SS220-MIT-pull-visualization
 
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Clears the old pull relationship from a detached restoration snapshot.
+    /// </summary>
+    public void ClearRecoveryPull(PullerComponent snapshot)
+    {
+        snapshot.Pulling = null;
+    }
+    //SS220-zombie-infection-diagnosis end
+
     public override void Initialize()
     {
         base.Initialize();

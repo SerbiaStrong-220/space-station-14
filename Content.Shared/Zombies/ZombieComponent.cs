@@ -6,6 +6,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Roles;
 using Content.Shared.StatusIcon;
+using Content.Shared.SS220.Zombies.Cloning;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -17,6 +18,13 @@ namespace Content.Shared.Zombies;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class ZombieComponent : Component
 {
+    //SS220-zombie-cloning begin
+    /// <summary>
+    /// Round-local, server-populated body configuration overwritten by zombification.
+    /// </summary>
+    public ZombieCloningState? CloningState;
+    //SS220-zombie-cloning end
+
     /// <summary>
     /// The baseline infection chance you have if you have no protective gear
     /// </summary>

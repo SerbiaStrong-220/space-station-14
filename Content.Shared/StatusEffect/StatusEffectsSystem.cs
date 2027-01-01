@@ -91,6 +91,20 @@ namespace Content.Shared.StatusEffect
                 EnsureComp<ActiveStatusEffectsComponent>(uid);
         }
 
+        //SS220-zombie-cloning begin
+        /// <summary>
+        /// Gets the component whose lifetime is owned by a named status effect, if any.
+        /// Pre-existing components are not owned by the effect.
+        /// </summary>
+        public string? GetStatusEffectOwnedComponent(EntityUid uid, string key)
+        {
+            if (!TryComp<StatusEffectsComponent>(uid, out var status) || !status.ActiveEffects.TryGetValue(key, out var state))
+                return null;
+
+            return state.RelevantComponent;
+        }
+        //SS220-zombie-cloning end
+
         private void OnRejuvenate(EntityUid uid, StatusEffectsComponent component, RejuvenateEvent args)
         {
             TryRemoveAllStatusEffects(uid, component);
