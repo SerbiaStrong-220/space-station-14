@@ -13,6 +13,16 @@ public sealed class AccentGetEvent : CancellableEntityEventArgs //SS220 Made can
     /// </summary>
     public string Message { get; set; }
 
+    //SS220-voice-of-god begin
+    public bool SpeechImpaired { get; private set; }
+
+    public void ApplySpeechImpairment(string message)
+    {
+        SpeechImpaired |= Message != message;
+        Message = message;
+    }
+    //SS220-voice-of-god end
+
     public AccentGetEvent(EntityUid entity, string message)
     {
         Entity = entity;

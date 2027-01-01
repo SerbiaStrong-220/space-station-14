@@ -1,0 +1,6 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- files: ["invoke_general.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "From /tg/station by Xhuis. Mixed to mono and reduced gain by 11.7 dB for SS220."
+  source: "https://github.com/ss220club/BandaStation/blob/516622699a234f9e0252d7ff37e2fcdff3ccf583/sound/effects/magic/clockwork/invoke_general.ogg"

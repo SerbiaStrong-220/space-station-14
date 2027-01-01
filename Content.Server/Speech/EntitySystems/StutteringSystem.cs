@@ -43,12 +43,12 @@ namespace Content.Server.Speech.EntitySystems
 
         private void OnAccent(Entity<StutteringAccentComponent> entity, ref AccentGetEvent args)
         {
-            args.Message = Accentuate(args.Message, entity.Comp);
+            args.ApplySpeechImpairment(Accentuate(args.Message, entity.Comp)); //SS220-voice-of-god
         }
 
         private void OnAccent(Entity<StutteringAccentComponent> entity, ref StatusEffectRelayedEvent<AccentGetEvent> args)
         {
-            args.Args.Message = Accentuate(args.Args.Message, entity.Comp);
+            args.Args.ApplySpeechImpairment(Accentuate(args.Args.Message, entity.Comp)); //SS220-voice-of-god
         }
 
         public string Accentuate(string message, StutteringAccentComponent component)
