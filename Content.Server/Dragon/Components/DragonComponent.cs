@@ -17,14 +17,26 @@ namespace Content.Server.Dragon
         public List<EntityUid> Rifts = new();
 
         // SS220 Dragon rifts charged buff BGN
-        [ViewVariables(VVAccess.ReadWrite)]
-        public int RiftsCharged = 0;
+        [DataField]
+        public int RiftsCharged;
 
-        [ViewVariables(VVAccess.ReadWrite)]
-        public bool RiftSpeedBoostPermanent = false;
+        /// <summary>
+        /// Temporary movement speed boost duration before the permanent threshold.
+        /// </summary>
+        [DataField]
+        public TimeSpan RiftSpeedBoostDuration = TimeSpan.FromSeconds(30);
 
-        [ViewVariables(VVAccess.ReadWrite)]
-        public TimeSpan RiftSpeedBoostEndTime = TimeSpan.Zero;
+        [DataField]
+        public float RiftSpeedBoostMultiplier = 1.2f;
+
+        [DataField]
+        public int ChargedRiftsForPermanentBoost = 3;
+
+        /// <summary>
+        /// Number of devour-equivalent doses of the healing reagent for a charged rift.
+        /// </summary>
+        [DataField]
+        public int DevourHealsPerChargedRift = 2;
         // SS220 Dragon rifts charged buff END
 
         public bool Weakened => WeakenedAccumulator > 0f;
