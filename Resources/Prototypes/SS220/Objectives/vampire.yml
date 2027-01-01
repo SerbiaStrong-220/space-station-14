@@ -1,0 +1,15 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseLivingObjective
+  id: VampireEscapeObjective
+  name: Keep the Masquerade and escape alive.
+  description: Leave the station without revealing the existence of the Cainites.
+  components:
+  - type: Objective
+    issuer: vampire-council
+    difficulty: 1
+    icon:
+      sprite: /Textures/SS220/Interface/Misc/vampire_role.rsi
+      state: vampir
+  - type: EscapeShuttleCondition

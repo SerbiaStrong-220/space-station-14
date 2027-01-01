@@ -1199,6 +1199,7 @@
       #SS220 Cult end
     Bloodstream:
       effects:
+      - !type:VampireHolyWaterReaction #SS220-vampire-antagonist
       - !type:HealthChange
         conditions:
         damage:

@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseAction
+  id: ActionVampireFeed
+  name: Feed
+  description: "Start or stop feeding on your held victim, or use a blood pack or container of blood in your active hand."
+  components:
+  - type: Action
+    icon:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: bite
+    iconOn:
+      sprite: /Textures/SS220/Interface/Actions/vampire.rsi
+      state: bite_select
+  - type: InstantAction
+    event: !type:VampireUseActionEvent
+      ability: Feed
