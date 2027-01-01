@@ -26,29 +26,23 @@ public abstract partial class SharedForcefieldSystem : EntitySystem
         var query = EntityQueryEnumerator<PassForcefieldsComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            var toRemove = new List<NetEntity>();
+            var countBefore = comp.PassedForcefields.Count;
             var ourAABB = _physics.GetWorldAABB(uid);
 
-            foreach (var netEnt in comp.PassedForcefields)
+            // Work backwards to remove stale entries in place without allocating a temporary list.
+            for (var i = countBefore - 1; i >= 0; i--)
             {
-                var forcefieldUid = GetEntity(netEnt);
-                if (!HasComp<ForcefieldComponent>(forcefieldUid))
+                var forcefieldUid = GetEntity(comp.PassedForcefields[i]);
+                if (!HasComp<ForcefieldComponent>(forcefieldUid) ||
+                    !ourAABB.Intersects(_physics.GetWorldAABB(forcefieldUid)))
                 {
-                    toRemove.Add(netEnt);
-                    continue;
+                    comp.PassedForcefields.RemoveAt(i);
                 }
-
-                var forcefieldAABB = _physics.GetWorldAABB(forcefieldUid);
-                if (!ourAABB.Intersects(forcefieldAABB))
-                    toRemove.Add(netEnt);
             }
 
-            foreach (var value in toRemove)
-                comp.PassedForcefields.Remove(value);
-
-            if (comp.PassedForcefields.Count <= 0)
+            if (comp.PassedForcefields.Count == 0)
                 RemComp<PassForcefieldsComponent>(uid);
-            else
+            else if (comp.PassedForcefields.Count != countBefore)
                 Dirty(uid, comp);
         }
     }
