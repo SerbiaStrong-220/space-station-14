@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by 𝘽𝙚𝙡𝙖𝙮#7441. Vox states by Flareguy for SS14.  Reptilian states by TiniestShark (Github).",
+  "copyright": "belay5: https://github.com/space-syndicate/space-station-14/pull/3127; reptilian helmet: TiniestShark (SS14)",
   "size": {
     "x": 32,
     "y": 32
@@ -25,6 +25,22 @@
     },
     {
       "name": "equipped-head-unshaded",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-vox",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-unshaded-vox",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-reptilian",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-unshaded-reptilian",
       "directions": 4
     }
   ]

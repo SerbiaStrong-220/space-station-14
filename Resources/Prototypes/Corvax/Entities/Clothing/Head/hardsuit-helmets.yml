@@ -7,7 +7,7 @@
   components:
   - type: Sprite
     netsync: false
-    sprite: Corvax/Clothing/Head/hardsuits/cburncommander.rsi
+    sprite: SS220/Clothing/Head/Hardsuits/cburncommander.rsi # SS220-port-cburn-resprites
     layers:
     - state: icon
     - state: icon-unshaded
@@ -22,6 +22,12 @@
       - state: equipped-head
       - state: equipped-head-unshaded
         shader: unshaded
+      # SS220-port-cburn-resprites begin
+      head-vox:
+      - state: equipped-head-vox
+      - state: equipped-head-unshaded-vox
+        shader: unshaded
+      # SS220-port-cburn-resprites end
   - type: PointLight
     color: orange
   - type: PressureProtection
