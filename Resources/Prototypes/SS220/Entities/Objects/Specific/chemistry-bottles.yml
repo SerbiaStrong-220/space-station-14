@@ -93,3 +93,18 @@
         reagents:
         - ReagentId: Nicergoline
           Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: MorphineChemistryBottle
+  suffix: morphine
+  components:
+  - type: Label
+    currentLabel: reagent-name-morphine
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: Morphine
+          Quantity: 30

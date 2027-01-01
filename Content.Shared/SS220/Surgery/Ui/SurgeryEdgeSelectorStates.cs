@@ -7,8 +7,12 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.SS220.Surgery.Ui;
 
+/// <summary>
+/// Steps offered to one surgeon. A message and not a UI state: the state of the patient's UI is sent to everyone around,
+/// and the steps can tell what this surgeon secretly knows.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed partial class SurgeryEdgeSelectorEdgesState : BoundUserInterfaceState
+public sealed partial class SurgeryEdgeSelectorEdgesMessage : BoundUserInterfaceMessage
 {
     public List<EdgeSelectInfo> Infos { init; get; } = new();
 

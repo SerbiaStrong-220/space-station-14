@@ -67,7 +67,7 @@ public sealed partial class OperationNodeLabel : BoxContainer
 
         foreach (var edge in node.Edges)
         {
-            var edgeVisible = _surgeryGraph.GetVisibilityRequirements(edge).All(x => x.MeetRequirement(playerEntity, playerEntity, _entityManager));
+            var edgeVisible = _surgeryGraph.GetVisibilityRequirements(edge).All(x => x.SatisfiesRequirements(playerEntity, playerEntity, null, _entityManager));
             if (!edgeVisible)
                 continue;
 

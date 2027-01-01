@@ -1,0 +1,9 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# Analgesia of the medicine: the patient counts as anesthetized for surgery, the health stays shown (unlike StatusEffectPainNumbness).
+# Opiates (morphine, opium, aglomorphine) use "type: Add", their analgesia accumulates and outlasts the reagent,
+# the other reagents use "type: Update" and work only while they are metabolized
+- type: entity
+  parent: MobStatusEffectDebuff
+  id: StatusEffectSurgicalAnalgesia
+  name: surgical analgesia

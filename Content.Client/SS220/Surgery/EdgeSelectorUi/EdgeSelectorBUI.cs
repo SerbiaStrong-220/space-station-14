@@ -17,30 +17,33 @@ public sealed class EdgeSelectorBUI(EntityUid owner, Enum uiKey) : BoundUserInte
     private readonly Color _backGroundUnavailableEdge = Color.Black.WithAlpha(0.7f);
     private readonly Color _hoverBackGroundUnavailableEdge = Color.Black.WithAlpha(0.5f);
 
-    private NetEntity? _used;
+    /// <summary>
+    /// Can come before the menu is created.
+    /// </summary>
+    private SurgeryEdgeSelectorEdgesMessage? _steps;
 
     protected override void Open()
     {
         base.Open();
         _menu = this.CreateWindow<SimpleRadialMenu>();
         _menu.Track(Owner);
+        ShowSteps();
+        _menu.OpenOverMouseScreenPosition();
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        switch (state)
-        {
-            case SurgeryEdgeSelectorEdgesState msg:
+        if (message is not SurgeryEdgeSelectorEdgesMessage steps)
+            return;
 
-                _used = msg.Used;
+        _steps = steps;
+        ShowSteps();
+    }
 
-                var buttons = ConvertInfosToButtons(msg.Infos);
-                _menu?.SetButtons(buttons);
-
-                _menu?.OpenOverMouseScreenPosition();
-
-                break;
-        }
+    private void ShowSteps()
+    {
+        if (_steps is not null)
+            _menu?.SetButtons(ConvertInfosToButtons(_steps.Infos));
     }
 
     private IEnumerable<RadialMenuOptionBase> ConvertInfosToButtons(List<EdgeSelectInfo> selectInfos)
@@ -68,10 +71,10 @@ public sealed class EdgeSelectorBUI(EntityUid owner, Enum uiKey) : BoundUserInte
         {
             SurgeryId = surgeryId,
             TargetId = targetEdgeId,
-            Used = _used
+            Used = _steps?.Used
         };
 
-        SendMessage(msg);
+        SendPredictedMessage(msg);
     }
 
     public sealed class RadialMenuDoubleArgumentActionOption<T1, T2>(Action<T1, T2> onPressed, T1 data1, T2 data2) : RadialMenuActionOptionBase(onPressed: () => onPressed(data1, data2));
