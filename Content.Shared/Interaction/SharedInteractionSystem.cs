@@ -586,7 +586,12 @@ namespace Content.Shared.Interaction
             RaiseLocalEvent(user, userMessage, true);
 
             _adminLogger.Add(LogType.InteractHand, LogImpact.Low, $"{user} interacted with {target}");
-            DoContactInteraction(user, target, message);
+
+            //SS220-non-tactile begin
+            if (!message.PreventContact)
+                DoContactInteraction(user, target, message);
+            //SS220-non-tactile end
+
             if (message.Handled || userMessage.Handled)
                 return;
 
