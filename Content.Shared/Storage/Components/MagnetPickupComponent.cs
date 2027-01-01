@@ -7,7 +7,7 @@ namespace Content.Shared.Storage.Components;
 /// Applies an ongoing pickup area around the attached entity.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState]
+[AutoGenerateComponentState(true)] //SS220-magnet-pickup-active-optimization
 [AutoGenerateComponentPause]
 public sealed partial class MagnetPickupComponent : Component
 {

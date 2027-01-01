@@ -2,8 +2,11 @@ using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Storage.Components;
+using Content.Shared.SS220.Storage;
 using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
+using Robust.Shared.GameStates;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
@@ -12,7 +15,7 @@ namespace Content.Shared.Storage.EntitySystems;
 /// <summary>
 /// <see cref="MagnetPickupComponent"/>
 /// </summary>
-public sealed class MagnetPickupSystem : EntitySystem
+public sealed partial class MagnetPickupSystem : EntitySystem //SS220-magnet-pickup-active-optimization
 {
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
@@ -21,6 +24,7 @@ public sealed class MagnetPickupSystem : EntitySystem
     [Dependency] private readonly SharedStorageSystem _storage = default!;
     [Dependency] private readonly EntityWhitelistSystem _whitelistSystem = default!;
 
+    [Dependency] private INetManager _netManager = default!; //SS220-magnet-pickup-active-optimization
     [Dependency] private ItemToggleSystem _itemToggle = default!; // SS220-MagnetToggle
     [Dependency] private readonly EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
@@ -31,6 +35,10 @@ public sealed class MagnetPickupSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<MagnetPickupComponent, MapInitEvent>(OnMagnetMapInit);
+        //SS220-magnet-pickup-active-optimization begin
+        SubscribeLocalEvent<MagnetPickupComponent, ComponentShutdown>(OnMagnetShutdown);
+        SubscribeLocalEvent<MagnetPickupComponent, AfterAutoHandleStateEvent>(OnMagnetState);
+        //SS220-magnet-pickup-active-optimization end
         // SS220-MagnetToggle begin
         SubscribeLocalEvent<MagnetPickupComponent, ItemToggledEvent>(OnMagnetToggled);
         SubscribeLocalEvent<MagnetPickupComponent, GetVerbsEvent<ActivationVerb>>(OnMagnetToggleVerb);
@@ -40,13 +48,58 @@ public sealed class MagnetPickupSystem : EntitySystem
     private void OnMagnetMapInit(EntityUid uid, MagnetPickupComponent component, MapInitEvent args)
     {
         component.NextScan = _timing.CurTime;
+        RefreshActiveMagnet((uid, component)); //SS220-magnet-pickup-active-optimization
     }
 
     // SS220-MagnetToggle begin
     private void OnMagnetToggled(Entity<MagnetPickupComponent> ent, ref ItemToggledEvent args)
     {
+        if (ent.Comp.Enabled == args.Activated)
+            return;
+
         ent.Comp.Enabled = args.Activated;
+        if (args.Activated)
+            RestoreScanSchedule(ent.Comp);
+
+        RefreshActiveMagnet(ent);
         Dirty(ent, ent.Comp);
+    }
+
+    private void RestoreScanSchedule(MagnetPickupComponent component)
+    {
+        // Skip intervals that were due before this simulation tick, not this tick's scan.
+        var previousTick = _timing.CurTime - _timing.TickPeriod;
+        if (component.NextScan > previousTick)
+            return;
+
+        var elapsedTicks = (previousTick - component.NextScan).Ticks;
+        var intervals = elapsedTicks / ScanDelay.Ticks + 1;
+        component.NextScan += TimeSpan.FromTicks(intervals * ScanDelay.Ticks);
+    }
+
+    private void OnMagnetShutdown(Entity<MagnetPickupComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TerminatingOrDeleted(ent))
+            RemComp<ActiveMagnetPickupComponent>(ent);
+    }
+
+    private void OnMagnetState(Entity<MagnetPickupComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        RefreshActiveMagnet(ent);
+    }
+
+    private void RefreshActiveMagnet(Entity<MagnetPickupComponent> ent)
+    {
+        if (TerminatingOrDeleted(ent))
+            return;
+
+        if (_netManager.IsServer && LifeStage(ent) < EntityLifeStage.MapInitialized)
+            return;
+
+        if (ent.Comp.Enabled)
+            EnsureComp<ActiveMagnetPickupComponent>(ent);
+        else
+            RemComp<ActiveMagnetPickupComponent>(ent);
     }
 
     private void OnMagnetToggleVerb(Entity<MagnetPickupComponent> ent, ref GetVerbsEvent<ActivationVerb> args)
@@ -66,31 +119,26 @@ public sealed class MagnetPickupSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        var query = EntityQueryEnumerator<MagnetPickupComponent, StorageComponent, TransformComponent, MetaDataComponent>();
+        var query = EntityQueryEnumerator<ActiveMagnetPickupComponent, MagnetPickupComponent, StorageComponent, TransformComponent>(); //SS220-magnet-pickup-active-optimization
         var currentTime = _timing.CurTime;
 
-        while (query.MoveNext(out var uid, out var comp, out var storage, out var xform, out var meta))
+        while (query.MoveNext(out var uid, out _, out var comp, out var storage, out var xform)) //SS220-magnet-pickup-active-optimization
         {
-            if (comp.NextScan > currentTime)
+            if (!comp.Enabled || comp.NextScan > currentTime) //SS220-magnet-pickup-active-optimization
                 continue;
 
             comp.NextScan += ScanDelay;
             Dirty(uid, comp);
 
-            // SS220-MagnetToggle begin
-            if (!comp.Enabled)
-                continue;
-            // SS220-MagnetToggle end
-
             // SS220-OreBagBorgMagnet begin
             if (!comp.WorksOutsideSlot)
             {
 
-             if (!_inventory.TryGetContainingSlot((uid, xform, meta), out var slotDef))
-                continue;
-            
-             if ((slotDef.SlotFlags & comp.SlotFlags) == 0x0)
-                continue;
+                if (!_inventory.TryGetContainingSlot((uid, xform, MetaData(uid)), out var slotDef))
+                    continue;
+
+                if ((slotDef.SlotFlags & comp.SlotFlags) == 0x0)
+                    continue;
             }
             // SS220-OreBagBorgMagnet end
 
