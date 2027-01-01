@@ -1,4 +1,5 @@
 using Robust.Shared.Serialization;
+using Content.Shared.SS220.Zombies;
 
 namespace Content.Shared.MedicalScanner;
 
@@ -31,6 +32,7 @@ public struct HealthAnalyzerUiState
     public bool? Unrevivable;
     public int? CounterDeath; //SS220 LimitationRevive
     public string? Dna; //SS220 Redwings DnaScan
+    public ZombieInfectionStage? ZombieDiagnosis; //SS220-zombie-infection-diagnosis
 
     public HealthAnalyzerUiState() {}
 

@@ -13,6 +13,11 @@ public sealed partial class CauseZombieInfectionEntityEffectsSystem : EntityEffe
     // MobState because you have to die to become a zombie...
     protected override void Effect(Entity<MobStateComponent> entity, ref EntityEffectEvent<CauseZombieInfection> args)
     {
+        //SS220-zombie-infection-diagnosis begin
+        if (HasComp<ZombieComponent>(entity))
+            return;
+        //SS220-zombie-infection-diagnosis end
+
         if (HasComp<ZombieImmuneComponent>(entity) || HasComp<IncurableZombieComponent>(entity))
             return;
 
@@ -30,6 +35,11 @@ public sealed partial class CureZombieInfectionEntityEffectsSystem : EntityEffec
     // MobState because you have to die to become a zombie...
     protected override void Effect(Entity<MobStateComponent> entity, ref EntityEffectEvent<CureZombieInfection> args)
     {
+        //SS220-zombie-infection-diagnosis begin
+        if (HasComp<ZombieComponent>(entity))
+            return;
+        //SS220-zombie-infection-diagnosis end
+
         if (HasComp<IncurableZombieComponent>(entity))
             return;
 

@@ -66,6 +66,23 @@ public abstract partial class SharedHandsSystem
             SetActiveHand(ent.AsNullable(), ent.Comp.SortedHands.FirstOrDefault());
     }
 
+    //SS220-zombie-infection-diagnosis begin
+    /// <summary>
+    /// Restores hand settings without resurrecting any previously held items or previous hand slots.
+    /// Current organ hands are created separately by the body system.
+    /// </summary>
+    public void RestoreEmptyHandConfiguration(EntityUid entity, HandsComponent configuration)
+    {
+        if (HasComp<HandsComponent>(entity))
+            return;
+
+        configuration.Hands.Clear();
+        configuration.SortedHands.Clear();
+        configuration.ActiveHandId = null;
+        AddComp(entity, configuration);
+    }
+    //SS220-zombie-infection-diagnosis end
+
     /// <summary>
     /// Adds a hand with the given container id and supplied location to the specified entity.
     /// </summary>

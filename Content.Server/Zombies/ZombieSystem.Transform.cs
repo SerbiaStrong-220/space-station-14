@@ -138,6 +138,8 @@ public sealed partial class ZombieSystem
                 Log.Error($"Mind for session '{sess}' could not be found");
         }
 
+        CaptureRecoveryState(target); //SS220-zombie-infection-diagnosis
+
         //you're a real zombie now, son.
         var zombiecomp = AddComp<ZombieComponent>(target);
 
