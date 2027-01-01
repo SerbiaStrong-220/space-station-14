@@ -20,6 +20,11 @@ public sealed partial class SpiderWebSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<BarotraumaComponent, BarotraumaDamageAttemptEvent>(OnBarotraumaDamageAttempt);
+        SubscribeLocalEvent<SpiderWebObjectComponent, ComponentStartup>(OnWebStartup);
+        SubscribeLocalEvent<SpiderWebObjectComponent, ComponentShutdown>(OnWebShutdown);
+        SubscribeLocalEvent<SpiderWebObjectComponent, AnchorStateChangedEvent>(OnWebAnchorChanged);
+        SubscribeLocalEvent<SpiderWebObjectComponent, EntParentChangedMessage>(OnWebParentChanged);
+        SubscribeLocalEvent<SpiderWebObjectComponent, ReAnchorEvent>(OnWebReanchored);
     }
 
     /// <summary>
@@ -49,6 +54,9 @@ public sealed partial class SpiderWebSystem : EntitySystem
         if (gridUid == null)
             return false;
 
+        if (!HasComp<SpiderWebProtectionGridComponent>(gridUid))
+            return false;
+
         if (!TryComp<MapGridComponent>(gridUid.Value, out var gridComp))
             return false;
 
@@ -65,8 +73,61 @@ public sealed partial class SpiderWebSystem : EntitySystem
         return false;
     }
 
+    private void OnWebStartup(Entity<SpiderWebObjectComponent> ent, ref ComponentStartup args)
+    {
+        AddAnchoredWeb(ent, Transform(ent));
+    }
+
+    private void OnWebShutdown(Entity<SpiderWebObjectComponent> ent, ref ComponentShutdown args)
+    {
+        RemoveAnchoredWeb(ent, Transform(ent).GridUid);
+    }
+
+    private void OnWebAnchorChanged(Entity<SpiderWebObjectComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (args.Anchored)
+            AddAnchoredWeb(ent, args.Transform);
+        else
+            RemoveAnchoredWeb(ent, args.Transform.GridUid);
+    }
+
+    private void OnWebParentChanged(Entity<SpiderWebObjectComponent> ent, ref EntParentChangedMessage args)
+    {
+        // An anchored entity is parented directly to its grid. The anchor event can precede
+        // the parent change when an entity is anchored to a different grid.
+        if (args.OldParent != args.Transform.GridUid)
+            RemoveAnchoredWeb(ent, args.OldParent);
+
+        AddAnchoredWeb(ent, args.Transform);
+    }
+
+    private void OnWebReanchored(Entity<SpiderWebObjectComponent> ent, ref ReAnchorEvent args)
+    {
+        RemoveAnchoredWeb(ent, args.OldGrid);
+        AddAnchoredWeb(ent, args.Xform);
+    }
+
+    private void AddAnchoredWeb(EntityUid web, TransformComponent xform)
+    {
+        if (!xform.Anchored || xform.GridUid is not { } grid || TerminatingOrDeleted(web) || TerminatingOrDeleted(grid))
+            return;
+
+        EnsureComp<SpiderWebProtectionGridComponent>(grid).Webs.Add(web);
+    }
+
+    private void RemoveAnchoredWeb(EntityUid web, EntityUid? grid)
+    {
+        if (grid is not { } gridUid || !TryComp<SpiderWebProtectionGridComponent>(gridUid, out var index))
+            return;
+
+        index.Webs.Remove(web);
+        if (index.Webs.Count == 0 && !TerminatingOrDeleted(gridUid))
+            RemComp<SpiderWebProtectionGridComponent>(gridUid);
+    }
+
     private void OnBarotraumaDamageAttempt(Entity<BarotraumaComponent> ent, ref BarotraumaDamageAttemptEvent args)
     {
+        // Most grids have no webs. The grid marker lets their inhabitants skip anchored tile enumeration.
         if (IsTileProtectedFromBarotraumaByWeb(ent, Transform(ent).Coordinates))
             args.Cancel();
     }
