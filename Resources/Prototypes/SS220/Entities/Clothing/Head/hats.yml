@@ -794,6 +794,7 @@
 - type: entity
   parent: ClothingHeadHatHoodWinterBase
   id: ClothingHeadHatFloppa
+  suffix: Sponsor, Floppa
   name: floppa hat
   description: Floppa-phone.
   components:

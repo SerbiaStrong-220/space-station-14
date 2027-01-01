@@ -9,7 +9,7 @@ namespace Content.Shared.PDA
     {
         [Dependency] protected readonly ItemSlotsSystem ItemSlotsSystem = default!;
         [Dependency] protected readonly SharedAppearanceSystem Appearance = default!;
-        [Dependency] private readonly SharedJobStatusSystem _jobStatus = default!;
+        [Dependency] private SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
 
         public override void Initialize()
         {
@@ -48,7 +48,7 @@ namespace Content.Shared.PDA
                 pda.ContainedId = args.Entity;
 
             UpdatePdaAppearance(uid, pda);
-            UpdateJobStatus(uid);
+            RefreshIdHolder(uid); //SS220-floppa-ss13-items
         }
 
         protected virtual void OnItemRemoved(EntityUid uid, PdaComponent pda, EntRemovedFromContainerMessage args)
@@ -57,7 +57,7 @@ namespace Content.Shared.PDA
                 pda.ContainedId = null;
 
             UpdatePdaAppearance(uid, pda);
-            UpdateJobStatus(uid);
+            RefreshIdHolder(uid); //SS220-floppa-ss13-items
         }
 
         private void OnGetAdditionalAccess(EntityUid uid, PdaComponent component, ref GetAdditionalAccessEvent args)
@@ -72,11 +72,9 @@ namespace Content.Shared.PDA
         }
 
         // update the status icon of the player that has the pda currently equipped
-        private void UpdateJobStatus(EntityUid uid)
+        private void RefreshIdHolder(EntityUid uid) //SS220-floppa-ss13-items
         {
-            // Only the player who has the pda currently equipped can insert or remove Ids
-            var parent = Transform(uid).ParentUid;
-            _jobStatus.UpdateStatus(parent);
+            _idCards.RefreshCardContainerHolder(uid); //SS220-floppa-ss13-items
         }
 
         public virtual void UpdatePdaUi(EntityUid uid, PdaComponent? pda = null)

@@ -241,15 +241,6 @@
 
 - type: entity
   parent: CrushedCanBase
-  name: crushed beer "Traсker" can
-  id: CrushedCanSponsorBeer
-  description: A crushed beer can. Small joy, big taste, no worries!
-  components:
-  - type: Sprite
-    sprite: SS220/Objects/Consumable/TrashDrinks/CrushedCans/sponsor/beer_can.rsi
-
-- type: entity
-  parent: CrushedCanBase
   name: crushed Rrr-anta can
   id: CrushedCanRrranta
   description: A crushed beer can. The most synthetic drink in the most synthetic container. Drink at your own risk.

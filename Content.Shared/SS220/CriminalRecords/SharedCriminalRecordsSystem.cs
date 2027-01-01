@@ -1,12 +1,10 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
-using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.Inventory;
 using Content.Shared.Overlays;
-using Content.Shared.PDA;
 using Content.Shared.StatusIcon.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -15,7 +13,7 @@ namespace Content.Shared.SS220.CriminalRecords;
 
 public abstract partial class SharedCriminalRecordSystem : EntitySystem
 {
-    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private InventorySystem _inventory = default!;
 
@@ -47,35 +45,9 @@ public abstract partial class SharedCriminalRecordSystem : EntitySystem
         if (!scannerOn)
             return;
 
-        CriminalRecord? record = null;
-
-        if (_accessReader.FindAccessItemsInventory(ent.Owner, out var items))
-        {
-            foreach (var item in items)
-            {
-                // ID Card
-                if (TryComp<IdCardComponent>(item, out var id))
-                {
-                    if (id.CurrentSecurityRecord != null)
-                    {
-                        record = id.CurrentSecurityRecord;
-                        break;
-                    }
-                }
-
-                // PDA
-                if (TryComp<PdaComponent>(item, out var pda)
-                    && pda.ContainedId != null
-                    && TryComp(pda.ContainedId, out id))
-                {
-                    if (id.CurrentSecurityRecord != null)
-                    {
-                        record = id.CurrentSecurityRecord;
-                        break;
-                    }
-                }
-            }
-        }
+        var record = _idCards.TryFindIdCard(ent.Owner, out var card)
+            ? card.Comp.CurrentSecurityRecord
+            : null;
 
         //SS220 Criminal-Records begin
         if (record != null)

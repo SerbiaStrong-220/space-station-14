@@ -1,0 +1,197 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvival]
+  id: BoxSurvivalSponsor
+  suffix: Sponsor, Floppa, Default
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalNitrogen]
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  id: BoxSurvivalNitrogenSponsor
+  suffix: Sponsor, Floppa, Default N2
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalEngineering]
+  id: BoxSurvivalEngineeringSponsor
+  suffix: Sponsor, Floppa, Extended
+  name: Advanced elite survival box
+  description: Box with a basic survival kit. According to the label, contains a higher-capacity canister.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalEngineeringNitrogen]
+  id: BoxSurvivalEngineeringNitrogenSponsor
+  suffix: Sponsor, Floppa, Extended N2
+  name: Advanced elite survival box
+  description: Box with a basic survival kit. According to the label, contains a higher-capacity canister.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalSecurity]
+  id: BoxSurvivalSecuritySponsor
+  suffix: Sponsor, Floppa, Sec
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalSecurityNitrogen]
+  id: BoxSurvivalSecurityNitrogenSponsor
+  suffix: Sponsor, Floppa, Sec N2
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalBrigmedic]
+  id: BoxSurvivalBrigmedicSponsor
+  suffix: Sponsor, Floppa, Med-Sec
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalBrigmedicNitrogen]
+  id: BoxSurvivalBrigmedicNitrogenSponsor
+  suffix: Sponsor, Floppa, Med-Sec N2
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalMedical]
+  id: BoxSurvivalMedicalSponsor
+  suffix: Sponsor, Floppa, Medical
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxSurvivalMedicalNitrogen]
+  id: BoxSurvivalMedicalNitrogenSponsor
+  suffix: Sponsor, Floppa, Medical N2
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxHug]
+  id: BoxHugSponsor
+  suffix: Sponsor, Floppa, Clown
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxHugNitrogen]
+  id: BoxHugNitrogenSponsor
+  suffix: Sponsor, Floppa, Clown N2
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxMime]
+  id: BoxMimeSponsor
+  suffix: Sponsor, Floppa, Mime
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+
+- type: entity
+  parent: [SponsorItemBase, BoxMimeNitrogen]
+  id: BoxMimeNitrogenSponsor
+  suffix: Sponsor, Floppa, Mime N2
+  name: Elite survival box
+  description: Box with an elite survival kit.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi
+    state: floppa_box
+    layers: [ ]
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/floppa_box.rsi

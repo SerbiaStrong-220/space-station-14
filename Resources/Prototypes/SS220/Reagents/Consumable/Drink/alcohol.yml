@@ -202,3 +202,28 @@
   metamorphicFillBaseName: fill-
   metamorphicChangeColor: false
   fizziness: 0.2
+
+- type: reagent
+  id: ChampagneSponsor
+  name: reagent-name-champagnesponsor
+  parent: BaseAlcohol
+  desc: reagent-desc-champagnesponsor
+  physicalDesc: reagent-physical-desc-strong-smelling
+  flavor: champagne
+  color: "#e8e4d6"
+  recognizable: true
+  metamorphicSprite:
+    sprite: SS220/Objects/Sponsor/Consumable/Drinks/champagneglass_floppa.rsi
+    state: icon_empty
+  metamorphicMaxFillLevels: 4
+  metamorphicFillBaseName: fill-
+  metamorphicChangeColor: true
+  metabolisms:
+    Digestion:
+      effects:
+      - !type:SatiateThirst
+        factor: 3
+      - !type:AdjustReagent
+        reagent: Ethanol
+        amount: 0.4
+  fizziness: 0.8

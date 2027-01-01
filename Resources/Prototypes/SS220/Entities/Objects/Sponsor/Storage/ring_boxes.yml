@@ -1,0 +1,52 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [SponsorItemBase, BoxBaseSmall]
+  id: ShlepovendRingBoxSilver
+  name: silver ring box
+  description: A small presentation box for one ring.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Sponsor/Storage/RingBoxes/ring_box_silver.rsi
+    state: icon
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:EntSelector
+        id: SilverRingSponsor
+  - type: Item
+    sprite: SS220/Objects/Sponsor/Storage/RingBoxes/ring_box_silver.rsi
+
+- type: entity
+  parent: ShlepovendRingBoxSilver
+  id: ShlepovendRingBoxGold
+  name: gold ring box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:EntSelector
+        id: GoldRingSponsor
+
+- type: entity
+  parent: ShlepovendRingBoxSilver
+  id: ShlepovendRingBoxDiamond
+  name: diamond ring box
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:EntSelector
+        id: GoldRingDiamondSponsor
+
+- type: entity
+  parent: [SponsorItemBase, SilverRing]
+  id: SilverRingSponsor
+  localizationId: ent-SilverRing
+
+- type: entity
+  parent: [SponsorItemBase, GoldRing]
+  id: GoldRingSponsor
+  localizationId: ent-GoldRing
+
+- type: entity
+  parent: [SponsorItemBase, GoldRingDiamond]
+  id: GoldRingDiamondSponsor
+  localizationId: ent-GoldRingDiamond

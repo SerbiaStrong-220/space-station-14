@@ -1,8 +1,6 @@
-using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.IdentityManagement.Components;
 using Content.Shared.Overlays;
-using Content.Shared.PDA;
 using Content.Shared.Security.Components;
 using Content.Shared.SS220.CriminalRecords;
 using Content.Shared.StatusIcon;
@@ -14,7 +12,7 @@ namespace Content.Client.Overlays;
 public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCriminalRecordIconsComponent>
 {
     [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
+    [Dependency] private SharedIdCardSystem _idCards = default!; //SS220-floppa-ss13-items
 
     public override void Initialize()
     {
@@ -34,28 +32,9 @@ public sealed class ShowCriminalRecordIconsSystem : EquipmentHudSystem<ShowCrimi
         // if (_prototype.TryIndex<StatusIconPrototype>(component.StatusIcon.Id, out var iconPrototype))
         //     ev.StatusIcons.Add(iconPrototype);
 
-        string? securityRecordType = null;
-        if (_accessReader.FindAccessItemsInventory(uid, out var items))
-        {
-            foreach (var item in items)
-            {
-                // ID Card
-                if (TryComp(item, out IdCardComponent? id))
-                {
-                    securityRecordType = id.CurrentSecurityRecord?.RecordType; //SS220 Criminal-Records
-                    break;
-                }
-
-                // PDA
-                if (TryComp(item, out PdaComponent? pda)
-                    && pda.ContainedId != null
-                    && TryComp(pda.ContainedId, out id))
-                {
-                    securityRecordType = id.CurrentSecurityRecord?.RecordType; //SS220 Criminal-Records
-                    break;
-                }
-            }
-        }
+        var securityRecordType = _idCards.TryFindIdCard(uid, out var card)
+            ? card.Comp.CurrentSecurityRecord?.RecordType
+            : null;
 
         if (securityRecordType != null)
         {
