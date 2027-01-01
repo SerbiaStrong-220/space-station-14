@@ -9,6 +9,7 @@ using Robust.Shared.Input.Binding;
 using Robust.Shared.Player;
 using Robust.Shared.Serialization;
 using Content.Shared.SS220.CentComm;
+using Content.Shared.SS220.ToggleableEyeOffset;
 
 namespace Content.Shared.Movement.Systems;
 
@@ -127,7 +128,12 @@ public abstract class SharedContentEyeSystem : EntitySystem
 
     public void ResetZoom(EntityUid uid, ContentEyeComponent? component = null)
     {
-        _eye.SetPvsScale(uid, 1);
+        //SS220-toggleable-eye-offset begin
+        if (HasComp<ToggleableEyeOffsetComponent>(uid))
+            UpdatePvsScale(uid, component);
+        else
+            _eye.SetPvsScale(uid, 1);
+        //SS220-toggleable-eye-offset end
         SetZoom(uid, DefaultZoom, eye: component);
     }
 
