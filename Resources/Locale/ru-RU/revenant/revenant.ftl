@@ -14,3 +14,6 @@ revenant-soul-finish-harvest = { CAPITALIZE($target) } падает на зем�
 revenant-user-interface-title = Магазин способностей
 revenant-user-interface-essence-amount = [color=plum]{ $amount }[/color] украденной эссенции
 revenant-user-interface-cost = { $price } эссенции
+
+# SS220-revenant-update
+ss220-revenant-soul-ssd = Нельзя начать поглощение души живого игрока, который отключился или не управляет своим телом.

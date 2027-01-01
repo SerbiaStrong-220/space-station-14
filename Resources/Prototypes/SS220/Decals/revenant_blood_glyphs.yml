@@ -1,0 +1,573 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: decal
+  id: RevenantBloodGlyphU0410
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0410
+
+- type: decal
+  id: RevenantBloodGlyphU0411
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0411
+
+- type: decal
+  id: RevenantBloodGlyphU0412
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0412
+
+- type: decal
+  id: RevenantBloodGlyphU0413
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0413
+
+- type: decal
+  id: RevenantBloodGlyphU0414
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0414
+
+- type: decal
+  id: RevenantBloodGlyphU0415
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0415
+
+- type: decal
+  id: RevenantBloodGlyphU0401
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0401
+
+- type: decal
+  id: RevenantBloodGlyphU0416
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0416
+
+- type: decal
+  id: RevenantBloodGlyphU0417
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0417
+
+- type: decal
+  id: RevenantBloodGlyphU0418
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0418
+
+- type: decal
+  id: RevenantBloodGlyphU0419
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0419
+
+- type: decal
+  id: RevenantBloodGlyphU041A
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041A
+
+- type: decal
+  id: RevenantBloodGlyphU041B
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041B
+
+- type: decal
+  id: RevenantBloodGlyphU041C
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041C
+
+- type: decal
+  id: RevenantBloodGlyphU041D
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041D
+
+- type: decal
+  id: RevenantBloodGlyphU041E
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041E
+
+- type: decal
+  id: RevenantBloodGlyphU041F
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u041F
+
+- type: decal
+  id: RevenantBloodGlyphU0420
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0420
+
+- type: decal
+  id: RevenantBloodGlyphU0421
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0421
+
+- type: decal
+  id: RevenantBloodGlyphU0422
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0422
+
+- type: decal
+  id: RevenantBloodGlyphU0423
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0423
+
+- type: decal
+  id: RevenantBloodGlyphU0424
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0424
+
+- type: decal
+  id: RevenantBloodGlyphU0425
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0425
+
+- type: decal
+  id: RevenantBloodGlyphU0426
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0426
+
+- type: decal
+  id: RevenantBloodGlyphU0427
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0427
+
+- type: decal
+  id: RevenantBloodGlyphU0428
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0428
+
+- type: decal
+  id: RevenantBloodGlyphU0429
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0429
+
+- type: decal
+  id: RevenantBloodGlyphU042A
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042A
+
+- type: decal
+  id: RevenantBloodGlyphU042B
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042B
+
+- type: decal
+  id: RevenantBloodGlyphU042C
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042C
+
+- type: decal
+  id: RevenantBloodGlyphU042D
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042D
+
+- type: decal
+  id: RevenantBloodGlyphU042E
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042E
+
+- type: decal
+  id: RevenantBloodGlyphU042F
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u042F
+
+- type: decal
+  id: RevenantBloodGlyphU0030
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0030
+
+- type: decal
+  id: RevenantBloodGlyphU0031
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0031
+
+- type: decal
+  id: RevenantBloodGlyphU0032
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0032
+
+- type: decal
+  id: RevenantBloodGlyphU0033
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0033
+
+- type: decal
+  id: RevenantBloodGlyphU0034
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0034
+
+- type: decal
+  id: RevenantBloodGlyphU0035
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0035
+
+- type: decal
+  id: RevenantBloodGlyphU0036
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0036
+
+- type: decal
+  id: RevenantBloodGlyphU0037
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0037
+
+- type: decal
+  id: RevenantBloodGlyphU0038
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0038
+
+- type: decal
+  id: RevenantBloodGlyphU0039
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0039
+
+- type: decal
+  id: RevenantBloodGlyphU0021
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0021
+
+- type: decal
+  id: RevenantBloodGlyphU003F
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u003F
+
+- type: decal
+  id: RevenantBloodGlyphU002E
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u002E
+
+- type: decal
+  id: RevenantBloodGlyphU002C
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u002C
+
+- type: decal
+  id: RevenantBloodGlyphU003A
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u003A
+
+- type: decal
+  id: RevenantBloodGlyphU003B
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u003B
+
+- type: decal
+  id: RevenantBloodGlyphU0028
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0028
+
+- type: decal
+  id: RevenantBloodGlyphU0029
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u0029
+
+- type: decal
+  id: RevenantBloodGlyphU002D
+  tags: [revenant-blood-glyph]
+  showMenu: false
+  defaultCleanable: true
+  defaultCustomColor: true
+  defaultSnap: false
+  sprite:
+    sprite: SS220/Decals/revenant_blood_glyphs.rsi
+    state: u002D

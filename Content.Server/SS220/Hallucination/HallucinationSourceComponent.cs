@@ -25,8 +25,26 @@ public sealed partial class HallucinationSourceComponent : Component
     public float RangeOfHallucinations = 1f;
 
     /// <summary>
+    /// Whether a source requires an unobstructed path to each target.
+    /// </summary>
+    [DataField]
+    public bool RequireLineOfSight;
+
+    /// <summary>
+    /// Raise the cancellable source attempt event before a pulse.
+    /// </summary>
+    [DataField]
+    public bool RaiseAttemptEvent;
+
+    /// <summary>
     /// Next time after which we will check entities to send them hallucination
     /// </summary>
     [ViewVariables]
     public TimeSpan NextUpdateTime = default!;
 }
+
+/// <summary>
+/// Raised before an active hallucination source attempts to affect nearby entities.
+/// </summary>
+[ByRefEvent]
+public record struct HallucinationSourceAttemptEvent(bool Cancelled = false);

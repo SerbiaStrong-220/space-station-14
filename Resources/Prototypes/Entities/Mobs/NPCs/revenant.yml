@@ -47,7 +47,7 @@
   - type: GhostRole
     makeSentient: true
     name: ghost-role-information-revenant-name
-    description: ghost-role-information-revenant-description
+    description: ss220-revenant-role-description #SS220-revenant-update
     rules: ghost-role-information-antagonist-rules
     job: Revenant
     mindRoles:
@@ -57,6 +57,7 @@
   - type: GhostTakeoverAvailable
   - type: Revenant
     stunTime: 4 # SS220 revenant-buff
+    blightCost: 45 #SS220-revenant-update
     malfunctionWhitelist:
       components:
       # emag lockers open
@@ -81,6 +82,11 @@
   - type: ActionGrant
     actions:
     - ActionRevenantShop
+    #SS220-revenant-update begin
+    - ActionRevenantManifest
+    - ActionRevenantWhisper
+    #SS220-revenant-update end
+  - type: RevenantHorror #SS220-revenant-update
   - type: Store
     categories:
     - RevenantAbilities
@@ -123,6 +129,10 @@
   - type: HallucinationImmune
   - type: HallucinationSource
     range: 5
+    #SS220-revenant-update begin
+    requireLineOfSight: true
+    raiseAttemptEvent: true
+    #SS220-revenant-update end
     isActive: false
     hallucination:
         componentName: MindShield

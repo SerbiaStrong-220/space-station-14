@@ -1,6 +1,9 @@
+using System.Runtime.CompilerServices;
+using System.Threading;
 using Content.Shared.Administration;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Server.Administration;
 
@@ -9,7 +12,34 @@ namespace Content.Server.Administration;
 /// </summary>
 public sealed partial class QuickDialogSystem : EntitySystem
 {
-    private void OpenDialogInternal(ICommonSession session, string title, string description, List<QuickDialogEntry> entries, QuickDialogButtonFlag buttons, Action<QuickDialogResponseEvent> okAction, Action cancelAction)
+    //SS220-revenant-update begin
+    // Only expired opt-in dialogs can be acknowledged late. Keep a bounded per-session history.
+    private const int MaxExpiredDescriptionDialogs = 8;
+    private readonly ConditionalWeakTable<ICommonSession, Queue<int>> _expiredDescriptionDialogs = new();
+
+    private bool IsExpiredDescriptionDialog(ICommonSession session, int id)
+    {
+        return _expiredDescriptionDialogs.TryGetValue(session, out var expired) && expired.Contains(id);
+    }
+
+    private void ExpireDescriptionDialog(ICommonSession session, int id)
+    {
+        if (!_openDialogsByUser.TryGetValue(session.UserId, out var dialogs) || !dialogs.Contains(id) ||
+            !_openDialogs.Remove(id, out var callbacks))
+            return;
+
+        dialogs.Remove(id);
+        var expired = _expiredDescriptionDialogs.GetOrCreateValue(session);
+        if (expired.Count >= MaxExpiredDescriptionDialogs)
+            expired.Dequeue();
+
+        expired.Enqueue(id);
+        callbacks.cancelAction.Invoke();
+    }
+
+    private void OpenDialogInternal(ICommonSession session, string title, string description, List<QuickDialogEntry> entries,
+        QuickDialogButtonFlag buttons, Action<QuickDialogResponseEvent> okAction, Action cancelAction, TimeSpan? timeout = null)
+    //SS220-revenant-update end
     {
         var did = GetDialogId();
         RaiseNetworkEvent(
@@ -18,11 +48,45 @@ public sealed partial class QuickDialogSystem : EntitySystem
                 description,
                 entries,
                 did,
-                buttons),
+                //SS220-revenant-update begin
+                buttons,
+                timeout),
+                //SS220-revenant-update end
             session
         );
 
-        _openDialogs.Add(did, (okAction, cancelAction));
+        //SS220-revenant-update begin
+        if (timeout is { } duration && duration > TimeSpan.Zero)
+        {
+            var cancellation = new CancellationTokenSource();
+            var completed = false;
+            bool Complete()
+            {
+                if (completed)
+                    return false;
+
+                completed = true;
+                cancellation.Cancel();
+                cancellation.Dispose();
+                return true;
+            }
+
+            _openDialogs.Add(did, (response =>
+            {
+                if (Complete())
+                    okAction(response);
+            }, () =>
+            {
+                if (Complete())
+                    cancelAction();
+            }));
+            Timer.Spawn(duration, () => ExpireDescriptionDialog(session, did), cancellation.Token);
+        }
+        else
+        {
+            _openDialogs.Add(did, (okAction, cancelAction));
+        }
+        //SS220-revenant-update end
         if (!_openDialogsByUser.ContainsKey(session.UserId))
             _openDialogsByUser.Add(session.UserId, new List<int>());
 

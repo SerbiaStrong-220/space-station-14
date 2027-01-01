@@ -1,6 +1,7 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using Content.Shared.SS220.Hallucination;
+using Content.Shared.Interaction;
 using Robust.Shared.Timing;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind.Components;
@@ -20,6 +21,7 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
 
     public const float DelayBetweenHallucinateAttempt = 2f;
 
@@ -63,10 +65,24 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
             if (!HasComp<TransformComponent>(sourceUid))
                 continue;
 
+            if (hallucinationSource.RaiseAttemptEvent)
+            {
+                var attempt = new HallucinationSourceAttemptEvent();
+                RaiseLocalEvent(sourceUid, ref attempt);
+                if (attempt.Cancelled)
+                    continue;
+            }
+
             var hallucinationTargets = _entityLookup.GetEntitiesInRange<MindContainerComponent>(
                                         Transform(sourceUid).Coordinates, hallucinationSource.RangeOfHallucinations);
             foreach (var entity in hallucinationTargets)
+            {
+                if (hallucinationSource.RequireLineOfSight &&
+                    !_interaction.InRangeUnobstructed(sourceUid, entity.Owner, hallucinationSource.RangeOfHallucinations))
+                    continue;
+
                 TryAdd(entity.Owner, hallucinationSource.Hallucination);
+            }
         }
     }
 
@@ -90,7 +106,7 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
     /// <returns> false if protected and true if not</returns>
     public override bool TryAdd(EntityUid target, HallucinationSetting hallucination)
     {
-        if (Protected(target, hallucination))
+        if (!CanAdd(target, hallucination))
             return false;
 
         if (TryFindHallucination(target, hallucination))
@@ -103,6 +119,14 @@ public sealed partial class HallucinationSystem : SharedHallucinationSystem
 
         Add(target, hallucination);
         return true;
+    }
+
+    /// <summary>
+    /// Checks hallucination immunity without adding or refreshing a hallucination.
+    /// </summary>
+    public bool CanAdd(EntityUid target, HallucinationSetting hallucination)
+    {
+        return !Protected(target, hallucination);
     }
 
     public override bool Remove(Entity<SharedHallucinationComponent> entity, HallucinationSetting hallucination)

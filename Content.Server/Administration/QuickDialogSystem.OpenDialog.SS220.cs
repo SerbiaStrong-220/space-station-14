@@ -8,7 +8,7 @@ public sealed partial class QuickDialogSystem
 {
     [PublicAPI]
     public void OpenDialog<T1>(ICommonSession session, string title, string description, string prompt, Action<T1> okAction,
-        Action? cancelAction = null)
+        Action? cancelAction = null, int? maxLength = null, TimeSpan? timeout = null) //SS220-revenant-update
     {
         OpenDialogInternal(
             session,
@@ -16,12 +16,21 @@ public sealed partial class QuickDialogSystem
             description,
             new List<QuickDialogEntry>
             {
-                new("1", TypeToEntryType(typeof(T1)), prompt)
+                new("1", TypeToEntryType(typeof(T1)), prompt, maxLength: maxLength) //SS220-revenant-update
             },
             QuickDialogButtonFlag.OkButton | QuickDialogButtonFlag.CancelButton,
             (ev =>
             {
-                if (TryParseQuickDialog<T1>(TypeToEntryType(typeof(T1)), ev.Responses["1"], out var v1))
+                //SS220-revenant-update begin
+                if (ev.Responses == null || !ev.Responses.TryGetValue("1", out var input) || input == null ||
+                    (maxLength is { } limit && input.Length > limit))
+                {
+                    cancelAction?.Invoke();
+                    return;
+                }
+
+                if (TryParseQuickDialog<T1>(TypeToEntryType(typeof(T1)), input, out var v1))
+                //SS220-revenant-update end
                     okAction.Invoke(v1);
                 else
                 {
@@ -29,7 +38,7 @@ public sealed partial class QuickDialogSystem
                     cancelAction?.Invoke();
                 }
             }),
-            cancelAction ?? (() => { })
+            cancelAction ?? (() => { }), timeout //SS220-revenant-update
         );
     }
 

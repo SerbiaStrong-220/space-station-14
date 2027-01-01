@@ -92,12 +92,20 @@ public sealed class QuickDialogEntry
     /// </summary>
     public string? Placeholder;
 
-    public QuickDialogEntry(string fieldId, QuickDialogEntryType type, string prompt, string? placeholder = null)
+    //SS220-revenant-update begin
+    /// <summary>
+    /// Optional per-field text limit, never larger than the default for its entry type.
+    /// </summary>
+    public int? MaxLength;
+
+    public QuickDialogEntry(string fieldId, QuickDialogEntryType type, string prompt, string? placeholder = null, int? maxLength = null)
+    //SS220-revenant-update end
     {
         FieldId = fieldId;
         Type = type;
         Prompt = prompt;
         Placeholder = placeholder;
+        MaxLength = maxLength; //SS220-revenant-update
     }
 }
 

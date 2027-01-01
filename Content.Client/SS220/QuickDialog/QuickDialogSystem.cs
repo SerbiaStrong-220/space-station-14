@@ -1,4 +1,5 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+using System.Threading;
 using Content.Client.SS220.DialogWindowDescUI;
 using Content.Client.SS220.DialogWindowTtsVoicePreferencesUI;
 using Content.Shared.Administration;
@@ -6,6 +7,7 @@ using Content.Shared.Humanoid;
 using Content.Shared.SS220.TTS.Components;
 using Content.Shared.SS220.TTS.Requirements;
 using Robust.Client.Player;
+using Timer = Robust.Shared.Timing.Timer;
 
 namespace Content.Client.SS220.QuickDialog;
 
@@ -23,7 +25,8 @@ public sealed partial class QuickDialogSystem : EntitySystem
     private void OpenDialog(QuickDialogDescOpenEvent ev)
     {
         var ok = (ev.Buttons & QuickDialogButtonFlag.OkButton) != 0;
-        var window = new DialogWindowDesc(ev.Title, ev.Description, ev.Prompts, ok: ok);
+        var cancel = (ev.Buttons & QuickDialogButtonFlag.CancelButton) != 0;
+        var window = new DialogWindowDesc(ev.Title, ev.Description, ev.Prompts, ok: ok, cancel: cancel);
 
         window.OnConfirmed += responses =>
         {
@@ -38,6 +41,21 @@ public sealed partial class QuickDialogSystem : EntitySystem
                 [],
                 QuickDialogButtonFlag.CancelButton));
         };
+
+        if (ev.Timeout is { } duration && duration > TimeSpan.Zero)
+        {
+            var cancellation = new CancellationTokenSource();
+            window.OnClose += () =>
+            {
+                cancellation.Cancel();
+                cancellation.Dispose();
+            };
+            Timer.Spawn(duration, () =>
+            {
+                if (window.IsOpen)
+                    window.Close();
+            }, cancellation.Token);
+        }
     }
 
     private void OpenDialogVoicePreferences(QuickDialogTtsVoicePreferencesOpenEvent ev)
