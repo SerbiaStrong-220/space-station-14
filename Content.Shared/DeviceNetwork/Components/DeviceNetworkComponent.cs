@@ -1,4 +1,5 @@
 using Content.Shared.DeviceNetwork.Systems;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype;
 
 namespace Content.Shared.DeviceNetwork.Components
@@ -36,6 +37,19 @@ namespace Content.Shared.DeviceNetwork.Components
         /// </summary>
         [DataField("receiveFrequencyId", customTypeSerializer: typeof(PrototypeIdSerializer<DeviceFrequencyPrototype>))]
         public string? ReceiveFrequencyId;
+
+        //SS220-ai-robotics begin
+        /// <summary>
+        /// Additional frequencies for broadcasts only, excluding addressed packets.
+        /// </summary>
+        [DataField]
+        public ProtoId<DeviceFrequencyPrototype>[] AdditionalBroadcastFrequencyIds = [];
+
+        /// <summary>
+        /// Broadcast frequencies resolved at map initialization.
+        /// </summary>
+        public uint[] AdditionalBroadcastFrequencies = [];
+        //SS220-ai-robotics end
 
         /// <summary>
         ///     The frequency that this device going to try transmit on.
