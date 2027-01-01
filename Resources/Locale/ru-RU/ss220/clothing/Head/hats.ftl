@@ -167,5 +167,11 @@ ent-ClothingHeadHatWizardBlack = чёрная волшебная шляпа
 ent-ClothingHeadHatWizardGreen = зелёная волшебная шляпа
     .desc = Странного вида зелёная шляпа, которая, несомненно, принадлежала сильному магу.
 
+ent-ClothingHeadHatLawyerALHat = строгая шляпа сотрудника AL
+    .desc = Уникальная в своем роде шляпа. В чём же она уникальна? Вы додумались надеть её набок. На такое способны только сотрудники Avensis Legal.
+    .suffix = AL, За время в игре
+ent-ClothingHeadHatALRepresentativeBeret = строгий берет представителя AL
+    .desc = Покажите всем свои юридические знания и опыт в судебных делах! Считайте это подарком от Avensis Legal.
+    .suffix = AL, За время в игре
 ent-ClothingHeadHatTinfoil = шапочка из фольги
     .desc = Она точно защитит вас от промывки мозгов.
