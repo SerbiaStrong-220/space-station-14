@@ -2,7 +2,7 @@
   name: geras
   description: A geras of a slime - the name is ironic, isn't it?
   id: MobSlimesGeras
-  parent: BaseMobAdultSlimes
+  parent: [BaseMobAdultSlimes, StripableInventoryBase]
   categories: [ HideSpawnMenu ]
   components:
   # they portable...
@@ -20,7 +20,14 @@
   - type: Item
     size: Huge
   - type: Sprite
-    color: "#FFFFFF55"
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: blue_adult_slime
+      color: "#FFFFFF55"
+    - map: ["head"]
+  - type: Inventory
+    speciesId: slime
+    templateId: geras
   - type: MeleeWeapon
     attackRate: 2
     damage:

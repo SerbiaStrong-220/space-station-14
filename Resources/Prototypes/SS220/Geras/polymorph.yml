@@ -5,6 +5,7 @@
     transferName: true
     transferHumanoidAppearance: false
     inventory: Drop
+    forceUnequipOnRevert: true
     transferDamage: true
     transferReagents: true
     revertOnDeath: true

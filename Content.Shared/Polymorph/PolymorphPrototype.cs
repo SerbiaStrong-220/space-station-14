@@ -101,6 +101,14 @@ public sealed partial record PolymorphConfiguration
     [DataField(serverOnly: true)]
     public PolymorphInventoryChange Inventory = PolymorphInventoryChange.None;
 
+    //SS220-geras-headwear begin
+    /// <summary>
+    /// Forces inventory items to drop on revert when the polymorphed entity cannot act.
+    /// </summary>
+    [DataField(serverOnly: true)]
+    public bool ForceUnequipOnRevert;
+    //SS220-geras-headwear end
+
     /// <summary>
     /// Whether or not the polymorph reverts when the entity goes into crit.
     /// </summary>
