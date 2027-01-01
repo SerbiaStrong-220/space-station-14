@@ -21,6 +21,11 @@
   parent: BaseItem
   components:
   - type: Organ
+  # SS220 fix-organ-trash-bag (begin)
+  - type: Tag
+    tags:
+      - Organ
+  # SS220 fix-organ-trash-bag (end)
 
 - type: entity
   parent: OrganBase

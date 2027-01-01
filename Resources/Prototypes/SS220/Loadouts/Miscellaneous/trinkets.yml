@@ -227,3 +227,9 @@
     - ClothingNeckVulpearPin
   groupBy: "pin"
 
+- type: loadout
+  id: ClothingNeckAvenirPin
+  storage:
+    back:
+    - ClothingNeckAvenirPin
+  groupBy: "pin"
