@@ -1,0 +1,16 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantManifest
+  name: Manifest
+  description: Show yourself to the living and gain stolen essence from new witnesses.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 20
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: manifest
+  - type: InstantAction
+    event: !type:RevenantManifestActionEvent
