@@ -38,6 +38,10 @@ namespace Content.Server.Stunnable.Systems
             !TryComp<BatteryComponent>(entity.Owner, out var battery) || !_battery.TryUseCharge((entity.Owner, battery), entity.Comp.EnergyPerUse))
             {
                 args.Cancelled = true;
+                //SS220-stunbaton-charge begin
+                if (_itemToggle.IsActivated(entity.Owner))
+                    _itemToggle.TryDeactivate(entity.Owner, predicted: false);
+                //SS220-stunbaton-charge end
             }
         }
 
@@ -68,6 +72,9 @@ namespace Content.Server.Stunnable.Systems
                 }
                 return;
             }
+
+            if (args.Cancelled) //SS220-stunbaton-charge
+                return;
 
             if (TryComp<RiggableComponent>(entity, out var rig) && rig.IsRigged)
             {

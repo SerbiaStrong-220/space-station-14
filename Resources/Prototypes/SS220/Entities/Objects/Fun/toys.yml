@@ -103,6 +103,8 @@
   id: WeaponLauncherChinaLakeToy
   description: PLOOP. HONK! Wait, what?
   components:
+  - type: Gun
+    fireRate: 8
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -124,6 +126,14 @@
   id: WeaponSubMachineGunC20rToy
   description: A firearm that is often used by the infamous nuclear operatives. Uses ...uhh, foam ammo?
   components:
+  - type: GunWieldBonus
+    minAngle: -2
+    maxAngle: -13
+  - type: Gun
+    minAngle: 17
+    maxAngle: 29
+    fireRate: 7.5
+    shotsPerBurst: 6
   - type: ItemSlots
     slots:
       gun_magazine:
