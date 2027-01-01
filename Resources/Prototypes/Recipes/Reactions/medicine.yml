@@ -231,12 +231,14 @@
 - type: reaction
   id: Ambuzol
   reactants:
+# SS220 new-recipe-ambuzol-ambuzol+ update begin
+    ZombieBlood:
+      amount: 5
     Dylovene:
-      amount: 1
-    Ammonia:
-      amount: 1
-    Blood:
+      amount: 3
+    Cerebrin:
       amount: 2
+# SS220 new-recipe-ambuzol-ambuzol+ update end
 # SS220 Dangerous chemistry update begin
   effects:
   - !type:CreateGas
@@ -252,19 +254,25 @@
     messages: [ "ambuzol-ammonia-created" ]
     type: Pvs
 # SS220 Dangerous chemistry update end
+# SS220 new-recipe-ambuzol-ambuzol+ update begin
   products:
-    Ambuzol: 4
+    Ambuzol: 5
+# SS220 new-recipe-ambuzol-ambuzol+ update end
+
 
 - type: reaction
   id: AmbuzolPlus
   reactants:
     Ambuzol:
       amount: 5
-    ZombieBlood:
-      amount: 15
+# SS220 new-recipe-ambuzol-ambuzol+ update begin
+    Doxarubixadone:
+      amount: 5
+    Saline:
+      amount: 10
   products:
-    Blood: 15
     AmbuzolPlus: 5
+# SS220 new-recipe-ambuzol-ambuzol+ update end
 
 - type: reaction
   id: Synaptizine
