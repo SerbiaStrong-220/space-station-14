@@ -672,19 +672,14 @@ public sealed class PullingSystem : EntitySystem
     // SS220-MIT-pull-visualization-begin
     public override void FrameUpdate(float frameTime)
     {
-        var query = EntityQueryEnumerator<PullerComponent>();
-        while (query.MoveNext(out var uid, out var pullerComponent))
+        // The active marker is maintained when pulling starts, stops, and when a client receives state.
+        var query = EntityQueryEnumerator<ActivePullerComponent, PullerComponent>();
+        while (query.MoveNext(out var uid, out _, out var puller))
         {
-            if (!uid.IsValid() || Deleted(uid))
+            if (puller.Pulling is not { } pulled || !pulled.IsValid() || Deleted(pulled))
                 continue;
 
             if (_combatMode.IsInCombatMode(uid))
-                continue;
-
-            if (GetPulling(uid, pullerComponent) is not { } pulled)
-                continue;
-
-            if (!pulled.IsValid()|| Deleted(uid))
                 continue;
 
             var pulledPos = _transform.GetMapCoordinates(pulled).Position;
