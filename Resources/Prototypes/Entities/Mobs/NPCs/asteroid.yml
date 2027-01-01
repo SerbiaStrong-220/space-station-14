@@ -311,6 +311,10 @@
   name: hivelord remains
   description: All that remains of a hivelord, it seems to be what allows it to break pieces of itself off without being hurt... its healing properties will soon become inert if not used quickly. Try not to think about what you're eating.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: SolutionContainerManager
     solutions:
       food:

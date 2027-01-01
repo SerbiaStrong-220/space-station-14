@@ -4,6 +4,8 @@
   id: CrowbarBaguetteCyborg
   suffix: Weapon
   components:
+  - type: Plateable
+    enabled: false
   - type: MeleeWeapon
     wideAnimationRotation: -120
     damage:

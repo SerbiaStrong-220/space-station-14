@@ -5,6 +5,8 @@
   description: It seems that a whole bottle was poured on this one. Nevertheless, it looks very appetizing.
   suffix: SyndieLoot
   components:
+  - type: Plateable
+    enabled: false
   - type: FlavorProfile
     flavors:
       - punishment
@@ -145,6 +147,8 @@
   name: spicy meat pizza
   description: It seems that a whole bottle was poured on this one. Nevertheless, it looks very appetizing.
   components:
+  - type: Plateable
+    enabled: false
   - type: FlavorProfile
     flavors:
       - spicy

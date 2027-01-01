@@ -8,6 +8,10 @@
   id: FoodBreakfastBase
   description: A full breakfast, rise and shine!
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     size: Normal
   - type: Sprite

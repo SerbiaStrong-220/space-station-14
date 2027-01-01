@@ -48,6 +48,10 @@
   id: FoodFrozenFreezy
   description: The best ice-cream in space.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     state: spacefreezy
 
@@ -57,6 +61,10 @@
   id: FoodFrozenSundae
   description: A classic dessert.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     state: spacefreezy
 
@@ -66,6 +74,10 @@
   name: cornuto
   description: A Neapolitan vanilla and chocolate ice-cream cone. It menaces with a sprinkling of caramelized nuts.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Item
     storedRotation: -45
   - type: Sprite
@@ -88,6 +100,10 @@
   id: FoodFrozenPopsicleOrange
   description: A classic orange creamsicle. A sunny frozen treat.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     layers:
     - state: stick
@@ -108,6 +124,10 @@
   id: FoodFrozenPopsicleBerry
   description: A vibrant berry creamsicle. A berry good frozen treat.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     layers:
     - state: stick
@@ -128,6 +148,10 @@
   id: FoodFrozenPopsicleJumbo
   description: A luxurious ice-cream covered in rich chocolate. It's smaller than you remember.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     layers:
     - state: stick
@@ -158,6 +182,10 @@
   description: It's just shaved ice and simple syrup, minimum effort.
   #  description: [Liquid] drizzled over a snowball in a paper cup.
   components:
+    #SS220-food-plate begin
+    - type: Plateable
+      enabled: false
+    #SS220-food-plate end
     - type: Sprite
       layers:
         - state: cone

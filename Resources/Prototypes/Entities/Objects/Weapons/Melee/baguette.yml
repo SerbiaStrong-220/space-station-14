@@ -3,6 +3,10 @@
   id: WeaponBaguette
   suffix: Weapon
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: MeleeWeapon
     wideAnimationRotation: -120
     attackRate: 1.5

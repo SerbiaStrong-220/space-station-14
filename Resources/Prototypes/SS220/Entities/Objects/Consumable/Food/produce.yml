@@ -258,6 +258,8 @@
   name: strange pea
   description: A large, strange pea. Does it seem to be breathing?
   components:
+  - type: Plateable
+    enabled: false
   - type: Item
     size: Normal
     heldPrefix: produce
@@ -297,6 +299,8 @@
   name: strange pea
   description: A large, strange pea. It seems to be breathing, and... is it wearing a helmet?
   components:
+  - type: Plateable
+    enabled: false
   - type: Item
     size: Normal
     heldPrefix: produce

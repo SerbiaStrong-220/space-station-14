@@ -4,6 +4,8 @@
   name: mint
   description: Meaowee
   components:
+  - type: Plateable
+    enabled: false
   - type: Item
     storedOffset: 0,-1
   - type: FlavorProfile

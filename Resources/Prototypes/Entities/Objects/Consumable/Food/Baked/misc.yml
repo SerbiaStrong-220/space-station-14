@@ -457,6 +457,10 @@
   id: FoodBakedWaffle
   description: Mmm, waffles.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     sprite: SS220/Objects/Consumable/Food/Baked/misc.rsi #SS220 From cabinet to 3/4, Part 2
     layers:
@@ -567,6 +571,10 @@
   id: FoodBakedDumplings
   description: Average recipe for meat in doughs.
   components:
+  #SS220-food-plate begin
+  - type: Plateable
+    enabled: false
+  #SS220-food-plate end
   - type: Sprite
     state: dumplings
   - type: SolutionContainerManager

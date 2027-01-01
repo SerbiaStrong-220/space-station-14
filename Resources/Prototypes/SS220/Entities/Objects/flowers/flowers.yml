@@ -3,6 +3,8 @@
   id: FoodFlowerBase
   abstract: true
   components:
+  - type: Plateable
+    enabled: false
   - type: FlavorProfile
     flavors:
       - bitter
