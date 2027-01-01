@@ -10,6 +10,8 @@ public sealed partial class LocateAiSystem : SharedLocateAiSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
 
+    private readonly HashSet<Entity<StationAiCoreComponent>> _nearbyCores = [];
+
     public override void Initialize()
     {
         base.Initialize();
@@ -19,30 +21,29 @@ public sealed partial class LocateAiSystem : SharedLocateAiSystem
 
     public override void Update(float frameTime)
     {
-        var queryLocate = EntityQueryEnumerator<LocateAiComponent>();
-
-        while (queryLocate.MoveNext(out var uid, out var locateAiComponent))
+        var query = EntityQueryEnumerator<LocateAiComponent, TransformComponent>();
+        bool? hasCores = null;
+        while (query.MoveNext(out var uid, out var locator, out var xform))
         {
-            if (!locateAiComponent.IsActive)
+            var detected = false;
+            if (locator.IsActive && (hasCores ??= Count<StationAiCoreComponent>() != 0) == true)
             {
-                if (locateAiComponent.LastDetected)
+                // Preserve the typed lookup's exact range and container semantics without allocating a set per locator.
+                try
                 {
-                    locateAiComponent.LastDetected = false;
-                    RaiseNetworkEvent(new LocateAiEvent(GetNetEntity(uid), false));
+                    _lookup.GetEntitiesInRange(xform.Coordinates, locator.RangeDetection, _nearbyCores);
+                    detected = _nearbyCores.Count != 0;
                 }
-
-                continue;
+                finally
+                {
+                    _nearbyCores.Clear();
+                }
             }
 
-            var detected =
-                _lookup.GetEntitiesInRange<StationAiCoreComponent>(Transform(uid).Coordinates,
-                        locateAiComponent.RangeDetection)
-                    .Count > 0;
-
-            if (locateAiComponent.LastDetected == detected)
+            if (locator.LastDetected == detected)
                 continue;
 
-            locateAiComponent.LastDetected = detected;
+            locator.LastDetected = detected;
             RaiseNetworkEvent(new LocateAiEvent(GetNetEntity(uid), detected));
         }
     }
