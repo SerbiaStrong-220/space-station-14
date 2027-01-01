@@ -2,6 +2,7 @@
 
 using Content.Client.Power.Components;
 using Robust.Client.GameObjects;
+using Robust.Client.Player;
 using Content.Shared.SS220.SuperMatter.Ui;
 using Content.Client.SS220.SuperMatter.Ui;
 using Robust.Shared.Timing;
@@ -18,6 +19,7 @@ namespace Content.Client.SS220.SuperMatter.Observer;
 public sealed partial class SuperMatterObserverSystem : EntitySystem
 {
     [Dependency] private UserInterfaceSystem _userInterface = default!;
+    [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] private EntityLookupSystem _entityLookup = default!;
     [Dependency] private SharedAppearanceSystem _appearanceSystem = default!;
@@ -32,7 +34,8 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     private float _updateDelay = 1f;
     private TimeSpan _nextUpdateTime;
     private readonly HashSet<Entity<SuperMatterObserverComponent>> _observerEntities = new();
-    private readonly List<EntityUid> _smReceiverUIOwnersToInit = new();
+    private readonly HashSet<EntityUid> _smReceiverUIOwnersToInit = new();
+    private readonly List<EntityUid> _receiverInitBuffer = new();
     private readonly HashSet<Entity<SuperMatterObserverVisualReceiverComponent>> _visualReceivers = new();
     private readonly HashSet<Entity<SuperMatterObserverReceiverComponent>> _receivers = new();
     private readonly SortedList<int, EntityUid> _processedReceivers = new();
@@ -43,6 +46,7 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
 
         SubscribeLocalEvent<SuperMatterObserverReceiverComponent, BoundUIOpenedEvent>(OnReceiverBoundUIOpened);
         SubscribeLocalEvent<SuperMatterObserverReceiverComponent, BoundUIClosedEvent>(OnReceiverBoundUIClosed);
+        SubscribeLocalEvent<SuperMatterObserverReceiverComponent, ComponentShutdown>(OnReceiverShutdown);
 
         SubscribeNetworkEvent<SuperMatterStateUpdate>(OnCrystalUpdate);
         SubscribeNetworkEvent<SuperMatterStateDeleted>(OnCrystalDelete);
@@ -54,19 +58,19 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
-        if (_gameTiming.CurTime <= _nextUpdateTime)
+        if (_smReceiverUIOwnersToInit.Count == 0 || _gameTiming.CurTime <= _nextUpdateTime)
             return;
 
         // kinda simulate servers and clients working
         _nextUpdateTime = _gameTiming.CurTime + TimeSpan.FromSeconds(_updateDelay);
 
-        foreach (var smReceiverOwner in new List<EntityUid>(_smReceiverUIOwnersToInit))
+        _receiverInitBuffer.AddRange(_smReceiverUIOwnersToInit);
+        foreach (var smReceiverOwner in _receiverInitBuffer)
         {
-            if (!HasComp<TransformComponent>(smReceiverOwner) ||
-                Transform(smReceiverOwner).GridUid == null)
+            if (!TryComp(smReceiverOwner, out TransformComponent? xform) || xform.GridUid is not { } grid)
                 continue;
 
-            _entityLookup.GetChildEntities(Transform(smReceiverOwner).GridUid!.Value, _observerEntities);
+            _entityLookup.GetChildEntities(grid, _observerEntities);
             foreach (var (observerUid, _) in _observerEntities)
             {
                 if (TryComp<ApcPowerReceiverComponent>(observerUid, out var powerReceiver)
@@ -81,6 +85,8 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
 
             _observerEntities.Clear();
         }
+
+        _receiverInitBuffer.Clear();
     }
 
     private void OnCrystalUpdate(SuperMatterStateUpdate args)
@@ -171,17 +177,22 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
 
     private void OnReceiverBoundUIOpened(Entity<SuperMatterObserverReceiverComponent> entity, ref BoundUIOpenedEvent args)
     {
-        if (!_userInterface.HasUi(entity, args.UiKey))
+        if (args.UiKey is not SuperMatterObserverUiKey.Key || args.Actor != _player.LocalEntity)
             return;
-        _smReceiverUIOwnersToInit.Add(entity.Owner);
 
+        _smReceiverUIOwnersToInit.Add(entity.Owner);
     }
 
     private void OnReceiverBoundUIClosed(Entity<SuperMatterObserverReceiverComponent> entity, ref BoundUIClosedEvent args)
     {
-        if (!_userInterface.HasUi(entity, args.UiKey))
+        if (args.UiKey is not SuperMatterObserverUiKey.Key || args.Actor != _player.LocalEntity)
             return;
-        // Lest hope it wont duplicate
+
+        _smReceiverUIOwnersToInit.Remove(entity.Owner);
+    }
+
+    private void OnReceiverShutdown(Entity<SuperMatterObserverReceiverComponent> entity, ref ComponentShutdown args)
+    {
         _smReceiverUIOwnersToInit.Remove(entity.Owner);
     }
 
@@ -206,9 +217,9 @@ public sealed partial class SuperMatterObserverSystem : EntitySystem
     private bool TrySendToUIState(EntityUid uid, BoundUserInterfaceState state)
     {
         if (_userInterface.TryGetOpenUi(uid, SuperMatterObserverUiKey.Key, out var bui)
-            && bui is SuperMatterObserverBUI smBui)
+            && bui is SuperMatterObserverBUI { IsOpened: true } smBui)
         {
-            smBui?.DirectUpdateState(state);
+            smBui.DirectUpdateState(state);
             return true;
         }
 

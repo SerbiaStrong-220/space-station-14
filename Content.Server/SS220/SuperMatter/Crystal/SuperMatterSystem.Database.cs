@@ -1,10 +1,14 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
 using System.Linq;
+using Content.Server.Power.Components;
 using Content.Server.SS220.SuperMatter.Crystal.Components;
 using Content.Shared.Atmos;
+using Content.Shared.Silicons.StationAi;
 using Content.Shared.SS220.CCVars;
 using Content.Shared.SS220.SuperMatter.Ui;
+using Robust.Server.GameObjects;
+using Robust.Server.GameStates;
 using Robust.Shared.Configuration;
 
 namespace Content.Server.SS220.SuperMatter.Crystal;
@@ -15,8 +19,10 @@ namespace Content.Server.SS220.SuperMatter.Crystal;
 public sealed partial class SuperMatterSystem
 {
     [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
 
     private float _broadcastDelay;
+    private readonly HashSet<EntityUid> _observers = new();
 
     // TODO add shifts counter for not delaminate
     private void InitializeDatabase()
@@ -25,6 +31,9 @@ public sealed partial class SuperMatterSystem
 
         SubscribeLocalEvent<SuperMatterObserverReceiverComponent, MapInitEvent>(OnObserverReceiverMapInit);
         SubscribeLocalEvent<SuperMatterObserverReceiverComponent, MetaFlagRemoveAttemptEvent>(OnFlagObserverReceiverRemoveAttempt);
+        SubscribeLocalEvent<SuperMatterObserverComponent, ComponentStartup>(OnObserverStartup);
+        SubscribeLocalEvent<SuperMatterObserverComponent, ComponentShutdown>(OnObserverShutdown);
+        SubscribeLocalEvent<StationAiHeldComponent, ExpandPvsEvent>(OnAiExpandPvs);
     }
 
     private void OnObserverReceiverMapInit(Entity<SuperMatterObserverReceiverComponent> observer, ref MapInitEvent _)
@@ -35,6 +44,39 @@ public sealed partial class SuperMatterSystem
     private void OnFlagObserverReceiverRemoveAttempt(Entity<SuperMatterObserverReceiverComponent> observer, ref MetaFlagRemoveAttemptEvent args)
     {
         args.ToRemove &= ~MetaDataFlags.PvsPriority;
+    }
+
+    private void OnObserverStartup(Entity<SuperMatterObserverComponent> observer, ref ComponentStartup args)
+    {
+        _observers.Add(observer.Owner);
+    }
+
+    private void OnObserverShutdown(Entity<SuperMatterObserverComponent> observer, ref ComponentShutdown args)
+    {
+        _observers.Remove(observer.Owner);
+    }
+
+    private void OnAiExpandPvs(Entity<StationAiHeldComponent> ai, ref ExpandPvsEvent args)
+    {
+        if (!_userInterface.IsUiOpen(ai.Owner, SuperMatterObserverUiKey.Key, ai.Owner) ||
+            Transform(ai.Owner).GridUid is not { } grid)
+        {
+            return;
+        }
+
+        foreach (var observer in _observers)
+        {
+            // The client looks for physical observers directly parented to this grid.
+            if (Transform(observer).ParentUid != grid ||
+                !TryComp<ApcPowerReceiverComponent>(observer, out var power) ||
+                !power.Powered)
+            {
+                continue;
+            }
+
+            args.Entities ??= new();
+            args.Entities.Add(observer);
+        }
     }
 
     public void BroadcastData(Entity<SuperMatterComponent> crystal)
