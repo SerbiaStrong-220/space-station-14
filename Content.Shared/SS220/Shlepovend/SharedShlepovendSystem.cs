@@ -54,13 +54,7 @@ public abstract partial class SharedShlepovendSystem : EntitySystem
         if (group.RequiredRole is not { } role)
             return false;
 
-        foreach (var tier in tiers)
-        {
-            if (group.IsExactRoleRequired ? tier == role : tier >= role)
-                return true;
-        }
-
-        return false;
+        return DiscordSponsorInfo.HasTier(tiers, role, group.IsExactRoleRequired);
     }
 
     /// <summary>

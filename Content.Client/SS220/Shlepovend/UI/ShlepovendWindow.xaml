@@ -3,16 +3,17 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:local="clr-namespace:Content.Client.SS220.Shlepovend.UI"
+                      xmlns:sponsors="clr-namespace:Content.Client.SS220.Sponsors"
                       xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       Title="{Loc 'shlepovend-ui-window'}"
                       Resizable="False" SetSize="1030 740">
     <PanelContainer>
         <PanelContainer.PanelOverride>
-            <graphics:StyleBoxFlat BackgroundColor="#1B1B1E"/>
+            <graphics:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.WindowBackground}"/>
         </PanelContainer.PanelOverride>
         <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="5">
             <BoxContainer SeparationOverride="8">
-                <Label Text="{Loc 'shlepovend-categories'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="6 0" HorizontalExpand="True"/>
+                <Label Text="{Loc 'shlepovend-categories'}" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Heading}" Margin="6 0" HorizontalExpand="True"/>
                 <BoxContainer Name="TierButtons" SetWidth="272" SeparationOverride="2"/>
                 <CheckBox Name="AvailableOnly" Text="{Loc 'shlepovend-available-only'}"/>
                 <LineEdit Name="Search" SetWidth="250" PlaceHolder="{Loc 'shlepovend-search'}"/>
@@ -26,9 +27,9 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="0">
                         <PanelContainer>
                             <PanelContainer.PanelOverride>
-                                <graphics:StyleBoxFlat BackgroundColor="#232325" BorderColor="#887B66" BorderThickness="0 0 0 2"/>
+                                <graphics:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.TabBackground}" BorderColor="{x:Static sponsors:SponsorUiStyle.MutedAccent}" BorderThickness="0 0 0 2"/>
                             </PanelContainer.PanelOverride>
-                            <Label Text="{Loc 'shlepovend-preview'}" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" Margin="7 4"/>
+                            <Label Text="{Loc 'shlepovend-preview'}" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Heading}" Margin="7 4"/>
                         </PanelContainer>
                         <BoxContainer Name="Details" Orientation="Vertical" VerticalExpand="True" SeparationOverride="8">
                             <PanelContainer SetHeight="200" Margin="6 6 6 0">
@@ -52,10 +53,10 @@
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
                     <PanelContainer>
                         <PanelContainer.PanelOverride>
-                            <graphics:StyleBoxFlat BackgroundColor="#232325" BorderColor="#887B66" BorderThickness="0 0 0 2"/>
+                            <graphics:StyleBoxFlat BackgroundColor="{x:Static sponsors:SponsorUiStyle.TabBackground}" BorderColor="{x:Static sponsors:SponsorUiStyle.MutedAccent}" BorderThickness="0 0 0 2"/>
                         </PanelContainer.PanelOverride>
                         <BoxContainer Margin="7 4" SeparationOverride="6">
-                            <Label Name="CatalogTitle" StyleClasses="LabelKeyText" FontColorOverride="#E9DAC0" HorizontalExpand="True"/>
+                            <Label Name="CatalogTitle" StyleClasses="LabelKeyText" FontColorOverride="{x:Static sponsors:SponsorUiStyle.Heading}" HorizontalExpand="True"/>
                             <Control SetSize="216 22" VerticalAlignment="Center">
                                 <ProgressBar Name="TokenBar"/>
                                 <Label Name="TokensLabel" Align="Right" Margin="6 0 6 2" StyleClasses="LabelSmall" FontColorOverride="#FFF6E5"/>
