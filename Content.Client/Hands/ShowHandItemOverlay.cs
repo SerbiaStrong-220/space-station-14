@@ -129,7 +129,17 @@ namespace Content.Client.Hands
                     for (var i = 0; i < combo.Count; i++)
                     {
                         var step = combo[i];
-                        var stateName = step.ToString().ToLower();
+                        // Avoid allocating an enum name every frame.
+                        var stateName = step switch
+                        {
+                            CombatSequenceStep.Harm => "harm",
+                            CombatSequenceStep.Push => "push",
+                            CombatSequenceStep.Grab => "grab",
+                            _ => null,
+                        };
+
+                        if (stateName == null)
+                            continue;
 
                         if (!rsiActual.TryGetState(stateName, out var state))
                         {

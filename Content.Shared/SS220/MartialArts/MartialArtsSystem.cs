@@ -113,13 +113,13 @@ public sealed partial class MartialArtsSystem : EntitySystem, IMartialArtEffectE
         return HasComp<MartialArtsTargetComponent>(target);
     }
 
-    public List<CombatSequenceStep> GetPerformedSteps(EntityUid artist)
+    public IReadOnlyList<CombatSequenceStep> GetPerformedSteps(EntityUid artist)
     {
         if (!TryComp<MartialArtistComponent>(artist, out var comp))
-            return [];
+            return Array.Empty<CombatSequenceStep>();
 
         if (!CheckSequenceTimeout(comp))
-            return [];
+            return Array.Empty<CombatSequenceStep>();
 
         return comp.CurrentSteps;
     }
