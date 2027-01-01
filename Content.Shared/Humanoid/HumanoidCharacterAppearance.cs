@@ -29,7 +29,7 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> markings)
     {
         EyeColor = ClampColor(eyeColor);
-        SkinColor = ClampColor(skinColor);
+        SkinColor = skinColor.WithAlpha(1f); // SS220 check fix Byte truncation can push a validated skin color outside its species' allowed range.
         Markings = markings;
     }
 
