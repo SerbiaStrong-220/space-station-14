@@ -19,3 +19,10 @@ ent-JanitorJRPDA = КПК уборщика JR
 ent-SalvagePDAJR = КПК утилизатора JR
     .desc = Специальный КПК для утилизаторов компании Junk Recyclers.
     .suffix = { ent-AltRnDDirPDA.suffix }
+
+ent-ALRepresentativePDA = КПК представителя AL
+    .desc = Почётный КПК почётного представителя Avensis Legal.
+    .suffix = AL, За время в игре
+ent-LawyerALPDA = КПК юриста AL
+    .desc = Особая серия КПК для особых юристов Avensis Legal.
+    .suffix = AL, За время в игре
