@@ -1,17 +1,21 @@
 // © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
 
+using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Mind.Components;
 using Content.Shared.Radio.Components;
 using Content.Shared.SS220.Language.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Content.Shared.SS220.Language.Systems;
 
 public sealed partial class LanguageEncryptionKeySystem : EntitySystem
 {
-    [Dependency] private SharedLanguageSystem _language = default!;
+    [Dependency] private LanguageManager _languageManager = default!;
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -22,6 +26,8 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
 
         SubscribeLocalEvent<GotEquippedEvent>(OnEquipped);
         SubscribeLocalEvent<GotUnequippedEvent>(OnUnequipped);
+
+        SubscribeLocalEvent<EncryptionKeyHolderComponent, MindAddedMessage>(OnHolderMindAdded);
     }
 
     private void OnKeyInserted(Entity<LanguageEncryptionKeyComponent> ent, ref EntGotInsertedIntoContainerMessage args)
@@ -32,10 +38,7 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!TryGetWearer(args.Container.Owner, out var wearer))
             return;
 
-        if (!TryComp<LanguageComponent>(wearer, out var langComp))
-            return;
-
-        _language.AddLanguages((wearer.Value, langComp), ent.Comp.Languages, canSpeak: false);
+        RefreshKeyLanguages(wearer.Value);
     }
 
     private void OnKeyRemoved(Entity<LanguageEncryptionKeyComponent> ent, ref EntGotRemovedFromContainerMessage args)
@@ -46,82 +49,108 @@ public sealed partial class LanguageEncryptionKeySystem : EntitySystem
         if (!TryGetWearer(args.Container.Owner, out var wearer))
             return;
 
-        if (!TryComp<LanguageComponent>(wearer, out var langComp))
-            return;
-
-        foreach (var language in ent.Comp.Languages)
-            RemoveKeyLanguage((wearer.Value, langComp), language);
+        RefreshKeyLanguages(wearer.Value);
     }
 
     private void OnEquipped(GotEquippedEvent args)
     {
-        if (!HasComp<HeadsetComponent>(args.Equipment))
+        if (!TryComp<HeadsetComponent>(args.Equipment, out var headset) ||
+            !args.SlotFlags.HasFlag(headset.RequiredSlot))
+        {
             return;
+        }
 
-        AddLanguagesFromHeadset(args.Equipment, args.EquipTarget);
+        RefreshKeyLanguages(args.EquipTarget);
     }
 
     private void OnUnequipped(GotUnequippedEvent args)
     {
-        if (!HasComp<HeadsetComponent>(args.Equipment))
+        if (!TryComp<HeadsetComponent>(args.Equipment, out var headset) ||
+            !args.SlotFlags.HasFlag(headset.RequiredSlot))
+        {
             return;
+        }
 
-        RemoveLanguagesFromHeadset(args.Equipment, args.EquipTarget);
+        RefreshKeyLanguages(args.EquipTarget);
     }
 
-    private void AddLanguagesFromHeadset(EntityUid headsetUid, EntityUid wearer)
+    private void OnHolderMindAdded(Entity<EncryptionKeyHolderComponent> ent, ref MindAddedMessage args)
     {
-        if (!_container.TryGetContainer(headsetUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
+        RefreshKeyLanguages(ent.Owner);
+    }
+
+    private void RefreshKeyLanguages(EntityUid wearer)
+    {
+        if (!TryComp<LanguageComponent>(wearer, out var langComp))
             return;
 
-        if (!TryComp<LanguageComponent>(wearer, out var langComp))
+        var languages = new HashSet<ProtoId<LanguagePrototype>>();
+        CollectKeyLanguages(wearer, languages);
+
+        var slots = _inventory.GetSlotEnumerator(wearer);
+        while (slots.NextItem(out var item, out var slot))
+        {
+            if (!TryComp<HeadsetComponent>(item, out var headset))
+                continue;
+
+            if (!slot.SlotFlags.HasFlag(headset.RequiredSlot))
+                continue;
+
+            CollectKeyLanguages(item, languages);
+        }
+
+        SetEncryptionKeyLanguages((wearer, langComp), languages);
+    }
+
+    /// <summary>
+    /// Replaces languages granted by encryption keys. They allow the entity to understand but not speak them.
+    /// </summary>
+    private void SetEncryptionKeyLanguages(Entity<LanguageComponent> ent, IEnumerable<ProtoId<LanguagePrototype>> languageIds)
+    {
+        HashSet<ProtoId<LanguagePrototype>> languages = [];
+        foreach (var languageId in languageIds)
+        {
+            if (_languageManager.TryGetLanguageById(languageId, out _))
+                languages.Add(languageId);
+        }
+
+        if (ent.Comp.EncryptionKeyLanguages.SetEquals(languages))
+            return;
+
+        ent.Comp.EncryptionKeyLanguages.Clear();
+        ent.Comp.EncryptionKeyLanguages.UnionWith(languages);
+        Dirty(ent);
+    }
+
+    private void CollectKeyLanguages(EntityUid holderUid, HashSet<ProtoId<LanguagePrototype>> languages)
+    {
+        if (!_container.TryGetContainer(holderUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
             return;
 
         foreach (var key in container.ContainedEntities)
         {
-            if (!TryComp<LanguageEncryptionKeyComponent>(key, out var langKey))
-                continue;
-
-            _language.AddLanguages((wearer, langComp), langKey.Languages, canSpeak: false);
+            if (TryComp<LanguageEncryptionKeyComponent>(key, out var langKey))
+                languages.UnionWith(langKey.Languages);
         }
     }
 
-    private void RemoveLanguagesFromHeadset(EntityUid headsetUid, EntityUid wearer)
-    {
-        if (!_container.TryGetContainer(headsetUid, EncryptionKeyHolderComponent.KeyContainerName, out var container))
-            return;
-
-        if (!TryComp<LanguageComponent>(wearer, out var langComp))
-            return;
-
-        foreach (var key in container.ContainedEntities)
-        {
-            if (!TryComp<LanguageEncryptionKeyComponent>(key, out var langKey))
-                continue;
-
-            foreach (var language in langKey.Languages)
-            {
-                RemoveKeyLanguage((wearer, langComp), language);
-            }
-        }
-    }
-
-    private void RemoveKeyLanguage(Entity<LanguageComponent> ent, ProtoId<LanguagePrototype> language)
-    {
-        var def = SharedLanguageSystem.GetLanguageDef(ent, language);
-        if (def is { CanSpeak: false })
-            _language.RemoveLanguage(ent, language);
-    }
-
-    private bool TryGetWearer(EntityUid headsetUid, out EntityUid? wearer)
+    private bool TryGetWearer(EntityUid holderUid, [NotNullWhen(true)] out EntityUid? wearer)
     {
         wearer = null;
 
-        if (!TryComp<HeadsetComponent>(headsetUid, out var headset) || !headset.IsEquipped)
+        if (TryComp<HeadsetComponent>(holderUid, out var headset))
+        {
+            if (!headset.IsEquipped)
+                return false;
+
+            wearer = Transform(holderUid).ParentUid;
+            return wearer.Value.IsValid();
+        }
+
+        if (!HasComp<LanguageComponent>(holderUid))
             return false;
 
-        wearer = Transform(headsetUid).ParentUid;
-        return wearer.Value.IsValid();
+        wearer = holderUid;
+        return true;
     }
 }
-
