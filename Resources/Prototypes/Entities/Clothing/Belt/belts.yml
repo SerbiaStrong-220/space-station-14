@@ -143,6 +143,12 @@
     slots: [neck]  #SS220 holster to neck
     sprite: SS220/Clothing/Neck/Misc/holster.rsi #SS220-resprite
   - type: Storage
+    # SS220-port-holster-sounds begin
+    storageInsertSound:
+      path: /Audio/SS220/Items/Cloth/holsterin.ogg
+    storageRemoveSound:
+      path: /Audio/SS220/Items/Cloth/holsterout.ogg
+    # SS220-port-holster-sounds end
     maxItemSize: Normal #SS220 holster maximum item size
     grid:
     - 0,0,3,1
@@ -170,6 +176,12 @@
     slots: [neck]  #SS220 holster to neck
     sprite: SS220/Clothing/Neck/Misc/syndieholster.rsi #SS220-resprite
   - type: Storage
+    # SS220-port-holster-sounds begin
+    storageInsertSound:
+      path: /Audio/SS220/Items/Cloth/holsterin.ogg
+    storageRemoveSound:
+      path: /Audio/SS220/Items/Cloth/holsterout.ogg
+    # SS220-port-holster-sounds end
     maxItemSize: Huge
     grid:
     - 0,0,3,3

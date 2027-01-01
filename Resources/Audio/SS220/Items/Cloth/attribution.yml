@@ -12,3 +12,9 @@
   license: "CC-BY-SA-3.0"
   copyright: "made by sadboyssuss"
   source: "https://github.com/ss220club/BandaStation/commit/3512eaeca916efb23d18c616ce074ebda388c905"
+
+- files: [holsterin.ogg, holsterout.ogg]
+  license: CC-BY-SA-3.0
+  copyright: Paradise Station contributors, ported by Russak-k
+  source: https://github.com/ss220club/BandaStation/pull/2606
+# SS220: holsterout.ogg converted to mono.
