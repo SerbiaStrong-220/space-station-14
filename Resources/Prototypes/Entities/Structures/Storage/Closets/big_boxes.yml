@@ -55,7 +55,7 @@
       # ss220 box fix end
     - type: Sprite
       noRot: true
-      sprite: SS220/Structures/Storage/closet.rsi #SS220-Closet-Resprite
+      sprite: SS220/Structures/Storage/cardboard.rsi # SS220-port-trashcart-cardboard-resprites
       layers:
       - state: cardboard
         map: ["enum.StorageVisualLayers.Base"]

@@ -955,9 +955,9 @@
   name: trash cart
   components:
   - type: Icon
-    sprite: Structures/Storage/Crates/trashcart.rsi
+    sprite: SS220/Structures/Storage/Crates/trashcart.rsi # SS220-port-trashcart-cardboard-resprites
   - type: Sprite
-    sprite: Structures/Storage/Crates/trashcart.rsi
+    sprite: SS220/Structures/Storage/Crates/trashcart.rsi # SS220-port-trashcart-cardboard-resprites
 #SS220 Crate-tg-resprite begin
     offset: 0, 0
     layers:
@@ -1004,9 +1004,9 @@
   name: janitorial trash cart
   components:
   - type: Icon
-    sprite: Structures/Storage/Crates/trashcart_jani.rsi
+    sprite: SS220/Structures/Storage/Crates/trashcart_jani.rsi # SS220-port-trashcart-cardboard-resprites
   - type: Sprite
-    sprite: Structures/Storage/Crates/trashcart_jani.rsi
+    sprite: SS220/Structures/Storage/Crates/trashcart_jani.rsi # SS220-port-trashcart-cardboard-resprites
 #SS220 Crate-tg-resprite begin
     offset: 0, 0
     layers:
