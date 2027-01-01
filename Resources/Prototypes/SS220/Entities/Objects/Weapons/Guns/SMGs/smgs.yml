@@ -13,7 +13,13 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
+    maxAngle: 20
+    minAngle: 11
     fireRate: 7
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    - Burst
   - type: ChamberMagazineAmmoProvider
   - type: ItemSlots
     slots:
@@ -66,7 +72,13 @@
       - state: mag-0
         map: ["enum.GunVisualLayers.Mag"]
   - type: Gun
+    maxAngle: 20
+    minAngle: 11
     fireRate: 7
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    - Burst
   - type: ChamberMagazineAmmoProvider
   - type: ItemSlots
     slots:
