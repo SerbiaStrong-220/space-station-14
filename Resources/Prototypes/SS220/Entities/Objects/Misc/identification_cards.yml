@@ -352,3 +352,37 @@
     enabled: true
     tags:
     - Ipc
+
+- type: entity
+  parent: LawyerIDCard
+  id: LawyerALIDCard
+  name: lawyer AL ID card
+  components:
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: SS220/Objects/Misc/id_cards.rsi
+  - type: Sprite
+    sprite: SS220/Objects/Misc/id_cards.rsi
+    layers:
+    - state: avensislegal
+    - state: idlawyer
+  - type: Item
+    heldPrefix: avensislegal
+
+- type: entity
+  parent: NanoTrasenRepresentativeIDCard
+  id: ALRepresentativeIDCard
+  name: AL representative ID card
+  components:
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: SS220/Objects/Misc/id_cards.rsi
+  - type: Sprite
+    sprite: SS220/Objects/Misc/id_cards.rsi
+    layers:
+    - state: avensislegal_alt
+    - state: idmagistrate
+  - type: Item
+    heldPrefix: avensislegal-alt

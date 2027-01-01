@@ -15,6 +15,7 @@
     ClothingEyesHudSecurity: 2
     ClothingEyesEyepatchHudSecurity: 2
     ClothingBeltSecurityWebbing: 5
+    ClothingBeltHolster: 4 #SS220-security-shoulder-holster
     CombatKnife: 3
     Zipties: 12
     BodyCameraSecurity: 6 #SS220-taperecorder-bodycam

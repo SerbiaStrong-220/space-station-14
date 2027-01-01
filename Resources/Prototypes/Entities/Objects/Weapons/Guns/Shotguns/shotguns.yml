@@ -246,7 +246,7 @@
   - type: Item
     sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
   - type: Gun # Corvax-Guns
-    fireRate: 1.8 #SS220 Shotgun balance
+    angleIncrease: 0.5 # SS220 weapon-stat-rollback
     soundGunshot:
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_metal.ogg
   #SS220 Shotgun balance bgn
@@ -321,7 +321,8 @@
   - type: Appearance
   #SS220 weapon overhaul end
   - type: Gun
-    fireRate: 1.2 #SS220 Shotgun balance
+    fireRate: 1
+    angleIncrease: 0.5 # SS220 weapon-stat-rollback
     soundGunshot: # Corvax-Guns
       path: /Audio/Corvax/Weapons/Guns/Gunshots/shotgun_alt.ogg
   - type: GunSpreadModifier
