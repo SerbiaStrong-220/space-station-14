@@ -317,3 +317,77 @@
   id: MaleGachiScream
   files:
   - /Audio/SS220/Voice/Gachi/aaaaaaaaaaaaaah.ogg
+
+- type: soundCollection
+  id: SS220HumanMaleLaugh
+  files:
+  - /Audio/SS220/Emotes/Human/laugh_male_1.ogg
+  - /Audio/SS220/Emotes/Human/laugh_male_2.ogg
+  - /Audio/SS220/Emotes/Human/laugh_male_3.ogg
+
+- type: soundCollection
+  id: SS220HumanFemaleLaugh
+  files:
+  - /Audio/SS220/Emotes/Human/laugh_female_1.ogg
+  - /Audio/SS220/Emotes/Human/laugh_female_2.ogg
+  - /Audio/SS220/Emotes/Human/laugh_female_3.ogg
+
+- type: soundCollection
+  id: SS220HumanMaleScream
+  files:
+  - /Audio/SS220/Emotes/Human/scream_male_1.ogg
+  - /Audio/SS220/Emotes/Human/scream_male_2.ogg
+  - /Audio/SS220/Emotes/Human/scream_male_3.ogg
+
+- type: soundCollection
+  id: SS220HumanFemaleScream
+  files:
+  - /Audio/SS220/Emotes/Human/scream_female_1.ogg
+  - /Audio/SS220/Emotes/Human/scream_female_2.ogg
+  - /Audio/SS220/Emotes/Human/scream_female_3.ogg
+
+- type: soundCollection
+  id: SS220HumanMaleSigh
+  files:
+  - /Audio/SS220/Emotes/Human/sigh_male.ogg
+
+- type: soundCollection
+  id: SS220HumanFemaleSigh
+  files:
+  - /Audio/SS220/Emotes/Human/sigh_female.ogg
+
+- type: soundCollection
+  id: SS220HumanMaleYawn
+  files:
+  - /Audio/SS220/Emotes/Human/yawn_male_1.ogg
+  - /Audio/SS220/Emotes/Human/yawn_male_2.ogg
+
+- type: soundCollection
+  id: SS220HumanFemaleYawn
+  files:
+  - /Audio/SS220/Emotes/Human/yawn_female_1.ogg
+  - /Audio/SS220/Emotes/Human/yawn_female_2.ogg
+  - /Audio/SS220/Emotes/Human/yawn_female_3.ogg
+
+- type: soundCollection
+  id: SS220HumanMaleCry
+  files:
+  - /Audio/SS220/Emotes/Human/cry_male_1.ogg
+  - /Audio/SS220/Emotes/Human/cry_male_2.ogg
+
+- type: soundCollection
+  id: SS220HumanFemaleCry
+  files:
+  - /Audio/SS220/Emotes/Human/cry_female_1.ogg
+  - /Audio/SS220/Emotes/Human/cry_female_2.ogg
+  - /Audio/SS220/Emotes/Human/cry_female_3.ogg
+
+- type: soundCollection
+  id: SS220HumanWhistle
+  files:
+  - /Audio/SS220/Emotes/Human/whistle.ogg
+
+- type: soundCollection
+  id: SS220MothSneeze
+  files:
+  - /Audio/SS220/Emotes/Moth/moth_sneeze.ogg

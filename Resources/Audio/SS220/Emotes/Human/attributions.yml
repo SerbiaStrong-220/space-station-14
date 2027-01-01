@@ -1,0 +1,29 @@
+- files:
+  - laugh_male_1.ogg
+  - laugh_male_2.ogg
+  - laugh_male_3.ogg
+  - laugh_female_1.ogg
+  - laugh_female_2.ogg
+  - laugh_female_3.ogg
+  - scream_male_1.ogg
+  - scream_male_2.ogg
+  - scream_male_3.ogg
+  - scream_female_1.ogg
+  - scream_female_2.ogg
+  - scream_female_3.ogg
+  - sigh_male.ogg
+  - sigh_female.ogg
+  - yawn_male_1.ogg
+  - yawn_male_2.ogg
+  - yawn_female_1.ogg
+  - yawn_female_2.ogg
+  - yawn_female_3.ogg
+  - cry_male_1.ogg
+  - cry_male_2.ogg
+  - cry_female_1.ogg
+  - cry_female_2.ogg
+  - cry_female_3.ogg
+  - whistle.ogg
+  license: CC-BY-SA-3.0
+  copyright: Paradise Station contributors, AyIong
+  source: https://github.com/ss220club/BandaStation/pull/1876

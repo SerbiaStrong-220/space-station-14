@@ -190,6 +190,8 @@
   params:
     variation: 0.125
   sounds:
+    Sneeze:
+      collection: SS220MothSneeze
     Buzz:
       path: /Audio/Voice/Moth/moth_scream.ogg
     Scream:
@@ -222,6 +224,8 @@
   params:
     variation: 0.125
   sounds:
+    Sneeze:
+      collection: SS220MothSneeze
     Buzz:
       path: /Audio/Voice/Moth/moth_scream.ogg
     Scream:
