@@ -48,6 +48,10 @@
         ents: []
   - type: StaticPrice
     price: 500
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 7
+  # SS220-akimbo-add end
 
 #SS220 weapon overhaul begin
 - type: entity
@@ -122,6 +126,10 @@
     sound:
       path: /Audio/SS220/Items/Weapons/shotgun_drop.ogg
   # SS220-place-and-pickup-sounds-2-fix end
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 7
+  # SS220-akimbo-add end
 #SS220 weapon overhaul end
 
 - type: entity
@@ -194,6 +202,10 @@
     sound:
       path: /Audio/SS220/Items/Weapons/shotgun_drop.ogg
   # SS220-place-and-pickup-sounds-2 end
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 7
+  # SS220-akimbo-add end
 
 - type: entity
   name: double-barreled shotgun

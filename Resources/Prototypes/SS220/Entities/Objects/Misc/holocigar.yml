@@ -20,3 +20,4 @@
     size: Tiny
     sprite: SS220/Objects/Misc/holocigar.rsi
   - type: IgnoreWieldOnEquip
+  - type: IgnoreAkimboLevelOnEquip

@@ -40,6 +40,10 @@
     sound:
       path: /Audio/SS220/Items/Weapons/gun_drop.ogg
   # SS220-place-and-pickup-sounds-2 end
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 6
+  # SS220-akimbo-add end
 
 - type: entity
   parent: [BaseWeaponBattery, BaseGunWieldable]
@@ -208,6 +212,10 @@
     tags:
     - Sidearm
     - LaserWeapon
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 4
+  # SS220-akimbo-add end
 
 - type: entity
   name: retro laser blaster
@@ -276,6 +284,10 @@
     tags:
     - Sidearm
     - LaserWeapon
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 4
+  # SS220-akimbo-add end
 
 - type: entity
   name: tesla gun
@@ -369,6 +381,10 @@
     - Sidearm
     - LaserWeapon
   - type: DnaLockable #SS220-dna-lock
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 3
+  # SS220-akimbo-add end
 
 - type: entity
   name: pulse carbine

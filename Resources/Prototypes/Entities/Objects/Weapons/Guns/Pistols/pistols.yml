@@ -82,6 +82,12 @@
     sound:
       path: /Audio/SS220/Items/Weapons/pistol_drop.ogg
   # SS220-place-and-pickup-sounds-2 end
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 3
+    minAngle: 2
+    maxAngle: 2
+  # SS220-akimbo-add end
 
 - type: entity
   name: viper

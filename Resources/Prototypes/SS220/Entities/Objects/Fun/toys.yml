@@ -236,6 +236,10 @@
     tags:
     - Sidearm
     - ToySidearm
+  # ss220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: null
+  # ss220-akimbo-add end
 
 - type: entity
   parent: [ BaseGunToy, WeaponRevolverPython ]
@@ -253,6 +257,10 @@
     tags:
     - Sidearm
     - ToySidearm
+  # ss220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: null
+  # ss220-akimbo-add end
 
 - type: entity
   name: cobra
@@ -280,6 +288,10 @@
           tags:
             - CartridgeCap
             - BulletFoam
+  # ss220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: null
+  # ss220-akimbo-add end
 
 - type: entity
   name: Kardashev-Mosin

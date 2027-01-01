@@ -50,6 +50,10 @@
       projectiles: !type:ContainerSlot
   - type: ContainerAmmoProvider
     container: projectiles
+    # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 6
+  # SS220-akimbo-add end
 
 - type: entity
   id: BowImprovised

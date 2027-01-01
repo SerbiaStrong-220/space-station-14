@@ -40,7 +40,11 @@
     sound:
       path: /Audio/SS220/Items/Weapons/gun_drop.ogg
   # SS220-place-and-pickup-sounds-2 end
-  
+    # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 9
+  # SS220-akimbo-add end
+
 - type: entity
   name: china lake
   parent: [BaseItem, BaseGunWieldable, BaseSyndicateContraband] # SS220 weapon overhaul

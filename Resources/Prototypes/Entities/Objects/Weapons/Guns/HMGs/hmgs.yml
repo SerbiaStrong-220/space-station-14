@@ -30,6 +30,10 @@
   - type: StaticPrice
     price: 500
   # No chamber because HMG may want its own
+    # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 9
+  # SS220-akimbo-add end
 
 - type: entity
   name: minigun

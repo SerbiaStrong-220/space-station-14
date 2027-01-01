@@ -71,6 +71,10 @@
     sound:
       path: /Audio/SS220/Items/Weapons/smg_drop.ogg
   # SS220-place-and-pickup-sounds-2 end
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 5
+  # SS220-akimbo-add end
 
 - type: entity
   name: Atreides
@@ -94,6 +98,10 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 4
+    # SS220-akimbo-add end
 
 - type: entity
   name: C-20r submachine gun
@@ -295,6 +303,10 @@
     steps: 6
     zeroVisible: true
   - type: Appearance
+  # SS220-akimbo-add begin
+  - type: Akimbo
+    requiredLevel: 4
+  # SS220-akimbo-add end
 
 - type: entity
   name: brown briefcase
