@@ -200,15 +200,6 @@
         weight: 1.25
       - id: RubberStampCaptain # ~1/100
         weight: 0.2
-    - !type:GroupSelector # Common clown consumables
-      rolls: 2
-      children:
-      - !type:NestedSelector
-        tableId: SlipTable
-      - id: TrashBananaPeel
-      - id: FoodBanana
-      - id: FoodPieBananaCream
-        weight: 0.75
     - !type:GroupSelector # Fun clothing
       prob: 0.75
       children:
@@ -240,6 +231,17 @@
         - id: ClothingHeadHatCatEars
         - id: ClothingHeadHatFancyCrown
         - id: ClothingHeadHatChameleon
+    #SS220-foolbox-packing begin
+    - !type:GroupSelector # Common clown consumables
+      rolls: 2
+      children:
+      - !type:NestedSelector
+        tableId: SlipTable
+      - id: TrashBananaPeel
+      - id: FoodBanana
+      - id: FoodPieBananaCream
+        weight: 0.75
+    #SS220-foolbox-packing end
 
 - type: entityTable
   id: ClownOtherJobTable
