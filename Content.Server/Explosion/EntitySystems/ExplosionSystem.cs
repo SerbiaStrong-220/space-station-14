@@ -19,6 +19,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
 using Content.Shared.Maps;
 using Content.Shared.Projectiles;
+using Content.Shared.SS220.ExplosionAftermath;
 using Content.Shared.Throwing;
 using Robust.Server.GameStates;
 using Robust.Server.Player;
@@ -78,6 +79,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
     public override void Initialize()
     {
         base.Initialize();
+        InitializeMobAftermath(); //SS220-explosion-aftermath
 
         DebugTools.Assert(_prototypeManager.HasIndex(DefaultExplosionPrototypeId));
 
@@ -374,7 +376,10 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             ? queued.Proto.SmallSound
             : queued.Proto.Sound;
 
-        _audio.PlayStatic(sound, filter, mapEntityCoords, true, sound.Params);
+        //SS220-explosion-aftermath begin
+        if (_audio.PlayStatic(sound, filter, mapEntityCoords, true, sound.Params) is { } blastSound)
+            EnsureComp<ExplosionSoundComponent>(blastSound.Entity);
+        //SS220-explosion-aftermath end
 
         // play far sound
         // far sound should play for anyone who wasn't in range of any of the effects of the bomb
@@ -384,7 +389,10 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             ? queued.Proto.SmallSoundFar
             : queued.Proto.SoundFar;
 
-        _audio.PlayGlobal(farSound, farFilter, true, farSound.Params);
+        //SS220-explosion-aftermath begin
+        if (_audio.PlayGlobal(farSound, farFilter, true, farSound.Params) is { } distantBlastSound)
+            EnsureComp<ExplosionSoundComponent>(distantBlastSound.Entity);
+        //SS220-explosion-aftermath end
 
         return new Explosion(this,
             queued.Proto,
