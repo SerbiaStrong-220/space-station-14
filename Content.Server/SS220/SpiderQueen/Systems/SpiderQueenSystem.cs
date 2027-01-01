@@ -117,22 +117,23 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
             return;
         }
 
-        bool AllPrototypesAreWeb(List<EntitySpawnEntry> prototypes)
-        {
-            if (prototypes.Count == 0)
-                return false;
+    }
 
-            foreach (var entry in prototypes)
+    private bool AllPrototypesAreWeb(List<EntitySpawnEntry> prototypes)
+    {
+        if (prototypes.Count == 0)
+            return false;
+
+        foreach (var entry in prototypes)
+        {
+            if (string.IsNullOrEmpty(entry.PrototypeId) ||
+                !_prototype.TryIndex<EntityPrototype>(entry.PrototypeId, out var proto) ||
+                !proto.HasComponent<SpiderWebObjectComponent>())
             {
-                if (string.IsNullOrEmpty(entry.PrototypeId) ||
-                    !_prototype.TryIndex<EntityPrototype>(entry.PrototypeId, out var proto) ||
-                    !proto.HasComponent<SpiderWebObjectComponent>())
-                {
-                    return false;
-                }
+                return false;
             }
-            return true;
         }
+        return true;
     }
 
     private void OnNearbySpawn(SpiderNearbySpawnEvent args)
@@ -172,6 +173,15 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
         if (args.SnapToGrid)
             targetMapCords.SnapToGrid(EntityManager, _mapManager);
 
+        if (_transform.GetGrid(targetMapCords) == null)
+            return;
+
+        if (AllPrototypesAreWeb(args.Prototypes) && _spiderWeb.IsTileBlockedByWeb(targetMapCords))
+        {
+            _popup.PopupEntity(Loc.GetString("spider-web-action-fail"), user, user);
+            return;
+        }
+
         foreach (var proto in getProtos)
         {
             var ent = Spawn(proto, targetMapCords);
@@ -181,7 +191,7 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
                 spiderEgg.EggOwner = user;
         }
 
-        if (TryComp<SpiderQueenComponent>(user, out var spiderQueen))
+        if (args.Cost != FixedPoint2.Zero && TryComp<SpiderQueenComponent>(user, out var spiderQueen))
             ChangeBloodPointsAmount(user, spiderQueen, -args.Cost);
     }
 
@@ -289,7 +299,7 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
 
         _mapSystem.SetTile(grid.Value, curTile.GridIndices, new Tile(placedTile.TileId, variant: variant));
 
-        if (TryComp<SpiderQueenComponent>(args.User, out var spiderQueen))
+        if (args.Cost != FixedPoint2.Zero && TryComp<SpiderQueenComponent>(args.User, out var spiderQueen))
             ChangeBloodPointsAmount(args.User, spiderQueen, -args.Cost);
 
         args.Handled = true;
