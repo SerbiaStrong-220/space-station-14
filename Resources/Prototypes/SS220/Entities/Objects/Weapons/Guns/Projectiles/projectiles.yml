@@ -605,3 +605,15 @@
     damage:
       types:
         Piercing: 120
+
+- type: entity
+  parent: BulletDisabler
+  id: BulletTNG3
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 18
+  - type: StaminaDamageOnCollide
+    damage: 17

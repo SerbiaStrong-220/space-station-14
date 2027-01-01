@@ -1,0 +1,31 @@
+- files:
+  - cm23.ogg
+  license: CC-BY-SA-3.0
+  copyright: BandaStation contributors; 2 channels → mono Vorbis
+  source: https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/modular_bandastation/weapon/sound/ranged/cm23.ogg
+
+- files:
+  - laser.ogg
+  license: CC-BY-SA-3.0
+  copyright: 'BandaStation contributors; 2 channels → mono Vorbis; original OGG artist:
+    DrDiasyl'
+  source: https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/sound/items/weapons/laser.ogg
+
+- files:
+  - revolver_fire_2.ogg
+  license: CC-BY-SA-3.0
+  copyright: BandaStation contributors; 2 channels → mono Vorbis
+  source: https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/modular_bandastation/weapon/sound/ranged/revolver_fire_2.ogg
+
+- files:
+  - taser2.ogg
+  license: CC-BY-SA-3.0
+  copyright: 'BandaStation contributors; 2 channels → mono Vorbis; original OGG artist:
+    DrDiasyl'
+  source: https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/sound/items/weapons/taser2.ogg
+
+- files:
+  - thermalpistol.ogg
+  license: CC-BY-SA-3.0
+  copyright: 'BandaStation contributors; unchanged mono; original OGG title: AbyssGroan2'
+  source: https://github.com/ss220club/BandaStation/blob/8d7d3532334e5a1385f5670e6659605db0e8666c/sound/items/weapons/thermalpistol.ogg

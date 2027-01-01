@@ -60,3 +60,45 @@
     state: icon
   content:
   - WeaponEnergyMagnum
+
+- type: selectableSet
+  id: WeaponEnergyRevolverEG14Set
+  name: selectable-set-blueshield-eg14-name
+  description: selectable-set-blueshield-eg14-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Guns/Battery/eg14.rsi
+    state: icon
+  content:
+  - WeaponEnergyRevolverEG14
+
+- type: selectableSet
+  id: WeaponEnergyPistolTNG3Set
+  name: selectable-set-blueshield-tng3-name
+  description: selectable-set-blueshield-tng3-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Guns/Battery/tng3.rsi
+    state: icon
+  content:
+  - WeaponEnergyPistolTNG3
+
+- type: selectableSet
+  id: WeaponPistolGP38Set
+  name: selectable-set-blueshield-gp38-name
+  description: selectable-set-blueshield-gp38-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Guns/Pistols/gp38.rsi
+    state: icon
+  content:
+  - WeaponPistolGP38
+  - MagazinePistolGP38Rubber
+
+- type: selectableSet
+  id: WeaponPistolLadonSet
+  name: selectable-set-blueshield-ladon-name
+  description: selectable-set-blueshield-ladon-description
+  sprite:
+    sprite: SS220/Objects/Weapons/Guns/Pistols/ladon.rsi
+    state: icon
+  content:
+  - WeaponPistolLadon
+  - MagazineMagnumLadonSpecial

@@ -23,3 +23,35 @@
       entity_storage:
         id: ClothingOuterArmorReflective
         amount: 3
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateBlueshieldGP38Ammo
+  name: GP-38 ammunition crate
+  description: Contains two loaded rubber magazines and a box of rubber rounds. Requires Blue Shield access.
+  components:
+  - type: AccessReader
+    access: [[Blueshield]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MagazinePistolGP38Rubber
+          amount: 2
+        - id: MagazineBoxGP38Rubber
+
+- type: entity
+  parent: [CrateWeaponSecure, BaseSecurityContraband]
+  id: CrateBlueshieldLadonAmmo
+  name: Ladon Special ammunition crate
+  description: Contains two loaded special magazines and a box of reduced-power rounds. Requires Blue Shield access.
+  components:
+  - type: AccessReader
+    access: [[Blueshield]]
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: MagazineMagnumLadonSpecial
+          amount: 2
+        - id: MagazineBoxLadonSpecial

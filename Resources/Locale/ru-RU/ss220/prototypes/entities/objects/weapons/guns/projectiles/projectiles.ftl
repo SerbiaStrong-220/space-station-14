@@ -22,3 +22,8 @@ ent-BulletAntiMaterielToyMeme = патрон (.60 крупнокалиберны
 ent-BulletAntiMaterielToyHappiness = патрон (.60 крупнокалиберный)
     .desc = { ent-BaseBulletTrigger.desc }
     .suffix = Игрушечный, Счастье
+
+ent-BulletTNG3 = термонанитовый импульс
+
+ent-RedMediumLaser = усиленный красный лазерный луч
+    .desc = Лазерный луч усиленной мощности.
