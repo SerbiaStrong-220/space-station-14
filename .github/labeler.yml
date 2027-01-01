@@ -1,18 +1,21 @@
 "Changes: Sprites":
 - changed-files:
-  - any-glob-to-any-file: '**/*.rsi/*.png'
+  - any-glob-to-any-file:
+    - '**/*.rsi/*.png'
+    - '**/*.rsi/meta.json'
 
 "Changes: Map":
 - changed-files:
   - any-glob-to-any-file:
     - 'Resources/Maps/**/*.yml'
     - 'Resources/Prototypes/Maps/**/*.yml'
+    - 'Resources/Prototypes/SS220/Maps/**/*.yml'
 
 "Changes: UI":
 - changed-files:
   - any-glob-to-any-file: '**/*.xaml*'
 
-"Changes: Localization":
+"Changes: Loc":
 - changed-files:
   - any-glob-to-any-file: 'Resources/Locale/**/*.ftl'
 
@@ -20,14 +23,19 @@
 - changed-files:
   - any-glob-to-any-file: '**/*.swsl'
 
-"Changes: Prototypes":
+"Changes: Proto":
 - changed-files:
-  # Equiv to any-glob-to-all as long as this has one matcher. If ALL changed files are not C# files, then apply label.
   - all-globs-to-any-file:
     - "Resources/Prototypes/**/*.yml"
     - '!Resources/Prototypes/Maps/**/*.yml'
+    - '!Resources/Prototypes/SS220/Maps/**/*.yml'
 
-"Changes: C#":
+# C# and No C# are handled in labeler-pr.yml: a negative label requires
+# a complete file list and both paths of any rename.
+
+"Changes: Audio":
 - changed-files:
-  - any-glob-to-any-file: '**/*.cs'
-
+  - any-glob-to-any-file:
+    - 'Resources/Audio/**/*'
+    - 'Resources/Prototypes/SoundCollections/**/*.yml'
+    - 'Resources/Prototypes/SS220/SoundCollections/**/*.yml'

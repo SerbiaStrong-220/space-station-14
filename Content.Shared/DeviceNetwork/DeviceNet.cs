@@ -1,4 +1,5 @@
 using Robust.Shared.Random;
+using Robust.Shared.Utility;
 using Content.Shared.DeviceNetwork.Components;
 
 namespace Content.Shared.DeviceNetwork;
@@ -58,6 +59,11 @@ public sealed class DeviceNet
             Devices[device.Address] = device;
         }
 
+        //SS220-ai-robotics begin
+        foreach (var additional in device.AdditionalBroadcastFrequencies)
+            ListeningDevices.GetOrNew(additional).Add(device);
+        //SS220-ai-robotics end
+
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
@@ -84,22 +90,18 @@ public sealed class DeviceNet
         if (device.Address == null || !Devices.Remove(device.Address))
             return false;
 
+        //SS220-ai-robotics begin
+        foreach (var additional in device.AdditionalBroadcastFrequencies)
+            RemoveListener(ListeningDevices, additional, device);
+
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
-        if (ListeningDevices.TryGetValue(freq, out var listening))
-        {
-            listening.Remove(device);
-            if (listening.Count == 0)
-                ListeningDevices.Remove(freq);
-        }
+        RemoveListener(ListeningDevices, freq, device);
 
-        if (device.ReceiveAll && ReceiveAllDevices.TryGetValue(freq, out var receiveAll))
-        {
-            receiveAll.Remove(device);
-            if (receiveAll.Count == 0)
-                ListeningDevices.Remove(freq);
-        }
+        if (device.ReceiveAll)
+            RemoveListener(ReceiveAllDevices, freq, device);
+        //SS220-ai-robotics end
 
         return true;
     }
@@ -149,19 +151,13 @@ public sealed class DeviceNet
 
         if (device.ReceiveFrequency is uint freq)
         {
-            if (ListeningDevices.TryGetValue(freq, out var listening))
-            {
-                listening.Remove(device);
-                if (listening.Count == 0)
-                    ListeningDevices.Remove(freq);
-            }
+            //SS220-ai-robotics begin
+            if (Array.IndexOf(device.AdditionalBroadcastFrequencies, freq) < 0)
+                RemoveListener(ListeningDevices, freq, device);
 
-            if (device.ReceiveAll && ReceiveAllDevices.TryGetValue(freq, out var receiveAll))
-            {
-                receiveAll.Remove(device);
-                if (receiveAll.Count == 0)
-                    ListeningDevices.Remove(freq);
-            }
+            if (device.ReceiveAll)
+                RemoveListener(ReceiveAllDevices, freq, device);
+            //SS220-ai-robotics end
         }
 
         device.ReceiveFrequency = newFrequency;
@@ -200,24 +196,36 @@ public sealed class DeviceNet
         if (device.ReceiveFrequency is not uint freq)
             return true;
 
-        // remove or add to set of listening devices
-
-        HashSet<DeviceNetworkComponent>? devices;
+        //SS220-ai-robotics begin
         if (receiveAll)
         {
-            if (!ReceiveAllDevices.TryGetValue(freq, out devices))
+            if (!ReceiveAllDevices.TryGetValue(freq, out var devices))
                 ReceiveAllDevices[freq] = devices = new();
             devices.Add(device);
         }
-        else if (ReceiveAllDevices.TryGetValue(freq, out devices))
+        else
         {
-            devices.Remove(device);
-            if (devices.Count == 0)
-                ReceiveAllDevices.Remove(freq);
+            RemoveListener(ReceiveAllDevices, freq, device);
         }
+        //SS220-ai-robotics end
 
         return true;
     }
+
+    //SS220-ai-robotics begin
+    private static void RemoveListener(
+        Dictionary<uint, HashSet<DeviceNetworkComponent>> listeners,
+        uint frequency,
+        DeviceNetworkComponent device)
+    {
+        if (!listeners.TryGetValue(frequency, out var devices))
+            return;
+
+        devices.Remove(device);
+        if (devices.Count == 0)
+            listeners.Remove(frequency);
+    }
+    //SS220-ai-robotics end
 
     /// <summary>
     ///     Generates a valid address by randomly generating one and checking if it already exists on the network.
