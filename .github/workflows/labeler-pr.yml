@@ -11,7 +11,7 @@ permissions: {}
 concurrency:
   # Skipped label events must not take a place in the real PR queue.
   group: >-
-    ${{ github.event.action == 'labeled' && !contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required"]'), github.event.label.name) && format('pr-labels-skipped-{0}', github.run_id) || format('pr-labels-{0}', github.event.pull_request.number) }}
+    ${{ github.event.action == 'labeled' && !contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required","S: Needs Review","S: Awaiting Changes","S: Ready to Merge"]'), github.event.label.name) && format('pr-labels-skipped-{0}', github.run_id) || format('pr-labels-{0}', github.event.pull_request.number) }}
   # GitHub's default queue cancels pending runs, even with cancel-in-progress=false.
   queue: max
   cancel-in-progress: false
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   labeler:
     if: >-
-      github.event.action != 'labeled' || contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required"]'), github.event.label.name)
+      github.event.action != 'labeled' || contains(fromJSON('["CL: Valid","CL: Invalid","CL: Not Required","S: Needs Review","S: Awaiting Changes","S: Ready to Merge"]'), github.event.label.name)
     permissions:
       contents: read
       issues: write
@@ -109,6 +109,7 @@ jobs:
     needs: labeler
     if: ${{ !cancelled() && needs.labeler.result != 'skipped' }}
     permissions:
+      contents: read
       issues: write
       pull-requests: write
     uses: ./.github/workflows/labeler-review-status.yml
