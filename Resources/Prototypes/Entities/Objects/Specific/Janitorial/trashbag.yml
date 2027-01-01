@@ -23,6 +23,7 @@
       collection: trashBagRustle
     whitelist:
       tags:
+        - Organ # SS220 fix-organ-trash-bag
         - Trash
         - Grenade
         - ToyGrenade
