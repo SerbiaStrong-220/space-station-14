@@ -172,6 +172,7 @@
                                                         HorizontalAlignment="Right"/>
                         </BoxContainer>
                     </BoxContainer>
+                    <Label Text="{Loc 'humanoid-profile-signature-mouse-hint'}" StyleClasses="LabelSubText" HorizontalAlignment="Center" Margin="10 0" MouseFilter="Ignore"/> <!-- SS220-signature-mouse-hint -->
                     <!-- SS220 ADD SIGNATURE END -->
                 </BoxContainer>
             </TabContainer>
