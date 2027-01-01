@@ -26,3 +26,7 @@
   license: "CC0-1.0"
   copyright: "Original is created by petercornell"
   source: "https://freesound.org/people/petercornell/sounds/837240/"
+- files: ["zombie_conversion.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "/tg/station contributors"
+  source: "https://github.com/tgstation/tgstation/blob/8b78d831b86d1ea966917590f29f5af91bdb9015/sound/effects/hallucinations/far_noise.ogg"
