@@ -9,13 +9,14 @@ jobs:
     if: github.event.review.state == 'changes_requested'
     runs-on: ubuntu-latest
     permissions:
-      actions: write
+      issues: write
       pull-requests: write
-      contents: write
     steps:
     - uses: actions-ecosystem/action-add-labels@v1
       with:
         labels: "S: Awaiting Changes"
     - uses: actions-ecosystem/action-remove-labels@v1
       with:
-        labels: "S: Needs Review"
+        labels: |
+          S: Needs Review
+          S: Ready to Merge
