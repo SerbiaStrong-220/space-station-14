@@ -927,3 +927,15 @@
     damageCoefficient: 0.2
     ignoredEffects:
     - Paralyze
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitCaptainRoyal
+  name: captain's imperial uniform
+  description: Ceremonial uniform of an emperor.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Uniforms/Jumpsuit/caproyal.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Uniforms/Jumpsuit/caproyal.rsi

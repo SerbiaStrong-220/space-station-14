@@ -1056,3 +1056,15 @@
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatCaptainBicorne
+  name: captain's bicorne
+  description: Why be king when you can be Emperor?
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/capbicorne.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/capbicorne.rsi
