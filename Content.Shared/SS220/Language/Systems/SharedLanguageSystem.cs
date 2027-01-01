@@ -95,11 +95,12 @@ public abstract partial class SharedLanguageSystem : EntitySystem
     }
 
     /// <summary>
-    /// Clears <see cref="LanguageComponent.AvailableLanguages"/>
+    /// Clears <see cref="LanguageComponent.AvailableLanguages"/> and <see cref="LanguageComponent.EncryptionKeyLanguages"/>
     /// </summary>
     public void ClearLanguages(Entity<LanguageComponent> ent)
     {
         ent.Comp.AvailableLanguages.Clear();
+        ent.Comp.EncryptionKeyLanguages.Clear();
         ent.Comp.SelectedLanguage = null;
         Dirty(ent);
     }
@@ -210,7 +211,7 @@ public abstract partial class SharedLanguageSystem : EntitySystem
         else if (comp.KnowAllLanguages)
             return true;
 
-        return HasLanguageDef((uid, comp), languageId);
+        return HasLanguageDef((uid, comp), languageId) || comp.EncryptionKeyLanguages.Contains(languageId);
     }
 
     /// <summary>
