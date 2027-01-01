@@ -188,6 +188,10 @@ binds:
 - function: ToggleOffset
   type: State
   key: Space
+- function: ActivateGunInHand
+  type: State
+  key: R
+  mod1: Alt
 #SS220 weapon overhaul end
 #SS220 shield rework begin
 - function: ToggleActiveBlocking
