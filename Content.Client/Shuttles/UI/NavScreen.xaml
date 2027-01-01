@@ -68,9 +68,9 @@
                             TextAlign="Center"
                             ToggleMode="True"/>
                     <!-- SS220-GyroPowerUpdate-Begin -->
-                    <controls:BoxContainer Orientation="Vertical" Margin="0 8 0 0">
+                    <controls:BoxContainer Orientation="Vertical" Margin="0 8 0 0" Name="GyroPowerContainer">
                         <controls:Label Text="{controls:Loc 'ss220-shuttle-console-gyro-power'}" HorizontalAlignment="Center"/>
-                        <controls:Slider Name="GyroPowerSlider" HorizontalExpand="True" Value="1"/>
+                        <controls:Slider Name="GyroPowerSlider" HorizontalExpand="True"/>
                     </controls:BoxContainer>
                     <!-- SS220-GyroPowerUpdate-End -->
                     <!-- SS220 add additional control for shuttle start -->

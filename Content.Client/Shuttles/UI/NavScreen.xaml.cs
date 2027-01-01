@@ -31,6 +31,7 @@ public sealed partial class NavScreen : BoxContainer
         //SS220-GyroPowerUpdate-Begin
         GyroPowerSlider.MinValue = ShuttleGyroPowerComponent.MinPower;
         GyroPowerSlider.MaxValue = ShuttleGyroPowerComponent.MaxPower;
+        GyroPowerSlider.Value = ShuttleGyroPowerComponent.DefaultPower;
         GyroPowerSlider.OnValueChanged += args =>
         {
             if (!_updatingGyroPower)
@@ -82,7 +83,7 @@ public sealed partial class NavScreen : BoxContainer
         _updatingGyroPower = true;
         GyroPowerSlider.Value = shuttle.HasValue && _entManager.TryGetComponent<ShuttleGyroPowerComponent>(shuttle.Value, out var gyro)
             ? gyro.Power
-            : 1f;
+            : ShuttleGyroPowerComponent.DefaultPower;
         _updatingGyroPower = false;
         //SS220-GyroPowerUpdate-End
     }
@@ -96,6 +97,13 @@ public sealed partial class NavScreen : BoxContainer
         if (_entManager.HasComponent<ShuttleGunControlComponent>(_consoleEntity))
             AdditionalSettingsContainer.Visible = true;
         // SS220 add additional control for shuttle end
+
+        //SS220-GyroPowerUpdate-Begin
+        // Additional control consoles have CanControlShuttle disabled, so hide and disable the gyro slider there.
+        var isAdditionalControl = _entManager.HasComponent<ShuttleGunControlComponent>(_consoleEntity);
+        GyroPowerContainer.Visible = !isAdditionalControl;
+        GyroPowerSlider.Disabled = isAdditionalControl;
+        //SS220-GyroPowerUpdate-End
     }
 
     private void OnIFFTogglePressed(BaseButton.ButtonEventArgs args)

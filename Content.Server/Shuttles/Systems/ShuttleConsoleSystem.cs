@@ -140,6 +140,29 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         }
     }
 
+    //SS220-GyroPowerUpdate-Begin
+    /// <summary>
+    /// Refreshes only the shuttle consoles that display the specified shuttle.
+    /// </summary>
+    public void RefreshShuttleConsolesForShuttle(EntityUid shuttleUid)
+    {
+        var query = AllEntityQuery<ShuttleConsoleComponent>();
+        DockingInterfaceState? dockState = null;
+
+        while (query.MoveNext(out var consoleUid, out _))
+        {
+            if (GetDroneConsole(consoleUid) is not { } target)
+                continue;
+
+            if (_xformQuery.TryGetComponent(target, out var targetXform) &&
+                targetXform.GridUid == shuttleUid)
+            {
+                UpdateState(consoleUid, ref dockState);
+            }
+        }
+    }
+    //SS220-GyroPowerUpdate-End
+
     // SS220 Shuttle nav info begin
     private void OnConsoleUIOpen(Entity<ShuttleConsoleComponent> entity, ref BoundUIOpenedEvent args)
     {

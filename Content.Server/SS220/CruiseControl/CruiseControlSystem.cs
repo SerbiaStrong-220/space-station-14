@@ -43,7 +43,7 @@ public sealed partial class CruiseControlSystem : EntitySystem
         var gyro = EnsureComp<ShuttleGyroPowerComponent>(shuttleUid);
         gyro.Power = power;
         Dirty(shuttleUid, gyro);
-        _shuttleConsole.RefreshShuttleConsoles();
+        _shuttleConsole.RefreshShuttleConsolesForShuttle(shuttleUid);
     }
     //SS220-GyroPowerUpdate-End
 

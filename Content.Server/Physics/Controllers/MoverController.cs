@@ -746,15 +746,14 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
 
                 //SS220-GyroPowerUpdate-Begin
-                //var torque = shuttle.AngularThrust * -angularInput;
-
-                var gyroPower = 1f;
+                var gyroPower = ShuttleGyroPowerComponent.DefaultPower;
                 if (TryComp<ShuttleGyroPowerComponent>(shuttleUid, out var gyroComp))
                 {
                     gyroPower = Math.Clamp(gyroComp.Power, ShuttleGyroPowerComponent.MinPower, ShuttleGyroPowerComponent.MaxPower);
                 }
 
-                var maxGyroAngularVelocity = MathHelper.DegreesToRadians(10f) * gyroPower;
+                var maxGyroAngularVelocity = MathHelper.DegreesToRadians(ShuttleGyroPowerComponent.MaxAngularVelocityDegrees)
+                    * (gyroPower / ShuttleGyroPowerComponent.MaxPower);
                 var maxGyroAngularAcceleration = maxGyroAngularVelocity / ShuttleGyroPowerComponent.AccelerationTimeSeconds;
                 var torque = shuttle.AngularThrust * -angularInput;
                 torque = Math.Clamp(torque, -maxGyroAngularAcceleration / body.InvI, maxGyroAngularAcceleration / body.InvI);
@@ -764,9 +763,8 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
                 // edge onto the cap over and over.
                 var torqueMul = body.InvI * frameTime;
 
+                // Lowering gyro power lowers the velocity cap, so this clamp also brakes the shuttle down to the new cap.
                 torque = Math.Clamp(torque,
-                    //(-ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul,
-                    //(ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul);
                     (-maxGyroAngularVelocity - body.AngularVelocity) / torqueMul, //SS220 GyroPowerUpdate
                     (maxGyroAngularVelocity - body.AngularVelocity) / torqueMul); //SS220 GyroPowerUpdate
 
