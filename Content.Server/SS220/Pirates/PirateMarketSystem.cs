@@ -1,4 +1,6 @@
 using Content.Server.Mind;
+using Content.Server.SS220.Banking.Components;
+using Content.Server.SS220.Banking.Systems;
 using Content.Server.Popups;
 using Content.Server.Roles;
 using Content.Server.Stack;
@@ -25,6 +27,7 @@ public sealed partial class PirateMarketSystem : EntitySystem
     [Dependency] private MindSystem _mind = default!;
     [Dependency] private RoleSystem _roles = default!;
     [Dependency] private StackSystem _stack = default!;
+    [Dependency] private BankCertificateSystem _certificates = default!;
     [Dependency] private PopupSystem _popup = default!;
 
     public override void Initialize()
@@ -36,6 +39,7 @@ public sealed partial class PirateMarketSystem : EntitySystem
         SubscribeLocalEvent<PirateMarketConsoleComponent, BoundUserInterfaceMessageAttempt>(OnUiMessageAttempt);
         SubscribeLocalEvent<PirateMarketConsoleComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<CashComponent, AfterInteractEvent>(OnCashAfterInteract);
+        SubscribeLocalEvent<BankCertificateComponent, AfterInteractEvent>(OnCertificateAfterInteract);
     }
 
     private void OnOpenAttempt(Entity<PirateMarketConsoleComponent> market, ref ActivatableUIOpenAttemptEvent args)
@@ -71,12 +75,49 @@ public sealed partial class PirateMarketSystem : EntitySystem
         args.Handled = TryInsertCash(args.User, target, cash.Owner);
     }
 
-    private void OnInteractUsing(Entity<PirateMarketConsoleComponent> market, ref InteractUsingEvent args)
+    private void OnCertificateAfterInteract(Entity<BankCertificateComponent> certificate, ref AfterInteractEvent args)
     {
-        if (args.Handled || !HasComp<CashComponent>(args.Used))
+        if (args.Handled || !args.CanReach || args.Target is not { } target || !HasComp<PirateMarketConsoleComponent>(target))
             return;
 
-        args.Handled = TryInsertCash(args.User, market, args.Used);
+        args.Handled = TryInsertCertificate(args.User, target, certificate.Owner);
+    }
+
+    private void OnInteractUsing(Entity<PirateMarketConsoleComponent> market, ref InteractUsingEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        if (HasComp<BankCertificateComponent>(args.Used))
+            args.Handled = TryInsertCertificate(args.User, market, args.Used);
+        else if (HasComp<CashComponent>(args.Used))
+            args.Handled = TryInsertCash(args.User, market, args.Used);
+    }
+
+    private bool TryInsertCertificate(EntityUid user, EntityUid target, EntityUid certificate)
+    {
+        if (!TryComp<StoreComponent>(target, out var store))
+            return false;
+
+        var insertAttempt = new CurrencyInsertAttemptEvent(user, target, certificate, store);
+        RaiseLocalEvent(target, insertAttempt);
+        if (insertAttempt.Cancelled)
+            return true;
+
+        if (!_certificates.TryRedeemCertificate(certificate, amount =>
+            {
+                // PirateCredit is FixedPoint2, so the existing market cannot hold an arbitrary int balance.
+                var cents = (long) amount * 100;
+                var current = store.Balance.GetValueOrDefault(PirateCurrency).Value;
+                if (cents > int.MaxValue || current + cents > int.MaxValue)
+                    return false;
+
+                return _store.TryAddCurrency(new() { [PirateCurrency] = FixedPoint2.FromCents((int) cents) }, target, store);
+            }))
+            return false;
+
+        _popup.PopupEntity(Loc.GetString("store-currency-inserted", ("used", certificate), ("target", target)), target, user);
+        return true;
     }
 
     private bool TryInsertCash(EntityUid user, EntityUid target, EntityUid cash)

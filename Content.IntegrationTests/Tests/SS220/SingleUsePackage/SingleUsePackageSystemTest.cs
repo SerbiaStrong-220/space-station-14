@@ -110,6 +110,13 @@ public sealed class SingleUsePackageSystemTest : GameTest
                 var initialTransform = SEntMan.GetComponent<TransformComponent>(box).Coordinates;
                 var initialPrototype = SEntMan.GetComponent<MetaDataComponent>(box).EntityPrototype;
                 var items = package.Container.ContainedEntities.ToArray();
+                var initialStackCounts = new Dictionary<EntityUid, int>();
+                foreach (var item in items)
+                {
+                    if (SEntMan.TryGetComponent<StackComponent>(item, out var initialStack))
+                        initialStackCounts.Add(item, initialStack.Count);
+                }
+
                 var count = CountGameplayEntities();
                 Assert.That(SEntMan.HasComponent<StorageComponent>(box), Is.False, prototype.ID);
                 Assert.That(package.Filled, Is.True, prototype.ID);
@@ -148,7 +155,7 @@ public sealed class SingleUsePackageSystemTest : GameTest
                     Assert.That(containers.IsEntityInContainer(item), Is.False);
                     Assert.That(containers.Insert(item, package.Container), Is.False);
                     if (SEntMan.TryGetComponent<StackComponent>(item, out var stack))
-                        Assert.That(stack.Count, Is.EqualTo(1), "Separate initial stacks must not merge.");
+                        Assert.That(stack.Count, Is.EqualTo(initialStackCounts[item]), "Separate initial stacks must not merge.");
                 }
 
                 Assert.That(openable.TryOpen(box), Is.False);

@@ -1,0 +1,78 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc bank-console-title}" SetWidth="760" SetHeight="620" MinWidth="660" MinHeight="480" Resizable="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6" Margin="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <Label Name="ConnectionStatus" StyleClasses="LabelHeading" HorizontalExpand="True"/>
+            <Button Name="RefreshButton" Text="{Loc bank-refresh}"/>
+        </BoxContainer>
+        <Label Name="OperationStatus" ClipText="True"/>
+        <TabContainer Name="Tabs" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                <BoxContainer SeparationOverride="5">
+                    <LineEdit Name="Search" PlaceHolder="{Loc bank-search}" HorizontalExpand="True"/>
+                    <Button Name="SearchButton" Text="{Loc bank-find}"/>
+                    <Button Name="BackButton" Text="{Loc bank-all-accounts}"/>
+                </BoxContainer>
+                <Label Name="AccountHeading" StyleClasses="LabelHeading"/>
+                <BoxContainer SeparationOverride="8" Margin="4">
+                    <Label Text="{Loc bank-table-id}" SetWidth="108" StyleClasses="LabelHeading"/>
+                    <Label Text="{Loc bank-table-name}" HorizontalExpand="True" StyleClasses="LabelHeading"/>
+                    <Label Text="{Loc bank-table-kind}" SetWidth="94" StyleClasses="LabelHeading"/>
+                    <Label Text="{Loc bank-table-balance}" SetWidth="98" StyleClasses="LabelHeading"/>
+                    <Label Text="{Loc bank-table-status}" SetWidth="102" StyleClasses="LabelHeading"/>
+                </BoxContainer>
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="AccountRows" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True"/>
+                </ScrollContainer>
+                <BoxContainer SeparationOverride="6">
+                    <Button Name="Previous" Text="{Loc bank-previous}"/>
+                    <Label Name="AccountRange" HorizontalExpand="True" HorizontalAlignment="Center"/>
+                    <Button Name="Next" Text="{Loc bank-next}"/>
+                </BoxContainer>
+                <Label Text="{Loc bank-transfer-heading}" StyleClasses="LabelHeading"/>
+                <BoxContainer SeparationOverride="6">
+                    <LineEdit Name="SourceAccount" PlaceHolder="{Loc bank-source}" HorizontalExpand="True"/>
+                    <LineEdit Name="TargetAccount" PlaceHolder="{Loc bank-target}" HorizontalExpand="True"/>
+                    <LineEdit Name="TransferAmount" PlaceHolder="{Loc bank-amount}" SetWidth="105"/>
+                    <Button Name="TransferButton" Text="{Loc bank-transfer}"/>
+                </BoxContainer>
+                <BoxContainer SeparationOverride="6">
+                    <Button Name="FreezeButton" Text="{Loc bank-freeze}" HorizontalExpand="True"/>
+                    <Button Name="UnfreezeButton" Text="{Loc bank-unfreeze}" HorizontalExpand="True"/>
+                    <Button Name="RedeemButton" Text="{Loc bank-redeem}" ToolTip="{Loc bank-redeem-hint}" HorizontalExpand="True"/>
+                    <Button Name="RevokeCardButton" Text="{Loc bank-revoke-card}" ToolTip="{Loc bank-revoke-card-hint}" HorizontalExpand="True"/>
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="10">
+                <Label Text="{Loc bank-create-description}"/>
+                <Label Text="{Loc bank-account-number}"/>
+                <LineEdit Name="NewId" PlaceHolder="{Loc bank-id-placeholder}"/>
+                <Label Text="{Loc bank-account-name}"/>
+                <LineEdit Name="NewName" PlaceHolder="{Loc bank-name-placeholder}"/>
+                <Label Text="{Loc bank-pin}"/>
+                <BoxContainer SeparationOverride="6">
+                    <Label Name="PinDisplay" HorizontalExpand="True"/>
+                    <Button Name="ClearPin" Text="{Loc bank-clear}"/>
+                </BoxContainer>
+                <GridContainer Name="PinPad" Columns="5" HorizontalAlignment="Center"/>
+                <Button Name="CreateButton" Text="{Loc bank-create}" HorizontalExpand="True"/>
+            </BoxContainer>
+            <BoxContainer Orientation="Vertical" SeparationOverride="5">
+                <Label Text="{Loc bank-audit-description}"/>
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="AuditRows" Orientation="Vertical" SeparationOverride="5" HorizontalExpand="True"/>
+                </ScrollContainer>
+                <BoxContainer SeparationOverride="6">
+                    <Button Name="AuditPrevious" Text="{Loc bank-previous}"/>
+                    <Label Name="AuditRange" HorizontalExpand="True" HorizontalAlignment="Center"/>
+                    <Button Name="AuditNext" Text="{Loc bank-next}"/>
+                </BoxContainer>
+                <Button Name="PrintButton" Text="{Loc bank-print}" HorizontalExpand="True"/>
+            </BoxContainer>
+        </TabContainer>
+    </BoxContainer>
+</controls:FancyWindow>

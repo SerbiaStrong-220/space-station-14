@@ -1,6 +1,7 @@
 using Content.Server.Cargo.Systems;
 using Content.Server.Popups;
-using Content.Server.Stack;
+using Content.Server.SS220.Banking.Components;
+using Content.Server.SS220.Economy.CashStacks;
 using Content.Shared.Cargo.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.Mobs;
@@ -9,17 +10,14 @@ using Content.Shared.SS220.Pirates;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
 using Robust.Shared.Physics;
-using Robust.Shared.Prototypes;
 
 namespace Content.Server.SS220.Pirates;
 
 public sealed partial class PirateLootSystem : EntitySystem
 {
-    private static readonly EntProtoId CashPrototype = "SpaceCash";
-
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private PricingSystem _pricing = default!;
-    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private CashStackSystem _cashStacks = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private PopupSystem _popup = default!;
 
@@ -50,10 +48,11 @@ public sealed partial class PirateLootSystem : EntitySystem
         if (!TryGetSale(console, out var goods, out var value))
             return;
 
+        if (!_cashStacks.TryPay(value, Transform(console).Coordinates, splitForPirateMarket: true))
+            return;
+
         foreach (var entity in goods)
             Del(entity);
-
-        _stack.SpawnMultipleAtPosition(CashPrototype, value, Transform(console).Coordinates);
         rule.Comp.TotalLootValue += value;
         rule.Comp.TotalItemsSold += goods.Count;
         _popup.PopupEntity(Loc.GetString("pirate-loot-sale-complete", ("amount", value)), console, args.Actor);
@@ -124,7 +123,7 @@ public sealed partial class PirateLootSystem : EntitySystem
 
     private bool ContainsRestrictedEntity(EntityUid entity, TransformComponent xform)
     {
-        if (HasComp<MobStateComponent>(entity) || HasComp<CashComponent>(entity))
+        if (HasComp<MobStateComponent>(entity) || HasComp<CashComponent>(entity) || HasComp<BankCertificateComponent>(entity))
             return true;
 
         var children = xform.ChildEnumerator;

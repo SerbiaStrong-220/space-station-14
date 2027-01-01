@@ -1,0 +1,37 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: latheRecipe
+  id: BankServerMachineCircuitboard
+  parent: [BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory]
+  result: BankServerMachineCircuitboard
+
+- type: latheRecipe
+  id: BankAccountsComputerCircuitboard
+  parent: [BaseCircuitboardRecipe, BaseGeneralComputerRecipeCategory]
+  result: BankAccountsComputerCircuitboard
+
+- type: latheRecipe
+  id: BankAtmCircuitboard
+  parent: [BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory]
+  result: BankAtmCircuitboard
+
+- type: latheRecipe
+  id: BankPaymentTerminal
+  result: BankPaymentTerminalEmpty
+  completetime: 2
+  materials:
+    Steel: 300
+    Plastic: 100
+    Glass: 100
+
+- type: latheRecipePack
+  id: BankingBoardsStatic
+  recipes:
+  - BankServerMachineCircuitboard
+  - BankAccountsComputerCircuitboard
+  - BankAtmCircuitboard
+
+- type: latheRecipePack
+  id: BankingDevicesStatic
+  recipes:
+  - BankPaymentTerminal

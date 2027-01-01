@@ -1,6 +1,7 @@
 - type: guideEntry
   id: ExperienceBase
   name: guide-entry-experience-base
+  priority: 2
   text: "/ServerInfo/SS220/Guidebook/Experience/Base.xml"
   children:
   - ExperienceSkills

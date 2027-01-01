@@ -280,14 +280,14 @@
       weight: 2
       amount: !type:RangeNumberSelector
         range: 1, 4
-    - id: SpaceCash2500
+    - id: CashPacket2500 #SS220-station-economy
       amount: !type:RangeNumberSelector
         range: 1, 4
-    - id: SpaceCash5000
+    - id: CashPacket5000 #SS220-station-economy
       weight: 0.25
       amount: !type:RangeNumberSelector
         range: 1, 4
-    - id: SpaceCash10000
+    - id: CashPacket10000 #SS220-station-economy
       weight: 0.005
       amount: !type:RangeNumberSelector
         range: 1, 4

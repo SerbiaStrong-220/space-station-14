@@ -1,0 +1,35 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: PaperBankAuditReport
+  parent: PaperOffice
+  name: bank audit report
+  description: A printed bank ledger report.
+  components:
+  - type: Paper
+    editingDisabled: true
+    contentSize: 20000
+
+- type: entity
+  id: PaperBankReceipt
+  parent: Paper
+  name: bank payment receipt
+  description: A receipt for an executed bank payment.
+  components:
+  - type: Paper
+    editingDisabled: true
+  - type: Sprite
+    layers:
+    - state: paper_receipt
+    - state: paper_receipt_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    backgroundImagePath: "/Textures/Interface/Paper/paper_background_perforated.svg.96dpi.png"
+    backgroundImageTile: true
+    backgroundPatchMargin: 0.0, 6.0, 0.0, 6.0
+    contentMargin: 12.0, 8.0, 12.0, 8.0
+    maxWritableArea: 300.0, 0.0

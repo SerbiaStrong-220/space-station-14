@@ -40,7 +40,6 @@
   - GroupSpeciesBreathTool
   - Trinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
   # Агент внутренних дел
 - type: roleLoadout
@@ -59,7 +58,6 @@
   - GroupSpeciesBreathTool
   - Trinkets
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
   # Офицер "Синий Щит"
 - type: roleLoadout
@@ -80,7 +78,6 @@
   - Trinkets
   - CommandInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 #! Служба безопасности (Начало)
 
@@ -104,7 +101,6 @@
   - Trinkets
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
   # Пилот
@@ -125,7 +121,6 @@
   - GroupSpeciesBreathToolSecurity
   - Trinkets
   - SecurityInnerEncryptionKeys #SS220-ipc-builtin-radio
-  - WorkerCash #SS220-Cash-personal
   - SecurityBadge #SS220-taperecorder-bodycam
 
 #! Служба безопасности (Конец)
@@ -151,7 +146,6 @@
   - Trinkets
   - MedicalInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
   # Бригемдик
 - type: roleLoadout
@@ -171,7 +165,6 @@
   - Trinkets
   - BrigmedicInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - WorkerCash #SS220-Cash-personal
 
 #! Медицинский отдел (Конец)
 
@@ -193,7 +186,6 @@
   - Trinkets
   - EngineeringInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 #! Инженерный отдел (Конец)
 
@@ -217,7 +209,6 @@
   - Trinkets
   - ScienceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 #! Исследовательский отдел (Конец)
 
@@ -238,7 +229,6 @@
   - Trinkets
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
   - SponsorNeck #SS220-TwoOne-Floppa-Iteration
-  - SeniorStaffCash #SS220-Cash-personal
 
 #! Сервис (Конец)
 
@@ -257,7 +247,6 @@
   - GroupSpeciesBreathTool
   - Trinkets
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
-  - WorkerCash #SS220-Cash-personal
 
   #Боксер
 - type: roleLoadout
@@ -274,7 +263,6 @@
   - GroupSpeciesBreathTool
   - Trinkets
   - ServiceInnerEncryptionKeys #SS220-ipc-builtin-radio
-  - WorkerCash #SS220-Cash-personal
 
 - type: roleLoadout
   id: RoleSurvivalCentcom

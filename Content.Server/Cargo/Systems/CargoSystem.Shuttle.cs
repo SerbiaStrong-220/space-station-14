@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.Cargo.Components;
+using Content.Server.SS220.Banking.Components;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.BUI;
 using Content.Shared.Cargo.Components;
@@ -42,11 +43,12 @@ public sealed partial class CargoSystem
                 new CargoPalletConsoleInterfaceState(0, 0, false));
             return;
         }
-        GetPalletGoods(gridUid, out var toSell, out var goods);
+        var excludeCash = _station.GetOwningStation(uid) is { } station && GetBankBalanceLimit(station) != int.MaxValue; //SS220-station-economy
+        GetPalletGoods(gridUid, excludeCash, out var toSell, out var goods); //SS220-station-economy
         var totalAmount = goods.Sum(t => t.Item3);
         _uiSystem.SetUiState(uid,
             CargoPalletConsoleUiKey.Sale,
-            new CargoPalletConsoleInterfaceState((int) totalAmount, toSell.Count, true));
+            new CargoPalletConsoleInterfaceState((int) Math.Clamp(totalAmount, 0, int.MaxValue), toSell.Count, true)); //SS220-station-economy
     }
 
     private void OnPalletUIOpen(EntityUid uid, CargoPalletConsoleComponent component, BoundUIOpenedEvent args)
@@ -132,25 +134,39 @@ public sealed partial class CargoSystem
 
     #region Station
 
-    private bool SellPallets(EntityUid gridUid, EntityUid station, out HashSet<(EntityUid, OverrideSellComponent?, double)> goods)
+    //SS220-station-economy begin
+    private bool TryGetPalletSaleDeltas(Entity<StationBankAccountComponent> bank,
+        HashSet<(EntityUid, OverrideSellComponent?, double)> goods,
+        out Dictionary<ProtoId<CargoAccountPrototype>, long> deltas)
     {
-        GetPalletGoods(gridUid, out var toSell, out goods);
-
-        if (toSell.Count == 0)
-            return false;
-
-        var ev = new EntitySoldEvent(toSell, station);
-        RaiseLocalEvent(ref ev);
-
-        foreach (var ent in toSell)
+        deltas = [];
+        var baseDistribution = CreateAccountDistribution(bank);
+        foreach (var (_, sellComponent, value) in goods)
         {
-            Del(ent);
+            var rounded = Math.Round(value);
+            if (!double.IsFinite(rounded) || rounded < 0 || rounded > int.MaxValue)
+                return false;
+
+            var distribution = baseDistribution;
+            if (sellComponent != null)
+            {
+                var cut = _lockboxCutEnabled ? bank.Comp.LockboxCut : bank.Comp.PrimaryCut;
+                distribution = new Dictionary<ProtoId<CargoAccountPrototype>, double>
+                {
+                    [sellComponent.OverrideAccount] = cut
+                };
+                distribution[bank.Comp.PrimaryAccount] = distribution.GetValueOrDefault(bank.Comp.PrimaryAccount) + 1.0 - cut;
+            }
+
+            if (!TryAccumulateBankDeltas(deltas, (int) rounded, distribution))
+                return false;
         }
 
         return true;
     }
+    //SS220-station-economy end
 
-    private void GetPalletGoods(EntityUid gridUid, out HashSet<EntityUid> toSell,  out HashSet<(EntityUid, OverrideSellComponent?, double)> goods)
+    private void GetPalletGoods(EntityUid gridUid, bool excludeCash, out HashSet<EntityUid> toSell, out HashSet<(EntityUid, OverrideSellComponent?, double)> goods) //SS220-station-economy
     {
         goods = new HashSet<(EntityUid, OverrideSellComponent?, double)>();
         toSell = new HashSet<EntityUid>();
@@ -173,7 +189,7 @@ public sealed partial class CargoSystem
                 // - anything blacklisted (e.g. players).
                 if (toSell.Contains(ent) ||
                     _xformQuery.TryGetComponent(ent, out var xform) &&
-                    (xform.Anchored || !CanSell(ent, xform)))
+                    (xform.Anchored || !CanSell(ent, xform, excludeCash))) //SS220-station-economy
                 {
                     continue;
                 }
@@ -182,7 +198,7 @@ public sealed partial class CargoSystem
                     continue;
 
                 var price = _pricing.GetPrice(ent);
-                if (price == 0)
+                if (!double.IsFinite(price) || price <= 0) //SS220-station-economy
                     continue;
                 toSell.Add(ent);
                 goods.Add((ent, CompOrNull<OverrideSellComponent>(ent), price));
@@ -190,9 +206,9 @@ public sealed partial class CargoSystem
         }
     }
 
-    private bool CanSell(EntityUid uid, TransformComponent xform)
+    private bool CanSell(EntityUid uid, TransformComponent xform, bool excludeCash) //SS220-station-economy
     {
-        if (_mobQuery.HasComponent(uid))
+        if (_mobQuery.HasComponent(uid) || IsExcludedCurrency(uid, excludeCash)) //SS220-station-economy
         {
             return false;
         }
@@ -203,15 +219,43 @@ public sealed partial class CargoSystem
         var children = xform.ChildEnumerator;
         while (children.MoveNext(out var child))
         {
+            //SS220-station-economy begin
             if (complete && bountyEntities.Contains(child))
-                continue;
+            {
+                // A bounty exempts its required entities from the mob rule, not from currency restrictions.
+                if (ContainsExcludedCurrency(child, excludeCash))
+                    return false;
 
-            if (!CanSell(child, _xformQuery.GetComponent(child)))
+                continue;
+            }
+            //SS220-station-economy end
+
+            if (!CanSell(child, _xformQuery.GetComponent(child), excludeCash)) //SS220-station-economy
                 return false;
         }
 
         return true;
     }
+
+    //SS220-station-economy begin
+    private bool IsExcludedCurrency(EntityUid uid, bool excludeCash) =>
+        HasComp<BankCertificateComponent>(uid) || excludeCash && HasComp<CashComponent>(uid);
+
+    private bool ContainsExcludedCurrency(EntityUid uid, bool excludeCash)
+    {
+        if (IsExcludedCurrency(uid, excludeCash))
+            return true;
+
+        var children = _xformQuery.GetComponent(uid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (ContainsExcludedCurrency(child, excludeCash))
+                return true;
+        }
+
+        return false;
+    }
+    //SS220-station-economy end
 
     private void OnPalletSale(EntityUid uid, CargoPalletConsoleComponent component, CargoPalletSellMessage args)
     {
@@ -231,31 +275,24 @@ public sealed partial class CargoSystem
             return;
         }
 
-        if (!SellPallets(gridUid, station, out var goods))
+        //SS220-station-economy begin
+        GetPalletGoods(gridUid, GetBankBalanceLimit(station) != int.MaxValue, out var toSell, out var goods);
+        if (toSell.Count == 0)
             return;
 
-        var baseDistribution = CreateAccountDistribution((station, bankAccount));
-        foreach (var (_, sellComponent, value) in goods)
+        // First commit the complete, prevalidated distribution. Failed sales leave all goods and bounties intact.
+        if (!TryGetPalletSaleDeltas((station, bankAccount), goods, out var deltas) ||
+            !TryApplyBankDeltas((station, bankAccount), deltas))
         {
-            Dictionary<ProtoId<CargoAccountPrototype>, double> distribution;
-            if (sellComponent != null)
-            {
-                var cut = _lockboxCutEnabled ? bankAccount.LockboxCut : bankAccount.PrimaryCut;
-                distribution = new Dictionary<ProtoId<CargoAccountPrototype>, double>
-                {
-                    { sellComponent.OverrideAccount, cut },
-                    { bankAccount.PrimaryAccount, 1.0 - cut },
-                };
-            }
-            else
-            {
-                distribution = baseDistribution;
-            }
-
-            UpdateBankAccount((station, bankAccount), (int) Math.Round(value), distribution, false);
+            ConsolePopup(args.Actor, Loc.GetString("bank-balance-limit"));
+            return;
         }
 
-        Dirty(station, bankAccount);
+        var ev = new EntitySoldEvent(toSell, station);
+        RaiseLocalEvent(ref ev);
+        foreach (var ent in toSell)
+            Del(ent);
+        //SS220-station-economy end
         _audio.PlayPvs(ApproveSound, uid);
         UpdatePalletConsoleInterface(uid);
     }

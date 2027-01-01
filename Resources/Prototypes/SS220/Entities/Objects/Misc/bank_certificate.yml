@@ -1,0 +1,35 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseItem
+  id: BankCertificate
+  name: bank certificate
+  description: A bearer certificate for a single bank redemption.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BankCertificate
+    amount: 0
+  - type: GuideHelp
+    guides: [SS220Economy]
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: acquisition_form
+      color: "#e5f3fa"
+    - state: acquisition_form_words
+    - state: acquisition_form_header
+  - type: Tag
+    tags:
+    - EnvelopeWhitelist
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BankCertificate
+  id: BankCertificate25000
+  suffix: 25000
+  components:
+  - type: BankCertificate
+    amount: 25000

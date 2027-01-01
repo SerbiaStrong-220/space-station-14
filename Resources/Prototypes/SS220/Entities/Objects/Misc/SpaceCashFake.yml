@@ -5,6 +5,11 @@
   name: spesos
   description: You gotta have money.
   components:
+  - type: CashStackNormalizer
+  - type: Item
+    shape:
+    - 0,0,1,0
+    storedOffset: 0,-2
   - type: Material
   - type: PhysicalComposition
     materialComposition:
@@ -21,7 +26,9 @@
     - cash_100
     - cash_500
     - cash_1000
-    - cash_1000000
+    layerFunction: Threshold
+  - type: StackLayerThreshold
+    thresholds: [10, 100, 500, 1000]
   - type: Sprite
     sprite: Objects/Economy/cash.rsi
     state: cash
@@ -47,23 +54,41 @@
   name: stack-fake-credit
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
   spawn: SpaceCashFake
+  maxCount: 1000
 
 # material for SpaceCashFake and fackeCash price
 - type: material
   id: FakeCredit
   name: materials-fake-credit
   unit: materials-unit-bill
-  stackEntity: SpaceCash
+  stackEntity: SpaceCashFake
   icon: { sprite: /Textures/Objects/Economy/cash.rsi, state: cash }
-  price: 0.2
+  price: 0
 
-# for shitspawn
+# Counterfeit certificate for the lobbying bundle, not redeemable cash.
+- type: entity
+  parent: BankCertificate
+  id: SpaceCashFake50000
+  components:
+  - type: BankCertificate
+    amount: 50000
+    counterfeit: true
+
 - type: entity
   parent: SpaceCashFake
-  id: SpaceCashFake50000
+  id: SpaceCashFake1000
+  suffix: 1000, Fake
   components:
   - type: Icon
     sprite: Objects/Economy/cash.rsi
     state: cash_1000
   - type: Stack
-    count: 50000
+    count: 1000
+
+- type: entity
+  parent: SpaceCashFake50000
+  id: BankCertificateFake45000
+  suffix: 45000, Fake
+  components:
+  - type: BankCertificate
+    amount: 45000

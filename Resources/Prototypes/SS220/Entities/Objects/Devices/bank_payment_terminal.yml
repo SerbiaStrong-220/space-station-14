@@ -1,0 +1,61 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: BankPaymentTerminal
+  parent: [BaseItem, PowerCellSlotSmallItem]
+  name: payment terminal
+  description: A portable electronic point-of-sale terminal.
+  components:
+  - type: PersonalBankTerminal
+    mode: Payment
+  - type: GuideHelp
+    guides: [SS220Economy]
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: SS220/Objects/Devices/eftpos.rsi
+    state: eftpos
+    layers:
+    - state: eftpos
+    - state: eftpos-screen
+      shader: unshaded
+      visible: false
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+  - type: Appearance
+  - type: BatteryVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.BatteryVisuals.State:
+        enum.PowerDeviceVisualLayers.Powered:
+          Full: { visible: true }
+          Neither: { visible: true }
+          Empty: { visible: false }
+  - type: PowerCellDraw
+    enabled: false
+    drawRate: 1
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellSmall
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot {}
+  - type: UserInterface
+    interfaces:
+      enum.PersonalBankUiKey.Key:
+        type: PersonalBankBoundUserInterface
+  - type: Anchorable
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/Items/multitool_drop.ogg
+
+- type: entity
+  id: BankPaymentTerminalEmpty
+  parent: BankPaymentTerminal
+  suffix: Empty
+  components:
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default

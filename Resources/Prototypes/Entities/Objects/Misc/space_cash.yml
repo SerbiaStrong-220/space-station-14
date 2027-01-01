@@ -5,6 +5,7 @@
   description: You gotta have money.
   components:
   - type: Cash
+  - type: CashStackNormalizer #SS220-station-economy
   - type: Item
     shape:
     - 0,0,1,0
@@ -144,58 +145,49 @@
     count: 10000
 
 - type: entity
-  parent: SpaceCash
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash20000
   suffix: 20000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_10000
-  - type: Stack
-    count: 20000
+  # SS220-station-economy begin
+  - type: BankCertificate
+    amount: 20000
+  # SS220-station-economy end
 
 - type: entity
-  parent: SpaceCash
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash30000
   suffix: 30000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_25000
-  - type: Stack
-    count: 30000
+  # SS220-station-economy begin
+  - type: BankCertificate
+    amount: 30000
+  # SS220-station-economy end
 
 #SS220-loxotron begin
 - type: entity
-  parent: SpaceCash
+  parent: BankCertificate
   id: SpaceCash50000
   suffix: 50000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_1000000
-  - type: Stack
-    count: 50000
+  - type: BankCertificate
+    amount: 50000
 
 - type: entity
-  parent: SpaceCash
+  parent: BankCertificate
   id: SpaceCash100000
   suffix: 100000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_1000000
-  - type: Stack
-    count: 100000
+  - type: BankCertificate
+    amount: 100000
 #SS220-loxotron end
 
 - type: entity
-  parent: SpaceCash
+  parent: BankCertificate # SS220-station-economy
   id: SpaceCash1000000
   suffix: 1000000
   components:
-  - type: Icon
-    sprite: Objects/Economy/cash.rsi
-    state: cash_1000000
-  - type: Stack
-    count: 1000000
+  # SS220-station-economy begin
+  - type: BankCertificate
+    amount: 1000000
+  # SS220-station-economy end

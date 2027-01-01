@@ -256,6 +256,10 @@ namespace Content.IntegrationTests.Tests
                 .Where(p => !pair.IsTestPrototype(p))
                 .Where(p => !excluded.Any(p.Components.ContainsKey))
                 .Where(p => p.Categories.All(x => x.ID != SpawnerCategory))
+                //SS220-station-economy begin
+                // Oversized cash intentionally produces independent stacks during initialization.
+                .Where(p => p.ID is not ("SpaceCash2500" or "SpaceCash5000" or "SpaceCash10000"))
+                //SS220-station-economy end
                 .Select(p => p.ID)
                 .ToList();
 

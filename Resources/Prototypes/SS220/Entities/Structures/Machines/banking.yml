@@ -1,0 +1,200 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: BankServer
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  name: bank server
+  description: Processes accounts and transactions for the station.
+  components:
+  - type: BankServer
+  - type: GuideHelp
+    guides: [SS220Economy]
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_server.rsi
+    snapCardinals: true
+    layers:
+    - state: core_off
+    - state: core
+      visible: false
+      map: ["bankServerPowered"]
+    - state: panel
+      visible: false
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: Machine
+    board: BankServerMachineCircuitboard
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BankServerVisuals.Online:
+        bankServerPowered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Repairable
+    doAfterDelay: 8
+    fuelCost: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: ComputerBankAccounts
+  parent: BaseComputer
+  name: bank accounts terminal
+  description: An authorized station banking management terminal.
+  components:
+  - type: BankConsole
+  - type: GuideHelp
+    guides: [SS220Economy]
+  - type: Sprite
+    sprite: SS220/Structures/Machines/bank_console.rsi
+    snapCardinals: true
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_key_off
+    - map: ["computerLayerScreen"]
+      state: accounts
+      visible: false
+      shader: unshaded
+    - map: ["computerLayerKeys"]
+      state: generic_key
+      visible: false
+    - map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      sprite: Structures/Machines/computers.rsi
+      state: generic_panel_open
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.ComputerVisuals.Powered:
+        computerLayerScreen:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+        computerLayerKeys:
+          True: { visible: true, shader: unshaded }
+          False: { visible: false }
+      enum.WiresVisuals.MaintenancePanelState:
+        enum.WiresVisualLayers.MaintenancePanel:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Computer
+    board: BankAccountsComputerCircuitboard
+  - type: AccessReader
+    access: [["Captain"], ["HeadOfPersonnel"]]
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUI
+    key: enum.BankingUiKey.Key
+    blockSpectators: true
+  - type: UserInterface
+    interfaces:
+      enum.BankingUiKey.Key:
+        type: BankConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+
+- type: entity
+  abstract: true
+  id: BaseBankAtm
+  parent: [BaseMachinePowered, ConstructibleMachine]
+  components:
+  - type: ApcPowerReceiver
+    powerLoad: 80
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemSlots
+    slots:
+      bank-card:
+        name: bank-card-slot
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        whitelist:
+          components: [IdCard]
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      bank-card: !type:ContainerSlot {}
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers: [machine_parts, machine_board, bank-card]
+  - type: ActivatableUI
+    key: enum.PersonalBankUiKey.Key
+    blockSpectators: true
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.PersonalBankUiKey.Key:
+        type: PersonalBankBoundUserInterface
+  - type: Repairable
+    doAfterDelay: 8
+    fuelCost: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Breakage"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  id: BankAtm
+  parent: BaseBankAtm
+  name: bank ATM
+  description: Withdraw and deposit station credits.
+  components:
+  - type: PersonalBankTerminal
+    mode: Atm
+  - type: GuideHelp
+    guides: [SS220Economy]
+  - type: Sprite
+    sprite: SS220/Structures/Machines/atm.rsi
+    snapCardinals: true
+    layers:
+    - state: "off"
+    - state: "on"
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Machine
+    board: BankAtmCircuitboard
+  - type: ApcPowerReceiver
+    powerLoad: 200
+    priority: Low
+  - type: ActivatableUIRequiresPower
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard

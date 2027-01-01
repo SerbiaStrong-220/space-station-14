@@ -60,7 +60,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: SpaceCash5000
+        - id: CashPacket5000 #SS220-station-economy
           amount: !type:RangeNumberSelector
             range: 1, 11
 

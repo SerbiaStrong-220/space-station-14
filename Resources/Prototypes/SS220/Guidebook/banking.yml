@@ -1,0 +1,7 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: guideEntry
+  id: SS220Economy
+  name: guide-entry-ss220-economy
+  priority: 1
+  text: "/ServerInfo/SS220/Guidebook/Service/Economy.xml"

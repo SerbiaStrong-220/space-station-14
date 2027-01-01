@@ -30,6 +30,11 @@
   parent: BriefcaseSyndie
   suffix: Syndicate, Spesos
   components:
+  # SS220-station-economy begin
+  - type: Storage
+    grid:
+    - 0,0,7,4
+  # SS220-station-economy end
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
@@ -37,7 +42,6 @@
         # - id: ClothingOuterCoatJensenSyndie # SS220-lobbying-bundle-less-items
         # - id: ClothingUniformJumpsuitTacticool # SS220-lobbying-bundle-less-items
         - id: ClothingEyesGlassesSunglasses
-        - id: SpaceCash30000
         # - id: EncryptionKeySyndie # SS220-lobbying-bundle-less-items
         - id: RubberStampTrader
         - id: PhoneInstrumentSyndicate
@@ -46,7 +50,12 @@
         # SS220-lobbying-bundle-fake-money begin
         - id: ClothingUniformJumpsuitLawyerBlackSyndieLobbyingBundle
         - id: ClothingShoesBootsLaceup
-        - id: SpaceCashFake50000
+        - id: SpaceCash1000
+          amount: 5
+        - id: SpaceCashFake1000
+          amount: 5
+        - id: BankCertificate25000
+        - id: BankCertificateFake45000
         # SS220-lobbying-bundle-fake-money end
 
 - type: entity
