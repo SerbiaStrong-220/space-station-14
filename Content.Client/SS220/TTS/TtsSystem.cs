@@ -33,6 +33,8 @@ public sealed partial class TtsSystem : SharedTtsSystem
     private const float WhisperFade = 4f;
 
     private float _volume;
+    private float _rangeMultiplier;
+    private float _roomSpeechRange;
     private float _radioVolume;
     private float _announcementVolume;
 
@@ -56,6 +58,8 @@ public sealed partial class TtsSystem : SharedTtsSystem
         Subs.CVar(_cfg, CCVars220.TtsPlayQueueSizeLimit, x => _queueSizeLimit = x, true);
         Subs.CVar(_cfg, CCVars220.TtsPlayQueuesCountLimit, x => _queuesCountLimit = x, true);
         Subs.CVar(_cfg, CCVars220.TtsVolume, x => _volume = x, true);
+        Subs.CVar(_cfg, CCVars220.AcousticRangeMultiplier, value => _rangeMultiplier = MathF.Max(1f, value), true);
+        Subs.CVar(_cfg, CCVars220.AcousticRoomSpeechRange, value => _roomSpeechRange = MathF.Max(0f, value), true);
         Subs.CVar(_cfg, CCVars220.TtsRadioVolume, x => _radioVolume = x, true);
         Subs.CVar(_cfg, CCVars220.TtsAnnounceVolume, x => _announcementVolume = x, true);
 
@@ -188,6 +192,16 @@ public sealed partial class TtsSystem : SharedTtsSystem
     private void QueuePlayTts(ITtsData ttsData, TtsMetadata meta, AudioParams? audioParams = null)
     {
         audioParams ??= AudioParams.Default;
+        if (meta.Kind is TtsKind.Say or TtsKind.Whisper)
+        {
+            var maxDistance = audioParams.Value.MaxDistance * _rangeMultiplier;
+            if (meta.Kind == TtsKind.Say)
+                maxDistance = MathF.Max(maxDistance, _roomSpeechRange);
+            audioParams = audioParams.Value
+                .WithMaxDistance(maxDistance)
+                .WithRolloffFactor(audioParams.Value.RolloffFactor / _rangeMultiplier);
+        }
+
         switch (ttsData)
         {
             case TtsAudioBufferData audioBuffer:

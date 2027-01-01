@@ -3,6 +3,10 @@
   name: reinforced uranium window
   parent: [BaseDeltaPressureReinforcedPlasma, WindowRCDResistant]
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/reinforced_uranium_window.rsi
@@ -63,6 +67,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: uranium_reinforced_window #SS220-Resprite

@@ -9,6 +9,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 32
+  #SS220-material-sound-occlusion end
   - type: RCDDeconstructable
     deconstructable: false
   - type: MeleeSound

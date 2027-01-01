@@ -602,13 +602,22 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedUnknownMessage = Loc.GetString("chat-manager-entity-whisper-unknown-wrap-message",
             ("message", FormattedMessage.EscapeText(obfuscatedMessage)));
 
-        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange))
+        foreach (var (session, data) in GetRecipients(source, MathF.Max(WhisperMuffledRange, ExamineSystemShared.ExamineRange))) //SS220-acoustic-speech
         {
             EntityUid listener;
 
             if (session.AttachedEntity is not { Valid: true } playerEntity)
                 continue;
             listener = session.AttachedEntity.Value;
+
+            //SS220-acoustic-speech begin
+            if (!data.Observer && !_speechAudibility.CanHear(source, listener, WhisperMuffledRange))
+            {
+                if (MessageRangeCheck(session, data, range) == MessageRangeCheckResult.Full)
+                    SendUnheardSpeech(source, listener, session, hideChat: false);
+                continue;
+            }
+            //SS220-acoustic-speech end
 
             // SS220-Add-Languages begin
             var scrambledMessage = languageMessage.GetMessage(listener, true);

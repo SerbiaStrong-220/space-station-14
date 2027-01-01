@@ -3,6 +3,10 @@
   name: reinforced window
   parent: [BaseDeltaPressureReinforcedGlass, Window]
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: WallTops
     sprite: Structures/Windows/reinforced_window.rsi
@@ -66,6 +70,10 @@
     snap:
     - Window
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 12
+  #SS220-material-sound-occlusion end
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
     state: reinforced_window

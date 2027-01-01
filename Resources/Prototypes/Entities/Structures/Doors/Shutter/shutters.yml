@@ -7,6 +7,10 @@
   placement:
     mode: SnapgridCenter
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: FoVOverlay # SS220 perspective-wall-fov
   - type: Anchorable
     flags:

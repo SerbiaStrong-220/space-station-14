@@ -3,6 +3,10 @@
   name: shuttle window
   parent: [BaseDeltaPressureReinforcedGlass, WindowRCDResistant]
   components:
+  #SS220-material-sound-occlusion begin
+  - type: SoundOcclusion
+    occlusionPerMeter: 16
+  #SS220-material-sound-occlusion end
   - type: Sprite
     drawdepth: WallTops
     sprite: SS220/Structures/Windows/shuttle_window.rsi #ss220-walls-update
