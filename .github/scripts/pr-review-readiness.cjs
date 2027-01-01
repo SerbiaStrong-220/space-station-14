@@ -60,20 +60,26 @@ function canAutoAssign(pr) {
   return labels.has(NEEDS_REVIEW) && !labels.has(AWAITING_CHANGES) && !labels.has(READY_TO_MERGE);
 }
 
-function reviewStatus(pr, event, preserveReady = false) {
+function checklistCompleted(event, currentBody) {
+  return event.action === 'edited' &&
+    event.changes?.body != null &&
+    !requirementsComplete(event.changes.body.from) &&
+    requirementsComplete(event.pull_request?.body ?? currentBody);
+}
+
+function reviewStatus(pr, event, preserveReady = false, preserveAwaiting = false) {
   if (pr.state !== 'open') return null;
 
   if (pr.draft || !requirementsComplete(pr.body)) return AWAITING_CHANGES;
 
   const labels = new Set(pr.labels.map(label => label.name));
   const explicitReview = event.action === 'review_requested' ||
-    (event.action === 'labeled' && event.label?.name === NEEDS_REVIEW);
-  const completedChecklist = event.action === 'edited' &&
-    event.changes?.body != null &&
-    (event.pull_request == null || event.pull_request.body === pr.body) &&
-    !requirementsComplete(event.changes.body.from);
+    (event.action === 'labeled' && event.label?.name === NEEDS_REVIEW && labels.has(NEEDS_REVIEW));
+  const completedChecklist = checklistCompleted(event, pr.body);
 
-  if (event.action === 'labeled' && event.label?.name === AWAITING_CHANGES) return AWAITING_CHANGES;
+  if (preserveAwaiting) return AWAITING_CHANGES;
+  if (event.action === 'labeled' && event.label?.name === AWAITING_CHANGES &&
+      labels.has(AWAITING_CHANGES)) return AWAITING_CHANGES;
   if (completedChecklist || explicitReview) return NEEDS_REVIEW;
 
   if (labels.has(READY_TO_MERGE) && (event.action !== 'synchronize' || preserveReady)) {
@@ -90,4 +96,4 @@ function reviewStatus(pr, event, preserveReady = false) {
   return NEEDS_REVIEW;
 }
 
-module.exports = { NEEDS_REVIEW, AWAITING_CHANGES, READY_TO_MERGE, requirementsComplete, canAutoAssign, reviewStatus };
+module.exports = { NEEDS_REVIEW, AWAITING_CHANGES, READY_TO_MERGE, requirementsComplete, checklistCompleted, canAutoAssign, reviewStatus };

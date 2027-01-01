@@ -6,7 +6,7 @@ on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed, review_request_removed, converted_to_draft]
   workflow_run:
-    workflows: ["Labels: PR", "Labels: PR size"]
+    workflows: ["Labels: PR"]
     types: [completed]
   schedule:
   - cron: '*/30 * * * *'
