@@ -7,8 +7,10 @@ ent-ClothingOuterArmorBasicSlim = бронежилет
     .suffix = тонкий
 ent-ClothingOuterArmorBulletproof = пуленепробиваемый жилет
     .desc = Тяжёлый бронежилет типа III, способный защитить владельца от традиционного метательного оружия и взрывчатки в незначительной степени.
-ent-ClothingOuterArmorReflective = отражающий бронежилет
-    .desc = Бронежилет с усовершенствованной защитой от энергетического оружия.
+# SS220-reflective-vest-reflect-removal begin
+ent-ClothingOuterArmorReflective = термозащитный бронежилет
+    .desc = Бронежилет, снижающий термический урон, в том числе от лазерного оружия.
+# SS220-reflective-vest-reflect-removal end
 ent-ClothingOuterVestDetective = жилет детектива
     .desc = Прочный зелёный жилет частного детектива.
 ent-ClothingOuterArmorBaseCarapace = { ent-ClothingOuterBaseMedium }

@@ -1,5 +1,7 @@
-ent-ClothingOuterArmorReflective = reflective vest
-    .desc = An armored vest with advanced shielding to protect against energy weapons.
+# SS220-reflective-vest-reflect-removal begin
+ent-ClothingOuterArmorReflective = heat-resistant vest
+    .desc = An armored vest designed to reduce heat damage, including damage from lasers.
+# SS220-reflective-vest-reflect-removal end
 ent-ClothingOuterArmorBulletproof = bulletproof vest
     .desc = An armored vest with heavy plates to protect against ballistic projectiles.
 ent-ClothingOuterArmorCult = acolyte armor

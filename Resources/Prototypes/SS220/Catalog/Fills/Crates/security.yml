@@ -15,8 +15,8 @@
 - type: entity
   parent: CrateSecgear
   id: CrateSecurityArmorReflective
-  name: armor reflective crate
-  description: Contains three reflective vests. Requires Security access to open.
+  name: heat-resistant armor crate
+  description: Contains three heat-resistant vests. Requires Security access to open.
   components:
   - type: EntityTableContainerFill
     containers:
