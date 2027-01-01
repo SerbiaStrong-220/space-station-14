@@ -1,0 +1,30 @@
+
+- type: entity
+  parent: HandheldGPSBasic
+  id: HandheldGPSScience
+  name: science GPS
+  components:
+  - type: Sprite
+    layers:
+    - state: gps-s
+    - state: active
+
+- type: entity
+  parent: HandheldGPSBasic
+  id: HandheldGPSEngineering
+  name: engineering GPS
+  components:
+  - type: Sprite
+    layers:
+    - state: gps-e
+    - state: active
+
+- type: entity
+  parent: HandheldGPSBasic
+  id: HandheldGPSMining
+  name: mining GPS
+  components:
+  - type: Sprite
+    layers:
+    - state: gps-m
+    - state: active

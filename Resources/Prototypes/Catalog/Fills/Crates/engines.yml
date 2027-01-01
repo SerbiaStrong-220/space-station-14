@@ -154,7 +154,7 @@
         children:
         - id: WallmountSubstationElectronics
         - id: WallmountGeneratorAPUElectronics
-        - id: HandheldGPSBasic
+        - id: HandheldGPSEngineering # SS220-port-gps-resprites
         - id: InflatableDoorStack1
 
 - type: entity

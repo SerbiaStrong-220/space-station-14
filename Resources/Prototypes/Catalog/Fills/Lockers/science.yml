@@ -16,6 +16,7 @@
     - id: ClothingHeadsetScience
     - id: ClothingMaskSterile
     - id: ClothingOuterCoatRnd
+    - id: HandheldGPSScience # SS220-port-gps-resprites
     - id: AnomalyScanner
     - id: NodeScanner
     - id: NetworkConfigurator

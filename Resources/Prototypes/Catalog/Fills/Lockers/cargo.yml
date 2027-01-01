@@ -13,7 +13,7 @@
     children:
     - id: ClothingBeltUtilityFilled
     - id: SurvivalKnife
-    - id: HandheldGPSBasic
+    - id: HandheldGPSMining # SS220-port-gps-resprites
     - id: RadioHandheld
     - id: AppraisalTool
     - id: FireExtinguisher
@@ -38,7 +38,7 @@
         - id: ClothingMaskGasExplorer
         - id: ClothingBeltUtilityFilled
         - id: SurvivalKnife
-        - id: HandheldGPSBasic
+        - id: HandheldGPSMining # SS220-port-gps-resprites
         - id: HandheldRadio #SS220 Radio
         - id: SeismicCharge
           amount: 2
@@ -62,7 +62,7 @@
         children:
         - id: ClothingBeltUtilityFilled
         - id: SurvivalKnife
-        - id: HandheldGPSBasic
+        - id: HandheldGPSMining # SS220-port-gps-resprites
         - id: HandheldRadio #SS220 Radio
         - id: SeismicCharge
           amount: 2
