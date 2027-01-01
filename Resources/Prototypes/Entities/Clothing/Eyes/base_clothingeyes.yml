@@ -12,6 +12,10 @@
     state: icon
   - type: Clothing
     slots: [eyes]
+    # SS220-port-glasses-equip-sounds begin
+    equipSound:
+      collection: GlassesEquip
+    # SS220-port-glasses-equip-sounds end
   - type: Item
     size: Small
     storedRotation: -90

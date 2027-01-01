@@ -8,6 +8,8 @@
     sprite: SS220/Clothing/Eyes/Glasses/nightvision.rsi
     state: night
   - type: Clothing
+    equipSound: # SS220-goggles-equip
+      collection: GogglesEquip
     slots: [EYES, HEAD] # SS220-glasses-on-forehead
     clothingVisuals:
       head:

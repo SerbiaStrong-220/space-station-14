@@ -8,3 +8,13 @@
   license: "CC-BY-SA"
   copyright: "made by grungussuss"
   source: "https://github.com/ss220club/BandaStation/commit/04d955dcb8a102a7e40a5e6fcd6317a51862eb6e"
+
+- files: [glasses_equip1.ogg, glasses_equip2.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93476
+
+- files: [goggles_equip1.ogg, goggles_equip2.ogg, goggles_equip3.ogg, goggles_equip4.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93476

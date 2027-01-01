@@ -1,6 +1,20 @@
-﻿- type: soundCollection
+- type: soundCollection
   id: GlassesPickup
   files:
   - /Audio/SS220/Items/Glasses/glasses_pickup1.ogg
   - /Audio/SS220/Items/Glasses/glasses_pickup2.ogg
   - /Audio/SS220/Items/Glasses/glasses_pickup3.ogg
+
+- type: soundCollection
+  id: GlassesEquip
+  files:
+  - /Audio/SS220/Items/Glasses/glasses_equip1.ogg
+  - /Audio/SS220/Items/Glasses/glasses_equip2.ogg
+
+- type: soundCollection
+  id: GogglesEquip
+  files:
+  - /Audio/SS220/Items/Glasses/goggles_equip1.ogg
+  - /Audio/SS220/Items/Glasses/goggles_equip2.ogg
+  - /Audio/SS220/Items/Glasses/goggles_equip3.ogg
+  - /Audio/SS220/Items/Glasses/goggles_equip4.ogg
