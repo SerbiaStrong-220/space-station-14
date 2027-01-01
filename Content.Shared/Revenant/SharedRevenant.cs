@@ -24,9 +24,19 @@ public sealed class SoulSearchDoAfterCancelled : EntityEventArgs
 }
 
 [Serializable, NetSerializable]
-public sealed partial class HarvestEvent : SimpleDoAfterEvent
+//SS220-revenant-update begin
+public sealed partial class HarvestEvent : DoAfterEvent
 {
+    /// <summary>
+    /// The living, connected victim at the start of this harvest. Server-only; never sent to clients.
+    /// </summary>
+    [NonSerialized]
+    [DataField]
+    public EntityUid? ConnectedLivingMind;
+
+    public override DoAfterEvent Clone() => new HarvestEvent { ConnectedLivingMind = ConnectedLivingMind };
 }
+//SS220-revenant-update end
 
 public sealed class HarvestDoAfterComplete : EntityEventArgs
 {
