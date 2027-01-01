@@ -517,7 +517,7 @@
       sprite: Objects/Specific/Hydroponics/fly_amanita.rsi
 
 - type: entity
-  parent: [SeedBase]
+  parent: [SeedBase, BaseHighlyIllegalContraband] #SS220-contraband
   name: packet of gatfruit seeds
   description: "These are no peashooters."
   id: GatfruitSeeds

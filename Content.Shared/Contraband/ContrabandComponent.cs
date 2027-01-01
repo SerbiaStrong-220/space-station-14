@@ -10,6 +10,10 @@ namespace Content.Shared.Contraband;
 [RegisterComponent, NetworkedComponent, Access(typeof(ContrabandSystem)), AutoGenerateComponentState]
 public sealed partial class ContrabandComponent : Component
 {
+    //SS220-contraband: legal variants can opt out of an inherited classification.
+    [DataField, AutoNetworkedField]
+    public bool Enabled = true;
+
     /// <summary>
     ///     The degree of contraband severity this item is considered to have.
     /// </summary>

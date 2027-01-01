@@ -2,7 +2,7 @@
 
 - type: entity
   name: MiGomycelium
-  parent: FoodProduceBase
+  parent: [FoodProduceBase, BaseHighlyIllegalContraband] #SS220-contraband
   id: FoodMiGomyceteCult
   description: Mysterious substance that calls for absorption and gag reflex.
   components:

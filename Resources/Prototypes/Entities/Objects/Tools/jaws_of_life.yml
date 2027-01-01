@@ -61,7 +61,7 @@
 
 - type: entity
   name: syndicate jaws of death
-  parent: [JawsOfLife, BaseSyndicateContraband]
+  parent: JawsOfLife #SS220-contraband
   id: SyndicateJawsOfLife
   description: Useful for breaking into secure areas and other nefarious activities.
   components:

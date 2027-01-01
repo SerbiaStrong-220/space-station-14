@@ -1,7 +1,7 @@
 - type: entity
   name: hot potato
   description: Once activated, you can't drop this time bomb - hit someone else with it to save yourself! Don't burn your hands!
-  parent: [BaseItem]
+  parent: [BaseItem, BaseHighlyIllegalContraband] #SS220-contraband
   id: HotPotato
   components:
     - type: Sprite
@@ -75,7 +75,7 @@
   - type: AnimationPlayer
 
 - type: entity
-  parent: TrashBananaPeel
+  parent: [TrashBananaPeel, BaseSyndicateContraband] #SS220-contraband
   id: TrashBananaPeelExplosive
   suffix: Explosive
   components:
@@ -113,7 +113,7 @@
     - BananaPeel
 
 - type: entity
-  parent: BaseItem
+  parent: [BaseItem, BaseSyndicateContraband] #SS220-contraband
   id: TrashBananaPeelExplosiveUnarmed
   name: banana
   suffix: Unarmed

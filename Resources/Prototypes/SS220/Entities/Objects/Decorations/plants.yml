@@ -3684,6 +3684,7 @@
 
 - type: entity
   id: FloraGatfruitBase
+  parent: BaseHighlyIllegalContraband
   name: Gatfruit Tree
   description: Gatfruit tree.
   abstract: true

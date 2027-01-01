@@ -127,7 +127,7 @@
   #ss220 recyclable-plastic-pistols end
 
 - type: entity
-  parent: RevolverCapGun
+  parent: [RevolverCapGun, BaseSyndicateContraband] #SS220-contraband
   id: RevolverCapGunFake
   suffix: Fake
   components:

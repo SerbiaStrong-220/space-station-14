@@ -13,7 +13,7 @@
 
 - type: entity
   id: OrigamiBook
-  parent: BaseItem
+  parent: [BaseItem, BaseSyndicateContraband] #SS220-contraband
   name: Origami Arts Book
   description: This book allows you to master the Art of Origami. After reading it, you will learn to fold paper airplanes that deal significant damage and fly at increased speed.
   components:

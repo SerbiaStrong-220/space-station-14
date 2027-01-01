@@ -1,7 +1,7 @@
 
 - type: entity
   name: telecrystal
-  parent: [BaseItem]
+  parent: [BaseItem, BaseSyndicateContraband] #SS220-contraband
   id: Telecrystal
   suffix: 200 TC #SS220-uplink-200tc
   description: It seems to be pulsing with suspiciously enticing energies.
@@ -61,7 +61,7 @@
 
 # Uplinks
 - type: entity
-  parent: [BaseItem, StorePresetUplink]
+  parent: [BaseItem, StorePresetUplink, BaseSyndicateContraband] #SS220-contraband
   id: BaseUplinkRadio
   name: syndicate uplink
   description: Suspiciously looking old radio...

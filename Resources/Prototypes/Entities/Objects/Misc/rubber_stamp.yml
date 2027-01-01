@@ -208,7 +208,7 @@
 
 - type: entity
   name: syndicate rubber stamp
-  parent: [RubberStampBase]
+  parent: [RubberStampBase, BaseSyndicateContraband] #SS220-contraband
   id: RubberStampSyndicate
   categories: [ DoNotMap ]
   components:

@@ -1935,7 +1935,7 @@
 
 - type: entity
   name: gatfruit
-  parent: [ FoodProduceBase]
+  parent: [FoodProduceBase, BaseHighlyIllegalContraband] #SS220-contraband
   id: FoodGatfruit
   description: A delicious, gun-shaped fruit with a thick wooden stem.
   components:

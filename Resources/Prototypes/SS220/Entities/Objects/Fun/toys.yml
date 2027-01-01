@@ -103,6 +103,8 @@
   id: WeaponLauncherChinaLakeToy
   description: PLOOP. HONK! Wait, what?
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: Gun
     fireRate: 8
   - type: ItemSlots
@@ -126,6 +128,8 @@
   id: WeaponSubMachineGunC20rToy
   description: A firearm that is often used by the infamous nuclear operatives. Uses ...uhh, foam ammo?
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: GunWieldBonus
     minAngle: -2
     maxAngle: -13
@@ -160,6 +164,8 @@
   id: WeaponShotgunBulldogToy
   description: It's a magazine-fed shotgun designed for close quarters jokes.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -179,6 +185,8 @@
   parent: [ BaseGunToy, WeaponLightMachineGunL6 ]
   description: A rather traditionally made LMG with a pleasantly lacquered wooden pistol grip. This one feels light. SHOW THEM REAL DAKKA.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -211,6 +219,8 @@
   id: WeaponPistolViperToy
   description: A small, easily concealable, but somewhat underpowered capgun. Retrofitted with a fully automatic receiver.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -242,6 +252,8 @@
   id: WeaponRevolverPythonToy
   description: A robust revolver favoured by Donk Co. agents. Uses .45 bananium ammo.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: RevolverAmmoProvider
     whitelist:
       tags:
@@ -260,6 +272,8 @@
   id: WeaponPistolCobraToy
   description: A rugged, robust operator handgun with inbuilt silencer. Where does casings come from?!
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -287,6 +301,8 @@
   id: WeaponSniperMosinToy
   description: A weapon for hunting, or the clown's endless maints warfare against security.
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: BallisticAmmoProvider
     capacity: 10
     proto: CartridgeCap
@@ -301,6 +317,8 @@
   id: WeaponSniperHristovToy
   description: A portable anti-materiel rifle. The scope is made from a glass bottle bottom. Go and do Boom! HEADSHOT!
   components:
+  - type: Contraband #SS220-contraband: exempt variant of restricted equipment
+    enabled: false
   - type: BallisticAmmoProvider
     whitelist:
       tags:

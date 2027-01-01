@@ -791,7 +791,7 @@
 
 - type: entity
   name: romerol pill
-  parent: Pill
+  parent: [Pill, BaseSyndicateContraband] #SS220-contraband
   id: PillRomerol
   components:
   - type: SolutionContainerManager

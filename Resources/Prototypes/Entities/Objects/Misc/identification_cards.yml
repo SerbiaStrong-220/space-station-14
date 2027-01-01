@@ -1548,7 +1548,7 @@
 #Antags
 
 - type: entity
-  parent: [PassengerIDCard, BaseChameleon]
+  parent: [PassengerIDCard, BaseChameleon, BaseSyndicateContraband] #SS220-contraband
   id: AgentIDCard
   suffix: Agent
   components:

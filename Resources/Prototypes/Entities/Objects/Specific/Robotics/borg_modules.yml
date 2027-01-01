@@ -1290,7 +1290,7 @@
 
 #syndicate modules
 - type: entity
-  parent: [ BaseBorgModule, BaseProviderBorgModule]
+  parent: [BaseBorgModule, BaseProviderBorgModule, BaseSyndicateContraband] #SS220-contraband
   id: BorgModuleSyndicateWeapon
   name: weapon cyborg module
   components:
@@ -1345,7 +1345,7 @@
       icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-operative-module }
 
 - type: entity
-  parent: [ BaseBorgModuleSyndicate, BaseProviderBorgModule]
+  parent: [BaseBorgModuleSyndicate, BaseProviderBorgModule, BaseSyndicateContraband] #SS220-contraband
   id: BorgModuleEsword
   name: energy sword cyborg module
   description: A weapons module that comes with an energy sword.
@@ -1413,7 +1413,7 @@
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: syndicate-c20r-module }
 
 - type: entity
-  parent: [ BaseBorgModule, BaseProviderBorgModule]
+  parent: [BaseBorgModule, BaseProviderBorgModule, BaseSyndicateContraband] #SS220-contraband
   id: BorgModuleMartyr
   name: martyr cyborg module
   description: "A module that comes with an explosive you probably don't want to handle yourself."

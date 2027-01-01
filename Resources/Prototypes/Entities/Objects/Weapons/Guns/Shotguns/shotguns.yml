@@ -127,7 +127,7 @@
 - type: entity
   name: Bulldog
   # Don't parent to BaseWeaponShotgun because it differs significantly
-  parent: [BaseItem, BaseGunWieldable]
+  parent: [BaseItem, BaseGunWieldable, BaseIllegalWeaponContraband] #SS220-contraband
   id: WeaponShotgunBulldog
   description: An automatic magazine-fed shotgun for close-quarters combat. Kicks like a mule on steroids. Uses .50 shotgun shells.
   components:
@@ -234,7 +234,7 @@
 
 - type: entity
   name: Enforcer
-  parent: [BaseWeaponShotgunAlt, BaseGunWieldable, BaseSecurityContraband] #SS220 weapon overhaul
+  parent: [BaseWeaponShotgunAlt, BaseGunWieldable, BaseSecurityWeaponContraband] #SS220-contraband #SS220 weapon overhaul
   id: WeaponShotgunEnforcer
   description: A premium semi-automatic shotgun, and the pride of all security forces. Uses .50 shotgun shells.
   components: # intend for Enforcer to have wider choke for semi-auto function
@@ -299,7 +299,7 @@
 
 - type: entity
   name: Kammerer
-  parent: [BaseWeaponShotgunAlt, BaseGunWieldable, BaseSecurityContraband] #SS220 weapon overhaul
+  parent: [BaseWeaponShotgunAlt, BaseGunWieldable, BaseSecurityWeaponContraband] #SS220-contraband #SS220 weapon overhaul
   id: WeaponShotgunKammerer
   description: An old yet faithful design, and a favorite among irregular forces of many worlds. Uses .50 shotgun shells.
   components: # intend for Kammerer to have tighter choke for slower fire rate and/or manual cycling

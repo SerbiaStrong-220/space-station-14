@@ -57,7 +57,7 @@
 
 # Ninja
 - type: entity
-  parent: ClothingBackpack
+  parent: [ClothingBackpack, BaseHighlyIllegalContraband] #SS220-contraband
   id: ClothingBackpackSpaceNinja
   name: space ninja backpack
   description: A space ninja's backpack.
@@ -76,6 +76,8 @@
   id: ClothingBackpackSpaceNinjaFake
   suffix: Fake
   components:
+  - type: Contraband
+    enabled: false
   - type: Storage
     grid:
     - 0,0,6,3

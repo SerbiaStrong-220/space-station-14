@@ -35,7 +35,7 @@
 - type: entity
   name: ручка
   description: Ручка с чёрными чернилами.
-  parent: BaseItem
+  parent: [BaseItem, BaseSyndicateContraband] #SS220-contraband
   id: PenSignaller
   components:
     - type: Sprite

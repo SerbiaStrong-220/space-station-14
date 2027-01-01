@@ -496,7 +496,7 @@
 - type: entity
   name: syndicate trickybomb
   description: A syndicate-manufactured explosive used to make an excellent distraction.
-  parent: [GrenadeDummy]
+  parent: [GrenadeDummy, BaseSyndicateContraband] #SS220-contraband
   id: SyndieTrickyBomb
   components:
   - type: Sprite

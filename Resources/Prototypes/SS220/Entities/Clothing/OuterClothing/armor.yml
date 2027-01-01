@@ -102,7 +102,7 @@
 
 # Syndicate
 - type: entity
-  parent: [ClothingOuterArmorBase, ClothingOuterStorageBase, BaseSyndicateContraband]
+  parent: [ClothingOuterArmorBase, ClothingOuterStorageBase] #SS220-contraband
   id: ClothingOuterVestWebHeavy
   name: assault armor suit
   description: Heavy armor suit with neck, shoulders and groin protection. Contains IV class silicon carbide armor plating. It has integrated undetachable helmet on it.
@@ -138,7 +138,7 @@
         ents: [ ]
 
 - type: entity
-  parent: [ClothingOuterArmorBulletproof, BaseSyndicateContraband, ClothingOuterChameleon]
+  parent: [ClothingOuterArmorBulletproof, ClothingOuterChameleon] #SS220-contraband
   id: ClothingOuterVestWebChameleon
   name: chameleon armor vest
   description: Class III armor vest with integrated chameleon system.

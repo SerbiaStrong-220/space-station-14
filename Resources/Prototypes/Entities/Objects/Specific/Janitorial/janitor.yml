@@ -130,7 +130,7 @@
 
 - type: entity
   suffix: Explosive
-  parent: WetFloorSign
+  parent: [WetFloorSign, BaseSyndicateContraband] #SS220-contraband
   id: WetFloorSignMineExplosive
   components:
   - type: StepTrigger

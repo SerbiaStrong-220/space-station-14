@@ -38,6 +38,7 @@ public sealed class ContrabandSystem : EntitySystem
         if (!Resolve(uid, ref contraband))
             return;
 
+        contraband.Enabled = other.Enabled; //SS220-contraband
         contraband.Severity = other.Severity;
         contraband.AllowedDepartments = other.AllowedDepartments;
         contraband.AllowedJobs = other.AllowedJobs;
@@ -47,7 +48,7 @@ public sealed class ContrabandSystem : EntitySystem
     private void OnDetailedExamine(EntityUid ent, ContrabandComponent component, ref GetVerbsEvent<ExamineVerb> args)
     {
 
-        if (!_contrabandExamineEnabled)
+        if (!_contrabandExamineEnabled || !component.Enabled) //SS220-contraband
             return;
 
         // Checking if contraband is only shown in the HUD

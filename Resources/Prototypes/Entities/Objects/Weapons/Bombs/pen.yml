@@ -1,6 +1,6 @@
 - type: entity
   suffix: Exploding
-  parent: Pen
+  parent: [Pen, BaseSyndicateContraband] #SS220-contraband
   id: PenExploding
   components:
   - type: TimerTrigger

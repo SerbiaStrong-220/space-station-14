@@ -28,7 +28,7 @@
 
 - type: entity
   name: mini energy crossbow
-  parent: BaseWeaponCrossbow
+  parent: [BaseWeaponCrossbow, BaseSyndicateContraband] #SS220-contraband
   id: WeaponMiniEnergyCrossbow
   description: A weapon favored by syndicate specialists who prefer to work covertly.
   components:

@@ -88,7 +88,7 @@
 - type: entity
   name: electrical toolbox
   suffix: Syndicate, Turret
-  parent: ToolboxElectrical
+  parent: [ToolboxElectrical, BaseSyndicateContraband] #SS220-contraband
   id: ToolboxElectricalTurret
   description: A toolbox typically stocked with electrical gear.
   components:

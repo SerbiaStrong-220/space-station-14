@@ -31,7 +31,7 @@
 # SS220-hidden-desc-end
 
 - type: entity
-  parent: ClothingMaskGasChameleon
+  parent: [ClothingMaskGasChameleon, BaseSyndicateContraband] #SS220-contraband
   id: ClothingMaskGasVoiceChameleon
   suffix: Voice Mask, Chameleon
   components:

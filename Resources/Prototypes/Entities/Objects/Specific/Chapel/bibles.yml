@@ -86,7 +86,7 @@
 #SS220 CultYogg end
 
 - type: entity
-  parent: [Bible]
+  parent: [Bible, BaseMagicalContraband] #SS220-contraband
   name: necronomicon
   description: "There's a note: Klatuu, Verata, Nikto -- Don't forget it again!"
   id: BibleNecronomicon

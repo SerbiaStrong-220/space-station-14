@@ -49,6 +49,8 @@
   id: RubberStampFakeSyndicate
   description: Stamp of bananium, for affixing seals to unimportant documents.
   components:
+  - type: Contraband #SS220-contraband
+    enabled: false
   - type: Stamp
     stampedName: stamp-component-stamped-name-fake-syndicate
 
