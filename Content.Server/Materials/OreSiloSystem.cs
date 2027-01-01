@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Pinpointer;
 using Content.Shared.DeviceNetwork.Components;
@@ -6,6 +7,7 @@ using Content.Shared.IdentityManagement;
 using Content.Shared.Materials;
 using Content.Shared.Materials.OreSilo;
 using Robust.Server.GameStates;
+using Robust.Shared.Map;
 using Robust.Shared.Player;
 
 namespace Content.Server.Materials;
@@ -25,8 +27,16 @@ public sealed class OreSiloSystem : SharedOreSiloSystem
 
     private readonly HashSet<Entity<OreSiloClientComponent>> _clientLookup = new();
     private readonly HashSet<(NetEntity, string, string)> _clientInformation = new();
-    private readonly HashSet<EntityUid> _silosToAdd = new();
-    private readonly HashSet<EntityUid> _silosToRemove = new();
+    //SS220-ore-silo-pvs-optimization begin
+    private readonly Dictionary<(EntityUid?, MapId), List<(EntityUid Silo, Vector2 Position)>> _clientsByGrid = new();
+    private readonly Stack<List<(EntityUid Silo, Vector2 Position)>> _clientListPool = new();
+    private readonly Dictionary<ICommonSession, HashSet<EntityUid>> _sessionSilos = new();
+    private readonly HashSet<EntityUid> _desiredSilos = new();
+    private readonly HashSet<ICommonSession> _activeSessions = new();
+    private readonly HashSet<(EntityUid?, MapId)> _actorGrids = new();
+    private readonly List<(ICommonSession Session, TransformComponent Transform)> _actors = new();
+    private readonly List<ICommonSession> _inactiveSessions = new();
+    //SS220-ore-silo-pvs-optimization end
 
     // SS220 Add silo linking in mapping begin
     public override void Initialize()
@@ -130,45 +140,131 @@ public sealed class OreSiloSystem : SharedOreSiloSystem
     {
         base.Update(frameTime);
 
-        // Solving an annoying problem: we need to send the silo to people who are near the silo so that
-        // Things don't start wildly mispredicting. We do this as cheaply as possible via grid-based local-pos checks.
-        // Sloth okay-ed this in the interim until a better solution comes around.
-
+        // A linked machine needs to know its silo's state for prediction, even when the silo is far away.
+        //SS220-ore-silo-pvs-optimization begin
+        // Cache actors and their grids so idle stations do not need any world-position conversions.
+        _actors.Clear();
+        _activeSessions.Clear();
+        _actorGrids.Clear();
         var actorQuery = EntityQueryEnumerator<ActorComponent, TransformComponent>();
-        while (actorQuery.MoveNext(out _, out var actorComp, out var actorXform))
+        while (actorQuery.MoveNext(out _, out var actor, out var actorXform))
         {
-            _silosToAdd.Clear();
-            _silosToRemove.Clear();
+            _actors.Add((actor.PlayerSession, actorXform));
+            _activeSessions.Add(actor.PlayerSession);
+            _actorGrids.Add((actorXform.GridUid, actorXform.MapID));
+        }
 
-            var clientQuery = EntityQueryEnumerator<OreSiloClientComponent, TransformComponent>();
-            while (clientQuery.MoveNext(out _, out var clientComp, out var clientXform))
+        if (_actors.Count == 0)
+        {
+            foreach (var (session, silos) in _sessionSilos)
             {
-                if (clientComp.Silo == null)
-                    continue;
-
-                // We limit it to same-grid checks only for peak perf
-                if (actorXform.GridUid != clientXform.GridUid)
-                    continue;
-
-                if ((_xform.GetWorldPosition(actorXform) - _xform.GetWorldPosition(clientXform)).LengthSquared() <= OreSiloPreloadRangeSquared) //SS220-FIX-Silos
+                foreach (var silo in silos)
                 {
-                    _silosToAdd.Add(clientComp.Silo.Value);
-                }
-                else
-                {
-                    _silosToRemove.Add(clientComp.Silo.Value);
+                    _pvsOverride.RemoveSessionOverride(silo, session);
                 }
             }
 
-            foreach (var toRemove in _silosToRemove)
+            _sessionSilos.Clear();
+            return;
+        }
+
+        // Cache each linked machine's world position once, including contained machines.
+        foreach (var list in _clientsByGrid.Values)
+        {
+            list.Clear();
+            _clientListPool.Push(list);
+        }
+
+        _clientsByGrid.Clear();
+        var clientQuery = EntityQueryEnumerator<OreSiloClientComponent, TransformComponent>();
+        while (clientQuery.MoveNext(out _, out var client, out var xform))
+        {
+            if (client.Silo is not { } silo || TerminatingOrDeleted(silo))
+                continue;
+
+            var key = (xform.GridUid, xform.MapID);
+            if (!_actorGrids.Contains(key))
+                continue;
+
+            if (!_clientsByGrid.TryGetValue(key, out var list))
             {
-                _pvsOverride.RemoveSessionOverride(toRemove, actorComp.PlayerSession);
+                list = _clientListPool.TryPop(out var pooled) ? pooled : new();
+                _clientsByGrid.Add(key, list);
             }
-            foreach (var toAdd in _silosToAdd)
+
+            list.Add((silo, _xform.GetWorldPosition(xform)));
+        }
+
+        foreach (var (session, actorXform) in _actors)
+        {
+            _desiredSilos.Clear();
+
+            if (_clientsByGrid.TryGetValue((actorXform.GridUid, actorXform.MapID), out var clients))
             {
-                _pvsOverride.AddSessionOverride(toAdd, actorComp.PlayerSession);
+                var actorPosition = _xform.GetWorldPosition(actorXform);
+                foreach (var (silo, position) in clients)
+                {
+                    if ((actorPosition - position).LengthSquared() <= OreSiloPreloadRangeSquared)
+                        _desiredSilos.Add(silo);
+                }
+            }
+
+            if (!_sessionSilos.TryGetValue(session, out var current))
+            {
+                if (_desiredSilos.Count == 0)
+                    continue;
+
+                current = new();
+                _sessionSilos.Add(session, current);
+            }
+
+            // Multiple machines can share a silo: keep it while at least one is in range.
+            var changed = false;
+            foreach (var silo in current)
+            {
+                if (_desiredSilos.Contains(silo))
+                    continue;
+
+                _pvsOverride.RemoveSessionOverride(silo, session);
+                changed = true;
+            }
+
+            foreach (var silo in _desiredSilos)
+            {
+                if (current.Contains(silo))
+                    continue;
+
+                _pvsOverride.AddSessionOverride(silo, session);
+                changed = true;
+            }
+
+            if (changed)
+            {
+                current.Clear();
+                current.UnionWith(_desiredSilos);
             }
         }
+
+        // Actors may lose their entity without disconnecting, or leave the session entirely.
+        _inactiveSessions.Clear();
+        foreach (var (session, silos) in _sessionSilos)
+        {
+            if (_activeSessions.Contains(session))
+                continue;
+
+            foreach (var silo in silos)
+            {
+                _pvsOverride.RemoveSessionOverride(silo, session);
+            }
+
+            _inactiveSessions.Add(session);
+        }
+
+        foreach (var session in _inactiveSessions)
+        {
+            _sessionSilos.Remove(session);
+        }
+        //SS220-ore-silo-pvs-optimization end
     }
 
     // SS220 Add silo linking in mapping begin
