@@ -77,3 +77,16 @@
     tags:
     - Write
     - Pen
+
+- type: entity
+  name: avensis legal pen
+  parent: Pen
+  id: PenAL
+  description: A gold-plated pen with convenient clips for storage in the breast pockets of high-end suits. Everything for the staff at Avensis Legal.
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Misc/pen.rsi
+    state: pen_avensis
+  - type: Item
+    sprite: SS220/Objects/Misc/pen.rsi
+    heldPrefix: pen_avensis
