@@ -6,13 +6,14 @@ on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed, review_request_removed, converted_to_draft]
   workflow_run:
-    workflows: ["Labels: PR", "Labels: PR size"]
+    workflows: ["Labels: PR"]
     types: [completed]
   schedule:
   - cron: '*/30 * * * *'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 # Serialize assignments across all PRs, not just events for the same PR.
 concurrency:
@@ -24,6 +25,13 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+    - name: Load trusted review rules
+      uses: actions/checkout@v4.2.2
+      with:
+        ref: ${{ github.sha }}
+        sparse-checkout: .github/scripts
+        persist-credentials: false
+
     - name: Generate token
       id: generate_token
       uses: actions/create-github-app-token@v1
@@ -35,6 +43,7 @@ jobs:
       with:
         github-token: ${{ steps.generate_token.outputs.token }}
         script: |
+          const { canAutoAssign } = require('./.github/scripts/pr-review-readiness.cjs');
           const { owner, repo } = context.repo;
           const labelTeamMap = {
             'Changes: C#': 'review-code',
@@ -98,8 +107,8 @@ jobs:
           };
           pullRequests.sort((a, b) => priority(a) - priority(b) || a.number - b.number);
 
-          for (const pr of pullRequests) {
-            if (pr.draft || pr.state !== 'open' || pr.reviewSize === null) continue;
+          prQueue: for (const pr of pullRequests) {
+            if (pr.reviewSize === null || !canAutoAssign(pr)) continue;
 
             const labels = pr.labels.map(label => label.name);
             const teams = new Set(labels.map(label => labelTeamMap[label]).filter(Boolean));
@@ -188,6 +197,29 @@ jobs:
               }
               for (const candidate of candidates) {
                 const reviewer = candidate.login;
+                // Recheck the live checklist and status immediately before requesting review.
+                // The PR may have been edited while other PRs were processed.
+                let latest;
+                try {
+                  ({ data: latest } = await github.rest.pulls.get({
+                    owner, repo, pull_number: pr.number
+                  }));
+                } catch (error) {
+                  if (error.status === 401 || error.status === 403 || error.status === 429)
+                    throw error;
+
+                  core.warning(`#${pr.number}: failed to recheck readiness; deferred: ${error.message}`);
+                  continue prQueue;
+                }
+                if (latest.head.sha !== pr.head.sha || !canAutoAssign(latest)) {
+                  core.info(`#${pr.number}: readiness changed; deferred.`);
+                  continue prQueue;
+                }
+
+                for (const requested of latest.requested_reviewers) involved.add(requested.login);
+                if (latest.requested_teams.some(requested => requested.slug === team) ||
+                    members.some(member => involved.has(member.login))) break;
+
                 // Reserve capacity only after GitHub accepts the request.
                 try {
                   await github.rest.pulls.requestReviewers({
