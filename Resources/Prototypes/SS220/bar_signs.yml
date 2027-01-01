@@ -1,0 +1,31 @@
+- type: barSign
+  id: ColdOnes
+  name: barsign-prototype-name-cold-ones
+  icon:
+    sprite: SS220/Structures/Wallmounts/barsign.rsi
+    state: cold-ones
+  description: barsign-prototype-description-cold-ones
+
+- type: barSign
+  id: DoctorsOrders
+  name: barsign-prototype-name-doctors-orders
+  icon:
+    sprite: SS220/Structures/Wallmounts/barsign.rsi
+    state: doctors-orders
+  description: barsign-prototype-description-doctors-orders
+
+- type: barSign
+  id: WrongTurn
+  name: barsign-prototype-name-wrong-turn
+  icon:
+    sprite: SS220/Structures/Wallmounts/barsign.rsi
+    state: wrong-turn
+  description: barsign-prototype-description-wrong-turn
+
+- type: barSign
+  id: PunPunsPub
+  name: barsign-prototype-name-pun-puns-pub
+  icon:
+    sprite: SS220/Structures/Wallmounts/barsign.rsi
+    state: pun-puns-pub
+  description: barsign-prototype-description-pun-puns-pub
