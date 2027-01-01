@@ -77,7 +77,7 @@
   description: An older model recharger that can recharge power cells.
   components:
   - type: Sprite
-    sprite: Structures/Power/cell_recharger.rsi
+    sprite: SS220/Structures/Power/cell_recharger.rsi # SS220-port-cell-charger-resprite
     layers:
     - map: ["enum.PowerChargerVisualLayers.Base"]
       state: "empty"
