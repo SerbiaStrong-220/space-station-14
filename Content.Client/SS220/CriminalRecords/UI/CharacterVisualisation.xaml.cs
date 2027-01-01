@@ -153,7 +153,7 @@ public sealed partial class CharacterVisualisation : BoxContainer
 
         foreach (var slot in slots)
         {
-            var itemType = ((IEquipmentLoadout) gear).GetGear(slot.Name);
+            var itemType = ((IEquipmentLoadout)gear).GetGear(slot.Name);
 
             if (_inventorySystem.TryUnequip(dummy, slot.Name, out var unequippedItem, silent: true, force: true, reparent: false))
                 _entMan.DeleteEntity(unequippedItem.Value);
@@ -189,7 +189,7 @@ public sealed partial class CharacterVisualisation : BoxContainer
 
                 foreach (var slot in slots)
                 {
-                    var itemType = ((IEquipmentLoadout) loadoutProto).GetGear(slot.Name);
+                    var itemType = ((IEquipmentLoadout)loadoutProto).GetGear(slot.Name);
 
                     if (string.IsNullOrEmpty(itemType))
                         continue;

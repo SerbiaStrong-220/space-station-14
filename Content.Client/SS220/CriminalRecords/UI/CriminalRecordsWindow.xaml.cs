@@ -41,7 +41,7 @@ public sealed partial class CriminalRecordsWindow : FancyWindow, IPinnableWindow
     public Action<int>? OnCriminalStatusDelete;
     public Action<uint?>? OnKeySelected;
     public Action<uint>? OnLinkRecordToId;
-    private readonly CancellationTokenSource _timerCancelTokenSource = new();
+    private CancellationTokenSource? _timerCancelTokenSource;
 
     public CriminalRecordsWindow()
     {
@@ -123,9 +123,6 @@ public sealed partial class CriminalRecordsWindow : FancyWindow, IPinnableWindow
         SetSize = Size + new System.Numerics.Vector2(1, 1);
 
         RecordIdLabel.FontColorOverride = Color.LightGray;
-
-        UpdateCountdown();
-        Timer.SpawnRepeating(500, UpdateCountdown, _timerCancelTokenSource.Token);
     }
 
     // public void MessageInputChanged()
@@ -226,7 +223,7 @@ public sealed partial class CriminalRecordsWindow : FancyWindow, IPinnableWindow
 
         if (onCooldown)
         {
-            var time = (int) MathF.Ceiling((float) cooldownRemaining!.Value.TotalSeconds);
+            var time = (int)MathF.Ceiling((float)cooldownRemaining!.Value.TotalSeconds);
             ChangeStatusButton.Text = Loc.GetString("criminal-records-ui-change-status-with-time", ("time", time));
             SaveRecordCreationButton.Text = Loc.GetString("criminal-records-ui-save-button-with-time", ("time", time));
         }
@@ -290,7 +287,7 @@ public sealed partial class CriminalRecordsWindow : FancyWindow, IPinnableWindow
             entryDisplay.Setup(iconTexture, statusProto, entry.Message, time, isLast, this);
 
             if (i % 2 == 0)
-                ((StyleBoxFlat) entryDisplay.PanelOverride!).BackgroundColor = Color.Transparent;
+                ((StyleBoxFlat)entryDisplay.PanelOverride!).BackgroundColor = Color.Transparent;
         }
     }
 
@@ -299,17 +296,21 @@ public sealed partial class CriminalRecordsWindow : FancyWindow, IPinnableWindow
         OnCriminalStatusDelete?.Invoke(time);
     }
 
-    public override void Close()
+    protected override void EnteredTree()
     {
-        base.Close();
-        _timerCancelTokenSource.Cancel();
+        base.EnteredTree();
+
+        _timerCancelTokenSource = new CancellationTokenSource();
+        UpdateCountdown();
+        Timer.SpawnRepeating(TimeSpan.FromMilliseconds(500), UpdateCountdown, _timerCancelTokenSource.Token);
     }
 
-    protected override void Dispose(bool disposing)
+    protected override void ExitedTree()
     {
-        base.Dispose(disposing);
+        base.ExitedTree();
 
-        if (disposing)
-            _timerCancelTokenSource.Cancel();
+        _timerCancelTokenSource?.Cancel();
+        _timerCancelTokenSource?.Dispose();
+        _timerCancelTokenSource = null;
     }
 }

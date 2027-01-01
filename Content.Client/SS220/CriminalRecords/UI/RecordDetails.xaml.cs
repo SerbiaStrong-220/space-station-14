@@ -39,12 +39,12 @@ public sealed partial class RecordDetails : Control
         };
     }
 
-	// fixes roslyn being too smart and trolling the sandbox
-	// probably will be fixed later and will need to be cleaned up
-	private string ConcatNoReadOnlySpan(string a, string b)
-	{
-		return a + b;
-	}
+    // fixes roslyn being too smart and trolling the sandbox
+    // probably will be fixed later and will need to be cleaned up
+    private string ConcatNoReadOnlySpan(string a, string b)
+    {
+        return a + b;
+    }
 
     public void LoadRecordDetails(GeneralStationRecord record, bool loadSecurity = true)
     {
@@ -129,9 +129,9 @@ public sealed partial class RecordDetails : Control
         departments.Sort((a, b) => a.Sort.CompareTo(b.Sort));
 
         foreach (var department in from department in departments
-            from jobId in department.Roles
-            where jobId == jobPrototypeId
-            select department)
+                                   from jobId in department.Roles
+                                   where jobId == jobPrototypeId
+                                   select department)
         {
             // make brighter cuz pure red/blue are too dark to be readable
             var color = department.Color;

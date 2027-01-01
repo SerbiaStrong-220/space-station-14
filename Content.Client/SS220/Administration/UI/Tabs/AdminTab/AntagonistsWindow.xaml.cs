@@ -60,7 +60,7 @@ namespace Content.Client.SS220.Administration.UI.Tabs.AdminTab
         {
             if (_selectedAntagonist is null)
                 return;
-            var addObjectiveWindow = (AddObjectiveWindow) window;
+            var addObjectiveWindow = (AddObjectiveWindow)window;
             var antagSession = IoCManager.Resolve<IPlayerManager>().GetSessionById(_selectedAntagonist.SessionId);
             addObjectiveWindow.SetAntagonist(antagSession);
         }
