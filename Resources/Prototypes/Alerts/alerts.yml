@@ -5,6 +5,7 @@
   id: BaseAlertOrder
   order:
     - alertType: BloodPoints #SS220 Spider queen antag
+    - alertType: VampirePhylactery #SS220-vampire-antagonist
     - category: Health
     - category: Stamina
     - alertType: SuitPower

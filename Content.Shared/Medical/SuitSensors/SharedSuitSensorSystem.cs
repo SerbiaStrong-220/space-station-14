@@ -24,6 +24,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.SS220.Medical.Events;
 
 namespace Content.Shared.Medical.SuitSensors;
 
@@ -391,6 +392,12 @@ public abstract class SharedSuitSensorSystem : EntitySystem
         var isAlive = false;
         if (TryComp(sensor.User.Value, out MobStateComponent? mobState))
             isAlive = !_mobStateSystem.IsDead(sensor.User.Value, mobState);
+
+        //SS220-vampire-antagonist begin
+        var scan = new MedicalStatusOverrideEvent();
+        RaiseLocalEvent(sensor.User.Value, ref scan);
+        isAlive &= !scan.ReportsDead;
+        //SS220-vampire-antagonist end
 
         // get mob total damage
         var totalDamage = _damageable.GetTotalDamage(sensor.User.Value).Int();
