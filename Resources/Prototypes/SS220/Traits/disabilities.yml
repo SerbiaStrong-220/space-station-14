@@ -44,6 +44,9 @@
   id: Uncloneable
   name: trait-uncloneable-name
   description: trait-uncloneable-desc
+  blacklist:
+    components:
+    - Nucleation
   category: Disabilities
   components:
     - type: Uncloneable

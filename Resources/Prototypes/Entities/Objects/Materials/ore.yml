@@ -264,6 +264,12 @@
     color: "#9be792"
   - type: Extractable
     grindableSolutionName: uraniumore
+  #SS220-nucleation begin
+  - type: Edible
+    solution: uraniumore
+    requiresSpecialDigestion: true
+    transferAmount: 10
+  #SS220-nucleation end
   - type: SolutionContainerManager
     solutions:
       uraniumore:

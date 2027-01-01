@@ -8,3 +8,8 @@
   name: species-name-ipc
   text: /ServerInfo/SS220/Guidebook/Mobs/Ipc.xml
 
+- type: guideEntry
+  id: Nucleation
+  name: species-name-nucleation
+  text: /ServerInfo/SS220/Guidebook/Mobs/Nucleation.xml
+

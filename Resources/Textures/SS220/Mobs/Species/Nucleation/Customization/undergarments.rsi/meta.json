@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "sprited by dinazewwr (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "binder_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "boxers_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "boxers_polkadot_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "boxers_polkadot_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "boxers_striped_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "boxers_striped_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "briefs_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "nylon_sock_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "satin_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "shorts_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sock_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sock_polkadot_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sock_polkadot_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sock_striped_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sock_striped_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "sports_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_NT_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_NT_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_heart_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_heart_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_skull_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_skull_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_striped_primary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_striped_secondary_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tanktop_ussp_nucleation",
+      "directions": 4
+    },
+    {
+      "name": "tights_nucleation",
+      "directions": 4
+    }
+  ]
+}

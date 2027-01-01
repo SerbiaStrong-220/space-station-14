@@ -10,6 +10,7 @@
     - !type:SpeciesRequirement #SS220-jobbans begin
       inverted: true
       species:
+      - Nucleation #SS220-nucleation
       - Felinid #SS220-jobbans end
   startingGear: DetectiveGear
   experienceDefinition: DetectiveRoleExperience # SS220-experience

@@ -15,3 +15,11 @@
   - Shock
   - Caustic
 
+- type: damageContainer
+  id: Nucleation
+  supportedGroups:
+  - Brute
+  - Burn
+  - Genetic
+  supportedTypes:
+  - Poison

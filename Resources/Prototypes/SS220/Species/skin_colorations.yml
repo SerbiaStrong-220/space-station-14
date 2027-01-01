@@ -6,3 +6,10 @@
     hue: [0.0, 0.14]
     saturation: [0.0, 0.65]
     lightness: [0.1, 1.0]
+
+- type: skinColoration
+  id: Nucleation
+  strategy: !type:ClampedHslColoration
+    hue: [0.075, 0.1667]
+    saturation: [0.65, 1.0]
+    lightness: [0.60, 0.90]

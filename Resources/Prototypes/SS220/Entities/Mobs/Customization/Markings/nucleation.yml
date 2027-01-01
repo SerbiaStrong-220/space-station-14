@@ -1,0 +1,289 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: marking
+  id: NucleationHeadStandart
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: standart
+
+- type: marking
+  id: NucleationHeadCheek
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: cheek
+
+- type: marking
+  id: NucleationHeadEyes
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: eyes
+
+- type: marking
+  id: NucleationHeadHalfRight
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: half_right
+
+- type: marking
+  id: NucleationHeadHalf2
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: half_2
+
+- type: marking
+  id: NucleationHeadMouth
+  bodyPart: Head
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/head.rsi
+    state: mouth
+
+- type: marking
+  id: NucleationChestStandart
+  bodyPart: Chest
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/torso.rsi
+    state: standart
+
+- type: marking
+  id: NucleationChestV2
+  bodyPart: Chest
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/torso.rsi
+    state: v2
+
+- type: marking
+  id: NucleationLArmV1
+  bodyPart: LArm
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/left_arm.rsi
+    state: v1
+
+- type: marking
+  id: NucleationLArmBracelet
+  bodyPart: LArm
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/left_arm.rsi
+    state: bracelet
+
+- type: marking
+  id: NucleationRArmStandart
+  bodyPart: RArm
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/right_arm.rsi
+    state: standart
+
+- type: marking
+  id: NucleationRArmBracelet
+  bodyPart: RArm
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/right_arm.rsi
+    state: bracelet
+
+- type: marking
+  id: NucleationLLegV1
+  bodyPart: LLeg
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/left_leg.rsi
+    state: v1
+
+- type: marking
+  id: NucleationLLegBracelet
+  bodyPart: LLeg
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/left_leg.rsi
+    state: bracelet
+
+- type: marking
+  id: NucleationRLegStandart
+  bodyPart: RLeg
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/right_leg.rsi
+    state: standart
+
+- type: marking
+  id: NucleationRLegV2
+  bodyPart: RLeg
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/right_leg.rsi
+    state: v2
+
+- type: marking
+  id: NucleationRLegBracelet
+  bodyPart: RLeg
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/right_leg.rsi
+    state: bracelet
+
+- type: marking
+  id: NucleationCrystalHeadV1Left
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/head.rsi
+    state: v1_left
+
+- type: marking
+  id: NucleationCrystalHeadV1Right
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/head.rsi
+    state: v1_right
+
+- type: marking
+  id: NucleationCrystalHeadEarsLeft
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/head.rsi
+    state: ears_left
+
+- type: marking
+  id: NucleationCrystalHeadEarsRight
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/head.rsi
+    state: ears_right
+
+- type: marking
+  id: NucleationCrystalLeftArmV1
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/left_arm.rsi
+    state: v1
+
+- type: marking
+  id: NucleationCrystalRightArmV1
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/right_arm.rsi
+    state: v1
+
+- type: marking
+  id: NucleationCrystalRightLegV1
+  bodyPart: Overlay
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/nucleation/crystal/right_leg.rsi
+    state: v1

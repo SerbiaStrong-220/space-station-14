@@ -1,0 +1,173 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: markingsGroup
+  parent: Undergarments
+  id: Nucleation
+  onlyGroupWhitelisted: true
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+      onlyGroupWhitelisted: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+      onlyGroupWhitelisted: false
+    enum.HumanoidVisualLayers.Head:
+      limit: 1
+      required: true
+      default: [ NucleationHeadStandart ]
+    enum.HumanoidVisualLayers.Chest:
+      limit: 1
+      required: true
+      default: [ NucleationChestStandart ]
+    enum.HumanoidVisualLayers.LArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 1
+      required: true
+      default: [ NucleationRArmStandart ]
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 1
+      required: true
+      default: [ NucleationRLegStandart ]
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Overlay:
+      limit: 7
+      required: false
+    enum.HumanoidVisualLayers.UndergarmentTop:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentTopTanktopNucleation ]
+    enum.HumanoidVisualLayers.UndergarmentBottom:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentBottomBoxersNucleation ]
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceNucleation
+  categories: [ HideSpawnMenu ]
+  name: nucleation appearance
+  components:
+  - type: Sprite
+    # Keep BaseSpeciesLayers order except for Overlay so crystals appear above hair and headgear.
+    layers:
+    # Torso
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+
+    # Head
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+
+    # Limbs
+    - map: [ "enum.HumanoidVisualLayers.RArm" ]
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+
+    # Underwear & clothing
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ]
+    - map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ]
+    - map: ["jumpsuit"]
+
+    # Extremities
+    - map: ["enum.HumanoidVisualLayers.LFoot"]
+    - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: ["enum.HumanoidVisualLayers.LHand"]
+    - map: ["enum.HumanoidVisualLayers.RHand"]
+
+    # More equipment
+    - map: [ "gloves" ]
+    - map: [ "shoes" ]
+    - map: [ "ears" ]
+    - map: [ "eyes" ]
+    - map: [ "outerClothing" ] #SS220 tweak layers of belts
+    - map: [ "belt" ]
+    - map: [ "id" ]
+    - map: [ "back" ]
+    - map: [ "neck" ]
+    - map: [ "suitstorage" ]
+
+    # Stuff that goes in front of equipment
+    - map: [ "enum.HumanoidVisualLayers.SnoutCover" ]
+    - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
+    - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "enum.HumanoidVisualLayers.TailOverlay" ]
+
+    - map: [ "enum.HumanoidVisualLayers.Special" ] # SS220-cult-halo
+
+    # Stuff that goes in front of stuff that goes in front of equipment
+    - map: [ "mask" ]
+    - map: [ "head" ]
+    - map: ["enum.HumanoidVisualLayers.Overlay"]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+
+    # Extra stuff
+    - map: ["enum.HumanoidVisualLayers.Handcuffs"]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+
+  - type: Inventory
+    speciesId: Nucleation
+    femaleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: SS220/Mobs/Species/Nucleation/displacement.rsi
+            state: jumpsuit-female
+    maleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: SS220/Mobs/Species/Nucleation/displacement.rsi
+            state: jumpsuit-male
+    displacements:
+      shoes:
+        sizeMaps:
+          32:
+            sprite: SS220/Mobs/Species/Nucleation/displacement.rsi
+            state: shoes
+      neck:
+        sizeMaps:
+          32:
+            sprite: SS220/Mobs/Species/Nucleation/displacement.rsi
+            state: neck
+  - type: InitialBody
+    organs:
+      Torso: OrganNucleationTorso
+      Head: OrganNucleationHead
+      ArmLeft: OrganNucleationArmLeft
+      ArmRight: OrganNucleationArmRight
+      HandRight: OrganNucleationHandRight
+      HandLeft: OrganNucleationHandLeft
+      LegLeft: OrganNucleationLegLeft
+      LegRight: OrganNucleationLegRight
+      FootLeft: OrganNucleationFootLeft
+      FootRight: OrganNucleationFootRight
+      Brain: OrganNucleationBrain
+      Eyes: OrganNucleationEyes
+      Tongue: OrganNucleationTongue
+      Appendix: OrganNucleationAppendix
+      Ears: OrganNucleationEars
+      Lungs: OrganNucleationLungs
+      Heart: OrganNucleationHeart
+      NucleationCrystal: OrganNucleationCrystal
+      Stomach: OrganNucleationStomach
+      Liver: OrganNucleationLiver
+      Kidneys: OrganNucleationKidneys
+  - type: HumanoidProfile
+    species: Nucleation

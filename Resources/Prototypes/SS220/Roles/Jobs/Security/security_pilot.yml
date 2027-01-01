@@ -10,6 +10,7 @@
     - !type:SpeciesRequirement
       inverted: true
       species:
+      - Nucleation
       - Felinid
   startingGear: SecurityPilotGear
   experienceDefinition: SecurityPilotRoleExperience

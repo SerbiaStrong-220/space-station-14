@@ -1,0 +1,13 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: species
+  id: Nucleation
+  name: species-name-nucleation
+  roundStart: true
+  prototype: MobNucleation
+  dollPrototype: AppearanceNucleation
+  defaultSkinTone: "#fff2bc"
+  skinColoration: Nucleation
+  youngAge: 35
+  oldAge: 70
+  maxAge: 100

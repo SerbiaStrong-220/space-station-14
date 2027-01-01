@@ -16,6 +16,7 @@
     - !type:SpeciesRequirement
       inverted: true
       species:
+      - Nucleation #SS220-nucleation
       - Felinid
     #SS220-jobbans end
   startingGear: SecurityCadetGear

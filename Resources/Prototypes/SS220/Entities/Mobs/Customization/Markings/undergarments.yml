@@ -289,3 +289,259 @@
   sprites:
   - sprite: SS220/Mobs/Customization/undergarments.rsi
     state: nylon_sock
+
+- type: marking
+  id: UndergarmentBottomBoxersNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: boxers_nucleation
+
+- type: marking
+  id: UndergarmentBottomBriefsNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: briefs_nucleation
+
+- type: marking
+  id: UndergarmentBottomSatinNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: satin_nucleation
+
+- type: marking
+  id: UndergarmentBottomShortsNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: shorts_nucleation
+
+- type: marking
+  id: UndergarmentBottomTightsNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tights_nucleation
+
+- type: marking
+  id: UndergarmentBottomBoxersPolkadotNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: boxers_polkadot_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: boxers_polkadot_secondary_nucleation
+
+- type: marking
+  id: UndergarmentBottomBoxersStripedNucleation
+  bodyPart: UndergarmentBottom
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: boxers_striped_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: boxers_striped_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopBinderNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: binder_nucleation
+
+- type: marking
+  id: UndergarmentTopSportsbraNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sports_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopHeartNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_heart_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_heart_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopNTNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_NT_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_NT_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopSkullNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_skull_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_skull_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopStripedNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_striped_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_striped_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopTanktopUSSPNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: tanktop_ussp_nucleation
+
+- type: marking
+  id: UndergarmentSocksSockNucleation
+  bodyPart: RFoot
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sock_nucleation
+
+- type: marking
+  id: UndergarmentSocksNylonSockNucleation
+  bodyPart: RFoot
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: nylon_sock_nucleation
+
+- type: marking
+  id: UndergarmentSocksSockPolkadotNucleation
+  bodyPart: RFoot
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sock_polkadot_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sock_polkadot_secondary_nucleation
+
+- type: marking
+  id: UndergarmentSocksSockStripedNucleation
+  bodyPart: RFoot
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sock_striped_primary_nucleation
+  - sprite: SS220/Mobs/Species/Nucleation/Customization/undergarments.rsi
+    state: sock_striped_secondary_nucleation
+
+- type: marking
+  id: UndergarmentTopBraNucleation
+  bodyPart: UndergarmentTop
+  groupWhitelist: [Nucleation]
+  coloring:
+    default:
+      type: null
+      fallbackColor: '#FFFFFF'
+  sprites:
+  - sprite: Mobs/Customization/undergarments.rsi
+    state: classic
