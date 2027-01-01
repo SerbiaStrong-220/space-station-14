@@ -1,0 +1,13 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+
+<ai:StationAiEyeSpeedHud xmlns="https://spacestation14.io"
+                        xmlns:ai="clr-namespace:Content.Client.SS220.Silicons.StationAi.UI"
+                        InheritChildMeasure="False" MouseFilter="Ignore"
+                        PresetColor="#A8D4EB">
+    <ai:StationAiEyeSpeedSlider Name="SpeedSlider" />
+    <BoxContainer Name="Presets" Orientation="Vertical" SeparationOverride="0">
+        <TextureButton Name="MaximumButton" TexturePath="/Textures/SS220/Interface/StationAiEyeSpeed/maximum.png" />
+        <TextureButton Name="StandardButton" TexturePath="/Textures/SS220/Interface/StationAiEyeSpeed/standard.png" />
+        <TextureButton Name="MinimumButton" TexturePath="/Textures/SS220/Interface/StationAiEyeSpeed/minimum.png" />
+    </BoxContainer>
+</ai:StationAiEyeSpeedHud>

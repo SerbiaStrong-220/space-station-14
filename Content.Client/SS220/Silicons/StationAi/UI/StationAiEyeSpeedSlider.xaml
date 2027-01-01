@@ -1,0 +1,10 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+
+<ai:StationAiEyeSpeedSlider xmlns="https://spacestation14.io"
+                            xmlns:ai="clr-namespace:Content.Client.SS220.Silicons.StationAi.UI"
+                            ScaleTexture="/Textures/SS220/Interface/StationAiEyeSpeed/scale.png"
+                            PointerTexture="/Textures/SS220/Interface/StationAiEyeSpeed/pointer.png"
+                            HighlightTexture="/Textures/SS220/Interface/StationAiEyeSpeed/highlight.png"
+                            Rounded="True" RoundingDecimals="0"
+                            SelectedColor="#FFD653"
+                            IdleOpacity="0.65" />

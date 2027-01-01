@@ -500,6 +500,11 @@
   parent: PositronicBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
+  #SS220-station-ai-eye-speed begin
+  - type: StationAiEyeSpeed
+    minSpeed: 1
+    maxSpeed: 24
+  #SS220-station-ai-eye-speed end
   - type: Sprite
     # Once it's in a core it's pretty much an abstract entity at that point.
     visible: false
