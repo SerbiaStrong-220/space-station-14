@@ -744,15 +744,33 @@ public sealed partial class MoverController : SharedMoverController // SS220-add
             else if (!cruiseQuery.HasComp(shuttleUid)) // SS220 Cruise-Control
             {
                 PhysicsSystem.SetSleepingAllowed(shuttleUid, body, false);
+
+                //SS220-GyroPowerUpdate-Begin
+                //var torque = shuttle.AngularThrust * -angularInput;
+
+                var gyroPower = ShuttleGyroPowerComponent.DefaultPower;
+                if (TryComp<ShuttleGyroPowerComponent>(shuttleUid, out var gyroComp))
+                {
+                    gyroPower = Math.Clamp(gyroComp.Power, ShuttleGyroPowerComponent.MinPower, ShuttleGyroPowerComponent.MaxPower);
+                }
+
+                var maxGyroAngularVelocity = MathHelper.DegreesToRadians(ShuttleGyroPowerComponent.MaxAngularVelocityDegrees)
+                    * (gyroPower / ShuttleGyroPowerComponent.MaxPower);
+                var maxGyroAngularAcceleration = maxGyroAngularVelocity / ShuttleGyroPowerComponent.AccelerationTimeSeconds;
                 var torque = shuttle.AngularThrust * -angularInput;
+                torque = Math.Clamp(torque, -maxGyroAngularAcceleration / body.InvI, maxGyroAngularAcceleration / body.InvI);
+                //SS220-GyroPowerUpdate-End
 
                 // Need to cap the velocity if 1 tick of input brings us over cap so we don't continuously
                 // edge onto the cap over and over.
                 var torqueMul = body.InvI * frameTime;
 
+                // Lowering gyro power lowers the velocity cap, so this clamp also brakes the shuttle down to the new cap.
                 torque = Math.Clamp(torque,
-                    (-ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul,
-                    (ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul);
+                    //(-ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul,
+                    //(ShuttleComponent.MaxAngularVelocity - body.AngularVelocity) / torqueMul);
+                    (-maxGyroAngularVelocity - body.AngularVelocity) / torqueMul, //SS220 GyroPowerUpdate
+                    (maxGyroAngularVelocity - body.AngularVelocity) / torqueMul); //SS220 GyroPowerUpdate
 
                 if (!torque.Equals(0f))
                 {
