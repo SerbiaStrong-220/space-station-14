@@ -1,4 +1,5 @@
 ﻿using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared.Zombies;
 
@@ -14,4 +15,15 @@ public sealed partial class IncurableZombieComponent : Component
 
     [DataField]
     public EntityUid? Action;
+
+    //SS220-zombie-self-delay begin
+    /// <summary>
+    /// Time after initial infection before the player may voluntarily transform.
+    /// </summary>
+    [DataField]
+    public TimeSpan VoluntaryConversionDelay = TimeSpan.FromMinutes(5);
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    public TimeSpan VoluntaryConversionAvailableAt;
+    //SS220-zombie-self-delay end
 }

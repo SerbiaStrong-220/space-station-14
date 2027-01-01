@@ -81,6 +81,11 @@ namespace Content.Server.Zombies
             SubscribeLocalEvent<PendingZombieComponent, BeforeRemoveAnomalyOnDeathEvent>(OnBeforeRemoveAnomalyOnDeath);
 
             SubscribeLocalEvent<IncurableZombieComponent, MapInitEvent>(OnPendingMapInit);
+            //SS220-zombie-self-delay begin
+            SubscribeLocalEvent<IncurableZombieComponent, EntityZombifiedEvent>(OnInitialInfectedZombified);
+            SubscribeLocalEvent<IncurableZombieComponent, ComponentShutdown>(OnInitialInfectedShutdown);
+            SubscribeLocalEvent<IncurableZombieComponent, EntityUnpausedEvent>(OnInitialInfectedUnpaused);
+            //SS220-zombie-self-delay end
 
             SubscribeLocalEvent<ZombifyOnDeathComponent, MobStateChangedEvent>(OnDamageChanged);
         }
@@ -92,13 +97,61 @@ namespace Content.Server.Zombies
             args.Cancelled = true;
         }
 
+        //SS220-zombie-self-delay begin
+        private void OnInitialInfectedZombified(Entity<IncurableZombieComponent> ent, ref EntityZombifiedEvent args)
+        {
+            RemoveConversionAction(ent);
+        }
+
+        private void OnInitialInfectedShutdown(Entity<IncurableZombieComponent> ent, ref ComponentShutdown args)
+        {
+            if (!TerminatingOrDeleted(ent.Owner))
+                RemoveConversionAction(ent);
+        }
+
+        private void OnInitialInfectedUnpaused(Entity<IncurableZombieComponent> ent, ref EntityUnpausedEvent args)
+        {
+            if (ent.Comp.Action is not { } action)
+                return;
+
+            var now = _timing.CurTime;
+            var start = ent.Comp.VoluntaryConversionAvailableAt - ent.Comp.VoluntaryConversionDelay;
+            var pauseStarted = now - args.PausedTime;
+            // Map initialization can start the cooldown while the map is still paused.
+            // Only count the part of the pause during which the cooldown existed.
+            var pausedDuration = now - (start > pauseStarted ? start : pauseStarted);
+            if (pausedDuration <= TimeSpan.Zero)
+                return;
+
+            ent.Comp.VoluntaryConversionAvailableAt += pausedDuration;
+            _actions.SetCooldown(action, start + pausedDuration, ent.Comp.VoluntaryConversionAvailableAt);
+        }
+
+        private void RemoveConversionAction(Entity<IncurableZombieComponent> ent)
+        {
+            if (ent.Comp.Action is not { } action)
+                return;
+
+            _actions.RemoveAction(action);
+            QueueDel(action);
+            ent.Comp.Action = null;
+        }
+        //SS220-zombie-self-delay end
+
         private void OnPendingMapInit(EntityUid uid, IncurableZombieComponent component, MapInitEvent args)
         {
+            //SS220-zombie-self-delay begin
+            if (HasComp<ZombieComponent>(uid) || HasComp<ZombieImmuneComponent>(uid))
+                return;
+            //SS220-zombie-self-delay end
+
             _actions.AddAction(uid, ref component.Action, component.ZombifySelfActionPrototype);
             _faction.AddFaction(uid, Faction);
 
-            if (HasComp<ZombieComponent>(uid) || HasComp<ZombieImmuneComponent>(uid))
-                return;
+            //SS220-zombie-self-delay begin
+            component.VoluntaryConversionAvailableAt = _timing.CurTime + component.VoluntaryConversionDelay;
+            _actions.SetCooldown(component.Action, _timing.CurTime, component.VoluntaryConversionAvailableAt);
+            //SS220-zombie-self-delay end
 
             EnsureComp<PendingZombieComponent>(uid, out PendingZombieComponent pendingComp);
 

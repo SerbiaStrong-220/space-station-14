@@ -658,6 +658,7 @@
         maxInitialInfectedGrace: 450
       - type: ZombifyOnDeath
       - type: IncurableZombie
+        voluntaryConversionDelay: 60 #SS220-zombie-self-delay
       - type: InitialInfected
       # Corvax-MRP
       - type: NpcFactionMember
