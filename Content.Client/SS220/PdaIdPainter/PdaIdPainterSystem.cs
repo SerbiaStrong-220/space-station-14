@@ -1,4 +1,7 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
 using Content.Client.PDA;
+using Content.Client.SS220.IdCardSticker;
 using Content.Shared.SS220.PdaIdPainter;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
@@ -8,6 +11,7 @@ namespace Content.Client.SS220.PdaIdPainter;
 public sealed partial class PdaIdPainterSystem : SharedPdaIdPainterSystem
 {
     [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private IdCardStickerSystem _stickers = default!;
 
     public override void Initialize()
     {
@@ -29,6 +33,7 @@ public sealed partial class PdaIdPainterSystem : SharedPdaIdPainterSystem
             && proto.TryGetComponent(out SpriteComponent? otherSprite, _factory))
         {
             sprite.CopyFrom(otherSprite);
+            _stickers.Refresh((uid, sprite));
         }
 
         if (TryComp(uid, out IconComponent? icon)

@@ -5,3 +5,5 @@ loadout-group-brigmedic-outerclothing = Бригмедик, верхняя од�
 loadout-group-brigmedic-shoes = Бригмедик, обувь
 loadout-group-brigmedic-backpack = Бригмедик, рюкзак
 loadout-group-brigmedic-mask = Бригмедик, маска
+
+loadout-group-id-stickers = Наклейки для ID-карт
