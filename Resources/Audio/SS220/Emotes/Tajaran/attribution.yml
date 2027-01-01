@@ -1,4 +1,9 @@
-- files: ["tajaran_meow.ogg","annoyed_tajaran_meow"]
+- files: ["tajaran_meow.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: 'by ParadiseSS13, volume reduced by SS220'
+  source: "https://github.com/ss220club/Paradise-SS220/pull/1560/commits/d6ba9a1d09a65321e3e47eb781cd492abf1814b6"
+
+- files: ["annoyed_tajaran_meow.ogg"]
   license: "CC-BY-SA-3.0"
   copyright: 'by ParadiseSS13'
   source: "https://github.com/ss220club/Paradise-SS220/pull/1560/commits/d6ba9a1d09a65321e3e47eb781cd492abf1814b6"
