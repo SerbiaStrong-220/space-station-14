@@ -281,6 +281,96 @@
   avaliableOnStage: 2
 # Hardsuit end
 
+- type: corrupted
+  id: CultYoggArmorVest
+  from:
+    prototypeFamilies:
+    - ClothingOuterArmorBasic
+    - ClothingOuterVestArmorSec
+    - ClothingOuterArmorBasicSlim
+    - ClothingOuterVestArmorMedSec
+    - ClothingOuterArmorRiot
+    - ClothingOuterArmorBulletproof
+    - ClothingOuterArmorBlueShieldBulletproof
+    - ClothingOuterArmorReflective
+    - ClothingOuterArmorCaptainCarapace
+    - ClothingOuterWhiteArmorCaptainCarapace
+    - ClothingOuterArmorBone
+    - ClothingOuterArmorScrap
+  result: ClothingOuterArmorLiving
+  corruptionReverseEffect: ExorcismUncorruptEffect
+  emptyStorage: true
+
+- type: corrupted
+  id: CultYoggCoat
+  from:
+    prototypeFamilies:
+    - ClothingOuterWinterCoat
+    - ClothingOuterStorageFoldableBase
+    - ClothingOuterArmorHoS
+    - ClothingOuterArmorWarden
+    - ClothingOuterCoatBomber
+    - ClothingOuterCoatDetective
+    - ClothingOuterCoatGentle
+    - ClothingOuterCoatJensen
+    - ClothingOuterCoatTrench
+    - ClothingOuterCoatPirate
+    - ClothingOuterCoatQM
+    - ClothingOuterCoatQMWarehouseman
+    - ClothingOuterCoatJanitorJRBomber
+    - ClothingOuterCoatJRSalvageTrench
+    - ClothingOuterHoodieBlack
+    - ClothingOuterHoodieGrey
+    - ClothingOuterHoodieChaplain
+    - ClothingOuterHoodieChaplainWhite
+  result: ClothingOuterCoatLiving
+  corruptionReverseEffect: ExorcismUncorruptEffect
+  emptyStorage: true
+
+- type: corrupted
+  id: CultYoggCloak
+  from:
+    prototypeFamilies:
+    - ClothingScarfBase
+    - ClothingNeckCloakCapeWhite
+    - ClothingNeckCloakNanotrasen
+    - ClothingNeckCloakGoliathCloak
+    - ClothingNeckCloakMoth
+    - ClothingNeckCloakVoid
+    - ClothingNeckCloakOwl
+    - ClothingNeckCloakSalvagerSupreme
+    - ClothingNeckCloakPirateCap
+    - ClothingNeckCloakHerald
+    - ClothingNeckCloakTrans
+    - ClothingNeckCloakAce
+    - ClothingNeckCloakAro
+    - ClothingNeckCloakAroace
+    - ClothingNeckCloakBi
+    - ClothingNeckCloakIntersex
+    - ClothingNeckCloakLesbian
+    - ClothingNeckCloakGay
+    - ClothingNeckCloakEnby
+    - ClothingNeckCloakPan
+    - ClothingNeckCloakCap
+    - ClothingNeckCloakCapFormal
+    - ClothingNeckCloakHos
+    - ClothingNeckCloakCe
+    - ClothingNeckCloakCEDark
+    - ClothingNeckCloakRd
+    - ClothingNeckCloakQm
+    - ClothingNeckCloakHop
+    - ClothingNeckMantle
+    - ClothingNeckMantleCap
+    - ClothingNeckMantleCE
+    - ClothingNeckMantleCMO
+    - ClothingNeckMantleHOP
+    - ClothingNeckMantleHOS
+    - ClothingNeckMantleRD
+    - ClothingNeckMantleQM
+  result: ClothingNeckCloakLiving
+  corruptionReverseEffect: ExorcismUncorruptEffect
+  emptyStorage: true
+
 # Backpack beginning
 - type: corrupted
   id: BackpackCultYogg

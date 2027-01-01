@@ -1,0 +1,44 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: [ClothingNeckBase, BaseRestrictedLivingItem, BaseLivingCuttableEquipment]
+  id: ClothingNeckCloakLiving
+  name: living cloak
+  description: With every step, the tendrils tug you forward.
+  suffix: CultYogg
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+  - type: Sprite
+    sprite: SS220/Clothing/Neck/Cloaks/cult_yogg.rsi
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHatHoodLivingCloak
+    requiredSlot:
+    - neck
+    slot: head
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+  - type: ClothingSpeedModifier
+    walkModifier: 1.1
+    sprintModifier: 1.1
+  - type: DropOnDeath
+  - type: StuckOnEquip
+  - type: Tag
+    tags:
+    - YoggEquipment
+    - CultYoggStealthProvidable
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadHatHoodWinterBase
+  id: ClothingHeadHatHoodLivingCloak
+  name: living cloak hood
+  description: A thin membrane stretches over your head.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hoods/cult_yogg_cloak.rsi
