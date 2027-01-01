@@ -28,7 +28,7 @@
           - tag: Flower
             name: construction-graph-tag-flower
             icon:
-              sprite: Objects/Specific/Hydroponics/poppy.rsi
+              sprite: SS220/Objects/Specific/Hydroponics/poppy.rsi
               state: produce
           - tag: Ambrosia
             name: construction-graph-tag-ambrosia
@@ -38,7 +38,7 @@
           - tag: Fruit
             name: construction-graph-tag-fruit
             icon:
-              sprite: Objects/Specific/Hydroponics/berries.rsi
+              sprite: SS220/Objects/Specific/Hydroponics/berries.rsi
               state: produce
             doAfter: 5
     - node: ClothingHandWraps
@@ -60,7 +60,7 @@
           - tag: Fruit
             name: construction-graph-tag-fruit
             icon:
-              sprite: Objects/Specific/Hydroponics/berries.rsi
+              sprite: SS220/Objects/Specific/Hydroponics/berries.rsi
               state: produce
             doAfter: 5
     - node: ClothingHandWraps
@@ -104,7 +104,7 @@
           - tag: Flower
             name: construction-graph-tag-flower
             icon:
-              sprite: Objects/Specific/Hydroponics/poppy.rsi
+              sprite: SS220/Objects/Specific/Hydroponics/poppy.rsi
               state: produce
             doAfter: 5
     - node: ClothingHandWraps
@@ -126,7 +126,7 @@
           - tag: Fruit
             name: construction-graph-tag-fruit
             icon:
-              sprite: Objects/Specific/Hydroponics/berries.rsi
+              sprite: SS220/Objects/Specific/Hydroponics/berries.rsi
               state: produce
           - tag: Ambrosia
             name: construction-graph-tag-ambrosia

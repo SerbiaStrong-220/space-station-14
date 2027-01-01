@@ -513,7 +513,7 @@
   id: Carrot
   name: food-sequence-content-carrot
   sprites:
-  - sprite: Objects/Specific/Hydroponics/carrot.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/carrot.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -522,7 +522,7 @@
   id: CarrotBurger
   name: food-sequence-burger-content-carrot
   sprites:
-  - sprite: Objects/Specific/Hydroponics/carrot.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/carrot.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -533,7 +533,7 @@
   id: Cabbage
   name: food-sequence-content-cabbage
   sprites:
-  - sprite: Objects/Specific/Hydroponics/cabbage.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/cabbage.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -542,7 +542,7 @@
   id: CabbageBurger
   name: food-sequence-burger-content-cabbage
   sprites:
-  - sprite: Objects/Specific/Hydroponics/cabbage.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/cabbage.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -553,7 +553,7 @@
   id: Garlic
   name: food-sequence-content-garlic
   sprites:
-  - sprite: Objects/Specific/Hydroponics/garlic.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/garlic.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -562,7 +562,7 @@
   id: GarlicBurger
   name: food-sequence-burger-content-garlic
   sprites:
-  - sprite: Objects/Specific/Hydroponics/garlic.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/garlic.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -573,7 +573,7 @@
   id: Lemon
   name: food-sequence-content-lemon
   sprites:
-  - sprite: Objects/Specific/Hydroponics/lemon.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/lemon.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
     - Fruit
@@ -584,7 +584,7 @@
   id: Lemoon
   name: food-sequence-content-lemoon
   sprites:
-  - sprite: Objects/Specific/Hydroponics/lemoon.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/lemoon.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
     - Fruit
@@ -595,7 +595,7 @@
   id: Lime
   name: food-sequence-content-lime
   sprites:
-  - sprite: Objects/Specific/Hydroponics/lime.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/lime.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
     - Fruit
@@ -606,7 +606,7 @@
   id: Orange
   name: food-sequence-content-orange
   sprites:
-  - sprite: Objects/Specific/Hydroponics/orange.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/orange.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
     - Fruit
@@ -639,7 +639,7 @@
   id: Potato
   name: food-sequence-content-potato
   sprites:
-  - sprite: Objects/Specific/Hydroponics/potato.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/potato.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
     - Vegetable
@@ -650,7 +650,7 @@
   id: Tomato
   name: food-sequence-content-tomato
   sprites:
-  - sprite: Objects/Specific/Hydroponics/tomato.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/tomato.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -672,7 +672,7 @@
   id: BlueTomato
   name: food-sequence-content-tomato
   sprites:
-  - sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/blue_tomato.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -684,7 +684,7 @@
   id: BloodTomato
   name: food-sequence-content-tomato
   sprites:
-  - sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/blood_tomato.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -696,7 +696,7 @@
   id: Apple
   name: food-sequence-content-apple
   sprites:
-  - sprite: Objects/Specific/Hydroponics/apple.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/apple.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -707,7 +707,7 @@
   id: GoldenApple
   name: food-sequence-content-apple
   sprites:
-  - sprite: Objects/Specific/Hydroponics/golden_apple.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/golden_apple.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -762,7 +762,7 @@
   id: OnionRedSliceBurger
   name: food-sequence-burger-content-onion
   sprites:
-  - sprite: Objects/Specific/Hydroponics/onion_red.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/onion_red.rsi # SS220-port-botany-produce-resprites
     state: slice
   tags:
   - Vegetable
@@ -772,7 +772,7 @@
   id: OnionRedSlice
   name: food-sequence-content-onion
   sprites:
-  - sprite: Objects/Specific/Hydroponics/onion_red.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/onion_red.rsi # SS220-port-botany-produce-resprites
     state: slice
   tags:
   - Vegetable
@@ -784,7 +784,7 @@
   id: WatermelonSliceBurger
   name: food-sequence-burger-content-watermelon
   sprites:
-  - sprite: Objects/Specific/Hydroponics/watermelon.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/watermelon.rsi # SS220-port-botany-produce-resprites
     state: slice
   tags:
   - Fruit
@@ -794,7 +794,7 @@
   id: WatermelonSlice
   name: food-sequence-content-watermelon
   sprites:
-  - sprite: Objects/Specific/Hydroponics/watermelon.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/watermelon.rsi # SS220-port-botany-produce-resprites
     state: slice
   tags:
   - Fruit
@@ -848,7 +848,7 @@
   id: ChiliPepper
   name: food-sequence-content-chili
   sprites:
-  - sprite: Objects/Specific/Hydroponics/chili.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/chili.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -868,7 +868,7 @@
   id: ChillyPepper
   name: food-sequence-content-chilly
   sprites:
-  - sprite: Objects/Specific/Hydroponics/chilly.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/chilly.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -907,7 +907,7 @@
   id: Aloe
   name: food-sequence-content-aloe
   sprites:
-  - sprite: Objects/Specific/Hydroponics/aloe.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/aloe.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -918,7 +918,7 @@
   id: Poppy
   name: food-sequence-content-poppy
   sprites:
-  - sprite: Objects/Specific/Hydroponics/poppy.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/poppy.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Flower
@@ -929,7 +929,7 @@
   id: Lily
   name: food-sequence-content-lily
   sprites:
-  - sprite: Objects/Specific/Hydroponics/lily.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/lily.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Flower
@@ -981,7 +981,7 @@
   id: Glasstle
   name: food-sequence-content-glasstle
   sprites:
-  - sprite: Objects/Specific/Hydroponics/glasstle.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/glasstle.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -990,7 +990,7 @@
   id: GlasstleBurger
   name: food-sequence-burger-content-glasstle
   sprites:
-  - sprite: Objects/Specific/Hydroponics/glasstle.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/glasstle.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1001,7 +1001,7 @@
   id: FlyAmanita
   name: food-sequence-content-mushroom
   sprites:
-  - sprite: Objects/Specific/Hydroponics/fly_amanita.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/fly_amanita.rsi # SS220-port-botany-produce-resprites
     state: produce
 
 # Gatfruit
@@ -1050,7 +1050,7 @@
   id: Soybeans
   name: food-sequence-content-soy
   sprites:
-  - sprite: Objects/Specific/Hydroponics/soybeans.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/soybeans.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -1059,7 +1059,7 @@
   id: SoybeansBurger
   name: food-sequence-burger-content-soy
   sprites:
-  - sprite: Objects/Specific/Hydroponics/soybeans.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/soybeans.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Vegetable
@@ -1110,7 +1110,7 @@
   id: Galaxythistle
   name: food-sequence-content-galaxy
   sprites:
-  - sprite: Objects/Specific/Hydroponics/galaxythistle.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/galaxythistle.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1119,7 +1119,7 @@
   id: GalaxythistleBurger
   name: food-sequence-burger-content-galaxy
   sprites:
-  - sprite: Objects/Specific/Hydroponics/galaxythistle.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/galaxythistle.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1130,7 +1130,7 @@
   id: Bungo
   name: food-sequence-content-bungo
   sprites:
-  - sprite: Objects/Specific/Hydroponics/bungo.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/bungo.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1183,7 +1183,7 @@
   id: Berries
   name: food-sequence-content-berries
   sprites:
-  - sprite: Objects/Specific/Hydroponics/berries.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/berries.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1192,7 +1192,7 @@
   id: BerriesBurger
   name: food-sequence-burger-content-berries
   sprites:
-  - sprite: Objects/Specific/Hydroponics/berries.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/berries.rsi # SS220-port-botany-produce-resprites
     state: produce
   tags:
   - Fruit
@@ -1248,7 +1248,7 @@
   id: CottonBol
   name: food-sequence-cotton-burger-content-cotton-bol
   sprites:
-  - sprite: Objects/Specific/Hydroponics/cotton.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/cotton.rsi # SS220-port-botany-produce-resprites
     state: produce
 
 # Pyrotton Bol
@@ -1257,7 +1257,7 @@
   id: PyrottonBol
   name: food-sequence-cotton-burger-content-pyrotton-bol
   sprites:
-  - sprite: Objects/Specific/Hydroponics/pyrotton.rsi
+  - sprite: SS220/Objects/Specific/Hydroponics/pyrotton.rsi # SS220-port-botany-produce-resprites
     state: produce
 
 # Throngler Plushie

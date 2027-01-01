@@ -5,13 +5,13 @@
   id: HotPotato
   components:
     - type: Sprite
-      sprite: Objects/Weapons/Bombs/hot_potato.rsi
+      sprite: SS220/Objects/Weapons/Bombs/hot_potato.rsi # SS220-port-botany-produce-resprites
       state: icon
       layers:
       - state: icon
         map: ["base"]
     - type: Item
-      sprite: Objects/Specific/Hydroponics/potato.rsi
+      sprite: SS220/Objects/Specific/Hydroponics/potato.rsi # SS220-port-botany-produce-resprites
       heldPrefix: produce
       size: Small
     - type: AmbientSound

@@ -9,7 +9,7 @@
             - tag: Potato
               name: construction-graph-tag-potato
               icon:
-                sprite: Objects/Specific/Hydroponics/potato.rsi
+                sprite: SS220/Objects/Specific/Hydroponics/potato.rsi # SS220-port-botany-produce-resprites
                 state: produce
               doAfter: 1
             - material: MetalRod

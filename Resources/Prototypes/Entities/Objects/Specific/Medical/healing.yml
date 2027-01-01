@@ -353,7 +353,7 @@
   id: AloeCream
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/aloe.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/aloe.rsi # SS220-port-botany-produce-resprites
     state: cream
   - type: Stack
     stackType: AloeCream
@@ -363,7 +363,7 @@
     storedOffset: 4, 0
     storedSprite:
       state: cream
-      sprite: Objects/Specific/Hydroponics/aloe.rsi
+      sprite: SS220/Objects/Specific/Hydroponics/aloe.rsi # SS220-port-botany-produce-resprites
 
 - type: entity
   parent: BaseHealingItem

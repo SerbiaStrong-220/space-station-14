@@ -125,7 +125,7 @@
   parent: ProduceBaseRuminant
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/sugarcane.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/sugarcane.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: SolutionContainerManager
@@ -216,7 +216,7 @@
   parent: ProduceBase
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/steelcap.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/steelcap.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: SolutionContainerManager
@@ -593,7 +593,7 @@
         - ReagentId: Oculine
           Quantity: 3
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/carrot.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/carrot.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -629,7 +629,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cabbage.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/cabbage.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -663,7 +663,7 @@
         - ReagentId: Allicin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/garlic.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/garlic.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: garlic
   - type: Tag
@@ -693,7 +693,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lemon.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/lemon.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -731,7 +731,7 @@
         - ReagentId: Milk
           Quantity: 16
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lemoon.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/lemoon.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -759,7 +759,7 @@
     flavors:
       - sour
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lime.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/lime.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -788,7 +788,7 @@
     flavors:
       - orange
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/orange.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/orange.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -906,7 +906,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/potato.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/potato.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -942,7 +942,7 @@
         - ReagentId: Water
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/tomato.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/tomato.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1001,7 +1001,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/blue_tomato.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1050,7 +1050,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/blood_tomato.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1103,7 +1103,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/eggplant.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/eggplant.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1132,7 +1132,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/apple.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/apple.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1172,7 +1172,7 @@
         - ReagentId: DoctorsDelight
           Quantity: 13
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/golden_apple.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/golden_apple.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1348,7 +1348,7 @@
         - ReagentId: Allicin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/onion_red.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/onion_red.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1373,7 +1373,7 @@
         - ReagentId: Nutriment
           Quantity: 5
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chanterelle.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/chanterelle.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1484,7 +1484,7 @@
     flavors:
       - onion
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/onion_red.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/onion_red.rsi # SS220-port-botany-produce-resprites
   - type: SolutionContainerManager
     solutions:
       food:
@@ -1526,7 +1526,7 @@
           - ReagentId: Vitamin
             Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chili.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/chili.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1562,7 +1562,7 @@
           - ReagentId: Vitamin
             Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/chilly.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/chilly.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1592,7 +1592,7 @@
         - ReagentId: Dermaline
           Quantity: 10
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/aloe.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/aloe.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1630,7 +1630,7 @@
         - ReagentId: Bicaridine
           Quantity: 20
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/poppy.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/poppy.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: poppy
   - type: Extractable
@@ -1662,7 +1662,7 @@
         - ReagentId: Bicaridine
           Quantity: 20
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/lily.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/lily.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: lily
   - type: Extractable
@@ -1812,7 +1812,7 @@
         - ReagentId: Stellibinin
           Quantity: 25
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/galaxythistle.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/galaxythistle.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -1836,7 +1836,7 @@
   components:
   - type: Item
     size: Small
-    sprite: Objects/Specific/Hydroponics/glasstle.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/glasstle.rsi # SS220-port-botany-produce-resprites
     heldPrefix: produce
   - type: FlavorProfile
     flavors:
@@ -1851,7 +1851,7 @@
         - ReagentId: Desoxyephedrine
           Quantity: 10
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/glasstle.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/glasstle.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: glasstle
   - type: Extractable
@@ -1917,7 +1917,7 @@
         - ReagentId: Nutriment
           Quantity: 5
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/fly_amanita.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/fly_amanita.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -2061,7 +2061,7 @@
   parent: ProduceBaseRuminant
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/soybeans.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/soybeans.rsi # SS220-port-botany-produce-resprites
   - type: SolutionContainerManager
     solutions:
       food:
@@ -2181,7 +2181,7 @@
         - ReagentId: Water
           Quantity: 10
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/watermelon.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/watermelon.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: watermelon
   - type: Extractable
@@ -2232,7 +2232,7 @@
     flavors:
       - watermelon
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/watermelon.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/watermelon.rsi # SS220-port-botany-produce-resprites
   - type: SolutionContainerManager
     solutions:
       food:
@@ -2382,7 +2382,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/grape.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/grape.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -2415,7 +2415,7 @@
         - ReagentId: Vitamin
           Quantity: 4
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/berries.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/berries.rsi # SS220-port-botany-produce-resprites
   - type: Item
     heldPrefix: produce
   - type: Produce
@@ -2459,7 +2459,7 @@
         - ReagentId: Enzyme
           Quantity: 10
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/bungo.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/bungo.rsi # SS220-port-botany-produce-resprites
   - type: Produce
     seedId: bungo
   - type: Extractable
@@ -2481,7 +2481,7 @@
   id: FoodBungoPit
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/bungo.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/bungo.rsi # SS220-port-botany-produce-resprites
     state: pit
   - type: Tag
     tags:
@@ -2677,7 +2677,7 @@
   parent: FoodProduceBase
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/cotton.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/cotton.rsi # SS220-port-botany-produce-resprites
   - type: FlavorProfile
     flavors:
       - cotton
@@ -2709,7 +2709,7 @@
   parent: FoodProduceBase
   components:
   - type: Sprite
-    sprite: Objects/Specific/Hydroponics/pyrotton.rsi
+    sprite: SS220/Objects/Specific/Hydroponics/pyrotton.rsi # SS220-port-botany-produce-resprites
   - type: FlavorProfile
     flavors:
       - pyrotton

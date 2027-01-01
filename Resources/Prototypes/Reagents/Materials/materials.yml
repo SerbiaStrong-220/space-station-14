@@ -104,7 +104,7 @@
   id: Cotton
   name: materials-cotton
   unit: materials-unit-boll
-  icon: { sprite: Objects/Materials/materials.rsi, state: cotton }
+  icon: { sprite: SS220/Objects/Materials/cotton.rsi, state: cotton } # SS220-port-botany-produce-resprites
   color: "#cccccc"
   price: 0.01 #Who knew cotton was infinitely more valuable than silk
 

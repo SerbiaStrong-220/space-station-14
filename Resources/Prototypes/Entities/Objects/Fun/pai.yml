@@ -188,7 +188,7 @@
   description: It's a potato. You forced it to be sentient, you monster.
   components:
   - type: Sprite
-    sprite: Objects/Fun/pai.rsi
+    sprite: SS220/Objects/Fun/potato_pai.rsi # SS220-port-botany-produce-resprites
     layers:
     - state: potato-base
     - state: potato-off-overlay

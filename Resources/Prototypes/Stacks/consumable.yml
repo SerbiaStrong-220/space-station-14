@@ -57,7 +57,7 @@
   parent: BaseVerySmallStack
   id: GroundCannabisRainbow
   name: stack-ground-rainbow-cannabis
-  icon: { sprite: /Textures/Objects/Specific/Hydroponics/rainbow_cannabis.rsi, state: powderpile_rainbow }
+  icon: { sprite: /Textures/SS220/Objects/Specific/Hydroponics/rainbow_cannabis.rsi, state: powderpile_rainbow } # SS220-port-botany-produce-resprites
   spawn: GroundCannabisRainbow
   maxCount: 1 #SS220-Snuff-box
 
@@ -79,5 +79,5 @@
   parent: BaseVerySmallStack
   id: LeavesCannabisRainbowDried
   name: stack-dried-rainbow-cannabis-leaves
-  icon: { sprite: /Textures/Objects/Specific/Hydroponics/rainbow_cannabis.rsi, state: dried }
+  icon: { sprite: /Textures/SS220/Objects/Specific/Hydroponics/rainbow_cannabis.rsi, state: dried } # SS220-port-botany-produce-resprites
   spawn: LeavesCannabisRainbowDried
