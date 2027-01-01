@@ -5,6 +5,7 @@
   components:
   - type: AccessReader
   - type: Lock
+  - type: StationAiWhitelist #SS220-station-ai-unlock
   - type: LockVisuals
   - type: Sprite
     sprite: SS220/Structures/Storage/closet.rsi #SS220-Closet-Resprite

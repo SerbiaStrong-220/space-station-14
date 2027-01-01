@@ -450,6 +450,11 @@ public abstract class SharedEntityStorageSystem : EntitySystem
 
     public bool CanClose(EntityUid target, EntityUid? user = null, bool silent = false)
     {
+        //SS220-station-ai-unlock begin
+        if (user != null && !HasComp<HandsComponent>(user))
+            return false;
+        //SS220-station-ai-unlock end
+
         var ev = new StorageCloseAttemptEvent(user);
         RaiseLocalEvent(target, ref ev, silent);
 
