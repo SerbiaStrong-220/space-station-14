@@ -184,3 +184,15 @@
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
   - type: Clothing
     sprite: SS220/Clothing/Sponsor/OuterClothing/Cyberpunk/cyberengijacket.rsi
+
+# Vampire hunter
+- type: entity
+  parent: ClothingSponsorOuterBase
+  id: ClothingSponsorVampireHunterJacket
+  name: vampire hunter jacket
+  description: "A promise made to an old friend: if either of us dies, let the other bring flowers to their grave."
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/OuterClothing/vampire_hunter.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/OuterClothing/vampire_hunter.rsi

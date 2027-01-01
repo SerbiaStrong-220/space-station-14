@@ -12,3 +12,10 @@
     gloves: ClothingHandsGlovesLatex
     eyes: ClothingEyesGlassesChemical
     back: ClothingBackpackChemistry
+
+- type: roleLoadout
+  id: RoleArenaVoxSurvival
+  groups:
+  - GroupSpeciesBreathTool
+  - GroupTankHarness
+  - GroupEVATankVox
