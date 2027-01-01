@@ -47,6 +47,8 @@
   id: MobPigrenadeScatter
   categories: [ HideSpawnMenu ]
   components:
+  - type: PopulationPressure
+    enabled: false
   - type: TimedDespawn
     lifetime: 8
   - type: Hunger

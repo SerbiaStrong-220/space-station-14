@@ -243,6 +243,11 @@
     - DoorBumpOpener
     - Chicken
     - VimPilot
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: Chicken
+    faction: Passive
+  #SS220-population-pressure end
   - type: Reproductive
     breedChance: 0.05
     birthPopup: reproductive-laid-egg-popup
@@ -713,6 +718,11 @@
     - DoorBumpOpener
     - Duck
     - VimPilot
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: Duck
+    faction: Passive
+  #SS220-population-pressure end
   - type: Reproductive
     breedChance: 0.05
     birthPopup: reproductive-laid-egg-popup
@@ -908,6 +918,11 @@
     tags:
     - DoorBumpOpener
     - Cow
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: Cow
+    faction: Passive
+  #SS220-population-pressure end
   - type: Reproductive
     partnerWhitelist:
       tags:
@@ -1072,6 +1087,11 @@
     - ClothMade
     - DoorBumpOpener
     - Goat
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: Goat
+    faction: Passive
+  #SS220-population-pressure end
   - type: Reproductive
     partnerWhitelist:
       tags:
@@ -3951,6 +3971,11 @@
     - DoorBumpOpener
     - Pig
     - VimPilot
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: Pig
+    faction: Passive
+  #SS220-population-pressure end
   - type: Reproductive
     partnerWhitelist:
       tags:

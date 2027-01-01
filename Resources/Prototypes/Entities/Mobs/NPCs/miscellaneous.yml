@@ -140,6 +140,12 @@
     addFriendlyFactions:
       - PetsNT
     #ss220 fix end
+  #SS220-population-pressure begin
+  - type: PopulationPressure
+    group: KillerTomato
+    faction: PlantsFract
+    populationLimit: 12
+  #SS220-population-pressure end
   - type: HTN
     rootTask:
       task: KillerTomatoCompound
