@@ -122,3 +122,15 @@
     sounds:
       Male: MaleGachi
       Unsexed: MaleGachi
+
+# Vampire hunter
+- type: entity
+  parent: ClothingSponsorUniformBase
+  id: ClothingSponsorVampireHunterJumpsuit
+  name: vampire hunter jumpsuit
+  description: "I wanted to become a hunter to avenge my parents' deaths. Since then, I've seen so many horrible things... and every time, it seems, a vampire is to blame."
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/vampire_hunter.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Sponsor/Uniform/Jumpsuit/vampire_hunter.rsi

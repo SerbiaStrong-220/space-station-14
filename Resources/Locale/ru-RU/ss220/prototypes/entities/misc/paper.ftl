@@ -15,3 +15,7 @@ ent-BoxFolderRedWingsClient = папка с клиентами "Красных �
 ent-RedWingsWarCrimePaper = ЦК-НТ-ИНТ-РВ-001
     .desc = От бумаги пахнет нарушением Женевской Конвенции
     .suffix = Red Wings
+
+ent-PaperALForm = бумага
+    .desc = Лист белой бумаги с логотипом Avensis Legal
+    .suffix = Форма AL
