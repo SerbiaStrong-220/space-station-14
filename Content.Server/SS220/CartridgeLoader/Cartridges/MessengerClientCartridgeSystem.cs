@@ -31,6 +31,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<MessengerClientCartridgeComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<MessengerClientCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
         SubscribeLocalEvent<MessengerClientCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
         SubscribeLocalEvent<MessengerClientCartridgeComponent, CartridgeAddedEvent>(OnInstall);
@@ -39,20 +40,43 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
 
     public override void Update(float frameTime)
     {
-        var query = EntityQueryEnumerator<MessengerClientCartridgeComponent>();
+        // The marker is the first component in the query, so idle cartridges are not visited.
+        if (Count<ActiveMessengerClientCartridgeComponent>() == 0)
+            return;
 
-        while (query.MoveNext(out var uid, out var cartridge))
+        var query = EntityQueryEnumerator<ActiveMessengerClientCartridgeComponent, MessengerClientCartridgeComponent>();
+
+        while (query.MoveNext(out var uid, out _, out var cartridge))
         {
             if (cartridge.SendState && TryQueueFullState((uid, cartridge)))
                 cartridge.SendState = false;
 
-            if (!cartridge.Loader.IsValid())
-                continue;
-
-            // states set to one loader within a tick overwrite each other, so send one per update
-            if (cartridge.PendingStates.TryDequeue(out var state))
+            // States set to one loader within a tick overwrite each other, so send one per update.
+            if (cartridge.Loader.IsValid() && cartridge.PendingStates.TryDequeue(out var state))
                 _cartridgeLoader.UpdateCartridgeUiState(cartridge.Loader, state);
+
+            // Failed full-state requests (including cooldowns) must be retried on subsequent ticks.
+            if (!cartridge.SendState && cartridge.PendingStates.Count == 0)
+                RemCompDeferred<ActiveMessengerClientCartridgeComponent>(uid);
         }
+    }
+
+    private void OnShutdown(Entity<MessengerClientCartridgeComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TerminatingOrDeleted(ent))
+            RemCompDeferred<ActiveMessengerClientCartridgeComponent>(ent);
+    }
+
+    private void RequestFullState(Entity<MessengerClientCartridgeComponent> ent)
+    {
+        ent.Comp.SendState = true;
+        EnsureComp<ActiveMessengerClientCartridgeComponent>(ent);
+    }
+
+    private void QueueState(Entity<MessengerClientCartridgeComponent> ent, BoundUserInterfaceState state)
+    {
+        ent.Comp.PendingStates.Enqueue(state);
+        EnsureComp<ActiveMessengerClientCartridgeComponent>(ent);
     }
 
     private bool TryQueueFullState(Entity<MessengerClientCartridgeComponent> ent)
@@ -86,7 +110,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
             return;
 
         BroadcastCommand(ent, args.Loader, MessengerNetworkCommand.CheckServer);
-        ent.Comp.PendingStates.Enqueue(new MessengerErrorUiState(_serverNotFound));
+        QueueState(ent, new MessengerErrorUiState(_serverNotFound));
     }
 
     private void OnUiMessage(Entity<MessengerClientCartridgeComponent> ent, ref CartridgeMessageEvent args)
@@ -152,7 +176,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
     {
         if (e.IsFullState)
         {
-            ent.Comp.SendState = true;
+            RequestFullState(ent);
             return;
         }
 
@@ -228,13 +252,13 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
     {
         ent.Comp.ActiveServer ??= server;
         ent.Comp.ServerAddresses[server] = address;
-        ent.Comp.SendState = true;
+        RequestFullState(ent);
     }
 
     private void OnClientContact(Entity<MessengerClientCartridgeComponent> ent, NetworkPayload data)
     {
         if (data.TryGetValue(MessengerNetworkKey.Contact.ToString(), out MessengerContact? contact))
-            ent.Comp.PendingStates.Enqueue(new MessengerClientContactUiState(contact));
+            QueueState(ent, new MessengerClientContactUiState(contact));
     }
 
     private void OnContacts(Entity<MessengerClientCartridgeComponent> ent, NetworkPayload data)
@@ -244,7 +268,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
                 MessengerNetworkKey.ContactList,
                 out List<MessengerContact> contacts))
         {
-            ent.Comp.PendingStates.Enqueue(new MessengerContactUiState(contacts));
+            QueueState(ent, new MessengerContactUiState(contacts));
         }
     }
 
@@ -255,7 +279,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
                 MessengerNetworkKey.ChatList,
                 out List<MessengerChat> chats))
         {
-            ent.Comp.PendingStates.Enqueue(new MessengerChatUpdateUiState(chats));
+            QueueState(ent, new MessengerChatUpdateUiState(chats));
         }
     }
 
@@ -266,7 +290,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
                 MessengerNetworkKey.MessageList,
                 out List<MessengerMessage> messages))
         {
-            ent.Comp.PendingStates.Enqueue(new MessengerMessagesUiState(messages));
+            QueueState(ent, new MessengerMessagesUiState(messages));
         }
     }
 
@@ -279,7 +303,7 @@ public sealed partial class MessengerClientCartridgeSystem : EntitySystem
         if (!data.ContainsKey(MessengerNetworkKey.Silent.ToString()))
             RaiseLocalEvent(ent.Comp.Loader, new RingerPlayRingtoneMessage());
 
-        ent.Comp.PendingStates.Enqueue(new MessengerNewChatMessageUiState(chatId.Value, message));
+        QueueState(ent, new MessengerNewChatMessageUiState(chatId.Value, message));
     }
 
     private void BroadcastCommand(EntityUid senderUid, EntityUid loaderUid, MessengerNetworkCommand command)
