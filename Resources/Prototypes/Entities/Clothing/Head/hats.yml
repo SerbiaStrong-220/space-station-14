@@ -391,9 +391,9 @@
   description: A grey fedora.
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/greyfedora.rsi
+    sprite: SS220/Clothing/Head/Hats/greyfedora.rsi # SS220-port-fedora-resprites
   - type: Clothing
-    sprite: Clothing/Head/Hats/greyfedora.rsi
+    sprite: SS220/Clothing/Head/Hats/greyfedora.rsi # SS220-port-fedora-resprites
 
 - type: entity
   parent: ClothingHeadHatFedoraBrown
@@ -402,9 +402,9 @@
   description: It has a little note stuck in the band saying "PRESS". Practically an all-access pass!
   components:
   - type: Sprite
-    sprite: Clothing/Head/Hats/presshat.rsi
+    sprite: SS220/Clothing/Head/Hats/presshat.rsi # SS220-port-fedora-resprites
   - type: Clothing
-    sprite: Clothing/Head/Hats/presshat.rsi
+    sprite: SS220/Clothing/Head/Hats/presshat.rsi # SS220-port-fedora-resprites
 
 - type: entity
   parent: ClothingHeadBase

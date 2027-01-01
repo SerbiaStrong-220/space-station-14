@@ -175,3 +175,15 @@ ent-ClothingHeadHatALRepresentativeBeret = строгий берет предс�
     .suffix = AL, За время в игре
 ent-ClothingHeadHatTinfoil = шапочка из фольги
     .desc = Она точно защитит вас от промывки мозгов.
+
+
+ent-ClothingHeadHatFedoraWhite = белая федора
+    .desc = Стильная шляпа.
+
+
+ent-ClothingHeadHatFedoraBeige = бежевая федора
+    .desc = Стильная шляпа.
+
+
+ent-ClothingHeadHatFedoraCarpskin = карповая федора
+    .desc = Стильная шляпа.

@@ -1056,3 +1056,36 @@
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
+
+
+- type: entity
+  parent: ClothingHeadHatFedoraBrown
+  id: ClothingHeadHatFedoraWhite
+  name: white fedora
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/whitefedora.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/whitefedora.rsi
+
+
+- type: entity
+  parent: ClothingHeadHatFedoraBrown
+  id: ClothingHeadHatFedoraBeige
+  name: beige fedora
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/beigefedora.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/beigefedora.rsi
+
+
+- type: entity
+  parent: ClothingHeadHatFedoraBrown
+  id: ClothingHeadHatFedoraCarpskin
+  name: carpskin fedora
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/carpskinfedora.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/carpskinfedora.rsi
