@@ -73,16 +73,17 @@ public sealed partial class SmartGasMaskSystem : EntitySystem
 
         ent.Comp.NextChargeTime[args.ProtoId] = curTime + alertProto.CoolDown;
 
-        if (alertProto.NotificationType == NotificationType.Halt) //AlertSmartGasMaskHalt
+        if (alertProto.NotificationType is NotificationType.Halt or NotificationType.Say)
         {
-            _audio.PlayPvs(alertProto.AlertSound, ent.Owner);
+            if (alertProto.NotificationType == NotificationType.Halt)
+                _audio.PlayPvs(alertProto.AlertSound, ent.Owner);
 
             if(alertProto.LocIdMessage.Count == 0)
                 return;
 
-            var haltMessage = Loc.GetString(_random.Pick(alertProto.LocIdMessage));
+            var sayMessage = Loc.GetString(_random.Pick(alertProto.LocIdMessage));
 
-            _chatSystem.TrySendInGameICMessage(args.Actor, haltMessage, InGameICChatType.Speak, ChatTransmitRange.Normal, checkRadioPrefix: false, ignoreActionBlocker: true);
+            _chatSystem.TrySendInGameICMessage(args.Actor, sayMessage, InGameICChatType.Speak, ChatTransmitRange.Normal, checkRadioPrefix: false, ignoreActionBlocker: true);
         }
 
         if (alertProto.NotificationType == NotificationType.Support) //AlertSmartGasMaskSupport
