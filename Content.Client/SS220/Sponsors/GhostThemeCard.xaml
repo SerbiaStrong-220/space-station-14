@@ -1,0 +1,25 @@
+<!-- © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt -->
+<ContainerButton xmlns="https://spacestation14.io" xmlns:g="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:local="clr-namespace:Content.Client.SS220.Sponsors" SetWidth="146" VerticalAlignment="Top" Margin="0 0 5 5" ModulateSelfOverride="#FFFFFF">
+    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+        <BoxContainer SetHeight="22" Margin="5 0" SeparationOverride="3">
+            <Label Name="TierLabel" StyleClasses="LabelKeyText" VerticalAlignment="Center" FontColorOverride="{x:Static local:SponsorUiStyle.Accent}"/>
+            <Label Name="Badge" HorizontalExpand="True" Align="Right" VerticalAlignment="Center"
+                   StyleClasses="LabelSmall" FontColorOverride="{x:Static local:SponsorUiStyle.Accent}"/>
+        </BoxContainer>
+        <Control SetHeight="70">
+            <TextureRect Name="Icon" TextureScale="2 2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Control>
+        <PanelContainer MinHeight="22">
+            <PanelContainer.PanelOverride>
+                <g:StyleBoxFlat BackgroundColor="{x:Static local:SponsorUiStyle.CardCaption}"/>
+            </PanelContainer.PanelOverride>
+            <RichTextLabel Name="Caption" HorizontalAlignment="Center" StyleClasses="LabelSmall" Margin="4 2"/>
+        </PanelContainer>
+    </BoxContainer>
+    <PanelContainer Name="Dimmer" MouseFilter="Ignore">
+        <PanelContainer.PanelOverride>
+            <g:StyleBoxFlat BackgroundColor="{x:Static local:SponsorUiStyle.CardDimmer}"/>
+        </PanelContainer.PanelOverride>
+    </PanelContainer>
+</ContainerButton>

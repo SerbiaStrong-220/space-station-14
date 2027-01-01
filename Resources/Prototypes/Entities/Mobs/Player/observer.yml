@@ -163,6 +163,12 @@
   parent: MobObserverBase
   id: MobObserver
   components:
+  #SS220-sponsor-ghost-themes begin
+  - type: GhostTheme
+  - type: ActionGrant
+    actions:
+    - ActionOpenGhostTheme
+  #SS220-sponsor-ghost-themes end
   - type: Spectral
   - type: Tag
     tags: # BAD: Intentional removal of inherited tag

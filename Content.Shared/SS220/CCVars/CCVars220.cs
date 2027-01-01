@@ -1,3 +1,4 @@
+using Content.Shared.SS220.Ghost;
 using Robust.Shared.Configuration;
 
 namespace Content.Shared.SS220.CCVars;
@@ -5,6 +6,12 @@ namespace Content.Shared.SS220.CCVars;
 [CVarDefs]
 public sealed partial class CCVars220
 {
+    /// <summary>
+    /// The locally saved ghost theme preference. The server validates access before applying it.
+    /// </summary>
+    public static readonly CVarDef<string> GhostTheme =
+        CVarDef.Create("ss220.ghost_theme", GhostThemePrototype.Default.Id, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
     /// <summary>
     /// Whether is bloom lighting eanbled or not
     /// </summary>
