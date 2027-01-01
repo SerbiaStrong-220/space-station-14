@@ -380,7 +380,16 @@
 
 - type: entityTable
   id: FillGunSafeLaserCarbine
-  table: !type:AllSelector
+  #SS220-laser-gun-update begin
+  table: !type:GroupSelector
     children:
     - id: WeaponLaserCarbine
       amount: 3
+      weight: 3
+    - id: WeaponLaserType5R
+      amount: 3
+      weight: 3
+    - id: WeaponLaserType5C
+      amount: 6
+      weight: 1
+  #SS220-laser-gun-update end

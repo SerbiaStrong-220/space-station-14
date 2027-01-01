@@ -4921,7 +4921,7 @@ entities:
     - type: Transform
       pos: -0.5,12.5
       parent: 1
-- proto: WeaponLaserGun
+- proto: WeaponLaserType3
   entities:
   - uid: 763
     components:

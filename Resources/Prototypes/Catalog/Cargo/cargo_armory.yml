@@ -51,7 +51,7 @@
 - type: cargoProduct
   id: ArmoryLaser
   icon:
-    sprite: Objects/Weapons/Guns/Battery/laser_gun.rsi
+    sprite: SS220/Objects/Weapons/Guns/Battery/type5.rsi #SS220-laser-gun-update
     state: icon
   product: CrateArmoryLaser
   cost: 5000 #SS220-Cash-personal

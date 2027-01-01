@@ -862,3 +862,11 @@
   showInVote: false
   rules:
   - PirateExpansionRule
+
+- type: listing
+  id: PirateMarketLaserType3
+  productEntity: WeaponLaserType3
+  cost:
+    PirateCredit: 8800
+  categories:
+  - PirateMarketWeapons

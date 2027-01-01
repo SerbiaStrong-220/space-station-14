@@ -48,7 +48,10 @@ public sealed class ChargerSystem : EntitySystem
         using (args.PushGroup(nameof(ChargerComponent)))
         {
             // rate at which the charger charges
-            args.PushMarkup(Loc.GetString("charger-examine", ("color", "yellow"), ("chargeRate", (int)component.ChargeRate)));
+            //SS220-laser-gun-update begin
+            GetStatus((uid, component), out var chargeRate);
+            args.PushMarkup(Loc.GetString("charger-examine", ("color", "yellow"), ("chargeRate", (int)chargeRate)));
+            //SS220-laser-gun-update end
 
             // try to get contents of the charger
             if (!_container.TryGetContainer(uid, component.SlotId, out var container))
@@ -174,7 +177,12 @@ public sealed class ChargerSystem : EntitySystem
         if (_whitelist.IsWhitelistFail(chargerComp.Whitelist, ent.Owner))
             return;
 
-        args.NewChargeRate += chargerComp.ChargeRate;
+        //SS220-laser-gun-update begin
+        // A swappable cell relays this event through its holder, which might not have a Battery itself.
+        args.NewChargeRate += _powerCell.TryGetBatteryFromEntityOrSlot(ent.Owner, out var battery)
+            ? GetExternalRate(chargerComp, battery.Value.Comp)
+            : chargerComp.ChargeRate;
+        //SS220-laser-gun-update end
     }
     private void OnStatusChanged(Entity<InsideChargerComponent> ent, ref BatteryStateChangedEvent args)
     {
@@ -209,12 +217,12 @@ public sealed class ChargerSystem : EntitySystem
 
         _appearance.SetData(ent.Owner, CellVisual.Occupied, container.ContainedEntities.Count != 0, appearance);
 
-        var status = GetStatus(ent);
+        var status = GetStatus(ent, out var chargeRate); //SS220-laser-gun-update
         switch (status)
         {
             case CellChargerStatus.Charging:
                 // TODO: If someone ever adds chargers that can charge multiple batteries at once then set this to the total draw rate.
-                _receiver.SetLoad(ent.Owner, ent.Comp.ChargeRate);
+                _receiver.SetLoad(ent.Owner, chargeRate); //SS220-laser-gun-update
                 break;
             default:
                 // Don't set the load to 0 or the charger will be considered as powered even if the LV connection is unpowered.
@@ -225,8 +233,16 @@ public sealed class ChargerSystem : EntitySystem
         _appearance.SetData(ent.Owner, CellVisual.Light, status, appearance);
     }
 
-    private CellChargerStatus GetStatus(Entity<ChargerComponent> ent)
+    //SS220-laser-gun-update begin
+    private static float GetExternalRate(ChargerComponent charger, BatteryComponent battery)
     {
+        return charger.ChargeRate * MathF.Max(0f, battery.ExternalChargerMultiplier);
+    }
+
+    private CellChargerStatus GetStatus(Entity<ChargerComponent> ent, out float chargeRate)
+    {
+        chargeRate = ent.Comp.ChargeRate;
+        //SS220-laser-gun-update end
         if (!ent.Comp.Portable && !Transform(ent).Anchored)
             return CellChargerStatus.Off;
 
@@ -246,6 +262,7 @@ public sealed class ChargerSystem : EntitySystem
         if (!_powerCell.TryGetBatteryFromEntityOrSlot(container.ContainedEntities[0], out var battery))
             return CellChargerStatus.Off;
 
+        chargeRate = GetExternalRate(ent.Comp, battery.Value.Comp); //SS220-laser-gun-update
         if (_battery.IsFull(battery.Value.AsNullable()))
             return CellChargerStatus.Charged;
 

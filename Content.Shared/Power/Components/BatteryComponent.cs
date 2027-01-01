@@ -31,6 +31,12 @@ public sealed partial class BatteryComponent : Component
     [GuidebookData]
     public float MaxCharge;
 
+    //SS220-laser-gun-update begin
+    /// <summary>Multiplier for external chargers only. These draw the same amount of power they deliver.</summary>
+    [DataField, AutoNetworkedField]
+    public float ExternalChargerMultiplier = 1f;
+    //SS220-laser-gun-update end
+
     /// <summary>
     /// The price per one joule. Default is 1 speso for 10kJ.
     /// </summary>

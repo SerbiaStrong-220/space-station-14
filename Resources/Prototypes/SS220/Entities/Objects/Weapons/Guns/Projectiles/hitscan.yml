@@ -124,3 +124,13 @@
   - type: HitscanBasicRaycast
     collisionMask: 256
     maxDistance: 10
+
+- type: entity
+  parent: RedLaser
+  id: Type5CPistolBeam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 20
