@@ -7,6 +7,7 @@
     description: arena-lobby-ghost-bar-desc
     displayCategory: misc
     mode: Creative
+    additionalRoleLoadout: RoleArenaVoxSurvival
     maxPlayers: 5
     maps:
     - path: /Maps/SS220/Shitspawn/Arenas/ghost_bar.yml
