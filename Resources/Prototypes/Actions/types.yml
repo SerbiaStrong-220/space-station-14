@@ -83,8 +83,8 @@
   components:
   - type: Action
     useDelay: 1
-    icon: { sprite: Objects/Tools/flashlight.rsi, state: flashlight }
-    iconOn: { sprite: Objects/Tools/flashlight.rsi, state: flashlight-on }
+    icon: { sprite: SS220/Objects/Tools/flashlight.rsi, state: flashlight } # SS220-port-flashlights-resprite
+    iconOn: { sprite: SS220/Objects/Tools/flashlight.rsi, state: flashlight-on } # SS220-port-flashlights-resprite
 
 - type: entity
   parent: BaseAction

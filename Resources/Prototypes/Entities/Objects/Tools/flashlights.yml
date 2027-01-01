@@ -48,7 +48,7 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
   - type: Sprite
-    sprite: Objects/Tools/flashlight.rsi
+    sprite: SS220/Objects/Tools/flashlight.rsi # SS220-port-flashlights-resprite
     layers:
       - state: flashlight
       - state: flashlight-overlay
@@ -56,7 +56,7 @@
         visible: false
         map: [ "light" ]
   - type: Item
-    sprite: Objects/Tools/flashlight.rsi
+    sprite: SS220/Objects/Tools/flashlight.rsi # SS220-port-flashlights-resprite
     storedRotation: -90
   - type: PointLight
     enabled: false
@@ -70,7 +70,7 @@
   - type: StealTarget
     stealGroup: LAMP
   - type: Clothing
-    sprite: Objects/Tools/flashlight.rsi
+    sprite: SS220/Objects/Tools/flashlight.rsi # SS220-port-flashlights-resprite
     quickEquip: false
     slots:
       - Belt
@@ -101,7 +101,7 @@
       - state: inhand-right-light
         shader: unshaded
   - type: Sprite
-    sprite: Objects/Tools/seclite.rsi
+    sprite: SS220/Objects/Tools/seclite.rsi # SS220-port-flashlights-resprite
     layers:
       - state: seclite
       - state: seclite-overlay
@@ -116,12 +116,12 @@
     soundHit:
       collection: MetalThud
   - type: Item
-    sprite: Objects/Tools/seclite.rsi
+    sprite: SS220/Objects/Tools/seclite.rsi # SS220-port-flashlights-resprite
   - type: PointLight
     enabled: false
     radius: 8
   - type: Clothing
-    sprite: Objects/Tools/seclite.rsi
+    sprite: SS220/Objects/Tools/seclite.rsi # SS220-port-flashlights-resprite
     quickEquip: false
     slots:
       - Belt
