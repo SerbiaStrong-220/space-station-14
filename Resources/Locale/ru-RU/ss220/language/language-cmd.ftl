@@ -14,10 +14,10 @@ cmd-addlanguage-success-add = Язык успешно добавлен
 cmd-addlanguage-already-have = Энтити уже знает этот язык
 
 # Remove
-cmd-removelanguage-desc = Удаляет язык из LanguageComponent энтити
+cmd-removelanguage-desc = Удаляет язык из списка собственных языков сущности. Понимание языков от ключей шифрования сохраняется.
 cmd-removelanguage-help = Использование: removelanguage <entityId> <languageId>
 cmd-removelanguage-success = Язык удален
-cmd-removelanguage-fail = Энтити не обладает таким языком
+cmd-removelanguage-fail = Такого языка нет в списке собственных языков сущности
 
 # Clear
 cmd-clearlanguages-desc = Удаляет все языки из LanguageComponent энтити

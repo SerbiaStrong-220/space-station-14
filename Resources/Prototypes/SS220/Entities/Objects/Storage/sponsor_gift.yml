@@ -1,0 +1,58 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: BaseSingleUsePackage
+  parent: BaseItem
+  abstract: true
+  components:
+  - type: Item
+    size: Ginormous
+  - type: ContainerContainer
+    containers:
+      single-use-package: !type:Container
+  - type: SingleUsePackage
+  - type: Openable
+    closeable: false
+    openOnActivate: true
+    openVerbText: single-use-package-verb-open
+    examineText: single-use-package-examine-open
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+  - type: Appearance
+
+- type: entity
+  id: SponsorStationGift
+  parent: BaseSingleUsePackage
+  components:
+  - type: SponsorGift
+    excludedRewards:
+    - BoxHugNitrogenSponsor
+    - BoxHugSponsor
+    - BoxMimeNitrogenSponsor
+    - BoxMimeSponsor
+    - BoxSurvivalBrigmedicNitrogenSponsor
+    - BoxSurvivalBrigmedicSponsor
+    - BoxSurvivalEngineeringNitrogenSponsor
+    - BoxSurvivalEngineeringSponsor
+    - BoxSurvivalMedicalNitrogenSponsor
+    - BoxSurvivalMedicalSponsor
+    - BoxSurvivalNitrogenSponsor
+    - BoxSurvivalSecurityNitrogenSponsor
+    - BoxSurvivalSecuritySponsor
+    - BoxSurvivalSponsor
+    - ClothingSponsorCyberChemVisor
+    - ClothingSponsorCyberEngVisor
+    - ClothingSponsorCyberMedVisor
+    - ClothingSponsorCyberSecVisor
+    - ClothingSponsorCyberVestSecurity
+  - type: Sprite
+    sprite: SS220/Objects/Storage/sponsor_gift.rsi
+    layers:
+    - state: closed
+      map: ["enum.OpenableVisuals.Opened"]
+  - type: GenericVisualizer
+    visuals:
+      enum.OpenableVisuals.Opened:
+        enum.OpenableVisuals.Opened:
+          True: { state: open }
+          False: { state: closed }
