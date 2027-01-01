@@ -197,7 +197,7 @@ binds:
 - function: ToggleActiveBlocking
   type: State
   key: B
-  mod1: Shift
+  mod1: Control
 #SS220 shield rework end
 - function: AltActivateItemInHand
   type: State
@@ -278,7 +278,7 @@ binds:
   #SS220-SmartEquipNeck begin
 - function: SmartEquipNeck
   type: State
-  key: H
+  key: N
   mod1: Shift
   #SS220-SmartEquipNeck end
 - function: SmartEquipPocket1
