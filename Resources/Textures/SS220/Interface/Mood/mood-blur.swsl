@@ -1,0 +1,15 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float strength;
+
+void fragment() {
+    highp vec2 offset = SCREEN_PIXEL_SIZE * strength * 2.0;
+    highp vec4 center = texture(SCREEN_TEXTURE, UV);
+    highp vec3 blurred = center.rgb * 0.4;
+    blurred += texture(SCREEN_TEXTURE, UV + vec2(offset.x, 0.0)).rgb * 0.15;
+    blurred += texture(SCREEN_TEXTURE, UV - vec2(offset.x, 0.0)).rgb * 0.15;
+    blurred += texture(SCREEN_TEXTURE, UV + vec2(0.0, offset.y)).rgb * 0.15;
+    blurred += texture(SCREEN_TEXTURE, UV - vec2(0.0, offset.y)).rgb * 0.15;
+    COLOR = vec4(blurred, center.a);
+}

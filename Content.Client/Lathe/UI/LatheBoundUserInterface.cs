@@ -6,7 +6,7 @@ using Robust.Client.UserInterface;
 namespace Content.Client.Lathe.UI
 {
     [UsedImplicitly]
-    public sealed class LatheBoundUserInterface : BoundUserInterface
+    public sealed partial class LatheBoundUserInterface : BoundUserInterface //SS220-lathe
     {
         [ViewVariables]
         private LatheMenu? _menu;
@@ -26,10 +26,8 @@ namespace Content.Client.Lathe.UI
                 SendMessage(new ConsoleServerSelectionMessage());
             };
 
-            _menu.RecipeQueueAction += (recipe, amount) =>
-            {
-                SendMessage(new LatheQueueRecipeMessage(recipe, amount));
-            };
+            _menu.RecipeQueueAction += RequestRecipe; //SS220-lathe
+            _menu.OnClose += () => _confirmation?.Close(); //SS220-lathe
             _menu.QueueDeleteAction += index => SendMessage(new LatheDeleteRequestMessage(index));
             _menu.QueueMoveUpAction += index => SendMessage(new LatheMoveRequestMessage(index, -1));
             _menu.QueueMoveDownAction += index => SendMessage(new LatheMoveRequestMessage(index, 1));
@@ -43,6 +41,10 @@ namespace Content.Client.Lathe.UI
             switch (state)
             {
                 case LatheUpdateState msg:
+                    //SS220-lathe begin
+                    _requiresOrderConfirmation = msg.RequiresOrderConfirmation;
+                    _menu?.SetCanCancelOrders(!msg.RequiresOrderConfirmation);
+                    //SS220-lathe end
                     if (_menu != null)
                         _menu.Recipes = msg.Recipes;
                     _menu?.PopulateRecipes();

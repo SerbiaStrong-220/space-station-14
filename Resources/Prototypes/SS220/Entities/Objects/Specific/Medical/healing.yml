@@ -57,3 +57,32 @@
           amount: 5
         - id: PillPax
           amount: 5
+
+- type: entity
+  id: PillPsicodine
+  parent: Pill
+  name: таблетка псикодина
+  suffix: Псикодин 10u
+  components:
+  - type: Label
+    currentLabel: mood-psicodine-label
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Psicodine
+          Quantity: 10
+
+- type: entity
+  id: PillCanisterPsicodine
+  parent: PillCanister
+  name: баночка таблеток псикодина
+  suffix: Псикодин 10u, 5
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillPsicodine
+          amount: 5

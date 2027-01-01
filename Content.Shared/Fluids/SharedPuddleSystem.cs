@@ -1,3 +1,4 @@
+using Content.Shared.SS220.Mood.Events;
 using System.Linq;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Chemistry;
@@ -118,6 +119,14 @@ public abstract partial class SharedPuddleSystem : EntitySystem
 
         if (args.SolutionId != entity.Comp.SolutionName)
             return;
+
+        //SS220-mood begin
+        if (_net.IsServer)
+        {
+            var changed = new MoodEnvironmentChangedEvent(entity);
+            RaiseLocalEvent(ref changed);
+        }
+        //SS220-mood end
 
         if (args.Solution.Volume <= 0)
         {

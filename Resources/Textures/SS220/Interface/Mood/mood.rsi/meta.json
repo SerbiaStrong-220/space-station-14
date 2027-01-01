@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original icons: tgstation and BandaStation contributors, icons/hud/screen_gen.dmi at 30abccdc5e3d43d36c62a6dd839db4f4f663c7a4. Source: https://github.com/ss220club/BandaStation/blob/30abccdc5e3d43d36c62a6dd839db4f4f663c7a4/icons/hud/screen_gen.dmi; extracted and recolored using the BandaStation HUD palette; modified by Ady4 (github) for SS220",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "mood1"
+    },
+    {
+      "name": "mood2"
+    },
+    {
+      "name": "mood3"
+    },
+    {
+      "name": "mood4"
+    },
+    {
+      "name": "mood5"
+    },
+    {
+      "name": "mood6"
+    },
+    {
+      "name": "mood7"
+    },
+    {
+      "name": "mood8"
+    },
+    {
+      "name": "mood9"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 #nullable enable
 using System.Numerics;
 using Content.IntegrationTests.Tests.Interaction;
+using Content.Shared.SS220.Mood.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -40,6 +41,11 @@ public abstract class MovementTest : InteractionTest
     public override async Task Setup()
     {
         await base.Setup();
+        //SS220-mood begin
+        // Movement fixtures exercise unmodified walking/running, not the humanoid's passive sanity bonus.
+        await Server.WaitPost(() => SEntMan.RemoveComponent<MoodComponent>(SPlayer));
+        await RunTicks(5);
+        //SS220-mood end
         var pCoords = SEntMan.GetCoordinates(PlayerCoords);
 
         for (var i = -Tiles; i <= Tiles; i++)

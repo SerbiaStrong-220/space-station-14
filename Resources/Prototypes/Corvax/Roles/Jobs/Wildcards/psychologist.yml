@@ -28,6 +28,7 @@
     back:
 #    - BoxSurvivalMedical #SS220-delete-dupe-box
     - PillCanisterPsycho #SS220-Pills-Psychologist
+    - PillCanisterPsicodine #SS220-mood
     - RubberStampPsychologist
 
 - type: chameleonOutfit
