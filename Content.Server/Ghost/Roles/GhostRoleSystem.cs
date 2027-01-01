@@ -43,6 +43,7 @@ using Content.Shared.Roles.Components;
 using Content.Server.SS220.Language;
 using Content.Shared.SS220.Language.Components;
 using Content.Shared.Zombies;
+using Content.Shared.SS220.GhostRoles;
 
 namespace Content.Server.Ghost.Roles;
 
@@ -530,7 +531,7 @@ public sealed class GhostRoleSystem : EntitySystem
         if (!_ghostRoles.TryGetValue(identifier, out var roleEnt))
             return;
 
-        TryPrototypes(roleEnt, out var antags, out var jobs);
+        TryPrototypes(roleEnt, out var antags, out var jobs, out _); //SS220-ghost-role-categories
 
         // Check role bans
         if (_ban.IsRoleBanned(player, antags) || _ban.IsRoleBanned(player, jobs))
@@ -566,20 +567,27 @@ public sealed class GhostRoleSystem : EntitySystem
     private bool TryPrototypes(
         Entity<GhostRoleComponent> roleEnt,
         out List<ProtoId<AntagPrototype>> antags,
-        out List<ProtoId<JobPrototype>> jobs)
+        //SS220-ghost-role-categories begin
+        out List<ProtoId<JobPrototype>> jobs,
+        out bool hasAntagRoleType)
+        //SS220-ghost-role-categories end
     {
         antags = [];
         jobs = [];
+        hasAntagRoleType = false; //SS220-ghost-role-categories
 
         // If there is a mind already, check its mind roles.
         // Not sure if this can ever actually happen.
         if (TryComp<MindContainerComponent>(roleEnt, out var mindCont)
             && TryComp<MindComponent>(mindCont.Mind, out var mind))
         {
+            hasAntagRoleType = IsAntagonistRoleType(mind.RoleType); //SS220-ghost-role-categories
             foreach (var role in mind.MindRoleContainer.ContainedEntities)
             {
                 if(!TryComp<MindRoleComponent>(role, out var comp))
                     continue;
+
+                hasAntagRoleType |= IsAntagonistRoleType(comp.RoleType) || comp.AntagPrototype is not null; //SS220-ghost-role-categories
 
                 if (comp.JobPrototype is not null)
                     jobs.Add(comp.JobPrototype.Value);
@@ -602,6 +610,7 @@ public sealed class GhostRoleSystem : EntitySystem
                 || !indexed.TryGetComponent<MindRoleComponent>(out var comp, _ent.ComponentFactory))
                 continue;
             var roleComp = (MindRoleComponent)comp;
+            hasAntagRoleType |= IsAntagonistRoleType(roleComp.RoleType) || roleComp.AntagPrototype is not null; //SS220-ghost-role-categories
 
             if (roleComp.JobPrototype is not null)
                 jobs.Add(roleComp.JobPrototype.Value);
@@ -739,7 +748,10 @@ public sealed class GhostRoleSystem : EntitySystem
                 ? _timing.CurTime.Add(raffle.Countdown)
                 : TimeSpan.MinValue;
 
-            TryPrototypes((uid, role), out var antags, out var jobs);
+            //SS220-ghost-role-categories begin
+            TryPrototypes((uid, role), out var antags, out var jobs, out var hasAntagRoleType);
+            var category = GetGhostRoleCategory(role, jobs, hasAntagRoleType || antags.Count > 0);
+            //SS220-ghost-role-categories end
 
             roles.Add(new GhostRoleInfo
             {
@@ -747,6 +759,7 @@ public sealed class GhostRoleSystem : EntitySystem
                 Name = role.RoleName,
                 Description = role.RoleDescription,
                 Rules = role.RoleRules,
+                Category = category, //SS220-ghost-role-categories
                 RolePrototypes = (jobs, antags),
                 Kind = kind,
                 RafflePlayerCount = rafflePlayerCount,
@@ -756,6 +769,52 @@ public sealed class GhostRoleSystem : EntitySystem
 
         return roles.ToArray();
     }
+
+    //SS220-ghost-role-categories begin
+    private static readonly ProtoId<DepartmentPrototype> CentralCommandDepartment = "CentralCommand";
+    private static readonly ProtoId<DepartmentPrototype> EmergencyResponseTeamDepartment = "EmergencyResponseTeam";
+
+    private bool IsAntagonistRoleType(ProtoId<RoleTypePrototype>? roleType)
+    {
+        return roleType is { } id && _prototype.TryIndex(id, out var prototype)
+            && prototype.GhostRoleCategory == GhostRoleCategory.Antagonist;
+    }
+
+    private GhostRoleCategory GetGhostRoleCategory(GhostRoleComponent role, List<ProtoId<JobPrototype>> jobs, bool hasAntag)
+    {
+        // Antagonist affiliation takes precedence over inherited categories.
+        if (hasAntag)
+            return GhostRoleCategory.Antagonist;
+
+        if (role.Category is { } category)
+            return category;
+
+        if (jobs.Count == 0)
+            return GhostRoleCategory.Other;
+
+        var isCrew = false;
+        foreach (var department in _prototype.EnumeratePrototypes<DepartmentPrototype>())
+        {
+            var isCentralCommand = department.ID == CentralCommandDepartment.Id || department.ID == EmergencyResponseTeamDepartment.Id;
+            if (!isCentralCommand && department.EditorHidden)
+                continue;
+
+            foreach (var job in jobs)
+            {
+                if (!department.Roles.Contains(job))
+                    continue;
+
+                // Central Command also appears in the Command department; its own department wins.
+                if (isCentralCommand)
+                    return GhostRoleCategory.CentralCommand;
+
+                isCrew = true;
+            }
+        }
+
+        return isCrew ? GhostRoleCategory.Crew : GhostRoleCategory.Other;
+    }
+    //SS220-ghost-role-categories end
 
     private void OnPlayerAttached(PlayerAttachedEvent message)
     {
@@ -1024,6 +1083,7 @@ public sealed class GhostRoleSystem : EntitySystem
         ghostrolecomp.RoleName = verbText;
         ghostrolecomp.RoleDescription = prototype.Description;
         ghostrolecomp.RoleRules = prototype.Rules;
+        ghostrolecomp.Category = prototype.Category; //SS220-ghost-role-categories
 
         // Dirty(ghostrolecomp);
 

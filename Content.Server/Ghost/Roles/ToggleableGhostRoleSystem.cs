@@ -66,6 +66,7 @@ public sealed class ToggleableGhostRoleSystem : EntitySystem
         ghostRole.RoleRules = Loc.GetString(ent.Comp.RoleRules);
         ghostRole.JobProto = ent.Comp.JobProto;
         ghostRole.MindRoles = ent.Comp.MindRoles;
+        ghostRole.Category = ent.Comp.Category; //SS220-ghost-role-categories
     }
 
     private void OnExamined(EntityUid uid, ToggleableGhostRoleComponent component, ExaminedEvent args)

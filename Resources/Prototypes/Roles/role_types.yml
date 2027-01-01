@@ -14,12 +14,14 @@
 
 - type: roleType
   id: SoloAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-solo-antagonist-name
   color: '#d82000'
   symbol: "🗡"
 
 - type: roleType
   id: TeamAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-team-antagonist-name
   color: '#d82000'
   symbol: "⚔"
@@ -44,6 +46,7 @@
 
 - type: roleType
   id: SiliconAntagonist
+  ghostRoleCategory: Antagonist #SS220-ghost-role-categories
   name: role-type-silicon-antagonist-name
   color: '#c832e6'
   symbol: "⛞"

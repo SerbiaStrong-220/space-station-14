@@ -45,6 +45,7 @@
         - id: ClothingHeadHatCargosoft
           amount: 1
     - type: GhostRole
+      category: StationAnimal #SS220-ghost-role-categories
       makeSentient: true
       allowSpeech: true
       allowMovement: true

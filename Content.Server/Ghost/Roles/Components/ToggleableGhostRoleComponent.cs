@@ -1,4 +1,5 @@
 using Content.Shared.Roles;
+using Content.Shared.SS220.GhostRoles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server.Ghost.Roles.Components;
@@ -50,6 +51,14 @@ public sealed partial class ToggleableGhostRoleComponent : Component
     /// </summary>
     [DataField]
     public string RoleRules = string.Empty;
+
+    //SS220-ghost-role-categories begin
+    /// <summary>
+    /// Optional category for the ghost role created by this component.
+    /// </summary>
+    [DataField]
+    public GhostRoleCategory? Category;
+    //SS220-ghost-role-categories end
 
     /// <summary>
     /// A list of mind roles that will be added to the entity's mind

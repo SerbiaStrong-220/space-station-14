@@ -433,6 +433,7 @@
   description: Revolting unless you're french.
   components:
   - type: GhostRole
+    category: Fauna #SS220-ghost-role-categories
     makeSentient: true
     allowSpeech: false
     allowMovement: true
@@ -579,6 +580,7 @@
   suffix: Smite
   components:
   - type: GhostRole
+    category: Fauna #SS220-ghost-role-categories
     mindRoles:
     - MindRoleGhostRoleFreeAgent
   - type: MobStateActions
@@ -598,6 +600,7 @@
   suffix: Speed
   components:
   - type: GhostRole
+    category: Fauna #SS220-ghost-role-categories
     name: ghost-role-information-snailspeed-name
     description: ghost-role-information-snailspeed-description
     rules: ghost-role-information-freeagent-rules
@@ -625,6 +628,7 @@
   name: Snoth
   components:
   - type: GhostRole
+    category: Fauna #SS220-ghost-role-categories
     name: ghost-role-information-snoth-name
     description: ghost-role-information-snoth-description
     rules: ghost-role-information-freeagent-rules

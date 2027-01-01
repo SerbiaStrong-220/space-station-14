@@ -197,6 +197,7 @@
       factions:
       - Passive
     - type: GhostRole
+      category: StationAnimal #SS220-ghost-role-categories
       makeSentient: true
       name: ghost-role-information-emotional-support-scurret-name
       description: ghost-role-information-emotional-support-scurret-description

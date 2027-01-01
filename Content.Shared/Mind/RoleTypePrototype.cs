@@ -1,3 +1,4 @@
+using Content.Shared.SS220.GhostRoles;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Mind;
@@ -32,4 +33,12 @@ public sealed partial class RoleTypePrototype : IPrototype
     /// </summary>
     [DataField]
     public string Symbol = FallbackSymbol;
+
+    //SS220-ghost-role-categories begin
+    /// <summary>
+    /// Default category for ghost roles that use this role type.
+    /// </summary>
+    [DataField]
+    public GhostRoleCategory GhostRoleCategory;
+    //SS220-ghost-role-categories end
 }

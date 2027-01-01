@@ -13,6 +13,7 @@
   description: Looks like a watermelon with distinct dog features.
   components:
   - type: GhostRole
+    category: StationAnimal
     prob: 0.25
     makeSentient: true
     allowSpeech: true

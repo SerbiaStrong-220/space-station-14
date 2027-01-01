@@ -6,6 +6,7 @@
   description: A menacing purple snake from Kepler-283c.
   components:
     - type: GhostRole
+      category: Fauna
       makeSentient: true
       name: ghost-role-information-space-adder-name
       description: ghost-role-information-space-adder-description
@@ -22,6 +23,7 @@
   description: A menacing purple snake from Kepler-283c.
   components:
     - type: GhostRole
+      category: Fauna
       makeSentient: true
       name: ghost-role-information-small-space-adder-name
       description: ghost-role-information-space-adder-description

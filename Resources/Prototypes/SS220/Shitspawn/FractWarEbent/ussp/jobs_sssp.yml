@@ -248,6 +248,7 @@
   - type: Loadout
     prototypes: [ EbentUSSPCorpsmanGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Полевой медик СССП
   - type: GhostTakeoverAvailable
@@ -428,6 +429,7 @@
   - type: Loadout
     prototypes: [ EbentUSSPTrooperGear ]
   - type: GhostRole
+    category: Event
     makeSentient: true
     name: Красноармеец
   - type: GhostTakeoverAvailable

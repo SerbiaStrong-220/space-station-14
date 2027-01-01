@@ -3,6 +3,7 @@
   id: EncryptionKeysPersonalAI
   components:
   - type: ToggleableGhostRole
+    category: Crew
     examineTextMindPresent: pai-system-pai-installed
     examineTextMindSearching: pai-system-still-searching
     examineTextNoMind: pai-system-off

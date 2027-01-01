@@ -209,6 +209,7 @@
     graph: HonkBot
     node: bot
   - type: GhostRole
+    category: Crew #SS220-ghost-role-categories
     makeSentient: true
     name: ghost-role-information-honkbot-name
     description: ghost-role-information-honkbot-description
@@ -251,6 +252,7 @@
     graph: JonkBot
     node: bot
   - type: GhostRole
+    category: Crew #SS220-ghost-role-categories
     makeSentient: true
     name: ghost-role-information-jonkbot-name
     description: ghost-role-information-jonkbot-description
@@ -393,6 +395,7 @@
     graph: MimeBot
     node: bot
   - type: GhostRole
+    category: Crew #SS220-ghost-role-categories
     makeSentient: true
     name: ghost-role-information-mimebot-name
     description: ghost-role-information-mimebot-description
@@ -433,6 +436,7 @@
       movement:
         state: supplybot
   - type: GhostRole
+    category: Crew #SS220-ghost-role-categories
     makeSentient: true
     name: ghost-role-information-supplybot-name
     description: ghost-role-information-supplybot-description

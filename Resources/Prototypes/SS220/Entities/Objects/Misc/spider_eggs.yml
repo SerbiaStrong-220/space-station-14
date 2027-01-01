@@ -75,6 +75,7 @@
       - id: MobSpiderDrone
         amount: 1
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: false
     allowMovement: false
@@ -98,6 +99,7 @@
       - id: MobSpiderHunter
         amount: 1
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: false
     allowMovement: false
@@ -121,6 +123,7 @@
       - id: MobSpiderGhost
         amount: 1
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: false
     allowMovement: false
@@ -144,6 +147,7 @@
       - id: MobSpiderShooter
         amount: 1
   - type: GhostRole #Ghost role
+    category: Antagonist
     makeSentient: true
     allowSpeech: false
     allowMovement: false

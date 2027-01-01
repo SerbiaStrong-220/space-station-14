@@ -60,6 +60,7 @@
     factions:
     - Syndicate
   - type: GhostRole
+    category: Event
     name: (Ивент) Агент Синдиката
   - type: GhostTakeoverAvailable
 #### AGENT END ####
@@ -130,6 +131,7 @@
     factions:
     - Syndicate
   - type: GhostRole
+    category: Event
     name: (Ивент) Командир Синдиката
   - type: GhostTakeoverAvailable
 #### LEADER END ####
@@ -199,6 +201,7 @@
     factions:
     - Syndicate
   - type: GhostRole
+    category: Event
     name: (Ивент) Штурмовик Синдиката
   - type: GhostTakeoverAvailable
 #### OPERATIVE END ####
@@ -288,6 +291,7 @@
     factions:
     - Syndicate
   - type: GhostRole
+    category: Event
     name: (Ивент) Техник Синдиката
   - type: GhostTakeoverAvailable
 #### ENGINEER END ####
@@ -354,6 +358,7 @@
     factions:
     - Syndicate
   - type: GhostRole
+    category: Event
     name: (Ивент) Медик Синдиката
   - type: GhostTakeoverAvailable
 #### MEDIC END ####

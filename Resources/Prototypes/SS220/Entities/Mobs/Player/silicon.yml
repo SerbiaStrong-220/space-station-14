@@ -186,6 +186,7 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
   - type: GhostRole
+    category: Crew
     name: ghost-role-information-clownmime-cyborg-name
     description: ghost-role-information-clownmime-cyborg-description
     rules: ghost-role-information-silicon-rules

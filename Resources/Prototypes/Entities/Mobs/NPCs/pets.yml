@@ -1040,6 +1040,7 @@
       canSpeak: false
   #SS220 languages revive end
   - type: GhostRole
+    category: StationAnimal #SS220-ghost-role-categories
     makeSentient: true
     allowSpeech: true
     allowMovement: true
@@ -1219,6 +1220,7 @@
     - DoorBumpOpener
     - FootstepSound
   - type: GhostRole
+    category: StationAnimal #SS220-ghost-role-categories
     prob: 0.25
     name: ghost-role-information-willow-name
     description: ghost-role-information-willow-description
@@ -1323,6 +1325,7 @@
   - type: MobPrice
     price: 3000 # it is a truly valuable creature
   - type: GhostRole
+    category: StationAnimal #SS220-ghost-role-categories
     name: ghost-role-information-smile-name
     description: ghost-role-information-smile-description
     rules: ghost-role-information-nonantagonist-rules
@@ -1339,6 +1342,7 @@
   description: A prominent representative of monkeys with unlimited access to alcohol.
   components:
   - type: GhostRole
+    category: StationAnimal #SS220-ghost-role-categories
     prob: 1
     makeSentient: true
     allowSpeech: true
@@ -1395,6 +1399,7 @@
   components:
   #ss220 tropico available for ghost role start
   - type: GhostRole
+    category: StationAnimal
     prob: 1
     makeSentient: true
     allowSpeech: true

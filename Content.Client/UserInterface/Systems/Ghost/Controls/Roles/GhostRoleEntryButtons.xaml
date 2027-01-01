@@ -7,6 +7,13 @@
             StyleClasses="OpenRight"
             HorizontalExpand="True"
             SizeFlagsStretchRatio="3"/>
+    <!--SS220-ghost-role-categories begin-->
+    <Button Name="RulesButton"
+            Access="Public"
+            Text="{Loc 'ghost-roles-window-rules-button'}"
+            StyleClasses="OpenBoth"
+            HorizontalExpand="True"/>
+    <!--SS220-ghost-role-categories end-->
     <Button Name="FollowButton"
             Access="Public"
             Text="{Loc 'ghost-roles-window-follow-role-button'}"

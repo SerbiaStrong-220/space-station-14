@@ -1,0 +1,12 @@
+ghost-roles-window-category-all = Все
+ghost-roles-window-category-antagonist = Антагонисты
+ghost-roles-window-category-fauna = Фауна
+ghost-roles-window-category-station-animal = Животные (станционные)
+ghost-roles-window-category-crew = Экипаж
+ghost-roles-window-category-central-command = Центральное Командование
+ghost-roles-window-category-event = Ивентовые
+ghost-roles-window-category-other = Иное
+ghost-roles-window-search = Поиск по названию и описанию
+ghost-roles-window-no-matching-roles = Нет подходящих ролей призраков.
+ghost-roles-window-rules-button = Правила
+ghost-roles-window-rules-title = Правила роли

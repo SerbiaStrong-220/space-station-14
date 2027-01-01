@@ -104,6 +104,7 @@
   suffix: GhostRole
   components:
   - type: GhostRole
+    category: Fauna
     makeSentient: true
     name: ghost-role-information-giant-fly-name
     description: ghost-role-information-giant-fly-description

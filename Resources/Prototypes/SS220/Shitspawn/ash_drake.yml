@@ -21,6 +21,7 @@
       - ReagentId: Blood
         Quantity: 1500
   - type: GhostRole
+    category: Event
     allowMovement: true
     allowSpeech: true
     makeSentient: true

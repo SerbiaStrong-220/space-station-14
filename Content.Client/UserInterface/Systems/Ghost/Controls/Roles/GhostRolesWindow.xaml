@@ -1,17 +1,39 @@
 <DefaultWindow xmlns="https://spacestation14.io"
             Title="{Loc 'ghost-roles-window-title'}"
             MinSize="490 400"
-            SetSize="490 500">
-    <Label Name="NoRolesMessage"
-           Text="{Loc 'ghost-roles-window-no-roles-available-label'}"
-           VerticalAlignment="Top" />
-    <ScrollContainer VerticalExpand="True"
-                     HScrollEnabled="False"
-                     Name="EntryScrollContainer"> <!-- SS220 FIX GHOST ROLE MENU -->
-        <BoxContainer Orientation="Vertical"
-                      Name="EntryContainer"
-                      VerticalExpand="True">
-            <!-- Ghost role entries are added here by code -->
-        </BoxContainer>
-    </ScrollContainer>
+            SetSize="1000 500"> <!--SS220-ghost-role-categories-->
+    <!--SS220-ghost-role-categories begin-->
+    <BoxContainer Orientation="Vertical" VerticalExpand="True">
+        <LineEdit Name="SearchBar"
+                  PlaceHolder="{Loc 'ghost-roles-window-search'}"
+                  HorizontalExpand="True" />
+        <TabContainer Name="CategoryTabs" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical">
+                <BoxContainer Name="RoleList" Orientation="Vertical" VerticalExpand="True">
+                    <!--SS220-ghost-role-categories end-->
+                    <Label Name="NoRolesMessage"
+                           Text="{Loc 'ghost-roles-window-no-roles-available-label'}"
+                           VerticalAlignment="Top" />
+                    <ScrollContainer VerticalExpand="True"
+                                     HScrollEnabled="False"
+                                     Name="EntryScrollContainer"> <!-- SS220 FIX GHOST ROLE MENU -->
+                        <BoxContainer Orientation="Vertical"
+                                      Name="EntryContainer"
+                                      VerticalExpand="True">
+                            <!-- Ghost role entries are added here by code -->
+                        </BoxContainer>
+                    </ScrollContainer>
+                    <!--SS220-ghost-role-categories begin-->
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+            <BoxContainer Orientation="Vertical"/>
+        </TabContainer>
+    </BoxContainer>
+    <!--SS220-ghost-role-categories end-->
 </DefaultWindow>

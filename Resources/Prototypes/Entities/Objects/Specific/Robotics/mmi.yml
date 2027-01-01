@@ -88,6 +88,7 @@
     - type: Input
       context: human
     - type: ToggleableGhostRole
+      category: Crew #SS220-ghost-role-categories
       examineTextMindPresent: positronic-brain-installed
       examineTextMindSearching: positronic-brain-still-searching
       examineTextNoMind: positronic-brain-off

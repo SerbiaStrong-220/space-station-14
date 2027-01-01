@@ -39,6 +39,7 @@
     - DoorBumpOpener
     - FootstepSound
   - type: GhostRole
+    category: StationAnimal
     makeSentient: true
     allowSpeech: true
     allowMovement: true

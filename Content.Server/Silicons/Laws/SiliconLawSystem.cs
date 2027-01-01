@@ -3,6 +3,7 @@ using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;
 using Content.Server.Ghost.Roles.Components;
+using Content.Shared.SS220.GhostRoles;
 using Content.Server.Station.Systems;
 using Content.Shared.Administration;
 using Content.Shared.Chat;
@@ -223,6 +224,7 @@ public sealed partial class SiliconLawSystem : SharedSiliconLawSystem // SS220 r
             ghostRole.RoleName = Loc.GetString("roles-antag-subverted-silicon-name");
             ghostRole.RoleDescription = Loc.GetString("roles-antag-subverted-silicon-name");
             ghostRole.RoleRules = Loc.GetString("roles-antag-subverted-silicon-objective");
+            ghostRole.Category = GhostRoleCategory.Antagonist; //SS220-ghost-role-categories
         }
 
         base.EnsureSubvertedSiliconRole(mindId);

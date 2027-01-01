@@ -1,5 +1,6 @@
 using Content.Shared.Eui;
 using Content.Shared.Roles;
+using Content.Shared.SS220.GhostRoles;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -12,6 +13,7 @@ namespace Content.Shared.Ghost.Roles
         public string Name { get; set; }
         public string Description { get; set; }
         public string Rules { get; set; }
+        public GhostRoleCategory Category { get; set; } //SS220-ghost-role-categories
 
         /// <summary>
         /// A list of all antag and job prototype IDs of the ghost role and its mind role(s).
