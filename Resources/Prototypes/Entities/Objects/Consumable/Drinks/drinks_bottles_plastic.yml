@@ -74,6 +74,8 @@
     maxFillLevels: 7
     inHandsMaxFillLevels: 2
     inHandsFillBaseName: -fill-
+    ignoreLocationSprite:
+    - middle
     #SS220-WaterBottle Resprite-end
   - type: Label
     currentLabel: reagent-name-water
