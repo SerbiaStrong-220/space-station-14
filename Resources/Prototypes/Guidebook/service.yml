@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Service
   name: guide-entry-service
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ServiceWorker
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/Service.xml"
   filterEnabled: True
   children:
@@ -12,20 +17,40 @@
 - type: guideEntry
   id: Bartender
   name: guide-entry-bartender
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Bartender
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/Bartender.xml"
   filterEnabled: True
 
 - type: guideEntry
   id: Botany
   name: guide-entry-botany
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Botanist
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/Botany.xml"
 
 - type: guideEntry
   id: Chef
   name: guide-entry-chef
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Chef
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/Chef.xml"
 
 - type: guideEntry
   id: Janitorial
   name: guide-entry-janitorial
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Janitor
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Service/Janitorial.xml"

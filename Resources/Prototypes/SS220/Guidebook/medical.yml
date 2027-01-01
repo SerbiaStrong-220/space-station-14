@@ -1,9 +1,15 @@
 - type: guideEntry
   id: Surgery
   name: guide-name-surgery
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: SeniorPhysician
   text: "/ServerInfo/SS220/Guidebook/Medical/surgery.xml"
 
 - type: guideEntry
   id: Pathology
   name: guide-name-pathology
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Virologist
   text: "/ServerInfo/SS220/Guidebook/Medical/pathology.xml"

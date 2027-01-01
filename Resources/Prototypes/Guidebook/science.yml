@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Science
   name: guide-entry-science
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ResearchDirector
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/Science.xml"
   children:
   - Technologies
@@ -11,12 +16,22 @@
 - type: guideEntry
   id: Technologies
   name: guide-entry-technologies
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/research_disciplines.rsi
+    state: experimental
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/Technologies.xml"
   filterEnabled: True
 
 - type: guideEntry
   id: AnomalousResearch
   name: guide-entry-anomalous-research
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Scientist
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/AnomalousResearch.xml"
   children:
   - APE
@@ -35,6 +50,11 @@
 - type: guideEntry
   id: Xenoarchaeology
   name: guide-entry-xenoarchaeology
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: SeniorResearcher
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/Xenoarchaeology.xml"
   children:
     - AnalysisConsole
@@ -53,6 +73,11 @@
 - type: guideEntry
   id: Robotics
   name: guide-entry-robotics
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Roboticist
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/Robotics.xml"
   children:
   - Cyborgs
@@ -60,4 +85,9 @@
 - type: guideEntry
   id: Cyborgs
   name: guide-entry-cyborgs
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Borg
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Science/Cyborgs.xml"

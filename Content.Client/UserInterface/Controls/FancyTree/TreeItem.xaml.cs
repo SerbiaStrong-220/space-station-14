@@ -63,6 +63,7 @@ public sealed partial class TreeItem : PanelContainer
         Body.Visible = Expanded && Body.ChildCount > 0;
         UpdateIcon();
         Tree.QueueRowStyleUpdate();
+        Tree.NotifyItemExpandedChanged(this); //SS220-guidebook-redesign
     }
 
     public void SetSelected(bool value)
@@ -81,12 +82,19 @@ public sealed partial class TreeItem : PanelContainer
 
     public void UpdateIcon()
     {
+        //SS220-guidebook-redesign begin
         if (Body.ChildCount == 0)
-            FoldIcon.Texture = Tree.IconNoChildren;
+        {
+            FoldIcon.Texture = Tree.ShowLeafFoldIcon ? Tree.IconNoChildren : null;
+            FoldIcon.Visible = Tree.ShowLeafFoldIcon && (FoldIcon.Texture != null || !Tree.HideEmptyIcon);
+        }
         else
+        {
             FoldIcon.Texture = Expanded ? Tree.IconExpanded : Tree.IconCollapsed;
+            FoldIcon.Visible = FoldIcon.Texture != null || !Tree.HideEmptyIcon;
+        }
+        //SS220-guidebook-redesign end
 
         FoldIcon.Modulate = Tree.IconColor;
-        FoldIcon.Visible = FoldIcon.Texture != null || !Tree.HideEmptyIcon;
     }
 }

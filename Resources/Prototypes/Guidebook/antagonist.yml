@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Antagonists
   name: guide-entry-antagonists
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Syndicate
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Antagonists.xml"
   children:
   - Traitors
@@ -18,21 +23,41 @@
 - type: guideEntry
   id: Traitors
   name: guide-entry-traitors
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Syndicate
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Traitors.xml"
 
 - type: guideEntry
   id: NuclearOperatives
   name: guide-entry-nuclear-operatives
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: SyndicateOperative
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Nuclear Operatives.xml"
 
 - type: guideEntry
   id: Zombies
   name: guide-entry-zombies
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Zombie
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Zombies.xml"
 
 - type: guideEntry
   id: Revolutionaries
   name: guide-entry-revolutionaries
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: HeadRevolutionary
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Revolutionaries.xml"
 
 - type: guideEntry
@@ -43,19 +68,39 @@
 - type: guideEntry
   id: SpaceNinja
   name: guide-entry-space-ninja
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Ninja
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/SpaceNinja.xml"
 
 - type: guideEntry
   id: Thieves
   name: guide-entry-thieves
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: NoId
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Thieves.xml"
 
 - type: guideEntry
   id: Wizard
   name: guide-entry-wizard
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Wizard
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Wizard.xml"
 
 - type: guideEntry
   id: Xenoborgs
   name: guide-entry-xenoborgs
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Borg
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Antagonist/Xenoborgs.xml"

@@ -30,6 +30,7 @@ public sealed partial class FancyTree : Control
     public readonly List<TreeItem> Items = new();
 
     public event Action<TreeItem?>? OnSelectedItemChanged;
+    public event Action<TreeItem>? OnItemExpandedChanged; //SS220-guidebook-redesign
 
     public int? SelectedIndex { get; private set; }
 
@@ -84,6 +85,7 @@ public sealed partial class FancyTree : Control
     ///     clicking on it a second time.
     /// </summary>
     public bool AutoExpand = true;
+    public bool ShowLeafFoldIcon = true; //SS220-guidebook-redesign
 
     public FancyTree()
     {
@@ -245,6 +247,13 @@ public sealed partial class FancyTree : Control
     {
         _rowStyleUpdateQueued = true;
     }
+
+    //SS220-guidebook-redesign begin
+    internal void NotifyItemExpandedChanged(TreeItem item)
+    {
+        OnItemExpandedChanged?.Invoke(item);
+    }
+    //SS220-guidebook-redesign end
 
     protected override void FrameUpdate(FrameEventArgs args)
     {

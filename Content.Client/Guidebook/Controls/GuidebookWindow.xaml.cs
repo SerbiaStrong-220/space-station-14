@@ -45,6 +45,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         // SS220 add pin button begin
         PinUISystem.AddPinButtonBeforeTarget(this, CloseButton);
         // SS220 add pin button end
+
+        InitializeSS220(); //SS220-guidebook-redesign
     }
 
     public void HandleClick(string link)
@@ -52,13 +54,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         if (!_entries.TryGetValue(link, out var entry))
             return;
 
-        if (Tree.TryGetIndexFromMetadata(entry, out var index))
-        {
-            Tree.ExpandParentEntries(index.Value);
-            Tree.SetSelectedIndex(index);
-        }
-        else
-            ShowGuide(entry);
+        //SS220-guidebook-redesign begin
+        SelectEntry(entry);
+        //SS220-guidebook-redesign end
     }
 
     public void HandleAnchor(IPrototypeLinkControl prototypeLinkControl)
@@ -95,13 +93,15 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     private void OnSelectionChanged(TreeItem? item)
     {
+        //SS220-guidebook-redesign begin
+        if (_suppressSelectionShow)
+            return;
+        //SS220-guidebook-redesign end
+
         if (item != null && item.Metadata is GuideEntry entry)
         {
             ShowGuide(entry);
-
-            var isRulesEntry = entry.RuleEntry;
-            ReturnContainer.Visible = isRulesEntry;
-            HomeButton.OnPressed += _ => ShowGuide(entry);
+            //SS220-guidebook-redesign: ReturnContainer and HomeButton are managed centrally in GuidebookWindow.SS220.cs
         }
         else
             ClearSelectedGuide();
@@ -117,6 +117,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     private void ShowGuide(GuideEntry entry)
     {
+        OnBeforeEntryShownSS220(entry); //SS220-guidebook-redesign
         Scroll.SetScrollValue(default);
         Placeholder.Visible = false;
         EntryContainer.Visible = true;
@@ -134,6 +135,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         }
 
         LastEntry = entry.Id;
+        OnAfterGuideShownSS220(entry); //SS220-guidebook-redesign
 
         var (linkableControls, linkControls) = GetLinkableControlsAndLinks(EntryContainer);
 
@@ -176,11 +178,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             Split.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
         }
 
-        if (selected != null)
+        //SS220-guidebook-redesign begin
+        OnGuidesUpdatedSS220();
+
+        if (selected != null && _entries.TryGetValue(selected.Value, out var selectedEntry))
         {
-            var item = Tree.Items.FirstOrDefault(x => x.Metadata is GuideEntry entry && entry.Id == selected);
-            Tree.SetSelectedIndex(item?.Index);
+            SelectEntryWithoutHistorySS220(selectedEntry);
         }
+        //SS220-guidebook-redesign end
     }
 
     private IEnumerable<GuideEntry> GetSortedEntries(List<ProtoId<GuideEntryPrototype>>? rootEntries)
@@ -243,6 +248,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         item.Metadata = entry;
         var name = Loc.GetString(entry.Name);
         item.Label.Text = name;
+        ApplyEntryIconSS220(item, entry); //SS220-guidebook-redesign
 
         foreach (var child in entry.Children)
         {
@@ -254,17 +260,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     private void HandleFilter()
     {
-        var emptySearch = SearchBar.Text.Trim().Length == 0;
-
-        if (Tree.SelectedItem != null && Tree.SelectedItem.Metadata is GuideEntry entry && entry.FilterEnabled)
-        {
-            var foundElements = EntryContainer.GetSearchableControls();
-
-            foreach (var element in foundElements)
-            {
-                element.SetHiddenState(true, SearchBar.Text.Trim());
-            }
-        }
+        //SS220-guidebook-redesign begin
+        HandleFilterSS220();
+        //SS220-guidebook-redesign end
     }
 
     private static (List<IPrototypeRepresentationControl>, List<IPrototypeLinkControl>) GetLinkableControlsAndLinks(Control parent)

@@ -25,6 +25,8 @@ public sealed class ChemistryGuideDataSystem : SharedChemistryGuideDataSystem
 
     private readonly Dictionary<string, List<ReagentSourceData>> _reagentSources = new();
 
+    public int RegistryVersion { get; private set; } //SS220-guidebook-redesign
+
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -47,6 +49,8 @@ public sealed class ChemistryGuideDataSystem : SharedChemistryGuideDataSystem
         {
             Registry[key] = val;
         }
+
+        RegistryVersion++; //SS220-guidebook-redesign
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs? ev)

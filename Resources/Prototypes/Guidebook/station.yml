@@ -2,6 +2,11 @@
   id: SS14
   name: guide-entry-ss14
   priority: 20
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Nanotrasen
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/SpaceStation14.xml"
   children:
   - Jobs
@@ -12,9 +17,19 @@
 - type: guideEntry
   id: Glossary
   name: guide-entry-glossary
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Reporter
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Glossary.xml"
 
 - type: guideEntry
   id: Survival
   name: guide-entry-survival
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/health_icons.rsi
+    state: Fine
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Survival.xml"

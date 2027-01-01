@@ -2,6 +2,9 @@
   id: RulesSS220
   name: guide-entry-rules
   ruleEntry: true
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Admin
   text: "/ServerInfo/SS220/Guidebook/ServerRules/RulesSS220.xml"
   children:
   - RulesSS220C0

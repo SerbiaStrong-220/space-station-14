@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Jobs
   name: guide-entry-jobs
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: HeadOfPersonnel
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Jobs.xml"
   children:
   - Service

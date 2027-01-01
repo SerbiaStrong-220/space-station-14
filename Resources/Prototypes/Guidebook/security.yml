@@ -1,6 +1,11 @@
 - type: guideEntry
   id: Security
   name: guide-entry-security
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: HeadOfSecurity
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Security/Security.xml"
   children:
   - Forensics
@@ -13,16 +18,31 @@
 - type: guideEntry
   id: Forensics
   name: guide-entry-forensics
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Detective
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Security/Forensics.xml"
 
 - type: guideEntry
   id: Defusal
   name: guide-entry-defusal
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: SecurityOfficer
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Security/Defusal.xml"
 
 - type: guideEntry
   id: CriminalRecords
   name: guide-entry-criminal-records
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/security_icons.rsi
+    state: hud_wanted
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Security/CriminalRecords.xml"
 
 # SS220 Changes Space Law in the Guidebook BEGIN

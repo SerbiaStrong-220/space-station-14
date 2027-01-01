@@ -1,4 +1,9 @@
 - type: guideEntry
   id: Command
   name: guide-entry-command
+  #SS220-guidebook-redesign begin
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Captain
+  #SS220-guidebook-redesign end
   text: "/ServerInfo/Guidebook/Command.xml"
