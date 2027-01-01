@@ -39,7 +39,7 @@
         steps:
         - tag: UtilityBelt
           icon:
-            sprite: Clothing/Belt/utility.rsi
+            sprite: SS220/Clothing/Belt/utility.rsi # SS220-port-job-belts-resprite
             state: icon
           name: construction-graph-tag-utility-belt
         - material: Cable

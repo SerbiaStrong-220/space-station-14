@@ -255,7 +255,7 @@
   id: ChiefEngineerToolBelt
   name: steal-target-groups-belt-ce
   sprite:
-    sprite: Clothing/Belt/ce.rsi
+    sprite: SS220/Clothing/Belt/ce.rsi # SS220-port-job-belts-resprite
     state: icon
 
 - type: stealTargetGroup
