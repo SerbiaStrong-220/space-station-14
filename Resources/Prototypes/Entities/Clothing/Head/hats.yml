@@ -372,9 +372,9 @@
   description: A brown fedora.
   components:
   - type: Sprite
-    sprite: SS220/Clothing/Head/Hats/brownfedora.rsi # SS220-port-fedora-resprites
+    sprite: Clothing/Head/Hats/brownfedora.rsi
   - type: Clothing
-    sprite: SS220/Clothing/Head/Hats/brownfedora.rsi # SS220-port-fedora-resprites
+    sprite: Clothing/Head/Hats/brownfedora.rsi
   - type: Tag
     tags:
     - PetWearable
