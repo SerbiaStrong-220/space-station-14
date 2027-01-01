@@ -11,6 +11,7 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
+using Content.Shared.SS220.Clothing;
 using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
 using Content.Shared.Whitelist;
@@ -500,6 +501,17 @@ public abstract partial class InventorySystem
         {
             if (slotDef != slotDefinition && slotDef.DependsOn == slotDefinition.Name)
             {
+                //SS220-modsuit-part-1-replace begin
+                // A compatible garment may already have been restored during GotUnequippedEvent.
+                if (slotDef.SlotFlags == SlotFlags.SUITSTORAGE
+                    && slotContainer.ContainedEntity != null
+                    && TryComp<AttachedClothingComponent>(removedItem.Value, out var attached)
+                    && HasComp<ToggleableClothingReplacementComponent>(attached.AttachedUid)
+                    && TryGetSlotEntity(target, slotDef.Name, out var stored, inventory)
+                    && CanUseDependentSlot(target, slotDef, stored.Value, inventory))
+                    continue;
+                //SS220-modsuit-part-1-replace end
+
                 //this recursive call might be risky
                 TryUnequip(actor, target, slotDef.Name, out _, ref itemsDropped, true, true, predicted, inventory, reparent: reparent);
             }
@@ -530,6 +542,70 @@ public abstract partial class InventorySystem
 
         return true;
     }
+
+    //SS220-modsuit-part-1-replace begin
+    /// <summary>
+    /// Checks the dependency of an already equipped item without requiring the wearer to equip it again.
+    /// Slots without a dependency (including independent suit-storage slots) remain valid.
+    /// </summary>
+    internal bool CanUseDependentSlot(EntityUid wearer, SlotDefinition slot, EntityUid item, InventoryComponent? inventory = null)
+    {
+        if (slot.DependsOn == null)
+            return true;
+
+        if (!TryGetSlotEntity(wearer, slot.DependsOn, out var dependency, inventory))
+            return false;
+
+        if (slot.DependsOnComponents is not { } components)
+            return true;
+
+        foreach (var (_, entry) in components)
+        {
+            if (!HasComp(dependency, entry.Component.GetType()))
+                return false;
+
+            if (TryComp<AllowSuitStorageComponent>(dependency, out var storage) &&
+                _whitelistSystem.IsWhitelistFailOrNull(storage.Whitelist, item))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Mechanically restores a garment displaced by toggleable clothing. The original wearer need not
+    /// be able to interact (e.g. another player removed the carrier), but the slot must still fit.
+    /// </summary>
+    internal bool TryRestoreDisplacedClothing(EntityUid wearer, EntityUid item, string slot)
+    {
+        if (!TryGetSlotContainer(wearer, slot, out var container, out var definition) ||
+            container.ContainedEntity != null ||
+            !TryComp<ClothingComponent>(item, out var clothing) ||
+            !clothing.Slots.HasFlag(definition.SlotFlags) ||
+            _whitelistSystem.IsWhitelistFail(definition.Whitelist, item) ||
+            _whitelistSystem.IsWhitelistPass(definition.Blacklist, item) ||
+            !CanUseDependentSlot(wearer, definition, item))
+        {
+            return false;
+        }
+
+        // A mechanical restoration is not an interaction by the wearer, but target- and item-specific
+        // restrictions (e.g. species restrictions and integrated equipment) must still be respected.
+        var targetAttempt = new IsEquippingTargetAttemptEvent(wearer, wearer, item, definition);
+        RaiseLocalEvent(wearer, targetAttempt, true);
+        if (targetAttempt.Cancelled)
+            return false;
+
+        var itemAttempt = new BeingEquippedAttemptEvent(wearer, wearer, item, definition);
+        RaiseLocalEvent(item, itemAttempt, true);
+        if (itemAttempt.Cancelled)
+            return false;
+
+        return TryEquip(wearer, item, slot, silent: true, force: true, clothing: clothing);
+    }
+    //SS220-modsuit-part-1-replace end
 
     public bool CanUnequip(EntityUid uid, string slot, [NotNullWhen(false)] out string? reason,
         ContainerSlot? containerSlot = null, SlotDefinition? slotDefinition = null,

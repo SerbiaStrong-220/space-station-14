@@ -31,6 +31,12 @@
     damageCoefficient: 0.8
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLightBlueshield
+  - type: ToggleableClothingReplacement
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing-replaced: !type:ContainerSlot {}
+      item_radio: !type:ContainerSlot {}
 
 - type: entity
   parent: ClothingOuterHardsuitBase
@@ -63,6 +69,12 @@
     damageCoefficient: 0.4
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitLightBlueshield
+  - type: ToggleableClothingReplacement
+  - type: ContainerContainer
+    containers:
+      toggleable-clothing: !type:ContainerSlot {}
+      toggleable-clothing-replaced: !type:ContainerSlot {}
+      item_radio: !type:ContainerSlot {}
 
 #Security Pilot Hardsuit
 - type: entity
