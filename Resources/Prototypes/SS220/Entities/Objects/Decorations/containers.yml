@@ -1,0 +1,18 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  id: ShippingContainerAL
+  parent: BaseShippingContainer
+  name: Avensis Legal shipping container
+  description: What's inside, then? Paper? Ink? Or perhaps corporate secrets?
+  components:
+  - type: Sprite
+    sprite: SS220/Objects/Decoration/containers.rsi
+    state: avensislegal
+
+- type: entity
+  id: ShippingContainerALAlt
+  parent: ShippingContainerAL
+  components:
+  - type: Sprite
+    state: avensislegal_alt
