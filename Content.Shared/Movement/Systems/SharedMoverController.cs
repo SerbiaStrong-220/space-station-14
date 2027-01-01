@@ -211,7 +211,9 @@ public abstract partial class SharedMoverController : VirtualController
         }
 
         // SS220-try-to-reduce-idle-computing-cost-begin
-        if (AssertValidWish(mover, MovementSpeedModifierComponent.DefaultBaseWalkSpeed, MovementSpeedModifierComponent.DefaultBaseSprintSpeed) == Vector2.Zero
+        // Sample subtick input once, using the actual movement mode below.
+        var (walkInput, sprintInput) = GetVelocityInput(mover);
+        if (walkInput == Vector2.Zero && sprintInput == Vector2.Zero
             && physicsComponent.LinearVelocity.LengthSquared() < 0.00001f)
         {
             if (calledInParallel) // SS220-optimize-UsedMobMovement-for-concurrent
@@ -221,6 +223,7 @@ public abstract partial class SharedMoverController : VirtualController
             if (physicsComponent.AngularVelocity != 0f)
                 PhysicsSystem.SetAngularVelocity(uid, 0, body: physicsComponent);
 
+            SetWishDir((uid, mover), Vector2.Zero);
             return;
         }
         // SS220-try-to-reduce-idle-computing-cost-end
@@ -284,7 +287,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.WeightlessWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.WeightlessSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = AssertValidWish(mover, walkInput, sprintInput, walkSpeed, sprintSpeed); //SS220-mover-idle-input-optimization
 
             var ev = new CanWeightlessMoveEvent(uid);
             RaiseLocalEvent(uid, ref ev, true);
@@ -322,7 +325,7 @@ public abstract partial class SharedMoverController : VirtualController
             var walkSpeed = moveSpeedComponent?.CurrentWalkSpeed ?? MovementSpeedModifierComponent.DefaultBaseWalkSpeed;
             var sprintSpeed = moveSpeedComponent?.CurrentSprintSpeed ?? MovementSpeedModifierComponent.DefaultBaseSprintSpeed;
 
-            wishDir = AssertValidWish(mover, walkSpeed, sprintSpeed);
+            wishDir = AssertValidWish(mover, walkInput, sprintInput, walkSpeed, sprintSpeed); //SS220-mover-idle-input-optimization
 
             if (wishDir != Vector2.Zero)
             {
@@ -688,10 +691,8 @@ public abstract partial class SharedMoverController : VirtualController
         return sound != null;
     }
 
-    private Vector2 AssertValidWish(InputMoverComponent mover, float walkSpeed, float sprintSpeed)
+    private Vector2 AssertValidWish(InputMoverComponent mover, Vector2 walkDir, Vector2 sprintDir, float walkSpeed, float sprintSpeed) //SS220-mover-idle-input-optimization
     {
-        var (walkDir, sprintDir) = GetVelocityInput(mover);
-
         var total = walkDir * walkSpeed + sprintDir * sprintSpeed;
 
         var parentRotation = GetParentGridAngle(mover);
