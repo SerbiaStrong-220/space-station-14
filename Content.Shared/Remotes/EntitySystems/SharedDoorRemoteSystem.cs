@@ -38,6 +38,14 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
 
     private void OnDoorRemoteModeChange(Entity<DoorRemoteComponent> ent, ref DoorRemoteModeChangeMessage args)
     {
+        // SS220-port-door-remote-sounds begin
+        if (ent.Comp.Mode == args.Mode)
+        {
+            return;
+        }
+
+        _audio.PlayPredicted(ent.Comp.ModeSwitchSound, ent, args.Actor);
+        // SS220-port-door-remote-sounds end
         ent.Comp.Mode = args.Mode;
         Dirty(ent);
     }
@@ -96,13 +104,19 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
         else if (entity.Comp.RequireTagWhitelist)
             return;
 
+        var actionPerformed = false; // SS220-port-door-remote-sounds
         switch (entity.Comp.Mode)
         {
             case OperatingMode.OpenClose:
+                // SS220-port-door-remote-sounds begin
                 if (_doorSystem.TryToggleDoor(args.Target.Value, doorComp, user: args.User, predicted: true))
+                {
+                    actionPerformed = true;
                     _adminLogger.Add(LogType.Action,
                         LogImpact.Medium,
                         $"{ToPrettyString(args.User):player} used {ToPrettyString(args.Used)} on {ToPrettyString(args.Target.Value)}: {doorComp.State}");
+                }
+                // SS220-port-door-remote-sounds end
                 break;
             case OperatingMode.ToggleBolts:
                 if (TryComp<DoorBoltComponent>(args.Target, out var boltsComp))
@@ -110,6 +124,7 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
                     if (!boltsComp.BoltWireCut)
                     {
                         _doorSystem.SetBoltsDown((args.Target.Value, boltsComp), !boltsComp.BoltsDown, user: args.User, predicted: true);
+                        actionPerformed = true; // SS220-port-door-remote-sounds
                         _adminLogger.Add(LogType.Action,
                             LogImpact.Medium,
                             $"{ToPrettyString(args.User):player} used {ToPrettyString(args.Used)} on {ToPrettyString(args.Target.Value)} to {(boltsComp.BoltsDown ? "" : "un")}bolt it");
@@ -121,6 +136,7 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
                 if (airlockComp != null)
                 {
                     _airlock.SetEmergencyAccess((args.Target.Value, airlockComp), !airlockComp.EmergencyAccess, user: args.User, predicted: true);
+                    actionPerformed = true; // SS220-port-door-remote-sounds
                     _adminLogger.Add(LogType.Action,
                         LogImpact.Medium,
                         $"{ToPrettyString(args.User):player} used {ToPrettyString(args.Used)} on {ToPrettyString(args.Target.Value)} to set emergency access {(airlockComp.EmergencyAccess ? "on" : "off")}");
@@ -131,6 +147,7 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
                 if (TryComp<ElectrifiedComponent>(args.Target, out var eletrifiedComp))
                 {
                     _electrify.SetElectrified((args.Target.Value, eletrifiedComp), !eletrifiedComp.Enabled);
+                    actionPerformed = true; // SS220-port-door-remote-sounds
                     var soundToPlay = eletrifiedComp.Enabled
                         ? eletrifiedComp.AirlockElectrifyEnabled
                         : eletrifiedComp.AirlockElectrifyDisabled;
@@ -145,6 +162,13 @@ public abstract class SharedDoorRemoteSystem : EntitySystem
                 throw new InvalidOperationException(
                     $"{nameof(DoorRemoteComponent)} had invalid mode {entity.Comp.Mode}");
         }
+
+        // SS220-port-door-remote-sounds begin
+        if (actionPerformed)
+        {
+            _audio.PlayPredicted(entity.Comp.ActionSound, entity, args.User);
+        }
+        // SS220-port-door-remote-sounds end
     }
 }
 

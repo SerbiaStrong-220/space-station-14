@@ -1,4 +1,5 @@
 using Robust.Shared.GameStates;
+using Robust.Shared.Audio;
 using Robust.Shared.Utility;
 using Robust.Shared.Serialization;
 using Content.Shared.Tag;
@@ -48,6 +49,16 @@ public sealed partial class DoorRemoteComponent : Component
     /// </summary>
     [DataField]
     public ProtoId<TagPrototype> TargetTag = "DoorRemoteWhitelist";
+
+    // SS220-port-door-remote-sounds begin
+    /// <summary>Sound of changing the selected operating mode.</summary>
+    [DataField]
+    public SoundSpecifier? ModeSwitchSound;
+
+    /// <summary>Sound of a successfully performed remote action.</summary>
+    [DataField]
+    public SoundSpecifier? ActionSound;
+    // SS220-port-door-remote-sounds end
 
     /// <summary>
     /// Client-side only field for checking if StatusControl requires update.

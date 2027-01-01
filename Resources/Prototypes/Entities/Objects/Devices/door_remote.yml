@@ -10,7 +10,21 @@
   - type: Item
     storedRotation: -90
   - type: Access
+  # SS220-port-door-remote-sounds begin
+  - type: EmitSoundOnPickup
+    sound:
+      collection: DoorRemotePickup
+  - type: EmitSoundOnDrop
+    sound:
+      collection: DoorRemoteDrop
+  # SS220-port-door-remote-sounds end
   - type: DoorRemote
+    # SS220-port-door-remote-sounds begin
+    modeSwitchSound:
+      collection: DoorRemoteSwitch
+    actionSound:
+      collection: DoorRemoteAction
+    # SS220-port-door-remote-sounds end
     options:
     - mode: OpenClose
       tooltip: &TextOpenClose door-remote-open-close-text

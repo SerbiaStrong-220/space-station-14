@@ -12,3 +12,23 @@
   license: "CC-BY-SA"
   copyright: "made by grungussuss"
   source: "https://github.com/ss220club/BandaStation/commit/54198986b7f9e769978712c82e40e866658fa8f4"
+
+- files: [door_remote_pick_up1.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93474
+
+- files: [door_remote_drop1.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93474
+
+- files: [door_remote_switch1.ogg, door_remote_switch2.ogg, door_remote_switch3.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93474
+
+- files: [door_remote_action1.ogg, door_remote_action2.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93474
