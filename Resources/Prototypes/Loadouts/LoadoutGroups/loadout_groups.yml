@@ -1463,7 +1463,6 @@
   loadouts:
   - HeadofSecurityCloak
   - HeadofSecurityMantle
-  - SecurityHolster #SS220-HoS-Holster
   - MantleHOSShoulder #ss220 sec loadout update
   - HOSShoulderMantle # SS220 Add Shoulder Mantles
 
@@ -1538,7 +1537,6 @@
   name: loadout-group-security-neck
   minLimit: 0
   loadouts:
-  - SecurityHolster #SS220 holster loadout
   - Headphones #SS220 sec loadout update
   - ProtectGear #ss220 tacsec update
 #SS220 neck loadout end
