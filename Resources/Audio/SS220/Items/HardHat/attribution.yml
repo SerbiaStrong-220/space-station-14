@@ -12,3 +12,8 @@
   license: "CC-BY-SA"
   copyright: "made by grungussuss"
   source: "https://github.com/ss220club/BandaStation/commit/cfb57feeaac35b8bc01247bf2509f54ac80d8279"
+
+- files: [hard_hat_equip1.ogg, hard_hat_equip2.ogg, hard_hat_equip3.ogg]
+  license: CC-BY-SA-3.0
+  copyright: grungussuss
+  source: https://github.com/tgstation/tgstation/pull/93625
