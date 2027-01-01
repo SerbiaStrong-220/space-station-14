@@ -1,0 +1,28 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: listing
+  id: UplinkUnstableTeleporter
+  name: uplink-unstable-teleporter-name
+  description: uplink-unstable-teleporter-desc
+  icon: { sprite: SS220/Objects/Devices/unstable_teleporter.rsi, state: icon }
+  productEntity: UnstableTeleporter
+  discountCategory: rareDiscounts
+  discountDownTo:
+    Telecrystal: 40
+  cost:
+    Telecrystal: 60
+  categories:
+  - UplinkDisruption
+  conditions:
+  - !type:StoreWhitelistCondition
+    blacklist:
+      tags:
+      - NukeOpsUplink
+      - LoneOpsUplink
+  dynamicsPrices:
+    LightDynamic:
+      Telecrystal: 50
+    MediumDynamic:
+      Telecrystal: 60
+    HardDynamic:
+      Telecrystal: 70

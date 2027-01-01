@@ -1,0 +1,12 @@
+// © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+// Silhouette: Made by MixNikita for SS220, resprited by Hvoev
+light_mode unshaded;
+
+void fragment()
+{
+    highp vec4 pixel = zTexture(UV);
+    highp float intensity = max(pixel.r, max(pixel.g, pixel.b));
+    highp float highlight = min(pixel.r, min(pixel.g, pixel.b));
+    COLOR = vec4(intensity, vec2(0.015 * intensity + 0.15 * highlight), pixel.a);
+}
