@@ -235,11 +235,17 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         id = new DoAfterId(args.User, comp.NextId++);
 
         //ss220 add traits start
-        RaiseLocalEvent(args.User, new BeforeDoAfterStartEvent(args, id.Value.Index), true);
+        var beforeStart = new BeforeDoAfterStartEvent(args, id.Value.Index);
+        RaiseLocalEvent(args.User, beforeStart, true);
         args.Delay *= args.DelayModifier;
         //ss220 add traits end
 
-        var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime);
+        //SS220-doafter-trait-optimization begin
+        var doAfter = new DoAfter(id.Value.Index, args, GameTiming.CurTime)
+        {
+            TraitFailureDelay = beforeStart.TraitFailureDelay,
+        };
+        //SS220-doafter-trait-optimization end
 
         //SS220-change-doafter-bar-color-begin
         doAfter.BarColorOverride = args.DelayModifier.CompareTo(_doAfterDelayModifier) switch
@@ -361,6 +367,22 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     }
 
     #endregion
+
+    //SS220-doafter-trait-optimization begin
+    /// <summary>
+    /// Clears pending trait failures when their owning trait is removed from the performer.
+    /// </summary>
+    public void ClearTraitFailures(Entity<DoAfterComponent?> entity)
+    {
+        if (!Resolve(entity, ref entity.Comp, false))
+            return;
+
+        foreach (var doAfter in entity.Comp.DoAfters.Values)
+        {
+            doAfter.TraitFailureDelay = null;
+        }
+    }
+    //SS220-doafter-trait-optimization end
 
     #region Cancellation
     /// <summary>

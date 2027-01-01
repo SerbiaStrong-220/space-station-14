@@ -7,20 +7,10 @@ namespace Content.Shared.SS220.ChangeSpeedDoAfters.Events;
 public record struct BeforeDoAfterCompleteEvent(DoAfterArgs Args, bool Cancel = false);
 
 /// <summary>
-/// This event raised every frameTime on user
+/// Raised when a scheduled trait failure becomes due for an active do-after.
 /// </summary>
-[Serializable, NetSerializable]
-public sealed partial class DoAfterUpdateEvent : EntityEventArgs
-{
-    public TimeSpan StartTime;
-    public ushort Index;
-
-    public DoAfterUpdateEvent(TimeSpan startTime, ushort index)
-    {
-        StartTime = startTime;
-        Index = index;
-    }
-}
+[ByRefEvent]
+public record struct DoAfterTraitFailureEvent(ushort Index, bool Cancel = false);
 
 /// <summary>
 /// This event raised only on start DoAfter
@@ -31,6 +21,10 @@ public sealed partial class BeforeDoAfterStartEvent : EntityEventArgs
     public DoAfterArgs Args;
     public ushort Id;
     public bool ShouldCancel = false;
+
+    /// <summary>Elapsed time at which this attempt fails, if a trait scheduled a failure.</summary>
+    [NonSerialized]
+    public TimeSpan? TraitFailureDelay;
 
     public BeforeDoAfterStartEvent(DoAfterArgs args, ushort id)
     {

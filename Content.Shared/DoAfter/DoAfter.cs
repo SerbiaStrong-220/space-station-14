@@ -61,6 +61,14 @@ public sealed partial class DoAfter
     public Color? BarColorOverride;
     // SS220-changeable-doafter-bar-color-end
 
+    //SS220-doafter-trait-optimization begin
+    /// <summary>
+    /// Server-only elapsed delay for a trait-induced failure of this attempt.
+    /// </summary>
+    [NonSerialized, DataField]
+    public TimeSpan? TraitFailureDelay;
+    //SS220-doafter-trait-optimization end
+
     /// <summary>
     ///     If <see cref="DoAfterArgs.NeedHand"/> is true, this is the hand that was selected when the doafter started.
     /// </summary>
