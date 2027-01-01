@@ -21,6 +21,9 @@ public record struct BeforeTeleportEvent(EntityUid Target);
 [ByRefEvent, Serializable]
 public record struct TeleportRequestEvent(EntityUid Target, EntityUid User)
 {
+    /// <summary>Optional fixed travel distance, bypassing radius modifiers.</summary>
+    public float? FixedDistance;
+
     /// <summary>
     ///     Whether a teleport implementation has successfully handled this request.
     /// </summary>
@@ -66,3 +69,21 @@ public record struct TeleportedEvent(EntityUid Teleporter);
 /// <param name="Cancelled">Whether the teleporter use has been prevented.</param>
 [ByRefEvent, Serializable]
 public record struct TeleportUseAttemptEvent(EntityUid Target, EntityUid User, bool Cancelled = false);
+
+/// <summary>
+/// Collects multiplicative radius modifiers on the teleporter before destination selection.
+/// Fixed-distance requests bypass this event.
+/// </summary>
+[ByRefEvent]
+public struct RefreshTeleportRadiusModifiersEvent(EntityUid target, EntityUid user)
+{
+    public EntityUid Target { get; } = target;
+    public EntityUid User { get; } = user;
+
+    public float RadiusModifier { get; private set; } = 1f;
+
+    public void ModifyRadius(float multiplier)
+    {
+        RadiusModifier *= multiplier;
+    }
+}

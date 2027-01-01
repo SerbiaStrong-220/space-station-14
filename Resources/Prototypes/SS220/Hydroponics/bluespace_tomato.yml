@@ -1,0 +1,112 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: seed
+  id: bluespaceTomato
+  name: seeds-bluespace-tomato-name
+  noun: seeds-noun-seeds
+  displayName: seeds-bluespace-tomato-display-name
+  plantRsi: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
+  packetPrototype: BluespaceTomatoSeeds
+  productPrototypes:
+  - FoodBluespaceTomato
+  harvestRepeat: Repeat
+  lifespan: 25
+  maturation: 8
+  production: 6
+  yield: 2
+  potency: 10
+  waterConsumption: 0.60
+  nutrientConsumption: 0.70
+  idealLight: 8
+  idealHeat: 298
+  splatPrototype: PuddleSplatter
+  chemicals:
+    Nutriment:
+      Min: 1
+      Max: 5
+      PotencyDivisor: 20
+    Vitamin:
+      Min: 1
+      Max: 4
+      PotencyDivisor: 25
+
+- type: entity
+  parent: BlueTomatoSeeds
+  id: BluespaceTomatoSeeds
+  name: packet of bluespace tomato seeds
+  components:
+  - type: Seed
+    seedId: bluespaceTomato
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
+
+- type: entity
+  parent: FoodBlueTomato
+  id: FoodBluespaceTomato
+  name: bluespace tomato
+  description: A tomato that refuses to stay in one place.
+  components:
+  - type: BluespaceTomato
+  - type: IngestedTeleportTrigger
+    distance: 1
+  - type: ThrownHitTeleportTrigger
+    targetWhitelist:
+      components:
+      - MobState
+  - type: RandomTeleportInRadius
+    minRadius: 1
+    radius: 2
+  - type: PotencyBasedTeleportRadiusModifier
+    minPotency: 1
+    maxPotency: 50
+    maxMultiplier: 3.5
+  - type: DeleteTeleporterOnUse
+  - type: SpawnBeforeTeleport
+    spawnPrototype: EffectBluespaceTomatoSparks
+  - type: SpawnAfterTeleport
+    spawnPrototype: EffectBluespaceTomatoSparks
+  - type: Sprite
+    sprite: SS220/Objects/Specific/Hydroponics/bluespace_tomato.rsi
+  - type: Item
+    sprite: Objects/Specific/Hydroponics/blue_tomato.rsi
+  - type: Produce
+    seedId: bluespaceTomato
+  - type: Edible
+    transferAmount: 2
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 24
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 5
+        - ReagentId: Vitamin
+          Quantity: 4
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: JuiceTomato
+        Quantity: 10
+
+- type: entity
+  parent: EffectSparks
+  id: EffectBluespaceTomatoSparks
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TimedDespawn
+    lifetime: 0.6
+  - type: Sprite
+    layers:
+    - shader: unshaded
+      map: ["enum.EffectLayers.Unshaded"]
+      sprite: SS220/Effects/bluespace_sparks.rsi
+      state: sparks
+  - type: PointLight
+    radius: 1.5
+    energy: 2
+    color: "#00b5ff"
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: sparks
+      params:
+        volume: -5

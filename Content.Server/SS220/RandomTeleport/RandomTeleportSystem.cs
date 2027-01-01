@@ -28,7 +28,7 @@ public sealed partial class RandomTeleportSystem : EntitySystem
 
     private void OnTeleportRequest(Entity<RandomTeleportComponent> ent, ref TeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryTeleport(ent, args.Target, args.User))
@@ -39,15 +39,16 @@ public sealed partial class RandomTeleportSystem : EntitySystem
 
     private void OnGhostTeleportRequest(Entity<RandomTeleportComponent> ent, ref GhostTeleportRequestEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || TerminatingOrDeleted(ent) || TerminatingOrDeleted(args.Target))
             return;
 
         if (!TryGetDestination(ent, out var destinationCoordinates))
             return;
 
-        if (!_teleport.TryTeleportGhost(args.Target, destinationCoordinates))
+        if (!destinationCoordinates.IsValid(EntityManager))
             return;
 
+        _teleport.TeleportGhost(args.Target, destinationCoordinates);
         args.Handled = true;
     }
 
@@ -56,8 +57,10 @@ public sealed partial class RandomTeleportSystem : EntitySystem
         if (!TryGetDestination(ent, out var destinationCoordinates))
             return false;
 
-        if (!_teleport.TryTeleport(ent, target, destinationCoordinates))
+        if (!destinationCoordinates.IsValid(EntityManager))
             return false;
+
+        _teleport.Teleport(ent, target, destinationCoordinates);
 
         _adminLogger.Add(LogType.Teleport, $"{ToPrettyString(user):user} used teleporter {ToPrettyString(ent):teleport} and teleported {ToPrettyString(target):target} to random location");
         return true;

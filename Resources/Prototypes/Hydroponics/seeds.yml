@@ -559,6 +559,10 @@
   displayName: seeds-bluetomato-display-name
   plantRsi: Objects/Specific/Hydroponics/blue_tomato.rsi
   packetPrototype: BlueTomatoSeeds
+  #SS220-bluespace-tomato begin
+  mutationPrototypes:
+  - bluespaceTomato
+  #SS220-bluespace-tomato end
   productPrototypes:
     - FoodBlueTomato
   harvestRepeat: Repeat
