@@ -1,0 +1,40 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: alert
+  id: SS220Mana
+  alertViewEntity: SS220ManaAlertSpriteView
+  icons:
+  - sprite: /Textures/SS220/Interface/Alerts/mana_empty.rsi
+    state: empty
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana0
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana1
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana2
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana3
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana4
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana5
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana6
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana7
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana8
+  - sprite: /Textures/SS220/Interface/Alerts/mana.rsi
+    state: mana9
+  name: ss220-alerts-mana-name
+  description: ss220-alerts-mana-desc
+  minSeverity: 0
+  maxSeverity: 10
+
+- type: entity
+  parent: AlertSpriteView
+  id: SS220ManaAlertSpriteView
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    scale: 0.666667, 0.666667

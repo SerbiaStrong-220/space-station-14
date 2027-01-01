@@ -6,6 +6,7 @@
   order:
     - alertType: BloodPoints #SS220 Spider queen antag
     - category: Health
+    - alertType: SS220Mana #SS220-mana
     - category: Stamina
     - alertType: SuitPower
     - category: Internals
