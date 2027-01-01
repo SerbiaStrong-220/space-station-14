@@ -663,6 +663,25 @@ public abstract partial class SharedStationAiSystem : EntitySystem
         }
     }
 
+    //SS220-station-ai-vision-expansion-optimization begin
+    /// <summary>
+    /// Changes the range and refreshes the local expansion index.
+    /// </summary>
+    public bool SetVisionRange(Entity<StationAiVisionComponent> entity, float range)
+    {
+        if (!float.IsFinite(range) || range < 0f)
+            return false;
+
+        if (entity.Comp.Range == range)
+            return false;
+
+        entity.Comp.Range = range;
+        _vision.RefreshExpansionSource(entity);
+        Dirty(entity);
+        return true;
+    }
+    //SS220-station-ai-vision-expansion-optimization end
+
     // SS220 MalfAI begin
     public void SetVisionOverclock(EntityUid uid, StationAiVisionComponent comp, float range)
     {
@@ -671,8 +690,9 @@ public abstract partial class SharedStationAiSystem : EntitySystem
 
         comp.NeedsPower = false;
         comp.Occluded = false;
-        if (range > comp.Range)
-            comp.Range = range;
+        if (range > comp.Range && SetVisionRange((uid, comp), range))
+            return;
+        _vision.RefreshExpansionSource((uid, comp));
         Dirty(uid, comp);
     }
     // SS220 MalfAI end
