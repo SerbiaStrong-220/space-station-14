@@ -36,7 +36,9 @@ jobs:
       uses: actions/checkout@v4.2.2
       with:
         ref: ${{ github.sha }}
-        sparse-checkout: .github/scripts
+        sparse-checkout: |
+          .github/scripts
+          ToolsSS220/DiscordChangelog
         persist-credentials: false
 
     - name: Apply PR metadata labels
@@ -46,12 +48,3 @@ jobs:
         script: |
           const { updateLabels } = require('./.github/scripts/pr-labels.cjs');
           await updateLabels(github, context, core);
-
-  changelog:
-    needs: labeler
-    if: ${{ !cancelled() && needs.labeler.result != 'skipped' }}
-    permissions:
-      contents: read
-      issues: write
-      pull-requests: write
-    uses: ./.github/workflows/labeler-changelog.yml

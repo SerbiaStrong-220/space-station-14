@@ -3,9 +3,20 @@
 const { NEEDS_REVIEW, AWAITING_CHANGES, READY_TO_MERGE, requirementsComplete,
   checklistCompleted, reviewStatus } = require('./pr-review-readiness.cjs');
 
+const { readChangelog, MISSING_CHANGELOG } = require('../../ToolsSS220/DiscordChangelog/changelog.cjs');
+
 const SIZE_LABELS = ['Size: XS', 'Size: S', 'Size: M', 'Size: L', 'Size: XL'];
 const STATUS_LABELS = [NEEDS_REVIEW, AWAITING_CHANGES, READY_TO_MERGE];
 const AI_LABEL = 'AI-Assisted';
+const CL_VALID = 'CL: Valid';
+const CL_INVALID = 'CL: Invalid';
+const CL_EXEMPT = 'CL: Not Required';
+const CL_LABELS = [CL_VALID, CL_INVALID, CL_EXEMPT];
+const CL_DEFINITIONS = {
+  [CL_VALID]: { color: '2DA44E', description: 'Список изменений соответствует формату публикации.' },
+  [CL_INVALID]: { color: 'CF222E', description: 'Список изменений отсутствует или содержит ошибки формата.' },
+  [CL_EXEMPT]: { color: '6E7781', description: 'Мейнтейнер разрешил отсутствие списка изменений.' }
+};
 const CODE = 'Changes: C#';
 const NO_CODE = 'Changes: No C#';
 const TYPE_LABELS = {
@@ -51,7 +62,16 @@ function declaresAi(pr) {
   return /^\s*- \[[xX]\] При подготовке этого PR использовался ИИ\.\s*$/m.test(pr.body ?? '');
 }
 
-function planLabels(pr, code, status) {
+function changelogStatus(pr) {
+  const title = '#' + pr.number + ': ' + pr.title;
+  const { problem } = readChangelog(pr.body, pr.user.login, title);
+  const exempt = pr.labels.some(label => label.name === CL_EXEMPT);
+
+  if (problem === MISSING_CHANGELOG && exempt) return { desired: CL_EXEMPT, problem };
+  return { desired: problem ? CL_INVALID : CL_VALID, problem };
+}
+
+function planLabels(pr, code, status, changelog = null) {
   const current = new Set(pr.labels.map(label => label.name));
   const add = new Set();
   const remove = new Set();
@@ -81,14 +101,15 @@ function planLabels(pr, code, status) {
   }
 
   if (status) exclusive(STATUS_LABELS, status);
+  if (changelog) exclusive(CL_LABELS, changelog);
 
   return { add: [...add], remove: [...remove] };
 }
 
 async function ensureLabel(github, repo, name) {
-  const definition = name === AI_LABEL
+  const definition = CL_DEFINITIONS[name] ?? (name === AI_LABEL
     ? { color: 'a371f7', description: 'При подготовке PR использовался ИИ.' }
-    : { color: 'ededed' };
+    : { color: 'ededed' });
   try {
     await github.rest.issues.getLabel({ ...repo, name });
   } catch (error) {
@@ -189,9 +210,22 @@ async function updateLabels(github, context, core) {
     core.warning('Unable to verify review status; status labels were left unchanged.');
   }
 
-  const plan = planLabels(pr, code, status);
+  let changelog = null;
+  let changelogError;
+  try {
+    changelog = changelogStatus(pr);
+    if (changelog.desired === CL_INVALID) core.warning(changelog.problem);
+    else core.info('Changelog status: ' + changelog.desired);
+  } catch (error) {
+    changelogError = error;
+    core.warning('Unable to validate changelog; CL labels were left unchanged.');
+  }
+
+  const plan = planLabels(pr, code, status, changelog?.desired);
   for (const name of plan.add) {
-    if (SIZE_LABELS.includes(name) || name === AI_LABEL) await ensureLabel(github, repo, name);
+    if (SIZE_LABELS.includes(name) || CL_LABELS.includes(name) || name === AI_LABEL) {
+      await ensureLabel(github, repo, name);
+    }
   }
 
   // Apply new labels first so Awaiting blocks assignment before Needs Review is removed.
@@ -207,6 +241,7 @@ async function updateLabels(github, context, core) {
   core.info('PR labels: +' + plan.add.join(', ') + ' / -' + plan.remove.join(', '));
   if (listingError) throw listingError;
   if (statusError) throw statusError;
+  if (changelogError) throw changelogError;
 }
 
-module.exports = { sizeLabel, declaredTypes, codeChanges, planLabels, determineStatus, updateLabels };
+module.exports = { sizeLabel, declaredTypes, codeChanges, changelogStatus, planLabels, determineStatus, updateLabels };
