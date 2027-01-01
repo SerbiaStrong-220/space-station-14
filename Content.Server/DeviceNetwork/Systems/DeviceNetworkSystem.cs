@@ -112,6 +112,18 @@ namespace Content.Server.DeviceNetwork.Systems
                 device.ReceiveFrequency = receive.Frequency;
             }
 
+            //SS220-ai-robotics begin
+            var ids = device.AdditionalBroadcastFrequencyIds;
+            if (ids.Length > 0)
+            {
+                device.AdditionalBroadcastFrequencies = new uint[ids.Length];
+                for (var i = 0; i < ids.Length; i++)
+                {
+                    device.AdditionalBroadcastFrequencies[i] = _protoMan.Index(ids[i]).Frequency;
+                }
+            }
+            //SS220-ai-robotics end
+
             if (device.TransmitFrequency == null
                 && device.TransmitFrequencyId != null
                 && _protoMan.TryIndex<DeviceFrequencyPrototype>(device.TransmitFrequencyId, out var xmit))
