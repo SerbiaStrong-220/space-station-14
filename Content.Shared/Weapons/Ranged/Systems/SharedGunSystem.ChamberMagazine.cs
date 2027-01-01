@@ -29,6 +29,7 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, GetVerbsEvent<InteractionVerb>>(OnChamberInteractionVerb);
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, GetVerbsEvent<AlternativeVerb>>(OnMagazineVerb);
 
+        SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, ActivateInWorldEvent>(OnChamberActivate); //SS220-weapon-overhaul
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, InteractUsingEvent>(OnInteractUsing); //SS220 weapon overhaul
         SubscribeLocalEvent<ChamberMagazineAmmoProviderComponent, AmmoFillDoAfterEvent>(OnChamberMagAmmoFillDoAfter); //SS220 weapon overhaul
 
@@ -46,34 +47,19 @@ public abstract partial class SharedGunSystem
         }
     }
 
-    //SS220 do not use this begin
-    ///// <summary>
-    ///// Called when user "Activated In World" (E) with the gun as the target
-    ///// </summary>
-    //private void OnChamberActivate(EntityUid uid, ChamberMagazineAmmoProviderComponent component, ActivateInWorldEvent args)
-    //{
-    //    if (args.Handled || !args.Complex)
-    //        return;
+    //SS220-weapon-overhaul begin
+    /// <summary>
+    /// Called when user "Activated In World" (E) with the gun as the target
+    /// </summary>
+    private void OnChamberActivate(EntityUid uid, ChamberMagazineAmmoProviderComponent component, ActivateInWorldEvent args)
+    {
+        if (args.Handled || !args.Complex || args.FromUseInHand || component.BoltClosed is null)
+            return;
 
-    //    args.Handled = true;
-    //    ToggleBolt(uid, component, args.User);
-    //}
-
-    ///// <summary>
-    ///// Called when gun was "Activated In Hand" (Z)
-    ///// </summary>
-    //private void OnChamberUse(EntityUid uid, ChamberMagazineAmmoProviderComponent component, UseInHandEvent args)
-    //{
-    //    if (args.Handled)
-    //        return;
-
-    //    args.Handled = true;
-    //    if (component.CanRack)
-    //        UseChambered(uid, component, args.User);
-    //    else
-    //        ToggleBolt(uid, component, args.User);
-    //}
-    //SS220 do not use this end
+        args.Handled = true;
+        ToggleBolt(uid, component, args.User);
+    }
+    //SS220-weapon-overhaul end
 
     /// <summary>
     /// Creates "Rack" verb on the gun

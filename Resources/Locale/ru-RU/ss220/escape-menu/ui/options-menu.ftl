@@ -11,4 +11,5 @@ ui-options-play-together-message-from-different-speak-source = Проигрыв�
 ui-options-function-toggle-active-blocking = Переключение активного блокирования
 ui-options-function-activate-gun-in-hand = Взаимодействие с затвором оружия
 ui-options-function-toggle-offset = Переключение смещения камеры
+ui-options-ignore-gun-interaction = Ванильное взаимодействие с оружием
 ui-options-function-open-experience-viewer-menu = Открыть меню опыта персонажа
