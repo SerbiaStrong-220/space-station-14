@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using Content.Shared.Speech;
+using Content.Shared.Chat;
 using Content.Shared.Speech.Components;
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffect;
@@ -36,12 +36,15 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
     private static Regex GUAPattern = new Regex(@"(gu)(a)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex ANDPattern = new Regex(@"\b(\s)(and)(\s)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
     private static Regex TOMYPattern = new Regex(@"(to|my)\s", RegexOptions.Compiled | RegexOptions.IgnoreCase);
-    private static Regex ProperNouns = new Regex(@"(ratvar)|(nezbere)|(sevtuq)|(nzcrentr)|(inath-neq)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    private static Regex ProperNouns = new Regex(@"(?<![\p{L}\p{M}\p{N}_])(?:ratvar|nezbere|sevtuq|nzcrentr|inath-neq|ратвар)(?![\p{L}\p{M}\p{N}_])", RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); //SS220-cogchamp-accent
+    private const string RussianAlphabet = "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"; //SS220-cogchamp-accent
 
     public override void Initialize()
     {
-        // Activate before other modifications so translation works properly
-        SubscribeLocalEvent<RatvarianLanguageComponent, AccentGetEvent>(OnAccent, before: new[] {typeof(SharedSlurredSystem), typeof(SharedStutteringSystem)});
+        //SS220-cogchamp-accent start
+        // Encode the result of ordinary accents, so their word/sound substitutions still occur.
+        SubscribeLocalEvent<RatvarianLanguageComponent, TransformSpeechEvent>(OnAccent, after: [typeof(AccentSystem)]);
+        //SS220-cogchamp-accent end
     }
 
     public override void DoRatvarian(EntityUid uid, TimeSpan time, bool refresh, StatusEffectsComponent? status = null)
@@ -52,17 +55,39 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
         _statusEffects.TryAddStatusEffect<RatvarianLanguageComponent>(uid, RatvarianKey, time, refresh, status);
     }
 
-    private void OnAccent(EntityUid uid, RatvarianLanguageComponent component, AccentGetEvent args)
+    //SS220-cogchamp-accent start
+    private void OnAccent(Entity<RatvarianLanguageComponent> ent, ref TransformSpeechEvent args)
     {
+        if (args.Cancelled)
+            return;
+
         args.Message = Translate(args.Message);
     }
+    //SS220-cogchamp-accent end
 
-    private string Translate(string message)
+    //SS220-cogchamp-accent begin
+    private static string Translate(string message)
     {
-        var ruleTranslation = message;
-        var finalMessage = new StringBuilder();
-        var newWord = new StringBuilder();
+        var finalMessage = new StringBuilder(message.Length);
+        // Identify complete names before inserting any Ratvarian hyphens, otherwise an inserted
+        // hyphen could turn part of an ordinary word into an apparent proper name.
+        var position = 0;
+        foreach (Match name in ProperNouns.Matches(message))
+        {
+            AppendTranslatedGap(finalMessage, message[position..name.Index], position != 0);
+            finalMessage.Append(name.Value);
+            position = name.Index + name.Length;
+        }
 
+        AppendTranslatedGap(finalMessage, message[position..], position != 0);
+        return finalMessage.ToString();
+    }
+
+    private static void AppendTranslatedGap(StringBuilder builder, string text, bool followsName)
+    {
+        // Keep the preceding word boundary for ANDPattern when this gap follows a proper
+        // name. The temporary prefix is removed before rotation.
+        var ruleTranslation = followsName ? "x" + text : text;
         ruleTranslation = THPattern.Replace(ruleTranslation, "$&`");
         ruleTranslation = TEPattern.Replace(ruleTranslation, "$&-");
         ruleTranslation = ETPattern.Replace(ruleTranslation, "-$&");
@@ -72,47 +97,37 @@ public sealed class RatvarianLanguageSystem : SharedRatvarianLanguageSystem
         ruleTranslation = ANDPattern.Replace(ruleTranslation, "-$2-");
         ruleTranslation = TOMYPattern.Replace(ruleTranslation, "$1-");
 
-        var temp = ruleTranslation.Split(' ');
-
-        foreach (var word in temp)
-        {
-            newWord.Clear();
-
-            if (ProperNouns.IsMatch(word))
-                newWord.Append(word);
-
-            else
-            {
-                for (int i = 0; i < word.Length; i++)
-                {
-                    var letter = word[i];
-
-                    if (letter >= 97 && letter <= 122)
-                    {
-                        var letterRot = letter + 13;
-
-                        if (letterRot > 122)
-                            letterRot -= 26;
-
-                        newWord.Append((char) letterRot);
-                    }
-                    else if (letter >= 65 && letter <= 90)
-                    {
-                        var letterRot = letter + 13;
-
-                        if (letterRot > 90)
-                            letterRot -= 26;
-
-                        newWord.Append((char) letterRot);
-                    }
-                    else
-                    {
-                        newWord.Append(word[i]);
-                    }
-                }
-            }
-            finalMessage.Append(newWord + " ");
-        }
-        return finalMessage.ToString().Trim();
+        // Rotate the gaps directly so punctuation and whitespace survive unchanged.
+        AppendRotated(builder, ruleTranslation.AsSpan(followsName ? 1 : 0));
     }
+
+    private static void AppendRotated(StringBuilder builder, ReadOnlySpan<char> text)
+    {
+        foreach (var letter in text)
+        {
+            if (letter is >= 'a' and <= 'z')
+                builder.Append((char) ('a' + (letter - 'a' + 13) % 26));
+            else if (letter is >= 'A' and <= 'Z')
+                builder.Append((char) ('A' + (letter - 'A' + 13) % 26));
+            else
+                builder.Append(RotateRussianLetter(letter));
+        }
+    }
+    //SS220-cogchamp-accent end
+
+    //SS220-cogchamp-accent start
+    /// <summary>
+    /// Applies the same 13-letter shift to Russian letters, preserving case.
+    /// The Latin rules and non-alphabetic characters are unchanged.
+    /// </summary>
+    private static char RotateRussianLetter(char letter)
+    {
+        var index = RussianAlphabet.IndexOf(char.ToLowerInvariant(letter));
+        if (index < 0)
+            return letter;
+
+        var rotated = RussianAlphabet[(index + 13) % RussianAlphabet.Length];
+        return char.IsUpper(letter) ? char.ToUpperInvariant(rotated) : rotated;
+    }
+    //SS220-cogchamp-accent end
 }
