@@ -7,6 +7,9 @@ import * as util from 'util';
 import * as https from 'https';
 import * as path from 'path';
 import * as crypto from 'crypto';
+import changelog from './changelog.cjs';
+
+const { cleanChangelogText, readChangelog } = changelog;
 
 //#region  Inputs
 // required inputs
@@ -28,13 +31,6 @@ if (missing_inputs.length > 0){
 const WEBHOOK_USERNAME = process.env.WEBHOOK_USERNAME;
 const WEBHOOK_AVATAR_URL = process.env.WEBHOOK_AVATAR_URL;
 //#endregion
-
-const REPLACE_DATA = new Map([
-    ["add:", ":newspaper: "],
-    ["remove:", ":scissors: "],
-    ["tweak:", ":gear: "],
-    ["fix:", ":tools: "]
-]);
 
 const MEDIA_TYPES = Object.freeze({
     IMAGE: 'IMAGE',
@@ -94,11 +90,13 @@ async function run(){
     core.info(LOG_SEPARATOR);
     core.info('');
 
-    text = removeCLIgnore(text);
-    text = removeGitComments(text);
-
-    let outputCLData = getChangelogData(text, pull_request.data.user.login);
-    if (outputCLData === null) return;
+    const title = `#${pull_request.data.number}: ${pull_request.data.title}`;
+    const outputCLData = readChangelog(text, pull_request.data.user.login, title);
+    if (outputCLData.problem !== null) {
+        core.warning(outputCLData.problem);
+        return;
+    }
+    text = cleanChangelogText(text);
 
     core.info('');
     core.info('Output message:');
@@ -108,12 +106,11 @@ async function run(){
     core.info(LOG_SEPARATOR);
     core.info('');
     
-    let title = `#${pull_request.data.number}: ${pull_request.data.title}`;
     let mainEmbed = new discord.EmbedBuilder()
         .setColor(0x3CB371)
         .setTitle(title)
         .setURL(html_url)
-        .setDescription(`**${outputCLData.authors}**\n${outputCLData.infos}`);
+        .setDescription(outputCLData.description);
 
 
     // Trying to download all media from the PR
@@ -212,125 +209,6 @@ async function run(){
             avatarURL: WEBHOOK_AVATAR_URL,
             files: attachments
         });
-    }
-}
-
-/**
- * @param {string} text
- * @param {string} default_author
- * @returns {{ authors: string; infos: string; } | null}
- */
-function getChangelogData(text, default_author = `Unknown`){
-    let clText = extractCLText(text);
-    if (clText === null){
-        core.warning(`Doesn't found any changelog`);
-        return null;
-    }
-
-    core.info(`Found changelog`);
-
-    let infoArray = extractInfoLines(clText);
-    if (infoArray === null || infoArray.length <= 0){
-        core.warning(`Doesn't found any info string`)
-        return null;
-    }
-
-    core.info(`Found ${infoArray.length} info strings`)
-    for (let i = 0; i < infoArray.length; i++){
-        let curInfo = infoArray[i];
-
-        if (typeof curInfo !== 'string' ||
-            curInfo === null ||
-            curInfo === ''){
-            infoArray[i] = '';
-            continue;
-        }
-
-        const dash_regex = /\s*-\s*(?=\w+:)/g;
-
-        curInfo = curInfo.replaceAll(dash_regex, "");
-        for (let [key, value] of REPLACE_DATA){
-            curInfo = curInfo.replaceAll(key, value);
-        }
-
-        infoArray[i] = curInfo;
-    }
-
-    infoArray = infoArray.filter(x => x !== '');
-    let infos = infoArray.join('\n');
-
-    if (infos === ''){
-        core.error(`Failed to generate the final info string`);
-        return null;
-    }
-
-    let authors = "";
-    let authorsArray = extractAuthors(clText);
-    if (authorsArray === null || authorsArray.length <= 0){
-        core.info(`Doesn't found authors in the input text, the user's login will be used instead`)
-        authors = `Автор: ${default_author}`;
-    } else if (authorsArray.length === 1){
-        core.info(`Found 1 author in the input text`)
-        authors = `Автор: ${authorsArray[0]}`;
-    } else{
-        core.info(`Found ${authorsArray.length} authors in the input text`)
-        authors = `Авторы:`
-        for (let i = 0; i < authorsArray.length; i++){
-            if (i !== authorsArray.length - 1){
-                authors += ` ${authorsArray[i]},`
-            } else{
-                authors += ` ${authorsArray[i]}`
-            }
-        }
-    }
-
-    return {authors, infos}
-
-    /**
-     * @param {string} text
-     * @returns {string | null}
-     */
-    function extractCLText(text){
-        const cl_regex = /(?<=\s*):cl:|(?<=\s*)\uD83C\uDD91/gm;
-
-        let m = cl_regex.exec(text);
-        if (m === null) return null;
-
-        return text.substring(m.index);
-    }
-
-    /**
-     * @param {string} text
-     * @returns {string[]}
-     */
-    function extractInfoLines(text){
-        const info_line_regex = /\s*-\s*\w+:.*$/gm;
-
-        let infoLinesArray = [];
-        let result;
-        while((result = info_line_regex.exec(text)) != null){
-            infoLinesArray.push(result[0]);
-        }
-
-        return infoLinesArray;
-    }
-
-    /**
-     * @param {string} text
-     * @returns {string[] | null}
-     */
-    function extractAuthors(text){
-        const authors_line_regex = /(?<=:cl:).*|(?<=^\uD83C\uDD91).*/g;
-
-        let authorsLine = authors_line_regex.exec(text);
-        if (authorsLine === null) return null;
-
-        let authorString = authorsLine[0].trim();
-        if (authorString === "") return null;
-
-        let authorsArray = authorString.split(',');
-        authorsArray = authorsArray.map(a => a.trim()).filter(a => a !== "");
-        return authorsArray;
     }
 }
 
@@ -460,25 +338,6 @@ async function getMedia(text){
         const timestamp = Date.now();
         return `${random_part}_${timestamp}.${extension}`;
     }
-}
-
-/**
- * Removes text marked with \<!--CLIgnore--\> tag
- */
-function removeCLIgnore(text){
-    const tag = `CLIgnore`;
-    const cl_ignore_regex = new RegExp(`<!--${tag}-->[\\s\\S]*?<!--\/${tag}-->`, `gm`);
-
-    return text.replaceAll(cl_ignore_regex, '').trim();
-}
-
-/**
- * Removes text marked as comments
- */
-function removeGitComments(text){
-    const comment_regex = /<!--[\s\S]*?-->|<!--[\s\S]*/gm;
-
-    return text.replaceAll(comment_regex, '').trim();
 }
 
 /**
