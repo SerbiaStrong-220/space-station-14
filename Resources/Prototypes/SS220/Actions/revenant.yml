@@ -1,0 +1,97 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantManifest
+  name: Manifest
+  description: Show yourself to the living and gain stolen essence from new witnesses.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 20
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: manifest
+  - type: InstantAction
+    event: !type:RevenantManifestActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantPoltergeist
+  name: Poltergeist
+  description: Costs 35 essence. Curses nearby loose objects, causing them to attack the living temporarily.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 30
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: hauntobjects
+  - type: InstantAction
+    event: !type:RevenantPoltergeistActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantVortex
+  name: Vortex
+  description: Costs 25 essence. Draws loose objects toward a selected nearby point.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 15
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: vortex
+  - type: TargetAction
+    range: 4
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:RevenantVortexActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantScatter
+  name: Scatter
+  description: Costs 40 essence. Scatters loose objects away from you.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 25
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: scatter
+  - type: InstantAction
+    event: !type:RevenantScatterActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantBlight
+  name: Blight
+  description: Costs 45 essence. Temporarily weakens nearby unprotected living creatures.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 20
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: blight
+  - type: InstantAction
+    event: !type:RevenantBlightActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionRevenantNightmare
+  name: Nightmare
+  description: Costs 35 essence. Haunt a selected area without materializing.
+  components:
+  - type: Action
+    itemIconStyle: BigAction
+    useDelay: 25
+    icon:
+      sprite: SS220/Interface/Actions/actions_revenant.rsi
+      state: hallucinationaura
+  - type: TargetAction
+    range: 5
+    checkCanAccess: false
+  - type: WorldTargetAction
+    event: !type:RevenantNightmareActionEvent
