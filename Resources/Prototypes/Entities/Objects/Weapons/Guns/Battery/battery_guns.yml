@@ -288,7 +288,7 @@
     shape:
     - 0,0,2,1
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Battery/tesla_gun.rsi
+    sprite: SS220/Objects/Weapons/Guns/Battery/tesla_gun.rsi # SS220-port-tesla-visuals
     layers:
       - state: base
         map: ["enum.GunVisualLayers.Base"]
@@ -298,7 +298,7 @@
   - type: Gun
     projectileSpeed: 10
     soundGunshot:
-      path: /Audio/Effects/Lightning/lightningshock.ogg
+      path: /Audio/SS220/Weapons/Guns/Gunshots/tesla.ogg # SS220-port-tesla-visuals
       params:
         variation: 0.2
   - type: BatteryAmmoProvider

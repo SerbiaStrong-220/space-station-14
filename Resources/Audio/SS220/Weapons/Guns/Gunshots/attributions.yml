@@ -17,3 +17,8 @@
   license: "CC0-1.0"
   copyright: "Taken from seroutonin//deprived on Freesound.org"
   source: "https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855656/"
+
+- files: [tesla.ogg]
+  license: CC-BY-4.0
+  copyright: Department64, iainmccurdy; adapted to mono one-shot
+  source: https://github.com/tgstation/tgstation/pull/92031
