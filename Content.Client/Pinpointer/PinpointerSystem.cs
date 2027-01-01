@@ -18,13 +18,16 @@ public sealed class PinpointerSystem : SharedPinpointerSystem
 
         // because eye can change it rotation anytime
         // we need to update this arrow in a update loop
+        Angle? eyeRotation = null; //SS220-pinpointer-optimization
         var query = EntityQueryEnumerator<PinpointerComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var pinpointer, out var sprite))
         {
-            if (!pinpointer.HasTarget)
+            //SS220-pinpointer-optimization begin
+            if (!pinpointer.IsActive || !pinpointer.HasTarget)
                 continue;
-            var eye = _eyeManager.CurrentEye;
-            var angle = pinpointer.ArrowAngle + eye.Rotation;
+            eyeRotation ??= _eyeManager.CurrentEye.Rotation;
+            var angle = pinpointer.ArrowAngle + eyeRotation.Value;
+            //SS220-pinpointer-optimization end
 
             switch (pinpointer.DistanceToTarget)
             {

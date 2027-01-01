@@ -112,7 +112,7 @@ public abstract class SharedPinpointerSystem : EntitySystem
     /// <summary>
     ///     Activate/deactivate pinpointer screen. If it has target it will start tracking it.
     /// </summary>
-    public void SetActive(Entity<PinpointerComponent?> ent, bool isActive)
+    public virtual void SetActive(Entity<PinpointerComponent?> ent, bool isActive) //SS220-pinpointer-optimization
     {
         if (!Resolve(ent, ref ent.Comp))
             return;
