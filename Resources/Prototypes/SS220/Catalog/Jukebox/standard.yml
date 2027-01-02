@@ -129,12 +129,6 @@
     path: /Audio/SS220/Lobby/sakura.ogg
 
 - type: jukebox
-  id: you_see_her
-  name: Q__ntum - You see her. She's coming.
-  path:
-    path: /Audio/SS220/Lobby/you_see_her.ogg
-
-- type: jukebox
   id: vivaldi_Spring
   name: Vivaldi - Spring
   path:

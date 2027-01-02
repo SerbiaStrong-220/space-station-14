@@ -336,11 +336,11 @@
   id: OrganMothTongue
 
 - type: entity
-  parent: [ OrganBaseAppendix, OrganSpriteHumanInternal, OrganMothInternal ]
+  parent: [ OrganBaseAppendix, OrganMothInternal ] #SS220-species-organs-resprite
   id: OrganMothAppendix
 
 - type: entity
-  parent: [ OrganBaseEars, OrganSpriteHumanInternal, OrganMothInternal ]
+  parent: [ OrganBaseEars, OrganMothInternal ] #SS220-species-organs-resprite
   id: OrganMothEars
 
 - type: entity

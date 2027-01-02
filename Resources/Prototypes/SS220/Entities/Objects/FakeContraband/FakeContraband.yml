@@ -18,7 +18,7 @@
 - type: soundCollection
   id: RequiemSound
   files:
-    - /Audio/SS220/Music/Requiem.ogg
+    - /Audio/SS220/Jukebox/Requiem.ogg
 
 - type: entity
   parent: BaseItem

@@ -1,0 +1,1079 @@
+# © SS220, An EULA/CLA with a hosting restriction, full text: https://raw.githubusercontent.com/SerbiaStrong-220/space-station-14/master/CLA.txt
+
+# No subscription
+
+- type: ttsVoice
+  id: Derp_jaina
+  name: "Джайна Праудмур"
+  description: "Голос Джайны Праудмур, волшебницы из вселенной Warcraft."
+  speaker: jaina
+  provider: Derp
+  categories: [ Misc ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Female ]
+
+- type: ttsVoice
+  id: Derp_glados
+  name: "GLaDOS"
+  description: "Голос GLaDOS, искусственного интеллекта лаборатории Aperture Science из Portal 2."
+  speaker: glados
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Female ]
+
+- type: ttsVoice
+  id: Derp_cavejohnson
+  name: "Кейв Джонсон"
+  description: "Голос Кейва Джонсона, основателя Aperture Science из Portal 2."
+  speaker: cavejohnson
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_wheatley
+  name: "Уитли"
+  description: "Голос Уитли, модуля персональности из Portal 2."
+  speaker: wheatley
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_core01
+  name: "Модуль космоса"
+  description: "Голос модуля космоса из Portal 2."
+  speaker: core01
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_core03
+  name: "Рик"
+  description: "Голос Рика, модуля приключений из Portal 2."
+  speaker: core03
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_turret
+  name: "Турель"
+  description: "Голос автоматической турели Aperture Science из Portal 2."
+  speaker: turret
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Female ]
+
+- type: ttsVoice
+  id: Derp_orisa
+  name: "Ориса"
+  description: "Голос персонажа «Ориса» из игры Overwatch."
+  speaker: orisa
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Female ]
+
+- type: ttsVoice
+  id: Derp_reinhardt
+  name: "Райнхардт"
+  description: "Голос персонажа «Райнхардт» из игры Overwatch."
+  speaker: reinhardt
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_torbjorn
+  name: "Торбьорн"
+  description: "Голос персонажа «Торбьорн» из игры Overwatch."
+  speaker: torbjorn
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-v-m
+  name: "Ви — мужской голос"
+  description: "Голос персонажа «Ви — мужской голос» из игры Cyberpunk 2077."
+  speaker: cp2077-v-m
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-jackie
+  name: "Джеки"
+  description: "Голос персонажа «Джеки» из игры Cyberpunk 2077."
+  speaker: cp2077-jackie
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-jefferson-peralez
+  name: "Джефферсон Пералес"
+  description: "Голос персонажа «Джефферсон Пералес» из игры Cyberpunk 2077."
+  speaker: cp2077-jefferson-peralez
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-johnny
+  name: "Джонни Сильверхенд"
+  description: "Голос персонажа «Джонни Сильверхенд» из игры Cyberpunk 2077."
+  speaker: cp2077-johnny
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-kerry
+  name: "Керри"
+  description: "Голос персонажа «Керри» из игры Cyberpunk 2077."
+  speaker: cp2077-kerry
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-mitch
+  name: "Митч"
+  description: "Голос персонажа «Митч» из игры Cyberpunk 2077."
+  speaker: cp2077-mitch
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-nancy
+  name: "Нэнси"
+  description: "Голос персонажа «Нэнси» из игры Cyberpunk 2077."
+  speaker: cp2077-nancy
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Female ]
+
+- type: ttsVoice
+  id: Derp_cp2077-placide
+  name: "Пласид"
+  description: "Голос персонажа «Пласид» из игры Cyberpunk 2077."
+  speaker: cp2077-placide
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-saul
+  name: "Сол"
+  description: "Голос персонажа «Сол» из игры Cyberpunk 2077."
+  speaker: cp2077-saul
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-sobchak
+  name: "Собчак"
+  description: "Голос персонажа «Собчак» из игры Cyberpunk 2077."
+  speaker: cp2077-sobchak
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-steve
+  name: "Стив"
+  description: "Голос персонажа «Стив» из игры Cyberpunk 2077."
+  speaker: cp2077-steve
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+- type: ttsVoice
+  id: Derp_cp2077-takemura
+  name: "Такэмура"
+  description: "Голос персонажа «Такэмура» из игры Cyberpunk 2077."
+  speaker: cp2077-takemura
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsSexRequirement
+    sexes: [ Male ]
+
+# Shlopa
+
+- type: ttsVoice
+  id: Derp_core02
+  name: "Модуль фактов"
+  description: "Голос модуля фактов из Portal 2."
+  speaker: core02
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_announcer
+  name: "Диктор"
+  description: "Голос автоматического диктора комплекса Aperture Science из Portal 2."
+  speaker: announcer
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_bb-alexander
+  name: "Александр"
+  description: "Голос персонажа «Александр» из игры «Чёрная книга»."
+  speaker: bb-alexander
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_bb-nikolay
+  name: "Николай"
+  description: "Голос персонажа «Николай» из игры «Чёрная книга»."
+  speaker: bb-nikolay
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-judy
+  name: "Джуди"
+  description: "Голос персонажа «Джуди» из игры Cyberpunk 2077."
+  speaker: cp2077-judy
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-panam
+  name: "Панам"
+  description: "Голос персонажа «Панам» из игры Cyberpunk 2077."
+  speaker: cp2077-panam
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-claire
+  name: "Клэр"
+  description: "Голос персонажа «Клэр» из игры Cyberpunk 2077."
+  speaker: cp2077-claire
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-elizabeth-peralez
+  name: "Элизабет Пералес"
+  description: "Голос персонажа «Элизабет Пералес» из игры Cyberpunk 2077."
+  speaker: cp2077-elizabeth-peralez
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-t-bug
+  name: "Ти-Баг"
+  description: "Голос персонажа «Ти-Баг» из игры Cyberpunk 2077."
+  speaker: cp2077-t-bug
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_ana
+  name: "Ана"
+  description: "Голос персонажа «Ана» из игры Overwatch."
+  speaker: ana
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_baptiste
+  name: "Батист"
+  description: "Голос персонажа «Батист» из игры Overwatch."
+  speaker: baptiste
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_brigitte
+  name: "Бригитта"
+  description: "Голос персонажа «Бригитта» из игры Overwatch."
+  speaker: brigitte
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_genji
+  name: "Гэндзи"
+  description: "Голос персонажа «Гэндзи» из игры Overwatch."
+  speaker: genji
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_dva
+  name: "D.Va"
+  description: "Голос персонажа «D.Va» из игры Overwatch."
+  speaker: dva
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_doomfist
+  name: "Кулак Смерти"
+  description: "Голос персонажа «Кулак Смерти» из игры Overwatch."
+  speaker: doomfist
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_lucio
+  name: "Лусио"
+  description: "Голос персонажа «Лусио» из игры Overwatch."
+  speaker: lucio
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_soldier-76
+  name: "Солдат-76"
+  description: "Голос персонажа «Солдат-76» из игры Overwatch."
+  speaker: soldier-76
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_sombra
+  name: "Сомбра"
+  description: "Голос персонажа «Сомбра» из игры Overwatch."
+  speaker: sombra
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_roadhog
+  name: "Турбосвин"
+  description: "Голос персонажа «Турбосвин» из игры Overwatch."
+  speaker: roadhog
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_pharah
+  name: "Фарра"
+  description: "Голос персонажа «Фарра» из игры Overwatch."
+  speaker: pharah
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_ashe
+  name: "Эш"
+  description: "Голос персонажа «Эш» из игры Overwatch."
+  speaker: ashe
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_venture
+  name: "Авентюра"
+  description: "Голос персонажа «Авентюра» из игры Overwatch."
+  speaker: venture
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsSponsorRequirement
+    sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_illari
+  name: "Иллари"
+  description: "Голос персонажа «Иллари» из игры Overwatch."
+  speaker: illari
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_sierra
+  name: "Сьерра"
+  description: "Голос Сьерры, сотрудницы «Хеликс Секьюрити» и союзницы Overwatch."
+  speaker: sierra
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_freja
+  name: "Фрейя"
+  description: "Голос персонажа «Фрейя» из игры Overwatch."
+  speaker: freja
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+- type: ttsVoice
+  id: Derp_juno
+  name: "Юнона"
+  description: "Голос персонажа «Юнона» из игры Overwatch."
+  speaker: juno
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: Shlopa
+
+# BigShlopa
+
+- type: ttsVoice
+  id: Derp_bb-narrator
+  name: "Рассказчик"
+  description: "Голос рассказчика из игры «Чёрная книга»."
+  speaker: bb-narrator
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_bb-proshka
+  name: "Прошка"
+  description: "Голос Прошки, кота-помощника из игры «Чёрная книга»."
+  speaker: bb-proshka
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-v-f
+  name: "Ви — женский голос"
+  description: "Голос персонажа «Ви — женский голос» из игры Cyberpunk 2077."
+  speaker: cp2077-v-f
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-rogue
+  name: "Бестия"
+  description: "Голос персонажа «Бестия» из игры Cyberpunk 2077."
+  speaker: cp2077-rogue
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_cp2077-hanako
+  name: "Ханако"
+  description: "Голос персонажа «Ханако» из игры Cyberpunk 2077."
+  speaker: cp2077-hanako
+  provider: Derp
+  categories: [ CYBERPUNK ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_mercy
+  name: "Ангел"
+  description: "Голос персонажа «Ангел» из игры Overwatch."
+  speaker: mercy
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_zenyatta
+  name: "Дзенъятта"
+  description: "Голос персонажа «Дзенъятта» из игры Overwatch."
+  speaker: zenyatta
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_zarya
+  name: "Заря"
+  description: "Голос персонажа «Заря» из игры Overwatch."
+  speaker: zarya
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_junker-queen
+  name: "Королева Стервятников"
+  description: "Голос персонажа «Королева Стервятников» из игры Overwatch."
+  speaker: junker-queen
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_cassidy
+  name: "Кэссиди"
+  description: "Голос персонажа «Кэссиди» из игры Overwatch."
+  speaker: cassidy
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_sigma
+  name: "Сигма"
+  description: "Голос персонажа «Сигма» из игры Overwatch."
+  speaker: sigma
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_symmetra
+  name: "Симметра"
+  description: "Голос персонажа «Симметра» из игры Overwatch."
+  speaker: symmetra
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_sojourn
+  name: "Соджорн"
+  description: "Голос персонажа «Соджорн» из игры Overwatch."
+  speaker: sojourn
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_tracer
+  name: "Трейсер"
+  description: "Голос персонажа «Трейсер» из игры Overwatch."
+  speaker: tracer
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_winston
+  name: "Уинстон"
+  description: "Голос персонажа «Уинстон» из игры Overwatch."
+  speaker: winston
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_hazard
+  name: "Азарт"
+  description: "Голос персонажа «Азарт» из игры Overwatch."
+  speaker: hazard
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_mauga
+  name: "Мауга"
+  description: "Голос персонажа «Мауга» из игры Overwatch."
+  speaker: mauga
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_lifeweaver
+  name: "Ткач Жизни"
+  description: "Голос персонажа «Ткач Жизни» из игры Overwatch."
+  speaker: lifeweaver
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+- type: ttsVoice
+  id: Derp_wuyang
+  name: "У Ян"
+  description: "Голос персонажа «У Ян» из игры Overwatch."
+  speaker: wuyang
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: BigShlopa
+
+# HugeShlopa
+
+- type: ttsVoice
+  id: Derp_turret_defective
+  name: "Дефектная турель"
+  description: "Голос дефектной турели Aperture Science из Portal 2."
+  speaker: turret_defective
+  provider: Derp
+  categories: [ Portal2 ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_bb-mermaid
+  name: "Русалка"
+  description: "Голос персонажа «Русалка» из игры «Чёрная книга»."
+  speaker: bb-mermaid
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_bb-sitri
+  name: "Принц Ситри"
+  description: "Голос принца Ситри, демона из игры «Чёрная книга»."
+  speaker: bb-sitri
+  provider: Derp
+  categories: [ BlackBook ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_reaper
+  name: "Жнец"
+  description: "Голос персонажа «Жнец» из игры Overwatch."
+  speaker: reaper
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_kiriko
+  name: "Кирико"
+  description: "Голос персонажа «Кирико» из игры Overwatch."
+  speaker: kiriko
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_junkrat
+  name: "Крысавчик"
+  description: "Голос персонажа «Крысавчик» из игры Overwatch."
+  speaker: junkrat
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_moira
+  name: "Мойра"
+  description: "Голос персонажа «Мойра» из игры Overwatch."
+  speaker: moira
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_mei
+  name: "Мэй"
+  description: "Голос персонажа «Мэй» из игры Overwatch."
+  speaker: mei
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_widowmaker
+  name: "Роковая Вдова"
+  description: "Голос персонажа «Роковая Вдова» из игры Overwatch."
+  speaker: widowmaker
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_hanzo
+  name: "Ханзо"
+  description: "Голос персонажа «Ханзо» из игры Overwatch."
+  speaker: hanzo
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_echo
+  name: "Эхо"
+  description: "Голос персонажа «Эхо» из игры Overwatch."
+  speaker: echo
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_vendetta
+  name: "Вендетта"
+  description: "Голос персонажа «Вендетта» из игры Overwatch."
+  speaker: vendetta
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_doctrine
+  name: "Догмат"
+  description: "Голос персонажа «Догмат» из игры Overwatch."
+  speaker: doctrine
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_domina
+  name: "Домина"
+  description: "Голос Домины из Overwatch, наследницы корпорации Vishkar."
+  speaker: domina
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_ramattra
+  name: "Раматтра"
+  description: "Голос персонажа «Раматтра» из игры Overwatch."
+  speaker: ramattra
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Male ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa
+
+- type: ttsVoice
+  id: Derp_shion
+  name: "Сион"
+  description: "Голос персонажа «Сион» из игры Overwatch."
+  speaker: shion
+  provider: Derp
+  categories: [ Overwatch ]
+  requirement: !type:TtsAllRequirement
+    requirements:
+    - !type:TtsSexRequirement
+      sexes: [ Female ]
+    - !type:TtsSponsorRequirement
+      sponsorTier: HugeShlopa

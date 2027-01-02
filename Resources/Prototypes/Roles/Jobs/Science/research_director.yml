@@ -4,9 +4,12 @@
   description: job-description-rd
   playTimeTracker: JobResearchDirector
   requirements:
+    - !type:RoleTimeRequirement
+      role: JobScientist
+      time: 5h
     - !type:DepartmentTimeRequirement
       department: Science
-      time: 50h # SS220-RoleTime
+      time: 10h
     - !type:AgeRequirement
       requiredAge: 20
       ignoreSpecies: [ Ipc ] #SS220-JobsAgeIPC

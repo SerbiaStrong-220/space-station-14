@@ -150,6 +150,19 @@
     - HamsterWearable
     - WhitelistChameleon
 
+  # Юрист
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatLawyerALHat
+  name: lawyer AL hat
+  description: A one-of-a-kind hat. And what makes it so unique? You decided to wear it tilted to the side. Only the team at Avensis Legal would come up with something like that.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/lawyer_al_hat.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/lawyer_al_hat.rsi
+
 # CentCom
 
   # Берет
@@ -822,6 +835,35 @@
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/veil_tiara.rsi
 
+- type: entity
+  parent: Clothing
+  id: ClothingHeadHatTinfoil
+  name: tinfoil hat
+  description: It will definitely protect you from brainwashing.
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/foil_hat.rsi
+    state: icon
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/foil_hat.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.03125"
+      head-hamster:
+      - state: equipped-HELMET-hamster
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - HamsterWearable
+  - type: Construction
+    graph: ClothingHeadHatTinfoil
+    node: hat
+
 # Syndie HOTLINE MIAMI MASKS
 - type: entity
   parent: ClothingHeadBase
@@ -963,3 +1005,54 @@
     sprite: SS220/Clothing/Head/Hats/ntr_tophat.rsi
   - type: Clothing
     sprite: SS220/Clothing/Head/Hats/ntr_tophat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatALRepresentativeBeret
+  name: AL representative beret
+  description: Show everyone your legal knowledge and experience with court cases! Consider this a gift from Avensis Legal.
+  suffix: For playtime
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/beret_alr.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - HamsterWearable
+    - CorgiWearable
+    - Ian
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardWhite
+  name: white wizard hat
+  description: "Strange-looking white hat-wear that most certainly belongs to a real magic user."
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/wizard_white.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/wizard_white.rsi
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardBlack
+  name: black wizard hat
+  description: "Strange-looking black hat-wear that most certainly belongs to a real magic user."
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/wizard_black.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/wizard_black.rsi
+
+- type: entity
+  parent: ClothingHeadHatWizardBase
+  id: ClothingHeadHatWizardGreen
+  name: green wizard hat
+  description: "Strange-looking green hat-wear that most certainly belongs to a real magic user."
+  components:
+  - type: Sprite
+    sprite: SS220/Clothing/Head/Hats/wizard_green.rsi
+  - type: Clothing
+    sprite: SS220/Clothing/Head/Hats/wizard_green.rsi

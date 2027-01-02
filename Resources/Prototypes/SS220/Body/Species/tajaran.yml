@@ -175,11 +175,7 @@
   components:
   - type: Metabolizer
     maxReagents: 3
-    metabolizerTypes: [ Animal ]
-    groups:
-    - id: Food
-    - id: Drink
-    - id: Omnivorous
+    metabolizerTypes: [ Human, Tajaran ]
 
 - type: entity
   parent: OrganTajaran
@@ -285,18 +281,6 @@
 - type: entity
   parent: [ OrganBaseStomach, OrganTajaranInternal, OrganTajaranMetabolizer ]
   id: OrganTajaranStomach
-  components:
-  - type: Stomach
-    specialDigestible:
-      tags:
-      - Fruit
-      - ReptilianFood
-      - Meat
-      - Pill
-      - Crayon
-      - Paper
-      - Bread
-      - Omnivorous #SS220 CultYoggs
 
 - type: entity
   parent: [ OrganBaseLiver, OrganTajaranInternal, OrganTajaranMetabolizer ]
