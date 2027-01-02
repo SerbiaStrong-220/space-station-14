@@ -2603,7 +2603,7 @@ entities:
 - proto: PaperInterdyneForm
   entities:
   - uid: 3
-    mapInit: true
+    mapInit: false
     paused: true
     components:
     - type: MetaData
@@ -2673,7 +2673,7 @@ entities:
         solution@food: !type:ContainerSlot
           ent: 4
   - uid: 5
-    mapInit: true
+    mapInit: false
     paused: true
     components:
     - type: MetaData
@@ -2737,7 +2737,7 @@ entities:
         solution@food: !type:ContainerSlot
           ent: 6
   - uid: 7
-    mapInit: true
+    mapInit: false
     paused: true
     components:
     - type: MetaData
@@ -2801,7 +2801,7 @@ entities:
         solution@food: !type:ContainerSlot
           ent: 8
   - uid: 9
-    mapInit: true
+    mapInit: false
     paused: true
     components:
     - type: MetaData
@@ -2865,7 +2865,7 @@ entities:
         solution@food: !type:ContainerSlot
           ent: 10
   - uid: 21
-    mapInit: true
+    mapInit: false
     paused: true
     components:
     - type: MetaData
