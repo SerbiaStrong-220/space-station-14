@@ -7,12 +7,14 @@ using Content.Shared.SS220.TTS.Systems;
 using Microsoft.IO;
 using Prometheus;
 using Robust.Server.Player;
+using Robust.Shared.Asynchronous;
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing;
 using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.Diagnostics.CodeAnalysis;
@@ -31,6 +33,8 @@ public sealed partial class TtsSystem : SharedTtsSystem
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _xforms = default!;
+    [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     #region Prometheus
     private const string ProviderLabel = "provider";

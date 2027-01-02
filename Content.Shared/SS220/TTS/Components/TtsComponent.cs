@@ -21,15 +21,4 @@ public sealed partial class TtsComponent : Component
 
     [DataField]
     public ProtoId<RandomVoicePreferencesPrototype>? RandomVoicePreferences;
-
-    //SS220-chat-message-stacking begin
-    /// <summary>
-    /// Text of the last successfully voiced TTS request. Used for deduplication.
-    /// </summary>
-    [DataField]
-    public string? LastSpokenText;
-
-    [DataField]
-    public TtsKind? LastSpokenKind;
-    //SS220-chat-message-stacking end
 }

@@ -20,8 +20,6 @@ using Content.Server.SS220.Language;
 using Content.Shared.SS220.Language.Systems;  // SS220-Add-Languages
 using Content.Server.SS220.Events;
 using Content.Server.Radio.Components;
-using Content.Server.Chat.Managers; //SS220-chat-message-stacking
-using Robust.Server.Player; //SS220-chat-message-stacking
 using Content.Shared.FixedPoint;
 
 namespace Content.Server.Radio.EntitySystems;
@@ -40,8 +38,6 @@ public sealed class RadioSystem : EntitySystem
     [Dependency] private readonly InventorySystem _inventorySystem = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
     [Dependency] private readonly LanguageSystem _languageSystem = default!; // SS220-Add-Languages
-    [Dependency] private readonly IPlayerManager _playerManager = default!; //SS220-chat-message-stacking
-    [Dependency] private readonly IChatManager _chatManager = default!; //SS220-chat-message-stacking
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -140,9 +136,10 @@ public sealed class RadioSystem : EntitySystem
 
         // most radios are relayed to chat, so lets parse the chat message beforehand
         //SS220-chat-message-stacking begin
-        int? senderKey = null;
-        if (_playerManager.TryGetSessionByEntity(messageSource, out var session))
-            senderKey = _chatManager.EnsurePlayer(session.UserId)?.Key;
+        var channelKey = frequency is { } freq
+            ? $"{channel.ID}:{freq}"
+            : channel.ID;
+        var senderKey = GetAnonymousSenderKey(formattedName, channelKey);
 
         var chat = new ChatMessage(
             ChatChannel.Radio,
@@ -151,7 +148,7 @@ public sealed class RadioSystem : EntitySystem
             NetEntity.Invalid,
             senderKey);
         //SS220-chat-message-stacking end
-        
+
         var chatMsg = new MsgChatMessage { Message = chat };
         var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg, new(), languageMessage, frequency  /* SS220-add-frequency-radio */);
 
@@ -364,4 +361,15 @@ public sealed class RadioSystem : EntitySystem
             RemComp<ActiveRadioComponent>(entity.Owner);
     }
     //SS220 PAI with encryption keys end
+
+    //SS220-chat-message-stacking begin
+    /// <summary>
+    /// Identifies the visible sender within a radio channel for chat stacking without
+    /// exposing the player's chat key.
+    /// </summary>
+    private static int GetAnonymousSenderKey(string senderName, string channelKey)
+    {
+        return HashCode.Combine(senderName, channelKey) | int.MinValue;
+    }
+    //SS220-chat-message-stacking end
 }

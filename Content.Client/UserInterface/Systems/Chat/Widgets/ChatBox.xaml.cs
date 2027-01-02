@@ -12,6 +12,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Player;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.LineEdit;
 
@@ -24,14 +25,16 @@ public partial class ChatBox : UIWidget
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly ILogManager _log = default!;
     [Dependency] private readonly ChatRequirementsManager _chatRequirements = default!; // SS220 Chat bans
+    [Dependency] private IGameTiming _timing = default!; //SS220-chat-message-stacking
 
     private readonly ISawmill _sawmill;
     private readonly ChatUIController _controller;
 
     //SS220-chat-message-stacking begin
-    private readonly record struct StackedMessage(ChatChannel Channel, NetEntity Sender, int? SenderKey, string Text, int Count, int ContentIndex);
+    private readonly record struct StackedMessage(ChatChannel Channel, NetEntity Sender, int? SenderKey, string Text, int Count, int ContentIndex, TimeSpan Time);
     private readonly List<StackedMessage> _recentStacked = new();
     private const int MaxRecentStacked = 5;
+    private static readonly TimeSpan StackWindow = TimeSpan.FromSeconds(5);
     //SS220-chat-message-stacking end
 
     public bool Main { get; set; }
@@ -89,8 +92,9 @@ public partial class ChatBox : UIWidget
             return;
         }
 
+        var now = _timing.RealTime;
         var contentIndex = Contents.EntryCount;
-        var newStacked = new StackedMessage(msg.Channel, msg.SenderEntity, msg.SenderKey, msg.Message, 1, contentIndex);
+        var newStacked = new StackedMessage(msg.Channel, msg.SenderEntity, msg.SenderKey, msg.Message, 1, contentIndex, now);
 
         var lastIndex = -1;
         for (var i = _recentStacked.Count - 1; i >= 0; i--)
@@ -98,7 +102,8 @@ public partial class ChatBox : UIWidget
             if (_recentStacked[i].Channel == newStacked.Channel &&
                 _recentStacked[i].Sender == newStacked.Sender &&
                 _recentStacked[i].SenderKey == newStacked.SenderKey &&
-                _recentStacked[i].Text == newStacked.Text)
+                _recentStacked[i].Text == newStacked.Text &&
+                now - _recentStacked[i].Time < StackWindow)
             {
                 lastIndex = i;
                 break;
@@ -107,7 +112,7 @@ public partial class ChatBox : UIWidget
 
         if (lastIndex >= 0)
         {
-            var updated = _recentStacked[lastIndex] with { Count = _recentStacked[lastIndex].Count + 1 };
+            var updated = _recentStacked[lastIndex] with { Count = _recentStacked[lastIndex].Count + 1, Time = now };
 
             SetStackedLine(msg.WrappedMessage, color, updated.Count, updated.ContentIndex);
 
