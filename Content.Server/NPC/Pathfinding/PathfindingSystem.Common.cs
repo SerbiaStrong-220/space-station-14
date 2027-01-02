@@ -58,10 +58,18 @@ public sealed partial class PathfindingSystem
             var isDoor = (end.Data.Flags & PathfindingBreadcrumbFlag.Door) != 0x0;
             var isAccess = (end.Data.Flags & PathfindingBreadcrumbFlag.Access) != 0x0;
             var isClimb = (end.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0;
+            var isCollisionPassage = (end.Data.Flags & PathfindingBreadcrumbFlag.CollisionPassage) != 0x0; //SS220-FollowSpidersFix
 
             // TODO: Handling power + door prying
+            //SS220-FollowSpidersFix-Begin
+            if (isCollisionPassage && request.CanPassCollisionPassage(end))
+            {
+                modifier += 0.5f;
+            }
             // Door we should be able to open
-            if (isDoor && !isAccess && (request.Flags & PathFlags.Interact) != 0x0)
+            //if (isDoor && !isAccess && (request.Flags & PathFlags.Interact) != 0x0)
+            else if (isDoor && !isAccess && (request.Flags & PathFlags.Interact) != 0x0)
+            //SS220-FollowSpidersFix-End
             {
                 modifier += 0.5f;
             }

@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared.NPC;
 using Content.Shared.Physics;
+using Content.Shared.SS220.CollisionPassage.Components; //SS220-FollowSpidersFix
 using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -413,6 +414,7 @@ public sealed partial class PathfindingSystem
         }
 
         var tilePolys = new ValueList<Box2i>(SubStep);
+        var subPassages = new List<EntityUid>?[SubStep, SubStep]; //SS220-FollowSpidersFix
 
         // Need to get the relevant polygons in each tile.
         // If we wanted to create a larger navmesh we could triangulate these points but in our case we're just going
@@ -424,6 +426,16 @@ public sealed partial class PathfindingSystem
                 // Tile
                 var tilePos = new Vector2i(x, y) + gridOrigin;
                 tilePolys.Clear();
+
+                //SS220-FollowSpidersFix-Begin
+                for (var sx = 0; sx < SubStep; sx++)
+                {
+                    for (var sy = 0; sy < SubStep; sy++)
+                    {
+                        subPassages[sx, sy] = null;
+                    }
+                }
+                //SS220-FollowSpidersFix-End
 
                 var tile = _maps.GetTileRef(grid.Owner, grid.Comp, tilePos);
                 var flags = tile.Tile.IsEmpty ? PathfindingBreadcrumbFlag.Space : PathfindingBreadcrumbFlag.None;
@@ -464,6 +476,10 @@ public sealed partial class PathfindingSystem
                         var collisionMask = 0x0;
                         var collisionLayer = 0x0;
                         var damage = 0f;
+                        //SS220-FollowSpidersFix-Begin
+                        List<EntityUid>? subtilePassages = null;
+                        var hasNonPassageCollision = false;
+                        //SS220-FollowSpidersFix-End
 
                         foreach (var ent in tileEntities)
                         {
@@ -513,6 +529,18 @@ public sealed partial class PathfindingSystem
                             if (!colliding)
                                 continue;
 
+                            //SS220-FollowSpidersFix-Begin
+                            if (_collisionPassageQuery.HasComponent(ent))
+                            {
+                                subtilePassages ??= new List<EntityUid>();
+                                subtilePassages.Add(ent);
+                            }
+                            else
+                            {
+                                hasNonPassageCollision = true;
+                            }
+                            //SS220-FollowSpidersFix-End
+
                             if (_accessQuery.HasComponent(ent))
                             {
                                 flags |= PathfindingBreadcrumbFlag.Access;
@@ -542,10 +570,23 @@ public sealed partial class PathfindingSystem
                         }
                         */
 
+                        //SS220-FollowSpidersFix-Begin
+                        var crumbFlags = flags;
+
+                        if (subtilePassages != null && !hasNonPassageCollision)
+                        {
+                            crumbFlags |= PathfindingBreadcrumbFlag.CollisionPassage;
+                            subPassages[subX, subY] = subtilePassages;
+                        }
+                        //SS220-FollowSpidersFix-End
+
                         var crumb = new PathfindingBreadcrumb()
                         {
                             Coordinates = new Vector2i(xOffset, yOffset),
-                            Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            //SS220-FollowSpidersFix-Begin
+                            //Data = new PathfindingData(flags, collisionLayer, collisionMask, damage),
+                            Data = new PathfindingData(crumbFlags, collisionLayer, collisionMask, damage),
+                            //SS220-FollowSpidersFix-End
                         };
 
                         points[xOffset, yOffset] = crumb;
@@ -622,8 +663,39 @@ public sealed partial class PathfindingSystem
                         (Vector2) (poly.TopRight + Vector2i.One) / SubStep + polyOffset);
                     var polyData = points[x * SubStep + poly.Left, y * SubStep + poly.Bottom].Data;
 
+                    //SS220-FollowSpidersFix-Begin
+                    HashSet<EntityUid>? passages = null;
+
+                    if ((polyData.Flags & PathfindingBreadcrumbFlag.CollisionPassage) != 0x0)
+                    {
+                        for (var sx = poly.Left; sx <= poly.Right; sx++)
+                        {
+                            for (var sy = poly.Bottom; sy <= poly.Top; sy++)
+                            {
+                                var subtilePassages = subPassages[sx, sy];
+
+                                if (subtilePassages == null)
+                                    continue;
+
+                                passages ??= new HashSet<EntityUid>();
+
+                                foreach (var passage in subtilePassages)
+                                {
+                                    passages.Add(passage);
+                                }
+                            }
+                        }
+                    }
+                    //SS220-FollowSpidersFix-End
+
                     var neighbors = new HashSet<PathPoly>();
-                    tilePoly.Add(new PathPoly(grid, chunk.Origin, GetIndex(x, y), box, polyData, neighbors));
+                    //SS220-FollowSpidersFix-Begin
+                    //tilePoly.Add(new PathPoly(grid, chunk.Origin, GetIndex(x, y), box, polyData, neighbors));
+                    tilePoly.Add(new PathPoly(grid, chunk.Origin, GetIndex(x, y), box, polyData, neighbors)
+                    {
+                        CollisionPassages = passages,
+                    });
+                    //SS220-FollowSpidersFix-End
                 }
             }
         }
@@ -692,6 +764,7 @@ public sealed partial class PathfindingSystem
                         }
 
                         ePoly.Data.Damage = poly.Data.Damage;
+                        ePoly.CollisionPassages = poly.CollisionPassages; //SS220-FollowSpidersFix
                     }
 
                     if (isEquivalent)

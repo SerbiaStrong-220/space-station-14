@@ -11,6 +11,8 @@ using Content.Shared.Administration;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.NPC;
+using Content.Shared.SS220.CollisionPassage.Components; //SS220-FollowSpidersFix
+using Content.Shared.SS220.CollisionPassage.Systems; //SS220-FollowSpidersFix
 using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
@@ -52,6 +54,7 @@ namespace Content.Server.NPC.Pathfinding
         [Dependency] private readonly SharedMapSystem _maps = default!;
         [Dependency] private readonly SharedPhysicsSystem _physics = default!;
         [Dependency] private readonly SharedTransformSystem _transform = default!;
+        [Dependency] private readonly CollisionPassageSystem _collisionPassage = default!; //SS220-FollowSpidersFix
 
         private readonly Dictionary<ICommonSession, PathfindingDebugMode> _subscribedSessions = new();
 
@@ -72,6 +75,7 @@ namespace Content.Server.NPC.Pathfinding
         private EntityQuery<DestructibleComponent> _destructibleQuery;
         private EntityQuery<DoorComponent> _doorQuery;
         private EntityQuery<ClimbableComponent> _climbableQuery;
+        private EntityQuery<CollisionPassageComponent> _collisionPassageQuery; //SS220-FollowSpidersFix
         private EntityQuery<FixturesComponent> _fixturesQuery;
         private EntityQuery<MapGridComponent> _gridQuery;
         private EntityQuery<TransformComponent> _xformQuery;
@@ -84,6 +88,7 @@ namespace Content.Server.NPC.Pathfinding
             _destructibleQuery = GetEntityQuery<DestructibleComponent>();
             _doorQuery = GetEntityQuery<DoorComponent>();
             _climbableQuery = GetEntityQuery<ClimbableComponent>();
+            _collisionPassageQuery = GetEntityQuery<CollisionPassageComponent>(); //SS220-FollowSpidersFix
             _fixturesQuery = GetEntityQuery<FixturesComponent>();
             _gridQuery = GetEntityQuery<MapGridComponent>();
             _xformQuery = GetEntityQuery<TransformComponent>();
@@ -275,7 +280,10 @@ namespace Content.Server.NPC.Pathfinding
                 (layer, mask) = _physics.GetHardCollision(entity, fixtures);
             }
 
-            var request = new BFSPathRequest(maxRange, limit, start.Coordinates, flags, layer, mask, cancelToken);
+            //SS220-FollowSpidersFix-Begin
+            //var request = new BFSPathRequest(maxRange, limit, start.Coordinates, flags, layer, mask, cancelToken);
+            var request = new BFSPathRequest(maxRange, limit, start.Coordinates, flags, layer, mask, GetPassableCollisionPassages(entity), cancelToken);
+            //SS220-FollowSpidersFix-End
             var path = await GetPath(request);
 
             if (path.Result != PathResult.Path)
@@ -373,7 +381,10 @@ namespace Content.Server.NPC.Pathfinding
             PathFlags flags = PathFlags.None)
         {
             // Don't allow the caller to pass in the request in case they try to do something with its data.
-            var request = new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken);
+            //SS220-FollowSpidersFix-Begin
+            //var request = new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken);
+            var request = new AStarPathRequest(start, end, flags, range, layer, mask, null, cancelToken);
+            //SS220-FollowSpidersFix-End
             return await GetPath(request);
         }
 
@@ -435,8 +446,30 @@ namespace Content.Server.NPC.Pathfinding
                 (layer, mask) = _physics.GetHardCollision(entity, fixtures);
             }
 
-            return new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken);
+            //SS220-FollowSpidersFix-Begin
+            //return new AStarPathRequest(start, end, flags, range, layer, mask, cancelToken);
+            return new AStarPathRequest(start, end, flags, range, layer, mask, GetPassableCollisionPassages(entity), cancelToken);
+            //SS220-FollowSpidersFix-End
         }
+
+        //SS220-FollowSpidersFix-Begin
+        private HashSet<EntityUid>? GetPassableCollisionPassages(EntityUid entity)
+        {
+            HashSet<EntityUid>? result = null;
+            var query = AllEntityQuery<CollisionPassageComponent>();
+
+            while (query.MoveNext(out var uid, out var passage))
+            {
+                if (!_collisionPassage.CanPass((uid, passage), entity))
+                    continue;
+
+                result ??= new HashSet<EntityUid>();
+                result.Add(uid);
+            }
+
+            return result;
+        }
+        //SS220-FollowSpidersFix-End
 
         public PathFlags GetFlags(EntityUid uid)
         {
