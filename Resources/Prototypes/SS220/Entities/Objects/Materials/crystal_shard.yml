@@ -8,7 +8,6 @@
   - type: ItemGasSpawner
     spawnGas: Oxygen
     spawnAmount: 1
-    maxExternalPressure: 101.325
   - type: SpiderCrystal
   - type: Destructible
     thresholds:

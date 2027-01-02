@@ -6,9 +6,14 @@ namespace Content.Server.SS220.SpiderQueen.Components;
 
 /// <summary>
 /// Marks a blue crystal created by spiders.
-/// Used to track the crystal limit and disable gas spawning after the spider queen dies.
+/// Used to track the crystal limit and disable gas spawning after the spider queen dies or is removed.
 /// </summary>
 [RegisterComponent, Access(typeof(SpiderCrystalSystem))]
 public sealed partial class SpiderCrystalComponent : Component
 {
+    /// <summary>
+    /// The spider that spawned this crystal.
+    /// </summary>
+    [ViewVariables]
+    public EntityUid? Spawner;
 }

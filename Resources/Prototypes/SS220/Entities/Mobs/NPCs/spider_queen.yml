@@ -173,6 +173,8 @@
     cocoonPrototypes:
     - SpiderCocoonHorizontal
     - SpiderCocoonVertical
+  - type: SpiderCrystalProducer
+    maxCrystals: 30
   - type: ActionGrant
     actions:
     - ActionSpawnSpiderEggDroneBloodPoints
@@ -324,6 +326,8 @@
   - type: Damageable
     damageContainer: Biological
     damageModifierSet: SpiderDrone
+  - type: SpiderCrystalProducer
+    maxCrystals: 20
   - type: ActionGrant
     actions:
     - ActionSpawnWebTile
