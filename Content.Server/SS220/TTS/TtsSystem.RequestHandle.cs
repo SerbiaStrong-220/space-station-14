@@ -15,10 +15,31 @@ public partial class TtsSystem
     /// </summary>
     public void RunTtsRequestHandle(ITtsRequest request)
     {
-        RunTaskWithTryCatch(() => HandleTtsRequest(request));
+        if (!TryPrepareSpokenRequest(request, out var preparedRequest, out var speaker, out var generation, out var receiverIds))
+        {
+            RunTaskWithTryCatch(() => HandleTtsRequest(request));
+            return;
+        }
+
+        if (preparedRequest == null)
+            return;
+
+        RunTaskWithTryCatch(async () =>
+        {
+            var delivered = false;
+            try
+            {
+                delivered = await HandleTtsRequest(preparedRequest);
+            }
+            finally
+            {
+                if (!delivered)
+                    _taskManager.RunOnMainThread(() => RollbackSpokenRecipients(speaker, generation, receiverIds));
+            }
+        });
     }
 
-    public Task HandleTtsRequest(ITtsRequest request)
+    public Task<bool> HandleTtsRequest(ITtsRequest request)
     {
         return request switch
         {
@@ -32,19 +53,19 @@ public partial class TtsSystem
         };
     }
 
-    private async Task HandleSayRequest(TtsSayRequest request)
+    private async Task<bool> HandleSayRequest(TtsSayRequest request)
     {
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
-            return;
+            return false;
 
         var validReceivers = ToValidReceivers(request.Receivers);
         if (!validReceivers.Any())
-            return;
+            return false;
 
         var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Say);
         using var ttsResponce = ttsAudio;
         if (!ttsResponce.TryGetValue(out var audioData))
-            return;
+            return false;
 
         var msg = new MsgPlayTts(new PlayTtsMessageData
         {
@@ -60,12 +81,14 @@ public partial class TtsSystem
 
         foreach (var receiver in validReceivers)
             SendTtsMessage(msg, receiver);
+
+        return true;
     }
 
-    private async Task HandleWhisperRequest(TtsWhisperRequest request)
+    private async Task<bool> HandleWhisperRequest(TtsWhisperRequest request)
     {
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
-            return;
+            return false;
 
         var textReceivers = new List<ICommonSession>();
         var obfTextReceivers = new List<ICommonSession>();
@@ -92,6 +115,9 @@ public partial class TtsSystem
                 textReceivers.Add(receiver);
         }
 
+        var anySucceeded = false;
+        var anyFailed = false;
+
         if (textReceivers.Count > 0)
         {
             var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Whisper);
@@ -112,6 +138,11 @@ public partial class TtsSystem
 
                 foreach (var receiver in textReceivers)
                     SendTtsMessage(msg, receiver);
+                anySucceeded = true;
+            }
+            else
+            {
+                anyFailed = true;
             }
         }
 
@@ -135,14 +166,21 @@ public partial class TtsSystem
 
                 foreach (var receiver in obfTextReceivers)
                     SendTtsMessage(obfMsg, receiver);
+                anySucceeded = true;
+            }
+            else
+            {
+                anyFailed = true;
             }
         }
+
+        return anySucceeded && !anyFailed;
     }
 
-    private async Task HandleRadioRequest(TtsRadioRequest request)
+    private async Task<bool> HandleRadioRequest(TtsRadioRequest request)
     {
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
-            return;
+            return false;
 
         List<(ICommonSession Session, EntityUid PlayEntity)> validReceivers = [];
         foreach (var receiver in request.Receivers)
@@ -157,12 +195,12 @@ public partial class TtsSystem
         }
 
         if (validReceivers.Count == 0)
-            return;
+            return false;
 
         var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Radio);
         using var ttsResponce = ttsAudio;
         if (!ttsResponce.TryGetValue(out var audioData))
-            return;
+            return false;
 
         foreach (var (session, playEntity) in validReceivers)
         {
@@ -181,16 +219,18 @@ public partial class TtsSystem
 
             SendTtsMessage(msg, session);
         }
+
+        return true;
     }
 
-    private async Task HandleAnnouncementRequest(TtsAnnouncementRequest request)
+    private async Task<bool> HandleAnnouncementRequest(TtsAnnouncementRequest request)
     {
         if (!TtsEnabled)
-            return;
+            return false;
 
         var validReceivers = ToValidReceivers(request.Receivers);
         if (!validReceivers.Any())
-            return;
+            return false;
 
         TtsResponse.Reference? responce = null;
         try
@@ -227,10 +267,11 @@ public partial class TtsSystem
             }
 
             if (msg.Datas.Count == 0)
-                return;
+                return false;
 
             foreach (var receiver in validReceivers)
                 SendTtsMessage(msg, receiver);
+            return true;
         }
         finally
         {
@@ -238,10 +279,10 @@ public partial class TtsSystem
         }
     }
 
-    private async Task HandleTelepathyRequest(TtsTelepathyRequest request)
+    private async Task<bool> HandleTelepathyRequest(TtsTelepathyRequest request)
     {
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
-            return;
+            return false;
 
         var validReceivers = ToValidReceivers(request.Receivers)
             .Where(x =>
@@ -256,12 +297,12 @@ public partial class TtsSystem
             });
 
         if (!validReceivers.Any())
-            return;
+            return false;
 
         var (ttsAudio, provider) = await ConvertTextToSpeech(request.Text, request.SpeakerData.VoicePreferences, TtsKind.Telepathy);
         using var responce = ttsAudio;
         if (!responce.TryGetValue(out var audioData))
-            return;
+            return false;
 
         foreach (var receiver in validReceivers)
         {
@@ -280,20 +321,22 @@ public partial class TtsSystem
 
             SendTtsMessage(msg, receiver);
         }
+
+        return true;
     }
 
-    private async Task HandleVoiceTestRequest(TtsVoiceTestRequest request)
+    private async Task<bool> HandleVoiceTestRequest(TtsVoiceTestRequest request)
     {
         if (!TtsEnabled || !IsAnyProviderEnabled() || request.Text.Length > _maxMessageChars)
-            return;
+            return false;
 
         var validReceivers = ToValidReceivers(request.Receivers);
         if (!validReceivers.Any())
-            return;
+            return false;
 
         using var responce = await ConvertTextToSpeech(request.Text, request.Voice, TtsKind.VoiceTest);
         if (!responce.TryGetValue(out var audioData))
-            return;
+            return false;
 
         var msg = new MsgPlayTts(new PlayTtsMessageData
         {
@@ -307,6 +350,8 @@ public partial class TtsSystem
 
         foreach (var receiver in validReceivers)
             SendTtsMessage(msg, receiver);
+
+        return true;
     }
 
     private static IEnumerable<ITtsSpokeRequest> SplitRequestByLanguage(ITtsSpokeRequest request, LanguageMessage languageMessage)
