@@ -56,6 +56,7 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private SpiderWebSystem _spiderWeb = default!;
+    [Dependency] private SpiderCrystalSystem _spiderCrystal = default!;
 
     public override void Initialize()
     {
@@ -179,6 +180,9 @@ public sealed partial class SpiderQueenSystem : SharedSpiderQueenSystem
 
             if (TryComp<SpiderEggComponent>(ent, out var spiderEgg))
                 spiderEgg.EggOwner = user;
+
+            if (TryComp<SpiderCrystalComponent>(ent, out var spiderCrystal))
+                _spiderCrystal.RegisterCrystal(ent, user, spiderCrystal);
         }
 
         if (TryComp<SpiderQueenComponent>(user, out var spiderQueen))
