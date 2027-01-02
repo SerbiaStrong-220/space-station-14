@@ -7,7 +7,7 @@
   components:
   - type: ItemGasSpawner
     spawnGas: Oxygen
-    spawnAmount: 1
+    spawnAmount: 3
   - type: SpiderCrystal
   - type: Destructible
     thresholds:
