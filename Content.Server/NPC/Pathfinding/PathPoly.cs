@@ -23,6 +23,14 @@ public sealed class PathPoly : IEquatable<PathPoly>
     [ViewVariables]
     public readonly HashSet<PathPoly> Neighbors;
 
+    //SS220-FollowSpidersFix-Begin
+    /// <summary>
+    /// Collision passage entities that provide the collision for this polygon.
+    /// </summary>
+    [ViewVariables]
+    public HashSet<EntityUid>? CollisionPassages;
+    //SS220-FollowSpidersFix-End
+
     public PathPoly(EntityUid graphUid, Vector2i chunkOrigin, byte tileIndex, Box2 vertices, PathfindingData data, HashSet<PathPoly> neighbors)
     {
         GraphUid = graphUid;

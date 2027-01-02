@@ -18,6 +18,8 @@ using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.NPC.Events;
 using Content.Shared.Physics;
+using Content.Shared.SS220.CollisionPassage.Components; //SS220-FollowSpidersFix
+using Content.Shared.SS220.CollisionPassage.Systems; //SS220-FollowSpidersFix
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -67,7 +69,9 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly SharedCombatModeSystem _combat = default!;
+    [Dependency] private readonly CollisionPassageSystem _collisionPassage = default!; //SS220-FollowSpidersFix
 
+    private EntityQuery<CollisionPassageComponent> _collisionPassageQuery; //SS220-FollowSpidersFix
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<MovementSpeedModifierComponent> _modifierQuery;
     private EntityQuery<NpcFactionMemberComponent> _factionQuery;
@@ -99,6 +103,7 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         base.Initialize();
 
         Log.Level = LogLevel.Info;
+        _collisionPassageQuery = GetEntityQuery<CollisionPassageComponent>(); //SS220-FollowSpidersFix
         _fixturesQuery = GetEntityQuery<FixturesComponent>();
         _modifierQuery = GetEntityQuery<MovementSpeedModifierComponent>();
         _factionQuery = GetEntityQuery<NpcFactionMemberComponent>();

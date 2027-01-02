@@ -120,4 +120,11 @@ public enum PathfindingBreadcrumbFlag : ushort
     /// Is there climbing involved
     /// </summary>
     Climb = 1 << 4,
+
+    //SS220-FollowSpidersFix-Begin
+    /// <summary>
+    /// The collision in this node is entirely from entities with <see cref="Content.Shared.SS220.CollisionPassage.Components.CollisionPassageComponent"/>.
+    /// </summary>
+    CollisionPassage = 1 << 5,
+    //SS220-FollowSpidersFix-End
 }

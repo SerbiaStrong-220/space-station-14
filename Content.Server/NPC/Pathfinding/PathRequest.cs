@@ -36,16 +36,36 @@ public abstract class PathRequest
     public readonly int CollisionLayer;
     public readonly int CollisionMask;
 
+    //SS220-FollowSpidersFix-Begin
+    /// <summary>
+    /// Collision passages that the pathfinding entity is allowed to walk through.
+    /// </summary>
+    public readonly HashSet<EntityUid>? PassableCollisionPassages;
+    //SS220-FollowSpidersFix-End
+
     #endregion
 
-    public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
+    //SS220-FollowSpidersFix-Begin
+    //public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
+    public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, HashSet<EntityUid>? passablePassages, CancellationToken cancelToken)
+    //SS220-FollowSpidersFix-End
     {
         Start = start;
         Flags = flags;
         CollisionLayer = layer;
         CollisionMask = mask;
+        PassableCollisionPassages = passablePassages; //SS220-FollowSpidersFix
         Tcs = new TaskCompletionSource<PathResult>(cancelToken);
     }
+
+    //SS220-FollowSpidersFix-Begin
+    public bool CanPassCollisionPassage(PathPoly poly)
+    {
+        return PassableCollisionPassages != null &&
+               poly.CollisionPassages != null &&
+               poly.CollisionPassages.Overlaps(PassableCollisionPassages);
+    }
+    //SS220-FollowSpidersFix-End
 }
 
 public sealed class AStarPathRequest : PathRequest
@@ -64,7 +84,11 @@ public sealed class AStarPathRequest : PathRequest
         float distance,
         int layer,
         int mask,
-        CancellationToken cancelToken) : base(start, flags, layer, mask, cancelToken)
+        //SS220-FollowSpidersFix-Begin
+        // CancellationToken cancelToken) : base(start, flags, layer, mask, cancelToken)
+        HashSet<EntityUid>? passablePassages,
+        CancellationToken cancelToken) : base(start, flags, layer, mask, passablePassages, cancelToken)
+        //SS220-FollowSpidersFix-End
     {
         Distance = distance;
         End = end;
@@ -90,7 +114,11 @@ public sealed class BFSPathRequest : PathRequest
         PathFlags flags,
         int layer,
         int mask,
-        CancellationToken cancelToken) : base(start, flags, layer, mask, cancelToken)
+        //SS220-FollowSpidersFix-Begin
+        // CancellationToken cancelToken) : base(start, flags, layer, mask, cancelToken)
+        HashSet<EntityUid>? passablePassages,
+        CancellationToken cancelToken) : base(start, flags, layer, mask, passablePassages, cancelToken)
+        //SS220-FollowSpidersFix-End
         {
             ExpansionRange = expansionRange;
             ExpansionLimit = expansionLimit;

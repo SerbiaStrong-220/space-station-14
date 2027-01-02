@@ -21,13 +21,18 @@ public sealed partial class CollisionPassageSystem : EntitySystem
 
     private void OnPassagePreventCollide(Entity<CollisionPassageComponent> ent, ref PreventCollideEvent args)
     {
-        if (_whitelist.IsWhitelistPass(ent.Comp.Whitelist, args.OtherEntity))
-        {
+        if (CanPass(ent, args.OtherEntity))
             args.Cancelled = true;
-            return;
-        }
+    }
 
-        if (ent.Comp.AllowIncapacitatedMobs && _mobState.IsIncapacitated(args.OtherEntity))
-            args.Cancelled = true;
+    /// <summary>
+    /// Checks whether the specified entity can pass through the collision passage.
+    /// </summary>
+    public bool CanPass(Entity<CollisionPassageComponent> ent, EntityUid other)
+    {
+        if (_whitelist.IsWhitelistPass(ent.Comp.Whitelist, other))
+            return true;
+
+        return ent.Comp.AllowIncapacitatedMobs && _mobState.IsIncapacitated(other);
     }
 }

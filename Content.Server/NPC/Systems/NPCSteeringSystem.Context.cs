@@ -69,6 +69,14 @@ public sealed partial class NPCSteeringSystem
 
             foreach (var intersecting in ents)
             {
+                //SS220-FollowSpidersFix-Begin
+                if (_collisionPassageQuery.TryGetComponent(intersecting, out var passage) &&
+                    _collisionPassage.CanPass((intersecting, passage), uid))
+                {
+                    continue;
+                }
+                //SS220-FollowSpidersFix-End
+
                 if (!_physics.IsCurrentlyHardCollidable((uid, fixtures, physics), intersecting))
                 {
                     continue;
@@ -512,6 +520,14 @@ public sealed partial class NPCSteeringSystem
 
         foreach (var ent in ents)
         {
+            //SS220-FollowSpidersFix-Begin
+            if (_collisionPassageQuery.TryGetComponent(ent, out var passage) &&
+                _collisionPassage.CanPass((ent, passage), uid))
+            {
+                continue;
+            }
+            //SS220-FollowSpidersFix-End
+
             // TODO: If we can access the door or smth.
             if (!_physicsQuery.TryGetComponent(ent, out var otherBody) ||
                 !otherBody.Hard ||
